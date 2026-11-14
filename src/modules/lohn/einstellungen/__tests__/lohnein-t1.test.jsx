@@ -1,7 +1,7 @@
 // ============================================================
 //  LOHN-EINSTELLUNGEN · Tranche 1 (14.11.2026, M3.lohnein) — DIE BÄNKE.
 //  ① Katalog ⊇ Tabelle 1 des Inventars (T1-1 … T1-24), Standard = Konstante des Codes.
-//  ② Die 7 « Entscheidung offen » : lesend, nie änderbar.
+//  ② Die 7 Entscheidungen des Inhabers (14.11, vorher « offen ») — réécrit P1 P49 (déclaré).
 //  ③ Regel : Wert am Datum, Verlauf, Prüfung (Monat, Grund, Grenzen, geschlossener Monat).
 //  ④ Append-only.
 //  ⑤ Vorschau : Vergleich zweier Ergebnisse von berechneLohnMonat.
@@ -19,7 +19,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ZUSCHLAG_DEF, LN_VMA, MINDEST_TAG_MINUTEN, normSd, netMinutes } from "../../../../lib/lohn.js";
 import { NZ_MAX_6H, NZ_MAX_STUNDEN, FZ_GANZE_SCHICHT } from "../../../../lib/lnOptimierung.js";
 import { berechneLohnMonat } from "../../logic.js";
-import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG_OFFEN, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "../katalog.js";
+import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "../katalog.js";
 import { versionAm, einstellungAm, verlaufVon, versionPruefen, nurAngefuegt, vorschauVergleich, wertLesen, FEHLER } from "../regel.js";
 import { lohnEinstellungenAn, darfLohnEinstellungen, lohnEinstellungenRepository, AUS_TEXT } from "../repository.js";
 import LohnEinstellungen, { ersterOffenerMonat } from "../LohnEinstellungen.jsx";
@@ -31,7 +31,7 @@ describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
   });
   it("ids eindeutig, Arten bekannt, Schlüssel eindeutig", () => {
     expect(new Set(LOHN_EINSTELLUNGEN.map((e) => e.id)).size).toBe(LOHN_EINSTELLUNGEN.length);
-    for (const e of LOHN_EINSTELLUNGEN) expect(["editor", "einstellung", "offen", "code"]).toContain(e.art);
+    for (const e of LOHN_EINSTELLUNGEN) expect(["editor", "einstellung", "entschieden", "code"]).toContain(e.art);   // P1 P49 : « offen » → « entschieden »
     const s = LOHN_EINSTELLUNGEN.filter((e) => e.art === "einstellung").map((e) => e.schluessel);
     expect(new Set(s).size).toBe(s.length);
   });
@@ -54,20 +54,65 @@ describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
   });
 });
 
-describe("② Entscheidung offen : lesend", () => {
-  it("die 7 Punkte stehen, und jede offene Zeile verweist auf einen davon", () => {
-    expect(Object.keys(ENTSCHEIDUNG_OFFEN).length).toBe(7);
-    for (const e of LOHN_EINSTELLUNGEN.filter((x) => x.art === "offen")) expect(ENTSCHEIDUNG_OFFEN[e.offen], e.id).toBeTruthy();
+describe("② Entscheidungen des Inhabers (14.11) — réécrit P1 P49", () => {
+  it("die 7 Entscheidungen stehen, und jede Zeile mit `entscheidung` verweist auf eine davon", () => {
+    expect(Object.keys(ENTSCHEIDUNG).length).toBe(7);
+    for (const e of LOHN_EINSTELLUNGEN.filter((x) => x.entscheidung != null)) expect(ENTSCHEIDUNG[e.entscheidung], e.id).toBeTruthy();
+    for (const n of [1, 2, 3, 4, 5, 6, 7]) expect(LOHN_EINSTELLUNGEN.some((e) => e.entscheidung === n), String(n)).toBe(true);
   });
-  it("FZ 125/100, Stichtage, Vertragsart/Werkstudent, Bundesland : Art « offen », kein Schlüssel", () => {
-    for (const id of ["A3-fz-abweichung", "A5-basis-ab", "A6-ausfall-ab", "A7-vertrag", "A10-werkstudent", "A11-pause-ab", "A12-land"]) {
+  it("FZ 125/100, Vertragsart/Werkstudent, Pausen : « entschieden », lesend, ohne Schlüssel (der Lohn bleibt)", () => {
+    for (const id of ["A3-fz-abweichung", "A7-vertrag", "A10-werkstudent", "B1-pausen"]) {
       const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id);
-      expect(e.art, id).toBe("offen");
+      expect(e.art, id).toBe("entschieden");
       expect(e.schluessel, id).toBeUndefined();
     }
   });
-  it("eine offene Zeile ist nicht prüfbar : versionPruefen verweigert", () => {
+  it("Stichtage, Bundesland, Minijob-Grenze, Hinweisgrenzen : Einstellung mit Bestätigung, noch NICHT angebunden", () => {
+    for (const id of ["A5-basis-ab", "A6-ausfall-ab", "A11-pause-ab", "A12-land", "F1-minijob", "F2-mindestlohn", "F3-midijob", "G4-pfaendung"]) {
+      const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id);
+      expect(e.art, id).toBe("einstellung");
+      expect(e.bestaetigen, id).toBe(true);
+      expect(e.angebunden, id).toBeFalsy();
+    }
+  });
+  it("Mindestlohn, Midijob, Pfändungsfreigrenze : nur Hinweis, ohne erfundenen Betrag (Standard « nicht gesetzt »)", () => {
+    for (const id of ["F2-mindestlohn", "F3-midijob", "G4-pfaendung"]) {
+      const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id);
+      expect(e.nurHinweis, id).toBe(true);
+      expect(e.wert, id).toBeNull();
+      expect(e.standard, id).toBe("nicht gesetzt");
+    }
+  });
+  it("Minijob-Grenze und Bundesland : Standard = der Code von heute", async () => {
+    const { MINIJOB_GRENZE_EUR } = await import("../../../../lib/lnOptimierung.js");
+    expect(eintragFuer("minijob.grenze").wert).toBe(MINIJOB_GRENZE_EUR);
+    expect(eintragFuer("feiertage.bundesland").wert).toBe("HE");
+    expect(eintragFuer("feiertage.bundesland").optionen.length).toBe(16);
+  });
+  it("eine entschiedene Zeile ist nicht prüfbar : versionPruefen verweigert", () => {
     expect(versionPruefen({ schluessel: "A3-fz-abweichung", wert: 100, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.UNBEKANNT]);
+  });
+});
+
+describe("②b P1 P49 : jede Einstellung ist erklärt (Pflicht des Inhabers 3.7)", () => {
+  it("jede Zeile hat eine Erklärung in ganzen Sätzen", () => {
+    for (const e of LOHN_EINSTELLUNGEN) {
+      expect(typeof e.erklaerung, e.id).toBe("string");
+      expect(e.erklaerung.trim().length, e.id).toBeGreaterThan(30);
+      expect(e.erklaerung.trim().endsWith("."), e.id).toBe(true);
+    }
+  });
+  it("ohne Bestätigung : verweigert ; mit Bestätigung : geprüft wie sonst (Probe-Eintrag angebunden)", () => {
+    const probe = { ...eintragFuer("minijob.grenze"), angebunden: true };
+    expect(versionPruefen({ schluessel: "minijob.grenze", wert: 650, gueltigAb: "2027-01", grund: "Gesetz" }, { eintrag: probe }).fehler).toEqual([FEHLER.BESTAETIGUNG]);
+    expect(versionPruefen({ schluessel: "minijob.grenze", wert: 650, gueltigAb: "2027-01", grund: "Gesetz", bestaetigt: true }, { eintrag: probe }).version.wert).toBe(650);
+  });
+  it("Typ datum und liste werden gelesen", () => {
+    const d = eintragFuer("stichtag.zuschlagBasisAb"), l = eintragFuer("feiertage.bundesland");
+    expect(wertLesen(d, "2027-02-01")).toEqual({ wert: "2027-02-01" });
+    expect(wertLesen(d, "01.02.2027").fehler).toBe(FEHLER.WERT);
+    expect(wertLesen(l, "BY")).toEqual({ wert: "BY" });
+    expect(wertLesen(l, "XX").fehler).toBe(FEHLER.WERT);
   });
 });
 
@@ -191,7 +236,9 @@ describe("⑧ Schirm, erster Rendu", () => {
   it("jede Katalogzeile steht, mit ihrer Quelle", () => {
     const h = html("lohn");
     expect((h.match(/data-einstellung="/g) || []).length).toBe(LOHN_EINSTELLUNGEN.length);
-    expect((h.match(/data-testid="entscheidung-offen"/g) || []).length).toBe(LOHN_EINSTELLUNGEN.filter((e) => e.offen).length);
+    expect((h.match(/data-testid="entscheidung"/g) || []).length).toBe(LOHN_EINSTELLUNGEN.filter((e) => e.entscheidung != null).length);   // P1 P49
+    expect((h.match(/data-testid="einstellung-erklaerung"/g) || []).length).toBe(LOHN_EINSTELLUNGEN.length);   // P1 P49
+    expect(h).not.toContain("Entscheidung offen");   // P1 P49 : die 7 Punkte sind entschieden
     expect(h).toContain("Code fest");
     expect(h).toContain("Anbindung folgt");
   });

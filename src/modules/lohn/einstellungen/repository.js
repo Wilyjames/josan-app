@@ -36,12 +36,12 @@ const _roh = {
   async alle() { if (!lohnEinstellungenAn()) return []; return liste(); },
 
   /** Eine Version anfügen. `drole` : das Profil (Recht) ; `ersterOffen` : der erste offene Monat (JJJJ-MM). */
-  async setzen({ schluessel, wert, gueltigAb, grund, akteur, drole, ersterOffen = null } = {}) {
+  async setzen({ schluessel, wert, gueltigAb, grund, bestaetigt = false, akteur, drole, ersterOffen = null } = {}) {   // P1 P49 : + bestaetigt (Entscheidungen 2, 5, 7)
     if (!lohnEinstellungenAn()) throw new Error(AUS_TEXT);
     if (drole != null && !darfLohnEinstellungen(drole)) throw new Error(RECHT_TEXT);
     const alle = await liste();
     const abschluesse = (await abschlussRepository.list()) || {};
-    const p = versionPruefen({ schluessel, wert, gueltigAb, grund }, { versionen: alle, abschluesse, ersterOffen });
+    const p = versionPruefen({ schluessel, wert, gueltigAb, grund, bestaetigt }, { versionen: alle, abschluesse, ersterOffen });
     if (p.fehler) throw new Error(p.fehler.join(" · "));
     const vorher = eintragFuer(schluessel);
     const eintrag = {

@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { berechneLohnMonat } from "../logic.js";
 import { lohnMonatArgumente } from "../lohnMonatQuelle.js";
-import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG_OFFEN } from "./katalog.js";
+import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG } from "./katalog.js";
 import { versionAm, verlaufVon, versionPruefen, vorschauVergleich } from "./regel.js";
 import { lohnEinstellungenRepository, darfLohnEinstellungen } from "./repository.js";
 
@@ -38,7 +38,7 @@ export function ersterOffenerMonat(abschluesse, heute = heuteIso().slice(0, 7)) 
 }
 
 function quelleVon(e, versionen, monat) {
-  if (e.art === "offen") return { text: tt("Entscheidung offen"), klasse: "wchip" };
+  if (e.art === "entschieden") return { text: tt("Entschieden 14.11."), klasse: "wchip" };   // P1 P49 : Entscheidungen des Inhabers (Katalog ENTSCHEIDUNG)
   if (e.art === "code") return { text: tt("Code fest"), klasse: "wchip" };
   if (e.art === "editor") return { text: tt("eigener Editor"), klasse: "wchip blue" };
   const v = versionAm(versionen, e.schluessel, monat);
@@ -56,13 +56,13 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const [nurGeaendert, setNurGeaendert] = useState(false);
   const [suche, setSuche] = useState("");
   const [offen, setOffen] = useState(null);   // { id, modus: "aendern" | "verlauf" }
-  const [form, setForm] = useState({ wert: "", gueltigAb: "", grund: "" });
+  const [form, setForm] = useState({ wert: "", gueltigAb: "", grund: "", bestaetigt: false });
   const [vorschau, setVorschau] = useState(null);   // { fuer: JSON der Eingabe, ergebnis }
   const [laeuft, setLaeuft] = useState(false);
 
   const zeilen = LOHN_EINSTELLUNGEN.filter((e) => {
     const q = suche.trim().toLowerCase();
-    if (q && !`${e.nr} ${e.label} ${e.inventar}`.toLowerCase().includes(q)) return false;
+    if (q && !`${e.nr} ${e.label} ${e.inventar} ${e.erklaerung || ""}`.toLowerCase().includes(q)) return false;
     if (nurGeaendert) return e.art === "einstellung" && !!versionAm(versionen, e.schluessel, monat);
     return true;
   });
@@ -70,10 +70,10 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const naechste = versionen.filter((v) => v.gueltigAb > monat).map((v) => v.gueltigAb).sort()[0] || null;
 
   const eingabeSchluessel = (e) => JSON.stringify([e.schluessel, form.wert, form.gueltigAb]);
-  const oeffnen = (e, modus) => { setOffen(offen && offen.id === e.id && offen.modus === modus ? null : { id: e.id, modus }); setForm({ wert: e.typ === "schalter" ? "" : "", gueltigAb: ersterOffen || "", grund: "" }); setVorschau(null); };
+  const oeffnen = (e, modus) => { setOffen(offen && offen.id === e.id && offen.modus === modus ? null : { id: e.id, modus }); setForm({ wert: "", gueltigAb: ersterOffen || "", grund: "", bestaetigt: false }); setVorschau(null); };
 
   const vorschauRechnen = (e) => {
-    const p = versionPruefen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund || "—" }, { versionen, abschluesse, ersterOffen });
+    const p = versionPruefen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund || "—", bestaetigt: e.bestaetigen ? form.bestaetigt : false }, { versionen, abschluesse, ersterOffen });
     if (p.fehler) { setVorschau({ fuer: eingabeSchluessel(e), fehler: p.fehler }); return; }
     const kandidat = { ...p.version, id: "vorschau", ts: "￿" };
     const args = (lohnEinstellungen) => lohnMonatArgumente({ einsaetze, sd: { ...(sd || {}), lohnEinstellungen }, konfig, ist, monat: form.gueltigAb, statusMap });
@@ -84,7 +84,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const speichern = async (e) => {
     setLaeuft(true);
     try {
-      await lohnEinstellungenRepository.setzen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund, drole, ersterOffen });
+      await lohnEinstellungenRepository.setzen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund, bestaetigt: !!form.bestaetigt, drole, ersterOffen });
       await queryClient.invalidateQueries({ queryKey: Q_VERSIONEN.queryKey });
       if (toast) toast(tt("Gespeichert"));
       setOffen(null); setVorschau(null);
@@ -94,7 +94,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
 
   return (
     <section className="sec" data-anker="lohn.einstellungen" data-testid="lohn-einstellungen">
-      <div className="sec-h"><div className="sec-t">{tt("Lohn-Einstellungen")} · {tt("Zusätzlicher Lohn")}</div></div>
+      <div className="sec-h"><div className="sec-t">{tt("Lohn-Einstellungen")}</div></div>
       <div className="sec-b">
         <p className="hint" data-testid="lohn-einstellungen-status">
           {LOHN_EINSTELLUNGEN.length} {tt("Einstellungen")} · {tt("davon")} {abweichend} {tt("abweichend vom Standard")} · {tt("Bezugsmonat")} {monatDe(monat)}{naechste ? ` · ${tt("nächste Änderung ab")} ${monatDe(naechste)}` : ""}
@@ -114,7 +114,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                 return [
                   <tr key={e.id} data-einstellung={e.id}>
                     <td className="tnum">{e.nr}</td>
-                    <td>{tt(e.label)}{e.hinweis ? <div className="hint">{tt(e.hinweis)}</div> : null}{e.garde ? <div className="hint">⚠ {tt(e.garde)}</div> : null}{e.offen ? <div className="hint rot" data-testid="entscheidung-offen">{tt("Entscheidung offen")}: {tt(ENTSCHEIDUNG_OFFEN[e.offen])}</div> : null}</td>
+                    <td>{tt(e.label)}{e.hinweis ? <div className="hint">{tt(e.hinweis)}</div> : null}{e.garde ? <div className="hint">⚠ {tt(e.garde)}</div> : null}{e.erklaerung ? <div className="hint" data-testid="einstellung-erklaerung">{tt(e.erklaerung)}</div> : null}{e.entscheidung ? <div className="hint" data-testid="entscheidung">{tt(ENTSCHEIDUNG[e.entscheidung])}</div> : null}</td>
                     <td>{q.v ? wertDe(e, q.v.wert) : e.standard}</td>
                     <td><span className={q.klasse}>{q.text}</span></td>
                     <td className="no-print" style={{ whiteSpace: "nowrap" }}>
@@ -135,13 +135,18 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                   istOffen && offen.modus === "aendern" && aenderbar ? (
                     <tr key={`${e.id}-a`}><td /><td colSpan={4}>
                       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                        {e.typ === "schalter"
+                        {e.typ === "liste"
+                          ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option>{(e.optionen || []).map((o) => <option key={o} value={o}>{o}</option>)}</select>
+                          : e.typ === "datum"
+                          ? <input className="inp" type="date" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />
+                          : e.typ === "schalter"
                           ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option><option value="an">{tt("an")}</option><option value="aus">{tt("aus")}</option></select>
                           : <input className="inp w-menge" inputMode="decimal" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />}
                         <input className="inp" type="month" min={ersterOffen || undefined} value={form.gueltigAb} onChange={(ev) => setForm({ ...form, gueltigAb: ev.target.value })} aria-label={tt("Gültig ab")} />
                         <input className="inp w-text" value={form.grund} onChange={(ev) => setForm({ ...form, grund: ev.target.value })} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} />
                         <button type="button" className="btn-ghost sm" onClick={() => vorschauRechnen(e)}>{tt("Vorschau")}</button>
-                        <button type="button" className="btn sm" disabled={laeuft || !vorschau || vorschau.fuer !== eingabeSchluessel(e) || !vorschau.ergebnis || !form.grund.trim()} onClick={() => speichern(e)}>{tt("Speichern")}</button>
+                        {e.bestaetigen ? <label className="hint"><input type="checkbox" checked={form.bestaetigt} onChange={(ev) => setForm({ ...form, bestaetigt: ev.target.checked })} data-testid="lohn-einstellungen-bestaetigen" /> {tt("Ich habe die Änderung gelesen und will sie")}</label> : null}
+                        <button type="button" className="btn sm" disabled={laeuft || !vorschau || vorschau.fuer !== eingabeSchluessel(e) || !vorschau.ergebnis || !form.grund.trim() || (e.bestaetigen && !form.bestaetigt)} onClick={() => speichern(e)}>{tt("Speichern")}</button>
                       </div>
                       {e.warnung ? <p className="hint">⚠ {tt(e.warnung)}</p> : null}
                       {vorschau && vorschau.fehler ? <p className="hint rot">{vorschau.fehler.map(tt).join(" · ")}</p> : null}

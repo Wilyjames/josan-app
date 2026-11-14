@@ -20,6 +20,7 @@ export const FEHLER = Object.freeze({
   GESCHLOSSEN: "Der Monat ist geschlossen",
   VOR_OFFEN: "„Gültig ab“ liegt vor dem ersten offenen Monat",
   GLEICH: "Der Wert gilt in diesem Monat schon",
+  BESTAETIGUNG: "Bitte bestätigen, dass die Änderung gelesen und gewollt ist",   // P1 P49 (14.11) : Stichtage, Bundesland, Minijob-Grenze, Hinweisgrenzen (Entscheidungen 2, 5, 7)
 });
 
 export const monatOk = (m) => typeof m === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
@@ -58,6 +59,14 @@ export function wertLesen(eintrag, roh) {
     if (roh === false || roh === "aus" || roh === "false") return { wert: false };
     return { fehler: FEHLER.WERT };
   }
+  if (eintrag.typ === "datum") {   // P1 P49 (14.11) : ein Stichtag JJJJ-MM-TT
+    const d = String(roh ?? "").trim();
+    return /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d) ? { wert: d } : { fehler: FEHLER.WERT };
+  }
+  if (eintrag.typ === "liste") {   // P1 P49 (14.11) : ein Wert aus `optionen` (z. B. Bundesland)
+    const w = String(roh ?? "").trim();
+    return (eintrag.optionen || []).includes(w) ? { wert: w } : { fehler: FEHLER.WERT };
+  }
   const n = typeof roh === "number" ? roh : Number(String(roh ?? "").trim().replace(",", "."));
   if (String(roh ?? "").trim() === "" || !Number.isFinite(n)) return { fehler: FEHLER.WERT };
   if (eintrag.typ === "minuten" && !Number.isInteger(n)) return { fehler: FEHLER.WERT };
@@ -68,7 +77,7 @@ export function wertLesen(eintrag, roh) {
 
 /** Eine neue Version prüfen, OHNE Speicher. `abschluesse` = { "JJJJ-MM": { status } } ; `ersterOffen` = JJJJ-MM.
  *  Rend `{ version }` (ohne id/ts/akteur) oder `{ fehler: [..] }`. */
-export function versionPruefen({ schluessel, wert, gueltigAb, grund } = {}, { versionen = [], abschluesse = {}, ersterOffen = null, eintrag = undefined } = {}) {
+export function versionPruefen({ schluessel, wert, gueltigAb, grund, bestaetigt = false } = {}, { versionen = [], abschluesse = {}, ersterOffen = null, eintrag = undefined } = {}) {
   const fehler = [];
   const e = eintrag === undefined ? eintragFuer(schluessel) : eintrag;   // `eintrag` : nur für die Bänke (ein angebundener Probe-Eintrag)
   if (!e) return { fehler: [FEHLER.UNBEKANNT] };
@@ -78,6 +87,7 @@ export function versionPruefen({ schluessel, wert, gueltigAb, grund } = {}, { ve
   if (!g) fehler.push(FEHLER.GRUND);
   const w = wertLesen(e, wert);
   if (w.fehler) fehler.push(w.fehler);
+  if (e.bestaetigen && bestaetigt !== true) fehler.push(FEHLER.BESTAETIGUNG);
   if (monatOk(gueltigAb)) {
     if (ersterOffen && gueltigAb < ersterOffen) fehler.push(FEHLER.VOR_OFFEN);
     const zu = Object.keys(abschluesse || {}).filter((m) => m >= gueltigAb && abschluesse[m] && abschluesse[m].status === "geschlossen").sort()[0];
