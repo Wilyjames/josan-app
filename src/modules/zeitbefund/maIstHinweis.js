@@ -21,18 +21,26 @@
 //  Les phrases sont en allemand ; elles ne sont PAS au dictionnaire des langues.
 // ============================================================
 import { pauseMinFor } from "../../lib/lohn.js";
+import { schalterAn } from "../../data/backendFlag.js";
+
+// T42 · P1 P57 — read_from["zeit:ist_hinweis_strikt"], AUS par défaut. AN : le seuil « > » se reconnaît à
+// TOUTE minute (sonde d'une demi-minute avant le changement), pas seulement à l'heure pleine. AUS : aujourd'hui.
+export const IST_HINWEIS_STRIKT_SCHALTER = "zeit:ist_hinweis_strikt";
+export function istHinweisStriktAn() { try { return schalterAn(IST_HINWEIS_STRIKT_SCHALTER) === true; } catch { return false; } }
 
 const TOLERANZ_STANDARD = 15;
 
 /** Les paliers de pause tels que `pauseMinFor` les applique pour `datum` :
  *  [{ ab: minutes brutes où la pause change, strikt: ">" au lieu de "≥", min }]. */
-export function pausenStufen(datum = null, pause = pauseMinFor) {
+export function pausenStufen(datum = null, pause = pauseMinFor, { strikteSonde = istHinweisStriktAn() } = {}) {
   const stufen = [];
   let vorher = 0;
   for (let m = 1; m <= 16 * 60; m++) {
     const p = pause(m, datum);
     if (p !== vorher) {
-      const strikt = m % 60 === 1;           // « plus de 6 h » : la première minute qui change est 6 h 01
+      // AUS : « plus de 6 h » se reconnaît seulement à l'heure pleine (la première minute qui change est 6 h 01).
+      // AN (P57) : à toute minute — si la pause a DÉJÀ changé une demi-minute avant `m`, le seuil est « > m − 1 ».
+      const strikt = strikteSonde ? pause(m - 0.5, datum) === p : m % 60 === 1;
       stufen.push({ std: strikt ? (m - 1) / 60 : m / 60, strikt, min: p });
       vorher = p;
     }
