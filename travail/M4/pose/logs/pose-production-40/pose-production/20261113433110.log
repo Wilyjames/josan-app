@@ -1,0 +1,15 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113433110_d8_arbzg_schicht_zeilen.sql
+Contenu  : 158 lignes, dont 110 qui agissent
+Fonctions: d8_arbzg_zeilen, arbzg_tag_befund, arbzg_schicht_tor, arbzg_zeile_tor
+Registre : 20261113433110 · d8_arbzg_schicht_zeilen (inscrit APRES une application reussie)
+État     : arbzg_schicht_tor existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : arbzg_tag_befund existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : d8_arbzg_zeilen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : arbzg_zeile_tor existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : arbzg_schicht_tor existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : arbzg_tag_befund existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433110 inscrit dans supabase_migrations.schema_migrations, et relu.

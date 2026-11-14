@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql
+Contenu  : 83 lignes, dont 32 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433000 · ld7_lohnfreigabe_brutto_recht (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433000 inscrit dans supabase_migrations.schema_migrations, et relu.

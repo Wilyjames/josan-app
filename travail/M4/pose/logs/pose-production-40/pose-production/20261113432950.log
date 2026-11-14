@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432950_d5_wa_ohne_umbenennen.sql
+Contenu  : 331 lignes, dont 267 qui agissent
+Fonctions: wa_ohne_umbenennen_karte, mitarbeiter_umbenennen
+Registre : 20261113432950 · d5_wa_ohne_umbenennen (inscrit APRES une application reussie)
+État     : mitarbeiter_umbenennen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+
+… application …
+appliqué. Relecture :
+État     : mitarbeiter_umbenennen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : wa_ohne_umbenennen_karte existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432950 inscrit dans supabase_migrations.schema_migrations, et relu.

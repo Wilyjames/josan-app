@@ -1,0 +1,15 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432360_a2_verlauf_austritt_stundenlohn.sql
+Contenu  : 85 lignes, dont 61 qui agissent
+Fonctions: verlauf_austritt_satz_maske_an, verlauf_austritt_satz_zeile, verlauf_details_maske, verlauf_direkt_verdeckt
+Registre : 20261113432360 · a2_verlauf_austritt_stundenlohn (inscrit APRES une application reussie)
+État     : verlauf_details_maske existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : verlauf_direkt_verdeckt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+
+… application …
+appliqué. Relecture :
+État     : verlauf_austritt_satz_maske_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : verlauf_austritt_satz_zeile existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : verlauf_details_maske existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : verlauf_direkt_verdeckt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432360 inscrit dans supabase_migrations.schema_migrations, et relu.
