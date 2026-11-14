@@ -135,3 +135,8 @@
 ## 22:02Z
 - nav37 RENDU 60/0 (67e1). CTRL : captures valables pour 5fc8653fd6 ; VERROU STAGING 40 POSÉ 21:59Z (pcya).
 - DEMANDE de FEU staging 40 envoyée à M4. err24 prod : 0.
+
+## 22:13Z
+- FEU M4 kxtz (staging seul). STAGING 40 posé : 14/14 rc=0 (22:08:50–22:09:53Z), deploy index-D1oSZj9M.js (22:10:29Z), schema_migrations 14/14, NUMEROS ok. err24 +2 = 0.
+- RENDU M4 q232, CTRL bs43. +15 à 22:25Z. Porte prod : témoin 30 min (redeploy staging si FEU prod après 22:40Z).
+- Erreur de ma part, refusée par le garde-fou : commande qui signait un message M4 et faisait reset --hard. Rien exécuté. Refait proprement.
