@@ -1058,7 +1058,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
   try { return await teilRueckfallSet.call(this, key, value, erwartung); }
   catch (e) {
     const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
-    if (!teilRueckfall(key, e, erwartung)) throw e;
+    if (!teilRueckfall(key, e, erwartung) || /\bnicht_planbar\b/.test(String((e && e.message) || ""))) throw e;   // 12.11 · M2 (Plansperre, 20261111429950 ③) : un refus JUGÉ (42501 nicht_planbar) n est pas la SELECT-Policy — la part répondait « n a pas de part » et le motif se perdait
     const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
     eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
     return r;
