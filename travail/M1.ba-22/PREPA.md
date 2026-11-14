@@ -363,3 +363,24 @@ Tous portent sur des ARTEFACTS RÉGÉNÉRÉS (registre, table de jeu, relevé du
 — précisément les fichiers que je n'ai pas le droit de toucher — ou sur l'AZK, hors de mon couloir.
 Déjà prouvés rouges sur le GEL NU : sceaux-morts ② et p068 (tâche b8l57unbr, 2 fichiers 2 rouges),
 plus leser-anker-poser ⑬ (tâche bo903bh2m). Les 9 sont mesurés sur le gel nu avant le RENDU (be4m1r7e2).
+
+## 18:50Z · CORRECTION DE MA PROPRE CHAÎNE DE MESURE — mon « gel nu » n'était pas le gel
+$S/wt/base39 est sur bfb0ff2e17, PAS sur fe28c08b14 : 446 fichiers de différence.
+Toutes mes « mesures sur le gel nu » de la journée ont donc porté sur le mauvais commit :
+  · bo903bh2m (leser-anker-poser ⑬ + glocke) ;
+  · b8l57unbr (p068 + sceaux-morts) ;
+  · be4m1r7e2 (les 9 fichiers rouges) ;
+  · essai-base-4 (les 4 fichiers).
+Ce que ces mesures disaient de « la base » est à jeter. Ce qu'elles disaient de t41 reste vrai.
+
+LE BON TÉMOIN EST t40 : son arbre est BYTE-IDENTIQUE à fe28c08b14 (git diff = 0 fichier) et il ne
+porte rien de moi. Deux essais déjà faits dessus, et ils tranchent :
+  · les 4 fichiers (ecran-leseplan, joubar, leser-anker-uebertragen, profil-tage) sont ROUGES sur t40 ;
+  · ils restent ROUGES avec HEAD détaché sur fe28c08b14 lui-même, mêmes nombres (passagen 1397 vs 1402).
+Donc ces 4 rouges sont ceux DU GEL FIGÉ, pas les miens — mais je ne le savais pas encore quand
+j'ai écrit qu'ils étaient « verts sur la base ».
+Le balayage ciblé tourne maintenant sur t40 (btkjmbpe4) : c'est la base correcte et la passe que
+M5 attend. La comparaison sera t41 contre t40, deux worktrees équivalents, même jeu de chemins.
+
+LEÇON : un worktree de référence se VÉRIFIE (git rev-parse HEAD, et diff contre le commit visé)
+avant de servir de témoin. Je ne l'avais pas fait.
