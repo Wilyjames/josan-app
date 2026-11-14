@@ -262,6 +262,51 @@ describe("la porte : ce qu'elle ne sait PAS juger, elle le dit", () => {
   });
 });
 
+describe("la porte : les deux soupapes (exception accordée, borne E64)", () => {
+  it("⑳ --ausnahme SANS --wegen ne vaut rien ; AVEC, le fichier passe et la raison est ÉCRITE", () => {
+    const { wo, base } = neu0({ "scripts/profils-1111/lanceur-sur.sh": "#!/usr/bin/env bash\necho x\n" });
+    const ohne = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh"]);
+    expect(ohne.code, "sans raison, pas d'exception").toBe(1);
+    expect(ohne.aus).toMatch(/SANS --wegen/);
+    const mit = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh", "--wegen", "E52, décision M4"]);
+    expect(mit.aus, "l'exception est écrite, jamais tue").toMatch(/EXCEPTION ACCORDÉE pour scripts\/profils-1111\/lanceur-sur\.sh/);
+    expect(mit.aus).toMatch(/E52, décision M4/);
+    expect(mit.aus).toMatch(/PASSE\s+2\. les fichiers touchés/);
+  });
+
+  it("㉑ --e64-depuis ne lit que les commits d'après la borne, et la borne est écrite", () => {
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, "src"), { recursive: true });
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n");
+    git(wo, "init", "-q", "-b", "haupt"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", `socle ${Math.random()}`, "--no-verify");
+    const base = git(wo, "rev-parse", "HEAD").trim();
+    // un commit D'AVANT la borne, avec la ligne interdite
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H4 avant\n\nCo-Authored-By: X <x@y>", "--no-verify");
+    const borne = git(wo, "rev-parse", "HEAD").trim();
+    // un commit D'APRÈS, propre
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n// deux\n"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H4 apres : propre", "--no-verify");
+
+    const ohne = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(ohne.aus, "sans borne, le commit d'avant est refusé").toMatch(/REFUS\s+9\./);
+    const mit = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", borne]);
+    expect(mit.aus, "avec la borne, seul l'après est lu").toMatch(/PASSE\s+9\. messages de commit/);
+    expect(mit.aus, "et la borne est écrite").toMatch(new RegExp(`seuls les commits après ${borne.slice(0, 10)}`));
+  });
+
+  it("㉒ une borne qui n'est pas sur la branche ne cache rien : la porte le dit et lit tout", () => {
+    const { wo, base } = neu0({ "src/main.jsx": "// x\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", "0000000000000000000000000000000000000000"]);
+    expect(r.aus).toMatch(/contrôle fait depuis la base/);
+  });
+});
+
 describe("la porte : un cas propre", () => {
   it("⑬ un fichier du couloir, un banc NEUF à lui, aucun secret → les points jugés PASSENT", () => {
     const { wo, base } = neu({

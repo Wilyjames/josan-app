@@ -10,7 +10,8 @@
 //  Usage :
 //    node scripts/porte-rendu.mjs --base <ref> --couloir PERF [--item H4] \
 //         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>] \
-//         [--registre <TRAIN-N.txt>] [--woerter <fichier>]
+//         [--registre <TRAIN-N.txt>] [--woerter <fichier>] \
+//         [--ausnahme <chemin> … --wegen <raison>] [--e64-depuis <commit>]
 //
 //  Les huit contrôles de ZERO-ERREUR § 3 :
 //    ① la base est bien un ANCÊTRE de la branche ;
@@ -50,6 +51,9 @@ const ITEM = opt("--item", "(non nommé)");
 const BANCS = viele("--bancs");
 const WOERTER = opt("--woerter");
 const REGISTRE = opt("--registre");
+const AUSNAHMEN = viele("--ausnahme");
+const WEGEN = opt("--wegen");
+const E64_SEIT = opt("--e64-depuis");
 const OHNE_BUILD = flag("--ohne-build");
 const JSON_AUS = opt("--json");
 
@@ -139,9 +143,12 @@ sagen(3, "aucun fichier à jeton, aucune migration, jamais echtzeitKarte.js", ve
 // fiche d'interrupteur NEUVE. Un banc qui EXISTE appartient à son auteur : la porte
 // ne tranche pas, elle le signale (REFUS, à lever à quatre yeux).
 const NEBEN = ["src/__tests__/**", "docs/schalter/**", "docs/**"];
-const draussen = [], fremd = [];
+const draussen = [], fremd = [], erlaubt = [];
 for (const { datei, stand } of dateien) {
   if (inZonen(datei, COUL.zones || [])) continue;
+  // Une exception accordée par M4 (--ausnahme, avec sa raison) : elle n'est JAMAIS
+  // tue, elle est écrite au rapport. Sans --wegen, elle ne compte pas.
+  if (WEGEN && AUSNAHMEN.some((a) => datei === a || passt(datei, a))) { erlaubt.push(datei); continue; }
   if (inZonen(datei, KARTE.jeton) || inZonen(datei, KARTE.jamais) || (!migrOk && inZonen(datei, KARTE.migrations))) continue;  // déjà dit en ③
   if (inZonen(datei, NEBEN)) { if (stand === "A") continue; fremd.push(`${datei} (modifié, pas créé)`); continue; }
   draussen.push(datei);
@@ -150,9 +157,12 @@ if (COUL.prose) {
   sagen(2, "les fichiers touchés sont dans le couloir", UNKLAR,
     `le couloir « ${COULOIR} » est décrit en mots, pas en chemins : ${COUL.prose_quoi} La porte NE PEUT PAS juger ce point — à quatre yeux.`);
 } else {
+  // l'ordre compte : la remarque doit entrer AVANT que la liste des reproches soit faite
+  if (AUSNAHMEN.length && !WEGEN) fremd.push("une --ausnahme a été donnée SANS --wegen : elle ne compte pas");
   const schlecht = [...draussen.map((f) => `${f} (hors couloir ${COULOIR})`), ...fremd];
+  const ausText = erlaubt.length ? ` · EXCEPTION ACCORDÉE pour ${erlaubt.join(", ")} — raison donnée : « ${WEGEN} »` : "";
   sagen(2, "les fichiers touchés sont dans le couloir", schlecht.length ? REFUS : PASSE,
-    schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`);
+    (schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`) + ausText);
 }
 
 // ---------------------------------------------------------------------------
@@ -324,7 +334,17 @@ sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", a
 //    Un commit poussé ne se réécrit pas (pas de force-push) : ce contrôle garde
 //    la branche AVANT la fusion, c'est le seul moment où cela se corrige.
 // ---------------------------------------------------------------------------
-const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${BASE_SHA}..${kopf}`]).split("\u0000\n").filter(Boolean);
+// --e64-depuis <commit> : E64 (interdiction des lignes d'attribution) est tombée le
+// 14.11 à 11:30Z. Les commits poussés AVANT ne se réécrivent pas (pas de force-push) :
+// sans cette borne, ⑨ refuserait toute branche d'avant. La borne est écrite au rapport.
+let e64Von = BASE_SHA, e64Text = "";
+if (E64_SEIT) {
+  const s = stumm("git", ["rev-parse", E64_SEIT]);
+  if (!s.ok) { e64Text = ` · --e64-depuis « ${E64_SEIT} » introuvable : contrôle fait depuis la base`; }
+  else if (!stumm("git", ["merge-base", "--is-ancestor", s.aus.trim(), kopf]).ok) { e64Text = ` · --e64-depuis ${s.aus.trim().slice(0, 10)} n'est pas sur cette branche : contrôle fait depuis la base`; }
+  else { e64Von = s.aus.trim(); e64Text = ` · seuls les commits après ${e64Von.slice(0, 10)} sont lus (E64, 14.11 11:30Z)`; }
+}
+const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${e64Von}..${kopf}`]).split("\u0000\n").filter(Boolean);
 const VERBOTEN_IM_COMMIT = [
   { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
   { nom: "ligne « Claude-Session »", re: /claude-session/i },
@@ -341,7 +361,7 @@ for (const b of botschaften) {
   }
 }
 sagen(9, "messages de commit : ni attribution, ni nom de modèle", schlechteCommits.length ? REFUS : PASSE,
-  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") : `${botschaften.length} message(s) de commit, rien d'interdit`);
+  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") + e64Text : `${botschaften.length} message(s) de commit, rien d'interdit${e64Text}`);
 
 // ---------------------------------------------------------------------------
 // ⑩ rien hors du train (E59) : une migration ou l'item doivent être AU REGISTRE.
