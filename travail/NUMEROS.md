@@ -233,3 +233,4 @@
 | — | A.mig | 12:53Z : FZ-03 (m5/t41-sql-1114 22a41b2c2f) SANS NUMÉRO = DOUBLON de A8 20261113433210 (même update de rechte_katalog, un retour à la ligne près) ; 433296 non attribué |
 | 20261113433735 | A.mig (couloir SQL) | TRAIN 42 · A22 bis : wkarte_sicht rend « <tag>_<maId> » à cette personne, sous ma:homonym_kein_namensrueckfall ; JUSTE APRÈS 433730 ; OUI M4 13:10Z ; 13:30Z |
 | 20261113432590 | A.mig (couloir SQL) | OUBLI DU 38 RÉINTÉGRÉ AU TRAIN 40 (décision M4 13:08Z), sous son numéro, POSE HORS ORDRE DÉCLARÉE (règle l.133) ; t03 v2, source m1/ba-18-t03-v2-1113 @5beb0fe3f2, md5 7834f9f3 ; 13:30Z |
+| 20261113433800 | A.mig (couloir SQL) | TRAIN 42 · KS-02 (S6) : storniert → vivante jugée comme un ajout ; remplace la fonction de 432930 (trg_12 inchangé), sous kraftstoff:rueckzahlung_nur_genehmigt ; source travail/M2.chef-serveur-2/KS-02-S6.sql md5 459e2735 ; après 433790 (dernier du 42), unique ; décision M4 14:52Z ; 14:56Z |
