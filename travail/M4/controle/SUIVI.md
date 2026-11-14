@@ -842,3 +842,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 15:46Z — liste ferme 40 vérifiée (8197 lignes, md5 6f7b4a32…) → M4 pour M3. .tabbar → TROUS (M4). Buchung déjà OK 14:05Z → VERLAUF.
 
 ## 15:54Z — passe : P49 v4 quatre yeux COMPLETS (a2-droits + paiea39-r). Contrôle t42-sql 89d92b94da vs 42 e893d97ec2 : 20 migrations nettes, DELETE/DROP/TRUNC 0, NUMEROS ok, 0 trailer → FEU SQL 42 PROPOSÉ à M4 avec 5 conditions (E4 client fbe11b76e0+063ff0d2e8 avec 433680, conflit à résoudre ; ordre ORDRE-SQL ; ETAT recomposé t12 vert ; c-eventlog 109 ; rejeux). m3/* inchangées. Prochaine passe 16:06Z.
+
+## Passe 16:08Z → 16:22Z (CTRL)
+- Recascade ASM contrôlée : 41 @ef7531a740 (501f877d28 ancêtre, 2f7b0a55c2 présent), 42 @62841b3bc4 (41 ancêtre). ba04-8 BLOQUANT acté.
+- Feu ASM-41-42 : aea85968c1 + 31335f791b (P87, feuille absente du 41) + ligne main.jsx l.59 (= l.59 du 41) ; 78e30be9c6 (IIFE, 7 fichiers +7 −7) ; 1ea1c62c92 + 39f9877ca6 (DIAG B/C, +3/−3). E64 0, 0 migration. Puis cascade 42, puis SQL 42 (OUI M4, m4/t42-sql-v2-1114 @89d92b94da, 5 conditions).
+- MaHeute « Diese Woche » : DÉCIDÉ M4, voulu (P05 ba-01-ma, correction sans clé).
+- nav37 : « aucune vue » corrigé et accepté ; ba04-8 semé par le geste demandé (cible 16:32Z).
+- COUVERTURE passe 1 (@449aeaf3b) : 3 orphelines strictes (T42 l.16 A9, l.21 A18, l.75 P107) + 2 sans trace (T42 l.110 VW-15, l.111 VW-16) en plus des 8 de M3. Limite : ID courts P2 non reconnus (88 lignes), à vérifier par patch-id.
+- m3/* : t40-plan-b 1761c31333→7919dc77d6, t41/t42-plan-b 16a6a4fced→8896d856a1 (mouvement M3 dans son couloir, pas une fenêtre M4). Refus : aucun planifié (3-P64 cite anteilig comme contrôle à 0).
