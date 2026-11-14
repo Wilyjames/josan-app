@@ -1,0 +1,8 @@
+ALLUMAGE n°7 (schaden 390) — ligne prête, vérifiée sur e0744362ca
+fichier : src/modules/ma-profil/profilStil.js (pas un fichier jeton)
+ligne : 139
+ANCIENNE (exacte) :
+  .maapp .mx-prof-page .mx-prof-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+NOUVELLE :
+  .maapp .mx-prof-page .mx-prof-add:not([data-anker="fuhrpark-schaden-blatt"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+PREUVE : captures locales 390 clair+sombre, AUS/EIN : travail/M2.nav37/s38-38/a7/ — formulaire en 1 colonne, titre « Unfall » entier.
