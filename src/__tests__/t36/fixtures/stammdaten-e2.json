@@ -1,15 +1,15 @@
 {
  "master-voll": {
-  "laenge": 416418,
-  "sha": "ff978fc7990d665757deaddfae6ca1f0868030a6c2bf3446dbee662712a7b849"
+  "laenge": 417092,
+  "sha": "1688575f2df0bcf2ddb3c529aaa1110603a7cf7778379a5460931b38f6c25cc7"
  },
  "master-leer": {
-  "laenge": 397887,
-  "sha": "8195958e5eb3296579ace6b2cfacb4e1feccf5a923f366bb43018b778bce9ef6"
+  "laenge": 398561,
+  "sha": "df1b30e267147d554f1d39c56fc13dc1664ee4ec38eda9bc13aaa84ba89521be"
  },
  "master-demo": {
-  "laenge": 416518,
-  "sha": "be7aed64309da90ce7678afa1ac342648a7722a582bf01d2402800171c998d1b"
+  "laenge": 417192,
+  "sha": "fdef6a47e8eb146534789a005218347364a019c0b007f7eada2bcc54c81028cd"
  },
  "qm-voll": {
   "laenge": 54198,
@@ -28,7 +28,7 @@
   "sha": "9dfb4eeacebe24c8942a84e8473c18c4f998b50d18f41d781d11ecdfae9cdaa6"
  },
  "master-ziel": {
-  "laenge": 416737,
-  "sha": "1fc802c177c6c05f6be248821fca3f71aead2c89a98f22736a916dab6d271d3c"
+  "laenge": 417411,
+  "sha": "22d0b9e9895f4956321a7a68dcce4e81aac608340dadad74db95a7df0d6c01a7"
  }
 }
