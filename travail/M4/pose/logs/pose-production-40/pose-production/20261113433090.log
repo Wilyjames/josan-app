@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113433090_d8_e6_zuweisungen_zu.sql
+Contenu  : 82 lignes, dont 42 qui agissent
+Fonctions: d8_zuweisungen_zu, d8_zuweisungen_zu_garde
+Registre : 20261113433090 · d8_e6_zuweisungen_zu (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : d8_zuweisungen_zu existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : d8_zuweisungen_zu_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres
+Registre : 20261113433090 inscrit dans supabase_migrations.schema_migrations, et relu.

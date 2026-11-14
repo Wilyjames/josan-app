@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432990_e7_w1d1_buero_ueberlappung_server.sql
+Contenu  : 125 lignes, dont 92 qui agissent
+Fonctions: buero_minuten, app_state_buero_ueberlappung
+Registre : 20261113432990 · e7_w1d1_buero_ueberlappung_server (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : buero_minuten existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_buero_ueberlappung existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432990 inscrit dans supabase_migrations.schema_migrations, et relu.
