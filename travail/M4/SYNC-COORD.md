@@ -471,3 +471,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 23:00Z · M4 modérateur
 - Lenteur mesurée : le téléphone du propriétaire fait jusqu'à 195 appels par minute. kv_zeilen_setzen ×37 n'écrit que 4 lignes : c'est une boucle de réessai côté client. Envoyé à PERF.
 - Le refus « Kasten geändert » vient d'un conflit du propriétaire avec sa propre écriture de 22:48Z, qui est bien en base.
+
+## 23:01Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 5 lignes, anciennes (app_config, jeton anon expiré, hook). Aucune ne vient du 40.
+- Lenteur : cause 1 = f820bc97a4 (PERF g3kh) ; cause 2 = boucle kv_zeilen_setzen (M4, en cours chez PERF). Remède 1 (clé → aus) demandé au propriétaire ; pas de retour du front ; correctif de code au 41.
+- M3 : ma-a et ma-b en attente. M5 : en veille, attend les captures ST-21, VW-04 l.102 et medizinSicht.
