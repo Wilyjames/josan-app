@@ -1180,3 +1180,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Verrou TRAIN 40 GARDÉ jusqu'à la prod 40 (témoin valable 30 min → refaire deploy:staging si FEU prod après 22:40Z, prévu par M6).
 - M4 5f3u : APRES-43.txt (une ligne par entrée de TROUS.md) → compté dans chaque passe COUVERTURE, contrôle section par section.
 - ST-21 : OUI M4 22:09Z, au 42, captures nav37 avant pose.
+
+## 2026-11-14T22:19:59Z — passe 22:19Z (M6.CTRL)
+- err24 staging 40 +2 = 0 (M6, err24-staging-plus2.txt). +15 à 22:25Z. Verrou TRAIN 40 gardé.
+- VW-03 (41) : m5/t41-vw03-04-1114@231b201e5b, base gel 39, 4 cerises, E64 0, 0 assertion retirée ; T41/VW-03.txt : App.jsx l.3826 et ronde6 l.190 IDENTIQUES au 41 @a7d49295c2 → CONFORME.
+- VW-04 (41) : T41/VW-04.txt l.21835 et l.21898 IDENTIQUES ; l.102 DIFFÉRENTE : le candidat 41 porte en plus en fin de ligne « import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js"; » → NON CONFORME, à refaire sur le 41 (garder cet import).
+- VW-05 part 3 (41) : m5/t41-vw05-1114@999b94d097, E64 0 ; 3 assertions = épingles de compte de lignes de verwaltung/repository.js 3947→4122 (base gel 39) → à remesurer à la pose sur l'arbre fusionné (compte, pas borne).
+- APRES-43.txt : 22 lignes = 22 sections de TROUS.md, chacune a sa ligne (grep par clé).
