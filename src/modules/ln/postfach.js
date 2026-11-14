@@ -49,7 +49,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
-import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
+import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js"; import { klassischPlanWoche, ohneZuordnungGemessen } from "./kompassWoche.js"; // P3 P77 (T41)
 import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -763,7 +763,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
   }
 
   const kl = ausKlassisch(klassisch, { kaesten, tafel: weeks ? lnTafelStaende(weeks, klassisch, { dokumente }) : null });
-  for (const e of kl.eintraege) dossiers.push(dossierAusKlassisch(e));
+  for (const e of kl.eintraege) dossiers.push(klassischPlanWoche(dossierAusKlassisch(e), e, kaesten, weeks));   // P3 P77 : la semaine du dépôt a-t-elle été lue ? (marque seule ; lue sous ln:kompass_nur_gelesen)
 
   for (const d of dossiers) {
     d.lageTeile = lageTeile(d);
@@ -1395,7 +1395,7 @@ export function postfachQuellen(lesung, deckungsStand = null) {
   const hatKlassische = D.some((d) => d.herkunft === HERKUNFT_KLASSISCH);
   return {
     lnScanOhneZuordnung: planGelesen || !hatKlassische
-      ? D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz)
+      ? D.filter((d) => (!d.baustelleKey || !d.zeitraumBestaetigt) && ohneZuordnungGemessen(d)).map(kurz)   // P3 P77 : AUS = file d'hier
       : null,
     lnFreigabeOhneEmpfaenger: D.filter((d) => d.aktion.code === AKTION.EMPFAENGER_WAEHLEN).map(kurz),
     lnUnterschriftFehlt: D.filter((d) => d.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN).map(kurz),
