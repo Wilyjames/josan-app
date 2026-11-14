@@ -5,7 +5,7 @@ Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans c
 Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
 
 ## Avancement
-- 06:00Z : 144 / 144 messages prioritaires lus et tranchés ; RENDU/INFO (446) en cours.
+- 05:30Z : 144 / 144 messages prioritaires lus et tranchés ; RENDU/INFO (446) en cours.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
