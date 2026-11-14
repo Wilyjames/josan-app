@@ -131,8 +131,8 @@
        [
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          "X"
         ],
         [
@@ -175,8 +175,8 @@
        [
         [
          "150 SA",
-         "Fabian Nack",
-         "Fabian Nack",
+         "<graine>",
+         "<graine>",
          ""
         ],
         [
@@ -225,8 +225,8 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          "X"
         ],
         [
@@ -275,8 +275,8 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          ""
         ],
         [
@@ -325,8 +325,8 @@
         ],
         [
          "150 SA",
-         "Fabian Nack",
-         "Fabian Nack",
+         "<graine>",
+         "<graine>",
          ""
         ],
         [
@@ -549,8 +549,8 @@
         ],
         [
          "325 BÜP",
-         "Bertil Bornemann",
-         "Bertil Bornemann",
+         "<graine>",
+         "<graine>",
          "X"
         ],
         [
@@ -810,7 +810,7 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
          "",
          null,
          "dorian-hellmann",
@@ -902,7 +902,7 @@
         ],
         [
          "150 SA",
-         "Fabian Nack",
+         "<graine>",
          "",
          null,
          "fabian-nack",
@@ -994,7 +994,7 @@
         ],
         [
          "325 BÜP",
-         "Bertil Bornemann",
+         "<graine>",
          "",
          null,
          "bertil-bornemann",
@@ -1730,7 +1730,7 @@
    "lang": {
     "bi": 2,
     "gefunden": true,
-    "gemeldet": "«compte MA de la graine» Hellmann",
+    "gemeldet": "«compte MA de la graine» <graine>",
     "abgerechnet": ""
    },
    "el": {
@@ -1763,7 +1763,7 @@
   },
   "kandidaten": [
    {
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "funktion": "100 SI"
    },
    {
@@ -1771,7 +1771,7 @@
     "funktion": "300 SAS"
    },
    {
-    "name": "Fabian Nack",
+    "name": "<graine>",
     "funktion": "150 SA"
    },
    {
@@ -1779,7 +1779,7 @@
     "funktion": "100 SI"
    },
    {
-    "name": "Bertil Bornemann",
+    "name": "<graine>",
     "funktion": "325 BÜP"
    }
   ],
@@ -1788,8 +1788,8 @@
    "planNavigiert": true,
    "view": "plan",
    "wochenboard": 5,
-   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP Bertil Bornemann 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
-   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP Bertil Bornemann 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
+   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP <graine> 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
+   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP <graine> 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
    "kasten": {
     "titel": "Banc ArbZG Kurz EL",
     "weg": "wochenplan.zeile",
@@ -1889,20 +1889,20 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "«compte MA de la graine» Hellmann",
+     "name": "«compte MA de la graine» <graine>",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
      "refus": "",
      "refusA11y": null,
-     "wertNach": "«compte MA de la graine» Hellmann",
+     "wertNach": "«compte MA de la graine» <graine>",
      "toastsFrueh": [],
      "toastsAlle": [
       {
        "ms": 480,
        "typ": "err",
-       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)"
+       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)"
       },
       {
        "ms": 2712,
@@ -1922,20 +1922,20 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
     "refus": "",
     "refusA11y": null,
-    "wertNach": "«compte MA de la graine» Hellmann",
+    "wertNach": "«compte MA de la graine» <graine>",
     "toastsFrueh": [],
     "toastsAlle": [
      {
       "ms": 480,
       "typ": "err",
-      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)"
+      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)"
      },
      {
       "ms": 2712,
@@ -2030,7 +2030,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)",
     "klassen": "toast err",
     "links": 10,
     "rechts": 380,
@@ -2174,20 +2174,20 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "«compte MA de la graine» Hellmann",
+     "name": "«compte MA de la graine» <graine>",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
      "refus": "",
      "refusA11y": null,
-     "wertNach": "«compte MA de la graine» Hellmann",
+     "wertNach": "«compte MA de la graine» <graine>",
      "toastsFrueh": [],
      "toastsAlle": [
       {
        "ms": 466,
        "typ": "err",
-       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)"
+       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)"
       },
       {
        "ms": 3249,
@@ -2207,20 +2207,20 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
     "refus": "",
     "refusA11y": null,
-    "wertNach": "«compte MA de la graine» Hellmann",
+    "wertNach": "«compte MA de la graine» <graine>",
     "toastsFrueh": [],
     "toastsAlle": [
      {
       "ms": 466,
       "typ": "err",
-      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)"
+      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)"
      },
      {
       "ms": 3249,
@@ -2315,7 +2315,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)",
     "klassen": "toast err",
     "links": 10,
     "rechts": 380,
@@ -2553,8 +2553,8 @@
        [
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          "X"
         ],
         [
@@ -2597,8 +2597,8 @@
        [
         [
          "150 SA",
-         "Fabian Nack",
-         "Fabian Nack",
+         "<graine>",
+         "<graine>",
          ""
         ],
         [
@@ -2647,8 +2647,8 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          "X"
         ],
         [
@@ -2697,8 +2697,8 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
+         "«compte MA de la graine» <graine>",
          ""
         ],
         [
@@ -2747,8 +2747,8 @@
         ],
         [
          "150 SA",
-         "Fabian Nack",
-         "Fabian Nack",
+         "<graine>",
+         "<graine>",
          ""
         ],
         [
@@ -2971,8 +2971,8 @@
         ],
         [
          "325 BÜP",
-         "Bertil Bornemann",
-         "Bertil Bornemann",
+         "<graine>",
+         "<graine>",
          "X"
         ],
         [
@@ -3232,7 +3232,7 @@
         ],
         [
          "100 SI",
-         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» <graine>",
          "",
          null,
          "dorian-hellmann",
@@ -3324,7 +3324,7 @@
         ],
         [
          "150 SA",
-         "Fabian Nack",
+         "<graine>",
          "",
          null,
          "fabian-nack",
@@ -3416,7 +3416,7 @@
         ],
         [
          "325 BÜP",
-         "Bertil Bornemann",
+         "<graine>",
          "",
          null,
          "bertil-bornemann",
@@ -4152,7 +4152,7 @@
    "lang": {
     "bi": 2,
     "gefunden": true,
-    "gemeldet": "«compte MA de la graine» Hellmann",
+    "gemeldet": "«compte MA de la graine» <graine>",
     "abgerechnet": ""
    },
    "el": {
@@ -4185,7 +4185,7 @@
   },
   "kandidaten": [
    {
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "funktion": "100 SI"
    },
    {
@@ -4193,7 +4193,7 @@
     "funktion": "300 SAS"
    },
    {
-    "name": "Fabian Nack",
+    "name": "<graine>",
     "funktion": "150 SA"
    },
    {
@@ -4201,7 +4201,7 @@
     "funktion": "100 SI"
    },
    {
-    "name": "Bertil Bornemann",
+    "name": "<graine>",
     "funktion": "325 BÜP"
    }
   ],
@@ -4210,8 +4210,8 @@
    "planNavigiert": true,
    "view": "plan",
    "wochenboard": 5,
-   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP Bertil Bornemann 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
-   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP Bertil Bornemann 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
+   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP <graine> 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
+   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP <graine> 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
    "kasten": {
     "titel": "Banc ArbZG Kurz EL",
     "weg": "wochenplan.zeile",
@@ -4311,12 +4311,12 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "«compte MA de la graine» Hellmann",
+     "name": "«compte MA de la graine» <graine>",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
-     "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)",
+     "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)",
      "refusA11y": {
       "role": "status",
       "ariaLive": null,
@@ -4327,7 +4327,7 @@
       "sicht": 390,
       "ueberlauf": false
      },
-     "wertNach": "«compte MA de la graine» Hellmann",
+     "wertNach": "«compte MA de la graine» <graine>",
      "toastsFrueh": [],
      "toastsAlle": [],
      "server": {
@@ -4342,12 +4342,12 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
-    "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)",
+    "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)",
     "refusA11y": {
      "role": "status",
      "ariaLive": null,
@@ -4358,7 +4358,7 @@
      "sicht": 390,
      "ueberlauf": false
     },
-    "wertNach": "«compte MA de la graine» Hellmann",
+    "wertNach": "«compte MA de la graine» <graine>",
     "toastsFrueh": [],
     "toastsAlle": [],
     "server": {
@@ -4447,7 +4447,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» <graine> (Tag 6: tag_plafond)",
     "klassen": "nwahl-refus",
     "links": 205,
     "rechts": 365,
@@ -4592,7 +4592,7 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "«compte MA de la graine» Hellmann",
+     "name": "«compte MA de la graine» <graine>",
      "feld": true,
      "vorher": "",
      "disabled": false,
@@ -4614,7 +4614,7 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "«compte MA de la graine» Hellmann",
+    "name": "«compte MA de la graine» <graine>",
     "feld": true,
     "vorher": "",
     "disabled": false,
