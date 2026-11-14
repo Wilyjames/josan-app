@@ -46,3 +46,20 @@ DÉCIDÉ M4 : (1) Le lecteur GF-02 de state:gfleitlinien → M5 C6b (C-QM). (2) 
 - ASM-40, ASM-41-42 → en attendant la porte : faire la même liste à la main sur chaque RENDU (couloir, base, build, bancs, clé AUS, grep des refus).
 - a2-droits, A.mig → relecture tierce (§ 4) de tout RENDU sur les droits, src/lib, SQL, backup.js ou auth.
 - Toutes les fenêtres → contrôle des doublons (§ 2) avant chaque item.
+
+## 11:20Z
+FINI : modèles M5 tous OK (15/15), M3 10/10, M4 OK. M5 a réveillé 5 fenêtres arrêtées depuis 05:50Z (B, C, notiz, R2, SQL). Prod : 0 erreur. M3 : 16 RENDUS + P17, P19, P20, P26, P27, P36, P38 (train 41).
+DÉCIDÉ M4 :
+- GF-25 → tout chez M5 C1b, clé antraege:gespraech_teamleiter AUS. Si un fichier d'une fenêtre M3 doit changer, C1b envoie les lignes par M5 → M4 → M3 (un seul écrivain par fichier).
+- JETONS : il n'y en a plus. KS-09 (App.jsx, 40) → lignes/T40/KS-09.txt ; UK-01 (backup.js) → lignes/T4x/UK-01.txt, au train du programme. Ordre du 40 : PN-14 → FZ-06 → KS-09.
+- src/lib : une fenêtre peut écrire un fichier de src/lib SANS attendre, si PORTEURS-40-43.md ne montre aucun autre écrivain de ce fichier aux trains 40–42 ; relecture tierce par a2-droits à la fusion. (Débloque M3.rech ZF-m3 lib/lnw.js ; accepte src/lib/sperrLesung.js de P27.)
+- ZF-m4 (P17) : la migration 20261107157500 est INTERDITE (règle dure, jamais posée). La part ZF-m4 n'est pas faite. CTRL l'inscrit dans SUIVI avec cette raison.
+- P17 : clé zeit:zf_mineurs confirmée. P26 : nom 20261113433305_p26_kvs_azkeinstellungen.sql, A.mig le confirme.
+- B5 (P36) : le SQL de travail/M3.paiea39/b5-sql/ → A.mig, numéro 4333xx au 41.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- ASM-40 ← M3 T40 : plan-b P23 et P25, ma-a P29 (m3/t40-ma-a-1114 @31e8c4f9f2), plan-a P21 (m3/t40-plan-a-1114 @5432f49156, + lignes App.jsx), ma-b P33 + R8 (m3/t40-ma-b-1114 @e1f10b2eec, + lignes). PROCHAINE ÉTAPE : fusionner après la porte (ZERO-ERREUR § 3).
+- ASM-41-42 ← M3 T41 : app37 = m3/t41-lm2-1114 @8247149324 (P25 + P26). ⚠ NE JAMAIS fusionner m3/t41-lm-1114 : abandonné, il contient des commits avec Co-Authored-By, Claude-Session et un identifiant de modèle (règle dure). Les autres : lu m3/t41-lu-1114 @abae76226a (P38, P40), rech m3/t41-lz-1114 @40698cbeec (P17, P19, P20), lohnein m3/t41-LE-a-1114 @3c229b7ed4 (P27 ; tête @61974addf4 avec P28 partiel → attendre le RENDU de P28), paiea39 m3/t41-le-b-1114 @a8dc8863cc (P36, + ligne backup.js lignes/T41/P1-P36.txt), lnp3 m3/t41-ln-a-1114 @61cec7eed9 (P77), plan-a m3/t41-plan-a-1114 @fd8530cb8c (P42), ma-a P58 @6f89525a68, ma-b P63 @bfd5ef24db et R4 @7cdb6bb6ec.
+- A.mig ← SQL de B5 (4333xx, 41) ; nom exact 433305 pour P26 ; refaire E7 au 40 (E59) ; acte de registre c-eventlog (E60) ; t12-etat-cible.
+- VERLAUF ← 2 libellés Verlauf de B5 (AKTIONEN-DEMANDES.md), au 41.
+- nav37 ← bancs navigateur de P27 (gate-sweep, lauf4/kontrollen, lauf4/m4-avis-les-six, umzug/d9-pglite) et 3 de B5 (gkti).
+- CTRL ← leser-anker (StatistikBereich.jsx:1376) et befunde-01 ③ sont rouges sur la BASE : rouges en prod ou neufs ? Si neufs, ils portent le gel, va à M5 B.
