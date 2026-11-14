@@ -200,3 +200,27 @@ Les 18 bancs qui citent `matverfolgung` : 18/18, 291 cas verts avec la ligne.
 MT-01 ✓ · MT-02 ✓ (banc seul) · MT-03 ✓ · MT-05 ✓ · MT-06 ✓ (rien à coder) · MT-07 (rien, déjà en
 prod) · MT-08 ✓ · MT-09 ✓ (ligne déposée). RESTE : MT-04 (ba-05-suite, taille G).
 42 : G4 ✓ (m5/t42-material-1114 @8e8c52daa3). Reste Mietmaterial Kaution + fin de Baustelle.
+
+## MT-04 — fini (15:17Z), m5/t41-material-1114 @d7cebc74ce puis @7b1b5e59bb
+AUCUN jeton : le wagon ba-05-suite ne touche pas App.jsx (le plan annonçait « App.jsx l.15776 »).
+Mesure de départ : les 8 bancs du wagon étaient 19 rouges sur 30 ; ils sont 30/30.
+Groupe 1/2 (sans clé) : material-6 verbrauch30Je · material-7 Team = même Baustelle + écran
+« Für Baustelle » · A2 verbrauchOhneAusgabe · RETEST l.218 echtzeitHistorie · material-13 (mois clos
+avant la boîte) · material-9 (anti-double-scan au niveau du module).
+Groupe 2/2 (deux clés AUS) : `material_inventarfeld_recht` (inventarFeld écrivait sans aucun droit —
+un droit qu'on retire, donc interrupteur) et `material_teilannahme_fehlt` (le reliquat déclaré
+manquant rentre GESPERRT au lieu d'EINSATZBEREIT). Plus, sans clé : le motif du MA lu des deux côtés,
+et la phrase « Grund … Pflicht » ramenée à son autorité unique (maWorte.js).
+DEUX RETOUCHES SUR LE WAGON, à retenir : il réimporte `schalterAn` que le gel importe déjà l.37
+(le doublon empêche le module de se charger) ; et au conflit de fin de fichier il faut garder LES
+DEUX blocs (gel H-MAT-VERLUST d'abord, wagon ensuite) sans perdre l'accolade de materialFassungWeiter.
+PAS PRIS : src/lib/echtzeitKarte.js (régénérée, et c'est du Fahrgemeinschaft) ; le branchement de
+`freigeworden` dans App.jsx, que le wagon laisse lui-même à un autre lot (« FAUTE à A ») ;
+fahrgemeinschaft et fuhrpark, hors C7.
+Bancs : material 181 fichiers / 1964 verts ; 69 voisins, 1222/1223 — le seul rouge
+(lauf4/sceaux-morts-aucun-de-plus) est déjà rouge sur la base nue du gel.
+
+## COULOIR C7, TRAIN 41 : COMPLET (15:17Z)
+MT-01 ✓ · MT-02 ✓ · MT-03 ✓ · MT-04 ✓ · MT-05 ✓ · MT-06 ✓ (rien à coder) · MT-07 (rien, déjà en prod)
+· MT-08 ✓ · MT-09 ✓ (ligne déposée). Branche m5/t41-material-1114 @7b1b5e59bb.
+TRAIN 42 : G4 ✓ (m5/t42-material-1114 @8e8c52daa3). Reste : Mietmaterial Kaution + fin de Baustelle.
