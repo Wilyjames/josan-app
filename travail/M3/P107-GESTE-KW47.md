@@ -16,9 +16,10 @@ rien à coder : le code qui lit ce marqueur est déjà livré et son interrupteu
   (ordre "fais-le") | 42 (geste) | — | `lohn:ohne_pause_schicht` (déjà AN) »
 - TRAIN-42 **l.75** : « P3 P107 | KW47 : marquer "P0" les 2 Main KORIDOR (ordre "fais-le") | 42 »
 Même semaine, même chantier, même marque, même train. PLAN-1 l.75 et PLAN-3 l.132 décrivent la même
-chose, et PLAN-DE-TRAVAIL l.455 la redit une troisième fois. **Un geste = un exécutant** : il faut
-fermer l'une des deux lignes en renvoyant à l'autre. La ligne de PLAN-1 est la plus complète (elle
-nomme la clé) ; je propose de garder P1 P51 et de clore P3 P107 en « = P1 P51 ». Décision M4/CTRL.
+chose, et PLAN-DE-TRAVAIL l.455 la redit une troisième fois. **Un geste = un exécutant.**
+**DÉCIDÉ M3 (14.11 16:41Z) : P3 P107 est CLOS en « = P1 P51 », et CE FICHIER reste la référence du
+geste pour M4.** C'est donc la ligne P1 P51 (TRAIN-42 l.5) qui porte le geste au registre ; tout ce qui
+suit — le sens de « P0 », l'origine de la liste KORIDOR, le geste et son retour — vaut pour elle.
 
 ## 3. CE QUE « P0 » VEUT DIRE (mesuré dans le code, pas deviné)
 Ce n'est **ni une priorité, ni un statut, ni un champ à part** : c'est un **marqueur de texte écrit à la
@@ -97,7 +98,7 @@ du hotfix et dans `gate-sweep.json` (où « P0 » est un code de porte sans rapp
 - Je n'ai **pas** ouvert l'app du staging ni de la prod, et je n'ai pas lu la prod.
 
 ## 9. CE QUI RESTE
-1. Clore le doublon P3 P107 / P1 P51 (une seule ligne porte le geste).
+1. ~~Clore le doublon P3 P107 / P1 P51~~ — FAIT : P107 clos, P1 P51 porte, ce fichier est la référence (M3, 16:41Z).
 2. Vérifier en lecture seule que `lohn:ohne_pause_schicht` vaut bien `an` en prod.
 3. Faire le geste dans l'app avec un profil Einsatzleitung, Geschäftsführung ou Admin.
 4. Contrôler les trois points du § 6, en particulier « aucun autre poste ne change ».
