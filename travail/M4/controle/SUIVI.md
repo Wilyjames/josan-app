@@ -1032,3 +1032,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - À M4 : F8 (A)+(B) recommandé ; P31 NAVIGATEUR-40 ; noms de graine nav37b.
 - SOCLE : relectures P48 c69231f4d5 et banc B14 @68a748a8e6 ; VW-04 non poussé par a2-droits (relancé).
 - 17:47Z : 42 @bacd679eb1 (H10 posé) ROUGE kit-lecture-seule ⑤ (service_role dans README). PERF : commit de suite. ASM attend. VERLAUF attend la tête verte. nav37 : tout poussé (t42-auth @86092c80b7). A11Y : tout poussé (8 branches = origin). M4 17:46Z : I0 → TROUS (I0-94-GESTES), pas au registre.
+- 17:54Z : RAPPELS ⑥ @619a22dccf contrôlé (1 assertion remplacée par 2, déclarée) → DIAG relit e4b7+619a. m-R1 : déjà fait en SQL (150200 l.329-345) ; GO banc seul p100-m-r1. GO décors lauf500 familie12/20 (rouges sur base 41). Pour M4 à 17:56Z : QUESTIONS-COORDINATION-16-10:423 (trou du banc, GfReiter.jsx:22 de M5) ; ligne d'audit AUDIT-notifications.md:254 fausse depuis le 06.11 ; ASM-41-42 : 4 branches locales jetables non poussées (garde-fou) ; a2-droits : 2 commits catalogue locaux en attente de décision.
+- HORS-LIGNE : tout poussé, outil bus @fd64e3eed4. ASM ferme @3411a75f8.
