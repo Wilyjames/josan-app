@@ -1418,15 +1418,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "d8:ohne_zuweisungen",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": null,
-   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "lohn:urlaub_kuerzung_entscheidung",
    "prod": null,
    "staging": null,
@@ -1454,6 +1445,123 @@
    "fiche": "docs/schalter/lohn-einstellungen.md",
    "migration": "SQL P49 chez A.mig (numéro à venir) : droit lohn.einstellungen_pflegen + garde state:lohneinstellungen",
    "item": "P1 P49 (T42)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abschluss_journal_nur_anfuegen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-abschluss-journal-nur-anfuegen.md",
+   "migration": "20261111429943_abschluss_journal_nur_anfuegen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:meine_dokumente",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-meine-dokumente.md",
+   "migration": "20261113433050_e7_k3_meine_dokumente.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:austritt_satz_maske",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/verlauf-austritt-satz-maske.md",
+   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql",
+   "valeur_ein": "an"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:ohne_zuweisungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-ohne-zuweisungen.md",
+   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:zuweisungen_zu",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-zuweisungen-zu.md",
+   "migration": "20261113433090_d8_e6_zuweisungen_zu.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:buero_zeilen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-buero-zeilen.md",
+   "migration": "20261113433100_d8_buero_tag_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:arbzg_zeilen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-arbzg-zeilen.md",
+   "migration": "20261113433110_d8_arbzg_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:schutz_kontoart",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-schutz-kontoart.md",
+   "migration": "20261113433010_e7_k1_ma_schutz_kontoart.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:note_korrigieren_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-note-korrigieren-server.md",
+   "migration": "20261113432980_e7_k27_6b_note_korrigieren_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "konto.eine_fiche_ein_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/konto-eine-fiche-ein-konto.md",
+   "migration": "20261113433220_g38_eine_fiche_ein_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kv.spiegel_fehler_alarm",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": null,
+   "migration": "20261113433230_g42_kv_spiegel_fehler_alarm.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "statistik:lohnkosten_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/statistik-lohnkosten-server.md",
+   "migration": "20261113433299_t41_st12_lohnkosten_je_baustelle.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "waechter:glocke_nur_mit_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/waechter-glocke-nur-mit-recht.md",
+   "migration": "20261113433298_t41_uk09_waechter_glocke_nur_mit_recht.sql"
   }
  ]
 }

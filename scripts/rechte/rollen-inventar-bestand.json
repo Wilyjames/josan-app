@@ -6,7 +6,7 @@
   "tor": 57,
   "admin_fest": 16,
   "empfaenger": 64,
-  "kein_recht": 25,
+  "kein_recht": 28,
   "standardliste": 32,
   "zuordnung": 22
  },
@@ -2497,6 +2497,43 @@
    "einordnung": "tor",
    "recht": "neu: komm.ma_dispo_faden_lesen (noch nicht in role_permissions ; Tor hinter Schalter AUS komm:tl_ohne_dispo_faden, das Sichtbarkeit nur VERRINGERT)",
    "notiz": "BA09-F2 (Wortlaut 203, entschieden durch M1 am 11.11.2026) : teamleiter, statistiker, projektmanager lesen den Dispo-Faden eines Mitarbeiters (state:msgs) nicht, nur wenn read_from[\"komm:tl_ohne_dispo_faden\"] EIN ist ; AUS = heutiges Verhalten, kein Recht entzogen. Fiche docs/schalter/komm-tl-ohne-dispo-faden.md. Schuld : vor EIN in ein Recht aus role_permissions überführen"
+  },
+  {
+   "sig": "sql:funktion:rechte_setzen#when 'administrator' then 'Administrator' when 'geschaeftsfuehrung' then 'Geschäftsführung'#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_setzen(p_aenderungen jsonb):64",
+   "rollen": [
+    "administrator",
+    "geschaeftsfuehrung"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "A14 20261113433270 : nom d'affichage du rôle dans le message d'erreur « Dieses Recht kann der Rolle „%“ nicht entzogen werden » — libellé d'affichage, pas une autorisation (décision M4 14.11 12:50Z)"
+  },
+  {
+   "sig": "sql:funktion:rechte_setzen#when 'teamleiter' then 'Teamleiter' when 'einsatzleiter' then 'Einsatzleitung'#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_setzen(p_aenderungen jsonb):65",
+   "rollen": [
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "A14 20261113433270 : nom d'affichage du rôle dans le message d'erreur « Dieses Recht kann der Rolle „%“ nicht entzogen werden » — libellé d'affichage, pas une autorisation (décision M4 14.11 12:50Z)"
+  },
+  {
+   "sig": "sql:funktion:rechte_setzen#when 'statistiker' then 'Statistiker' when 'kraftstoff' then 'Kraftstoff' when 'fuhrpark' then 'Fuhrpark'#1",
+   "art": "sql",
+   "ort": "sql:funktion:rechte_setzen(p_aenderungen jsonb):66",
+   "rollen": [
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "A14 20261113433270 : nom d'affichage du rôle dans le message d'erreur « Dieses Recht kann der Rolle „%“ nicht entzogen werden » — libellé d'affichage, pas une autorisation (décision M4 14.11 12:50Z)"
   }
  ],
  "nachtraege": [
@@ -2571,6 +2608,12 @@
    "basis": "a/train35-1112 @ b5e88274d0",
    "stellen": 2,
    "grund": "komm-propre (ba-09, 7f479eb0ec) : OHNE_MA_DIREKT — neue Liste eines Tors, das Sichtbarkeit nur VERRINGERT, hinter Schalter AUS komm:tl_ohne_dispo_faden ; kein bestehendes Recht entzogen solange AUS ; gleiche Einordnung wie TREFFPUNKT_SCHREIBER (tor 55 → 57)"
+  },
+  {
+   "am": "2026-11-14",
+   "basis": "m4/t41-sql-v2-1114 @ 378b7e67cc",
+   "stellen": 3,
+   "grund": "A14 (20261113433270) : rechte_setzen nomme le rôle dans son message de refus (CASE v_rolle → libellé) ; libellé d'affichage, pas une autorisation ; décision M4 12:50Z, relecture a2-droits (kein_recht 25 → 28)"
   }
  ]
 }

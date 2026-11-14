@@ -10,13 +10,13 @@
 | Après décision | — | « entschieden von … am … · Grund … » + « Zurücknehmen » (motif) tant que le mois est ouvert |
 | Portes d'écriture | refusent (« ausgeschaltet ») | droit exigé, mois clos refusé (client ET serveur), Verlauf `urlaubkuerzung_entschieden` / `…_zurueckgenommen` |
 
-## Serveur — migration 20261113433060 (relue par A.mig avant la pose)
+## Serveur — migration 20261113433310 (ex-433060, renumérotée au train 41 ; relue par A.mig avant la pose)
 Droit neuf `lohn.urlaubkuerzung_entscheiden` (standard lohn + master ; à la pose, il va au rôle lohn (le Lohnmanager) et à administrator SEULEMENT, décision M4 n3qj ; la Geschäftsführung ne l'a pas d'office, l'écran des droits peut le lui donner ; rien n'est retiré). La garde relit la ligne existante sur un upsert (v2, A.mig 1y07) ; la sonde des gardes est réalignée en fin de migration. Clé `state:urlaubkuerzung` : lue par ce droit (lesematrix) ; une garde la protège (droit, mois clos, 42501). Sonde AVANT la pose : `state:urlaubkuerzung` doit être absente en prod.
 
 ## ÉTAPE 2 — pas encore faite : la clé RESTE AUS jusque-là
 La réduction décidée n'entre PAS encore dans le Rest de la Verwaltung. Il faut un champ séparé `konto.kuerzungen` (proposition de M3.lnp3) : `urlaubRest` le soustrait sous cette même clé, l'onglet Urlaub l'affiche en une ligne datée, et la Rücknahme le marque comme repris sans le supprimer. Ce travail se fait avec lnp3, sur ses fichiers une fois le wagon 16 monté. **Ne pas allumer avant l'étape 2.**
 
-## Bascule (A seul, après l'étape 2 et la pose de 433060)
+## Bascule (A seul, après l'étape 2 et la pose de 433310)
 ```sql
 update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"lohn:urlaub_kuerzung_entscheidung":"an"}'::jsonb where key = 'read_from';
 update public.app_config set value = value - 'lohn:urlaub_kuerzung_entscheidung' where key = 'read_from';

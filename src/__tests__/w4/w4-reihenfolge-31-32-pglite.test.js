@@ -46,6 +46,13 @@ NACH_32.push("20261113432600");   // M2 permis TL/EL v4 (13.11, numéro A.mig) :
 NACH_32.push("20261113432750");   // WAISE A2' (M2.s-lib37, 13.11) : 431440 greffe app_state_lesbar AVANT l'ancre AUS-06 de 429500 (dans NACH_32) : elle la suit, comme en Production (ajout déclaré par M1.ba-24, 432350 en dépend)
 NACH_32.push("20261113432770");   // fileindex Dispo (M1.ba-24, 13.11) : 432350 greffe app_state_lesbar (corps de S1 180000 + AUS-06 429500 + WAISE 431440), app_state_schreibbar (corps de S1 180000) et app_state_ma_projektion (corps de 132600/KV-DROITS) : elle les suit, comme en Production
 NACH_32.push("20261113432530");   // torWache/MA (M2.s-maplan37, train 38) : 432530 greffe app_state_schreibbar (corps de S1 180000, dans NACH_32) — après, comme en Production
+NACH_32.push("20261113432990");   // E7 au 40 (A.mig 14.11 : 432980 passe au 41) : trg_19b sur app_state, posés après les sondes (dans NACH_32), comme en Production ; chacune réaligne dokumente_wache_probe (angleichen)
+NACH_32.push("20261113432360");   // 432360 (M2.a2-droits, 13.11) : redéfinit verlauf_details_maske et verlauf_direkt_verdeckt depuis 304000 / 304200 (dans NACH_32) : elle les suit, comme en Production
+NACH_32.push("20261113433300");   // P07 = D6 (ex-428600, A.mig 14.11) : greffe app_state_schreibbar (corps de S1 180000 + 432530, dans NACH_32) et app_state_ma_eigene_garde — après, comme en Production
+NACH_32.push("20261113432950");   // D5 (M1.ba-22, 13.11) : 432950 redéfinit mitarbeiter_umbenennen de 418520 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261113432980");   // A7 au 41 (E7, M1.a3-sql 13.11) : trg_19 sur app_state, posé après les sondes (dans NACH_32), comme en Production ; réaligne dokumente_wache_probe
+NACH_32.push("20261113433010");   // A5 au 41 (E7 K1, M1.a3-sql 13.11) : 433010 reprend app_state_ma_sitzung de 20261103120000 (dans NACH_32) : elle la suit, comme en Production
+NACH_32.push("20261113433270");   // A14 (A.mig, train 41) : greffe le message de rechte_setzen de 433010 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

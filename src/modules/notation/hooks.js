@@ -5,7 +5,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js"; export const RELECTURE_SCHALTER = "notation:relecture_attendue";   // P85 (T41) : sim5/korrektur-o5 derrière un Schalter (Standard AUS = comme hier)
 import { notationRepository } from "./repository.js";   // K4-NOTATION-BAU (30.10.2026, ROT 6531963988 B2) : der Leser fragt IMMER — der Server liefert die ganze Zeile oder die Dispo-Projektion
 
 // 05.09.2026 — décision n°20 de Proprietaire (« Pünktlichkeit : proposition puis
@@ -24,10 +24,10 @@ export function useNotation() {
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notation"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notation"] }); const relecture = () => queryClient.invalidateQueries({ queryKey: ["notation"] }).then(() => {}, (e) => { console.warn("[notation] Auffrischung", e); });   // SIM5 FAMILLE ABW-FUHRPARK-01 : la relecture est ATTENDUE, un refus ne fait pas échouer l'écriture passée
     const aktion = (fn) => async (...args) => {
       const r = await fn(...args);
-      refresh();
+      if ((() => { try { return schalterAn(RELECTURE_SCHALTER); } catch { return false; } })()) await relecture(); else refresh();   // P85 : EIN = l'écran se repeint au retour de l'action ; AUS = comme hier
       return r;
     };
     return {

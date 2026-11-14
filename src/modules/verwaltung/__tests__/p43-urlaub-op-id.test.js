@@ -11,7 +11,9 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
 import { luSchalterSetzen, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
-import { urlaubOpId } from "../urlaubOp.js";
+import { urlaubOpId, urlaubOpWahl, urlaubOpJeton } from "../urlaubOp.js";
+import { urlaubAnspruchAusFiche, URLAUB_SAISIE_FEST_SCHALTER } from "../urlaubSaisieFest.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 const MA = "p43-ma";
 const QUI = "Verwaltung";
@@ -158,5 +160,60 @@ describe("P1 P43 · AN", () => {
       await expect(verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: "{m01 à m15}", now: new Date("2026-11-26T08:00:00+01:00") })).rejects.toThrow("Mitarbeiterliste fehlt");
       await expect(verwaltungRepository.dokumentAblaufMelden({ now: new Date("2026-11-26T08:00:00+01:00") })).resolves.toBeTruthy();
     });
+  });
+});
+
+describe("P1 P43 v2 · AN — un jeton par envoi (4 yeux paie)", () => {
+  beforeEach(() => luSchalterSetzen(K, true));
+  afterEach(() => luSchalterSetzen(K, null));
+  const saisie = (genommen, von, opId) => ({ anspruch: 30, genommen, uebertrag: 0, jahr: 2026, basis: { anspruch: 30, genommen: von, uebertrag: 0 }, ...(opId ? { opId } : {}) });
+  it("le jeton prime sur le contenu ; deux jetons tirés diffèrent", () => {
+    expect(urlaubOpWahl("m", 2026, { genommen: 1 }, { genommen: 2, opId: "x" })).toBe("uk:m:t:x");
+    expect(urlaubOpWahl("m", 2026, { genommen: 1 }, { genommen: 2 })).toBe(urlaubOpId("m", 2026, { genommen: 1 }, { genommen: 2 }));
+    expect(urlaubOpJeton()).not.toBe(urlaubOpJeton());
+  });
+  it("la répétition VOULUE (10 → 12 → 10 → 12, un jeton par clic) s'applique à chaque fois", async () => {
+    await verwaltungRepository.urlaubSpeichern(MA, saisie(10, 0, "c1"), QUI);
+    await verwaltungRepository.urlaubSpeichern(MA, saisie(12, 10, "c2"), QUI);
+    await verwaltungRepository.urlaubSpeichern(MA, saisie(10, 12, "c3"), QUI);
+    const r = await verwaltungRepository.urlaubSpeichern(MA, saisie(12, 10, "c4"), QUI);
+    expect(r.schonGetan).toBeUndefined();
+    expect((await konto()).genommen).toBe(12);
+  });
+  it("le REJEU (même jeton, file hors ligne, en retard) ne s'applique pas, et le dit", async () => {
+    const A = saisie(12, 10, "c-a");
+    await verwaltungRepository.urlaubSpeichern(MA, saisie(10, 0, "c0"), QUI);
+    await verwaltungRepository.urlaubSpeichern(MA, { ...A }, QUI);
+    await verwaltungRepository.urlaubSpeichern(MA, saisie(11, 12, "c-b"), QUI);
+    const r = await verwaltungRepository.urlaubSpeichern(MA, { ...A }, QUI);
+    expect(r.schonGetan).toBe(true);
+    expect((await konto()).genommen).toBe(11);
+  });
+  it("repli sans jeton : la garde se dit (`schonGetan: true`), jamais un succès muet ; le jeton n'est pas écrit sur le compte", async () => {
+    const A = { anspruch: 32, genommen: 0, uebertrag: 0, jahr: 2026, basis: { anspruch: 30, genommen: 0, uebertrag: 0 } };
+    const B = { anspruch: 35, genommen: 0, uebertrag: 0, jahr: 2026, basis: { anspruch: 32, genommen: 0, uebertrag: 0 } };
+    await verwaltungRepository.urlaubSpeichern(MA, { ...A }, QUI);
+    await verwaltungRepository.urlaubSpeichern(MA, { ...B, opId: "c-x" }, QUI);
+    expect((await verwaltungRepository.urlaubSpeichern(MA, { ...A }, QUI)).schonGetan).toBe(true);
+    expect((await konto()).opId).toBeUndefined();
+  });
+  it("l'écran tire un jeton par clic sous la clé et montre « Bereits gebucht »", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
+    expect(src).toContain("...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {})");
+    expect(src).toContain('if (erg && erg.schonGetan) { toast && toast(tt("Bereits gebucht — nichts geändert"), "warn");');
+  });
+});
+
+describe("P1 P43 v2 · AN — la saisie de la fiche (urlaubAnspruchAusFiche) porte aussi son jeton", () => {
+  beforeEach(() => { luSchalterSetzen(K, true); _readFromFuerBank({ [URLAUB_SAISIE_FEST_SCHALTER]: "ein" }); });
+  afterEach(() => { luSchalterSetzen(K, null); _readFromFuerBank(null); });
+  it("fiche 25 → 26 → 25 → 26 : chaque saisie s'applique, le droit finit à 26", async () => {
+    for (const t of [25, 26, 25, 26]) {
+      const r = await urlaubAnspruchAusFiche(MA, t, QUI);
+      expect(r && r.schonGetan, `saisie ${t}`).toBeFalsy();
+    }
+    expect((await konto()).anspruch).toBe(26);
+    expect((await konto()).opId).toBeUndefined();
   });
 });

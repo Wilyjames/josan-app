@@ -92,7 +92,7 @@ export function archiveAufAbruf() { return !DEMO && istTeamModus() && archivScha
 const TEAM_STANDARD = "tables";
 
 export function planungBackend() {
-  if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
+  if (DEMO || g13DemoImKv()) return "kv"; // démo : toujours l'implémentation mémoire actuelle ; G13 (M2 12.11 14:30Z) : la Globale Demo aussi, sous AN de planung:globale_demo_kv (fin de fichier)
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
     if (BACKENDS.includes(v) && !lokalerFlagNurOhneTeam()) return v;   // 12.11 · M2 F1 : sous read_from["planung:lokaler_flag_nur_ohne_team"] = "ein", en mode équipe, la décision d équipe prime (fin du fichier) ; AUS : comme avant
@@ -640,7 +640,7 @@ async function listWeeksTables() { if (demoWeltOhneNetz()) return null; if (demo
   wurf(error, "plan_wochen (index)");
   const tags = (data || []).map((r) => r.tag).filter(Boolean);
   return tags.length ? tags : null; // même contrat que plan:index absent
-} const WOCHE_ARCHIVIERT_TEXT = "Diese Woche ist archiviert und kann nicht mehr geschrieben werden."; export const WOCHE_ARCHIV_SCHALTER = "plan.woche_archivieren"; export function wocheArchivAn() { try { return !DEMO && istTeamModus() && _archivKarte()[WOCHE_ARCHIV_SCHALTER] === "ein"; } catch { return false; } } let _archivSatz = null; export function _wocheArchivFuerBank() { _archivSatz = null; } async function archivierteWochen() { if (!wocheArchivAn()) return null; if (_archivSatz && Date.now() - _archivSatz.t < 30000) return _archivSatz.p; const p = (async () => { const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) return null; const { data, error } = await supabase.from("plan_wochen").select("tag,deleted_at").not("deleted_at", "is", null); if (error) return null; return new Set((data || []).filter((r) => r && r.tag && r.deleted_at).map((r) => r.tag)); })().catch(() => null); _archivSatz = { t: Date.now(), p }; const s = await p; if (!s) _archivSatz = null; return s; } async function ohneArchiv(tags, leer = null) { if (!Array.isArray(tags) || !tags.length || !wocheArchivAn()) return tags; const s = await archivierteWochen(); if (!s || !s.size) return tags; const r = tags.filter((t) => !s.has(t)); return r.length ? r : leer; } async function archivKvSperre(tag, ausKv) { if (!ausKv || !wocheArchivAn()) return ausKv; const s = await archivierteWochen(); return s && s.has(tag) ? null : ausKv; } import { readFromKarte as _archivKarte } from "../backendFlag.js";   // 12.11 · M2 ARCHIV, part CLIENT (M4 T40 F6, 14.11 : la migration 20261111429970 de la source est REFUSÉE — elle redéfinit plan_woche_archivieren, déjà posée par 20261112402100 et gardée en écriture par 20261112431170 ; rien de neuf côté serveur ici. Interrupteur read_from["plan.woche_archivieren"] = "ein") : une semaine dont la ligne plan_wochen porte deleted_at ne revient ni par plan:index (listWeeks, writeIndex) ni par la copie KV (readWeek, wochenLesen). AUS (absent, autre valeur), DÉMO, hors équipe : rien ne change, aucune requête. Ligne neutre : planung.js est cité par numéro de ligne.
+} const WOCHE_ARCHIVIERT_TEXT = "Diese Woche ist archiviert und kann nicht mehr geschrieben werden."; import { WOCHE_ARCHIV_SCHALTER, wocheArchivSchalterAn as _archivSchalterAn } from "../../lib/planWocheArchiv.js"; export { WOCHE_ARCHIV_SCHALTER }; export function wocheArchivAn() { try { return !DEMO && istTeamModus() && _archivSchalterAn(); } catch { return false; } } let _archivSatz = null; export function _wocheArchivFuerBank() { _archivSatz = null; } async function archivierteWochen() { if (!wocheArchivAn()) return null; if (_archivSatz && Date.now() - _archivSatz.t < 30000) return _archivSatz.p; const p = (async () => { const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) return null; const { data, error } = await supabase.from("plan_wochen").select("tag,deleted_at").not("deleted_at", "is", null); if (error) return null; return new Set((data || []).filter((r) => r && r.tag && r.deleted_at).map((r) => r.tag)); })().catch(() => null); _archivSatz = { t: Date.now(), p }; const s = await p; if (!s) _archivSatz = null; return s; } async function ohneArchiv(tags, leer = null) { if (!Array.isArray(tags) || !tags.length || !wocheArchivAn()) return tags; const s = await archivierteWochen(); if (!s || !s.size) return tags; const r = tags.filter((t) => !s.has(t)); return r.length ? r : leer; } async function archivKvSperre(tag, ausKv) { if (!ausKv || !wocheArchivAn()) return ausKv; const s = await archivierteWochen(); return s && s.has(tag) ? null : ausKv; }   // 12.11 · M2 ARCHIV, part CLIENT (M4 T40 F6, 14.11) — UN SEUL INTERRUPTEUR, CELUI QUI EST DOCUMENTÉ : read_from["planung:woche_archivieren"] = "an", lu par `wocheArchivSchalterAn` (lib/planWocheArchiv.js, clef et valeur au même endroit), avec sa fiche docs/schalter/planung-woche-archivieren.md, sa ligne ETAT-CIBLE et sa migration posée 20261112402100 (écriture gardée par 20261112431170). CE QUI EST RÉPARÉ ICI (doublon relevé par M3.plan-a le 14.11 à 12:27Z) : cette ligne déclarait SA propre clef `plan.woche_archivieren`, allumée par "ein", qui ne vivait que dans ce fichier — ni fiche, ni migration, aucun autre lecteur — et un second export du même nom `WOCHE_ARCHIV_SCHALTER`. Qui allumait l'archivage avec la clef documentée n'allumait donc PAS cette part : l'archivage à moitié allumé, sans que rien ne le dise. Rien d'autre ne bouge : mêmes quatre portes, même silence AUS) : une semaine dont la ligne plan_wochen porte deleted_at ne revient ni par plan:index (listWeeks, writeIndex) ni par la copie KV (readWeek, wochenLesen). AUS (absent, autre valeur), DÉMO, hors équipe : rien ne change, aucune requête. Ligne neutre : planung.js est cité par numéro de ligne.
 
 // ============================================================
 //  10.09.2026 · VT10F-G1-003 — LA FRONTIÈRE NEGATIVE RIGHTS DU PLAN.
@@ -2034,4 +2034,24 @@ export function nichtPlanbarAusKv(e) {
   kv.writeWeek = async function writeWeek(tag, week) {
     try { return await _psKvWrite.call(this, tag, week); } catch (e) { throw nichtPlanbarAusKv(e); }
   };
+}
+
+// ============================================================
+//  G13 (12.11.2026, décision M2 14:30Z, piste (a), derrière AUS) — LA GLOBALE
+//  DEMO N'ÉCRIT PLUS DANS LES VRAIES TABLES DU PLAN.
+//  En mode équipe, sans entrée « planung » lue, planungBackend() vaut
+//  TEAM_STANDARD = "tables" : une Globale Demo écrivait donc par
+//  plan_woche_schreiben, SANS le préfixe demo: (qui ne vit que dans le KV).
+//  AN (`read_from["planung:globale_demo_kv"] = "an"`) : sous istGlobalDemo(),
+//  le plan reste au KV, préfixé demo: comme la démo locale (ligne 95).
+//  AUS (défaut, carte illisible, autre valeur) : le chemin d'aujourd'hui ; la
+//  garde d'activation (demo/global.js, g13PlanungKarte) refuse alors d'allumer
+//  la démo tant que le plan lit les tables. docs/schalter/planung-globale-demo-kv.md.
+// ============================================================
+import { istGlobalDemo as g13IstGlobalDemo } from "../../lib/storage.js";
+import { schalterAn as g13SchalterAn } from "../backendFlag.js";
+export const G13_DEMO_KV_SCHALTER = "planung:globale_demo_kv";
+/** AN et Globale Demo allumée : le plan reste au KV (préfixe demo:). */
+export function g13DemoImKv() {
+  try { return g13IstGlobalDemo() === true && g13SchalterAn(G13_DEMO_KV_SCHALTER) === true; } catch { return false; }
 }
