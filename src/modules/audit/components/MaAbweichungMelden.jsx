@@ -165,11 +165,14 @@ export default function MaAbweichungMelden({
         {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}
       </p>
 
+      {/* 14.11.2026 · P104 (ORDRES-LOT-16 l.241-242, preuves-k4 e5e4-verdict) : en Nur-Ansicht, une action
+          impossible est ABSENTE, pas grisée avec un motif — la même règle que les boutons de Heute, déjà en
+          prod. La liste des signalements déjà faits reste lisible ; seul le geste d'écriture disparaît. */}
       {!offen
-        ? <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
-          onClick={() => setOffen(true)} disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
-          {tt("Abweichung melden")}</button>
+        ? (nurLesen ? null
+          : <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
+            onClick={() => setOffen(true)}>
+            {tt("Abweichung melden")}</button>)
         : (
           <div className="mam-panel" data-anker="ma.abweichung.panel">
             <label className="mam-feld" data-anker="ma.abweichung.was">
