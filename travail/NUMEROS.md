@@ -223,3 +223,6 @@
 | 20261113433310 | A.mig (couloir SQL) | TRAIN 41 · B5 (P36) étape 1, ex-20261113433060 (m3/b5-entscheidung-39-1113 @704907f1ed, corps a2903ac5, en-tête seul) ; attribué 12:03Z (M4) ; 433060 NE PLUS POSER |
 | 20261113433790 | A.mig (couloir SQL) | TRAIN 42 · GF-05 = B5 étape 2 (remplace 433140 jamais écrite) : droit à la GF sous read_from[lohn:urlaub_kuerzung_entscheidung] ; après 433310 ; 12:03Z |
 | — | A.mig | 12:03Z : 433140 ABANDONNÉE (jamais écrite, remplacée par 433790) ; 433655 = B6 (train 42) ; 433160 = cron des orphelins, FUSIONNÉ au GEL 39 (M4) ; D8 433280 et B16 433290/433295 COUVERTS (preuves, M4) ; branches v2 : m4/t40-sql-v2-1114, m4/t41-sql-v2-1114, m4/t42-sql-v2-1114 (les anciennes sont périmées) |
+| 20261113433315 | A.mig (couloir SQL) | TRAIN 42 · P49 garde lohneinstellungen (trg_17_lohneinstellungen_garde), SQL de M3.paiea39 tel quel ; 12:25Z |
+| 20261113433745 | A.mig (couloir SQL) | TRAIN 42 · P3 P101 partie 1 : Alle Mitarbeiter, la direction masque un message (marque + journal, pas de DELETE) sous read_from[chat:alle_entfernen_leitung] ; après 433740 ; 12:25Z |
+| — | A.mig | 12:25Z : 433690 = A11 ÉCRITE (lecture seule, read_from[lohn:teamleiter_lesen]) ; 433700 (A12) LIBÉRÉE : mesure, aucune migration ; t42 v2 = m4/t42-sql-v2-1114@86de7e9d34 |
