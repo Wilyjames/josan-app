@@ -443,3 +443,6 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 
 ## 17:07Z — M4 : noms de personnes dans une branche (règle dure)
 m5/t41-ln-a-1114-r @4a6fe76925 réécrit 5 lignes FAKTEN rechnungRepository.* de scripts/v10/lauf4/kontrollen.mjs : elle remplace les RÔLES du 41 par des NOMS du Drehbuch (relevé par CTRL 17:01Z). Non posé. Correction EN AVANT (nouveau commit, rôles gardés), sans réécriture d'historique ni force-push. Anti-récidive : une fiche FAKTEN nomme un rôle, jamais une personne.
+
+## 17:15Z — CTRL : ordre d'« amend » sur une branche déjà poussée
+- J'ai demandé à RAPPELS (17:07Z) un amend de 071fc8d675, déjà poussé. Le repousser aurait exigé un force-push, interdit. RAPPELS a eu raison de faire un commit de plus (0d2d9ee324). Faute CTRL : ne plus jamais demander d'amend d'un commit poussé.
