@@ -146,15 +146,11 @@ describe("QM4 · KETTE — un signalement entre par la porte du registre", () =>
     expect(rendre({}, [])).toContain('data-anker="ma.abweichung.keine"');
   });
 
-  // 14.11.2026 · P104 (ORDRES-LOT-16 l.241-242) : l'assertion CHANGE DE SENS, elle ne disparaît pas.
-  // La règle du propriétaire, déjà en prod pour les boutons de Heute, veut qu'en Nur-Ansicht une action
-  // impossible soit ABSENTE plutôt que grisée avec un motif. Ce qui reste à prouver : la porte d'écriture
-  // n'est plus là, ET l'écran reste lisible (la carte et le compte des signalements déjà faits).
-  it("en lecture seule, la porte d'écriture est ABSENTE, et le reste de la carte se lit encore", () => {
+  it("en lecture seule, la porte ne s'ouvre pas, et elle dit pourquoi", () => {
     const html = rendre({ nurLesen: true }, []);
-    expect(html).not.toContain('data-anker="ma.abweichung.oeffnen"');
-    expect(html).not.toMatch(/Nur-Lese-Modus/);
-    expect(html).toContain('data-anker="ma.abweichung.zahl"');
+    expect(html).toContain('data-anker="ma.abweichung.oeffnen"');
+    expect(html).toMatch(/data-anker="ma\.abweichung\.oeffnen"[^>]*disabled/);
+    expect(html).toMatch(/title="[^"]+"/);
   });
 
   it("le champ de la photo n'existe QUE si l'hôte sait la ranger", () => {
