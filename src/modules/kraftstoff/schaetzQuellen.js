@@ -18,7 +18,6 @@
 import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
 import { stammdatenLesen } from "../../lib/lohnsaetze.js";
 import { normSd } from "../../lib/lohn.js";
-import { tagEnde } from "../../lib/ladeplan.js";
 import { kraftstoffRepository } from "./repository.js";
 import { distanzRepository } from "../einsatzsteuerung/repository.js";
 import { unterkunftRepository } from "../unterkunft/repository.js";
