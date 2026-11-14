@@ -37,3 +37,9 @@
 - GEL différés par M4 : nav37 (hotfix Dispo fein du propriétaire), ASM-41-42, ASM-40 (après REPRIS CTRL), DIAG (PRÊT à renvoyer).
 - err24 production : 0 erreur.
 - PROCHAIN : ACCUSÉ FINAL CTRL → REPRIS CTRL → allumages 38 (verrou M6.CTRL).
+
+## 2026-11-14 18:14Z
+- FAIT : REPRIS CTRL, HORS-LIGNE, A11Y-TUTO, PERF, DATENCENTER envoyés à M4 (…16c6), en citant FINAL et ACCUSÉ FINAL. Les 5 fenêtres M6 poussent désormais.
+- EN ATTENTE : vérification par M4 des FINAL A.mig et a2-droits (ACCUSÉ FINAL conformes : cbjr, ipn4) ; ACCUSÉ de DIAG 5.5 → PRÊT DIAG ; GEL d'ASM-41-42 et ASM-40 (M4, après REPRIS CTRL) ; GEL de nav37 après le hotfix Dispo fein.
+- ALLUMAGES 38 : photo avant (lecture, 18:13Z), n°1 abwesenheit:aenderung_nach_genehmigung = null en staging et en prod. Verrou n°1 demandé à M6.CTRL, avec la question des captures (gel cad00277cf contre prod fe28c08b14).
+- À TRANCHER : rien (A.mig attend une réponse sur la clé AUS de P89 → CTRL).
