@@ -1,0 +1,50 @@
+# VW-04 · volet 1 (K09.19) · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
+# « Contact d'urgence : qui le voit ? » → a) corriger le TEXTE selon la règle du serveur,
+#   SANS TOUCHER AUX DROITS. L'ancienne phrase nommait l'EINSATZLEITUNG, qui n'a jamais eu
+#   le droit côté serveur, et taisait la VERWALTUNG et le TEAMLEITER.
+# Fichier à LIGNES : src/legacy/App.jsx. TROIS REMPLACEMENTS, 0 insertion, 0 suppression :
+#   App.jsx garde ses 22520 lignes.
+# Source : feat/qcm-pa1 @9642d99804. Mesuré sur le gel fe28c08b14 (les trois lignes y sont
+#   telles quelles, vérifiées par sed -n avant écriture de ce fichier).
+#
+# LA PART HORS App.jsx EST DÉJÀ POSÉE sur m5/t42-c9-1114 :
+#   src/modules/verwaltung/notfallkontakt.js (117 l., porté verbatim de la source)
+#   src/modules/ma-profil/ProfilMaquette.jsx (le 3e endroit, câblé)
+#   src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js (7 cas, 7 verts)
+#   Les 4 imports du fichier porté existent au gel : rechtOderStandard (lib/rechteSpeicher.js),
+#   DROLE_LABEL et MITARBEITER_WRITE_SERVER (lib/roles.js), clean (lib/format.js) — vérifié.
+
+--- REMPLACEMENT 1 · ligne 102 (l'import ; 1 ligne → 1 ligne)
+ANCIEN :
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
+NOUVEAU :
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 : la phrase vient de la RÈGLE du serveur, elle n'est plus recopiée
+
+--- REMPLACEMENT 2 · ligne 21835 (1 ligne → 1 ligne)
+ANCIEN :
+      <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
+NOUVEAU :
+      <div className="hint">{tt(NOTFALL_SICHT_TEXT)}</div></Sec>{/* VW-04 · K09.19 : les quatre profils que le serveur autorise (personal.select ∪ mitarbeiter.write), lus par notfallkontakt.js — jamais recopiés */}
+
+--- REMPLACEMENT 3 · ligne 21898 (1 ligne → 1 ligne)
+ANCIEN :
+        <div className="hint">{tt("Sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div>
+NOUVEAU :
+        <div className="hint">{tt(NOTFALL_SICHT_TEXT_KURZ)}</div>{/* VW-04 · K09.19 : la forme courte de l'assistant, même règle */}
+
+--- LE CAS DE BANC À AJOUTER EN MÊME TEMPS QUE CES LIGNES
+# Il n'est PAS dans mon banc : il n'affirme que du contenu d'App.jsx, que je ne pose pas.
+# Recopié mot pour mot de la source (@9642d99804, cas ⑦), à mettre dans
+# src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js, avec en tête du fichier :
+#   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+# et en retirant alors la phrase « CE QUI N'EST PAS DANS CE BANC » de l'en-tête.
+
+  it("⑧ les deux indices d'App.jsx lisent la règle au lieu de la recopier", () => {
+    expect(APP, "l'ancienne phrase, fausse, est partie")
+      .not.toMatch(/sehen nur Geschäftsführung, Einsatzleitung und Administrator/i);
+    expect(APP).toContain("{tt(NOTFALL_SICHT_TEXT)}");
+    expect(APP).toContain("{tt(NOTFALL_SICHT_TEXT_KURZ)}");
+  });
+
+# APRÈS LA POSE, à rejouer : src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js
+# (8 cas attendus verts) et un npm run build — l'import de la ligne 102 doit résoudre.
