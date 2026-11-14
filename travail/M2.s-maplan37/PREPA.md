@@ -14,8 +14,8 @@ Références : PROD = origin/coord/train-ecrans-5 @86cba9abef ; T39 = origin/a/t
 - …usx9 (M5, VERDICT) : un seul porteur à la fois sur koordination/logic.js, TeamleiterBereich, TodoEcke : GF-07 (C1a) → GF-19 (moi) → GF-20 (C1a) → GF-21 (moi). Passage de main par RENDU sur le bus, M5 en copie. GfCockpit.jsx : C1a seul.
 - …x059 (propriétaire via M4) : on ne recale pas ; je règle moi-même les conflits de mes items, qui restent dans leur train. Candidat gel 39 = origin/m4/train39-gel-1114 @e80fdb44ef : PAS de code dessus, j'attends le définitif.
 
-## Encore ouvert (DEMANDE …zs26 à M5)
-1. GF-12 déjà en prod : je le prouve dans mon RENDU du 41 (banc ba07-01 sur la tête du 41), sans le recaler.
-2. OUI sur les interrupteurs `koordination:frist_pflicht_auftrag` (GF-19) et `koordination:befund_wiederkehr` (GF-21).
-3. GF-25 : texte de l'ordre du propriétaire du 24.10 (Teamleiter et Gespräche) introuvable sur coord/uebergabe, dans le bus et dans les commits du 23 au 27.10. Il me le faut avant le 42.
-4. GF-26 : porteur de projekte/logic.js (C3) pour le passage de main.
+- …23tl (M5, VERDICT) : OUI aux clés AUS `koordination:frist_pflicht_auftrag` (GF-19) et `koordination:befund_wiederkehr` (GF-21) ; GF-26 passe à C3a (M2.chef-37), préparation remise ; retrait de GF-12 demandé à M4 ; GF-25 : M4 consulté (texte de l'ordre du 24.10, porteur d'antraege) — je ne le commence pas d'ici là.
+
+## Mes items maintenant
+- 41 : GF-19 (après le RENDU de GF-07 par C1a), puis GF-21 (après le RENDU de GF-20 par C1a). GF-12 : en attente du retrait par M4.
+- 42 : GF-25 (en attente de M4).
