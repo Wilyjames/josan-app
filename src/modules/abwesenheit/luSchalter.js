@@ -1,0 +1,29 @@
+// ============================================================
+//  14.11.2026 · Couloir LU (train 41, PLAN-1-PAIE) — les interrupteurs des
+//  items Urlaub/Abwesenheit. Chaque comportement neuf est ÉTEINT derrière sa
+//  clé `app_config.read_from` ; valeur « an » = allumé. Absent, autre valeur,
+//  carte illisible : AUS — l'écran d'aujourd'hui, inchangé. Lu À CHAQUE appel
+//  (la carte se relit sans redéploiement). Fiches : docs/schalter/<clé>.md.
+//  Bancs : `luSchalterSetzen(clé, true|false)` force, `(clé, null)` rend la carte.
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+export const LU_SCHALTER = Object.freeze({
+  RESTURLAUB_SPALTE: "abwesenheit:resturlaub_spalte",   // P1 P40 · QCM ABW.1 colonne Resturlaub + ABW.3 Krank en jours calendaires
+});
+
+const forciert = new Map();
+
+/** Vrai seulement si la clé vaut « an » (ou si un banc l'a forcée). */
+export function luAn(schluessel) {
+  if (forciert.has(schluessel)) return forciert.get(schluessel);
+  try { return schalterAn(schluessel) === true; } catch { return false; }
+}
+/** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
+export function luSchalterSetzen(schluessel, an) {
+  if (an == null) forciert.delete(schluessel); else forciert.set(schluessel, !!an);
+}
+/** Banc seulement : toutes les clés du couloir à la fois. */
+export function luSchalterAlleSetzen(an) {
+  for (const k of Object.values(LU_SCHALTER)) luSchalterSetzen(k, an);
+}
