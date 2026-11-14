@@ -36,7 +36,8 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { leererZeitbefund, zeitbefundId, quelleVon } from "./logic.js";
+import { leererZeitbefund, zeitbefundId, quelleVon,
+  PRAESENZ_STATUS } from "./logic.js";
 import { abrechnungVon } from "./abrechnung.js";
 
 /** La clé de `state:anwesen` ET de `state:ist` — la MÊME, et c'est `e.id`
@@ -56,6 +57,60 @@ function anwesenLesen(roh) {
   }
   const s = clean(roh);
   return s ? { st: s, grund: "", ts: "", name: "", alsText: true } : null;
+}
+
+/**
+ *  LES DEUX BRANCHES QUE `state:anwesen` PORTE DANS UNE SEULE CASE.
+ *  14.10.2026 · LAUF 4 · D1 — correction du constat ④ de M4.
+ *
+ *  LE DÉFAUT QU'ELLES FERMENT. La branche ③ recopiait `aw.st` tel quel dans
+ *  `praesenz.status`. Or la même case porte aussi l'état de DÉPLACEMENT du
+ *  téléphone (`FAHRT_STATUS`, einbindung.js l. 58 : `unterwegs`, `vorort`,
+ *  `feierabend`), qui n'est ni une présence ni une absence au sens de la
+ *  clause 226. Avec `unterwegs` dans `praesenz.status`, `wasFehlt`
+ *  (logic.js) ne réclamait plus la présence : la journée passait pour
+ *  RENSEIGNÉE, la clôture du mois ne voyait plus d'obstacle et ne nommait
+ *  plus personne, les heures réelles n'étaient plus réclamées — pendant que
+ *  l'écran, lui, affichait « noch offen ». Deux lecteurs du même champ se
+ *  contredisaient, et c'est la clôture qui gagnait.
+ *
+ *  UNE LISTE BLANCHE, PAS UNE LISTE NOIRE. On ne refuse pas les trois mots
+ *  connus : on n'accepte que les trois mots qui SONT des présences
+ *  (`PRAESENZ_STATUS`, importé de `logic.js` et jamais recopié — doctrine
+ *  S-072). Le quatrième mot qu'un téléphone inventera demain tombera donc du
+ *  bon côté tout seul, au lieu d'entrer par un trou laissé ouvert.
+ *
+ *  ELLES PRENNENT LA CASE BRUTE, comme `istBrancheVon` : la lecture des deux
+ *  formes du magasin (objet depuis S05, chaîne nue avant) reste au seul
+ *  endroit qui la connaisse, `anwesenLesen`. Deux appels d'une fonction pure
+ *  coûtent moins qu'un second décodeur qui dériverait.
+ *
+ *  ET RIEN NE SE PERD. L'état de trajet est une VALEUR du magasin, pas un
+ *  silence : il part dans `fahrt`, et le miroir
+ *  (`zurueckInAlteSchluessel`, ① ci-dessous) le repose tel quel. Sans cela,
+ *  réparer la LECTURE aurait effacé la donnée du téléphone à la première
+ *  écriture — l'aller-retour doit se refermer (en-tête, l. 17).
+ */
+export function praesenzBrancheVon(roh) {
+  const aw = anwesenLesen(roh);
+  const st = aw ? clean(aw.st) : "";
+  // Muet, ou un mot qui n'est pas une présence : la case reste `offen` — et
+  // `offen` dit « personne n'a encore regardé », ce qui est exactement vrai.
+  if (!PRAESENZ_STATUS.includes(st))
+    return { status: "offen", grund: null, quelle: null,
+      ts: null, name: null, alsText: false };
+  return { status: st, grund: aw.grund || null, quelle: null,
+    ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+}
+
+/** La branche `fahrt` — `null` dès que la case porte une présence ou se tait.
+ *  Elle garde `alsText` : l'ancienne forme nue doit repartir nue. */
+export function fahrtBrancheVon(roh) {
+  const aw = anwesenLesen(roh);
+  const st = aw ? clean(aw.st) : "";
+  if (!st || PRAESENZ_STATUS.includes(st)) return null;
+  return { status: st, grund: aw.grund || null, quelle: null,
+    ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
 }
 
 /**
@@ -180,14 +235,13 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   // une ligne reconstruite qui n'a pas d'`id` — le cas des listes de clôture
   // et des bancs, où `block`/`tag`/`pi` sont tout ce qu'on a.
   const k = clean(e.id) || eKey(weekTag, e.block, e.tag, e.pi);
-  const aw = anwesenLesen(A[k]);
-  if (aw && aw.st) {
-    zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
-      ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
-  } else {
-    zb.praesenz = { status: "offen", grund: null, quelle: null,
-      ts: null, name: null, alsText: false };
-  }
+  //
+  //  ET LA MÊME CASE PORTE DEUX CHOSES. `state:anwesen` contient aussi
+  //  l'état de DÉPLACEMENT du téléphone (`FAHRT_STATUS`) : il n'entre donc
+  //  PAS dans `praesenz` — il part dans `fahrt`, sous son propre nom.
+  //  Voir `praesenzBrancheVon` (plus haut) pour ce que ce trou coûtait.
+  zb.praesenz = praesenzBrancheVon(A[k]);
+  zb.fahrt = fahrtBrancheVon(A[k]);
 
   // ④ LES HEURES RÉELLES — `state:ist`. `abgleich` (le `st` du magasin) et
   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
@@ -442,13 +496,24 @@ export function zurueckInAlteSchluessel(zb) {
   //    SILENCE. On rend donc `wert: null`, qui veut dire « retire la case » —
   //    et surtout pas la chaîne « offen », que `praesenzVergleich` lirait
   //    comme un statut inconnu.
+  //
+  //    14.10.2026 · LAUF 4 · D1 — ET L'ÉTAT DE TRAJET REPART TEL QUEL. Il
+  //    vit dans la MÊME case que la présence, et il n'est pas un silence :
+  //    c'est une valeur que le téléphone a écrite. Le rendre `null` parce
+  //    que `praesenz` vaut `offen` l'aurait EFFACÉ au premier aller-retour —
+  //    une correction de lecture qui détruit la donnée n'est pas une
+  //    correction. Les deux branches ne peuvent pas être pleines en même
+  //    temps : une case, une valeur, et c'est l'adaptateur qui les sépare.
   const p = zb.praesenz || null;
-  const anwesen = !p || p.status === "offen"
-    ? { schluessel: k, wert: null }
-    : { schluessel: k, wert: p.alsText
-      ? p.status
-      : { st: p.status, ...(p.grund ? { grund: p.grund } : {}),
-        ...(p.ts ? { ts: p.ts } : {}), ...(p.name || name ? { name: p.name || name } : {}) } };
+  const f = zb.fahrt || null;
+  const alteForm = (v) => (v.alsText
+    ? v.status
+    : { st: v.status, ...(v.grund ? { grund: v.grund } : {}),
+      ...(v.ts ? { ts: v.ts } : {}), ...(v.name || name ? { name: v.name || name } : {}) });
+  const anwesenWert = p && p.status !== "offen"
+    ? alteForm(p)
+    : (f && clean(f.status) ? alteForm(f) : null);
+  const anwesen = { schluessel: k, wert: anwesenWert };
 
   // ② LES HEURES RÉELLES. `abgleich` et `planNetto` repartent tels qu'ils sont
   //    venus : ce sont eux que la paie relit (`istEinsatz`, lib/lohn.js).
