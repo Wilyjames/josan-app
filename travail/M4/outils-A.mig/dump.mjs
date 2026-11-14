@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { weltAufbauen } from "/home/user/josan-app/.claude/worktrees/agent-a40c4dd8ce62199f2/src/__tests__/m2-s-droits/_welt.js";
+const db = await weltAufbauen();
+const out = process.argv[2];
+fs.mkdirSync(out, { recursive: true });
+const r = await db.query(`select p.oid::regprocedure::text sig, pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prokind='f' and (p.proname like 'plan_woche%' or p.proname like '%backfill%' or p.proname like '%notation%' or p.proname like 'audit_b_plan%' or p.proname like 'plan_spalten%' or p.proname like 'plan_leer%')`);
+for (const x of r.rows) fs.writeFileSync(`${out}/${x.sig.replace(/[^a-z0-9_]+/gi, "_")}.sql`, x.d);
+const pol = await db.query(`select tablename, policyname, cmd, qual, with_check from pg_policies where schemaname='public' and tablename in ('plan_wochen','plan_bloecke','schichten','schicht_zeilen','zuweisungen','baustellen_hinweise') order by 1,2`);
+fs.writeFileSync(`${out}/policies.json`, JSON.stringify(pol.rows, null, 1));
+const v = await db.query(`select table_name, view_definition from information_schema.views where table_schema='public' and table_name ilike '%notation%'`);
+fs.writeFileSync(`${out}/views.json`, JSON.stringify(v.rows, null, 1));
+console.log(r.rows.map((x) => x.sig).join("\n"));
