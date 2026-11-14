@@ -1344,6 +1344,13 @@
     ],
     "20261113433080": [
       "koerper:push_nicht_stoeren_lage(p_ids uuid[])"
+    ],
+    "20261113433090": [
+      "funktion:d8_zuweisungen_zu()",
+      "funktion:d8_zuweisungen_zu_garde()",
+      "koerper:d8_zuweisungen_zu()",
+      "koerper:d8_zuweisungen_zu_garde()",
+      "trigger:zuweisungen.trg_000_d8_zu"
     ]
   },
   "jamais": {

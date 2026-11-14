@@ -1149,6 +1149,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "d8:zuweisungen_zu",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-zuweisungen-zu.md",
+   "migration": "20261113433090_d8_e6_zuweisungen_zu.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "kraftstoff:anfrage_korrektur",
    "prod": null,
    "staging": null,
