@@ -93,9 +93,9 @@
 //  est pur : pas de React, pas d'I/O, pas de `Date.now()` implicite.
 // ============================================================
 import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { weekEinsaetze, geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
 import { clean, namensSchluessel } from "./format.js";
-import { funktionsCode, funktionsKuerzel } from "./funktionen.js";
+import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
 import { maPlanbar } from "../modules/verwaltung/logic.js";
@@ -186,37 +186,37 @@ const kwSchluessel = (d) => `${isoJahr(d)}-${String(isoWeek(d)).padStart(2, "0")
 /** Les jours d'une KW qui tombent dans la fenêtre, et le besoin du plan. */
 function planLesen(weeks, { vonIso, bisIso }) {
   const kws = new Map();
+  const tagVon = (w, t) => { const d = dayDate(w.monday, t); const iso = d ? isoDay(d) : ""; // le jour d'une KW, créé à la 1re vacation lue ; `null` hors fenêtre
+    if (!iso || iso < vonIso || iso > bisIso) return null;
+    const schluessel = kwSchluessel(d); let z = kws.get(schluessel);
+    if (!z) { z = { kw: isoWeek(d), isoJahr: isoJahr(d), schluessel, tage: new Map(), weekTags: new Set() }; kws.set(schluessel, z); }
+    z.weekTags.add(text(w.tag)); let tag = z.tage.get(iso);
+    if (!tag) { tag = { iso, datum: d, bedarf: new Map(), belegt: new Map() }; z.tage.set(iso, tag); } return tag; };
   for (const w of weeks) {
     if (!w || typeof w !== "object") continue;
     for (const e of weekEinsaetze(w)) {
       if (!geplanteSchicht(e)) continue;
-      const d = dayDate(w.monday, e.tag);
-      const iso = d ? isoDay(d) : "";
-      if (!iso || iso < vonIso || iso > bisIso) continue;
       const code = funktionsCode(e.funktion) || clean(e.funktion);
-      if (!code) continue;
-      const kw = isoWeek(d);
-      const schluessel = kwSchluessel(d);
-      let z = kws.get(schluessel);
-      if (!z) { z = { kw, isoJahr: isoJahr(d), schluessel, tage: new Map(), weekTags: new Set() }; kws.set(schluessel, z); }
-      z.weekTags.add(text(w.tag));
-      let tag = z.tage.get(iso);
-      if (!tag) { tag = { iso, datum: d, bedarf: new Map(), belegt: new Map() }; z.tage.set(iso, tag); }
+      const tag = code ? tagVon(w, e.tag) : null;
+      if (!tag) continue;
       tag.bedarf.set(code, (tag.bedarf.get(code) || 0) + 1);
       // QUI est déjà sur cette fonction ce jour-là, et QUI est pris ailleurs.
       const nk = namensSchluessel(e.name);
       if (!nk) continue;
-      // S044-7 — DEUX HOMONYMES PARTAGEAIENT UN SEUL ETAT. `belegt` etait
-      // range sous le nom normalise alors que la Schicht PORTE son `maId` :
-      // deux salaries du meme nom se lisaient comme un seul, et l'un
-      // paraissait pris la ou l'autre travaillait. L'identifiant prime, le nom
-      // reste le repli pour une Schicht qui n'en porte pas.
+      // S044-7 — DEUX HOMONYMES PARTAGEAIENT UN SEUL ETAT. `belegt` etait range sous le nom normalise alors que la Schicht PORTE son `maId` : deux salaries du meme nom se lisaient comme un seul, et l'un paraissait pris la ou l'autre travaillait. L'identifiant prime, le nom reste le repli pour une Schicht qui n'en porte pas.
       const bk = text(e.maId) ? `id:${text(e.maId)}` : `name:${nk}`;
       let b = tag.belegt.get(bk);
       if (!b) { b = { name: clean(e.name), maId: text(e.maId), funktionen: new Set(), baustellen: new Set() }; tag.belegt.set(bk, b); }
       b.funktionen.add(code);
       if (e.baustelle) b.baustellen.add(text(e.baustelle));
     }
+    // A3-lib-02 — UNE LIGNE POSÉE SANS NOM EST UN BESOIN. `weekEinsaetze` saute les cellules sans nom : une semaine sous-pourvue affichait « Defizit 0 ». La ligne qui porte sa fonction et aucun nom (`zeileUnvollstaendig`, le « trou de fonction » de planungsVorschlaege) compte au `bedarf`, jamais à `belegt`, sous la même garde : jour planifié, statut du jour qui compte.
+    (w.blocks || []).forEach((bl) => { for (let t = 0; bl && t < 7; t++) { const D = (bl.days && bl.days[t]) || {};
+      if (!(tagGeplant(D) || (bl.titles && bl.titles[t])) || !statusWirkung(D.status).zaehlt) continue;
+      for (const p of (bl.pers || [])) { const pd = (p && p.perDay && p.perDay[t]) || null;
+        if (!pd || !zeileUnvollstaendig(pd)) continue;
+        const fn = normFunktion(pd.funktion); const code = funktionsCode(fn) || clean(fn); const tag = code ? tagVon(w, t) : null;
+        if (tag) tag.bedarf.set(code, (tag.bedarf.get(code) || 0) + 1); } } });
   }
   return kws;
 }
