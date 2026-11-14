@@ -17,6 +17,19 @@ Comptes : SANS CODE (procédure) 158 · EN PROD 355 · PAS EN PROD 84 · EN PROD
 - Un « branche@sha » mal coupé dans un message (mot collé devant le @) est rendu par « commit <sha> », avec la branche qui le contient.
 - Aucun nom de personne, aucun montant (sujets nettoyés).
 
+## À retenir (vérifié à la main, preuve lue)
+| source | ce qui était demandé | verdict — preuve |
+|---|---|---|
+| 20261111T111532Z-M2_s-chantier-M2_chef-serveur-j48i, 20261111T122908Z-M2_s-chantier-M2_chef-serveur-0v7p, 20261111T132623Z-M2_s-chantier-M2_chef-serveur-xkwa (inbox/M2.chef-serveur) | Lecture des fichiers plus rapide côté serveur (421910, 421920, 421940, 421960) | PAS EN PROD — posées puis RETIRÉES par 58541efff6 et 03733543d3 (« elles écraseraient la correction du lot L 111900 / 111940 ») ; seules les tables de segments sont en prod (20261111421970, 20261112418600). À refaire sur le corps d'aujourd'hui. |
+| 20261111T204814Z-A_chef-train-M2_chef-serveur-2-0u71, 20261111T212232Z-A_chef-train-M2_chef-serveur-2-bvpj (inbox/M2.chef-serveur-2) | 428600 : écrire des heures sans droit sur le plan | PAS EN PROD — aucun fichier 4286xx en prod ni au 39. |
+| 20261112T022652Z-A_chef-train-M2_chef-serveur-2-42m6 (inbox/M2.chef-serveur-2) | G38 429880 : une fiche, un seul compte actif | PAS EN PROD — absente de la prod et du 39 ; décision : reste AUS, questions portées au propriétaire. |
+| 20261112T160237Z-A_mig-M2_chef-serveur-2-bhqw (inbox/M2.chef-serveur-2) | Masque du permis de conduire, numéro 431500 | PAS EN PROD — m2/fuehrerschein-maske-1112@132839665b ; aucun 431500 en prod ni au 39. |
+| 20261111T041756Z-M2_p-off-c-M2_chef-profils-b-5t1e (inbox/M2.chef-profils-b) | FAUTE PR-off-c-01 : saisie hors ligne garée au changement de compte, le Mitarbeiter n'a aucune sortie | PAS EN PROD — aucune branche citée ; le seul texte en prod (src/lib/kollisionsText.js:216) date du 06.11, avant la FAUTE. |
+| 20261111T041802Z-M2_p-off-c-M2_chef-profils-b-kfg1, 20261111T041759Z-M2_p-off-c-M2_chef-serveur-y1ge | FAUTE PR-off-c-02 : demande de carburant datée par l'horloge du téléphone | PAS EN PROD — la porte serveur ne date pas state:fuelreq ; aucune branche citée. |
+| 20261111T190228Z-M2_ouv-p026-050-M2_chef-serveur-2-utnb (inbox/M2.chef-serveur-2) | FAUTE P045-1 : 1re écriture du compte de congés refusée par le serveur | PAS EN PROD — question serveur/client restée ouverte ; aucune branche citée. |
+| 20261111T190931Z-M2_ouv-p076-100-M2_chef-serveur-2-wraw, 20261111T193712Z-M2_ouv-p001-025-M2_chef-serveur-2-08n4 | FAUTEs droits P082-1/P085-3 et P009-03 (heures vidées par material/kraftstoff ; notes des collègues livrées au MA) | EN PROD (interrupteur AUS) — 20261111111950, 111970, 111920 en prod ; tant que leurs interrupteurs restent AUS, les défauts vivent en prod. |
+| 20261112T110201Z-A_chef-uniques-M2_fautes-app-94og, 20261112T120239Z-A_u-app3-M2_fautes-app-e3zv (inbox/M2.fautes-app) | off-l-03 p2 : isoler af8b2cc582 (schalterAnGemerkt) | PAS EN PROD — af8b2cc582 ni dans la prod ni dans le 39. |
+
 ## Tableau
 | source (id du message) | ce qui était demandé | verdict — preuve |
 |---|---|---|
