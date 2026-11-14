@@ -107,7 +107,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 H10 | 40 (kit) / 42 (correctifs) | M4 | M4.lohn-pause | PRÉVU | — | — | Hygiène base : rétention ~47 Mo, index role_permissions, stockage en d |
 | P2 J2 | 40 | M4 | ? | PRÉVU | — | — | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier ; Zen |
 | P2 J3 | 40 | M4 | M4.nav37b | PRÉVU | — | — | Cibles : fil d'Ariane 17,8 → 24 px ; champs et petits gestes du bureau |
-| P2 J5 | 40 | M4 | M4.nav37b | PRÉVU | — | — | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont |
+| P2 J5 | 40 | M4 | M4.nav37b | AU TRAIN (39, en avance) | m3/tutorial-13-39-1113 @58fdd91534 ; candidat e4e81dda84 | 2026-11-14T09:39Z | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont |
 | P2 L6 | 40 (déployer l'Edge) | M4 | M4.plan-update | PRÉVU | — | — | Push serveur : le lien profond encode l'id (+ & #) |
 | P3 P18 | 40 | M3 | M3.rech | PRÉVU | — | — | D5 ma-erreichbarkeit + hotfix Schicht mi-5 : « Plan senden » exact par |
 | P3 P19 | 40 | M3 | M3.rech | PRÉVU | — | — | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Mei |
