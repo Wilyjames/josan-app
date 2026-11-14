@@ -133,3 +133,10 @@ Brief complet pour le successeur de CTRL. Écrit dans travail/M4/controle/ (seul
 ### Outils
 - travail/M4/controle/outils/ : couv.py (sortie en argument : python3 couv.py <out.json>), p2.py, p2c.py, porteurs.py, lignes.py, lignes2.py.
 - Base m3 de comparaison : 191 lignes (m3/t42b-plan-b @9fa439735b, m3/t42c-ln-a @608dcaaa49 au dernier relevé).
+
+### ADDENDUM au FINAL — reçu après le FINAL (18:07Z, date -u), non traité par CTRL (GEL) : à M6.CTRL
+- SOCLE-RESEAU 18:03Z : **VW-04 v1 m4/t41-vw04-maske-1114@21791cbf0d = OUI** (33 verts sur 3 fichiers ; mutations : AUS retiré → 3 rouges ; moitié typen du cache retirée → ⑨). → ASM-41-42 peut poser au 41 puis cascade 42, sur feu de M6.CTRL.
+- SOCLE ALERTE TRAIN 41 : src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js:258 ROUGE sur la base du 41 (ancre lignes de unterkunft/repository.js : attendu 2532, mesuré 2643). Pas VW-04. Porteur à nommer (lot unterkunft qui a grossi le fichier).
+- SOCLE remarque (fuite préexistante, hors VW-04) : src/modules/dokumentation/buecher/verwaltung.js:98 lit prueferName / pruefung.von pour « Geprüft von » sans passer par medizinSicht : nom du prüfer lisible même clé AN. À décider pour clore K09.15b. Fiche VW-04 : phrase « la part serveur (A.mig) suit » périmée (B14 = 120500).
+- DIAG 18:06Z : sonde postfach 128 au bus (travail/M4/outils-DIAG/sonde-postfach-128.mjs, @df5739b957) ; mode d'emploi pour relire le commit de clé ⑥ (sous AUS diff VIDE contre de9ab99c9b). Liste des 16 types écrite à la main : à compléter si le diff touche un autre type.
+- A.mig : FINAL @5d42ef09f. a2-droits : FINAL @5db97519d3 (attentes : P94 client après kein_recht 608dcaaa49 ; KS-12 M5).
