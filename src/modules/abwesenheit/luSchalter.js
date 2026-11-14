@@ -15,6 +15,7 @@ export const LU_SCHALTER = Object.freeze({
   JAHRESWECHSEL: "urlaub:jahreswechsel_18h",           // P1 P37 · 18-H1/H4 passage d'année (report = reste au 31.12, même sans poche) + QCM U2 (déchéance après avertissement, dès 2027) + bouton « pour tous »
   OP_ID_EINMAL: "urlaub:op_id_einmal",                  // P1 P43 · d3-19 l'opération du formulaire Urlaubskonto rejouée en retard ne s'applique pas deux fois
   GESPRAECH_GLOCKE: "antraege:gespraech_glocke",        // P1 P39 · 02-M5 la cloche du « Gespräch » va à qui décide (Teamleiter, Chefin) ; AUS = repli Verwaltung (App.jsx l.19746, par les lignes)
+  ZURUECK_EHRLICH: "abwesenheit:zurueck_ehrlich",     // P1 P58 · fn-retours : refus non nommé de zurueckziehen → antrag = la ligne lue, pas `neu`
 });
 
 const forciert = new Map();
