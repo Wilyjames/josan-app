@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
@@ -267,7 +267,7 @@ const kv = {
     };
     const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
-      ? { ...alt, ...geaendert }
+      ? (fahrzeugFassungPruefen(alt, fahrzeug), { ...alt, ...geaendert, ...fahrzeugFassungWeiter(alt) })   // PR-verw-c-08 : verrou optimiste du chemin des données (fin du fichier)
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
           createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
@@ -498,6 +498,17 @@ const kv = {
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso,
       fahrzeugId: alt.fahrzeugId, id, zuordnungen: S.zuordnungen });
     if (fehler) throw new Error(fehler); if (alt.bis && !bisIso && alt.mitarbeiterId) { const fzR = S.fahrzeuge.find((x) => x.id === alt.fahrzeugId); const tuevR = fzR && fahrzeugNutzungssperre(fzR); if (tuevR) throw new Error(tuevR); }   // MOD-FUHRPARK 2 : rouvrir = remettre quelqu'un au volant — la serrure du TÜV (REP.1) vaut ici aussi
+    // BA-05 / R-02 (M2.audit-flotte) : déplacer ou prolonger une période ne contourne pas le TÜV —
+    // même règle que la création (REP.1, QCM 30.10 : le TÜV vaut sur TOUTE la période, début et fin).
+    // Seul l'ALLONGEMENT est jugé : clore ou raccourcir une période (rendre la voiture) passe toujours ;
+    // la réouverture d'une période close (`bis` retiré) a déjà sa garde, juste au-dessus.
+    const fzB = alt.mitarbeiterId ? S.fahrzeuge.find((x) => x.id === alt.fahrzeugId) : null;
+    if (fzB) {
+      const vonFrueher = vonIso && alt.von && Date.parse(vonIso) < Date.parse(alt.von);
+      const bisSpaeter = bisIso && alt.bis && Date.parse(bisIso) > Date.parse(alt.bis);
+      const tuevB = (vonFrueher && fahrzeugNutzungssperre(fzB, new Date(vonIso))) || (bisSpaeter && fahrzeugNutzungssperre(fzB, new Date(bisIso)));
+      if (tuevB) throw new Error(tuevB);
+    }
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
@@ -844,6 +855,12 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht"); if (v.von && v.bis && String(v.bis).slice(0, 10) < String(v.von).slice(0, 10)) throw new Error("Bis muss nach Von liegen");   // P039-2
+    // BA-05 / R-06 (M2.audit-flotte) : la porte juge la prime comme `kfzKostenFehler` juge un Betrag —
+    // vide = 0 (comme avant), illisible ou négative = refus (l'écran la gardait, l'API non).
+    for (const [feld, wort] of [["beitrag", "Beitrag"], ["beitragBisJanuar", "Beitrag bis Januar"]]) {
+      const roh = v[feld];
+      if (roh != null && String(roh).trim() !== "" && !(Number(roh) >= 0)) throw new Error(`${wort} darf nicht negativ oder unlesbar sein`);
+    }
     const felder={fahrzeugId:v.fahrzeugId,kennzeichen:clean(v.kennzeichen)||null,
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
@@ -1546,6 +1563,8 @@ const kv = {
     await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
     const status = patch?.panneStatus;
     if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    // BA-05 / R-06 : `panneStatusSetzen({ kosten: -7 })` passait — même règle que l'Ereignis (logic.js:676).
+    if (patch && patch.kosten != null && String(patch.kosten).trim() !== "" && !(+patch.kosten >= 0)) throw new Error("Kosten dürfen nicht negativ sein");
     // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
     // deux lignes plus bas : `+null` et `+""` valent **0**, et `0 >= 0` passe.
     // Effacer le champ « Kosten » après une faute de frappe faisait donc
@@ -2045,3 +2064,30 @@ const schadenKv = {
     return geschrieben;
   },
 };
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-08 (M2.smart-f1, ordre M2) — LA FICHE VÉHICULE,
+//  CÔTÉ DONNÉES. L'écran envoie `vorher` (REV-FUHRPARK 11) : seuls les champs
+//  touchés s'écrivent. Un appelant SANS `vorher` réécrivait les dix champs :
+//  le TÜV 2028 et le statut « werkstatt » posés par B revenaient à 2026 et
+//  « verfuegbar » quand A n'avait touché qu'à la Notiz.
+//  VERROU OPTIMISTE : chaque fiche porte `fassung` (absente = 0), avancée de 1
+//  à chaque enregistrement de la fiche ; une fiche envoyée sans `vorher` dont
+//  la `fassung` n'est plus celle du magasin est refusée.
+//  INTERRUPTEUR `read_from["fuhrpark.fiche_fassung"] = "ein"` ; absent ou
+//  toute autre valeur : AUS, la porte d'hier au bit près.
+//  Fiche : docs/schalter/fuhrpark-fiche-fassung.md.
+// ============================================================
+const FUHRPARK_FASSUNG = "fuhrpark.fiche_fassung";
+const FAHRZEUG_VERALTET = "Das Fahrzeug wurde inzwischen geändert — bitte neu öffnen";
+function fuhrparkFassungAn() {
+  try { const k = verwCKarte(); return !!k && k[FUHRPARK_FASSUNG] === "ein"; } catch { return false; }
+}
+const fahrzeugFassung = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
+function fahrzeugFassungPruefen(alt, fahrzeug) {
+  if (!fuhrparkFassungAn() || !fahrzeug || fahrzeug.vorher) return;
+  if (fahrzeugFassung(fahrzeug) !== fahrzeugFassung(alt)) throw new Error(FAHRZEUG_VERALTET);
+}
+function fahrzeugFassungWeiter(alt) {
+  return fuhrparkFassungAn() ? { fassung: fahrzeugFassung(alt) + 1 } : {};
+}

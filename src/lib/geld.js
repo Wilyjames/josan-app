@@ -286,7 +286,7 @@ export function buildGeld(data,fin,opts){
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
     (we||(we=weekEinsaetze(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
-  const schichtNr=O.schichtRechnung||null;const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
+  const schichtNr=O.schichtRechnung||null;const wd=schichtNr&&Object.getOwnPropertyDescriptor(schichtNr,Symbol.for("josan.erloes.weitereNr"));const schichtWeitere=(wd&&wd.value)||null;const weitereOf=schichtWeitere?(e)=>schichtWeitere[e.weekTag+"|"+e.block+"|"+e.tag]||null:null;const rnOf=(e)=>{   /* HOTFIX 13.11 (propriétaire) : PLUSIEURS factures par Schicht — les numéros après le premier (erloesSchicht.js#schichtRechnungKarte, interrupteur rechnung.register_v5) indexent aussi l'Einsatz ; chaque facture se répartit UNE fois sur toutes ses Schichten */const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
   //  12.08 — UNE ALARME QUI CRIE 324 NE DIT PLUS RIEN.
@@ -318,7 +318,7 @@ export function buildGeld(data,fin,opts){
   // Gutschrift deja deduite, part d'une Sammelrechnung — le meme euro que
   // la Statistik (Wortlaut 155 : une seule autorite pour les trois ecrans).
   const erloesQuellen={};
-  const usedNr=registerNummern(reg);let vIxCache=null;const vIx=()=>vIxCache||(vIxCache=einsatzIndex(valid,rnOf));   // n°280 : la meme regle que l'export DATEV · statistik P1 : chaque facture relisait TOUS les Einsätze (factures × Einsätze, `clean` compris) — un index, bâti une fois, à la première facture
+  const usedNr=registerNummern(reg);let vIxCache=null;const vIx=()=>vIxCache||(vIxCache=einsatzIndex(valid,rnOf,weitereOf));   // n°280 : la meme regle que l'export DATEV · statistik P1 : chaque facture relisait TOUS les Einsätze (factures × Einsätze, `clean` compris) — un index, bâti une fois, à la première facture
   const alloc=(betrag,base,nr="")=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
     base.forEach(e=>{const t=betrag*e.net/tot;erloes[e.id]=(erloes[e.id]||0)+t;
       const q=erloesQuellen[e.id]||(erloesQuellen[e.id]={});const k=clean(nr)||"manuell";q[k]=(q[k]||0)+t;});return true;};
@@ -684,13 +684,13 @@ export function kostenmodellRechnen(F,pe,mode){
     zeilen.push({...km,soll});});
   return{kmBy,zeilen};}
 /** statistik P1 (10.11.2026) — l'index des Einsätze retenus, pour le rapprochement des factures.
- *  Chaque liste garde l'ORDRE de `valid` : `nr.get(x)` ≡ `valid.filter(e=>rnOf(e)===x)`, `bst.get(x)` ≡
+ *  Chaque liste garde l'ORDRE de `valid` : `nr.get(x)` ≡ `valid.filter(e=>rnOf(e)===x)` (avec `weitereOf` : ou x parmi ses numéros en plus, hotfix 13.11), `bst.get(x)` ≡
  *  `valid.filter(e=>e.baustelle===x)`, `bstN.get(x)` ≡ `valid.filter(e=>nrmBst(e.baustelle)===x)`,
  *  `mitAnr(set)` ≡ `valid.filter(e=>e.anr&&set.has(clean(e.anr)))` (banc de parité : statistik-p1). */
-export function einsatzIndex(valid,rnOf){
+export function einsatzIndex(valid,rnOf,weitereOf=null){
   const nr=new Map(),anr=new Map(),bst=new Map(),bstN=new Map(),pos=new Map();
   const leg=(m,k,e)=>{const l=m.get(k);if(l)l.push(e);else m.set(k,[e]);};
-  (valid||[]).forEach((e,i)=>{pos.set(e,i);leg(nr,rnOf(e),e);if(e.anr)leg(anr,clean(e.anr),e);leg(bst,e.baustelle,e);leg(bstN,nrmBst(e.baustelle),e);});
+  (valid||[]).forEach((e,i)=>{pos.set(e,i);const n0=rnOf(e);leg(nr,n0,e);if(weitereOf)new Set(weitereOf(e)||[]).forEach(n=>{if(n&&n!==n0)leg(nr,n,e);});if(e.anr)leg(anr,clean(e.anr),e);leg(bst,e.baustelle,e);leg(bstN,nrmBst(e.baustelle),e);});
   const mitAnr=(set)=>{const teile=[];set.forEach(a=>{const l=anr.get(a);if(l)teile.push(l);});
     return teile.length===1?teile[0]:teile.flat().sort((a,b)=>pos.get(a)-pos.get(b));};
   return{nr,anr,bst,bstN,mitAnr};}

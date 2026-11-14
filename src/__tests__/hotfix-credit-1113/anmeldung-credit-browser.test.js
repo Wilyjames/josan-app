@@ -8,7 +8,8 @@
 //   ② rien ne déborde, ni la page ni la racine .jg-root (qui CACHE son débordement : un enfant centré
 //      plus large qu'elle y est coupé À GAUCHE sans barre — le défaut de la capture du propriétaire) ;
 //   ③ le crédit tient dans la largeur, le nom n'est pas coupé (une seule boîte de ligne) ;
-//   ④ diagnostic : les éléments du bloc .jg-wrap qui sortent de la fenêtre sont nommés dans le message.
+//   ④ diagnostic : les éléments du bloc .jg-wrap qui sortent de la fenêtre sont nommés dans le message ;
+//      ceux de la racine hors de .jg-wrap aussi (wurzelAussen, dans le message de ②) — la lueur animée y était.
 //  Captures : si RENDU_DIR est posé, anmeldung-<breite>-<thème>.png (pleine fenêtre).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -52,7 +53,9 @@ async function messen(breite, theme) {
       const credit = document.querySelector(".jg-desktop-credit"), name = credit ? credit.querySelector("span") : null;
       const aussen = [...wrap.querySelectorAll("*")].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.left < -0.5 || b.right > w + 0.5); })
         .slice(0, 8).map((e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.split(" ").join(".") : ""} [${r(e).l}, ${r(e).r}]`);
-      return { sw: document.documentElement.scrollWidth, root: root ? { sw: root.scrollWidth, cw: root.clientWidth } : null,
+      const wurzelAussen = root ? [...root.children].filter((e) => e !== wrap).filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.left < -0.5 || b.right > w + 0.5); })
+        .map((e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.split(" ").join(".") : ""} [${r(e).l}, ${r(e).r}]`) : [];
+      return { sw: document.documentElement.scrollWidth, root: root ? { sw: root.scrollWidth, cw: root.clientWidth } : null, wurzelAussen,
         form: r(form), credit: credit ? { ...r(credit), sw: credit.scrollWidth, cw: credit.clientWidth } : null,
         nameZeilen: name ? name.getClientRects().length : 0, thema: document.documentElement.getAttribute("data-theme") || "", aussen };
     }, breite);

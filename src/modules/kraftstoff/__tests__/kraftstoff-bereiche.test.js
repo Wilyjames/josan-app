@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
 
-const SEGS = ["ar", "anfragen", "belege", "zuordnung", "rueck", "verbrauch", "navigation", "bericht", "einstellungen"];
+const SEGS = ["postfach", "ar", "anfragen", "belege", "zuordnung", "rueck", "verbrauch", "navigation", "bericht", "einstellungen"];
 const src = readFileSync("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", "utf8");
 const sheet = readFileSync("src/styles/modulPremium.js", "utf8");
 

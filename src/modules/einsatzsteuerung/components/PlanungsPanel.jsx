@@ -320,7 +320,7 @@ export default function PlanungsPanel({
         /* Wortlaut 474 : au téléphone, une ligne de la rangée (titre en petite
            capitale, compte à droite, chevron) ; elle ouvre le tiroir. */
         <header className="pa2-kopf">
-          <button type="button" className="pa2-btn pa2-griff dispo-falte-kopf" data-anker="planung.tiroir-oeffnen"
+          <button type="button" className="pa2-btn pa2-griff dispo-falte-kopf" data-anker="planung.tiroir-oeffnen" data-tut-tipp=""
             aria-expanded={tiroir} onClick={() => setTiroir(true)}>
             <span className="dispo-falte-titel">{tt("Planungsassistent")}</span>
             {zahlZuTun ? <span className="pa2-zahl dispo-falte-zahl">{zahlZuTun}</span> : null}

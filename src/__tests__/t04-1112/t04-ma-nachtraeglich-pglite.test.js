@@ -14,6 +14,9 @@ import path from "node:path";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 
 const MIG = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).find((f) => /_t04_ma_nachtraeglich\.sql$/.test(f));
+// HOTFIX TANK (M4.hotfix-tank, 13.11) : 432670 enveloppe state:fuelreq.anfragen dans un 2e « schalter » (AUS = cette règle mot pour mot) ;
+// ce banc juge la forme posée par T04 seule : 432670 sort de ses deux mondes (son propre banc : hotfix-tank-1113).
+const HOTFIX_TANK = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /_hotfix_tank_anfrage_korrektur\.sql$/.test(f));
 const KEY = "state:fuelreq";
 const SCHALTER = "kraftstoff:ma_nachtraeglich";
 const A = (id, x = {}) => ({ id, maId: "anna-a", name: "Anna Arndt", status: "eingereicht", betragVorschlag: 20, grund: "", createdAt: "2026-11-10T07:00:00Z", besonderheit: true, schichtId: null, ...x });
@@ -60,7 +63,7 @@ describe("T04 · serveur : corriger, retirer, « Beleg verloren » (règle MA de
   let ohne, mit;
   beforeAll(async () => {
     expect(MIG, "la migration T04 est dans supabase/migrations").toBeTruthy();
-    ohne = await welt([MIG]); mit = await welt([]);
+    ohne = await welt([MIG, ...HOTFIX_TANK]); mit = await welt([...HOTFIX_TANK]);
   }, 300000);
   afterAll(async () => { await ohne?.close(); await mit?.close(); });
 

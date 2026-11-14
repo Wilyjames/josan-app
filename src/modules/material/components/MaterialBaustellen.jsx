@@ -36,6 +36,7 @@ import {
 import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
 import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilanz } from "../baustelleArtikelweise.js";
 import { offeneMeldungen } from "../nichterhalten.js";
+import AusgabeArtWahl from "./AusgabeArtWahl.jsx"; import { ausgabeAblageFotoAn, uebergabeFelder, ablageFehler } from "../ausgabeArt.js"; import { prepFile, saveFile } from "../../../lib/files.js";   // HOTFIX ausgabe-art (Inhaber 13.11.)
 import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
@@ -100,6 +101,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   const [fokus, setFokus] = useState(null);         // zuletzt gescannter Artikel (Zeile hervorgehoben)
   const [scan, setScan] = useState(false);
   const [zusatz, setZusatz] = useState("");
+  const [artWahl, setArtWahl] = useState(null);     // HOTFIX ausgabe-art : { bs, z, stufe: "wahl"|"abgelegt", ort, foto }
 
   const lager = useMemo(() => (inventar || []).map((a) => ({ a, frei: artikelStand(a, bewegungen, { verbrauch }).imLager }))
     .filter((x) => x.frei > 0).sort((x, y) => String(x.a.name).localeCompare(String(y.a.name), "de")), [inventar, bewegungen, verbrauch]);
@@ -146,22 +148,64 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     } finally { setBusy(false); }
   };
 
-  const ausgabeArtikel = async (bs, z) => {
+  // HOTFIX ausgabe-art (Inhaber 13.11.) — `art` null : wie heute (Schalter AUS). « persoenlich » / « abgelegt » :
+  // die Felder der Übergabeart ; bei « abgelegt » wird das Foto ERST nach der Prüfung des Plans gespeichert.
+  const ausgabeArtikel = async (bs, z, art = null, ablage = null) => {
     const geplant = geplanteAuf(bs) || [];
     const name = clean(empf.name);
     const ma = (mitarbeiter || []).find((m) => normName(m.name) === normName(name));
     const menge = aw[z.artikelId] ?? z.vorschlag;
-    const plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], {
-      wer, empfaenger: name, empfaengerId: (ma && ma.id) || null,
+    const opts = { wer, empfaenger: name, empfaengerId: (ma && ma.id) || null,
       empfaengerGeplant: name ? geplant.some((n) => normName(n) === normName(name)) : null,
-      abweichungGrund: empf.grund, gueltigeBaustellen: baustellen && baustellen.length ? baustellen : null, inventar });
-    if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
+      abweichungGrund: empf.grund, gueltigeBaustellen: baustellen && baustellen.length ? baustellen : null, inventar };
+    let plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], opts);
+    if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return false; }
+    if (art === "abgelegt") {
+      const f = ablageFehler({ ort: ablage && ablage.ort, foto: ablage && ablage.foto, empfaengerId: opts.empfaengerId });
+      if (f) { toast && toast(tt(f), "err"); return false; }
+    }
     setBusy(true); toast && toast("⏳ " + tt("Ausgabe wird gebucht …"));
     try {
+      if (art === "abgelegt") {
+        const pf = await prepFile(ablage.foto, 1600);
+        const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matablage-" + Date.now();
+        await saveFile(fotoId, pf);
+        plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], { ...opts, uebergabe: uebergabeFelder("abgelegt", { ort: ablage.ort, fotoId, fotoName: pf.name }) });
+      } else if (art === "persoenlich") plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], { ...opts, uebergabe: uebergabeFelder("persoenlich") });
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Ausgabe(n) gebucht");
       if (!r.abgelehnt.length) setAw((x) => { const n = { ...x }; delete n[z.artikelId]; return n; });
-    } finally { setBusy(false); }
+      return !r.abgelehnt.length;
+    } catch (e) { toast && toast(tt((e && e.message) || "Foto konnte nicht gespeichert werden"), "err"); return false; }
+    finally { setBusy(false); }
+  };
+  // Schalter AUS : « Ausgeben » bucht sofort (wie heute). EIN : erst die Wahl der Übergabeart.
+  // Die Prüfung des Plans (Empfänger, Grund, Menge) kommt VOR der Wahl : man wählt nicht, um danach abgewiesen zu werden.
+  const ausgabeKlick = (bs, z) => (ausgabeAblageFotoAn() ? artWahlOeffnen(bs, z) : ausgabeArtikel(bs, z));
+  const artWahlOeffnen = (bs, z) => {
+    const geplant = geplanteAuf(bs) || [], name = clean(empf.name);
+    const vorab = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge: aw[z.artikelId] ?? z.vorschlag }], { wer, empfaenger: name,
+      empfaengerGeplant: name ? geplant.some((n) => normName(n) === normName(name)) : null, abweichungGrund: empf.grund, inventar });
+    if (vorab.fehler.length) { toast && toast(vorab.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
+    setArtWahl({ bs, z, stufe: "wahl", ort: "", foto: null });
+    setTimeout(() => { try { const el = document.querySelector('[data-anker="material-ausgabe-art"]'); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* ohne DOM */ } }, 50);   // nav37b …db0w : « start », sinon le bas de la carte d'au-dessus reste coupé dans la liste qui défile (390)
+  };
+  const artWahlSchirm = (bs) => {
+    const w = artWahl;
+    if (!w || normName(w.bs) !== normName(bs)) return null;
+    const ma = (mitarbeiter || []).find((m) => normName(m.name) === normName(clean(empf.name)));
+    const fertig = async (art, ablage) => { if (await ausgabeArtikel(w.bs, w.z, art, ablage)) setArtWahl(null); };
+    return (
+      <AusgabeArtWahl artikelName={w.z.name} menge={aw[w.z.artikelId] ?? w.z.vorschlag} einheit={w.z.einheit || ""} stufe={w.stufe}
+        ort={w.ort} fotoName={w.foto ? w.foto.name : null} busy={busy}
+        fehler={w.stufe === "abgelegt" ? ablageFehler({ ort: w.ort, foto: w.foto, empfaengerId: (ma && ma.id) || null }) : null}
+        onPersoenlich={() => fertig("persoenlich")}
+        onAbgelegt={() => setArtWahl((x) => (x ? { ...x, stufe: "abgelegt" } : x))}
+        onOrt={(ort) => setArtWahl((x) => (x ? { ...x, ort } : x))}
+        onFoto={(foto) => setArtWahl((x) => (x ? { ...x, foto } : x))}
+        onBuchen={() => fertig("abgelegt", { ort: w.ort, foto: w.foto })}
+        onZurueck={() => setArtWahl((x) => (x ? { ...x, stufe: "wahl" } : x))}
+        onAbbrechen={() => setArtWahl(null)} />);
   };
 
   // Der QR gilt dem ARTIKEL : gescannt, wird er in der Liste DIESER Baustelle gesucht.
@@ -234,11 +278,12 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 <td data-l="">{z.imBestand && (
                   <button className="btn-prim sm" data-anker="material-artikel-ausgeben" disabled={busy || !(z.imLager > 0)}
                     title={!(z.imLager > 0) ? tt("Nichts davon im Lager — nicht ausgebbar") : ""}
-                    onClick={() => ausgabeArtikel(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
+                    onClick={() => ausgabeKlick(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
               </tr>))}
             {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.")}</td></tr>}
           </tbody></table>
         </div>
+        {artWahlSchirm(bs)}
         <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
           <JosanWahl className="inp sm w-text" value={zusatz} aria-label={tt("Weiteren Artikel hinzufügen")} onChange={(e) => {
             const id = e.target.value; setZusatz("");
@@ -247,7 +292,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
             <option value="">{tt("+ Weiteren Artikel (nicht geplant) hinzufügen …")}</option>
             {lager.filter(({ a }) => !liste.some((z) => z.artikelId === a.id)).map(({ a, frei }) => <option key={a.id} value={a.id}>{a.name} ({zahlDe(frei)})</option>)}
           </JosanWahl>
-          <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Schließen")}</button>
+          <button className="btn-ghost" onClick={() => { setModus(null); setArtWahl(null); }}>{tt("Schließen")}</button>
         </div>
       </div>);
   };
@@ -277,7 +322,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         {modus && modus.art === "ausgabe" && !gruppen.some((g) => normName(g.baustelle) === normName(modus.bs)) && ausgabeFormular(modus.bs)}
         {!gruppen.length
           ? (gruppenAlle.length ? null : <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein Material auf einer Baustelle.")}</span></div>)
-          : <div className="kf-liste" style={{ marginTop: 10 }}>
+          : <div className={"kf-liste" + (modus ? " ganz" : "")} style={{ marginTop: 10 }}>
             {gruppen.map((g) => {
               const k = normName(g.baustelle);
               const istAuf = auf === k;
