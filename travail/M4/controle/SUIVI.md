@@ -755,3 +755,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 41/42 inchangés (f62eaafd35 / 45f75e7dc4) : cascade 40 pas encore faite.
 - A.mig : t40 1a730ccaf1 (432590 acceptée), t41 68404700f8 (432970 v3, aux quatre yeux), t42 c5fb984d4a (433660 encore avec DELETE).
 - Verrou allumage : aucun allumage, CTRL le tient.
+
+## 13:49Z
+- a2-droits : bisect zurueck ③ confirmé (433000 = P04). OUI (a) redit. Pour (b) unterkunft_probleme : la réponse est déjà dans t40-sql (UK_PROBLEME_1112, exclusion + liste ③, source m1/ba-18, ordre M2 13.11, C1.b reste à 13). Rejeu demandé sur @1a730ccaf1 + P04.
