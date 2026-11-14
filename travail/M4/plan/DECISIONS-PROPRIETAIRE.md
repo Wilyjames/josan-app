@@ -261,3 +261,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:41Z · AB-98 l.789 : exécution de CTRL acceptée (remplacement pur au 40 = la l.789 du 41 au caractère ; 0 conflit, 0 doublon).
 - 16:41Z · Sweep élargi au writer pur (jusqu'à 125 portes) : NON au 41 → TROUS.
 - 16:41Z · urlaubKuerzung grund (P36) : écrivain unique = DIAG (kontrollen.mjs + banc). M5 ne refait pas ce remplacement.
+- 16:44Z · H10 : kit au 40 FAIT (4 migrations hygiene déjà en prod) ; correctifs au 42 = PERF + A.mig (433760), 0 DELETE ; pose-hygiene.mjs par M4 à la pose prod du 42.
