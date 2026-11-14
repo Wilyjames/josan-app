@@ -388,3 +388,11 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 41 | plan-b P46, P48 | M5 (m5/t41-plan-b-1114-r) | pas au 41 | RENDU attendu |
 | 41 | l.82 P3 P52 part 2 | VERLAUF (selon M3.lnp3) | dernière branche 13:46Z | ALERTE > 60 min, état demandé |
 | 41 | P55 ligne styles.js l.2991 | ASM-41-42 | feu 16:24Z | — |
+
+## Porteurs donnés par M4 (16:22Z) — réservations exigées avant 16:40Z, vérifiées à la passe 2
+| Train | Ligne | Porteur | Réservation |
+|---|---|---|---|
+| 42 | l.16 P2 A9 | M5 / C6 | à vérifier 16:40Z |
+| 42 | l.21 P2 A18 | VERLAUF si trace (avec P52 part 2), sinon M5 couloir SQL à 16:40Z | à vérifier 16:40Z |
+| 42 | l.110 P4 VW-15, l.111 VW-16 | M5 / C9, sommé de lancer ou montrer la trace | à vérifier 16:40Z |
+| 42 | l.75 P3 P107 | M3 (plan-b, sinon plan-a) ; donnée prod → M4 par l'app | à vérifier 16:40Z |
