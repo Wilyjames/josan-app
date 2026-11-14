@@ -14,9 +14,9 @@ const PLAN = [{
   tag: "KW40", monday: "2026-09-28T00:00:00.000Z",
   blocks: [
     { titles: { 1: "Musterstadt" }, days: { 1: { uhrzeit: "06:00-16:00" } },
-      pers: [{ perDay: { 1: { gemeldet: "Anton Muster" } } }] },
+      pers: [{ perDay: { 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }] },
     { titles: { 1: "Anderstadt" }, days: { 1: { uhrzeit: "09:00-17:00" } },
-      pers: [{ perDay: { 1: { gemeldet: "Anton Muster" } } }] },
+      pers: [{ perDay: { 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }] },
   ],
 }];
 const monde = (weeks) => ({ weeks, mitarbeiter: [{ id: "m1", name: "Anton Muster", start: "" }],

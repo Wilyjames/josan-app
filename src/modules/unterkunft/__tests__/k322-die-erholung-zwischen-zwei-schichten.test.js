@@ -30,7 +30,7 @@ const PLAN = [{
   blocks: [{
     titles: { 3: "Musterstadt", 4: "Musterstadt" },
     days: { 3: { uhrzeit: "22:00-06:00" }, 4: { uhrzeit: "07:00-16:00" } },
-    pers: [{ perDay: { 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
+    pers: [{ perDay: { 3: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 4: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }],
   }],
 }];
 /** Deux jours réglementaires : lundi et mardi, 07:00-16:00. */
@@ -39,7 +39,7 @@ const PLAN_OK = [{
   blocks: [{
     titles: { 0: "Musterstadt", 1: "Musterstadt" },
     days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" } },
-    pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" } } }],
+    pers: [{ perDay: { 0: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }],
   }],
 }];
 const monde = (weeks, start = "90402 Nürnberg") => ({

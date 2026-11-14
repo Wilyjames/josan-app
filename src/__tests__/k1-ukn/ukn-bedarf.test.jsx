@@ -23,7 +23,7 @@ const KW45 = { jahr: 2026, kw: 45 };
 const leer = { kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "" };
 const block = (titel, personen, tage = [0, 1, 2], addr = "") => ({ addr, titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? titel : "")),
   days: Array(7).fill({ ...leer, uhrzeit: "07:00-15:00" }),
-  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
+  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n, abgerechnet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
 const WEEKS = [
   { tag: "26.10-01.11.26", monday: new Date(2026, 9, 26).toISOString(), blocks: [block("Hbf Speyer", ["Anna", "Bilal", "Carlo"], [0, 1, 2, 3, 4]), block("Gleis Nord", ["Dora"], [3]), block("Ohne Adr", ["Emil"], [1])] },
   { tag: "02.11-08.11.26", monday: new Date(2026, 10, 2).toISOString(), blocks: [block("Hbf Speyer", ["Fritz"], [0, 1])] }];

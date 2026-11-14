@@ -38,7 +38,7 @@ const woche = ({ titel = "Musterstadt", tage = [0, 1, 2], uhrzeit = "07:00-16:00
   blocks: [{
     titles: Object.fromEntries(tage.map((d) => [d, titel])),
     days: Object.fromEntries(tage.map((d) => [d, { uhrzeit, status }])),
-    pers: [{ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: wer }])) }],
+    pers: [{ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: wer, abgerechnet: wer }])) }],
   }],
 });
 

@@ -14,7 +14,7 @@ const woche = (monday, titel, name, tage) => ({
   tag: monday, monday,
   blocks: [{ titles: Object.fromEntries(tage.map((d) => [d, titel])),
     days: Object.fromEntries(tage.map((d) => [d, { uhrzeit: "07:00-16:00" }])),
-    pers: [{ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: name }])) }] }],
+    pers: [{ perDay: Object.fromEntries(tage.map((d) => [d, { gemeldet: name, abgerechnet: name }])) }] }],
 });
 const monde = (weeks) => ({ weeks, mitarbeiter: [{ id: "m1", name: "Anton Muster", start: "" }],
   baustellenAdr: {}, unterkuenfte: [], zuordnungen: [], kandidaten: [], tankAnfragen: [],

@@ -52,7 +52,7 @@ const woche = (addr = KASTEN_ADR, tage = 5) => ([{
     titles: Object.fromEntries([...Array(tage)].map((_, i) => [i, "Musterstadt"])),
     days: Object.fromEntries([...Array(tage)].map((_, i) => [i, { uhrzeit: "07:00-16:00" }])),
     pers: [{ perDay: Object.fromEntries([...Array(tage)]
-      .map((_, i) => [i, { gemeldet: "Anton Muster" }])) }],
+      .map((_, i) => [i, { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }])) }],
   }],
 }]);
 

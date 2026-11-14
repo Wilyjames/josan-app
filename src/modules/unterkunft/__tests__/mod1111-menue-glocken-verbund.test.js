@@ -42,7 +42,7 @@ describe("① le compteur « Unterkunft fehlt » lit le domicile par le NOM, mê
   });
   it("et le chemin entier depuis le plan (weekEinsaetze) tient", () => {
     const w = { ...woche, blocks: [{ addr: CHANTIER, titles: { 0: "Musterstadt" },
-      days: { 0: { uhrzeit: "07:00-16:00", status: "" } }, pers: [{ perDay: { 0: { gemeldet: "Anton Muster", maId: "m10" } } }] }] };
+      days: { 0: { uhrzeit: "07:00-16:00", status: "" } }, pers: [{ perDay: { 0: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster", maId: "m10", abMaId: "m10" } } }] }] };
     const l = unterkunftFehltListe({ week: w, einsaetze: weekEinsaetze(w), unterkuenfte: [], startVon });
     expect(l).toHaveLength(1);
   });
@@ -51,7 +51,7 @@ describe("① le compteur « Unterkunft fehlt » lit le domicile par le NOM, mê
 describe("② les cloches du besoin tiennent une liste de Mitarbeiter trouée", () => {
   const woche = (titles, perDay) => ({ monday: "2026-11-09T00:00:00.000Z", blocks: [{ titles, days: {}, pers: [{ perDay }] }] });
   it("une entrée vide dans la liste des Mitarbeiter ne fait pas tomber le veilleur", () => {
-    const w = woche({ 0: "Mannheim Hbf" }, { 0: { gemeldet: "Tobias Kern" } });
+    const w = woche({ 0: "Mannheim Hbf" }, { 0: { gemeldet: "Tobias Kern", abgerechnet: "Tobias Kern" } });
     expect(() => planEintraegeAb([w], [null, { name: "Tobias Kern", start: LOIN }], "")).not.toThrow();
     expect(planEintraegeAb([w], [null, { name: "Tobias Kern", start: LOIN }], "")["Mannheim Hbf"][0].start).toBe(LOIN);
     expect(() => kwBelegung({ weeks: [w], mitarbeiter: [null, { name: "Tobias Kern", start: LOIN }], unterkuenfte: [],

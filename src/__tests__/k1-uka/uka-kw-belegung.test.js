@@ -13,7 +13,7 @@ const MONTAG44 = new Date(2026, 9, 26).toISOString();   // so speichert die App 
 const leer = { kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "" };
 const block = (titel, personen, tage = [0, 1, 2]) => ({ addr: "", titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? titel : "")),
   days: Array(7).fill({ ...leer, uhrzeit: "07:00-15:00" }),
-  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
+  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n, abgerechnet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
 const WEEKS = [{ tag: "26.10-01.11.26", monday: MONTAG44, blocks: [block("Hbf Speyer", ["Anna", "Bilal", "Carlo"]), block("Gleis Nord", ["Dora"], [3])] },
   { tag: "02.11-08.11.26", monday: new Date(2026, 10, 2).toISOString(), blocks: [block("Hbf Speyer", ["Emil"])] }];
 const MA = [{ id: "m1", name: "Anna", start: "Fernstr. 2, 10115 Berlin" }, { id: "m2", name: "Bilal", start: "Fernstr. 3, 10115 Berlin" },

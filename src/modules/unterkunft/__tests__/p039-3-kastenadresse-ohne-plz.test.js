@@ -15,7 +15,7 @@ import { faelleAusPlan } from "../pruefung.js";
 const leer = { kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "" };
 const block = (titel, personen, addr, tage = [0, 1]) => ({ addr, titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? titel : "")),
   days: Array(7).fill({ ...leer, uhrzeit: "07:00-15:00" }),
-  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
+  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: n, abgerechnet: n } : { funktion: "", gemeldet: "" })) })), mat: [] });
 const KW46 = { jahr: 2026, kw: 46 };
 const wochen = (addr) => [{ tag: "09.11-15.11.26", monday: new Date(2026, 10, 9).toISOString(), blocks: [block("Probe Gbf", ["Pia Probe"], addr)] }];
 const MA = [{ id: "p1", name: "Pia Probe", start: "Fernstr. 2, 10115 Berlin" }];
