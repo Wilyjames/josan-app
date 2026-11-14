@@ -1379,6 +1379,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/gf-profil-v2.md",
    "migration": null
+  },
+  {
+   "quelle": "read_from",
+   "cle": "gf:kachel_nicht_gemessen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/gf-kachel-nicht-gemessen.md",
+   "migration": null
   }
  ]
 }

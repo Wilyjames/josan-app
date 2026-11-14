@@ -28,7 +28,7 @@ import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenP
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
-import { useKoordination } from "../hooks.js";
+import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
@@ -91,7 +91,7 @@ import {
   // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
   // logique, pas en double dans les deux ecrans qui montrent les MEMES
   // Kennzahlen des MEMES Berichte.
-  kennzahlWert, berichtText,
+  kennzahlWert, berichtText, NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_ROLLEN,   // GF-07 K23.16
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -292,7 +292,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
     let kachelDaten = null; const abteilungsKacheln = (d) => abteilungsKachelnAlle((kachelDaten = d));   // gf38 L2 (13.11) : les mêmes données, retenues pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
     const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
-      einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
+      einsatz: kachelNichtGemessenAn() ? { schichten: week ? computeWeek(week).schichten : undefined, unbestaetigt: (week && !ub.laedt) ? (ub.badge || 0) : undefined } : { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 }, ...(kachelNichtGemessenAn() ? { nichtGemessen: true } : {}),   // GF-07 K23.16 : sous « an », non mesuré reste undefined (comme bestaetigungOffen) ; AUS = la ligne d'avant
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
@@ -650,7 +650,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 <div className="kf-item-h">
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
-                <div className="gf-kachel-haupt">{c.haupt}</div>
+                <div className="gf-kachel-haupt">{(kachelNichtGemessenAn() && kachelLuecke(c, geldStumm)) || <>{c.haupt}</>}</div>
                 {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
                     classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
                     existé comme jeton, le repli sortait un rouge étranger. */}
@@ -677,7 +677,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
                         data-regel={regel || undefined}
                         data-entscheidung={ids || undefined}>
-                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : m.wert}</b></span>
                     );
                   })}
                 </div>
@@ -1256,4 +1256,22 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
   }
+}
+
+// ============================================================
+//  GF-07 · COCKPIT-TEST K23.16 (train 41, C1a ; source fix/cockpit-k23-kachel-luecke @2892a16e9c,
+//  réécrit sur la tête du jour) — LES KACHELN DISENT LEURS LACUNES. En fin de fichier : les lignes
+//  de ce fichier sont citées par les registres. Derrière read_from["gf:kachel_nicht_gemessen"] = "an"
+//  (AUS par défaut : rien ne change à l'écran). Sous « an », quand l'argent n'a pas été mesuré
+//  (`geldFehler`), les Kacheln en euro disent « nicht gemessen » au lieu de « 0,00 € », comme la
+//  Gesamtlage ; le compteur « nicht bestätigt » d'une semaine pas encore lue aussi.
+// ============================================================
+export function kachelNichtGemessenAn() { try { return schalterAn(KACHEL_NICHT_GEMESSEN_SCHALTER); } catch { return false; } }
+
+// Rend le mot de la lacune, traduit, ou `null` : le chiffre principal mesuré reste rendu tel quel,
+// hors traduction (constat n°336 ⑧, inchangé). Exporté pour le banc.
+export function kachelLuecke(c, geldStumm) {
+  if (!c) return null;
+  if (geldStumm && KACHEL_GELD_ROLLEN.includes(c.rolle)) return tt(NICHT_GEMESSEN_KACHEL);
+  return c.haupt === NICHT_GEMESSEN_KACHEL ? tt(c.haupt) : null;
 }
