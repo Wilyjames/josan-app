@@ -411,3 +411,77 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 41 | e2-stammdaten ×4 (= A8 voulu) | a2-droits | recapture DROITS-LIB demandée | — |
 | 41 | codeWiderspruch urlaubKuerzung.entscheiden | DIAG | à trancher au 41 | fiche écrite par M5 |
 | 40 | sim5-t6u (UK-01 8c110bc72a, épingle 2532) | M5 C8 (via M4) | rouge déclaré | ACTE avec ancres |
+
+## Passe 2 bis (16:40Z) — plan 2 par patch-id puis contenu (src hors bancs/docs/json)
+| Train | l. | Ligne | Mesure | Source |
+|---|---|---|---|---|
+| 40 | 14 | P2 B8 | contenu 34/37 = 92% | 6578e2aa0a |
+| 40 | 15 | P2 C1 | contenu 0/2 = 0% | 0b8a48f337 |
+| 40 | 16 | P2 C3 | DANS (ancêtre) bf1a0b78dc  | bf1a0b78dc |
+| 40 | 17 | P2 C7 | contenu 313/366 = 86% | 4751b27e6e |
+| 40 | 18 | P2 E1 | contenu 340/340 = 100% | 0c43792ded |
+| 40 | 19 | P2 F2 | contenu 123/123 = 100% | e29b453286 |
+| 40 | 20 | P2 F6 | contenu 7/174 = 4% | efc1a78605 |
+| 40 | 21 | P2 F10 | contenu 24/24 = 100% | a745016055 |
+| 40 | 22 | P2 G1 | contenu 7/7 = 100% | 00a585bd33 |
+| 40 | 23 | P2 G2 | contenu 19/19 = 100% | b22b51b7d7 |
+| 40 | 24 | P2 G3 | contenu 39/39 = 100% | dd2a7b93e8 |
+| 40 | 25 | P2 G4 | contenu 47/47 = 100% | 1bf1659c11 |
+| 40 | 26 | P2 H2 | contenu 3/13 = 23% | 78bc3693bc |
+| 40 | 27 | P2 H3 | contenu 1/1 = 100% | 6e249137a0 |
+| 40 | 28 | P2 H10 | contenu 0/188 = 0% | 01f3bce167 |
+| 40 | 30 | P2 J2 | DANS (ancêtre) 133a11abf9  | 133a11abf9 |
+| 40 | 31 | P2 J3 | contenu 46/46 = 100% | f14222bbc0 |
+| 40 | 32 | P2 J5 | DANS (ancêtre) 58fdd91534  | 58fdd91534 |
+| 40 | 33 | P2 L6 | contenu 2/2 = 100% | 60693b6cce |
+| 41 | 31 | P2 A5 | contenu 421/465 = 91% | b6f33ab042 |
+| 41 | 32 | P2 A6 | contenu 9/504 = 2% | fbbecbd607 |
+| 41 | 33 | P2 A7 | contenu 421/465 = 91% | b6f33ab042 |
+| 41 | 34 | P2 A8 | contenu 0/25 = 0% | a2559725b7 |
+| 41 | 36 | P2 A15 | contenu 7/17 = 41% | fa20006073 |
+| 41 | 37 | P2 B1 | contenu 55/55 = 100% | 7c8cb15515 |
+| 41 | 38 | P2 B3 | contenu 27/54 = 50% | 49eef180a9 |
+| 41 | 39 | P2 B11 | contenu 80/113 = 71% | 1af4f418fd |
+| 41 | 40 | P2 B12 | contenu 2/135 = 1% | 6666e2e6e3 |
+| 41 | 41 | P2 B15 | contenu 0/54 = 0% | eea145405b |
+| 41 | 42 | P2 B16 | contenu 254/348 = 73% | d8c5d1274d |
+| 41 | 43 | P2 C2 | contenu 0/97 = 0% | aa0d06acb9 |
+| 41 | 44 | P2 C5 | contenu 68/76 = 89% | c61cf83a8c |
+| 41 | 45 | P2 C6 | contenu 3/15 = 20% | 204b040fc4 |
+| 41 | 46 | P2 C8 | contenu 6/8 = 75% | 41c9d8a499 |
+| 41 | 47 | P2 C9 | contenu 6/8 = 75% | 41c9d8a499 |
+| 41 | 48 | P2 D5 | contenu 0/117 = 0% | 0e8d0888bb |
+| 41 | 49 | P2 D6 | contenu 0/112 = 0% | a000822ffa |
+| 41 | 50 | P2 D7 | contenu 46/49 = 94% | 2f371a28de |
+| 41 | 52 | P2 E5 | contenu 937/1003 = 93% | 5a6fe4a7e4 |
+| 41 | 53 | P2 F3 | contenu 3/34 = 9% | 0871a980d9 |
+| 41 | 54 | P2 F5 | contenu 3/15 = 20% | 204b040fc4 |
+| 41 | 56 | P2 G5 | contenu 150/185 = 81% | f7c48f8e4c |
+| 41 | 57 | P2 G7 | contenu 574/580 = 99% | e4668b7f92 |
+| 41 | 58 | P2 H1 | contenu 53/86 = 62% | 3600fbe41b |
+| 41 | 59 | P2 H4 | contenu 53/2745 = 2% | 3fadf21efd |
+| 41 | 60 | P2 H5 | contenu 0/12 = 0% | 806a725da7 |
+| 41 | 61 | P2 H6 | contenu 34/92 = 37% | 6aa4d886b1 |
+| 41 | 62 | P2 H8 | contenu 599/835 = 72% | 49cd96feaf |
+| 41 | 64 | P2 J1 | contenu 75/83 = 90% | 1a31f73280 |
+| 41 | 65 | P2 K1 | contenu 92/92 = 100% | 2351187d47 |
+| 41 | 66 | P2 L4 | contenu 127/338 = 38% | 5154555a8a |
+| 42 | 16 | P2 A9 | contenu 212/318 = 67% | adbc7bd386 |
+| 42 | 17 | P2 A11 | contenu 0/19 = 0% | 0ba36ee6e8 |
+| 42 | 19 | P2 A16 | contenu 0/291 = 0% | 332ce27609 |
+| 42 | 20 | P2 A17 | contenu 43/167 = 26% | a1bd382c70 |
+| 42 | 21 | P2 A18 | contenu 43/234 = 18% | 6ec122993c |
+| 42 | 28 | P2 B2 | contenu 0/126 = 0% | 02e5d83bde |
+| 42 | 35 | P2 B13 | contenu 2/282 = 1% | 9642d99804 |
+| 42 | 36 | P2 B14 | contenu 2/282 = 1% | 9642d99804 |
+| 42 | 38 | P2 C10 | contenu 94/331 = 28% | c0c59ef82c |
+| 42 | 39 | P2 C11 | contenu 0/177 = 0% | 80fbf9a7f5 |
+| 42 | 40 | P2 D11 | contenu 711/892 = 80% | acb7f21446 |
+| 42 | 41 | P2 E3 | contenu 458/967 = 47% | e66c82e88d |
+| 42 | 42 | P2 E4 | contenu 459/1093 = 42% | ae0d95d5e5 |
+| 42 | 43 | P2 F4 | contenu 43/234 = 18% | 6ec122993c |
+| 42 | 45 | P2 G6 | contenu 251/261 = 96% | e986559c88 |
+| 42 | 46 | P2 H7 | contenu 94/331 = 28% | c0c59ef82c |
+| 42 | 48 | P2 I1 | contenu 4/158 = 3% | e033ecc896 |
+| 42 | 49 | P2 I2 | contenu 9/478 = 2% | 12e5634f06 |
+Vérifiés à la main au 40 : C1 réécrit (AuthGate.jsx l.604), F6 renuméroté (402100), H2 (f820bc97a4). ALERTE : T40 l.28 H10 absent → PERF. 41/42 < 50 % : à vérifier à la main (SQL renuméroté/réécrit possible), passe 3.
