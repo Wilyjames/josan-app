@@ -168,3 +168,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - ACTE c-eventlog ⑤ AU GEL (chef-39, une fois pour tout le train) : D4 trg_12_fuelreq_rueckzahlung_genehmigt + B5 trg_17_urlaubkuerzung_garde — compter sur la tête gelée, nommer chaque déclencheur.
 - T31 : M3 aussi OUI (A) (…fewi) ; épingle maplan-e1 à ACTER au montage (commit à part en tête du RENDU).
 - 00:55Z D14 @1a6180fdb0 (= be467f + D13 0ba8ee) complet node : 919 joués, 0 rouge propre, sim5 vert. Reste nav 46+11 (nav37). Montage D1 → D13 → D14 en squash après jeton lohnMineurs.js (M4) et paie 3.
+- 01:09Z prod n°6 @9af8019d5b mergée → 39 @d420a94717 (merge simple, 0 conflit, 0 signature, 22520/21440/1901, lecteurs touchés 31/31). Demande M4 …ol4w : jeton kvEigen.js l.26 (L-D7 v2) + ordre D14 → T40 (union lnOptimierung.js l.38). B5 étape 1 @b5c8ad03a7 reçu (7 au gel). E7 @e23f67e465 reçu. D5 RENDU ~02:45Z.
