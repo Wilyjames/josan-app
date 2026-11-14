@@ -825,3 +825,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - ETAT client cf02b466ae CONFORME (177/verlauf 1/0 doublon) → ASM.
 - t42-sql c81c2ed75c : P49 v3 433315 + KS-02 433800, DELETE 0, NUMEROS ok, 0 trailer ; quatre yeux a2-droits saisi, paiea39-r via M4.
 - m3/* inchangées ; verrou tenu.
+
+## 15:25Z — passe
+- 40 @1f7cd7d9f9 conforme ; 2 rouges générés (kontrollen ①, v10.loi ③c) → régénération au gel 40, qui ? (M4).
+- nav37 pas encore staging → remis en priorité ; verrou prod attend.
+- P49 : paiea39-r « v3 OK » mais a2-droits REFUSE → v4 ; bloquant feu SQL 42.
+- Bus M5 : ST-17 cd279df541, MT-04, P57-B e705715f11 → OUI M4 ?
+- m3/* inchangées ; verrou tenu. Prochaine passe 15:38Z (trig_01NsF9bZEr9hDoxJC5MPS13i).
