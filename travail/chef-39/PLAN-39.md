@@ -154,3 +154,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 23:58Z : a/train39b-1113 @6e8c3d108e (prod n°4 718c mergée, 0 conflit) POUSSÉE ; lecteurs node du delta prod (3066, liste par nom) relancés en 3 tranches JSON dans un worktree à part (1re passe coupée par la limite de 20 min, sans résumé) ; rejeu complet au gel de toute façon.
 - LOT H reste (css37b …gyvi) MONTÉ → @5a99c078f1 (0 auteur tiers ; s1-waechter-uhr 11/11).
 - 00:06Z : jeton App.jsx rendu par ba-22 (D5 @81c0bf3908, 22 l. remplacées) → DONNÉ à css37b (rang 6, design-stamm5-refus), vérif. de non-chevauchement avec D5 demandée ; rendre le jeton dès la part App.jsx poussée.
+- verw-c nav (nav37b …2gj3) : 293/294, 0 rouge de code ; verw-c-sondes.rouge demande un dist sondes → nav37b le construit sous le piège (bauen-sondes.mjs) et le joue seul sur 39 @5a99.
