@@ -12,6 +12,14 @@ Règle : une fenêtre à la fois par fichier ; on remplace des lignes, on n'en i
 - roles.js : rien au 41 hors GF-04
 - styles.js : P88 (M3 css37b) et tout item CSS demandé, un à la fois
 
+## Règle générale (M4, 14.11 09:55Z) — appliquée seule par CTRL
+Dans un train : premier PRÊT, premier servi (branche verte sur le gel + liste des lignes). Contraintes fixes : 40 → GF-04 en premier sur App.jsx + roles.js ; 41 → J1 en premier sur App.jsx, E5 en dernier sur App.jsx et backup.js ; 5C-R1 avant 5C-R2 avant F2 ; P68 après P20 ; tout item dont un autre dépend passe avant lui. Plusieurs fichiers à jeton dans un même item : tous les jetons ensemble, ou on attend. roles.js au 41 : autorisé, même règle.
+
+## Train 41 — entrées ajoutées par CTRL (2026-11-14T09:56Z), rang = premier PRÊT dans le cadre ci-dessus
+- App.jsx : P3 P64 (M3 ma-b, 6 l.) ; P3 P44, P3 P46, P3 P48 (M3 plan-b) ; P1 P39, P1 P41, P1 P45 (M3 lu — P1 P45 ≠ P3 P45 plan-a)
+- App.jsx + styles.js (ensemble) : P3 P37, P3 P39 (M3 plan-b) ; P1 P42 (M3 lu)
+- App.jsx + roles.js (ensemble) : P3 P47 (M3 plan-b)
+
 ## Train 42
 - App.jsx : B10 → B13 → I4 puis I1 (M4) ; items M3/M5 selon leurs demandes
 - roles.js : A11 puis A12 (M4)
