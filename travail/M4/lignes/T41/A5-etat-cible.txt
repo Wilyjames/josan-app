@@ -1,0 +1,17 @@
+A5 (433010, train 41) · docs/schalter/ETAT-CIBLE.json · entrée de l'interrupteur ma:schutz_kontoart (A.mig, 14.11)
+ATTENTION : cette entrée est DÉJÀ dans m4/t41-sql-v2-1114 (commit c29a2d11f7, ajoutée en fin de liste avec les entrées
+notation:dispo_zusammenfassung (432970) et notation:note_korrigieren_server (432980)). Si l'assembleuse fusionne
+cette branche, ne pas la poser une seconde fois. Sinon, la poser telle quelle :
+PLACE : dans le tableau des interrupteurs, juste après le bloc dont "cle" vaut "ma:meine_dokumente" (433050, train 40),
+c'est-à-dire après sa ligne fermante « }, ». Indentation d'un espace, comme le reste du fichier.
+BLOC EXACT (9 lignes) :
+  {
+   "quelle": "read_from",
+   "cle": "ma:schutz_kontoart",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-schutz-kontoart.md",
+   "migration": "20261113433010_e7_k1_ma_schutz_kontoart.sql"
+  },
+La fiche docs/schalter/ma-schutz-kontoart.md est aussi dans m4/t41-sql-v2-1114 (texte de l'auteur E7) ; a2-droits la relit.
