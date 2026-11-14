@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-14 03:00.
+Compile le 2026-11-14 13:19.
 
 ## Le compte
 
-538 entrees marquees dans le Wortlaut, dont 5 aux numeros
+539 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 531 portent au moins une preuve (citation au code
+autres, 532 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 531, 124 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 532, 122 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -76,7 +76,6 @@ aller lire, et le compte ne doit pas monter en silence.
 93 · TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE
 94 · AUCUNE ACTION SANS SUITE — ET LES NOTIFICATIONS DOIVENT MARCHER,
 95 · ENSUITE : ENCORE UN AUDIT EN PROFONDEUR — DÉMO ET VERSION
-96 · URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN —
 97 · STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE.
 98 · LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE.
 100 · DEUX DÉFAUTS GRAVES DE NOTIFICATIONS, TROUVÉS ET CORRIGÉS (06.08).
@@ -109,7 +108,6 @@ aller lire, et le compte ne doit pas monter en silence.
 142 · UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD.
 158 · LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
 175 · LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
-179 · URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA
 198 · TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
 212 · LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS
 214 · LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA
@@ -188,7 +186,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
-| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 23 | — |
+| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 24 | — |
 | 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 58 | — |
 | 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 44 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
@@ -261,7 +259,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 93 | TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE | Revier seul | OEIL | 0 | — |
 | 94 | AUCUNE ACTION SANS SUITE — ET LES NOTIFICATIONS DOIVENT MARCHER, | Revier seul | R17 | 0 | — |
 | 95 | ENSUITE : ENCORE UN AUDIT EN PROFONDEUR — DÉMO ET VERSION | Revier seul | METHODE-v10 | 0 | — |
-| 96 | URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN — | Revier seul | R1 | 0 | — |
+| 96 | URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN — | code | R1 | 1 | — |
 | 97 | STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE. | Revier seul | R19 | 0 | — |
 | 98 | LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE. | Revier seul | R2 | 0 | — |
 | 99 | LE VERLAUF A ENFIN SON ÉCRAN. | code | R22 | 1 | — |
@@ -337,7 +335,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 176 | LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS. | code | METHODE-v10 | 1 | — |
 | 177 | LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN. | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG N370-SERRURE-DER-LOEHNE |
 | 178 | LE CALIBRAGE DU MOTEUR : LE MODÈLE SUIT LA NATURE, LA CHARGE | code+dossier | METHODE-v10 | 1 | N370-SERRURE-DER-LOEHNE |
-| 179 | URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA | Revier seul | R01 | 0 | — |
+| 179 | URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA | code | R01 | 1 | — |
 | 180 | Q20 TRANCHÉE, BRANCHE (b) : LA PORTE JOUE AUSSI LES ÉCRANS | code | METHODE-v10 | 1 | — |
 | 181 | Q19 TRANCHÉE, BRANCHE (b) : LE MOTEUR SE CONNECTE SEUL. Le | code | METHODE-v10 | 2 | — |
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | code | METHODE-v10 | 1 | — |
@@ -407,14 +405,14 @@ aller lire, et le compte ne doit pas monter en silence.
 | 246 | UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU | code | — | 20 | — |
 | 247 | LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le | code | — | 8 | — |
 | 248 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ, | code | — | 14 | — |
-| 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 32 | — |
+| 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 33 | — |
 | 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 21 | — |
 | 251 | « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un | code | — | 15 | — |
 | 252 | L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES. | code | — | 3 | — |
 | 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 19 | — |
 | 255 | UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME | code | — | 6 | — |
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
-| 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
+| 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 15 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
 | 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 17 | — |
 | 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 53 | — |
@@ -423,7 +421,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | code | — | 24 | — |
 | 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | code | — | 2 | — |
 | 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 35 | — |
+| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 36 | — |
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 20 | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 55 | — |
 | 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 25 | — |
@@ -707,3 +705,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |
 | 558 | RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS U | code | — | 7 | — |
 | 559 | OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de tr | aucune | — | 0 | — |
+| 560 | ÜZ PAR JOUR GARDÉE ; CLOCHES LOHN AU SEUL PROFIL LOHN (+ MASTER). Reçu le 07.11.2026. ① Le Zuschlag ÜZ de 25 % | code | — | 5 | — |
