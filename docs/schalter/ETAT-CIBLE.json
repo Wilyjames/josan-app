@@ -1370,15 +1370,6 @@
    "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "datencenter:nur_sichtbare_quellen",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/datencenter-nur-sichtbare-quellen.md",
-   "migration": null
   }
  ]
 }

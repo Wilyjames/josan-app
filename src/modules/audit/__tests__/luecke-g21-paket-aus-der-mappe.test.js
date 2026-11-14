@@ -91,7 +91,10 @@ describe("G21 · die Tür bekommt Umfang, Zeitraum und Lücken", () => {
   });
   it("Zeilen neutral: AuditMappe und DatencenterNachweisPaket behalten ihre Zeilenzahl (Register-Anker)", () => {
     const n = (f) => fs.readFileSync(path.resolve(f), "utf8").split("\n").length - 1;
-    expect(n("src/modules/audit/components/AuditMappe.jsx")).toBe(548);
+    //  14.11 · P82 : la porte du parcours guide est posee EN FIN DE FICHIER —
+    //  les 548 lignes d'avant ne bougent pas d'une, aucune ancre de registre ne
+    //  glisse ; le fichier en compte 14 de plus, toutes apres la derniere.
+    expect(n("src/modules/audit/components/AuditMappe.jsx")).toBe(562);
     expect(n("src/modules/datencenter/components/DatencenterNachweisPaket.jsx")).toBe(118);
   });
 });

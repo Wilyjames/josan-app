@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { mappePaketHerunterladen } from "../mappePaket.js";   /* P80/G21 : le paquet AUS der Mappe */ import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
+import { mappePaketHerunterladen } from "../mappePaket.js";   /* P80/G21 : le paquet AUS der Mappe */ import AuditParcours from "./AuditParcours.jsx"; import { auditParcoursAn } from "../parcours.js";   /* P82 : le parcours guide, sous audit:parcours_gefuehrt */ import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -230,11 +230,11 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   );
 }
 
-export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
+function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null, anfangsId = "" }) {   // P82 (M2) : l'ecran d'hier ; la porte `AuditMappe` est en fin de fichier
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
-  const [gewaehlt, setGewaehlt] = useState("");
+  const [gewaehlt, setGewaehlt] = useState(anfangsId);
   const [titel, setTitel] = useState("");
   const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });
   // `null` : rien n'a encore été choisi, et le premier chantier s'ouvre ;
@@ -545,4 +545,18 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         </>}
     </div>
   );
+}
+
+// ------------------------------------------------------------
+//  14.11.2026 · P82 (M2) — LA PORTE DU PARCOURS GUIDE, en fin de fichier : les
+//  lignes au-dessus sont citees par numero, aucune ne bouge. Interrupteur
+//  `audit:parcours_gefuehrt` (carte `read_from`, valeur "ein") : EIN, l'ecran
+//  s'ouvre sur l'assistant en six pas (AuditParcours.jsx), qui garde l'ecran
+//  d'hier sous « Ausfuehrliche Ansicht ». AUS (par defaut) : l'ecran d'hier,
+//  avec les memes proprietes. `parcours` ne sert qu'aux bancs et a la scene
+//  locale, qui n'ont pas de carte.
+// ------------------------------------------------------------
+export default function AuditMappe({ parcours = null, ...props }) {
+  const an = parcours === null ? auditParcoursAn() : !!parcours;
+  return an ? <AuditParcours {...props} Klassisch={AuditMappeKlassisch} /> : <AuditMappeKlassisch {...props} />;
 }
