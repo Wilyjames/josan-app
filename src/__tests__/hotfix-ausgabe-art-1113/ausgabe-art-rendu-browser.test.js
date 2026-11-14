@@ -130,6 +130,24 @@ async function angemeldet(drole, viewport, theme) {
   return { ctx, page };
 }
 
+/** MESURE (M4 …klt8 (ii)) — défaut 1 de nav37b : le formulaire « Ausgabe auf … » était rogné par la liste des
+ *  Baustellen (.kf-liste, max-height 60vh + overflow-y auto). Rend, pour l'élément `sel`, chaque ancêtre qui
+ *  coupe (overflow ≠ visible) ET dont la boîte ne contient pas entièrement l'élément. Attendu : []. */
+async function rognePar(page, sel) {
+  return page.evaluate((s) => {
+    const el = document.querySelector(s); if (!el) return ["introuvable:" + s];
+    const r = el.getBoundingClientRect(); const out = [];
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowY === "visible" && cs.overflowX === "visible") continue;
+      if (p === document.scrollingElement || p === document.documentElement) continue;
+      const q = p.getBoundingClientRect();
+      if (r.top < q.top - 1 || r.bottom > q.bottom + 1) out.push(`${p.tagName.toLowerCase()}.${String(p.className).trim().replace(/\s+/g, ".")} [${Math.round(q.top)}–${Math.round(q.bottom)}] coupe [${Math.round(r.top)}–${Math.round(r.bottom)}]`);
+    }
+    return out;
+  }, sel);
+}
+
 async function bild(page, name, breite, theme) {
   const dunkel = await page.evaluate(() => document.documentElement.getAttribute("data-theme") === "dark");
   let nachgesetzt = false;
@@ -254,6 +272,13 @@ describe("hotfix Ausgabe-Art 13.11 — rendu (Admin et Material-Manager)", () =>
         await warten(600);
         expect(await buchen.isEnabled()).toBe(true);
         expect(await bild(page, k(3), breite, theme)).toBeLessThanOrEqual(breite);
+        // défaut 1 (nav37b …db0w/…g5ux) MESURÉ : formulaire ouvert, la liste des Baustellen ne défile plus dans une boîte,
+        // et ni le bloc ni le formulaire entier ne sont coupés par un ancêtre qui défile.
+        const liste = await page.evaluate(() => { const f = document.querySelector('[data-anker="material-sammel-ausgabe-formular"]'); const l = f && f.closest(".kf-liste"); return l ? { overflowY: getComputedStyle(l).overflowY, maxHeight: getComputedStyle(l).maxHeight } : null; });
+        befund.push({ name: k(3) + "-liste", liste });
+        if (liste) expect(liste).toEqual({ overflowY: "visible", maxHeight: "none" });
+        expect(await rognePar(page, '[data-anker="material-ausgabe-art"]')).toEqual([]);
+        expect(await rognePar(page, '[data-anker="material-sammel-ausgabe-formular"]')).toEqual([]);
         // ④ buchen : la ligne écrite, puis le Journal
         const vor = (await material()).bewegungen.length;
         await buchen.click();
@@ -283,6 +308,19 @@ describe("hotfix Ausgabe-Art 13.11 — rendu (Admin et Material-Manager)", () =>
         await doku.first().waitFor({ timeout: 30000 });
         await doku.first().scrollIntoViewIfNeeded().catch(() => {});
         expect(await bild(page, k(4), breite, theme)).toBeLessThanOrEqual(breite);
+        // défaut 2 (nav37b …db0w/…g5ux) MESURÉ : en cartes (≤ 620 px), chaque cellule du Journal a une marge intérieure,
+        // donc ni le libellé ni le texte ne touchent le bord du fond gris.
+        if (!(await page.locator(".mv-journal tbody td").locator("visible=true").count())) {
+          const tabJ = page.locator("button, a, [role=tab]", { hasText: /Journal & (Artikel|Verlauf)/ }).locator("visible=true");
+          if (await tabJ.count()) { await tabJ.first().click(); await warten(1500); }
+          const j = page.locator('[data-anker="material.verfolgung-tab-journal"]').locator("visible=true");
+          if (await j.count()) { await j.first().click(); await warten(1500); }
+          if (DIR) await page.screenshot({ path: path.join(DIR, k(4) + "-journal.png"), fullPage: true }).catch(() => {});
+        }
+        const zellen = await page.evaluate(() => [...document.querySelectorAll(".mv-journal tbody td")].filter((td) => td.offsetParent)
+          .slice(0, 12).map((td) => parseFloat(getComputedStyle(td).paddingLeft) || 0));
+        befund.push({ name: k(4) + "-journal-padding", zellen });
+        if (breite <= 620) { expect(zellen.length).toBeGreaterThan(0); expect(Math.min(...zellen)).toBeGreaterThanOrEqual(8); }
         expect(await doku.count()).toBeGreaterThan(0);
       } finally { await ctx.close(); }
     }, 600000);
