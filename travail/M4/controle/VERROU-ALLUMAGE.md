@@ -1,0 +1,10 @@
+# VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
+
+**allumage en cours = AUCUN**  (posé/levé par CTRL ; mis à jour 2026-11-14T11:11Z)
+
+Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
+
+| UTC | clé | geste | verrou |
+|---|---|---|---|
+| 10:47:18Z | app_state.ma_schreiben_nur_regel | prod (dernier geste du jour) | levé |
+| 10:49:35Z | app_state.fileindex_dispo_eng | staging éteint | levé |

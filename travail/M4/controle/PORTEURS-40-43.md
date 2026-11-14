@@ -1,4 +1,4 @@
-# PORTEURS 40–43 — contrôle CTRL 2026-11-14T11:02Z
+# PORTEURS 40–43 — REGISTRE DE RÉSERVATION (ZERO-ERREUR § 1, depuis 2026-11-14T11:11Z) : un item non réservé ici n'est pas codé.
 
 Méthode (rejouable) : scratchpad porteurs.py — pour chaque ligne de SUIVI aux trains 40–43 sans fenêtre, recherche du code dans FENETRES.md (M4), fen/*.txt, fiches M3, REPARTITION-PROGRAMME.md (M5), plages A19–A22 / MT-01 à MT-09 comprises, codes nus P1/P3 dans les fiches du bon plan.
 
