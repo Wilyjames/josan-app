@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 01:00Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 01:16Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -30,3 +30,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 00:22Z (M4 …fzur) : n°52 et n°53 clos (acte 298 → 300 fait sans refus) ; 38 : merge de la prod 4220 avant la suite ; règle d'allègement des hotfix ; A.mig → plan D8 ; D14 + L-D7 v2 rendus → chef-37.
 - Tour 00:36Z (M4 …c0t0) : n°54 accepté (6 parts) ; n°55 : n°6 décalé à 01:05Z, rech + lohn-pause ; lnp3 HORS (2 questions) ; ausgabe-art au n°7 ; D8 : étape 0 faite par M4 (prod : table zuweisungen vide), ordre 0 → 1 → 3 → 6, étape 2 = question au propriétaire.
 - Tour 00:51Z (M4 …udr2) : T31 épingle voie (A) OUI ; B5 jeton backup.js l.320 + acte 101 → 102 OUI ; lnp3 : défaut = semaine de la box, dossier au n°7 ; D8 étape 3 OUI ; constat : planung:arbzg_streng n'a aucun effet serveur (reste éteinte) ; n°6 posé au plus tard 01:15Z avec ce qui est complet.
+- Tour 01:04Z (M4 …qxmr) : n°6 POSÉ 01:04Z @9af8019d5b ; rechnung.register_v5 pas allumée (Storno au n°7) ; lot des anciens du visuel à partager par M5 (fait 01:15Z : travail/M5/ANCIENS-39.md) ; 433070 (D8 étape 3 ①) à relire par s-droits37 ; 38 : pas de re-merge de la prod, squash au BON.

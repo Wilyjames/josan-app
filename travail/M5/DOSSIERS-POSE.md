@@ -10,18 +10,21 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
 ## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
-## DÉPLOIEMENT n°6 (01:05Z) — contrôle M5 de 00:45Z
-Base : 4220f6b695. Têtes vérifiées dans le dépôt : sur 4220, 0 auteur « Claude », 0 signature, 22520/21440/1901.
-| hotfix | branche @tête | pièces | manque |
-|---|---|---|---|
-| rech correctif 390 | m3/rech-v5-n6-1113 @89205b1387 | BON 00:17Z (1361/1364, 0 neuf) | verdict nav37b EIN 390 « défauts vus : 0 » (~00:58Z) |
-| lohn-pause écran (b) | m4/hotfix-lohn-pause-1113 @62ecc34f0e (merge 4220 fait) | visuel nav37 bon (défaut ancien seul) | 242 nav ; 4 bis ; BON écrit avant 01:00Z |
-n°7 : ausgabe-art m4/hotfix-ausgabe-art-1113 @bb71fdbfb5 (tête neuve 00:5xZ ; rendu nav à venir) ; lnp3 correctif @da84c5d783 (défaut = semaine de la box) ; bande Zentrale 390 (ln-css) ; ArbZG @dc868511ab.
-HORS : lnp3 @1dc0eabc37 : rendu 61/72, le dépôt ne part pas dans 11 cas sur 12 ; 2 questions de M4 (pourquoi ; période = semaine de la box ?) dont une posée au propriétaire.
+## DÉPLOIEMENT n°6 : POSÉ EN PROD 01:04Z (14.11) @9af8019d5b (rech cartes 390 @89205b1387, clé éteinte + lohn-pause écran @62ecc34f0e). Vérifié par M5 : 4220..9af8 = 0 signature, 0 auteur « Claude », 22520/21440/1901.
+## DÉPLOIEMENT n°7 (02:00Z ; dossier complet 01:50Z) — contrôle M5 de 01:16Z
+Base : 9af8019d5b (re-merge seulement si App.jsx, ErloesMehrfach.jsx ou ErloesSchirm.jsx touchent le lot).
+| hotfix | branche @tête (01:16Z) | manque |
+|---|---|---|
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @bb71fdbfb5 (les 2 défauts 390 : anciens aussi sous AUS) | rendu nav37b |
+| lnp3 (défaut = semaine de la box) | m3/ln-papier-mehrfach-37-1113 @da84c5d783 | merge 9af8 ; 4 bis 1457 ; bancs du lot ; rendu nav37b « défauts vus : 0 » |
+| rech Storno (vrais en-têtes) | @e1f61f145c annoncée (express) | BON (~01:45Z) ; pousser |
+| bande Zentrale 390 | m4/hotfix-ln-css-1113 (encore @46aa3b5aad) | code ; banc de rendu ; nav |
+| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @9790e0352a (tête neuve) | si prêt ; 432680 |
+APRÈS le n°7 : allumage rechnung.register_v5 (M4 : charge du vrai fichier en staging, puis staging, puis prod) ; marquage KW47 + allumage lohn:ohne_pause_schicht (commandes à blanc d'abord).
 ## TRAIN 38 (pose par UN commit de M4) — 00:45Z
 a/train38-1113 @772a87ee85 = regel + prod n°5 mergée. Vérifié par M5 : contient 4220 ; 4d2b..tête hors prod : 0 auteur « Claude », 0 signature ; 22520/21440/1901. FILE-38 v2 : 24 migrations (+ 432530), sondes v2.
-SUITE (7341 fichiers, tête 772a) à 01:00Z : 5 parts sur 8 RENDUES VERTES : rg-002 a2-durch 925/925 ; rg-004 s-noms37 896/896 ; rg-005 a2-ma ; rg-006 ba-18 882/882 (0 sortante) ; rg-007 s-wagons37b 804/804. EN COURS : rg-000, rg-001 chef-serveur-2 (~01:15Z) ; rg-003 a2-droits (prise 00:33Z, relancée 01:00Z). nav-regel 527 : nav37 / nav37b après leurs rendus de hotfix. 432530 : OUI dans la file v2.
-MANQUE : 3 parts ; nav-regel ; BON (~02:30Z).
+SUITE (7341 fichiers, tête 772a) à 01:16Z : 7 parts sur 8 VERTES (rg-003 a2-droits 1002/1002 à 01:02Z ; c-eventlog ⑤ : rouge préexistant en prod). Reste rg-000 ou rg-001 chez chef-serveur-2. nav-regel 527 : nav37 1re moitié, nav37b 2de, après leurs rendus du n°7. ORDRE M4 01:04Z : ne pas re-merger la prod 9af8 ; M4 fait le squash sur la prod du moment au BON.
+MANQUE : 1 part ; nav-regel ; BON (~02:30Z).
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
