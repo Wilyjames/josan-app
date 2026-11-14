@@ -69,7 +69,7 @@ export const QUALIS_KEY = "state:qualis";
  *  pièce (n°158 : pas d'écriture muette). Rend le nombre de pièces archivées.
  *  Best-effort : `state:qualis` n'appartient pas à ce module — s'il est hors de
  *  portée, le retrait des Dokumente ne doit pas échouer pour autant. */
-async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
+async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt, kaskade = null) {
   // BUGS-947 · R1-21 — CETTE CLÉ N'EST PAS LA NÔTRE, DONC ELLE N'EST PAS DANS
   // NOTRE FILE. `mitarbeiterEntfernt` tourne sérialisé sur `state:verwaltung` ;
   // `state:qualis`, lui, est lu puis réécrit ENTIER depuis l'extérieur de sa
@@ -92,7 +92,7 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
         ? { ...q, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : q)));
       return treffer;
     });
-  } catch (err) { console.warn("[verwaltung] Nachweise des entfernten Mitarbeiters", err); return 0; }
+  } catch (err) { console.warn("[verwaltung] Nachweise des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "nachweise", err); return null; }   // VW-05 : « je n'ai pas pu regarder » rend `null` — le compte reste 0 au rapport, mais la branche ne se marque PAS faite
   if (!betroffen.length) return 0;
   // 01.10.2026 : l'écran de l'AKTE lit les titres par sa propre requête
   // (`["qualis"]`) depuis que l'Audit-Probe les juge à la date des prestations.
@@ -112,8 +112,8 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
  *  `entfallen` : elles ne se décident plus (il n'y a plus personne à libérer),
  *  et elles ne se déguisent pas en refus. Trace n°158 : une ligne par demande,
  *  avec son avant → après et son motif. Rend le nombre de demandes fermées. */
-async function freigabenEntfallen(mitarbeiterId, akteur, jetzt) {
-  const S = norm(await sGet(VERWALTUNG_KEY, null));   if (!h3SicherGelesen(VERWALTUNG_KEY)) return 0;   // H3 · tour 3 : au milieu de la cascade du départ, une lecture pas sûre ne réécrit rien (la demande reste « offen », visible)
+async function freigabenEntfallen(mitarbeiterId, akteur, jetzt, kaskade = null) {
+  const S = norm(await sGet(VERWALTUNG_KEY, null));   if (!h3SicherGelesen(VERWALTUNG_KEY)) { await austrittZweigFehlt(kaskade, "freigaben", new Error("verwaltung_unlesbar")); return null; }   // H3 · tour 3 : au milieu de la cascade du départ, une lecture pas sûre ne réécrit rien (la demande reste « offen », visible)
   const alle = S.urlaubFreigaben || {};
   const betroffen = Object.values(alle)
     .filter((f) => f && f.maId === mitarbeiterId && f.status === "offen");
@@ -149,7 +149,7 @@ export const ANTRAEGE_KEY = "state:antraege";
  *  akteur)` — elle n'existe pas, `src/modules/antraege/repository.js` ne
  *  couvre que `state:sonstige_antraege`. Tant qu'elle manque, on écrit ici,
  *  exactement comme le n°430 écrit dans `state:qualis`. */
-async function antraegeArchivieren(mitarbeiterId, akteur, jetzt) {
+async function antraegeArchivieren(mitarbeiterId, akteur, jetzt, kaskade = null) {
   // BUGS-947 · R1-21 — même correction que `nachweiseArchivieren` ci-dessus :
   // `state:antraege` est une clé ÉTRANGÈRE à ce module, et la réécrire
   // entière hors de sa file perdait l'Urlaub qu'un autre venait d'y poser.
@@ -172,7 +172,7 @@ async function antraegeArchivieren(mitarbeiterId, akteur, jetzt) {
         ? { ...a, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : a)));
       return treffer;
     });
-  } catch (err) { console.warn("[verwaltung] Anträge des entfernten Mitarbeiters", err); return 0; }
+  } catch (err) { console.warn("[verwaltung] Anträge des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "antraege", err); return null; }   // VW-05 : idem — `null` dit l'échec, le motif s'écrit, et la branche reste ouverte
   if (!betroffen.length) return 0;
   for (const a of betroffen) {
     await spure({ aktion: "antrag_archiviert", akteur: akteur || null, ref: a.id,
@@ -1097,7 +1097,7 @@ const kv = {
     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
     if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Proprietaire, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
     const S = norm(await sGet(VERWALTUNG_KEY, null)); const h3DokumenteAus = !h3SicherGelesen(VERWALTUNG_KEY); if (h3DokumenteAus) austrittDokumenteMelden(mitarbeiterId, akteur, clean(mitarbeiterName) || null);   // H3 · tour 5 (austrittDokumente.js) : registre pas sûr → SEULE la branche des Dokumente passe son tour, annoncée ; la cascade se fait
-    const jetzt = new Date().toISOString();
+    const jetzt = new Date().toISOString(); const kaskade = await austrittAbsicht(mitarbeiterId, akteur, grund, mitarbeiterName);   // VW-05 : l'intention, AVANT la première branche — le journal de la maison (lib/kaskade-journal.js), comme la cascade sœur du chantier
     const betroffen = h3DokumenteAus ? [] : (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
     if (betroffen.length) {
       const ids = new Set(betroffen.map((d) => d.id));
@@ -1110,7 +1110,7 @@ const kv = {
           vorher: d.ablaufAm || "—", nachher: null, grund: "Mitarbeiter entfernt",
           details: { mitarbeiterId, typId: d.typId } });
       }
-    }
+    } if (h3DokumenteAus) await austrittZweigFehlt(kaskade, "dokumente", new Error("verwaltung_unlesbar")); else await austrittZweig(kaskade, "dokumente", betroffen.length);
     // 02.09.2026 — décision de Proprietaire, les 245 : LA CASCADE DU RETRAIT VA
     // AUSSI JUSQU'AUX NACHWEISE (`state:qualis`), archivés comme les
     // Dokumente et tracés de la même façon.
@@ -1125,7 +1125,7 @@ const kv = {
     // le n°168 dénonce lui-même : invisible là où on l'effacerait, visible là
     // où on ne peut rien en faire. Archiver, comme au n°430 : rien n'est
     // détruit, tout se relit au Verlauf.
-    const nachweise = await nachweiseArchivieren(mitarbeiterId, akteur, jetzt);
+    const nachweiseR = await nachweiseArchivieren(mitarbeiterId, akteur, jetzt, kaskade); const nachweise = nachweiseR == null ? 0 : nachweiseR; if (nachweiseR != null) await austrittZweig(kaskade, "nachweise", nachweise);   // VW-05 : l'aide dit son échec, l'appelant ne marque que le succès
     // 03.09.2026 — LA CASCADE VA AUSSI JUSQU'À LA FILE DE L'EINSATZLEITUNG ET
     // JUSQU'AUX ANTRÄGE DU PARTANT (défauts mesurés le 03.09, R04/A10 et R18).
     // Mesuré : `mitarbeiterEntfernt` touchait `maDokumente` et `state:qualis`,
@@ -1138,8 +1138,8 @@ const kv = {
     // « entfallen » n'est ni « abgelehnt » (personne n'a tranché) ni
     // « hinfaellig » (aucun storno) : le congé n'a pas été refusé, son
     // destinataire a quitté la maison. Une ligne au Verlauf par pièce (n°158).
-    const freigaben = await freigabenEntfallen(mitarbeiterId, akteur, jetzt);
-    const antraege = await antraegeArchivieren(mitarbeiterId, akteur, jetzt);
+    const freigabenR = await freigabenEntfallen(mitarbeiterId, akteur, jetzt, kaskade); const freigaben = freigabenR == null ? 0 : freigabenR; if (freigabenR != null) await austrittZweig(kaskade, "freigaben", freigaben);
+    const antraegeR = await antraegeArchivieren(mitarbeiterId, akteur, jetzt, kaskade); const antraege = antraegeR == null ? 0 : antraegeR; if (antraegeR != null) await austrittZweig(kaskade, "antraege", antraege);
     // Les Tausch/Vorschuss vivent chez R18 et ont, depuis le 03.09, LEUR porte
     // nommée (`antraegeRepository.mitarbeiterEntfernt`, écrite pour que cette
     // cascade-ci ait « une seule adresse à appeler »). On l'appelle : la règle
@@ -1150,8 +1150,8 @@ const kv = {
       if (sonstigeAntraegeRepository && sonstigeAntraegeRepository.mitarbeiterEntfernt) {
         const r = await sonstigeAntraegeRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
         sonstige = Array.isArray(r) ? r.length : 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Anträge (R18) des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "sonstige", sonstige);
+    } catch (err) { console.warn("[verwaltung] Anträge (R18) des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "sonstige", err); }
     // ------------------------------------------------------------
     //  04.09.2026, ronde 7 — « UN HOMME PARTI GARDE SA VOITURE ».
     //  Garde G8 du 04.09, porte ROUGE ① : `fuhrparkRepository.mitarbeiterEntfernt`
@@ -1173,8 +1173,8 @@ const kv = {
       if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
         const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "fuhrpark", fahrzeuge);
+    } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fuhrpark", err); }
     // ------------------------------------------------------------
     //  05.09.2026, scénario S33 — LES TROIS DERNIÈRES BRANCHES DE LA CASCADE.
     //
@@ -1210,24 +1210,24 @@ const kv = {
       if (fahrgemeinschaftenRepository && fahrgemeinschaftenRepository.mitarbeiterEntfernt) {
         const r = await fahrgemeinschaftenRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
         fahrgemeinschaften += (r && r.fahrten) || 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Fahrgemeinschaft des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "fahrgemeinschaft", fahrgemeinschaften);
+    } catch (err) { console.warn("[verwaltung] Fahrgemeinschaft des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fahrgemeinschaft", err); }
     let betten = 0;
     try {
       const { unterkunftRepository } = await import("../unterkunft/repository.js");
       if (unterkunftRepository && unterkunftRepository.mitarbeiterEntfernt) {
         const r = await unterkunftRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
         betten = (r && r.belegungen) || 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Unterkunft des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "unterkunft", betten);
+    } catch (err) { console.warn("[verwaltung] Unterkunft des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "unterkunft", err); }
     let material = 0;
     try {
       const { materialRepository } = await import("../material/repository.js");
       if (materialRepository && materialRepository.mitarbeiterEntfernt) {
         const r = await materialRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         material = (r && r.positionen) || 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "material", material);
+    } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "material", err); }
     // ------------------------------------------------------------
     //  T11 · 24.10.2026 — LA NEUVIÈME BRANCHE : LES CLOCHES DU PARTANT.
     //
@@ -1253,8 +1253,8 @@ const kv = {
       if (notificationsRepository && notificationsRepository.mitarbeiterEntfernt) {
         const r = await notificationsRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
         glocken = (r && r.glocken) || 0;
-      }
-    } catch (err) { console.warn("[verwaltung] Notifications des entfernten Mitarbeiters", err); }
+      } await austrittZweig(kaskade, "glocken", glocken);
+    } catch (err) { console.warn("[verwaltung] Notifications des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "glocken", err); }
     // 18.10.2026 · train 4 — L'ACTE LUI-MÊME A SA LIGNE. Le retrait écrivait
     // ses pièces (documents archivés, Nachweise, lits, matériel), jamais le
     // FAIT : « Untel est retiré, voici pourquoi » — et le motif que la porte
@@ -1266,7 +1266,7 @@ const kv = {
       details: { mitarbeiterId, name: clean(mitarbeiterName) || null, ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}),
         archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
         fahrzeuge, fahrgemeinschaften, betten, material, glocken } });
-    return { ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}), archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
+    await austrittSchliessen(kaskade); return { ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}), archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
       fahrgemeinschaften, betten, material, glocken };
   },
 
@@ -3943,4 +3943,179 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
   });
 
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}
+
+/* ============================================================
+ *  VW-05 · part 3 (train 42) — LE RETRAIT D'UN HOMME TENAIT SA CASCADE SANS
+ *  JOURNAL D'INTENTIONS : « À MOITIÉ, ET PERSONNE NE LE SAIT ».
+ *  (source : l4c-d3 @19d69730c2 ; dix branches ici, pas neuf — `glocken`
+ *  s'est ajoutée depuis.)
+ *
+ *  CE QUI ÉTAIT MESURÉ. `mitarbeiterEntfernt` rend un rapport de DIX
+ *  chiffres, et neuf de ses branches sont best-effort : un `catch` qui
+ *  prévient la console et laisse le compte à 0. Le best-effort lui-même est
+ *  une DÉCISION — la maison le dit à chaque branche (« un voisin injoignable
+ *  ne fait pas échouer le retrait ») — et on n'y touche pas : un retrait qui
+ *  meurt parce que le Fuhrpark est injoignable serait la faute inverse, et
+ *  bien pire.
+ *
+ *  LE DÉFAUT EST AILLEURS, et la porte l'écrit elle-même au-dessus de sa
+ *  sortie dégénérée : « le rendu *rien à faire* la nomme aussi, sinon il
+ *  mentirait par omission ». Rendre `0` pour « je n'ai pas pu regarder » est
+ *  indistinguable de « il n'y avait rien », et un `console.warn` meurt avec
+ *  l'onglet : après un retrait, RIEN, nulle part, ne disait qu'une branche
+ *  n'avait pas été faite. Ni l'écran, ni le disque, ni le prochain démarrage.
+ *
+ *  ET LA MAISON AVAIT DÉJÀ ÉCRIT LE REMÈDE POUR CETTE CASCADE, NOMMÉMENT.
+ *  `lib/kaskade-journal.js` s'ouvre sur « PANNE RÉSEAU EN PLEINE CASCADE : AU
+ *  RETOUR, LA CASCADE EST SOIT ENTIÈRE SOIT NULLE, JAMAIS À MOITIÉ » et nomme
+ *  les deux grandes cascades : le retrait d'un homme (CELLE-CI) et la
+ *  suppression d'un chantier. La seconde l'utilise ; celle-ci ne l'importait
+ *  même pas.
+ *
+ *  CE QUI EST POSÉ, et pas un geste de plus : l'INTENTION avant la première
+ *  branche, une MARQUE par branche (achevée ou tombée, avec son motif), la
+ *  FERMETURE quand les dix sont là. LE RAPPORT, LUI, N'EST PAS TOUCHÉ : ses
+ *  dix chiffres sont un CONTRAT qu'une clause de la maison cloue à l'égalité
+ *  stricte — « ⑩ un id qui ne désigne personne ne détruit rien, et le rendu
+ *  NOMME ses branches » (`agenten-szenario-s33-austritt-kaskade.test.js`).
+ *  Y ajouter un champ, même juste, serait contourner une garde qui existe
+ *  précisément pour que cette forme ne bouge pas sans qu'on le veuille. Si le
+ *  rapport doit nommer les branches restées ouvertes, c'est une SECONDE
+ *  décision sur un contrat cloué : elle se demande, elle ne se prend pas.
+ *
+ *  LA LECTURE H3 PAS SÛRE EST LE MÊME DÉFAUT, et elle est traitée pareil :
+ *  `h3DokumenteAus` et le `return 0` de `freigabenEntfallen` rendaient « 0 »
+ *  pour une lecture qui n'a pas eu lieu. Ces deux branches-là perdent donc
+ *  leur marque et écrivent leur motif (`verwaltung_unlesbar`), au lieu de se
+ *  déguiser en branches vides.
+ *
+ *  LE JOURNAL EST BEST-EFFORT PAR CONSTRUCTION (son en-tête dit pourquoi
+ *  c'est sûr : une marque qui n'a pas pu s'écrire laisse la branche « non
+ *  achevée », donc la reprise la rejouera — une fois de trop, jamais une fois
+ *  de moins), donc il ne peut pas faire échouer un retrait.
+ *
+ *  LES TROIS PROTECTIONS DU 24.09 SONT HÉRITÉES, PAS RÉÉCRITES : l'Abklingzeit
+ *  de 6 h sur les rejeux stériles, le compteur de rejeu DISTINCT du clic
+ *  humain (`wiederaufnahmeVermerken`) et le partage de la promesse en vol
+ *  vivent dans `kaskadenWiederaufnahme` elle-même — passer par elle les
+ *  hérite toutes. Et `jetzt` / `abklingzeit` TRAVERSENT, pour la même raison
+ *  que chez la sœur : une porte qu'on ne peut pas mesurer n'est pas une porte.
+ *
+ *  CE QUI N'EST PAS ICI, ET QUI A UNE ADRESSE : l'APPEL de la reprise, dans
+ *  `src/components/OfflineLeiste.jsx`, à côté de l'arme du chantier
+ *  (`baustelleKaskadeWiederaufnehmen`). Ce fichier n'est pas à ce lot : la
+ *  ligne est appairée par la coordination. Tant qu'elle manque, une intention
+ *  de retrait restée ouverte est un FAIT ÉCRIT que personne ne rejoue encore
+ *  — ce qui est déjà exactement l'objet de ce correctif : réparer « personne
+ *  ne le sait ». Banc : `__tests__/vw05-austritt-kaskade-journal.test.js`.
+ * ============================================================ */
+const KASKADE_ART_AUSTRITT = "mitarbeiter_entfernt";
+/** Les DIX branches du rapport, dans l'ordre où la porte les joue. Le rapport
+ *  rend dix chiffres : l'intention en déclare dix, sinon elle fermerait sur
+ *  une cascade incomplète. */
+const AUSTRITT_ZWEIGE = ["dokumente", "nachweise", "freigaben", "antraege",
+  "sonstige", "fuhrpark", "fahrgemeinschaft", "unterkunft", "material", "glocken"];
+
+/** Le journal en import tardif — comme les six branches voisines de cette
+ *  cascade, et pour la même raison : un module injoignable ne fait pas
+ *  échouer le retrait. */
+async function austrittJournal() {
+  try { return await import("../../lib/kaskade-journal.js"); }
+  catch (err) { console.warn("[verwaltung] Kaskade-Journal nicht erreichbar", err); return null; }
+}
+
+/** ① L'intention, AVANT la première branche. Rend l'identifiant de cascade,
+ *  ou `null` si le journal n'a pas pu s'écrire — et dans ce cas les marques
+ *  suivantes ne font rien, sans jamais jeter. Un retrait qui ne désigne
+ *  personne n'écrit aucune intention (la porte rend déjà ses dix zéros). */
+async function austrittAbsicht(mitarbeiterId, akteur, grund, mitarbeiterName) {
+  if (!mitarbeiterId) return null;
+  try {
+    const J = await austrittJournal();
+    if (!J) return null;
+    const id = J.kaskadeId(KASKADE_ART_AUSTRITT, [mitarbeiterId]);
+    await J.absichtSchreiben({ id, art: KASKADE_ART_AUSTRITT,
+      wer: clean(akteur) || clean((verlaufAkteur() || {}).name) || null,
+      drole: (verlaufAkteur() || {}).rolle || null,
+      grund: clean(grund) || null, ziele: [mitarbeiterId], zweige: AUSTRITT_ZWEIGE,
+      details: { name: clean(mitarbeiterName) || null } });
+    return id;
+  } catch (err) { console.warn("[verwaltung] Austritt-Absicht nicht geschrieben", err); return null; }
+}
+
+/** ② Une branche est là. */
+async function austrittZweig(kaskade, zweig, ergebnis) {
+  if (!kaskade) return;
+  try {
+    const J = await austrittJournal();
+    if (J) await J.zweigErledigt(kaskade, zweig, ergebnis ?? null);
+  } catch (err) { console.warn("[verwaltung] Austritt-Zweig nicht vermerkt", zweig, err); }
+}
+
+/** ③ Une branche est tombée : elle PERD sa marque, et son motif s'écrit. */
+async function austrittZweigFehlt(kaskade, zweig, fehler) {
+  if (!kaskade) return;
+  try {
+    const J = await austrittJournal();
+    if (J) await J.zweigGescheitert(kaskade, zweig, fehler || null);
+  } catch (err) { console.warn("[verwaltung] Austritt-Zweig-Fehler nicht vermerkt", zweig, err); }
+}
+
+/** ④ La fermeture. Rend les branches restées ouvertes : `[]` quand la cascade
+ *  est entière. C'est ce qui remplace le « 0 en silence » que la porte
+ *  dénonçait elle-même. */
+async function austrittSchliessen(kaskade) {
+  if (!kaskade) return [];
+  try {
+    const J = await austrittJournal();
+    if (!J) return [];
+    const zu = await J.absichtSchliessen(kaskade);
+    if (zu && zu.geschlossen) return [];
+    const e = zu || (await J.kaskadeLesen(kaskade));
+    return e ? J.offeneZweige(e) : [];
+  } catch (err) { console.warn("[verwaltung] Austritt-Absicht nicht geschlossen", err); return []; }
+}
+
+/** LA REPRISE DE CETTE FAMILLE — le second exemplaire du patron que la
+ *  Baustelle a déjà (`lib/baustelleCascade.js`). Elle rejoue LA PORTE
+ *  ENTIÈRE, et c'est sûr : chaque branche ferme ce qui est encore ouvert,
+ *  donc une branche déjà faite ne trouve plus rien et n'écrit rien (ni
+ *  Verlauf, ni cloche). L'identifiant de cascade étant déterministe, le rejeu
+ *  écrit dans l'intention EXISTANTE ; quand les dix branches y sont, elle se
+ *  ferme et une seconde reprise ne trouve plus rien.
+ *  QUI reprend : personne n'a recliqué, donc le droit ne se redemande pas —
+ *  le journal a gardé le `wer` et le `drole` du moment où l'intention s'est
+ *  écrite, et c'est celui-là qu'on repasse.
+ *  L'APPEL de cette porte vit dans `components/OfflineLeiste.jsx` : ce fichier
+ *  n'est pas à ce lot, la ligne est appairée par la coordination. */
+export async function verwaltungKaskadenWiederaufnehmen({ wer = null, jetzt, abklingzeit } = {}) {
+  const J = await austrittJournal();
+  if (!J) return [];
+  return J.kaskadenWiederaufnahme(KASKADE_ART_AUSTRITT, async (eintrag) => {
+    const maId = (eintrag.ziele || [])[0];
+    if (!maId) return { uebersprungen: "ohne Ziel" };
+    const fehlte = J.offeneZweige(eintrag);
+    const ergebnis = await verwaltungRepository.mitarbeiterEntfernt(maId,
+      clean(wer) || clean(eintrag.wer) || "System",
+      (eintrag.details && eintrag.details.name) || null,
+      clean(eintrag.grund) || "Mitarbeiter entfernt");
+    // Ce qui reste ouvert se LIT sur l'intention — le rapport de la porte, lui,
+    // garde ses dix chiffres et son contrat (voir l'en-tête de ce bloc).
+    const nachher = await J.kaskadeLesen(eintrag.id);
+    const bleibtOffen = nachher && nachher.offen ? J.offeneZweige(nachher) : [];
+    // n°158 — une reprise est un ACTE : elle a un auteur, une cause et un
+    // résultat. Sans cette ligne, la maison verrait un retrait s'achever tout
+    // seul, six heures après que personne n'a rien fait.
+    try {
+      await spure({ aktion: "kaskade_wiederaufgenommen",
+        akteur: clean(wer) || clean(eintrag.wer) || "System", ref: eintrag.id,
+        vorher: "unterbrochen",
+        nachher: bleibtOffen.length ? "weiter offen" : "vollstaendig",
+        grund: clean(eintrag.grund) || null,
+        details: { kaskade: eintrag.id, mitarbeiterId: maId, versuche: eintrag.versuche || 1,
+          nachgeholt: fehlte, bleibtOffen } });
+    } catch { /* la trace ne fait jamais échouer la reprise */ }
+    return ergebnis;
+  }, { jetzt, abklingzeit });
 }
