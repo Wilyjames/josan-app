@@ -13,7 +13,7 @@
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 const KARTE = vi.hoisted(() => ({ werte: {}, kaputt: false }));
-vi.mock("../../lib/schalterKarte.js", () => ({ schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));
+vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } })); vi.mock("../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));   // T40 B : les deux lecteurs (vertrag.js lit schalterKarte une fois son jeton posé)
 import { absenzBezahlt, urlaubOhneVertragUnbezahlt, urlaubOhneVertragUnbezahltSetzen, URLAUB_OHNE_VERTRAG_SCHALTER } from "../../lib/vertrag.js";
 
 const OHNE = { id: "m1", name: "Bank Ohne", vertrag: "" };

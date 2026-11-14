@@ -20,7 +20,7 @@
 //  Fiche : docs/schalter/verwaltung-av02-bestandsschutz-erneuerung.md.
 //  Fichier NEUF : logic.js et repository.js sont cités par numéro de ligne.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag (même carte)
 
 export const AV02_SCHALTER = "verwaltung:av02_bestandsschutz_erneuerung";
 export const ERNEUERT_FELD = "erneuertOhnePruefungAm";
