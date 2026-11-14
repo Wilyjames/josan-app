@@ -396,3 +396,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:25Z — 40 @1f7cd7d9f9 = 84b3aef6dc + merge gel fe28c08b14 (0 trailer, 0 migration) ; 41 @08d738bcb1 (p72), 42 @2228bc08f4 conformes. M4 : 5(a) (i) define DEV=false 7 bancs au 41 par nav37 ; 5 rouges registre → M5 (rechnung 41, urlaubKuerzung 42, unterkunft 41). banc-spielen:3033 : témoin gardé si vert au gel.
 
 ## 15:26Z — ÉCART CTRL : j ai écrit « captures du staging » → nav37 refuse à juste titre d ouvrir l app staging (règle). Corrigé : captures LOCALES du gel fe28c08b14 contre prod 86cba9abef = condition 1. DIAG : banc-spielen:3033 vert sur gel avec témoin (gardé) ; mesure demandée sur 41 (liste vide = D1 arrivé, ou régression).
+
+## 15:28Z — e2-stammdaten bisecté (CTRL) : premier rouge c75ff7fa67 (roles.js GF-04 l.223/l.670) ; toujours rouge après l.223 remise → l.670 v2 → porteur GF-04 C1a au 41 (M4→M5).
+- ST-17 (3 commits, 0 conflit 42) → ASM ; MT-04 net 4 commits, CONFLIT au 41 avec J1 912c8833ad (MaterialAktionSheet/MaBereich) → ASM résout en gardant les deux ou s arrête.
+- P57-B : MQ_PROFIL=true confirmé au 41 ; lignes viseraient code mort ; reco câblage ProfilMaquette (C-MA-b), code+câblage ensemble → M4.
+- M4 : documents générés régénérés à chaque gel (kontrollen DIAG ; carte, v10.loi, JOUBAR M4).
