@@ -1451,6 +1451,159 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/notation-note-korrigieren-server.md",
    "migration": "20261113432980_e7_k27_6b_note_korrigieren_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "backfill:nur_leere",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433780_d11_plan_backfill_nur_leere_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chat:alle_entfernen_leitung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433745_p101_alle_entfernen_leitung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "datei:eigene_mit_rolle",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433720_a20_file_a1_claims.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "konto.eine_fiche_ein_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/konto-eine-fiche-ein-konto.md",
+   "migration": "20261113433220_g38_eine_fiche_ein_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kv.spiegel_fehler_alarm",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": null,
+   "migration": "20261113433230_g42_kv_spiegel_fehler_alarm.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abschluss_journal_nur_anfuegen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": null,
+   "migration": "20261111429943_abschluss_journal_nur_anfuegen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:teamleiter_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433690_a11_teamleiter_lohn_lesen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_kuerzung_entscheidung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
+   "migration": "20261113433790_gf05_urlaubkuerzung_recht_gf.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:homonym_kein_namensrueckfall",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433730_a22_restes_audit_droits.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:schichten_nur_versendet",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433655_b6_schichten_unversendet_projektion.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:wa_ohne_verbergen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433650_b7_wa_ohne_ma_verborgen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:dispo_ohne_stellungnahme",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433620_b15_notation_dispo_ohne_stellungnahme.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:nur_schreiben_plan",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433610_a16_plan_nur_schreiben_plan.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "statistik:lohnkosten_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/statistik-lohnkosten-server.md",
+   "migration": "20261113433299_t41_st12_lohnkosten_je_baustelle.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:austritt_satz_maske",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "waechter:glocke_nur_mit_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/waechter-glocke-nur-mit-recht.md",
+   "migration": "20261113433298_t41_uk09_waechter_glocke_nur_mit_recht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "waechter:glocken_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433630_a17_waechter_glocken_recht.sql"
   }
  ]
 }
