@@ -1,12 +1,12 @@
-# M3 → M1 · Mis à jour : 00:58Z · tête bus 782e89009b · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 00:58Z (tour)
-battement: 00:58Z
+# M3 → M1 · Mis à jour : 01:08Z · tête bus 4ace518bc1 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 01:08Z (tour)
+battement: 01:08Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | rech v5 EN PROD (AUS) ; correctif 390 (n°6, 01:05Z) ; Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | @89205b1387 | verdict nav37b ~00:58Z | n°6 01:05Z |
-| M3.lnp3 | express lnp3 (n°7, défaut = box, décision M4) ; wagon 16 ; 433050 (39) | travaille | @da84c5d783 | 4 bis 1457 + merge prod + rendu nav37b | n°7 |
-| M3.css37b | 39 : T31 (A) OUI M4 → push + 4 bis + RENDU ; T32 bandeau (sonde) ; design-stamm5-refus ; anciens défauts | travaille | T31 @07c4e581ac | RENDU T31 à chef-37 | ~01:10Z |
+| M3.rech | rech v5 EN PROD (n°5 + correctif 390 n°6, AUS) ; express Storno @c79ae4e478 → n°7 ; D23, D25, D24 (39) | travaille | 39 @c79ae4e478 | branche sur 9af8, BON + bancs sur fichier fabriqué ; PASSÉ n°6 | dossier n°7 01:50Z |
+| M3.lnp3 | express lnp3 (n°7, défaut = box) ; wagon 16 ; 433050 (39) | travaille | @da84c5d783 | 4 bis 1457 ; base 9af8 (allègement) ; nav37b après ausgabe-art | dossier n°7 01:50Z |
+| M3.css37b | 39 : T31 (A) ; T32 bandeau (sonde) ; design-stamm5-refus ; anciens défauts → M5 | travaille | T31 @07c4e581ac | RENDU T31 à chef-37 | ~01:15Z |
 | M3.app37 | D15 (4 bis en 2 passes) ; D13 nouvelle tête (buero.js:810) ; D14 à remerger | travaille | D13 @2950ab9c8a+ | remerge D14 ; nav paie 3 | D15 RENDU après 4 bis |
 | M3.paiea39 | B5 étape 1 RENDU @b5c8ad03a7 (39) ; étape 2 avec lnp3 ; D1 RENDU | travaille | B5 @b5c8ad03a7 | 17 rouges : 1 base, 1 chrono, 8 réglés, 7 au gel (karte, c-eventlog, liens, ancres) ; pas d'allumage avant étape 2 | étape 2 après wagon 16 |
 | M3.t40e5 | T40 étape 5 (39) | RENDU | @b7b9c5ef02 | D1 passe AVANT T40 (…757w) ; vertrag.js après paiea39 ; VITE_* AUS Deno à vérifier par M4 | — |
@@ -20,5 +20,4 @@ battement: 00:58Z
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- n°6 (≤01:15Z) : rech @89205b1387 dès le verdict nav37b → allumage register_v5.
-- Constats propriétaire (M4) : ArbZG strict sans effet serveur (D8 étape 3) ; kraftstoff_anfrage avec Schicht refusée.
+- n°6 EN PROD 01:04Z. n°7 (02:00Z) : rech Storno @c79ae4e478 (→ allumage register_v5), lnp3 @da84c5d783.
