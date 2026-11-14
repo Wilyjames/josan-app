@@ -229,3 +229,7 @@ PROCHAINE ÉTAPE : kontrollen → liens → contrôle CTRL → « gel 39 = ».
 PROPRIÉTAIRE : echtzeitKarte 1 fois par train, par M4 seul. GEL 39 @48b0970094 poussé ; kontrollen : DIAG pousse (délai 14:25Z), avec une version témoin de M4 en local ; puis liens. OK paie du 41 @3854cb20b2. UK-05 : le plan tranche (jour près dès le 01.12). Prod err24 : 0.
 À RÉPARTIR AUX FENÊTRES M4 : CTRL → quatre yeux a2-droits pour KS-12 ; ASM → echtzeitKarte, ils n'y touchent pas.
 PROCHAINE ÉTAPE : kontrollen comparé, contrôlé, fusionné ; liens ; « gel 39 = ».
+
+## 14:28Z — synchro des coordinateurs (M4 + M5)
+GEL 39 : kontrollen CONFORME (CTRL + témoin M4) ; fusionné en local @db9e585574, rejeu en cours, push dès que c'est vert ; puis liens régénéré, contrôle complet par CTRL, « gel 39 = ». SIGNAL de M5 : outil M4 kraftstoff-sans-source.mjs « non rangé » sur le gel (pas en prod, entré après cad) → à régler AU 39 par M4, banc demandé à M5. porte-escalier → 40 ; DIAG E66 ec6d92d53f → 41. Prod err24 : 0.
+PROCHAINE ÉTAPE : push du gel, liens, contrôle complet.
