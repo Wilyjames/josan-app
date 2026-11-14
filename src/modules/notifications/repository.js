@@ -1733,7 +1733,7 @@ export const _tablesBackend = tables;
  *     fait refuser un appelant muet, il est trop large et le banc rougit.
  *
  *  Banc : `src/__tests__/rappels-1114/p72-d1-24-un-non-avis-ne-s-ecrit-pas.test.js`. */
-function nichtAvisMotif(n) {
+export function nichtAvisMotif(n) {   /* 14.11.2026 : EXPORTÉE (le corps n'a pas changé d'un signe) pour que l'outil du banc ne RECOPIE pas la règle — une règle recopiée dérive. Voir sandkasten.mjs#avisAussortieren. */
   if (!n || typeof n !== "object" || Array.isArray(n))
     return "Das ist keine Meldung (ohne Empfänger): nichts wird geschrieben.";
   if (clean(n.an)) return null;

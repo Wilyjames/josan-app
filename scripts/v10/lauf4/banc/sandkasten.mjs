@@ -33,7 +33,7 @@ import { MEM, setDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { setVerlaufAkteur } from "../../../../src/lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { lohnsaetzeVergessen } from "../../../../src/lib/lohnsaetze.js";
-import { notificationsRepository, _resetDemo, meldungUnveraendert } from "../../../../src/modules/notifications/repository.js";
+import { notificationsRepository, _resetDemo, meldungUnveraendert, nichtAvisMotif } from "../../../../src/modules/notifications/repository.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -178,6 +178,59 @@ export function rechteVon(mem) {
   return o && typeof o === "object" && Object.keys(o).length ? o : null;
 }
 
+// ============================================================
+//  14.11.2026 · UNE REMISE EN PLACE N'EST PAS UNE ÉMISSION.
+//
+//  LE DÉFAUT, mesuré. `zustandSetzen` reposait les avis d'un monde enregistré
+//  en les faisant passer par `notificationsRepository.sendeAlle` — la porte
+//  d'ÉMISSION. Depuis que cette porte refuse ce qui n'est PAS un avis (P72,
+//  décision du propriétaire : un refus dans le lot refuse le lot, parce qu'une
+//  cloche passée sous silence serait pire), un monde enregistré qui porte un
+//  objet mal formé faisait JETER la remise en place, et le jour ne se jouait
+//  plus du tout. Six essais de `m4-rejeu-des-presumes` mouraient ainsi :
+//  2026-12-06, 12-11, 12-14, 12-15, 2027-01-06 et la chaîne du 12-06.
+//
+//  ET L'OBJET EST RÉEL, PAS UNE HYPOTHÈSE : UNE seule entrée, la même dans 19
+//  instantanés (propres jusqu'au 2026-12-04, porteurs du 2026-12-05 au
+//  2027-01-07). C'est le descripteur `basis` d'un geste de couverture, fusionné
+//  au contexte d'acteur et rangé comme une cloche sous un id FABRIQUÉ, du temps
+//  où la porte l'acceptait. Le geste qui l'a produit ATTEND un refus : c'est son
+//  métier, et lui donner un destinataire le détruirait.
+//
+//  CE QUE FAIT CE TRI, ET CE QU'IL NE FAIT PAS. Il n'ADOUCIT RIEN : la règle de
+//  la porte reste intacte, et rien n'est réécrit. Il reconnaît seulement qu'une
+//  REMISE EN PLACE doit reproduire un monde, pas le réémettre : ce qui n'est pas
+//  un avis ne peut pas être reposé, donc on l'écarte — mais JAMAIS en silence.
+//  On le COMPTE et on le NOMME, à l'écran et pour les bancs
+//  (`letzteAussortierung()`). Un monde taré reste visible comme taré.
+//
+//  LA RÈGLE N'EST PAS RECOPIÉE ICI. `nichtAvisMotif` vient du dépôt lui-même
+//  (notifications/repository.js) : une règle recopiée dans l'outil dériverait de
+//  celle de la porte, et le jour où l'une changerait l'autre mentirait.
+//
+//  AUCUN NOM DE PERSONNE DANS L'AVERTISSEMENT. Ces entrées portent un champ
+//  `akteur` qui est un nom ; on ne nomme que l'`id`, le `clientRequestId` (qui
+//  dit QUEL geste l'a produite) et le motif de la règle.
+//  Banc : src/__tests__/lauf4/banc-remise-en-place-sans-emission.test.js.
+// ============================================================
+let AUSSORTIERT = [];
+/** Ce que la DERNIÈRE remise en place a écarté : [{ id, geste, motif }]. */
+export const letzteAussortierung = () => AUSSORTIERT.map((x) => ({ ...x }));
+/** Sépare ce qui peut être reposé de ce qui n'est pas un avis. Ne jette jamais. */
+export function avisAussortieren(liste) {
+  const avis = [], aussortiert = [];
+  for (const n of Array.isArray(liste) ? liste : []) {
+    const motif = nichtAvisMotif(n);
+    if (!motif) { avis.push(n); continue; }
+    aussortiert.push({
+      id: (n && typeof n === "object" && n.id) || null,
+      geste: (n && typeof n === "object" && n.clientRequestId) || null,
+      motif,
+    });
+  }
+  return { avis, aussortiert };
+}
+
 export async function zustandSetzen(z) {
   const wochen = new Set([...Object.keys(MEM), ...Object.keys(z.mem || {})]
     .filter((k) => k.startsWith("plan:week:")).map((k) => k.slice("plan:week:".length)));
@@ -195,7 +248,15 @@ export async function zustandSetzen(z) {
   _resetDemo();
   const gesaet = await notificationsRepository.meldungenVomTyp(null);
   await notificationsRepository.zurueckziehenAlle(gesaet.map((n) => n.id));
-  if (z.meldungen && z.meldungen.length) await notificationsRepository.sendeAlle(kopie(z.meldungen));
+  AUSSORTIERT = [];
+  if (z.meldungen && z.meldungen.length) {
+    const { avis, aussortiert } = avisAussortieren(kopie(z.meldungen));
+    AUSSORTIERT = aussortiert;
+    if (aussortiert.length) console.warn(`[bac] remise en place : ${aussortiert.length} entrée(s) `
+      + "ÉCARTÉE(S) — ce ne sont pas des avis, elles ne peuvent pas être reposées :\n"
+      + aussortiert.map((x) => `  · ${x.id || "(sans id)"} | geste ${x.geste || "(inconnu)"} | ${x.motif}`).join("\n"));
+    if (avis.length) await notificationsRepository.sendeAlle(avis);
+  }
   // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:710,
   // sans remise à zéro exportée) : la semaine que CETTE page a lue en dernier.
   // Après un essai, elle garderait la semaine du bac à sable, et la fusion
