@@ -160,20 +160,29 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHL_ARG ? SCHL_ARG : NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
+const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 // M3.css37b (14.11, D15 …dc01) : décor fzteam — le compte teamleiter n'a pas de fiche MA (welt.mjs : mitarbeiter_id seulement pour
 // le rôle mitarbeiter), donc teamDerWoche rend []. ICI SEULEMENT (welt.mjs inchangé) : on le relie au MA le plus présent dans la
 // semaine courante (toutes les semaines du monde sont la même vorlage) ; ses collègues de bloc deviennent « son équipe ». ERFUNDEN.
-if (NUR && NUR.includes("d15-fzteam")) {
+if (EIN && NUR && NUR.includes("d15-fzteam")) {   // après l'allumage : le serveur relit read_from["fuhrpark:team_sicht"]
   const tl = KONTEN.find((k) => k.drole === "teamleiter");
   const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
   const wk = (await db.query("select value from public.app_state where key like 'plan:week:%' limit 1")).rows[0].value;
   const zahl = (id) => wk.split(JSON.stringify(String(id))).length - 1;
-  const wahl = (sd.mitarbeiter || []).filter((m) => m && m.id != null).map((m) => [m, zahl(m.id)]).sort((a, b) => b[1] - a[1])[0];
-  if (tl && wahl && wahl[1] > 0) { await db.query("update public.profiles set mitarbeiter_id = $1 where id = $2", [String(wahl[0].id), tl.id]); console.error(`[welt] d15-fzteam : teamleiter → MA ${wahl[0].id} (${wahl[1]} mentions dans la semaine)`); }
-  else console.error("[welt] d15-fzteam : aucun MA planifié trouvé, décor inchangé");
+  const kand = (sd.mitarbeiter || []).filter((m) => m && m.id != null).map((m) => [m, zahl(m.id) + zahl(m.name)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 25);
+  // l'écran lit le SERVEUR (team_fahrzeuge_lesen) : on garde le premier MA pour qui la fonction rend une équipe non vide.
+  const lesen = async () => { await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: tl.id, role: "authenticated" })]); await db.exec("set role authenticated");
+    try { return (await db.query("select public.team_fahrzeuge_lesen() as r")).rows[0].r; } catch (e) { return { fehler: String(e.message || e).slice(0, 160) }; } finally { await db.exec("reset role"); } };
+  let gewaehlt = null, letzte = null;
+  for (const [m, n] of kand) {
+    await db.query("update public.profiles set mitarbeiter_id = $1 where id = $2", [String(m.id), tl.id]);
+    letzte = await lesen(); const team = letzte && Array.isArray(letzte.team) ? letzte.team.length : 0;
+    if (team > 0) { gewaehlt = { id: m.id, n, team, fahrzeuge: Array.isArray(letzte.fahrzeuge) ? letzte.fahrzeuge.length : 0 }; break; }
+  }
+  if (gewaehlt) console.error(`[welt] d15-fzteam : teamleiter → MA ${gewaehlt.id} (${gewaehlt.n} mentions) ; serveur : équipe ${gewaehlt.team}, véhicules ${gewaehlt.fahrzeuge}`);
+  else { if (tl) await db.query("update public.profiles set mitarbeiter_id = null where id = $1", [tl.id]); console.error(`[welt] d15-fzteam : ${kand.length} MA essayés, aucune équipe ; dernier retour serveur ${JSON.stringify(letzte).slice(0, 300)}`); }
 }
-if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHL_ARG ? SCHL_ARG : NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
-const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
