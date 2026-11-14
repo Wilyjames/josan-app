@@ -350,3 +350,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   5. Mêmes outils : outils/m4/* (poser.sh, err24, sql-mondes, verlauf-export.py…).
   Toute différence de pratique entre les comptes est un ÉCART : M6.CTRL la note dans ECARTS et la corrige en avant.
 - 18:55Z · FEU ÉCRIT M4 + contrôle par commande M4 : hotfix Dispo fein PARTIE 2 @5da007bdfd (base dbf7415f25, 1 commit, 2 fichiers : dispo.js −34 lignes = bloc 13.11 retiré en entier, banc réécrit déclaré ; E64 0 ; CSS seul) en staging puis prod, à la demande du propriétaire. Verrou pris par M4 pour ce geste ; aucun allumage pendant. Le retrait de ① (hotfix 2) et les pastilles « Antworten » suivent en partie 3.
+- 18:56Z · HOTFIX Dispo fein PARTIE 2 EN PROD : 5da007bdfd, staging 18:55:43Z, prod ~18:56Z (version 1688ccf5…), josan-cockpit.de sert index-Csi4MOLb.js, err24 0. Verrou rendu à M6.CTRL. Cerise 40/41/42 : dbf7415f25 ET 5da007bdfd.
