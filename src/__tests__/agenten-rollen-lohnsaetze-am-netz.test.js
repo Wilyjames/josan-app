@@ -110,6 +110,8 @@ import {
   LOHN_FELDER, LOHNSAETZE_KEY, STAMMDATEN_KEY, darfLohnsaetze, verschmelzen,
   ohneLohnTeil, lohnTeil, stammdatenLesen, stammdatenSchreiben, lohnsaetzeVergessen,
 } from "../lib/lohnsaetze.js";
+import { VW15_SCHALTER } from "../lib/lohnsaetze.js";   // VW-15 (14.11.2026) : la branche EIN de la clause du nettoyage, plus bas
+import { _readFromFuerBank } from "../data/backendFlag.js";   // VW-15 : le levier d'interrupteur du banc
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -395,6 +397,48 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
       await stammdatenSchreiben(await stammdatenLesen(), { schreiben: sSet, drole: "verwaltung" });
       for (const f of LOHN_FELDER) expect((await sGet(STAMMDATEN_KEY, null))[f]).toBeUndefined();
       expect(ohneLohnTeil(avecTaux).loehne).toBeUndefined();
+    });
+
+    //  VW-15 (TRAIN-42 l.110, 14.11.2026, décidé par le propriétaire) — LA
+    //  BRANCHE EIN DE LA CLAUSE CI-DESSUS. Elle ne la remplace pas : à AUS,
+    //  la phrase « un blob hérité se nettoie à la première sauvegarde de
+    //  N'IMPORTE QUI » reste vraie, mot pour mot, et le cas au-dessus la tient
+    //  toujours. Ce qui s'ajoute, c'est l'autre état du monde.
+    //
+    //  POURQUOI il fallait un second état : au SERVEUR, ce retrait est refusé
+    //  à qui n'a pas `config.write` — projection `"loehne":{"g":"-"}`
+    //  (20261028020400), mesurée sous un vrai Postgres par
+    //  `p059-1-lohn-darf-blob-ein-pglite` ③ : la Verwaltung reçoit `42501`.
+    //  Le client nettoyait donc ce que le serveur lui refusait de nettoyer,
+    //  et tant que la reprise n'a pas couru le blob est le SEUL porteur des
+    //  taux. Interrupteur `verwaltung:loehne_nicht_purgen`, AUS par défaut.
+    it("VW-15 — EIN : la sauvegarde de la Verwaltung ne purge plus les taux qu'elle n'a pas le droit de retirer", async () => {
+      const avecTaux = { mitarbeiter: [{ id: "m1" }], loehne: { m1: { std: 18.5 } }, funktionsZusaetze: { 150: 2.5 } };
+      _readFromFuerBank({ [VW15_SCHALTER]: "an" });
+      try {
+        await sSet(STAMMDATEN_KEY, avecTaux);
+        lohnsaetzeVergessen();
+        const vu = await stammdatenLesen();
+        await stammdatenSchreiben(vu, { schreiben: sSet, drole: "verwaltung" });
+        const blob = await sGet(STAMMDATEN_KEY, null);
+        expect(blob.loehne, "ce que le blob portait reste : le serveur refuse ce retrait à la Verwaltung").toEqual({ m1: { std: 18.5 } });
+        expect(blob.funktionsZusaetze).toEqual({ 150: 2.5 });
+        // Et elle n'a RIEN gagné au passage : la valeur reposée vient du
+        // magasin (`letzterBlob`), jamais de l'écran — n°370 n'est pas rouvert.
+        await stammdatenSchreiben({ ...vu, loehne: { m1: { std: 99 } } }, { schreiben: sSet, drole: "verwaltung" });
+        expect((await sGet(STAMMDATEN_KEY, null)).loehne, "un taux proposé par la Verwaltung n'entre pas dans le blob").toEqual({ m1: { std: 18.5 } });
+      } finally { _readFromFuerBank(null); }
+    });
+
+    it("VW-15 — AUS reste AUS : l'interrupteur absent ne change rien à la clause du nettoyage", async () => {
+      _readFromFuerBank({});
+      try {
+        const avecTaux = { mitarbeiter: [{ id: "m1" }], loehne: { m1: { std: 18.5 } } };
+        await sSet(STAMMDATEN_KEY, avecTaux);
+        lohnsaetzeVergessen();
+        await stammdatenSchreiben(await stammdatenLesen(), { schreiben: sSet, drole: "verwaltung" });
+        for (const f of LOHN_FELDER) expect((await sGet(STAMMDATEN_KEY, null))[f], f + " : le nettoyage d'aujourd'hui").toBeUndefined();
+      } finally { _readFromFuerBank(null); }
     });
 
     it("SAIN — un garde `darfLohnsaetze` DANS la fusion effacerait un salaire : mesuré", async () => {
