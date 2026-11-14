@@ -224,3 +224,16 @@ Bancs : material 181 fichiers / 1964 verts ; 69 voisins, 1222/1223 — le seul r
 MT-01 ✓ · MT-02 ✓ · MT-03 ✓ · MT-04 ✓ · MT-05 ✓ · MT-06 ✓ (rien à coder) · MT-07 (rien, déjà en prod)
 · MT-08 ✓ · MT-09 ✓ (ligne déposée). Branche m5/t41-material-1114 @7b1b5e59bb.
 TRAIN 42 : G4 ✓ (m5/t42-material-1114 @8e8c52daa3). Reste : Mietmaterial Kaution + fin de Baustelle.
+
+## MT-04, complément (15:26Z) — la cloche `restFehlt`, m5/t41-material-1114 @0ea8ce9bfb
+J'avais écrit « C7 complet » alors que la liste MT-04 du plan demande « le motif MA lu, le reliquat
+gesperrt, la cloche `restFehlt` ». Vérification point par point APRÈS coup :
+- « bandeau ANNULLIERT (material-4) » : RIEN à faire, déjà dans le gel (App.jsx l.15636 et l.15930,
+  « MATERIAL-AUSGANG ANNULLIERT » avec stornoKaskade), et App.jsx est identique entre gel et wagon ;
+- « cloche `restFehlt` » : ELLE N'EXISTAIT NULLE PART. La porte la juge (fehltRestVon), mais le mot
+  `restFehlt` n'apparaît dans TOUT le wagon que dans repository.js et dans son propre banc : aucun
+  écran ne la posait. Sans elle, seul le mot « fehlt » dans le motif déclenchait le gesperrt.
+Posée dans MaterialMaBereich (bloc « Nur teilweise … »), sous la MÊME clé AUS, avec son mot de
+lecture seule (n°310) ; `teilannahmeFehltAn` exporté (remplacement d'une ligne, aucun ajout :
+le drehbuch cite repository.js par numéro) ; banc neuf mt04-ma-case-rest-fehlt, 7 cas.
+Correction envoyée à M5 (…jtyo) AVANT de coder, puis le complément (…b3yo).
