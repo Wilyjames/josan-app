@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -458,8 +458,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
                 value={revBetrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setRevBetrag(e.target.value)} />
             </>}
-            <label className="lbl">{tt("Grund (Pflicht)")}</label>
-            <textarea className="inp ta" rows={2} value={revGrund}
+            <label className="lbl" {...bezug("kfl-1").lbl}>{tt("Grund (Pflicht)")}</label>
+            <textarea {...bezug("kfl-1").feld} className="inp ta" rows={2} value={revGrund}
               placeholder={tt("Begründung")}
               onChange={(e) => setRevGrund(e.target.value)} />
             <div className="kf-lt-akt">
@@ -560,11 +560,11 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             {(() => {
               const b = parseFloat(String(betrag).replace(",", "."));
               const abweicht = b >= 0 && a.betragVorschlag != null && Math.abs(b - a.betragVorschlag) >= 0.005;
-              return <label className="lbl">{abweicht
+              return <label className="lbl" {...bezug("kfl-2").lbl}>{abweicht
                 ? tt("Begründung der Abweichung (Pflicht — warum weicht der gesendete Betrag vom Vorschlag ab?)")
                 : tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>;
             })()}
-            <textarea className="inp ta" rows={2} value={notiz}
+            <textarea {...bezug("kfl-2").feld} className="inp ta" rows={2} value={notiz}
               placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
               onChange={(e) => setNotiz(e.target.value)} />
             {/* WORTLAUT 269 — le contrôle AVANT l'Überweisung. Quatre réponses,
@@ -582,8 +582,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               </fieldset>
             )}
             {hinweise.length > 0 && <>
-              <label className="lbl">{tt("Trotz Hinweis freigeben — kurze Begründung (Pflicht)")}</label>
-              <input className="inp" value={hinweisGrund} data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"
+              <label className="lbl" {...bezug("kfl-3").lbl}>{tt("Trotz Hinweis freigeben — kurze Begründung (Pflicht)")}</label>
+              <input {...bezug("kfl-3").feld} className="inp" value={hinweisGrund} data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"
                 placeholder={tt("z. B. Beifahrer, Führerschein liegt vor")} onChange={(e) => setHinweisGrund(e.target.value)} />
             </>}
             <div className="kf-lt-akt">
@@ -596,8 +596,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             </div>
           </div>}
           {modus === "ablehnen" && <div className="kf-lt-form">
-            <label className="lbl">{tt("Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)")}</label>
-            <textarea className="inp ta" rows={2} value={grund}
+            <label className="lbl" {...bezug("kfl-4").lbl}>{tt("Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)")}</label>
+            <textarea {...bezug("kfl-4").feld} className="inp ta" rows={2} value={grund}
               placeholder={tt("z. B. Privatfahrten werden nicht erstattet …")}
               onChange={(e) => setGrund(e.target.value)} />
             <div className="kf-lt-akt">

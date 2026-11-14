@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
@@ -423,11 +423,11 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
 
   return (
     <div className="kf-lt-form kf-revision">
-      <label className="lbl">{tt("Tatsächliche Ankunft")}</label>
-      <input className="inp" type="datetime-local" value={am}
+      <label className="lbl" {...bezug("son-1").lbl}>{tt("Tatsächliche Ankunft")}</label>
+      <input {...bezug("son-1").feld} className="inp" type="datetime-local" value={am}
         onChange={(e) => setAm(e.target.value)} />
-      <label className="lbl">{tt("Grund (Pflicht)")}</label>
-      <textarea className="inp ta" rows={2} value={grund}
+      <label className="lbl" {...bezug("son-2").lbl}>{tt("Grund (Pflicht)")}</label>
+      <textarea {...bezug("son-2").feld} className="inp ta" rows={2} value={grund}
         placeholder={tt("z. B. kein Netz auf der Baustelle — Ankunft war 06:00")}
         onChange={(e) => setGrund(e.target.value)} />
       <div className="kf-lt-akt">
