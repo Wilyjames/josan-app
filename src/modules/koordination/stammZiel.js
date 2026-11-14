@@ -1,3 +1,4 @@
+import { schalterAn } from "../../data/backendFlag.js";
 // ============================================================
 //  M1.ba-02 · VT2609 #26 (11.11.2026) — LA LIGNE DU COCKPIT VISE LA PERSONNE.
 //
@@ -14,4 +15,24 @@ export function stammZielFuer(m) {
   const name = String((m && m.name) || "").trim();
   const maId = (m && m.id) || null;
   return name || maId ? ["stamm", { maId, name }] : ["stamm"];
+}
+
+// ============================================================
+//  F1 · VT2609 #26, part de l'hôte (train 41, C1a, M2.a2-durch, 14.11.2026 ; source
+//  a/u-app1-ba02-26-1111 @9b305af964, réécrite sur le gel 39). Sous
+//  read_from["stammdaten:start_suche"] = "an", l'hôte (App.jsx, `goto` du GF-Cockpit) pose le nom
+//  reçu dans la recherche des Stammdaten : l'écran s'ouvre filtré sur CETTE personne. AUS
+//  (défaut) : la vue s'ouvre comme avant, sur la liste entière.
+// ============================================================
+
+export const STAMM_START_SUCHE_SCHALTER = "stammdaten:start_suche";
+
+/** Le seul lecteur de l'interrupteur (AUS par défaut, et en cas d'erreur). */
+export function stammdatenStartSucheAn() {
+  try { return schalterAn(STAMM_START_SUCHE_SCHALTER) === true; } catch { return false; }
+}
+
+/** Le texte de recherche que l'hôte pose pour un but `{ maId, name }` reçu avec la vue « stamm ». */
+export function stammStartSuche(ziel) {
+  return String((ziel && ziel.name) || "").trim();
 }
