@@ -249,7 +249,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P85 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Notation : texte de la note objective corrigé ; Krank et storniert ne  |
 | P3 P86 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Audit NK : même mesure / même demande saisie deux fois = pas recréée |
 | P3 P87 | 41 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | Grand écran ≥ 1600/1920/2400 (échelle, Cockpit 8 tuiles) ; tactile (ci |
-| P3 P88 | 41 | M3 | ? | PRÉVU | — | — | Couleurs : 4 noms de couleurs inexistants remplacés (fonds, traits, su |
+| P3 P88 | 41 | M3 | ? | EN PROD (rien à poser) | contrôle A11Y-TUTO : 4 couleurs inexistantes = 0 emploi sur e0744362ca ; fiche css37b | 2026-11-14T10:38Z | Couleurs : 4 noms de couleurs inexistants remplacés (fonds, traits, su |
 | P4 GF-04 | 40 (avancé, jeton n°1) | M5 | ? | PRÉVU | — | — | gf38 L6 : menu GF (gfNav / gfNavAlle), atterrissage chefin, « gfsteuer |
 | P4 GF-06 | 41 | M5 | ? | PRÉVU | — | — | Période du GF-Cockpit : Monat/Quartal/Jahr avec ‹ ›, archive lue à l'o |
 | P4 GF-07 | 41 | M5 | ? | PRÉVU | — | — | Tuiles « nicht gemessen » (K23.16) : plus de faux 0 € ni de « 0 » vert |
