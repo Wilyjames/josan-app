@@ -91,7 +91,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {!schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
-          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll"><table className="tbl">
+          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
                 <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnung (Schicht)")}</th>
@@ -100,11 +100,11 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
                 {schichten.map((s) => {
                   const nr = clean((zuordnung[s.key] && zuordnung[s.key].nr) || "");
                   return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-                    <td>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
-                    <td>{s.baustelle || "—"}</td>
-                    <td>{s.anr || "—"}</td>
-                    <td>{s.kastenNr || "—"}</td>
-                    <td>{darf
+                    <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
+                    <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
+                    <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
+                    <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>
+                    <td data-lbl={tt("Rechnung (Schicht)")}>{darf
                       ? <JosanWahl className="inp" value={nr} disabled={busy} onChange={(ev) => setzen(s, ev.target.value)}>
                           <option value="">{tt("— keine —")}</option>
                           {nr && !ausgang.some((r) => clean(r.nr) === nr) && <option value={nr}>{nr}</option>}
@@ -117,16 +117,16 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               </tbody>
             </table></div>}
         {geld && geld.zeilen.length > 0 &&
-          <div className={mehrfach ? "table-scroll ts-karten" : "table-scroll"} style={mehrfach ? { maxHeight: "none", overflow: "visible" } : undefined}><table className={mehrfach ? "tbl tbl-karten" : "tbl"} data-anker="erloes-geldeingang-je-baustelle">
+          <div className="table-scroll ts-karten" style={mehrfach ? { maxHeight: "none", overflow: "visible" } : undefined}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>
             <tbody>
               {geld.zeilen.map((z) => <tr key={z.baustelle}>
-                <td data-lbl={mehrfach ? tt("Baustelle") : undefined}>{z.baustelle}</td>
-                <td data-lbl={mehrfach ? tt("Schichten mit Nummer") : undefined}>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
-                <td data-lbl={mehrfach ? tt("Rechnungen") : undefined}>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
-                <td data-lbl={mehrfach ? tt("Geldeingang") : undefined}><b>{eur(z.geldeingang)}</b></td>
+                <td data-lbl={tt("Baustelle")}>{z.baustelle}</td>
+                <td data-lbl={tt("Schichten mit Nummer")}>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
+                <td data-lbl={tt("Rechnungen")}>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
+                <td data-lbl={tt("Geldeingang")}><b>{eur(z.geldeingang)}</b></td>
               </tr>)}
               <tr><td><b>{tt("Summe")}</b></td><td /><td /><td><b>{eur(geld.gesamt)}</b></td></tr>
             </tbody>
