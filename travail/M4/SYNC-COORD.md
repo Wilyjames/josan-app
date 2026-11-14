@@ -257,3 +257,11 @@ PROCHAINE ÉTAPE : verrou prod 39 ; accusé de M3 ; recascade 41 (DIAG + ba04).
 ## 15:54Z — synchro des coordinateurs (M4 + M5 + M3)
 M3 : 6 fenêtres (ferme 40 ×2, allumage 43 ×2, 8 items oubliés du 42 ×2 par ordre du propriétaire). 41 : recascade 501f877d28 ; bloquants = ba04-8 à réappliquer (ba04, M5), 3 fiches FAKTEN (P40ln, P36). Gel 39 : prod en attente de nav37 + verrou. Prod err24 : 0 erreur (4 lignes info).
 PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
+
+## 16:18Z — M4
+- err24 production 0.6 h : 8 lignes, toutes « Hook ran successfully » → 0 erreur.
+- Prod 39 : nav37 a prouvé les 3 écrans sous interrupteur (rien à AUS). Reste le cas ba04-8 semé, demandé via CTRL, puis le verrou.
+- D5 1761c31333 manque dans 40/41/42-v2 → greffé par ASM-40 dans le 40, recascade par ASM-41-42.
+- C-LN-a : m5/t41-ln-a-1114-r n'est pas au cand41-v2 → RENDU M5 → ASM-41-42.
+- plan-b T41 (P46, P48) : pas au cand41-v2 → M5.
+- Les candidats qui font foi sont les v2. Les cand-1114 de 12:30Z sont périmés.
