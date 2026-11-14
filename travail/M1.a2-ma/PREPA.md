@@ -21,3 +21,4 @@
 - P64 fuhrpark (12:25Z) : RENDU m5/t41-c6a-1114@c7b497c163 (meineMeldungen.js + banc, tels quels de a95340ab13)
 - FZ-12 (12:26Z) : NON codé — gel GS-0 D3 corrige à l'écran ; banc ② fige le dépôt par décision M4 → retrait proposé. FZ-11 : banc lit App.jsx, va avec la ligne chez l'assembleuse
 - FZ-04 (12:31Z) : RENDU m5/t41-c6a-1114@95d627bde6 (F-02 sous fuhrpark:fz04_tuev_grenzen, F-03 sans clé, F-04 au gel)
+- GF-11 (12:40Z) : RENDU m5/t41-c6a-1114@988ee5b65c (part module, clé fuhrpark:gf11_reparatur_freigabe AUS, sans SQL ni catalogue)
