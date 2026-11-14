@@ -664,3 +664,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:04Z
 - ASM-40 @ceb8b7fa64 : FZ-06 retiré (revert b143e970f8), P18 MaPlan posé (4 lignes : 36, 206, 233, 242), ma-erreichbarkeit 25/25 VERT. PN-14 vert (P3-P22 déjà posé). P04–P07 en porte.
+
+## 13:05Z
+- M4 13:03Z : SOCLE ne prend pas A16. Correction E79 validée (bloc SQL A.mig sans 433745 + delta client SOCLE). Doublon de clé de plan-a demandé à M5. Coque MA : nav37 compare en local avec la prod 86cba9abef (énoncé périmé → PERF ; sinon rouge de l'item).
