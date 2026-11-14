@@ -62,6 +62,7 @@
 - 14.11 02:38Z : 433070 OUI FINAL tiers (s-droits37 …ucrq) @df80cc1961 ; RENDU à M4 pour la pose.
 - 14.11 02:53Z : FILE-38 : écarts AVANT = CRLF (prod rechnung_* recréées par 432860 ; staging uebernahme_* → geste de réparation) ; sondes-38 v3 @148bda01c7 ; verdict à M4.
 - 14.11 02:59Z : D8 lot ③ réduit = 433080 (push_nicht_stoeren_lage) @756bec20c9, sondes @84c8f95a84 ; lot ② + reste du ③ = ABANDON proposé (fonctions mortes).
+- 14.11 03:07Z : TRAIN 38 EN PROD (03:04Z, APRÈS 0). a/d8-1114 a fusionné la prod @b5bea5fe63. Abandons D8 acceptés.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
