@@ -73,3 +73,18 @@ Objets des migrations hors ordre (m1/e7-qcm-1113, md5 = OUI) :
 - 433010 (8f8d94e5) : app_state_ma_sitzung, rechte_setzen ;
 - 433050 (d3f9e271) : meine_dokumente.
 → 0 objet commun aujourd'hui. 432990 et 433100 : objets distincts (déclencheur app_state contre buero_tag_nicht_doppelt sur buero_zeiten). À REFAIRE sur la base du gel 39, et à chaque nouvelle pose, avant le RENDU.
+
+## Train 40 : ajout des 4 migrations paie (M4, 09:31Z). B1/D6/D7 sont retirés du 41
+| item | numéro retenu | source | md5 | « 0 objet commun » (candidat e80fdb44ef) |
+|---|---|---|---|---|
+| P04 L-D7 v2 | 433000 (hors ordre déclaré) | m4/r-paie-ld7-39-1113 @11e86fb780 | 263a9d28 | posées après : 433070/433080 (D8), aucune ne touche rechte_katalog / role_permissions / lesematrix / eigen_spec de state:lohnfreigabe → OUI |
+| P05 = B1 | 432360 (hors ordre déclaré) | m2/a2-droits-verlauf-1113 @7c8cb15515 | cf3f9976 | verlauf_details_maske, verlauf_direkt_verdeckt, verlauf_austritt_* : aucune posée > 432360 ne les touche → OUI |
+| P06 = D7 | 429943 (hors ordre déclaré) | m2/zero-abschluss-journal-1111 @2f371a28de | 79d14c57 | fonction neuve + 2 policies restrictives : aucune posée > 429943 ne touche monatsabschluss_verlauf / buero_abschluss_verlauf (policies) → OUI |
+| P07 = D6 | **433300** (renuméroté) | m2/zero-ein-fix-stunden-1111 @a000822ffa | 601aafdc | NON sous 428600 : greffe app_state_schreibbar (redéfinie par 432530) ; app_state_lesbar est appelée (429500, 432770) |
+Dry-run local sur la copie du train 39 (f39) : les 4 passent dans l'ordre. Les 2 greffes de P07 prennent (schreibbar, ma_eigene_garde).
+Rejeu : 433000 refuse volontairement une 2e passe (« lesematrix porte déjà state:lohnfreigabe ») ; les 3 autres rejouent.
+À signaler (contenu tel quel) :
+- 429943 donne EXECUTE à anon et authenticated sur abschluss_journal_nur_anfuegen_an(). C'est nécessaire : la policy « to authenticated, anon » l'appelle. La fonction ne lit qu'un drapeau read_from. Exception à la règle REVOKE anon, à faire acter par M4.
+- 433000 : jeton kvEigen.js et 4 bis restent chez M4.r-paie-39.
+Ordre train 40 : 40-1 E1 · 40-2 F2 · 40-3 432990 · 40-4 433050 · 40-5 P04 433000 · 40-6 P05 432360 · 40-7 P06 429943 · 40-8 P07 433300.
+Train 41 : B1, D6, D7 retirés (433200, 433240, 433250 libérés).
