@@ -999,3 +999,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 41 @b581e09414 (+ 7ff78affff), 42 @4ed0c1aed5 (cascade), E64 = 0, 1038. CONFORME.
 - Diagnostic ⑦ (VERLAUF) : porte-rendu.mjs l.293-302, clés reconnues seulement en _SCHALTER + littéral ; faux vert muet si schalterAn( est présent et l'ensemble vide. 109 sites neufs, 99 invisibles ; 13 clés client hors vue (toutes avec fiche) ; audit:mappe_pdf sans fiche (dette d'avant le gel). Reco CTRL : correction 1 par PERF au 41 ; correction 2 et audit:mappe_pdf → TROUS. Décision M4.
 - VERLAUF : feu de lecture + plan pour F8 (TRAIN-42 l.44).
+
+## 17:38Z — sandkasten, historiques
+- RAPPELS m4/t41-sandkasten-1114 @e4b7fb3263 (base de9ab99c9b) : sandkasten.mjs +65/-3, banc neuf (148 l.), repository.js = export de nichtAvisMotif seul, E64 = 0, 0 assertion retirée ; 29/29 (rejeu des présumés + p72-d1-20/24). En relecture DIAG avant RENDU.
+- Historiques : RAPPELS @c00da3c64 (985 messages) ; ASM-40 NON ÉCRIT (push refusé par la garde de sa session, il ne contourne pas) → M4/propriétaire.
+- A.mig 433000 : _welt.js sert à 90 bancs → mesure longue autorisée (environ 2 h max), table avant le push.
