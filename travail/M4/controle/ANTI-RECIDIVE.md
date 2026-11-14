@@ -34,3 +34,4 @@
 - Clé client (read_from / schalterAn, sans migration) : fiche docs/schalter seule, JAMAIS de ligne ETAT-CIBLE.json (M4 11:46Z). Clé serveur lue par une migration : fiche + ETAT-CIBLE.
 
 - SOCLE (piège n°3, 12:05Z) : `git checkout <commit> -- <fichier>` pour prouver un rouge met AUSSI cette version dans l'INDEX. Après une telle preuve : `git diff --cached` AVANT le commit suivant ; préférer `cp` d'une copie de côté. (083bf73cf3 avait annulé I3 ; réparé par 3d39495021.)
+- E74 (CTRL) : `date -u` juste avant d'écrire une heure, dans un fichier ET dans un message ; jamais une heure estimée d'après une notification.
