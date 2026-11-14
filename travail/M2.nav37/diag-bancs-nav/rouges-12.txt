@@ -1,0 +1,12 @@
+src/__tests__/css-planung-1111/planung-lesbar.test.js
+src/__tests__/hotfix-kraft-css-1111/ma-eingang-css.test.js
+src/__tests__/mod-unterkunft-1111/p099-unterkunft-fahrtregel-komma.test.js
+src/__tests__/parcours-099-1111/fg-plaetze-plural.test.js
+src/__tests__/parcours-099-1111/fuehrerschein-formular-telefon.test.js
+src/__tests__/parcours-099-1111/fuehrerschein-geprueft-von.test.js
+src/__tests__/parcours-099-1111/unterkunft-fahrtregel-komma.test.js
+src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-formular-telefon.test.js
+src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-geprueft-von.test.js
+src/__tests__/smart-ziele44/ziele-44-browser.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
