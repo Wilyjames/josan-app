@@ -812,3 +812,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 39 : attente push M4 (@db9e585574 local) ; signal M5 kraftstoff-sans-source « non rangé » → à régler AU 39 (M4), contrôlé au contrôle complet.
 - 40 @84b3aef6dc conforme ; 41 SQL t41 en cours ; GF-04/GF-06/A22 (M5) → OUI/NON M4 demandé.
 - Prochaine passe 14:42Z (trig_012Jd1bc9LTZqWxMLqautn9a).
+
+## 14:37Z — M4 : p72-d1-20 ④ → RAPPELS (premier train rouge, corrigé dans ce train ; si gel 39 → signal immédiat) ; sim5-t6u ⑨ → ba-18 (M5) au 41 via M4 ; gel 39 : rejeu M4 149 fichiers en cours.
