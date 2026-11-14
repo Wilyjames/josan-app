@@ -74,6 +74,45 @@ describe("B9 · ① les URL RELATIVES perdent aussi leurs paramètres", () => {
   });
 });
 
+describe("B9 · ① bis — réserve de la relecture DIAG : le chemin COLLÉ à un séparateur", () => {
+  //  Relevé par DIAG (…t7ap) sur la première version : la frontière ne
+  //  connaissait que l'espace, le guillemet, la parenthèse et le chevron. Un
+  //  chemin collé à « = », « : », « [ », « , » gardait donc sa query.
+  //
+  //  LE CAS QUI COÛTE LE PLUS CHER est le deuxième ci-dessous : un refresh
+  //  token n'est PAS un JWT — c'est un jeton opaque — donc `JWT_RE` ne le voit
+  //  pas. Sans cette correction il sortait ENTIER, et un refresh token vaut
+  //  une session reconductible.
+  it("après « = » : une URL passée en paramètre perd sa query", () => {
+    const t = fehlerBereinigen("(url=/rest/v1/x?apikey=abc&id=7)");
+    expect(t).toContain("url=/rest/v1/x");
+    expect(t).not.toContain("apikey");
+    expect(t, "la parenthèse fermante reste à sa place").toContain(")");
+  });
+
+  it("après « : » : un refresh_token opaque ne sort pas (il n'est PAS un JWT)", () => {
+    const t = fehlerBereinigen("GET:/auth/v1/token?grant_type=refresh_token&refresh_token=A1b2C3d4E5f6G7h8");
+    expect(t).toContain("GET:/auth/v1/token");
+    expect(t, "ni le nom du paramètre").not.toContain("refresh_token");
+    expect(t, "ni sa valeur").not.toContain("A1b2C3d4E5f6G7h8");
+  });
+
+  it("entre crochets : la query part, le crochet fermant reste", () => {
+    const t = fehlerBereinigen("[/rest/v1/plan?select=*&ma=eq.12]");
+    expect(t).toContain("[/rest/v1/plan");
+    expect(t).not.toContain("select=");
+    expect(t, "le ] n'est pas emporté avec la query").toContain("]");
+  });
+
+  it("TÉMOIN · la frontière élargie ne mord toujours pas la prose", () => {
+    //  C'est le risque de cette correction : « : » et « = » sont partout dans
+    //  des messages ordinaires. Ils ne déclenchent rien sans un « / » collé.
+    expect(fehlerBereinigen("Plan / Ist? Beide fehlen")).toBe("Plan / Ist? Beide fehlen");
+    expect(fehlerBereinigen("Status: offen? Bitte prüfen")).toBe("Status: offen? Bitte prüfen");
+    expect(fehlerBereinigen("Urlaub und/oder Krankheit? Bitte prüfen")).toBe("Urlaub und/oder Krankheit? Bitte prüfen");
+  });
+});
+
 describe("B9 · ② un JWT est masqué", () => {
   it("un jeton nu ne sort pas", () => {
     const t = fehlerBereinigen(`Authorization Bearer ${JWT} abgelehnt`);
