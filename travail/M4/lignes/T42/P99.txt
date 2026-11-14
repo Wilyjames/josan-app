@@ -67,6 +67,22 @@ src/styles.js | 12677
 --- fin
 # (b) barre du bas, piece 2 sur 3 : la place que la barre prend sous le contenu. C'est .mobbar-platz qui la reserve (l.12680, bloc de 430) : sans elle, montrer la barre ferait passer la fin du contenu DESSOUS. Regles recopiees mot pour mot de la l.12680, y compris l'exception html[data-komm-voll]. Meme fenetre 431-620 px.
 #
+src/styles.js | 2559
+--- ancienne (telle quelle dans @e0744362ca) :
+@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}
+--- nouvelle :
+@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}@media (max-height:500px) and (orientation:landscape) and (min-width:621px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));right:10px;left:auto;width:384px;max-width:calc(100vw - 20px)}}
+--- fin
+# (d) panneau de la cloche, piece 2 sur 3 — l'ANCRAGE en paysage. Mesure nav37 (travail/M2.nav37/a11y-p99/MESURES.md ②, candidat 40 v2) : a 667x375 et 844x390 le panneau reste position:absolute, top:calc(100% + 9px), 384 px de large, et son bas tombe a y=416 (MA) ou 526-532 (Zentrale) — hors de l'ecran. Sous 620 px il passe en fixed (cette ligne) et tout va bien. On lui donne donc le MEME ancrage en paysage telephone, mais en gardant sa largeur mesuree de 384 px (a gauche/droite a 10 px il ferait 647 ou 824 de large). min-width:621px pour ne pas redire ce que le bloc de 620 fait deja.
+#
+src/styles.js | 20674
+--- ancienne (telle quelle dans @e0744362ca) :
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum) - var(--sicher-unten, 0px) - var(--sp-2))}
+--- nouvelle :
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum, 0px) - var(--sicher-unten, 0px) - var(--sp-2))}
+--- fin
+# (d) panneau de la cloche, piece 3 sur 3 — LE TROU QUI RENDAIT LA BORNE MORTE. --mobbar-raum n'est defini QUE dans @media(max-width:430px) (l.11153, sur :root). Ici il etait lu SANS repli : au-dessus de 430 px la propriete custom est absente, donc le calc est invalide at computed-value time et max-height retombe a none — la borne ne bornait RIEN hors du telephone. C'est pour cela que ma ligne l.20672 (la condition de paysage) ne pouvait pas suffire a elle seule. Avec var(--mobbar-raum, 0px) la borne vaut partout, et 0 est la bonne valeur la ou la barre du bas n'existe pas. Trouve en controlant ma propre ligne contre la mesure de nav37.
+#
 # LES 9 AUTRES DEFAUTS DE P99 ne sont PAS ici :
 # · « Eine Antwort wahlen » a 3,12:1 : DOUBLON, deja corrige dans la base le 08.11
 #   (src/styles/baustellenChat.js l.222-227, B.ma2 MJ-S2, meme chiffre, meme classe).
