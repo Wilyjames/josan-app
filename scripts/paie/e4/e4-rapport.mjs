@@ -53,6 +53,10 @@ export function bloeckeLesen(text) {
   });
 }
 
+/** Forme d'un maId (uid de lib/format.js : minuscules et chiffres, au moins un chiffre). Toute autre clé
+ *  (un vieux mitarbeiter_ref qui serait un nom, par exemple) ne sort JAMAIS en clair dans le lisible. */
+export const maKleeSicher = (k) => /^[a-z0-9_-]{1,40}$/.test(String(k == null ? "" : k)) && /\d/.test(String(k));
+
 const zelle = (v) => String(v == null ? "" : v).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 
 /** Met les résultats (id → lignes) en rapport. Rend { lisible, privat, zaehler, parameter, aktive }. */
@@ -72,6 +76,9 @@ export function rapport(resultate) {
     if (!jeKlee.has(k)) jeKlee.set(k, new Set());
     jeKlee.get(k).add(c);
   }
+  const anonym = new Map();   // vraie clé → « k-NNN », dans l'ordre des vraies clés ; le lien ne va qu'au PRIVÉ
+  for (const k of [...jeKlee.keys()].sort()) if (k !== "(sans clé)" && !maKleeSicher(k)) anonym.set(k, `k-${String(anonym.size + 1).padStart(3, "0")}`);
+  const zeigen = (k) => anonym.get(k) || k;
   const parameter = codes.filter((c) => zaehler[c] > 0).map((c) => ({ code: c, personen: personen[c], lignes: zaehler[c] }));
   const L = [];
   L.push("# E4 · paie contre documents — rapport LISIBLE (clés et codes seulement)", "");
@@ -79,7 +86,7 @@ export function rapport(resultate) {
   L.push("## Totaux par contrôle", "", "| code | paramètre | personnes ou clés | lignes |", "|---|---|---|---|");
   for (const c of codes) L.push(`| ${c} | ${LEGENDE[c].parameter} | ${personen[c]} | ${zaehler[c]} |`);
   L.push("", "## Par clé (maId ou clé anonyme)", "", "| clé | codes |", "|---|---|");
-  for (const [k, s] of [...jeKlee].sort(([a], [b]) => a.localeCompare(b))) L.push(`| ${k} | ${[...s].sort().join(" · ")} |`);
+  for (const [k, s] of [...jeKlee].map(([k, s]) => [zeigen(k), s]).sort(([a], [b]) => a.localeCompare(b))) L.push(`| ${k} | ${[...s].sort().join(" · ")} |`);
   L.push("", "## PARAMÈTRES qui diffèrent — à réaligner au 43, PAR L'APP", "");
   if (!parameter.length) L.push("Aucun paramètre ne diffère.");
   else { L.push("| code | paramètre | personnes ou clés | écran |", "|---|---|---|---|"); for (const p of parameter) L.push(`| ${p.code} | ${LEGENDE[p.code].parameter} | ${p.personen} | ${LEGENDE[p.code].schirm} |`); }
@@ -92,6 +99,7 @@ export function rapport(resultate) {
     for (const r of rows) P.push(`| ${cols.map((c) => zelle(r[c])).join(" | ")} |`);
     P.push("");
   };
+  if (anonym.size) { P.push("## Clés anonymes du lisible (forme non maId) → vraie clé", "", "| rang | clé |", "|---|---|"); for (const [k, a] of anonym) P.push(`| ${a} | ${zelle(k)} |`); P.push(""); }
   for (const c of codes) tabelle(`${c} · ${LEGENDE[c].parameter}`, R[`${c}:DETAIL`]);
   tabelle("TABLEAU · une ligne par personne active (à poser à côté des Lohnnachweise)", R.TABLEAU);
   return { lisible: L.join("\n") + "\n", privat: P.join("\n"), zaehler, parameter, aktive };
