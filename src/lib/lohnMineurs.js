@@ -8,7 +8,7 @@
 //  Bancs : `lohnMineurSetzen(clé, true|false)` force, `(clé, null)` rend la carte.
 //  Lecture paresseuse (fonction) : sûre pendant un import circulaire.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "./schalterKarte.js";   // 14.11 (M4 03:33Z pt 3) : src/lib reste pur — la carte entre par le lecteur que l'app pose (backendFlag → schalterLeserSetzen, T40), jamais par un import de backendFlag
 
 export const LOHN_MINEURS = Object.freeze({
   WARTEZEIT_KRANK: "lohn:wartezeit_krank_baustelle",   // EFZG § 3 Abs. 3 aussi pour le Krank du chantier

@@ -2,7 +2,7 @@
 // La moyenne des 13 semaines (§ 11 BUrlG) ne compte que les Schichten PAYÉES. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { urlaubStundensatz, URLAUBSENTGELT_NUR_BEZAHLT_SCHALTER } from "../urlaubsentgelt.js";
 
