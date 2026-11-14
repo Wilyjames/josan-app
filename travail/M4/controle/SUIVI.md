@@ -693,3 +693,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - ASM-40 @cf9fc2ef3e : gel 2e374e8ba3 fusionné ; conflit maplan-e1.json (sha) → rouge attendu, épingle à régénérer sur la tête du 40 par le porteur P18 MaPlan ou s-maplan37 → M4/M5.
 - VERLAUF : GF-21 et MT-06 sans libellé ; PN-07 nachtrag_zahlung_erfasst → T41/PN-07-aktionen.txt « à poser après c3b ».
 - nav37 a daté « 13:20Z » à 13:10Z → correction demandée.
+
+## 13:12Z
+- 433735 : OUI de M4 (même item A22, même clé). Conditions : banc à 2 homonymes rouge d'abord + quatre yeux a2-droits. Transmis à A.mig. Ordre A.mig : 432590 → E3/ST-12 → 433735 → A14/P101 v2 → A16.
