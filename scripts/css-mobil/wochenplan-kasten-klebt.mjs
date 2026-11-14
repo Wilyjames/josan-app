@@ -12,7 +12,8 @@ import { writeFileSync } from "node:fs"; const { chromium } = (await import("../
 const U = process.argv[2], OUT = process.argv[3], ART = process.argv[4] || "", MUTANT = ART === "nicht-klebend";
 const G = [[390, 844], [600, 900], [667, 375], [844, 390], [768, 1024], [1024, 768], [1440, 900]];
 const b = await chromium.launch(); const out = []; let rot = 0;
-for (const [w, h] of G) {
+// La page prete : connexion, ecran du plan, cloches fermees, mutants poses.
+async function pageBereit(w, h) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 })).newPage();
   const fe = []; p.on("pageerror", (e) => fe.push(e.message));
   await p.goto(U + "/plan?dev=dispo", { waitUntil: "domcontentloaded" }); await p.waitForTimeout(6000);
@@ -23,14 +24,41 @@ for (const [w, h] of G) {
   if (MUTANT) await p.addStyleTag({ content: ".k2-detail{position:static!important;max-height:none!important}" });
   if (ART === "klebt-niedrig") await p.addStyleTag({ content: "@media (min-width:600px) and (max-height:599px){.k2-detail{position:sticky!important;left:auto!important;right:auto!important;border-radius:0!important}}" });
   if (ART === "ohne-j-raum") await p.addStyleTag({ content: ".k2-detail{padding-right:0!important}" });
+  return { p, fe };
+}
+
+// TEMOIN (decision M4, 19:20Z) — LE PREMIER CONTACT, SANS VERDICT.
+// Kasten ouvert sur la TOUTE PREMIERE ligne du plan : l en-tete colle du plan n est pas encore
+// epingle, il est dans le flux, et la bande qui reste est celle-la. C est une MESURE, pas une
+// regle : aucun rouge n en depend, le verdict se prend sur la ligne du milieu. Page A PART,
+// pour ne pas laisser un Kasten ouvert devant la ligne du milieu — il intercepte le clic (vu).
+async function temoinErsteZeile(w, h) {
+  const { p } = await pageBereit(w, h);
+  const z = p.locator(".wm .wm-zl").first(); await z.scrollIntoViewIfNeeded();
+  await z.click(); await p.waitForSelector("#k2-detail").catch(() => null); await p.waitForTimeout(1200);
+  const r = await p.evaluate(() => {
+    const kk = document.getElementById("k2-detail"); if (!kk) return null;
+    const k = kk.getBoundingClientRect(); let kopf = 0;
+    for (const e of document.querySelectorAll(".wm *")) { if (kk.contains(e)) continue; const cs = getComputedStyle(e);
+      if (cs.position !== "sticky" && cs.position !== "fixed") continue; const q = e.getBoundingClientRect();
+      if (q.height && q.bottom < k.top + 1) kopf = Math.max(kopf, q.bottom); }
+    return { band: Math.round(k.top - kopf), kopf: Math.round(kopf), kTop: Math.round(k.top), pos: getComputedStyle(kk).position };
+  });
+  await p.context().close();
+  return r;
+}
+
+for (const [w, h] of G) {
+  const ersteZeile = await temoinErsteZeile(w, h);   // temoin : le premier contact, sans verdict
+  const { p, fe } = await pageBereit(w, h);
   const heute = await p.evaluate(() => { const wm = document.querySelector(".wm"); if (!wm) return []; const r = wm.getBoundingClientRect(); return [...document.querySelectorAll(".wm .wm-today")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const q = e.getBoundingClientRect(); return Math.round(Math.max(0, q.right - r.right, r.left - q.left)); }); });
   // 14.11.2026 · train 41 (M1.allumage, décision M4 18:34Z) — LA LIGNE TAPÉE EST AU MILIEU DU PLAN,
   // plus la toute première. L'en-tête collé du plan (.wm-kopfzeile) ne s'ÉPINGLE qu'une fois la page
   // défilée : sur la toute première ligne il est encore dans le flux et occupe 385 px des 1024 en
-  // 768x1024, ce qui laisse 4 px de bande — un chiffre qui dit la position de l'en-tête, pas le
+  // 768x1024, ce qui laisse 17 px de bande — un chiffre qui dit la position de l'en-tête, pas le
   // Kasten. Dès que l'en-tête est épinglé (kopf 130), la bande vaut 259 px : mesuré, à +300, +800 et
   // +1600 px de défilement. La ligne du milieu est aussi le geste ordinaire. Le cas du HAUT du plan
-  // reste un fait connu et mesuré (bande 4 px) : il est au RENDU, pas éteint ici.
+  // reste MESURÉ, sans verdict : `ersteZeile` ci-dessous, et le banc addb l'épingle (17 px).
   const zeilen = await p.locator(".wm .wm-zl").all();
   const zeile = p.locator(".wm .wm-zl").nth(Math.min(Math.floor(zeilen.length / 2), Math.max(zeilen.length - 1, 0)));
   await zeile.evaluate((el) => el.setAttribute("data-sonde-zeile", "1"));   // la MESURE lit la ligne tapee, pas la premiere
@@ -57,6 +85,7 @@ for (const [w, h] of G) {
     const mb = document.querySelector(".mainbar"); const mbB = mb ? Math.round(mb.getBoundingClientRect().bottom) : 0;
     return { mbB, band: Math.round(k.top - kopf), kopf: Math.round(kopf), padR: getComputedStyle(kk).paddingRight, j0, j1, kTop: Math.round(k.top), kBottom: Math.round(k.bottom), kH: Math.round(k.height), zTop: Math.round(z.top), zBottom: Math.round(z.bottom), H: innerHeight, pos: getComputedStyle(document.getElementById("k2-detail")).position, scroll: scrollY + ((document.querySelector(".main") || {}).scrollTop || 0) };
   });
+  m.ersteZeile = ersteZeile;   // temoin, jamais un verdict
   const R = [];
   const abstand = Math.max(0, m.kTop - m.zBottom, m.zTop - m.kBottom);
   if (abstand > m.H) R.push({ art: "abstand", was: `${abstand} px > ${m.H}` });
