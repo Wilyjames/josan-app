@@ -384,3 +384,24 @@ M5 attend. La comparaison sera t41 contre t40, deux worktrees équivalents, mêm
 
 LEÇON : un worktree de référence se VÉRIFIE (git rev-parse HEAD, et diff contre le commit visé)
 avant de servir de témoin. Je ne l'avais pas fait.
+
+## 18:49Z · RENDU de la passe (…96lc) — comparaison saine t41 contre t40
+Balayage CIBLÉ (la suite entière est impossible ici : tuée à 60 min, le maximum ; machine partagée).
+Mêmes chemins des deux côtés : src/modules/material, lauf4, css-glocke-1112, preuves-1111,
+hotfix-material-1111, u-app2-1111/miete-stammdaten-prop.
+  t40 @a06ed92e59 (contenu = gel figé) : 529 fichiers, 4575 verts, 5 sautés, 7 rouges / 7 fichiers.
+  t41 @f4a6868fa8                      : 545 fichiers, 4653 verts, 5 sautés, 12 rouges / 9 fichiers.
+Les 16 fichiers de plus sur t41 sont mes bancs. AUCUN rouge dans src/modules/material des deux côtés.
+LES 7 ROUGES SONT CEUX DU GEL (présents sur t40, dont le contenu EST le gel) : ecran-leseplan ④,
+joubar ④, profil-tage ⑤, leser-anker-uebertragen ⑪, leser-anker-poser ⑬, sceaux-morts ②, p068.
+LES 2 ROUGES QUI SONT À MOI, dits sans les masquer :
+  (a) lauf4/kontrollen ① — le fichier de jour du Gate Sweep cite MaterialVerfolgung.jsx:1659, le code
+      la porte à 1652 : mes parts MT ont déplacé des lignes. JE NE RÉGÉNÈRE PAS (règle du propriétaire
+      sur BEWEIS/drehbuch/JOURS-BANC/JOUBAR de gate-sweep). Même cas qu'en MT-09 : re-signature par
+      l'assembleur, dans le même commit.
+  (b) lauf4/liens ⑧ — « materialRepository.uebergabeBestaetigen > lokal:v2:schalter_gemerkt : ni ouvert
+      par un geste ni rendu dans sansGeste ». Vient de mes lectures d'interrupteur du 41 (teilannahmeFehlt,
+      inventarFeldRecht) qui passent par schalterAn. Le registre LIENS n'est pas dans la liste des fichiers
+      interdits : question posée à M5 — je le régénère sur ma branche, ou ça revient à M4 ?
+CORRIGÉ auprès de M5 : mon « t41 250/251, seul rouge sceaux-morts, déjà rouge sur la base » d'après la
+fusion était mesuré sur un jeu de chemins plus étroit ET contre le mauvais témoin. Remplacé par ce qui précède.
