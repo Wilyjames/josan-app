@@ -1521,6 +1521,12 @@
       "koerper:abschluss_journal_nur_anfuegen_an()",
       "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
       "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
+    ],
+    "20261113432590": [
+      "funktion:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_verborgen(p_key text)"
     ]
   },
   "jamais": {
