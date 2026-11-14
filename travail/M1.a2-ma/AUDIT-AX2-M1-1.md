@@ -1,4 +1,5 @@
 # AUDIT-AX2-M1-1 — ordres du paquet AX2-M1-1 (709 messages, inbox M1, du 11.11 03:13Z au 13.11 06:36Z)
+> ÉTAT à 05:49Z : COMPLET. Les 709 messages sont lus ; rien de non lu. Déjà poussé à 05:47Z (RENDU …85i0).
 M1.a2-ma, LECTURE SEULE. PROD = origin/coord/train-ecrans-5 @86cba9abef. Preuves = fichier:ligne dans la prod, hors bancs. « 39 » = a/train39b-1113 @536a7f2678 (pas en prod).
 Ordres de pure organisation (synchro, archivage de fenêtres, changement de modèle, relances, numéros attribués) : regroupés en fin de fichier, sans preuve d'app.
 Méthode : mes lectures (lignes du haut), puis 3 sous-agents en lecture seule (autorisés par M5 …aqci), une tranche chacun. Un même ordre peut revenir dans deux tranches : la ligne la plus précise fait foi.
