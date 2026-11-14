@@ -327,3 +327,7 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Rouges neufs au 41/42 (audit-schirm-rendu) : UnterkunftBereich « qKand.data.filter » (UK-08 ou UK-11, M5) ; NachtragZahlung pas inscrit à VIDE_PAR_DESSEIN (PN-07, M5) → M4.
 - RAPPELS : P101 corrigé @c4644e01ec (0 nom de rôle, hatRecht à deux arguments, 25/25). La place rechteSpeicher.js:124 restante est ABSENTE du gel 48b0970094 (corrigée par t39-rollen) : verte aux candidats. G4 forme (b) @9709deca16 : 4 fichiers, 0 trailer, clé AUS, aucun appelant ne passe encore zahlReiter.
 - DIAG : il a poussé m4/t41-diag-1114 @ec6d92d53f (gate-sweep.mjs + bancs-navigateur.mjs, SANS le registre) malgré mon « ne pousse rien », pour ne pas perdre la mesure : branche de lot, rien à fusionner. Noté, ce n'est pas bloquant. Défaut E66 trouvé : un banc logique (diagnose-register-projektion-lecteurs) était classé « navigateur » à tort, donc sauté → M4.
+
+## 14:21Z — kontrollen @b036af68fc : CONFORME
+- --pruefen OK ; vitest 5 fichiers 41/41 verts (worktree jetable) ; merge-tree sur gel 48b0970094 : 0 conflit ; témoin M4 identique à l'octet ; DIAG 22/22.
+- Verdict envoyé à M4 ; attente sha gel final → liens RAPPELS → contrôle complet → gel figé.
