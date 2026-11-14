@@ -1,0 +1,9 @@
+# LOT 12 — branches de code (fusion à blanc faite) — 8 branches
+2026-10-07	origin/smart-bilanz	app=3	mig=0	conflits=4	hors39=3
+2026-10-07	origin/smart-ketten	app=5	mig=0	conflits=6	hors39=5
+2026-10-07	origin/smart-ketten-hosts	app=7	mig=0	conflits=8	hors39=7
+2026-10-07	origin/smart-lage-ma	app=4	mig=0	conflits=5	hors39=4
+2026-10-07	origin/smart-pruefassistent	app=5	mig=0	conflits=6	hors39=5
+2026-10-07	origin/smart-vorschau	app=2	mig=0	conflits=2	hors39=2
+2026-10-07	origin/smart-woerterbuch	app=3	mig=0	conflits=4	hors39=3
+2026-07-17	origin/p4-korrektur-ln-leistungszeitraum	app=4	mig=0	conflits=6	hors39=4

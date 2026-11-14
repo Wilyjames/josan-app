@@ -1,0 +1,14 @@
+# LOT 03 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-30	origin/feat/qcm-los-a2	app=9	mig=1	conflits=13	hors39=9
+2026-10-30	origin/feat/qcm-los-b2	app=7	mig=1	conflits=5	hors39=7
+2026-10-30	origin/feat/qcm-los-d2	app=4	mig=1	conflits=1	hors39=4
+2026-10-30	origin/feat/qcm-los-l1	app=10	mig=0	conflits=6	hors39=10
+2026-10-30	origin/feat/qcm-los-l2	app=7	mig=1	conflits=5	hors39=7
+2026-10-30	origin/feat/qcm-los-q1	app=10	mig=0	conflits=1	hors39=10
+2026-10-30	origin/feat/qcm-los-u1	app=3	mig=0	conflits=2	hors39=3
+2026-10-30	origin/feat/qcm-m1	app=5	mig=0	conflits=4	hors39=5
+2026-10-30	origin/feat/qcm-m2	app=7	mig=0	conflits=4	hors39=7
+2026-10-30	origin/feat/qcm-nb1	app=6	mig=3	conflits=4	hors39=6
+2026-10-30	origin/feat/qcm-p1	app=9	mig=0	conflits=2	hors39=9
+2026-10-30	origin/feat/qcm-pa1	app=8	mig=0	conflits=4	hors39=8
+2026-10-30	origin/feat/sakra-ln-aendern	app=5	mig=1	conflits=3	hors39=5

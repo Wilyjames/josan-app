@@ -1,0 +1,14 @@
+# LOT 06 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-30	origin/perf/boot-ladewelle	app=2	mig=0	conflits=5	hors39=2
+2026-10-30	origin/perf/k3-ma-schale	app=5	mig=0	conflits=2	hors39=5
+2026-10-30	origin/rettung/k3-ma-schale-merge	app=5	mig=0	conflits=2	hors39=5
+2026-10-29	origin/fix/k4-alt-s03	app=1	mig=1	conflits=0	hors39=1
+2026-10-29	origin/fix/r355-k3-ext32	app=3	mig=0	conflits=5	hors39=3
+2026-10-29	origin/fix/r355-k3-s03	app=1	mig=1	conflits=0	hors39=1
+2026-10-28	origin/ext/kasten-hinweise	app=2	mig=0	conflits=2	hors39=2
+2026-10-28	origin/ext/kasten-hinweise-2	app=2	mig=0	conflits=3	hors39=2
+2026-10-28	origin/ext/train-r355-gehilfe	app=2	mig=0	conflits=4	hors39=2
+2026-10-28	origin/fix/r34-lohn-g1	app=1	mig=0	conflits=2	hors39=1
+2026-10-27	origin/fix/abwesenheit-wirkung	app=4	mig=0	conflits=8	hors39=4
+2026-10-27	origin/fix/r31-css-responsive-gesamt	app=3	mig=0	conflits=2	hors39=3
+2026-10-27	origin/fix/r31-kosten-inventar-backticks	app=1	mig=0	conflits=1	hors39=1

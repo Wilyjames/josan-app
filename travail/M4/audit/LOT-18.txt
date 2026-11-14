@@ -1,0 +1,15 @@
+# LOT 18 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-08	origin/coord/preuves-ma-design-b3
+2026-11-08	origin/coord/preuves-ma-v22-k5
+2026-11-06	origin/coord/preuves-mae-t4
+2026-11-08	origin/coord/preuves-mein-konto-ein-band
+2026-11-06	origin/coord/preuves-notif-bout-en-bout-a
+2026-11-06	origin/coord/preuves-okt-r2r4
+2026-11-08	origin/coord/preuves-perf-b1-kosten
+2026-11-06	origin/coord/preuves-r6
+2026-11-06	origin/coord/preuves-r8
+2026-11-06	origin/coord/preuves-rappels
+2026-11-07	origin/coord/preuves-refonte-reste
+2026-11-06	origin/coord/preuves-rouges-toleres
+2026-11-07	origin/coord/preuves-sante-prod
+2026-11-07	origin/coord/preuves-schreibmatrix-t24

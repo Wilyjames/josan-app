@@ -1,0 +1,15 @@
+# LOT 13 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-07	origin/coord/audit-dokumente
+2026-11-08	origin/coord/audit-droits
+2026-11-07	origin/coord/audit-einsatzsteuerung
+2026-11-06	origin/coord/audit-fonctions
+2026-11-07	origin/coord/audit-gfcockpit
+2026-11-07	origin/coord/audit-kosten
+2026-11-07	origin/coord/audit-lohn
+2026-11-07	origin/coord/audit-notifications
+2026-11-07	origin/coord/audit-plan-schicht
+2026-11-07	origin/coord/audit-remontee
+2026-11-07	origin/coord/audit-statistik
+2026-11-07	origin/coord/audit-zeiterfassung
+2026-11-10	origin/coord/bus
+2026-11-14	origin/coord/bus-1111

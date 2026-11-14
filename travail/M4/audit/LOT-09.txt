@@ -1,0 +1,14 @@
+# LOT 09 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-23	origin/hotfix/anmeldung-speicher-voll	app=4	mig=0	conflits=2	hors39=4
+2026-10-23	origin/sim5/provenance-1a1	app=3	mig=0	conflits=3	hors39=3
+2026-10-23	origin/t4-corrections	app=1	mig=0	conflits=5	hors39=1
+2026-10-23	origin/t6-gruppenschulung-sprache	app=3	mig=0	conflits=6	hors39=3
+2026-10-22	origin/bugs947/integration	app=2	mig=0	conflits=6	hors39=2
+2026-10-22	origin/cpu/plan-woche-schreiben-schneller	app=2	mig=0	conflits=6	hors39=2
+2026-10-22	origin/sim5-koordinateur	app=1	mig=0	conflits=10	hors39=1
+2026-10-22	origin/sim5/essai-cloud-sonnet5	app=1	mig=0	conflits=0	hors39=1
+2026-10-22	origin/sim5/integration	app=1	mig=0	conflits=2	hors39=1
+2026-10-22	origin/sim5/korrektur-o5	app=5	mig=0	conflits=2	hors39=5
+2026-10-15	origin/app-coord	app=2	mig=0	conflits=2	hors39=2
+2026-10-15	origin/l4c-anc1	app=6	mig=0	conflits=6	hors39=6
+2026-10-15	origin/l4c-anc1-b	app=3	mig=0	conflits=2	hors39=3

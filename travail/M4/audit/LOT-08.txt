@@ -1,0 +1,14 @@
+# LOT 08 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-24	origin/d2-uk-typ	app=1	mig=0	conflits=1	hors39=1
+2026-10-24	origin/hotfix-plan-senden-ux	app=7	mig=0	conflits=9	hors39=7
+2026-10-24	origin/revert-material-teamleiter	app=1	mig=0	conflits=7	hors39=1
+2026-10-24	origin/t10-divergenz-orphelines	app=7	mig=2	conflits=11	hors39=7
+2026-10-24	origin/t10-gs-audit	app=4	mig=0	conflits=4	hors39=4
+2026-10-24	origin/t10-lohn-miroir-migrationsordnung	app=1	mig=0	conflits=3	hors39=1
+2026-10-24	origin/t10-tank-rueckzahlung	app=6	mig=0	conflits=5	hors39=6
+2026-10-24	origin/t11-decisions	app=1	mig=0	conflits=14	hors39=1
+2026-10-24	origin/t11-tank-rueckzahlung	app=6	mig=0	conflits=5	hors39=6
+2026-10-24	origin/t9-postfach-profile	app=3	mig=0	conflits=3	hors39=3
+2026-10-24	origin/t9-unterkunft-el-prime	app=4	mig=0	conflits=7	hors39=4
+2026-10-24	origin/w-kw44-dispo	app=1	mig=0	conflits=2	hors39=1
+2026-10-23	origin/hotfix-lohn-pruefen	app=6	mig=0	conflits=24	hors39=6

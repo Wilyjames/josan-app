@@ -1,0 +1,14 @@
+# LOT 04 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-30	origin/fix/cockpit-k09-anfordern-name	app=1	mig=0	conflits=0	hors39=1
+2026-10-30	origin/fix/cockpit-k10-kompass-name	app=2	mig=0	conflits=1	hors39=2
+2026-10-30	origin/fix/cockpit-k10-kompass-name-lnf	app=2	mig=0	conflits=1	hors39=2
+2026-10-30	origin/fix/cockpit-k10-korrektur-grund-lnf	app=2	mig=0	conflits=3	hors39=2
+2026-10-30	origin/fix/cockpit-k11-schichtglocke	app=1	mig=0	conflits=1	hors39=1
+2026-10-30	origin/fix/cockpit-k23-kachel-luecke	app=11	mig=0	conflits=11	hors39=11
+2026-10-30	origin/fix/cockpit-k4-k05-plan-schreiben	app=1	mig=1	conflits=5	hors39=1
+2026-10-30	origin/fix/cockpit-k4-k26-notation-projektion	app=1	mig=1	conflits=1	hors39=1
+2026-10-30	origin/fix/k1-urlaub-jahreswechsel	app=7	mig=0	conflits=6	hors39=7
+2026-10-30	origin/fix/k3-abwesenheit-rest	app=6	mig=0	conflits=2	hors39=6
+2026-10-30	origin/fix/k3-fg-ma	app=4	mig=0	conflits=2	hors39=4
+2026-10-30	origin/fix/k3-ma-antraege	app=8	mig=0	conflits=5	hors39=8
+2026-10-30	origin/fix/k3-ma-dokumente	app=12	mig=1	conflits=8	hors39=12

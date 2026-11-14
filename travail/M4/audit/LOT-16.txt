@@ -1,0 +1,15 @@
+# LOT 16 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-06	origin/coord/preuves-hotfix-schicht
+2026-11-06	origin/coord/preuves-hygiene
+2026-11-06	origin/coord/preuves-ist-maid
+2026-11-07	origin/coord/preuves-k12
+2026-11-07	origin/coord/preuves-k2
+2026-11-06	origin/coord/preuves-k3-fn
+2026-11-06	origin/coord/preuves-k3-mineurs
+2026-11-06	origin/coord/preuves-k3-t2
+2026-11-06	origin/coord/preuves-k3-t3
+2026-11-06	origin/coord/preuves-k3-t4
+2026-11-08	origin/coord/preuves-k4
+2026-11-08	origin/coord/preuves-k4-gesendet
+2026-11-08	origin/coord/preuves-k5-250500
+2026-11-08	origin/coord/preuves-k5-250800

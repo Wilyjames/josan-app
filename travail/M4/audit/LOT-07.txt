@@ -1,0 +1,14 @@
+# LOT 07 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-27	origin/fix/r32-basis-gruen	app=1	mig=1	conflits=11	hors39=1
+2026-10-27	origin/fix/r32-rls-felder	app=2	mig=1	conflits=13	hors39=2
+2026-10-27	origin/fix/r33-modul-unterkunft-fuhrpark	app=1	mig=0	conflits=1	hors39=1
+2026-10-27	origin/fix/r34-material-knopf	app=1	mig=0	conflits=1	hors39=1
+2026-10-27	origin/fix/stundenkonto-vertrag	app=4	mig=1	conflits=8	hors39=4
+2026-10-27	origin/fix/w2-kv3	app=9	mig=8	conflits=8	hors39=9
+2026-10-27	origin/fix/w2-rls-tbz-2	app=1	mig=1	conflits=1	hors39=1
+2026-10-27	origin/fix/w3-menues-taux	app=2	mig=0	conflits=5	hors39=2
+2026-10-27	origin/fix/w4-lesen	app=1	mig=0	conflits=3	hors39=1
+2026-10-27	origin/fix/w4-rls-gesundheit	app=2	mig=2	conflits=8	hors39=2
+2026-10-25	origin/lot-corbeille-1424	app=1	mig=0	conflits=4	hors39=1
+2026-10-25	origin/lot-n484-paquet	app=2	mig=0	conflits=3	hors39=2
+2026-10-24	origin/correctif-rejouabilite-migrations	app=1	mig=1	conflits=0	hors39=1

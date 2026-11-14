@@ -1,0 +1,14 @@
+# LOT 10 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-15	origin/l4c-anc2	app=1	mig=0	conflits=2	hors39=1
+2026-10-15	origin/l4c-anc3	app=1	mig=0	conflits=1	hors39=1
+2026-10-15	origin/l4c-d1	app=19	mig=0	conflits=17	hors39=19
+2026-10-15	origin/l4c-d1-b	app=7	mig=0	conflits=3	hors39=7
+2026-10-15	origin/l4c-d2	app=5	mig=0	conflits=3	hors39=5
+2026-10-15	origin/l4c-d2-b	app=1	mig=0	conflits=2	hors39=1
+2026-10-15	origin/l4c-d3	app=17	mig=0	conflits=16	hors39=17
+2026-10-15	origin/l4c-k1	app=1	mig=0	conflits=2	hors39=1
+2026-10-15	origin/l4c-k12	app=1	mig=0	conflits=3	hors39=1
+2026-10-15	origin/mises-a-jour-374-379	app=7	mig=0	conflits=11	hors39=7
+2026-10-14	origin/w477-kontoid-wert	app=3	mig=0	conflits=8	hors39=3
+2026-10-13	origin/lot10-prod	app=15	mig=0	conflits=27	hors39=15
+2026-10-12	origin/hotfix-prod-bestaetigung	app=2	mig=0	conflits=3	hors39=2

@@ -1,0 +1,15 @@
+# LOT 15 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-06	origin/coord/preuves-df-t2
+2026-11-06	origin/coord/preuves-df-t3
+2026-11-07	origin/coord/preuves-didem
+2026-11-08	origin/coord/preuves-dispo-saldo-wochenplan
+2026-11-07	origin/coord/preuves-dispoteam-modern-a
+2026-11-06	origin/coord/preuves-dokumente-tetes
+2026-11-08	origin/coord/preuves-dt-final
+2026-11-06	origin/coord/preuves-dt-p1
+2026-11-06	origin/coord/preuves-dt-p4
+2026-11-07	origin/coord/preuves-faul-hors-ligne
+2026-11-07	origin/coord/preuves-h2-mineurs-reprise
+2026-11-06	origin/coord/preuves-h2b-t3
+2026-11-07	origin/coord/preuves-hotfix-logo
+2026-11-08	origin/coord/preuves-hotfix-postfach

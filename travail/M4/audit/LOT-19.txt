@@ -1,0 +1,15 @@
+# LOT 19 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-06	origin/coord/preuves-serene-h3
+2026-11-06	origin/coord/preuves-serene-h3-c
+2026-11-06	origin/coord/preuves-srv-declencheurs
+2026-11-07	origin/coord/preuves-t25
+2026-11-07	origin/coord/preuves-t2droits
+2026-11-08	origin/coord/preuves-tank-relances
+2026-11-07	origin/coord/sante-prod
+2026-11-06	origin/coord/sync-fenetres
+2026-11-11	origin/coord/uebergabe
+2026-11-05	origin/docs/business-audit-20261104
+2026-11-01	origin/docs/k1-uebergabe
+2026-11-04	origin/docs/simulation-schulung-kw46
+2026-11-12	origin/m2/filtre-nav-1112
+2026-11-05	origin/refonte/canvas-v32

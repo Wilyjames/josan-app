@@ -1,0 +1,15 @@
+# LOT 14 — branches ORPHELINES (rapports d'audit, notes, preuves : pas d'histoire commune avec la prod) — 14 branches
+2026-11-08	origin/coord/captures-komm-masquage
+2026-11-06	origin/coord/kanal
+2026-11-08	origin/coord/preuves-250700-trig
+2026-11-08	origin/coord/preuves-250900
+2026-11-07	origin/coord/preuves-anc1
+2026-11-06	origin/coord/preuves-anrufen
+2026-11-06	origin/coord/preuves-audio
+2026-11-07	origin/coord/preuves-cet
+2026-11-08	origin/coord/preuves-cets
+2026-11-08	origin/coord/preuves-cets2
+2026-11-07	origin/coord/preuves-css-mobile
+2026-11-08	origin/coord/preuves-css2
+2026-11-06	origin/coord/preuves-design
+2026-11-08	origin/coord/preuves-design-css

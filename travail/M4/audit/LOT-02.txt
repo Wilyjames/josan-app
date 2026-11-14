@@ -1,0 +1,14 @@
+# LOT 02 — branches de code (fusion à blanc faite) — 13 branches
+2026-11-01	origin/feat/r3638-zeile-c	app=4	mig=2	conflits=2	hors39=4
+2026-11-01	origin/feat/r3638-zeile-d	app=8	mig=3	conflits=2	hors39=8
+2026-10-31	origin/ext/train-r363.6	app=1	mig=0	conflits=15	hors39=1
+2026-10-31	origin/feat/umzug-u9-rest-r3636	app=2	mig=0	conflits=3	hors39=2
+2026-10-31	origin/fix/d15-testkonten-bezug-null	app=1	mig=0	conflits=0	hors39=1
+2026-10-31	origin/fix/r3636-g	app=1	mig=0	conflits=1	hors39=1
+2026-10-31	origin/fix/r3636-lohnkosten	app=1	mig=0	conflits=1	hors39=1
+2026-10-31	origin/wip/k1-train-10	app=1	mig=0	conflits=15	hors39=1
+2026-10-31	origin/wip/k1-train-4	app=1	mig=0	conflits=7	hors39=1
+2026-10-31	origin/wip/k1-u3-prototyp	app=3	mig=1	conflits=2	hors39=3
+2026-10-30	origin/feat/lohn-einstellungen-panel	app=7	mig=0	conflits=5	hors39=7
+2026-10-30	origin/feat/qcm-g1	app=17	mig=0	conflits=16	hors39=17
+2026-10-30	origin/feat/qcm-los-a1	app=7	mig=0	conflits=7	hors39=7

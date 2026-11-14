@@ -1,0 +1,14 @@
+# LOT 01 — branches de code (fusion à blanc faite) — 13 branches
+2026-11-08	origin/claude/ma-design-3	app=8	mig=0	conflits=3	hors39=8
+2026-11-07	origin/k3/deploy-t24-sansdroits	app=2	mig=0	conflits=29	hors39=2
+2026-11-07	origin/k3/deploy-t24c	app=2	mig=0	conflits=28	hors39=2
+2026-11-06	origin/claude/serene-cray-0ys45e	app=10	mig=0	conflits=12	hors39=10
+2026-11-06	origin/k3/deploy-t24	app=4	mig=0	conflits=36	hors39=4
+2026-11-06	origin/k3/deploy-t24b	app=7	mig=0	conflits=42	hors39=7
+2026-11-05	origin/audit/train17	app=3	mig=0	conflits=4	hors39=3
+2026-11-05	origin/claude/refonte-frontend-2026	app=1	mig=0	conflits=0	hors39=1
+2026-11-04	origin/audit/vorschlag-d16-zuschlag-basis	app=4	mig=0	conflits=5	hors39=4
+2026-11-04	origin/audit/vorschlag-g4a-leerstand	app=3	mig=0	conflits=1	hors39=3
+2026-11-04	origin/audit/vorschlag-g4a-tote-tabellen	app=1	mig=1	conflits=1	hors39=1
+2026-11-03	origin/hotfix/safari-update	app=5	mig=0	conflits=7	hors39=5
+2026-11-02	origin/fix/rouges-base-fb11ad9	app=1	mig=0	conflits=2	hors39=1

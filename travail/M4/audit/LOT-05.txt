@@ -1,0 +1,14 @@
+# LOT 05 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-30	origin/fix/k3-reparatur-freigabe	app=15	mig=1	conflits=7	hors39=15
+2026-10-30	origin/fix/k3-sperre-failclosed	app=11	mig=0	conflits=5	hors39=11
+2026-10-30	origin/fix/k3-waechter-server	app=15	mig=1	conflits=12	hors39=15
+2026-10-30	origin/fix/koll-rest	app=2	mig=1	conflits=1	hors39=2
+2026-10-30	origin/fix/luecken-aufgaben	app=11	mig=2	conflits=22	hors39=11
+2026-10-30	origin/fix/luecken-datencenter	app=4	mig=0	conflits=3	hors39=4
+2026-10-30	origin/fix/luecken-dokumente	app=8	mig=1	conflits=8	hors39=8
+2026-10-30	origin/fix/luecken-fehlertexte-k1	app=44	mig=0	conflits=34	hors39=44
+2026-10-30	origin/fix/luecken-fehlertexte-k1b	app=106	mig=0	conflits=68	hors39=106
+2026-10-30	origin/fix/luecken-statistik	app=14	mig=0	conflits=15	hors39=14
+2026-10-30	origin/fix/ma-au	app=4	mig=0	conflits=3	hors39=4
+2026-10-30	origin/fix/ma-schutz-mitarbeiter	app=10	mig=3	conflits=4	hors39=10
+2026-10-30	origin/fix/w1b-ma-projektion	app=6	mig=1	conflits=10	hors39=6

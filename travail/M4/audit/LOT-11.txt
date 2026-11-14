@@ -1,0 +1,14 @@
+# LOT 11 — branches de code (fusion à blanc faite) — 13 branches
+2026-10-12	origin/hotfix-prod-bestaetigung-2	app=6	mig=0	conflits=8	hors39=6
+2026-10-12	origin/hotfix-prod-bestaetigung-3	app=6	mig=0	conflits=8	hors39=6
+2026-10-12	origin/hotfix-prod-bestaetigung-4	app=6	mig=0	conflits=9	hors39=6
+2026-10-12	origin/hotfix-prod-bestaetigung-5	app=6	mig=0	conflits=9	hors39=6
+2026-10-12	origin/wa-emoji-link	app=10	mig=0	conflits=15	hors39=10
+2026-10-12	origin/wa-plan-als-bild	app=9	mig=0	conflits=13	hors39=9
+2026-10-12	origin/wa-premium	app=10	mig=0	conflits=17	hors39=10
+2026-10-12	origin/wa-teilen	app=9	mig=0	conflits=13	hors39=9
+2026-10-08	origin/l3-statistiker	app=4	mig=1	conflits=3	hors39=4
+2026-10-07	origin/josan-band-chic	app=1	mig=0	conflits=1	hors39=1
+2026-10-07	origin/kundenmodus-deutsch	app=3	mig=0	conflits=4	hors39=3
+2026-10-07	origin/lohn-vorschau-file	app=1	mig=0	conflits=2	hors39=1
+2026-10-07	origin/signatur-unterkunft-0710	app=1	mig=0	conflits=2	hors39=1
