@@ -341,3 +341,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Hotfix partie 1 en prod 18:39Z ; partie 2 + pastilles chez nav37. n°1 +15 OK (M6). err24 0.
 - Passation : 9/14 archivées ; REPRIS ×4 imminents (DIAG, RAPPELS, ASM-40, ASM-41-42) ; nav37 après le hotfix.
 - Tranché : gel 39 écarts voulus ; H9 cible au 42 ; MT-06 et ST-04 sans objet.
+
+## 18:51Z · M4
+- ARCHIVÉES 12/14 (+ DIAG, RAPPELS, ASM-41-42). ASM-40 : en attente du choix du propriétaire sur son historique. nav37 : hotfix partie 2.
