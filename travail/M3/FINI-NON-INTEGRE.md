@@ -2,7 +2,7 @@
 
 Ordre du propriétaire 06:10Z : seulement ce qui est FINI (RENDU, BON, accepté, branche complète) et n'est NI en prod (coord/train-ecrans-5 @86cba9abef) NI dans le 39 (a/train39b-1113 @536a7f2678). Lecture seule.
 
-TOTAL : 25 lots finis non intégrés (doublons entre fenêtres retirés). Détail et preuves : travail/M3/fini/FINI-*.md.
+TOTAL : 24 lots finis non intégrés (doublons entre fenêtres retirés). Détail et preuves : travail/M3/fini/FINI-*.md.
 | branche @sha | ce que ça fait (pour le propriétaire) | fini comment | en prod | au 39 | conflit avec la prod | source |
 |---|---|---|---|---|---|---|
 | m3/paie-39-d13-1113 @4a470c5e4e | Paie : les nouvelles règles du Lohnnachweis et du bureau (D13), toutes derrière des clés éteintes ; rien ne change tant qu'on ne les allume pas | RENDU …8zuc / …47ju (14.11 05:20Z) : 4 bis, 0 nouveau rouge ; nav 419 pas encore joués | non | non (55 fichiers d'app en plus, dont D1 et ba-03 qu'il porte) | non  | app37 (m3/ a→l) |
