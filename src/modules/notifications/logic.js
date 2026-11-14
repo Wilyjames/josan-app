@@ -15,6 +15,7 @@ import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
+import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -716,4 +717,51 @@ export function hinweisMitBaustelle(n, wochen) {
   const praefix = `#${block + 1} — `;
   if (!name || !String(n.text || "").startsWith(praefix)) return n;
   return { ...n, text: `${name} — ${String(n.text).slice(praefix.length)}` };
+}
+
+// ============================================================
+//  P3 P100 · part m-S3b, 14.11.2026 — UN RAPPEL DE L'ASSISTANT PARTAIT CHEZ
+//  LE PREMIER HOMONYME, SANS UN MOT.
+//
+//  L'assistant adresse son rappel par un NOM : `empfaengerFuer(name)` doit
+//  rendre « ma:<id> » (lib/assistent/auftragLauf.js:196,
+//  modules/assistent/handeln.js:130). Cette porte est fabriquée à DEUX
+//  endroits dans src/legacy/App.jsx (l. 5977 et 6171), toutes deux avec
+//  `maByName` — un `find`, qui rend TOUJOURS le premier homonyme. Deux
+//  « Thomas Müller », et le rappel part chez l'autre, avec l'assurance d'un
+//  envoi réussi. C'est le défaut que l'en-tête d'einsatzsteuerung/logic.js
+//  nomme déjà pour le coût, le lit et la note.
+//
+//  JE NE TOUCHE PAS `maByName` : trois appelants en dépendent, dont deux
+//  portes d'argent (lohn.js:246 le matricule de la ligne de paie,
+//  modules/lohn/logic.js:179 qui a droit à ses majorations). La faire refuser
+//  casserait la paie pour corriger une cloche. La maison a déjà la bonne
+//  porte, `personDerZelle`, qui DIT quand un nom désigne deux personnes
+//  (`eindeutig: false`, « Mehrere Mitarbeiter mit diesem Namen »).
+//
+//  CETTE RÈGLE REÇOIT LA PERSONNE DÉJÀ RÉSOLUE, jamais les Stammdaten : c'est
+//  ce qui lui évite d'importer einsatzsteuerung depuis notifications, et ce
+//  qui la rend mesurable seule.
+//  SOUS AUS : l'adresse du premier homonyme, à l'octet près comme aujourd'hui
+//  (les deux portes comparent les noms de la même façon — `gleicherName` et
+//  `maSuchen` passent tous deux par clean+minuscules ; le banc le mesure).
+//  SOUS EIN : un nom qui ne désigne pas une personne ET UNE SEULE est REFUSÉ
+//  (null), et l'appelant le voit — pas une adresse vide.
+//  App.jsx est un fichier à JETON : les deux lignes partent en LIGNES, elles
+//  ne sont pas posées ici.
+//  Banc : src/__tests__/rappels-1114/p100-m-s3b-homonymes.test.js.
+//  Fiche : docs/schalter/glocke-erinnerung-homonym-refus.md.
+// ============================================================
+export const ERINNERUNG_HOMONYM_SCHALTER = "glocke:erinnerung_homonym_refus";
+function homonymRefusAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(ERINNERUNG_HOMONYM_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** L'adresse « ma:<id> » d'une personne résolue (`personDerZelle`), ou null. */
+export function empfaengerMaAdresse(person, opts) {
+  const p = person || {};
+  const id = p.ma && p.ma.id;
+  if (id == null || id === "") return null;
+  if (!homonymRefusAn(opts)) return "ma:" + id;   // AUS : le premier homonyme, comme aujourd'hui
+  return p.eindeutig === true ? "ma:" + id : null;
 }
