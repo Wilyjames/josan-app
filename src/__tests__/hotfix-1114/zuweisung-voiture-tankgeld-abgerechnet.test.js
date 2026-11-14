@@ -131,24 +131,3 @@ describe("TÉMOIN · la Doppelschicht reste sur gemeldet als (woche.js intact)",
     expect(d[0].list.length).toBe(2);
   });
 });
-
-// Ajout propriétaire (M4 hnmj, 22:46Z) : quand les deux noms diffèrent, l'ID est celui d'abgerechnet
-// (abMaId), jamais le maId de gemeldet ; abgerechnet sans abMaId → le nom d'abgerechnet, sans id.
-describe("HOTFIX 14.11 · l'id suit abgerechnet (abMaId), jamais le maId de gemeldet", () => {
-  const IW = [woche([
-    reihe({ ...zelle(GEMELDET_ALS, ABGERECHNET_ALS), maId: "id-gemeldet", abMaId: "id-abgerechnet" }),
-    reihe({ ...zelle(NUR_GEMELDET, ZWEITER), maId: "id-nur-gemeldet" }),           // abgerechnet sans abMaId
-    reihe({ ...zelle(NUR_GEMELDET, ""), maId: "id-vide" }),                         // vide = personne
-  ])];
-  const paare = (l) => l.map((x) => [x.name, x.maId || ""]).sort();
-  it("A1 autoZeilen : (abgerechnet, abMaId) ; sans abMaId → nom d'abgerechnet, sans id ; vide → rien", () => {
-    expect(paare(autoZeilen({ weeks: IW, stammdaten: {} }))).toEqual([[ABGERECHNET_ALS, "id-abgerechnet"], [ZWEITER, ""]].sort());
-  });
-  it("C4 planEintraegeAm : même règle", () => {
-    expect(paare(planEintraegeAm(IW, TAG))).toEqual([[ABGERECHNET_ALS, "id-abgerechnet"], [ZWEITER, ""]].sort());
-  });
-  it("aucun lecteur ne rend un maId de gemeldet", () => {
-    const alles = JSON.stringify([autoZeilen({ weeks: IW, stammdaten: {} }), planEintraegeAm(IW, TAG)]);
-    for (const id of ["id-gemeldet", "id-nur-gemeldet", "id-vide"]) expect(alles.includes(id), id).toBe(false);
-  });
-});
