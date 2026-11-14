@@ -111,7 +111,7 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   // K1 (C.rel-css) : dans la boîte fluide (téléphone court, paysage bas), les règles se replient derrière « Wer entscheidet was? ».
   const [regelnAuf, setRegelnAuf] = useState(false);
   const alle = Array.isArray(antraege) ? antraege.filter((a) => a && a.id && !a.geloescht) : [];
-  const gruppen = antraegeNachDienst(alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))), drole, R).map((g) => ({ ...g, zeilen: g.antraege.map((a) => antragZeile(a, jetzt)) })); const liste = gruppen.flatMap((g) => g.zeilen);
+  const gruppen = antraegeNachDienst(alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))), drole, R).map((g) => ({ ...g, zeilen: g.antraege.map((a) => antragZeile(a, jetzt, { drole, rechte }))   /* B17 : le masque « Abwesenheit » suit le DROIT du lecteur (komm:abwesenheit_maske) */ })); const liste = gruppen.flatMap((g) => g.zeilen);
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
     <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
