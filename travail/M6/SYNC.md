@@ -72,3 +72,9 @@
 - EN COURS : verrou n°7 fuhrpark:schaden_jedes_fahrzeug demandé à CTRL (z4bg). La fiche exige une preuve en staging avec un profil MA avant la prod : je demande à CTRL de trancher.
 - nav37 : décisions de M4 transmises ; captures à préparer sur l'arbre déployé. REPRIS après la partie 3 du hotfix.
 - err24 production : 0 erreur.
+
+## 2026-11-14 19:27Z
+- FAIT : REPRIS nav37 (…3p98) → 14/14 fenêtres reprises. La passation est finie ; M4 archive la dernière ancienne.
+- FAIT : allumage 38 fuhrpark:fahrzeug_notiz_eng en STAGING (19:17Z) puis en PROD (19:25:40Z), avec le verrou M6.CTRL. relacl conforme : authenticated n'a plus le SELECT de la table entière ; 16 colonnes lisibles ; notiz et daten fermées. err24 0. Preuves dans travail/M4/pose/logs/. Contrôle +15 vers 19:41Z.
+- Hotfix Dispo parties 1 à 3 en prod (M4). Partie 4 jugée conforme par CTRL : geste de M4.
+- ENSUITE : n°7 en staging seul → preuve MA par le propriétaire → n°7 prod → n°8. n°5 et n°6 bloqués par le cron du 40.
