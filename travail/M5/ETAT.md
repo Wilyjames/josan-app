@@ -8,7 +8,7 @@ Mis à jour : 14.11 08:56Z
 | M4.r-paie-39 | C2a 41 : P35 RENDU, GF-06 RENDU (statistik + lignes App.jsx T41/GF-06.txt) ; suite GF-10/ST-06 | P35, GF-06 RENDU ; GF-10 EN COURS | m5/t41-c2a-1114@6e8c90ba00 | gel 39 = commit à fusionner ; part smart de GF-06 sans porteur |
 | M2.s-wagons37b | (12:30Z) 41 C2b : ST-10, ST-11 faits ; en cours ST-24 (puis 08, 07, 12) | EN COURS | m5/t41-c2b-statistik-1114@433d265b52 | — |
 | M2.chef-37 | C3a (12:32Z) : banc PN-14 rendu (ROUGE voulu tant que P3-P22 n'est pas posé) ; R3 rendu ; PN-14 couvert par P3 P22 | RENDU banc PN-14 + R3 | m5/t40-pn-14-1114@bf6277502b, m5/t41-r3-1114@0d820ea24d | rien ; j'enchaîne PN-01..05 |
-| M1.liaison-m3 | C3b : PN-11 RENDU ; PN-09 en cours (puis PN-10, PN-07, PN-08) | EN COURS | m5/t41-c3b-1114@a7196aa92e | — |
+| M1.liaison-m3 | C3b : PN-11, PN-09 RENDUS ; PN-10 en cours (puis PN-07, PN-08) | EN COURS | m5/t41-c3b-1114@032ab4c8a6 | — |
 | M1.allumage | R2 (train 40) RENDU : base gel 39 @f09c18d6d6, banc g13 7/7, voisins demo+g13 69 fichiers / 501 bancs 0 rouge, 2 fichiers + banc + fiche, aucun des 4 gros fichiers | RENDU | m5/t40-r2-1114@dd341f6b06 | 1 question : règle 5 — la garde est active par défaut (voir mon message) ; puis je démarre le 41 sur m5/t41-c4-1114 |
 | M2.chef-serveur-2 | 40 : KS-09 rendu (89890820e0). 41 : KS-10 poussé (AUS kraftstoff:offline_wartet_netz) ; suite KS-11, KS-08, KS-04, KS-07, KS-12 | EN COURS | m5/t41-c5-1114@f2aafb515d | KS-11 |
 | M1.a2-ma | C6a (12:25Z) : P64 fuhrpark RENDU m5/t41-c6a-1114@c7b497c163 (2/2) ; FZ-02 RENDU m5/t41-fz02-1114@2fe11adfe9 ; FZ-06 RENDU @cde3b218d8 ; suivant FZ-12 | RENDU | m5/t41-c6a-1114@c7b497c163 | rien |
