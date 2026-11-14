@@ -78,3 +78,8 @@
 - FAIT : allumage 38 fuhrpark:fahrzeug_notiz_eng en STAGING (19:17Z) puis en PROD (19:25:40Z), avec le verrou M6.CTRL. relacl conforme : authenticated n'a plus le SELECT de la table entière ; 16 colonnes lisibles ; notiz et daten fermées. err24 0. Preuves dans travail/M4/pose/logs/. Contrôle +15 vers 19:41Z.
 - Hotfix Dispo parties 1 à 3 en prod (M4). Partie 4 jugée conforme par CTRL : geste de M4.
 - ENSUITE : n°7 en staging seul → preuve MA par le propriétaire → n°7 prod → n°8. n°5 et n°6 bloqués par le cron du 40.
+
+## 2026-11-14 19:44Z
+- FAIT : notiz_eng terminé (+17 min en prod = 0 erreur). Hotfix Dispo fini (parties 1 à 4 en prod, M4).
+- FAIT : n°7 en STAGING à 19:43Z. La PROD attend la preuve MA du propriétaire en staging (demandée via M4).
+- Rien d'autre en cours. n°5 et n°6 bloqués (cron du 40).
