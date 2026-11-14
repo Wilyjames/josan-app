@@ -405,3 +405,24 @@ LES 2 ROUGES QUI SONT À MOI, dits sans les masquer :
       interdits : question posée à M5 — je le régénère sur ma branche, ou ça revient à M4 ?
 CORRIGÉ auprès de M5 : mon « t41 250/251, seul rouge sceaux-morts, déjà rouge sur la base » d'après la
 fusion était mesuré sur un jeu de chemins plus étroit ET contre le mauvais témoin. Remplacé par ce qui précède.
+
+## 18:56Z · M5 tranche les deux rouges qui étaient à moi (…o27n)
+(a) lauf4/kontrollen ① (ancre MaterialVerfolgung.jsx 1659 → 1652) : je NE régénère PAS.
+    Décision M4 : DIAG régénère les fichiers de jour UNE fois au gel du 41. ROUGE CONNU ET DÉCLARÉ d'ici là.
+(b) registre LIENS ⑧ (materialRepository.uebergabeBestaetigen > lokal:v2:schalter_gemerkt) : je NE
+    régénère PAS non plus — document engendré au gel. M5 passe le lien manquant à M6.ctrl pour la
+    régénération au gel. ROUGE CONNU ET DÉCLARÉ.
+Donc : aucun des 12 rouges de t41 ne demande une action de ma part. Mon couloir C7 est vert.
+PROCHAINE ÉTAPE donnée par M5 : veille.
+
+## ÉTAT DE SORTIE DU LOT (18:56Z)
+Branches, têtes locales = têtes distantes, aucun historique touché depuis le (a) ON LAISSE :
+  m5/t40-aenderung-geste-1114 @a06ed92e59 (contenu = gel figé, rien de moi)
+  m5/t41-material-1114        @f4a6868fa8 (couloir C7 du 41 : MT-01 à MT-09)
+  m5/t42-material-1114        @28b5deb825 (G4 + fin de Baustelle = clôture du projet)
+Interrupteurs posés, tous AUS : material:transfer_grau_mit_grund, material:entwurf_veraltet_pruefen,
+material:fehlschlag_wache_nur_schreiber, material_inventarfeld_recht, material_teilannahme_fehlt,
+material:miete_ende_projekt_abschluss.
+Aucun jeton touché, aucune migration, aucun droit neuf.
+Écrans à contrôler par nav37/nav37b avant tout allumage du 42 : Material › Mietmaterial onglet
+Übersicht, en-tête du module, Material › Postfach — 390 et 1440 px, clair et sombre, AUS puis EIN.
