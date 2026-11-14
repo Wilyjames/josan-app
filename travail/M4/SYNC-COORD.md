@@ -237,3 +237,7 @@ PROCHAINE ÉTAPE : push du gel, liens, contrôle complet.
 ## 14:47Z — synchro des coordinateurs (M4 + M5)
 GEL 39 POUSSÉ @db9e585574. Restent : liens (RAPPELS), kraftstoff-sans-source (M4), contrôle complet CTRL. 41 @0c36344ee6 conforme (SQL t41 + GF-04). Décidé : A22/P18 une ligne ; t12 clés client hors ETAT au 41 (A.mig) ; GF-06 MonatView = C1a ; ST-12 au 41 ; ST-14 au 42. Prod err24 : 0.
 PROCHAINE ÉTAPE : liens → contrôle complet → « gel 39 = » → staging → prod.
+
+## 15:16Z — POSE 39 : STAGING POSÉ
+GEL 39 FIGÉ = fe28c08b14 (CTRL 15:14Z). Staging : 10 migrations rc=0, registre complet ; front deploy:staging rc=0 (garde OK, témoin index-B38gCppZ.js), curl 200 ; err24 staging 0.
+PROCHAINE ÉTAPE : captures nav37 à 0 défaut → verrou CTRL → prod (10 migrations, deploy, sondes, err24) → allumages 38 un par un.
