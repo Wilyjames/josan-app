@@ -426,3 +426,27 @@ material:miete_ende_projekt_abschluss.
 Aucun jeton touché, aucune migration, aucun droit neuf.
 Écrans à contrôler par nav37/nav37b avant tout allumage du 42 : Material › Mietmaterial onglet
 Übersicht, en-tête du module, Material › Postfach — 390 et 1440 px, clair et sombre, AUS puis EIN.
+
+## 20:36Z · VW-06 (C9, train 41) — demande M5 …1w8m, accusée ; anti-doublon rendu (…c4ms)
+Branche m5/t41-vw06-1114 créée EXACTEMENT sur le gel fe28c08b14 (worktree $S/wt/vw06).
+ANTI-DOUBLON : personne n'a fait VW-06 (les seules occurrences du nom sont des messages du bus) ;
+aucun ordre postérieur du propriétaire ne tranche autrement (la seule mention de Schulung après coup
+porte sur les coûts vers le Statistiker, item du 42). Aucune collision réelle : le seul commit m5/*
+sur RueckwegKnopf.jsx est une fusion sans diff, et m5/t42-c9-1114 (même couloir C9) ne touche que
+VW-17 dans logic.js.
+MESURE DES DEUX PARTS sur le gel :
+  · « date obligatoire » — DÉJÀ LÀ EN PARTIE (logic.js:696) : exigée du NEUF (!alt) ou quand
+    von/bis/datum CHANGENT. Le commentaire du 23.10 dit que la garde a été relâchée exprès pour ne
+    pas refuser « Als bezahlt markieren » sur un ancien sans date. LE TROU : changer `thema` ou
+    `kosten` sur un ancien SANS date passe aujourd'hui. VW-06 veut la date dès qu'un champ autre
+    que « payé » change. Appelant unique : repository.js:1792.
+  · « l'avertissement après le succès » — TROU RÉEL, localisé : RueckwegKnopf.jsx:60-61 fait
+    `await onGrund(...)` PUIS `toast(erfolg)`, et VerwaltungBereich émet son « ⚠ » DANS onGrund.
+    Le contrat du bouton (« un seul bouton, une seule question, un seul chemin ») interdit de doubler
+    le toast chez l'appelant : onGrund doit RENDRE son avertissement, le bouton l'affiche APRÈS.
+CONTRAINTE TROUVÉE AVANT D'ÉCRIRE — banc posé sim5-schulung-avis-ort-und-datum ⑫ « LE 1:1 » :
+il verrouille le nombre EXACT de lignes de 4 fichiers — repository.js 3947, logic.js 1473,
+VerwaltungBereich.jsx 3114, notifications/ereignisse.js 2082 (compte par split("\n")).
+DONC : tout ce qui est neuf va dans un fichier NEUF, et dans logic.js comme dans VerwaltungBereich.jsx
+je REMPLACE des lignes, je n'en insère JAMAIS. Même règle que pour App.jsx et styles.js, imposée ici
+par un banc. ⑧⑧ ajoute des invariants d'écran à ne pas casser (AVIS_WEG_TEXT, « warn » jamais « err »).
