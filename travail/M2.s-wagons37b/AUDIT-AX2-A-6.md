@@ -1,11 +1,11 @@
 # AUDIT-AX2-A-6 — axe 2, paquet AX2-A-6 (590 messages, liste travail/M5/ax2/AX2-A-6.txt)
 Fenêtre : M2.s-wagons37b. LECTURE SEULE. Référence : origin/coord/train-ecrans-5 @86cba9abef (« prod »).
-Méthode : DEMANDE, VERDICT, URGENT, JETON, BLOQUE lus en entier ; RENDU/INFO par le sujet, puis le corps quand il porte un ordre ou un défaut. Preuve = git grep / git show sur 86cba9abef ; « ancêtre » = git merge-base --is-ancestor <tête> 86cba9abef.
+Méthode : DEMANDE, VERDICT, URGENT, JETON, BLOQUE lus en entier ; RENDU/INFO par le sujet, puis le corps quand il porte un ordre ou un défaut. Preuve = git grep / git show sur 86cba9abef ; « ancêtre » = git merge-base --is-ancestor <tête> 86cba9abef ; comme 48 wagons sont sortis par REVERT DÉCLARÉ, « ancêtre » ne suffit jamais seul : chaque ligne EN PROD porte aussi un fichier:ligne.
 Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans code attendu, donc ni EN PROD ni PAS EN PROD.
 Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
 
 ## Avancement
-- 05:30Z : 100 / 144 messages prioritaires lus ; RENDU/INFO à suivre.
+- 05:50Z : 144 / 144 messages prioritaires lus ; RENDU/INFO (446) à suivre.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
@@ -94,7 +94,7 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …npdp, …ixr6 | 12.11 08:33Z, 08:58Z | M2.josan-f5, M2.smart-f2 | JA4 / JA5 : porte ArbZG dans le plan et dans l'assistant (arbzgTor, josan.arbzg_tor AUS) | EN PROD : src/legacy/App.jsx:258 (import mitArbzgTor, antragTuer) et :5977 |
 | …ngre | 12.11 08:33Z | M1.ba-14 | T49 : komm:zuruecknehmen seulement par l'auteur (418470) | EN PROD sous un autre numéro : supabase/migrations/20261112418500_komm_zuruecknehmen_nur_autor.sql |
 | …orfj, …5u2v | 12.11 08:35Z, 09:02Z | M2.smart-f1, M2 (verdict) | SMART F1 CH1+CH2 combiné ; verdict : CH1 de smart-f4 monte, F1-CH1 doublon à ne pas porter | EN PROD : src/legacy/App.jsx:226 et :4587 (bandSieben, CH1) ; l'alias beifahrerFuer est importé à App.jsx:226 depuis ../lib/smart/beifahrer.js (pas l'alias F1 interdit, qui pointait vers bandSieben) |
-| …aie1 | 12.11 08:36Z | M1.ba-15 | T48 Bautagebuch : table bautagebuch_eintraege (418440) | PAS EN PROD : aucune migration bautagebuch dans l'arbre (numéro 418440 pris par T11) ; branche m1/ba-15-t48-1112 @9c0f76476a |
+| …aie1 | 12.11 08:36Z | M1.ba-15 | T48 Bautagebuch : table bautagebuch_eintraege (418440) | PAS EN PROD : voir la ligne « T48 … sort deux fois par revert déclaré » |
 | …1bjm, …chxa | 12.11 08:43Z, 08:55Z | M1.ba-02, A | T06 : garde trg_15v sur une demande d'Urlaub modifiée (418450) | EN PROD sous un autre numéro : supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql |
 | …chxa | 12.11 08:55Z | coordinateur (A) | H-MAT-VERLUST (418401) relu en priorité, express | EN PROD : supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql |
 | …chxa | 12.11 08:55Z | coordinateur (A) | conf2 : refuser aussi la réécriture de contenu d'une entrée stellvertretend (garde AD-5) | EN PROD pour la garde AD-5 : supabase/migrations/20261111429700_ad5_bestaetigung_stellvertretend.sql (contenu conf2 non distingué dans ce paquet) |
@@ -104,3 +104,31 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …6fwh | 12.11 09:09Z | M1.ba-12 | reprise komm propre : 418800 renommée 418520 | EN PROD : supabase/migrations/20261112418520_ba09_umbenennen_warueck_verwaltung.sql |
 | …tkx4 | 12.11 09:09Z | M1.ba-13 | T08 : date du protocole Fuhrpark (418510) | EN PROD : supabase/migrations/20261112418510_t08_fuhrpark_protokoll_datum.sql |
 | …x556, …g0jx, …toh4 | 12.11 09:08–09:24Z | A.chef-uniques, M2 | SMART au 35 : une tête, migrations 420100–420500 et 429930 | EN PROD : supabase/migrations/20261112420100_smart_konto_ablage.sql, 420200_audit_probe_ablage.sql, 420300_smart_relais.sql, 420400_smart_dauerauftrag_server.sql, 420500_josan_rueckmeldung.sql, 20261111429930_smart_bilanz_lesen_recht.sql |
+| …cstd | 12.11 09:27Z | coordinateur (A.chef-lib) | T41 v2 (402150) relu | EN PROD : supabase/migrations/20261112402150_t41_ln_signatur_konto.sql |
+| …zl83 | 12.11 09:30Z | M1.ba-02 | conf2 : garde AD-5 trg_15z sur state:conf2 (418430) | EN PROD : supabase/migrations/20261112418430_conf2_stellvertretend_ad5_garde.sql |
+| …eq7b, …m27c | 12.11 09:30Z | A.chef-train | has-invalidation refait sur m3/has-invalidation @4cb092d46b avec le patch App.jsx | EN PROD : src/legacy/App.jsx:3640 (PR-verw-l-06) ; têtes a/chef-uniques-hasinval-1111 @58134bb44d et m3/has-invalidation-1111 @9663e8b8bb ancêtres de la prod |
+| …iwk6, …tzxg | 12.11 09:32Z, 09:50Z | M1.ba-05, M1.ba-16 | audit-knopf-ohne-grund : App.jsx:15291 et :19303 disent pourquoi le bouton refuse | en cours de vérification |
+| …w422 | 12.11 10:03Z | A.chef-train | w460 : KraftstoffDossier dans VIDE_PAR_DESSEIN, avec sa raison | EN PROD : src/__tests__/audit-schirm-rendu.test.js:530 et :581 |
+| …097r, …24da, …ofll | 12.11 10:03–14:34Z | A.chef-train, M2 (verdict), A.u-app1 | bancs navigateur : seulement sous le lanceur-piège avec chrome-headless-shell, vague chez une seule fenêtre ; écarts déclarés et comptés | CONDUITE |
+| …fcpg | 12.11 10:16Z | coordinateur (M2) | SMART 35 : tête finale m2/smart-union-1112 @35113683e6 (18 têtes, 6 migrations) | EN PROD : 35113683e6 ancêtre de la prod ; migrations 420100–420500 et 429930 dans l'arbre (voir plus haut) |
+| …2fey, …kgzw, …ptlu, …xfp0, …875f | 12.11 10:18–14:02Z | M2 (ordre du propriétaire) | fiche en 10 points ; reprise après interruption ; passation des fenêtres A vers M2 ; tri de la boîte A | CONDUITE |
+| …xe1g | 12.11 10:23Z | M1.ba-14 | T51 W1 : App.jsx F1–F6, pastille projet/Los et facette, AUS projekte:nachtrag_tracker | PAS EN PROD pour App.jsx : src/legacy/App.jsx:620 inchangée (import globalDemoStatus seul), aucune facette projekt ; la part module (docs/schalter/projekte-nachtrag-tracker.md:1, m1/t51-w1-1112 @c226fe7153 ancêtre) est en prod |
+| …ebth, …hmsr | 12.11 10:54Z, 11:01Z | A.chef-train, A.u-app3 | off-l-03 part 2 : AuthGate/StartWache, AUS start_wache_netz_tot | EN PROD : src/components/StartWache.jsx:17 ; src/data/backendFlag.js:380 ; a/u-app3-offl03-1112 @028d92c782 ancêtre |
+| …ppa6 | 12.11 10:58Z | M2.t-urgent | tokens.js : variantes sombres greenDk/redDk/amberDk (contraste ≥ 4,5:1 sur #151B24) | PAS EN PROD : aucun greenDk, redDk, amberDk dans src/styles/tokens.js ; jamais écrit (aucune branche m2/t-urgent-tokens) |
+| …ow9h | 12.11 13:01Z | M2.smart-f3 | jeton styles.js rendu (W9) | CONDUITE |
+| …jaol | 12.11 13:17Z | A.u-app3 | fzteam : vue « Fahrzeuge meines Teams » (App.jsx:3470, roles.js, fuhrpark:team_sicht) | PAS EN PROD : « fzteam » absent de src ; a/u-app3-fzteam-1112 @4568b863f0 et a/chef-uniques-fzteam35-1112 @2d0a29b227 non ancêtres |
+| …vsp4, …v3x0 | 12.11 13:20Z, 13:24Z | M2.smart-f3 | patch .wm-tage-leiste puis RETRAIT (cause fausse, règle sombre existante) | CONDUITE (retrait) ; m2/css-wm-tage-leiste-1112 @61db1181ed non ancêtre (conforme au retrait) |
+| …be84, …b4xe | 12.11 14:19Z, 14:43Z | A.u-app1 | vt2609 : compte 5 (import mort App.jsx:314) — voie (a) ou (b) | en cours de vérification |
+| …7cxg, …selt, …duh8 | 12.11 15:00–16:00Z | A.u-app1 | T36 MaPlan déplacé hors d'App.jsx (plage l.20491–21220), imports muets pour eslint | EN PROD : a/t36-maplan-1112 @cdf977fa78 remis au 37 (commit ce1f161557, revert du revert 7d70210ec1) ; fichier src/modules/ma/MaPlan.jsx |
+| …g3mi | 12.11 16:03Z | M2.smart-f1 | JA7 : montage de JosanVorwarnung dans App.jsx | EN PROD : src/legacy/App.jsx:115 (import vorwarnZeilen) et :5683 |
+| …iubi | 12.11 16:21Z | A.chef-train | T36 + m3t2 : une tête union pour le 35 | EN PROD : voir la ligne T36 MaPlan (wagon au 37) |
+| …1ekw | 12.11 16:38Z | M2.smart-f1 | ba07-07 : même commit sur une branche tirée de l'union c502 | PAS EN PROD par cette branche : a/chef-uniques-ba07-c502-1112 @9c03195c94 non ancêtre (contenu de 0c9f8ba269 non vérifié dans ce paquet) |
+| …c3gc | 12.11 17:56Z | M2.reste-non-fait | LnDossier : le mois clos se voit avant le clic | EN PROD : src/legacy/App.jsx:14826 (monatPruefen={lnDossierRepository.monatSperre}, AUS ln:dossier_monatssperre) ; fristTage={null} reste à :14824 |
+| …wioh, …sp1z, …usv1 | 12.11 19:11Z, 19:18Z, 21:54Z | A.chef-train, A.mig | T38 : classe de audit_kette sans migration neuve ; puis T38+R16+431360 ensemble au 36 | EN PROD : classes dans la migration, banc src/__tests__/t38-1112/t38r16-klassen-in-der-migration-pglite.test.js:7 ; 431100, 431110, 431120 dans l'arbre. PAS EN PROD : aucune …431360 (numéro jamais posé) |
+| …p53w | 12.11 19:38Z | A.chef-train | 35 : rouges e2-stammdaten (t37b-m02) et k1676 six langues | EN PROD : src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx ; 20261112402180_t37b_arbzg_ausnahme_recht_server_frei.sql dans l'arbre |
+| …ryjp | 12.11 20:12Z | A.chef-train | k1676 ⑨ : retirer ln_art_gewaehlt tant que LN papier est sorti | EN PROD conforme : LN papier est revenu, l'émetteur existe (src/modules/ln/managementRepository.js:1687) et le libellé reste (src/modules/verlauf/aktionen.js:669) |
+| …t2gc | 12.11 20:57Z | A.chef-train | w460 : repository.js l.2964, une méthode par ligne | EN PROD : src/modules/kraftstoff/repository.js:2964, :2965, :2966 |
+| …emw3, …qb22, …tdje, …rvyr | 12.11 21:22Z–23:58Z | A.chef-train, M2.chef-36 | lignes FAKTEN de kontrollen.mjs (wocheArchivieren, zuruecknehmen, antragLoeschen par l'appel, phaseSetzen) | EN PROD : scripts/v10/lauf4/kontrollen.mjs:2237 (wocheArchivieren) et :2403 (antragLoeschen) ; a/chef-uniques-t35-zitate-1112 @589fba3dab ancêtre |
+| …qia2 | 12.11 22:37Z | M2.chef-36 | fzteam35 : refusion sur la base 36, OUI d'A.mig pour 431250/431260 | PAS EN PROD : a/chef-uniques-fzteam35-1112 @2d0a29b227 non ancêtre ; aucune …431250 ni …431260 dans l'arbre |
+| …ziy9 | 12.11 22:54Z | M2.preuves-36 | MaPlan : liste des 21 NAV | CONDUITE |
+| …aie1 (suite) | 12.11 | M1.ba-15 | T48 Bautagebuch : sort deux fois par revert déclaré | PAS EN PROD : revert d50140589b (train 35) puis 933279faf5 (train 36) ; aucune migration bautagebuch dans l'arbre ; branche m1/ba-15-t48-36-1112 @4e411cf216 |

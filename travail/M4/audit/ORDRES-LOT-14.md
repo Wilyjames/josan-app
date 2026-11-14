@@ -1,7 +1,8 @@
 # ORDRES-LOT-14 — audit par les ordres (M2.a2-droits, 14.11)
 - Consigne : travail/M4/audit/CONSIGNE-ORDRES.md. PROD = origin/coord/train-ecrans-5 @86cba9abef. Lecture seule.
 - Heure de fin estimée : **07:30Z** (fait seul, sans sous-agent). Poussé au fil de l'eau, branche par branche.
-- Sources lues : (en cours) — totaux à la fin.
+- Sources lues : les 14 branches orphelines du LOT-14 (captures-komm-masquage, kanal, preuves-250700-trig, preuves-250900, preuves-anc1, preuves-anrufen, preuves-audio, preuves-cet, preuves-cets (36 textes), preuves-cets2 (5 textes), preuves-css-mobile, preuves-css2, preuves-design, preuves-design-css).
+- Totaux : **80 lignes · 53 EN PROD · 20 PAS EN PROD**.
 
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD | preuve |
 |---|---|---|---|---|---|
@@ -80,3 +81,8 @@
 | coord/preuves-cets:PREUVE-ma-v22-k5-charte-T1.md:12 | 08.11 | audit | défaut Q1 : le mutant « stilEinsetzen() retiré de MaAnschlaege » SURVIT, aucun banc ne garde la pose de la feuille | PAS EN PROD | aucun banc correctif trouvé |
 | coord/preuves-cets:PREUVE-rouges-t4-T1.md:3 + T2.md:12 | 08.11 | audit | rouges-t4 9d708f04bb | EN PROD | 9d708f04bb ancêtre de la prod |
 | coord/preuves-cets:PREUVE-termin-garde-T1.md:14 | 08.11 | audit | termin-garde (garde sur commits immuables), Mineur-2 levé | EN PROD | 162c6977e6, 3830480c17 et 9904c985b2 sont ancêtres de la prod |
+| coord/preuves-cets2:PREUVE-b-droits-chat-gruppen-T1.md:1 | 08.11 | audit | B.droits : 5 bancs d'inventaire recalés sur le droit neuf schreiben.chat_gruppen = master, chefin, teamleiter, einsatzleiter (7e3ee10379) : ACCEPTÉ | EN PROD | 7e3ee10379 n'est pas ancêtre de la prod, mais la prod fait la même chose : src/lib/roles.js:1556 « chat_gruppen … standard: ["master", "chefin", "teamleiter", "einsatzleiter"] » ; bancs src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js:637, agenten-bauB-lohn-bereiche-in-der-matrix.test.js:263, sim5-drei-rechte-proprietaire-qm-urlaub-einsatzleiter-stammdaten.test.js:195, src/__tests__/sim5-teamleiter-nur-lesen.test.js:370 (toHaveLength(58)) |
+| coord/preuves-cets2:PREUVE-komm-design-10-T1.md:1,23 | 08.11 | audit | KOMM-10 dccd293274 REJETÉ (R1 : 35 px bruts dans kommRahmen.css ; R2 : rouges KOMM) | EN PROD | dccd293274 est ancêtre de la prod : la tête rejetée y est entrée |
+| coord/preuves-cets2:PREUVE-ma-design-c1-T1.md:1 | 08.11 | audit | c1 930c0e49bd (cibles 44 px dans profilStil.js) ACCEPTÉ | EN PROD | 930c0e49bd ancêtre de la prod |
+| coord/preuves-cets2:PREUVE-ma-design-c1-T2.md:1 | 08.11 | audit | c1 2075a7313e et c2 c72e90eb24 REJETÉS (défaut dans les bancs) | EN PROD | 2075a7313e et c72e90eb24 sont ancêtres de la prod : les têtes rejetées y sont entrées |
+| coord/preuves-cets2:PREUVE-ma-design-c2-T1.md:1 | 08.11 | audit | c2 3cfd52c873 ACCEPTÉ | EN PROD | 3cfd52c873 ancêtre de la prod |

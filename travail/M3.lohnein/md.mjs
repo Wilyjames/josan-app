@@ -11,6 +11,9 @@ const banc = (f) => { const base = f.split("/").pop().replace(/\.(jsx?|mjs|sql|c
 const kurz = (f) => f.replace(/^src\//, "");
 const jeton = (fs) => fs.filter((f) => /^src\/lib\/|legacy\/App\.jsx$|styles\.js$|roles\.js$/.test(f)).map((f) => f.split("/").pop());
 const san = (s) => s.replace(/\|/g, "/").replace(/\b(Wilfrid|Didem|Anna|Bert)\b/g, "[nom]").slice(0, 170);
+const pidC = new Map(); const pid = (c) => { if (!pidC.has(c)) { let r = ""; try { r = execFileSync("sh", ["-c", `git show ${c} | git patch-id --stable`], { cwd: REPO, encoding: "utf8" }).split(" ")[0]; } catch {} pidC.set(c, r); } return pidC.get(c); };
+const jePatch = new Map(); for (const b of o) for (const x of b.zeilen || []) { if (x.art === "rien" || x.art === "ersetzt") continue; const k = pid(x.c) || x.c; (jePatch.get(k) || jePatch.set(k, []).get(k)).push(b.b.replace("m3/", "")); }
+const auch = (b, x) => { const l = [...new Set(jePatch.get(pid(x.c) || x.c) || [])].filter((n) => n !== b.replace("m3/", "")); return l.length ? ` · même patch aussi dans : ${l.join(", ")}` : ""; };
 const L = [];
 L.push("# TRI lohnein — 74 branches m3/ (a→l) · LECTURE SEULE", "",
 "Références : PROD = coord/train-ecrans-5 @86cba9abef ; 39 = origin/a/train39b-1113. Auteur : M3.lohnein, 14.11.2026. Aucune fusion, aucun commit de code.", "",
@@ -47,9 +50,11 @@ for (const b of o) {
       const aus = ecr.length || x.mig.length || /lohn|recht|paie/i.test(x.files.join(" ")) ? "clé AUS" : "sans clé (code non visible)";
       p = `manque ${x.tot - x.inP - (x.inR || 0)}/${x.tot} lignes : ${mf} · taille ~${x.tot} l. · au 39 : ${Math.round(100 * x.in39 / x.tot)} %${j.length ? ` · jeton ${[...new Set(j)].join(", ")}` : ""}${x.mig.length ? ` · migrations ${x.mig.join(", ")} (n° à redemander à A.mig)` : ""} · ${aus}${ecr.length ? ` · visuel : ${[...new Set(ecr)].slice(0, 4).join(", ")}` : ""}`;
     }
-    details.push(`| ${b.b} | ${san(x.msg)} (${x.c.slice(0, 10)}) | ${fl || "—"} | ${v} | ${p.replace(/\|/g, "/")} |`);
+    details.push(`| ${b.b} | ${san(x.msg)} (${x.c.slice(0, 10)}) | ${fl || "—"} | ${v} | ${(p + (v.startsWith("pas") ? "" : auch(b.b, x))).replace(/\|/g, "/")} |`);
   }
   details.push("");
 }
+const distinct = new Set(); for (const b of o) for (const x of b.zeilen || []) if (x.art === "REPRIS" && !(x.files || []).every((f) => f.startsWith("scripts/"))) distinct.add(pid(x.c) || x.c);
+L.push(`Fonctions REPRIS distinctes (même patch compté une fois) : ${distinct.size}. Doublons nets : d1-lohn-mineurs ⊂ d13-sim5 (39 fonctions, D1 replié dans D13) ; gf-profil-38 ⊂ l5 ⊂ l6-wip ; josan-g3-37 ⊂ josan-g3-38 ; ln-ordre-w* empilées (w7 contient les précédentes). Reprendre la branche la plus haute de chaque pile.`, "");
 L.push("## Synthèse par branche", "", "| date | branche | tête | fonctions | DÉJÀ | DÉJÀ (réécrit) | REPRIS | pas de fonction | bilan |", "|---|---|---|---|---|---|---|---|---|", ...synth.sort().reverse(), "", "## Détail (une ligne par fonction)", "", ...details);
 writeFileSync(process.argv[3], L.join("\n") + "\n");
