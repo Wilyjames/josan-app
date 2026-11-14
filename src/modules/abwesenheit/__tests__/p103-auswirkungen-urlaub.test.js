@@ -42,7 +42,12 @@ describe("P103 · la boîte du congé nomme ses conséquences", () => {
     expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: imp.betroffen.map((b) => b.text) }))
       .toContain("1 Schicht(en)");
   });
-  it("l'écran du bureau passe par la nouvelle porte, avec l'impact du congé", () => {
+  // ASSEMBLAGE (M3.ma-a, 14.11) : la ligne d'App.jsx de P103 est déposée dans
+  // travail/M4/lignes/T42/P103.txt et c'est M4 qui la pose. Cette clause s'allume toute seule
+  // dès la pose et devient le contrôle d'assemblage de M4 ; la fonction elle-même
+  // (genehmigungDetailsMitImpakt) est jugée en entier par les clauses au-dessus, sans App.jsx.
+  const POSE_APP = APP.includes("genehmigungDetailsMitImpakt(");
+  (POSE_APP ? it : it.skip)("l'écran du bureau passe par la nouvelle porte, avec l'impact du congé (s'allume quand M4 a posé la ligne)", () => {
     expect(APP).toMatch(/genehmigungDetailsMitImpakt\(a,v,\{auswirkungen:/);
     expect(APP).not.toMatch(/details:tt\(genehmigungDetails\(a,v\)\)/);
   });

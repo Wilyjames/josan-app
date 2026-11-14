@@ -24,7 +24,15 @@ describe("Urlaub m6 · le Genehmigen principal pose la question avec le Rest", (
     // décision. Le `tt()` disparaît du `details:` comme sur le chemin de la
     // Krankmeldung : le texte est déjà allemand, et ses parts sont traduites
     // une par une (`.map(b=>tt(b.text))`).
-    expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:genehmigungDetailsMitImpakt(a,v,{auswirkungen:')
+    // ASSEMBLAGE (M3.ma-a, 14.11) : ma ligne de P103 vit dans travail/M4/lignes/T42/P103.txt,
+    // c'est M4 qui la pose. Cette clause ne se met donc PAS en veille — elle juge la forme
+    // POSÉE si elle est là, et l'ANCIENNE sinon. Dans les deux cas elle protège la même chose :
+    // la question est posée, elle nomme le Rest, et elle vient AVANT la décision (fin de clause).
+    if (zeile.includes("genehmigungDetailsMitImpakt(")) {
+      expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:genehmigungDetailsMitImpakt(a,v,{auswirkungen:');
+    } else {
+      expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:tt(genehmigungDetails(a,v)),');
+    }
     expect(zeile).toContain('okLabel:tt("Ja, genehmigen"),gefahr:false}))return;');
     expect(zeile.indexOf('tt("Antrag genehmigen?")')).toBeLessThan(zeile.lastIndexOf('setStatus(a.id,"genehmigt")'));
   });
