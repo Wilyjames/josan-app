@@ -19,94 +19,134 @@ en dur. Si 5.0 répond autre chose, remplacer le préfixe dans 04 et 05 avant de
 (avec `ON_ERROR_STOP=1` le fichier s'arrêterait sinon — sans rien écrire, la transaction
 est en lecture seule).
 
-## 1. Points dont le mécanisme EXISTE DÉJÀ en prod (aucune migration neuve)
+## 1. VERDICTS SUR LES CHIFFRES (kit joué par M4 le 14.11 à 16:57Z, staging + prod)
 
-| point H10 | déjà posé | ce qui reste |
+Six des huit points du registre se ferment sur les chiffres. Les verdicts, un par point :
+
+| point | verdict | le chiffre qui tranche |
 |---|---|---|
-| stockage en double (file:/foto:) | `20261106150320` : `archiv.speicher_befunde`, motifs `doublon`, `kv_auch_im_bucket`, `file_ohne_index`, `file_leer`, `objekt_ohne_kv` ; `read_from.dateien = 'dual'` relevé | **un geste**, pas du code : `select public.speicher_befund_markieren(true)` (service_role/postgres → coordinateur). Puis la bascule `read_from.dateien` 'dual' → 'bucket' est une **décision du propriétaire**, et la purge des `file:` du KV une décision à part (dit en toutes lettres dans l'en-tête de 150320) |
-| archives du journal dans le KV (121 clés `state:eventlog_archiv_tag_*`, ≈ 40 Mo) | `20261106150310` : `archiv.eventlog_kv_tage` + `eventlog_kv_tage_archivieren(p_anwenden)` | geste du coordinateur (`true`), puis la sortie d'app_state reste une décision à part (le Verlauf les lit encore : `src/lib/verlauf.js:318`, `:1092`) |
-| rétention des sauvegardes et des buckets | `20261106150300` : `archiv.aufbewahrung_register` (`entscheidung` 'offen'/'behalten'/'loeschen_freigegeben') + `aufbewahrung_inventar()` + cron le 3 du mois | rien à écrire : le registre tourne déjà |
-| index `role_permissions (permission, rolle)` | `20261103120000` ① `create index if not exists role_permissions_permission_rolle_idx` (+ ④ `aktuelle_rollen_enum()`, pour que `authorize()` compare **sans cast**) | **voir C-1** : l'index existe au dépôt ; la question que le kit tranche est s'il est **posé en prod** et s'il est **utilisé** |
+| index `role_permissions` | **CLOS** | index posé et utilisé (83 173 parcours) ; les 2 693 769 balayages viennent d'une autre forme, et aucun index ne peut les retirer — voir C-1 |
+| rétention app_state | **correctif** (le seul) | 71 Mo pour 459 lignes, dont 216 Ko de données : tout est du TOAST. 41 Mo ont déjà leur règle (150310) ; le reste n'en a aucune — voir C-2 |
+| stockage en double | **geste seul** | 16 Mo de doublons exacts dans le KV ; 50 Mo de `file:`/`foto:` à la fois dans le KV (73+14 clés) et dans le bucket (88 objets, 50 Mo). 150320 couvre tout |
+| index jamais utilisés | **CLOS** | 20 index, le plus gros 768 Ko, les autres ≤ 112 Ko : ~1,3 Mo sur 469 — voir C-3 |
+| le plan relit la semaine | **CLOS** | 10 221 appels à 3,4 ms = ~35 s cumulées — voir C-4 |
+| fichiers temporaires | **correctif, pas mon couloir** | 224 Go en 35 249 fichiers ; 1er écrivain l'UPDATE d'app_state, 94 577 appels / 13 Go = 144 Ko l'appel — voir C-5 |
+| 17 600 annulations/jour | **non calculable** | 494 198 / 7 041 973 = 6,56 %, mais `stats_reset` est null : aucun taux par jour n'est démontrable |
+| 95 rechargements de schéma | **ne se reproduit pas** | le compteur dit **4** `notify pgrst, 'reload schema'` |
 
-## 2. Correctifs à écrire au 42
+### C-1 · index role_permissions — CLOS, et la demande de réécriture est RETIRÉE
+D'abord la piste : `exists (select 1 from role_permissions where rolle::text = any (…))`
+**sans prédicat `permission`** — aucun index (permission, rolle) ne peut la servir. Quatre
+corps la portent au gel : `20261031171600_u2_endliste_unterschrieben.sql:210`,
+`20261103171100_lotb_dokumente_blob_nachzug.sql:1012`,
+`20261104030000_audit_g6_…:90`, `20261104120000_audit_b_…:90`.
+Puis la mesure, avant de demander à A.mig de toucher des fonctions d'autres lots —
+sonde PGlite, table reconstruite à 1 910 lignes (10 rôles × 191 permissions),
+`explain (analyze, buffers)` :
 
-### C-1 · index role_permissions — mesure d'abord (kit 03 · 3.1)
-Trois sorties possibles, trois suites différentes :
-- `idx_permission_rolle` **null** (l'index n'existe pas) → la migration `20261103120000` n'est pas en prod. Alors **rien à écrire** : la suite est de la poser (coordinateur), pas un correctif H10.
-- index présent, `idx_scan` ≈ 0 et `seq_scan` élevé → l'index est là mais personne ne s'en sert : il reste un `rolle::text = any (…)` quelque part, qui empêche la condition d'index. Correctif **SQL, 433760** : `create or replace` du corps fautif avec la comparaison enum (signature, droits, volatilité inchangés), comme ④ de 20261103120000. Fichier : à A.mig.
-- `idx_scan` ≫ `seq_scan` → **point clos**, fiche seulement.
-- Banc (rouge d'abord) : `src/__tests__/hygiene-base/h10-index-role-permissions-pglite.test.js` — l'index existe, et le corps visé ne contient plus de cast en texte sur `rolle` ; rouge sans 433760. Voisin déjà là : `src/__tests__/perf-0311/rls-app-state-pglite.test.js`.
+| forme | plan |
+|---|---|
+| ① prod : cast, sans `permission` | **Seq Scan**, 19 buffers, sortie au 1er trouvé (0,4 ms) |
+| ② la même sur l'enum (`rolle = any(…::rolle[])`) | **Seq Scan** quand même |
+| ③ ② + un index sur `(rolle)` | **Seq Scan** quand même |
+| ④ avec `permission = $1` | **Bitmap Index Scan** : l'index posé fait son travail |
 
-### C-2 · rétention des familles de clés app_state, dont `state:msgs` (kit 01 · 1.2, 1.3)
-Ce qui n'a **aucune** règle aujourd'hui : les familles de clés `app_state` hors
-`eventlog_archiv_tag_*`. `state:msgs` est le cas net : **une seule ligne** porte tout
-le fil, réécrite **en entier** à chaque envoi (`src/legacy/App.jsx:1965`, `sSet("state:msgs", wert)`),
-avec en plus un miroir vers `chat_kv_nachrichten` (`src/data/kvSpiegelKv4.js:8`).
-- Part SQL, **433760**, à A.mig : un inventaire des familles de clés (famille, clés,
-  octets, plus ancienne/plus récente) déposé en lignes dans le registre **existant**
-  `archiv.aufbewahrung_register` avec `entscheidung = 'offen'` — nouvelle fonction
-  `security definer` réservée à service_role/postgres, **sans toucher** `aufbewahrung_inventar()`
-  ni son cron (on ne remet pas en jeu ce qui tourne). **0 DELETE, 0 écriture dans app_state.**
-- Part client : **aucune**, tant que le propriétaire n'a pas décidé. Si une coupe du fil
-  est décidée plus tard, elle touche `src/legacy/App.jsx` — **fichier à jeton** : lignes
-  déposées sur le bus (E54), jamais écrites dans ma branche, et derrière un interrupteur **AUS**.
-- Banc (rouge d'abord) : `src/__tests__/hygiene-base/h10-kv-familien-register-pglite.test.js` —
-  la fonction écrit des lignes `offen`, est rejouable à l'identique, n'écrit jamais dans
-  `app_state`, et le fichier de migration ne contient ni `delete from`, ni `truncate`, ni `drop`.
+Ni l'enum ni un index ne retirent ce balayage : le planificateur le choisit exprès,
+un `exists` s'arrêtant au premier trouvé sur 1 910 lignes qui tiennent dans ~19 buffers.
+La prod le confirme : 1 285 658 355 / 2 693 769 = **477 lignes par balayage** sur 1 908,
+donc sortie anticipée presque toujours (un balayage complet systématique donnerait
+5,1 milliards, pas 1,29). **Rien à corriger ; 433760 ne touche pas ces fonctions.**
 
-### C-3 · index jamais utilisés (kit 03 · 3.2)
-**Aucun DROP.** Même registre, même migration 433760 : une ligne par index `idx_scan = 0`
-(table, index, taille), `entscheidung = 'offen'`. La suppression éventuelle sera une
-décision du propriétaire, fichier par fichier. Banc : le même qu'en C-2.
+### C-2 · familles de clés app_state — LE SEUL correctif SQL, et il est petit
+Sans aucune règle : `state:dokumente` 7,1 Mo en **1 clé**, `backup:woche-ersetzen`
+8 clés / 1,5 Mo, 73 `file:` + 14 `foto:` (50 Mo). `state:msgs` : 925 244 octets,
+**746 messages dans une ligne**, version 261.
+La famille `state:eventlog` (147 clés, 41 Mo, plus écrite depuis le 06.11 14:15) a déjà
+sa règle (150310) — et si elle compte 147 et non les 121 de l'audit du 06.11, c'est mon
+regroupement qui met `state:eventlog` et les `state:eventlog_archiv_tag_*` ensemble,
+pas une croissance.
 
-### C-4 · le plan relit la semaine avant d'écrire (kit 05 · 5.2)
-Le seul point où un correctif **client** est probable, et il est dans mon couloir.
-Fichier nommé **après** les chiffres (candidats : `src/lib/teilVorab.js`, `src/lib/imLeerlauf.js`
-si la relecture part du démarrage), derrière un interrupteur **AUS**, aucune migration.
-Banc : comptage de lectures du même genre que `scripts/perf/h9-mesure` + un banc de module
-qui fixe le nombre de lectures attendu. Sans les chiffres, je n'écris rien : je ne sais pas
-encore si les appels viennent du client ou d'un cron.
+**Une table à part, et c'est mesuré, pas supposé.** `aufbewahrung_inventar()` (150300)
+finit par `update … set vorhanden = false where vorhanden and not (objekt = any (v_gesehen))` :
+elle marque absent tout ce que SON passage n'a pas vu. Contre-épreuve jouée dans PGlite :
+une ligne `art='kv_familie'` posée dans `archiv.aufbewahrung_register` est bien basculée à
+`vorhanden = false` par un appel de cette fonction — donc des lignes H10 dans le registre
+seraient effacées du radar au premier passage du cron (le 3 du mois, 04:17). D'où
+`archiv.kv_familien_befunde`, sa table, comme 150320 s'est donné `speicher_befunde`.
 
-### C-5 · fichiers temporaires (kit 04 · 4.1 et 4.3)
-4.3 nomme la requête qui écrit du temporaire (`temp_blks_written`). Deux suites :
-si c'est une de **nos** fonctions, correctif SQL dans 433760 (tri/hachage) ; si c'est un
-réglage (`work_mem`), ce n'est pas du code et ça ne m'appartient pas. Décidé sur le chiffre.
+- **Banc, ROUGE d'abord** : `src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js`,
+  branche `m4/t42-h10-1114@9489bf2f14`. 11 cas : ⓪ la migration manque (message qui nomme
+  le fichier) · ① table + RLS + ni anon ni authenticated · ② à blanc rien n'est écrit
+  · ③ chaque famille relevée avec clés et octets, `regel='keine'`, `entscheidung='offen'`
+  · ④ rejoué : aucun doublon, `erstmals_gesehen` inchangée · ⑤ une décision à la main
+  survit · ⑥ une famille disparue passe `vorhanden=false` et n'est jamais effacée
+  · ⑦ **`aufbewahrung_inventar()` ne touche pas ces lignes** · ⑧ jamais d'écriture dans
+  app_state · ⑨ le fichier n'a ni delete/truncate/drop · ⑩ aucun GRANT à anon/authenticated.
+- **Les deux états sont vérifiés** : 11 rouges sans la migration ; 11 verts avec un corps
+  candidat joué dans PGlite ; candidat retiré, 11 rouges à nouveau. Le contrat est donc
+  satisfiable, ⑦ comprise.
+- **Modèle pour A.mig** : `travail/M4.perf/433760-MODELE-pour-A.mig.sql` — un corps prouvé
+  vert contre ce banc. Ce n'est PAS une migration : le numéro, l'en-tête, le nom, le
+  ROLLBACK et l'ordre appartiennent à A.mig, et ce corps n'a été posé nulle part.
+- **Part client : aucune.** Si une coupe de `state:msgs` est décidée plus tard, elle touche
+  `src/legacy/App.jsx` (fichier à JETON) : lignes sur le bus (E54), derrière un interrupteur AUS.
 
-## 3. Points qui n'ont besoin que d'une fiche (M4, 16:44Z)
+### C-3 · index jamais utilisés — CLOS
+~1,3 Mo sur 469, et `stats_reset` est null : un 0 sur une partition mensuelle ne prouve rien.
+Le gain ne paie pas le risque. **Ils ne vont PAS dans la migration** : les mettre au registre
+demanderait d'ajouter `'index'` à la contrainte `art` de la table de 150300, donc de toucher
+une table qui tourne, pour 1,3 Mo d'information. Ils restent dans cette fiche, c'est tout.
 
-- **17 600 transactions annulées/jour.** Le kit donne `pct_rollback`, les jours depuis
-  `stats_reset` (4.1) et qui est connecté (4.2). À vérifier sur les chiffres, piste la plus
-  probable et **mesurable chez nous** : l'écriture de `state:msgs` rejoue sa fonction
-  jusqu'à 3 fois après collision (`src/legacy/App.jsx:1965`) — chaque essai perdu est une
-  transaction annulée. S'y ajoutent les sondes de santé et les requêtes PostgREST abandonnées.
-  Fiche, pas de code : une annulation après collision est le comportement voulu.
-- **95 rechargements de schéma.** 4.3 compte les `notify pgrst`. Chaque migration posée en
-  déclenche un : 95 est de l'ordre du nombre de migrations passées sur la fenêtre mesurée.
-  Fiche. Si le compte dépasse largement le nombre de migrations, chercher un cron ou un
-  déclencheur qui notifie à tort — et là ce serait un défaut à signaler, pas un correctif H10.
-- **relevés cron et `cron.job_run_details` qui grossit (kit 05 · 5.3, 5.4).** Une rétention
-  sur cette table serait un DELETE : **exclu** sans décision du propriétaire. Donc : une ligne
-  de registre + fiche. Et si 5.3 montre une tâche en échec répété, c'est un défaut à signaler
-  à M4, pas de l'hygiène.
-- **pg_stat_statements (kit 05 · 5.0, 5.1).** 5.0 dit où vit l'extension ; 5.1 donne le
-  classement par temps total. Pas de correctif en soi : c'est la **source** des points
-  C-4 et C-5. Fiche avec le top 20 (texte normalisé, paramètres en `$n`, aucune valeur métier).
+### C-4 · le plan relit la semaine — CLOS
+10 221 appels à 3,4 ms. Aucun correctif client sur ce point.
 
-## 4. Demande à A.mig (une seule migration)
+### C-5 · fichiers temporaires — correctif réel, hors de mon couloir
+224 Go en 35 249 fichiers. Premier écrivain : l'UPDATE d'app_state, 94 577 appels / 13 Go
+= **144 Ko par appel**, soit la taille moyenne d'une ligne (155 Ko). Vérifié avant de
+conclure : l'écriture ne demande déjà que `version` en retour (`src/supabase.js:399-402`,
+`.select("version")`) — il n'y a donc pas de `return=representation` à retirer. Le
+temporaire est proportionnel à **la valeur écrite** : même cause qu'en C-2, une ligne porte
+une collection entière. Les deux remèdes existent déjà et ne sont pas du code neuf : les
+miroirs kv4 (`chat_kv_nachrichten` pour msgs, `src/data/kvSpiegelKv4.js`) et l'archivage
+150310, qui sort 41 Mo de la table chaude. `src/supabase.js` n'est pas à moi : je nomme.
+Les autres gros écrivains, pour mémoire : 355 appels / 8 983 Mo à **3 740 ms** de moyenne,
+1 155 / 5 504 Mo, `dokumente_blob_nachziehen()` 14 694 / 2 530 Mo (cron **à la minute**),
+`kvs_dokumente_paritaet()` 64 / 1 479 Mo à 1 376 ms.
 
-**20261113433760 — H10 hygiène base.** Un seul fichier, rejouable (`if not exists`,
-`create or replace`), qui :
-1. ajoute une fonction d'inventaire des familles de clés `app_state` (C-2) ;
-2. ajoute l'inventaire des index inutilisés (C-3) ;
-3. dépose les deux en lignes `entscheidung = 'offen'` dans `archiv.aufbewahrung_register`
-   (table existante de 150300), sans toucher `aufbewahrung_inventar()` ni son cron ;
-4. et, **seulement si le kit le montre** (C-1, C-5), le `create or replace` du corps à
-   corriger, signature et droits inchangés.
-Jamais : `delete`, `truncate`, `drop index`, aucune policy neuve, aucun GRANT à un
-nouveau destinataire, aucune écriture dans `app_state` ni dans `storage.objects`.
-Le corps exact est écrit après les chiffres, pas avant.
+## 2. Fiches (aucun code)
 
-## 5. Ce que je ne fais pas
+- **Annulations.** 6,56 % (494 198 / 7 041 973), `stats_reset` null → aucun taux par jour
+  n'est démontrable, et le « 17 600/jour » du registre ne l'est pas sur ces compteurs.
+  Ma piste du 16:53Z (les 3 essais après collision d'App.jsx) **ne tient pas à cette
+  échelle** : `state:msgs` est à la version 261, pas à 494 000. Attribution possible
+  seulement après un `pg_stat_reset()` et une fenêtre connue — une écriture, qui perd
+  l'historique : décision de M4, pas la mienne. 2 deadlocks, 0 conflicts.
+- **95 rechargements de schéma.** Le compteur dit 4. Réserve honnête : `pg_stat_statements`
+  évince des entrées (`pg_stat_statements.max`), donc l'absence n'est pas une preuve.
+- **cron.** 18 tâches actives. `cron.job_run_details` : 11 854 lignes, 2,4 Mo, plus ancienne
+  le 11.11 03:17 → ~3 jours d'historique : **la table ne grossit pas sans fin**, aucune
+  rétention à écrire (donc aucun DELETE à envisager). Dans la sortie, tous les statuts vus
+  sont `succeeded`, mais la ligne [5] est **tronquée** : je ne déclare pas « 0 échec ».
+  Deux tâches tournent à la minute (`dokumente-blob-nachzug`, `push-uhr`).
+- **pg_stat_statements** vit dans le schéma `extensions` (1.11). Ce n'est pas un correctif :
+  c'est la source de C-4 et C-5.
+- **Hors H10, à ne pas chasser** : le premier coût de la base est la requête WAL du realtime
+  (3 520 454 appels, 10,8 h cumulées) — pas notre code. Le deuxième est la lecture KV d'une
+  clé : 685 742 appels à 14,9 ms.
+
+## 3. Demande à A.mig, réduite à une seule chose
+
+**20261113433760**, un fichier rejouable : `archiv.kv_familien_befunde` (table à part, la
+contre-épreuve ci-dessus dit pourquoi) + `public.kv_familien_befund_markieren(p_anwenden
+boolean default false)`, `security definer`, réservée à service_role/postgres, à blanc par
+défaut. Jamais `delete`/`truncate`/`drop`, aucune policy, aucun GRANT à anon ni
+authenticated, aucune écriture dans `app_state` ni `storage.objects`. Modèle prouvé :
+`travail/M4.perf/433760-MODELE-pour-A.mig.sql`. Banc à rendre vert :
+`src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js`.
+
+## 4. Ce que je ne fais pas
 
 `scripts/v10/hygiene-base/pose/pose-hygiene.mjs` (écriture en staging/prod) : coordinateur
-seulement, son en-tête l.5 le dit. Je ne pose rien, je n'allume rien, je ne lis jamais la prod.
+seulement, son en-tête l.5 le dit. Les gestes `markieren(true)` / `archivieren(true)` sont
+des écritures : M4 les joue à la pose du 42, staging d'abord. Je ne pose rien, je n'allume
+rien, je ne lis jamais la prod. Une purge éventuelle est une décision du propriétaire.
