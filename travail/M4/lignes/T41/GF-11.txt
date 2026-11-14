@@ -1,0 +1,23 @@
+# T41 · GF-11 (droit neuf sonder.reparatur_freigeben) — lignes client de src/lib/rechteKatalog.js et scripts/w4/rechte-saat.mjs
+# Déposé par M1.a3-sql (couloir SQL du domaine), ordre M5 …upei : c'est a2-droits qui les applique. SQL : m5/t41-sql-1114 @b178ec1857, posé par A.mig sous 20261113433297.
+# Base des numéros : m5/t41-sql-1114 (= gel 39 @f09c18d6d6 pour ces deux fichiers). On REMPLACE la ligne entière, on n'insère jamais. 3 lignes : rechteKatalog.js 1, rechte-saat.mjs 2.
+# rechteKatalog.js l.105 (FZ-03, standard fuehrerschein) n'est PAS touchée ici : FZ-03 = doublon de A8 433210.
+# Prouvé en local sur m5/t41-sql-1114 : les 3 lignes appliquées + le SQL posé sous supabase/migrations/20261113433297_t41_gf11_reparatur_freigabe_recht.sql → 35 fichiers de banc qui lisent rechteKatalog.js / rechte-saat.mjs (dont w4-rechte-*, via blanche) : 34 verts ; le 35ᵉ (mon banc gf11) rendu robuste au numéro (@6353a3d439) puis 6/6. Longueurs inchangées : rechteKatalog.js 285, rechte-saat.mjs 126.
+
+## ligne 106 — GF-11
+FICHIER: src/lib/rechteKatalog.js
+LIGNE: 106
+ANCIENNE:   // 07.11.2026 · Proprietaire (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
+NOUVELLE:   { recht: "sonder.reparatur_freigeben", gruppe: "Fuhrpark", label: "Reparatur freigeben", erklaerung: "Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.", standard: ["master", "chefin"] },   // T41 GF-11 (14.11.2026) : semé par 20261113433297 (catalogue + role_permissions au premier passage), unentziehbar master — 07.11.2026 · Proprietaire (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
+
+## ligne 19 — GF-11
+FICHIER: scripts/w4/rechte-saat.mjs
+LIGNE: 19
+ANCIENNE: export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "ansicht.fzteam", "sonder.arbzg_regelung", "schreiben.leitlinien"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)
+NOUVELLE: export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "ansicht.fzteam", "sonder.arbzg_regelung", "schreiben.leitlinien", "sonder.reparatur_freigeben"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)  +  T41 GF-11 · 20261113433297 (sonder.reparatur_freigeben)
+
+## ligne 77 — GF-11
+FICHIER: scripts/w4/rechte-saat.mjs
+LIGNE: 77
+ANCIENNE: export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "schreiben.chat_gruppen",   // 07.11.2026 · semé par 20261108203200 (team_gruppen, ghbb)
+NOUVELLE: export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "schreiben.chat_gruppen", "sonder.reparatur_freigeben",   // T41 GF-11 : semé par 20261113433297 ;  07.11.2026 · semé par 20261108203200 (team_gruppen, ghbb)
