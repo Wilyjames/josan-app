@@ -383,7 +383,7 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot"]);
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen"]);   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
   try {
@@ -400,4 +400,4 @@ export function schalterAnGemerkt(domain) {
   if (konfig) return konfig[domain] === "an";
   if (!GEMERKTE_SCHALTER.includes(domain)) return false;
   try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem(GEMERKT_KEY) || "{}")[domain] === "an"; } catch { return false; }
-} import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn); import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);   import { netzTotSchalterSetzen } from "./netzTot.js"; netzTotSchalterSetzen((k) => schalterAnGemerkt(k));   // 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN ; Fiche docs/schalter/lohn-entscheide-1111.md // G4 (PR-off-l-03 suite) : le signal « reseau mort » (src/data/netzTot.js) lit start_wache_netz_tot par la MEMOIRE DE L'APPAREIL — hors ligne la carte des interrupteurs ne se lit pas, et c'est la qu'il sert ; fiche docs/schalter/start_wache_netz_tot.md
+} import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn); import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);   import { netzTotSchalterSetzen } from "./netzTot.js"; netzTotSchalterSetzen((k) => schalterAnGemerkt(k));   import { speicherRaeumenSchalterSetzen } from "../lib/sitzungsmagazin.js"; speicherRaeumenSchalterSetzen((k) => schalterAnGemerkt(k));   // 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN ; Fiche docs/schalter/lohn-entscheide-1111.md // G4 (PR-off-l-03 suite) : le signal « reseau mort » (src/data/netzTot.js) lit start_wache_netz_tot par la MEMOIRE DE L'APPAREIL — hors ligne la carte des interrupteurs ne se lit pas, et c'est la qu'il sert ; fiche docs/schalter/start_wache_netz_tot.md // C5 : le vide-miroirs du magasin de session lit anmeldung:speicher_voll_raeumen par la memoire de l'appareil (AUS par defaut)
