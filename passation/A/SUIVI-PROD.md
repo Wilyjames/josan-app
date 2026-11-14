@@ -65,3 +65,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 14.11 01:04Z prod = coord/train-ecrans-5 @9af8019d5b (n°6 : rech cartes 390, lohn-pause écran).
 - 14.11 01:33Z clé lohn:ohne_pause_schicht = an (staging puis prod).
 - 14.11 01:49Z prod = coord/train-ecrans-5 @1c3b16b892 (n°7 : ausgabe-art) ; clé material:ausgabe_ablage_foto = an (01:50Z).
+- 14.11 02:03Z prod = coord/train-ecrans-5 @41551759f5 (n°8 : rech Storno) ; clé rechnung.register_v5 = an (02:05Z).
