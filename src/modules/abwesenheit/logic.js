@@ -32,6 +32,7 @@ import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import
 // avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
 import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js";
 import { csvFeld } from "../../lib/export/datev.js";
+import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 ZF-m1 (AUS = aujourd'hui)
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -680,7 +681,12 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    if (namensSchluessel(a.name || "") !== wer) continue;
+    // T41 P1 P17 · ZF-m1 (sous read_from["zeit:zf_mineurs"]) : la personne se reconnaît par son maId quand
+    // les deux entrées le portent (deux homonymes ne se bloquent plus, une fiche renommée reste elle-même) ;
+    // sinon, comme aujourd'hui, par le nom aux espaces réduits. AUS : le nom seul, à l'octet.
+    const neuId = String((neu && neu.maId) || "").trim(), aId = String(a.maId || "").trim();
+    if (zfMineursAn() && neuId && aId) { if (neuId !== aId) continue; }
+    else if (namensSchluessel(a.name || "") !== wer) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);

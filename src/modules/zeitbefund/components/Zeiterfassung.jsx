@@ -79,6 +79,7 @@ import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHE
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
+import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -368,8 +369,13 @@ export default function Zeiterfassung({
   });
 
   const istSetzen = (z, von, bis) => mitLauf(async () => { const rueckfrage = istRueckfrage(z.plan, von, bis); if (rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(rueckfrage), okLabel: tt("So speichern"), gefahr: false })) return; const spaet = sicht === "sakra" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // P092-2 / TRANCHÉ P062 : on demande, on ne refuse pas — la saisie reste
+    // T41 · P1 P17 · ZF-m3 (sous read_from["zeit:zf_mineurs"]) : la pause saisie (`z.pauseEingabe`, minutes entières) ;
+    // vide = pas de pause déclarée ; absente ou AUS = celle d'avant (aujourd'hui).
+    const pauseE = zfMineursAn() ? z.pauseEingabe : undefined;
+    const p = pauseE === undefined ? (z.ist ? z.ist.pause : null)
+      : (String(pauseE).trim() === "" ? null : (Number.isInteger(+pauseE) && +pauseE >= 0 ? +pauseE : (z.ist ? z.ist.pause : null)));
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
-      ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
+      ort: z.ort, von, bis, pause: p,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, erwartet: { von: (z.ist && z.ist.von) || "", bis: (z.ist && z.ist.bis) || "", pause: (z.ist && z.ist.pause) ?? null }, grund: spaet.grund });   // REV-ZB-19 : la case que l'écran voyait — un autre a écrit depuis : refus dit
@@ -1080,6 +1086,9 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   nachtrag = null }) {
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
+  const zfm = zfMineursAn();   // T41 · P1 P17 · ZF-m3 : AUS, ni champ ni pause saisie (aujourd'hui)
+  const [pause, setPause] = useState(((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""));   // ZF-m3 : la pause DÉCLARÉE (minutes), vide = la règle
+  const pauseGleich = !zfm || pause === ((z.ist && z.ist.pause != null) ? String(z.ist.pause) : "");   // T41 P17 ZF-m3
   const [grund, setGrund] = useState(z.praesenz.grund || "");
   // 01.10.2026 · Wortlaut 311, constat ① de la clause 310 (VÉRIFIÉ À L'ÉCRAN :
   // build de démonstration, porte Durchführung › « zeit ») — LE VERROU MORT.
@@ -1095,12 +1104,13 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
-  const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${z.praesenz.grund || ""}`;
+  const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${z.praesenz.grund || ""}` + (zfm ? `|${(z.ist && z.ist.pause) ?? ""}` : "");   // T41 P17 ZF-m3 : AUS, la marque reste celle d'aujourd'hui
   const [letzte, setLetzte] = useState(marke); const [gesehen, setGesehen] = useState({ id: z.id, von, bis }); const [fremd, setFremd] = useState(false);   // PR-tl-c-03 : `gesehen` = la valeur du magasin que le champ montrait
   if (letzte !== marke) { const nVon = (z.ist && z.ist.von) || "", nBis = (z.ist && z.ist.bis) || "", neueZeile = gesehen.id !== z.id;
     setLetzte(marke); setGesehen({ id: z.id, von: nVon, bis: nBis });   // PR-tl-c-03 : seul un champ NON modifié suit le magasin ; une frappe en cours reste, et l'écran dit que la valeur a changé
     const vonBleibt = !neueZeile && von !== gesehen.von && von !== nVon, bisBleibt = !neueZeile && bis !== gesehen.bis && bis !== nBis; if (!vonBleibt) setVon(nVon);
     if (!bisBleibt) setBis(nBis); setFremd(vonBleibt || bisBleibt);
+    setPause(((z.ist && z.ist.pause != null) ? String(z.ist.pause) : ""));   // T41 P17 ZF-m3
     setGrund(z.praesenz.grund || "");
   }
 
@@ -1156,13 +1166,21 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           <IstFeld className={istKlasse} type="time" value={bis} aria-label={tt("Ist bis")}
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setBis(e.target.value)} />
+          {/* 07.11.2026 · ZF-m3 (Wortlaut, réponse 24) — la pause réellement prise, en minutes. Vide : le LNW
+              propose la règle, marquée « prévue » ; saisie et Ist libéré : elle fait foi sur le LNW signé. */}
+          {zfm ? (
+            <input className="inp ze-inp ze-pause" type="number" min="0" step="5" inputMode="numeric" value={pause}
+              aria-label={tt("Tatsächliche Pause in Minuten — leer: Pausenregel")} placeholder={tt("Pause")} data-anker="ze-ist-pause"
+              disabled={!!sperrIst || laeuft} title={sperrIst}
+              onChange={(e) => setPause(e.target.value)} />
+          ) : null}
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
             disabled={!!sperrIst || laeuft || (!!von && von === bis) || (von === ((z.ist && z.ist.von) || "")
-              && bis === ((z.ist && z.ist.bis) || ""))}
+              && bis === ((z.ist && z.ist.bis) || "") && pauseGleich)}
             title={sperrIst || (!!von && von === bis ? tt(IST_DAUER_NULL) : "") || ((von === ((z.ist && z.ist.von) || "")
-              && bis === ((z.ist && z.ist.bis) || ""))
+              && bis === ((z.ist && z.ist.bis) || "") && pauseGleich)
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
-            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="wchip amber ze-chip" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}   {/* passe 5 : après le bouton (la rangée se replie), en puce ambre — un avertissement, pas une légende grise */}
+            onClick={() => onIst(zfm ? { ...z, pauseEingabe: pause } : z, von, bis)}>{tt("Speichern")}</button>{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="wchip amber ze-chip" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}   {/* passe 5 : après le bouton (la rangée se replie), en puce ambre — un avertissement, pas une légende grise */}
           {/* 02.10.2026 — LIBÉRER L'IST-ZEIT. Le geste qui faisait défaut : sans
               lui, la marque « ok » ne se posait jamais et le Leistungsnachweis
               gardait « geplant » pour toujours. Fermé, il dit toujours pourquoi :
