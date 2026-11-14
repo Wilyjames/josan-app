@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 24 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 25 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -239,6 +239,9 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | 20261112T081917Z (P098-3) | Lohnabrechnungen : grouper par Mitarbeiter avec le NOM en titre et la recherche par nom (au lieu de l'identifiant) | PAS EN PROD ni au 39 : m2/zero-p098-3-lohn-gruppe-1111@a3f63c7349 ; src/modules/lohn/lohnabrechnungen.js et `lohnabrechnungenGruppen` absents de @86cba9abef et @536a7f2678 |
 | 20261113T095701Z (a2-plan-14) | FAUTE-14 doublons | PAS EN PROD (voir 0.j) |
 | v03, v04, v06, v14, v16, v18, parcours-020, rouges-p001-025, zero-pr-off-f-01/04, allumage-37, audit-dispo | bancs de preuve, rapports | aucun fichier src ni migration (git diff) : rien à monter |
+| 20261112T225034Z (REFUSÉ par mention) m3/vitesse-w1-1112@fcd265a9ee | W1 vitesse : borne du Verlauf arrondie à la minute (cache) | DÉJÀ EN PROD : src/lib/verlaufTabelle.js:215 @86cba9abef (« refus » = faux positif) |
+| 20261113T044718Z (REFUSÉ par mention) m2/piege-proxys-1112@497c453ffc ; m3/audit-buero-1111@573ca2b0a1 | outil du piège réseau ; rapport d'audit | aucun fichier src ni migration : rien à monter |
+| 20261114T015840Z (REFUSÉ par mention) m1/a3-lib-38-1113@e1d37722ca | a3-lib | AU 39 (abe2f9b850 dans l'historique de @536a7f2678), PAS EN PROD |
 
 ### 0.c Premières lignes vérifiées
 
