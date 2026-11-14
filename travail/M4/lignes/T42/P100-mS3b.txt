@@ -1,0 +1,44 @@
+# LIGNES · P3 P100 part m-S3b — src/legacy/App.jsx (fichier à JETON)
+# Couloir RAPPELS, 14.11.2026. Déposé par M4.RAPPELS, à poser par le porteur d'App.jsx.
+#
+# POURQUOI App.jsx ET NON lohn.js. CTRL avait écrit « la correction m-S3b part en LIGNES
+# (travail/M4/lignes/T42/P100-lohn.txt) ». Mesure faite : le défaut n'est PAS dans lohn.js.
+# `maByName` (src/lib/lohn.js:1099) doit rester tel quel — trois appelants en dépendent, dont
+# DEUX PORTES D'ARGENT : src/lib/lohn.js:246 (le matricule de la ligne de paie) et
+# src/modules/lohn/logic.js:179 (`zuschlaegeErlaubt` — qui a droit à ses majorations). La faire
+# refuser casserait la paie pour corriger une cloche.
+# Le défaut est dans les DEUX fabriques de `empfaengerFuer` d'App.jsx (l. 5977 et 6171) : elles
+# adressent le rappel de l'assistant par un `find`, donc au PREMIER homonyme, sans un mot.
+#
+# LA RÈGLE EST DÉJÀ POSÉE, TESTÉE ET SOUS INTERRUPTEUR AUS, dans mon couloir :
+#   src/modules/notifications/logic.js#empfaengerMaAdresse
+#   interrupteur glocke:erinnerung_homonym_refus (AUS) · fiche docs/schalter/glocke-erinnerung-homonym-refus.md
+#   banc src/__tests__/rappels-1114/p100-m-s3b-homonymes.test.js (16 verts)
+# Sous AUS, ces lignes rendent EXACTEMENT l'adresse d'aujourd'hui (l'octet près : `gleicherName`
+# et `maSuchen` normalisent tous deux par clean+minuscules, et le premier élément d'un `filter`
+# est celui d'un `find` — mesuré par la clause ③ du banc).
+# Sous EIN, un nom qui désigne deux personnes est REFUSÉ (null), et l'appelant le voit.
+#
+# TROIS REMPLACEMENTS, AUCUNE INSERTION. `personDerZelle` est DÉJÀ importé par App.jsx (l. 175) ;
+# seule `empfaengerMaAdresse` s'ajoute, sur la ligne d'import 408 qui lit déjà ce même module.
+# `maByName` reste importé et utilisé ailleurs dans App.jsx : ne pas retirer son import.
+# Après la pose : la clause ⑤ « TÉMOIN » du banc rougit (elle compte les 2 lignes d'aujourd'hui).
+# Elle est à RETOURNER, jamais à supprimer — le banc le dit dans son propre commentaire.
+
+## 1/3
+fichier : src/legacy/App.jsx
+ligne   : 408
+ancienne: import { sicheresZiel } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+nouvelle: import { sicheresZiel, empfaengerMaAdresse } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+
+## 2/3
+fichier : src/legacy/App.jsx
+ligne   : 5977
+ancienne:           tueren={mitArbzgTor({empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel(z),
+nouvelle:           tueren={mitArbzgTor({empfaengerFuer:(n)=>empfaengerMaAdresse(personDerZelle(data.stammdaten,{gemeldet:n})),sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel(z),
+
+## 3/3
+fichier : src/legacy/App.jsx
+ligne   : 6171
+ancienne:             tueren={mitArbzgTor({empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},sende:(n)=>notificationsRepository.sende(n),logEreignis,
+nouvelle:             tueren={mitArbzgTor({empfaengerFuer:(n)=>empfaengerMaAdresse(personDerZelle(data.stammdaten,{gemeldet:n})),sende:(n)=>notificationsRepository.sende(n),logEreignis,
