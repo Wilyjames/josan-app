@@ -94,7 +94,9 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     const { lisible } = rapport(resultate);
     for (const n of NAMEN) expect(lisible).not.toContain(n);
     for (const m of ["15,50", "15.5", "15,5", "13", "14", "12", "1.5", "2.5", "125", "€"]) expect(lisible, m).not.toMatch(new RegExp(`(^|[^\\w-])${m.replace(".", "\\.")}([^\\w]|$)`));
-    expect(lisible).toMatch(/^\| m1 \| /m);
+    expect(lisible).not.toMatch(/^\| m1 \| /m);   // m1 n'a aucun écart : pas de ligne
+    expect(lisible).toMatch(/^\| m2 \| E4-02 · E4-06 · E4-07 · E4-08 · E4-09 · E4-11 \|$/m);
+    expect(lisible).not.toMatch(/^\| m5 \| /m);   // archivée : hors du contrôle
     for (const ligne of lisible.split("\n").filter((l) => /^\| m\d /.test(l))) expect(ligne).toMatch(/^\| m\d \| (E4-\d\d)( · E4-\d\d)* \|$/);
   });
   it("⑤ il finit par les PARAMÈTRES qui diffèrent, chacun avec son écran", () => {
