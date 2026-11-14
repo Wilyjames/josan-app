@@ -29,7 +29,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt, ttSatz } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
@@ -213,7 +213,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {f.adac && <span className={"kf-chip " + (f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso() ? "rot" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}>{tt("🛟 ADAC")}</span>}
         {tuev && (
-          <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
+          <span className={"kf-chip " + tuev.farbe} title={tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
               : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tt(tageZahl(tuev.tage))}` : ""}   {/* REP.5 : 30 */}
@@ -1309,7 +1309,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   ne s'affiche : c'est la demande d'un véhicule en général. */}
               {a.kennzeichen && <span className="kf-chip grau"><LinienIcon name="auto" size={16} className="zeile-ic" /> {a.kennzeichen}</span>}
               <span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
-              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
+              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button><AnfrageZuordnen fp={fp} anfrage={a} akteur={akteur} toast={toast} /></div>   {/* FZ-02 (09-K5) : AUS = rien */}
             <div className="kf-item-g">{a.grund}</div>
           </div>
         ))}
