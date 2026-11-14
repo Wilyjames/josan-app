@@ -148,8 +148,17 @@ pour voir s'il reste une part non traitée.
   - **A21, l'id préfixé** — `src/modules/chat/gruppen.js#neueGruppenNachrichtId`, banc
     `p101-a21-client-id-prefixee.test.js` (12), **interrupteur `chat:teamchat_id_drossel` AUS**, fiche
     `docs/schalter/chat-teamchat-id-drossel.md`.
-· **prochaine étape P101 : la « limite de débit » de la ligne du registre n'est PAS faite.** Elle n'a
-pas été ouverte faute de feu ; à reprendre depuis la ligne 69.
+· **CORRECTION de cette fiche, 14.11 17:5xZ — ma ligne précédente était imprécise.** J'avais écrit
+que la « limite de débit » n'était pas faite et restait à reprendre. Mesuré depuis :
+**elle n'est pas à moi.** `DECISIONS-PROPRIETAIRE.md:116` (M4, 12:12Z, E75) tranche : « Parts 2-3 =
+P2 A21 (serveur A.mig 433740) ; client gruppen.js par RAPPELS ». Et le code le dit déjà à la ligne :
+`src/modules/chat/gruppen.js:48-49` — « LA LIMITE DE DÉBIT N'EST PAS ICI : elle est entière au
+serveur (edge_drossel_zaehlen). Le client ne la devine ni ne la compte. » La fonction serveur existe
+(`supabase/migrations/20261104031000_audit_g6_edge_drossel.sql:41`) ; aucune migration de ce dépôt
+ne la branche sur `team_gruppen_nachrichten` (grep croisé : aucun fichier ne porte les deux mots),
+donc la migration 433740 **reste à poser par A.mig via M4** — jamais par moi.
+· **état P101 : la part CLIENT est COMPLÈTE** (part 1 + l'id préfixé). **Prochaine étape : aucune pour
+moi** ; suivre A.mig pour 433740.
 · rouges : aucun.
 
 **P3 P106** — *« Tâches MA : cartes Rückgabe / Nachweise ; phrase Sakra-Kanal (GF, Admin, Teamleitung écrivent aussi) »* (TRAIN-42.txt:74, C-KOMM)
