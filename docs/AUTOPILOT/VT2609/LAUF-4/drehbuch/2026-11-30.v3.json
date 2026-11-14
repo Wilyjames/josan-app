@@ -9949,7 +9949,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -13280,7 +13279,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
