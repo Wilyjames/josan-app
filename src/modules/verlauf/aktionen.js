@@ -114,7 +114,7 @@ export const AKTION_LABEL = {
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
-  nachweis_erzeugt: "Stundenzettel erzeugt",
+  nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
@@ -611,7 +611,7 @@ export const AKTION_LABEL = {
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
-  kasten_dupliziert: "Kasten dupliziert",
+  kasten_dupliziert: "Kasten dupliziert", kasten_neu_zugeordnet: "Kästen nach Duplikat neu zugeordnet",   // P3 P21 (FAUTE-A2-plan-14, AUS planung:duplikat_neu_zuordnen ; source m2/a2-plan-14-1113 @117606bb42)
   katalog_preis: "Katalogpreis geändert",
   // 01.10.2026 · S6 — LES TROIS GESTES DE L'ERFAHRUNGSGEDÄCHTNIS
   // (`lib/erfahrung/repository.js`). Une leçon ne se supprime pas : elle se
@@ -1059,7 +1059,7 @@ export const AKTION_LABEL = {
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
   steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
-  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag
+  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",
   zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",
