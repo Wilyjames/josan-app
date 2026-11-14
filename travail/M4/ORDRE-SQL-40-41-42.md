@@ -43,9 +43,10 @@ D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier
 | P49 | 433315 | — (déclencheur trg_17) | 532dc2a0eb |
 | A19 / A20 / A21 / A22 / B6 | 433710 / 433720 / 433740 / 433730 / 433655 | chat:archiv_verrou, datei:eigene_mit_rolle, chat:teamchat_id_drossel, ma:homonym_kein_namensrueckfall, ma:schichten_nur_versendet | b0bea03fb7 |
 | A16 / B15 / D11 | 433610 / 433620 / 433780 | planung:nur_schreiben_plan, notation:dispo_ohne_stellungnahme, backfill:nur_leere | ff01f5bfa8 |
+| A16 bis (garde REST des colonnes non jugées de schichten) | 433615 — JUSTE APRÈS 433610 | planung:nur_schreiben_plan (celui de 433610) | f5859cd9a3 (OUI M4 12:38Z, relecture a2-droits attendue) |
 | A11 (lecture seule) | 433690 | lohn:teamleiter_lesen (rejouer à l'allumage) | 239eccccb4 |
 | A12 | — (433700 libérée : mesure seule) | — | 239eccccb4 (banc) |
 | P101 partie 1 | 433745 | chat:alle_entfernen_leitung | 86de7e9d34 |
 Non écrits dans ce lot : A13 433640, E3 433660/670, 433680, E2 433750, H10 433760, 433770, L3 (voir NUMEROS).
 Déclencheurs ajoutés au 42 et comptés par c-eventlog (A21 trg_15 sur team_gruppen_nachrichten, P49 trg_17) : l'acte c-eventlog est écrit par ASM-41-42, relu par A.mig.
-Ordre de pose : 40 → 41 → 42, dans l'ordre des numéros, hors-ordre déclarés seulement là où le tableau le dit.
+Ordre de pose : 40 → 41 → 42, dans l'ordre des numéros (433610 puis 433615 aussitôt), hors-ordre déclarés seulement là où le tableau le dit.
