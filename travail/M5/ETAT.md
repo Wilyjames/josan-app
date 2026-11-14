@@ -16,4 +16,4 @@ Mis à jour : 14.11 08:56Z
 | M1.ba-22 | 41 C7 : MT-08 et MT-05 rendus ; MT-01 codé (banc ba-05 10 rouges → verts), voisins en cours (12:59Z) | EN COURS MT-01 | m5/t41-material-1114@181d657814 + travail local | — |
 | M1.ba-18 | 14:03Z · UK-01, UK-11, UK-06 faits ; UK-12 et UK-13 DEJA EN PROD/au 39 | RENDU | m5/t41-c8-unterkunft-1114@15f62f9ebb | epingle C9 sim5-t6u-cascade-16 ⑨ : 2532 -> 2633, qui la recale ? Suite : UK-08, UK-07, UK-10, UK-05 |
 | M2.s-noms37 | P57 + P18 D5 (part Verwaltung) | RENDU | m5/t41-c9-1114@388b212188 ; m5/t40-p18-verw-1114@6e7170e233 | VW-05 hors couloir ; 2 décisions du C ; recaler t39-rouges ? |
-| M1.a3-sql | T41 : FZ-03, GF-11, UK-09, ST-12 rendus | ATTENTE | m5/t41-sql-1114@b2545316d6 | 4 numéros de migration (M4) |
+| M1.a3-sql | T41 SQL rendus (FZ-03, GF-11, UK-09, ST-12) ; reprise lohnein + app37 : doublons (b) rendus m5/t41-LE-a-1114-r@eee0f1cf42 | ATTENTE | m5/t41-sql-1114@b2545316d6 · m5/t41-LE-a-1114-r@eee0f1cf42 | numéros M4 ; C2a (firmenkosten.js) pour P33 |
