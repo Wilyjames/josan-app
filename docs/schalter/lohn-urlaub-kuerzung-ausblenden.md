@@ -18,3 +18,6 @@ update public.app_config set value = value - 'lohn:urlaub_kuerzung_ausblenden' w
 
 ## Banc
 `src/modules/lohn/__tests__/hotfix-b5/b5-kuerzung-ausblenden.test.js` : AN est rouge sur 4c2d28014c, vert après ; AUS montre la ligne comme en prod.
+
+## Avec `lohn:urlaub_kuerzung_entscheidung` (P1 P36, 14.11.2026)
+Si les deux clés sont AN, la ligne ne disparaît pas : elle devient la PROPOSITION que le Lohnmanager décide (écran B5). Le masque ne cache que la réduction AUTOMATIQUE. Banc : même fichier, cas « ausblenden AN + entscheidung AN ».
