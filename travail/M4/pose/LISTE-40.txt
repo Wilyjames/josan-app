@@ -1,16 +1,18 @@
-# BROUILLON M6 (19:58Z) — à FIGER au gel 40 par M6.CTRL contre le candidat gelé (ordre : ORDRE-SQL-40-41-42.md, train 40)
-# Mesuré sur m4/train40-cand-v2-1114 @5e49d6b5d4 : 14 migrations neuves depuis le gel 39 ; aucune présente en staging ni en prod (lecture 19:56Z).
-20261113432990_e7_w1d1_buero_ueberlappung_server.sql
-20261113433050_e7_k3_meine_dokumente.sql
-20261113433090_d8_e6_zuweisungen_zu.sql
-20261113433100_d8_buero_tag_schicht_zeilen.sql
-20261113433110_d8_arbzg_schicht_zeilen.sql
-20261113433130_t38r16_s2_purge_siegel.sql
-20261113433000_ld7_lohnfreigabe_brutto_recht.sql
-20261113432360_a2_verlauf_austritt_stundenlohn.sql
-20261113433300_lot_l_stunden_eigene_fiche_wie_mitarbeiter.sql
-20261113432940_lauf4_wa_ohne_schluessel.sql
-20261113432950_d5_wa_ohne_umbenennen.sql
-20261113432951_d5_wa_ohne_leer_nichts_schreiben.sql
-20261111429943_abschluss_journal_nur_anfuegen.sql
-20261113432590_m1_unterkunft_probleme_fall.sql
+# FIGÉE par M6.CTRL 2026-11-14T20:57:45Z contre le GEL m4/train40-gel-1114 @6534be05d0 (= e518edeb4f + 2 documents engendrés M6, aucune migration touchée).
+# Mesure par commande : ls-tree supabase/migrations/ gel 40 contre gel 39 fe28c08b14 → 14 ajoutées, 0 retirée ; = brouillon M6 19:58Z ; contenu identique à 5e49d6b5d4 pour les 14.
+# Ordre de pose : celui-ci (ORDRE-SQL-40-41-42.md, train 40). md5 de chaque fichier au gel en fin de ligne.
+# Condition restante pour le verrou staging 40 : fichier E66 de p_aa NOMMÉ (NAVIGATEUR-*.txt + nav37).
+20261113432990_e7_w1d1_buero_ueberlappung_server.sql  a95871584944
+20261113433050_e7_k3_meine_dokumente.sql  d3f9e2711fe7
+20261113433090_d8_e6_zuweisungen_zu.sql  f5db2c7c2791
+20261113433100_d8_buero_tag_schicht_zeilen.sql  1ad72a568764
+20261113433110_d8_arbzg_schicht_zeilen.sql  e15581e5b3af
+20261113433130_t38r16_s2_purge_siegel.sql  cbbaebe6baed
+20261113433000_ld7_lohnfreigabe_brutto_recht.sql  263a9d28c95f
+20261113432360_a2_verlauf_austritt_stundenlohn.sql  cf3f9976afea
+20261113433300_lot_l_stunden_eigene_fiche_wie_mitarbeiter.sql  7c352427f15d
+20261113432940_lauf4_wa_ohne_schluessel.sql  67660d7aba1a
+20261113432950_d5_wa_ohne_umbenennen.sql  bd558c84bd48
+20261113432951_d5_wa_ohne_leer_nichts_schreiben.sql  a3185a6360d5
+20261111429943_abschluss_journal_nur_anfuegen.sql  5cb2f3918606
+20261113432590_m1_unterkunft_probleme_fall.sql  7834f9f36873

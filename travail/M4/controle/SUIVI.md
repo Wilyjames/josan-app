@@ -1132,3 +1132,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - B9 m3/t42d-plan-b-1114 @df6396b9b8 : réserve DIAG corrigée (4f08b7a2f0), banc 16 verts (+4, 0 retiré), E64 0, 0 fichier à jeton → CONFORME ; ASM : cerises -x 7eb0566b17 ff4f1e0f97 4f08b7a2f0 (PAS la fusion df6396b9b8, auteur « Claude »).
 - VW-03 : M4 20:39Z → reste au 41 (règle des trains) ; T42/VW-03.txt ne se pose PAS au 42 ; j'attends la version T41 (m5/t41-vw03-04-1114).
 - M5 9xn8 : 17 items T41 livrés absents du candidat 41 + PN-07 (tête entière m5/t41-c3b-1114) → file d'ASM-41-42 à confronter.
+
+## 2026-11-14T20:57:45Z — passe 20:56Z (M6.CTRL)
+- GEL 40 posé par M6 : m4/train40-gel-1114 @6534be05d0 = e518edeb4f + echtzeitKarte + WORTLAUT régénérés (E64 0, auteur M6). LISTE-40 FIGÉE (14 migrations, 0 retirée, md5 par fichier). Restent pour le verrou staging : fichier E66 nommé ; kontrollen DIAG (rouge ① déclaré).
+- A23 m3/t42e-lnp3-1114 @502f0cb22e : 3 bancs NEUFS, base 42, E64 0, 0 assertion retirée, 3 it.fails DÉCLARÉS (vrais défauts garde waechter_uhr 120510 → A.mig) → CONFORME ; à l'ASM avec A24 (même branche).
+- M5 : ST-05 CLOS (doublon P35, 989c5be6ef) ; GF-25 au 42 = f82de27a28 ; VW-03/04 au 41 sur m5/t41-vw03-04-1114.
