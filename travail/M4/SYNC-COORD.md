@@ -314,3 +314,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - PROD 39 FAITE (migrations 17:48–17:49Z, front 17:49:39Z index-B38gCppZ.js, err24 0). Verrou rendu à CTRL.
 - Allumages 38 + résidu mn8 → M6 après REPRIS CTRL (feu écrit donné).
 - F8 : (A)+(B) sous planung:kaskade_foto_h3. NAVIGATEUR-40 ouvert (P31).
+
+## 17:57Z · M4
+- Prod 39 faite (17:49Z), err24 0,6 h = 0. Allumages 38 → M6 après REPRIS CTRL.
+- Modèles : répartition M6 + SOCLE-RESEAU en 5.5. Porteurs JAMAIS FAITS : 6 fenêtres M3, OUI. M5 : NAMEN.lnb OK ; drehbuch = DIAG au gel 41 ; r-paie-39 reste chez M5.
+- Passation : protocole GEL/FINAL + ligne PROPRE à M6.ctrl. Aucun REPRIS encore.

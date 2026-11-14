@@ -46,8 +46,8 @@ Branche git `coord/bus-1111`. Clone-la à part :
 
 ## Modèles (ordre du propriétaire du 14.11, après 17:38Z)
 Au create_session, donne le modèle explicitement (paramètre model) ; ne laisse jamais le défaut.
-- Opus 5.5 : toi (M6), CTRL, ASM-40, ASM-41-42, A.mig, a2-droits, SOCLE-RESEAU, PERF (gels, SQL, droits, relectures, prod).
-- Opus 5 : nav37, A11Y-TUTO, HORS-LIGNE, VERLAUF, DATENCENTER, DIAG, RAPPELS, et les fenêtres neuves sans SQL ni droits.
+- Opus 5.5 : toi (M6), CTRL, ASM-40, ASM-41-42, A.mig, a2-droits, DIAG, SOCLE-RESEAU, PERF (gels, SQL, droits, relectures, prod, kontrollen).
+- Opus 5 : nav37, A11Y-TUTO, HORS-LIGNE, VERLAUF, DATENCENTER, RAPPELS, et les fenêtres neuves sans SQL ni droits.
 Vérifie le modèle de chaque fenêtre (get_session : session_context.model). Une fenêtre lancée avec le mauvais modèle est ARCHIVÉE et RECRÉÉE avec le bon, puis elle reprend depuis sa reprise. Si le propriétaire te dit « tout en Opus 5.5 », c'est sa phrase qui vaut.
 
 ## Avant la première fenêtre
