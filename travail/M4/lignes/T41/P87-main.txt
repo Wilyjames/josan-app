@@ -1,0 +1,40 @@
+# LIGNES A REMPLACER — item P3 P87, L'ALLUMAGE DU POSEUR · train 41
+# fenetre A11Y-TUTO · decision M4 15:41Z : UN import a effet de bord dans src/main.jsx,
+# comme src/lib/maResponsiv.js. Pas de commit direct : main.jsx a deja un autre
+# ecrivain au 41 (H4, PERF, 4048a04a05), donc fichier de lignes, l'ASM pose.
+# BASE : tete COURANTE du candidat 41, m4/train41-cand-v2-1114 @64bed1b133f03e83ffe5b30bcd6cedfd7ab49512 (pas le gel).
+# REMPLACEMENT PUR, aucune insertion. 1 ligne. main.jsx garde 239 lignes.
+#
+# OU, ET POURQUOI LA : la ligne 59 est celle des imports a effet de bord de l'app MA
+# (maResponsiv, maPlanV22, maPlanV22Karte, komm12MaPremium). Le mien se pose a la fin
+# de la suite d'imports mais AVANT le commentaire de fin de ligne — jamais apres un
+# /* ... */, sinon il serait commente (la lecon de styles.js l.7 au meme item).
+#
+# CE QUE L'IMPORT FAIT, ET CE QU'IL NE FAIT PAS : src/styles/responsiveGesamtStart.js
+# lit la cle "ui:responsive_gesamt" et, SI elle est allumee, pose l'attribut data-r311
+# sur <html>. Sous AUS — c'est-a-dire aujourd'hui — il ne pose RIEN : la feuille
+# R3.1.1 reste inerte et le rendu ne bouge pas d'un pixel. Fiche :
+# docs/schalter/ui-responsive-gesamt.md.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+src/main.jsx | 59
+--- ancienne (telle quelle dans @64bed1b133f03e83ffe5b30bcd6cedfd7ab49512) :
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
+--- nouvelle :
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
+--- fin
+#
+# ESSAYE EN LOCAL, sur la tete courante du candidat 41, ligne appliquee :
+#   - eslint src/main.jsx : EXIT 0
+#   - les 36 bancs qui nomment main.jsx : 548 verts, et les 2 rouges sont EXACTEMENT
+#     ceux du candidat NU (design.klassen-existieren « une classe jamais definie » et
+#     urgence-1410 « HALTEGRUENDE sans sitzung »). Mesure faite deux fois, candidat nu
+#     puis candidat + ma ligne : la liste des rouges est identique au caractere pres.
+#     Ma ligne n'ajoute aucun rouge ; les 7 verts de plus sont mon banc du poseur.
+#   - src/__tests__/p87-poseur-r311.test.js : 7 verts (AUS = aucun attribut, EIN = pose
+#     une seule fois, l'import a effet de bord, la carte arrivee APRES le demarrage,
+#     AUS reste AUS, et les rendez-vous sont bornes).
+#
+# Le poseur et la fiche sont sur m4/t41-a11y-p87-schalter-1114. Tant que cette ligne
+# n'est pas posee, rien ne pose l'attribut : la feuille dort. C'est l'etat voulu
+# jusqu'a l'allumage de la cle, geste separe avec verrou, apres le train 43.
