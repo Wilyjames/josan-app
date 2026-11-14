@@ -1390,6 +1390,16 @@
    "fiche": "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
    "migration": null,
    "item": "P1 P36 (T41)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:einstellungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-einstellungen.md",
+   "migration": "SQL P49 chez A.mig (numéro à venir) : droit lohn.einstellungen_pflegen + garde state:lohneinstellungen",
+   "item": "P1 P49 (T42)"
   }
  ]
 }
