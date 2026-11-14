@@ -1,8 +1,26 @@
-# GF-25 — M2.s-maplan37, 14.11 11:42Z — déposé AVANT le gel : les numéros sont ceux de la prod @86cba9abef, à renuméroter sur la tête du gel.
-# Clé AUS : antraege:gespraech_teamleiter (AUS = la prod d'aujourd'hui, rien ne bouge).
-# Décision M5 …ntxd : Urlaub, Gespräch et Sonstiges → GF ou Admin ; le Teamleiter ne décide aucun Antrag.
-# UNE SEULE LIGNE d'App.jsx est touchée, par remplacement (jamais d'insertion) : la dernière ligne de la table ANTRAG_ZIELE.
-src/legacy/App.jsx · 19751 · `        sonstige:["dispo:teamleiter"]};` · `        sonstige:["dispo:teamleiter"]}; if(gespraechTeamleiterAus()===false){ANTRAG_ZIELE.sonstige=antragGlockenZiele("sonstige");ANTRAG_ZIELE.gespraech=antragGlockenZiele("gespraech");}   /* GF-25 (AUS antraege:gespraech_teamleiter) : sous EIN la table lit la source unique antraege/logic.js (D5) ; sous AUS, le routage d'aujourd'hui */`
-# DEUX RÉSERVES, à lever au moment d'écrire :
-#  (a) les deux noms `gespraechTeamleiterAus` et `antragGlockenZiele` n'existent pas encore : je les pose dans src/modules/antraege/logic.js (ma zone) et je les importe ; la ligne ci-dessus ne vaut qu'une fois ces deux exports en place.
-#  (b) le numéro 19751 est celui de la prod ; à relever sur la tête du gel avant la pose (le contexte est la table ANTRAG_ZIELE ouverte l.19742).
+# GF-25 (train 42) — LIGNE App.jsx : FINALEMENT AUCUNE. Ne rien poser.
+# M2.s-maplan37, 14.11.2026 12:1xZ. Remplace le dépôt du 13.11 (qui proposait de
+# retirer "dispo:teamleiter" de ANTRAG_ZIELE.sonstige).
+
+MOTIF DU RETRAIT — relu sur la tête du gel origin/m4/train39-gel-1114 @cad00277cf :
+  src/legacy/App.jsx:19742-19751  ANTRAG_ZIELE
+  src/legacy/App.jsx:19755        for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),
+                                  ...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))
+ANTRAG_ZIELE n'est pas une table de DÉCIDEURS : c'est la liste des CLOCHES, prise
+en UNION avec antragGlockenEmpfaenger, sous la règle écrite à la ligne 19755
+(P005-02, 11.11.2026) : « aucun destinataire d'avant n'est retiré ».
+GF-25 dit qui DÉCIDE, pas qui est prévenu. Retirer "dispo:teamleiter" retirerait
+une cloche à quelqu'un, sans interrupteur, contre cette règle et contre la règle
+de la maison « aucun droit retiré sans interrupteur AUS ».
+
+CE QUI SE PASSE QUAND MÊME SOUS EIN, SANS TOUCHER App.jsx :
+antragGlockenEmpfaenger (antraege/logic.js:379) lit antragEntscheider → kannBearbeiten
+→ entscheidRecht : sous EIN le Teamleiter sort de la part « décideur » pour gespraech
+et sonstige. Il garde la cloche de sonstige par ANTRAG_ZIELE — il est prévenu,
+il ne décide plus. C'est exactement ce que demande la maquette.
+
+RÉSUMÉ : GF-25 est ENTIER dans ma branche m5/t41-c1b-1114 @efebe0113b
+(src/modules/antraege/logic.js, bloc en fin de fichier + 2 lignes remplacées à
+numéro constant, banc, fiche docs/schalter/antraege-gespraech-teamleiter.md).
+Aucune assembleuse n'a de ligne à poser pour GF-25. App.jsx, styles.js, roles.js
+et backup.js ne sont pas touchés.
