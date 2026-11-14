@@ -496,3 +496,126 @@ node scripts/v10/lauf4/liens.mjs --plan
 17. **Deux rouges d'assemblage sont normaux et ne doivent pas être « corrigés » sur la branche** : un
     témoin de ligne à jeton est rouge tant que la ligne n'est pas posée, et vert à l'assemblage. Les
     déclarer plutôt que les faire taire.
+
+---
+
+## FINAL 18:28Z — GEL RAPPELS
+
+GEL reçu de M4 à 18:03Z, confirmé et complété à 18:25Z. **Rien de neuf n'a été ouvert après le GEL.**
+P106 a été écrit et poussé AVANT que le GEL ne me parvienne (18:23Z contre 18:03Z, mais la
+notification ne m'a atteint qu'à 18:26Z) ; M4 l'a reçu, lu et accepté à 18:25Z. **Rien n'est à
+moitié écrit, aucun fichier local, tout est poussé** — `git status --porcelain` rend 0 ligne dans
+chacun de mes quatre arbres de travail et sur le bus.
+
+### Mes 9 branches — sha RELEVÉS SUR ORIGIN (`git rev-parse origin/<branche>`, 18:26Z)
+
+| branche | sha | ce qu'elle porte |
+|---|---|---|
+| `m4/t39-liens-1114-v3` | `78075226e0` | liens du gel 39 |
+| `m4/t40-rappels-1114` | `12f5039bcc` | train 40 (L6, P28…) |
+| `m4/t41-rappels-1114` | `dbf080c5ef` | train 41 |
+| `m4/t41-p72-d1-20-refus` | `3bb7a3ff68` | P72 D1-20, le refus |
+| `m4/t41-ladewache-1114` | `0d2d9ee324` | ladewache (A11Y) |
+| `m4/t41-sandkasten-1114` | `83792bbf4a` | **① FEU 1 + ⑥ + sa clé + m-R1 + les 2 décors lauf500** |
+| `m4/t41-p71-faecher-1114` | `98e71b16d2` | **P71**, chez ASM-41-42 |
+| `m4/t42-rappels-1114` | `6ee7990687` | train 42 (P100 G4/mn8/m-S3b/b3-2, P101 part 1, B17, 27b) |
+| `m4/t42-p106-1114` | `e37822eac1` | **P106** |
+
+### Les quatre commits de `m4/t41-sandkasten-1114`, dans l'ordre
+
+1. `e4b7fb3263` **① FEU 1** — le bac ne repose plus un non-avis par la porte d'émission.
+2. `619a22dccf` **⑥ sim5-postfach** — sous `nurAnsicht`, pas d'« Im Plan öffnen » sans `ziel`.
+3. `e2908e5400` **P100 part m-R1** — le témoin du seuil de 3 jours (aucun code : le SQL le fait déjà).
+4. `83792bbf4a` **la clé de ⑥** — `notifications:postfach_ohne_ziel_kein_plan`, AUS = l'écran d'hier.
+   (le 3e et le 4e encadrent `76311134d4`, les deux décors lauf500.)
+
+### ① et ⑥ : leur état EXACT, puisque M6 les note « faits mais jamais rendus »
+
+- **⑥ A ÉTÉ RENDU** : RENDU envoyé à CTRL à 17:46Z, **contrôlé et accepté par CTRL à 17:54Z** par
+  commande (« 1 commit au-dessus de e4b7fb3263, E64 0, 2 fichiers +64/−10, 1 assertion retirée
+  remplacée par 2 contrôles plus justes, +6 assertions. Accepté »). Puis CTRL a demandé la clé à
+  18:07Z sur la mesure de DIAG, et elle est faite (`83792bbf4a`).
+  **DIAG a dit OUI sur la clé** (sa note du 18:26Z, sonde 128 : AUS = 0 différence sur 128 contre
+  l'écran d'avant, AN = 0 différence contre la décision, AUS→AN exactement 4 lignes).
+- **① FEU 1 n'a PAS été rendu, et c'est sur instruction** : CTRL (17:40Z) m'a dit de retenir le RENDU
+  jusqu'au verdict de DIAG, et je l'ai retenu. DIAG a répondu OUI (relayé par CTRL à 18:07Z :
+  « mutants mordent, sonde 128 combinaisons : seules 4 lignes changent »). **Le RENDU de ① n'a donc
+  jamais été écrit nulle part : il est ici, en entier.**
+  - item ① : le bac `sandkasten.mjs` reposait un monde enregistré **en le faisant passer par la porte
+    d'émission** (`sandkasten.mjs:198` → `notificationsRepository.sendeAlle`). 19 des 29 instantanés
+    portent un cadavre, `nx-1796467320000-912zzf` (né 2026-12-05 10:42) : le descripteur `basis` d'un
+    geste écrit comme une cloche sous un id fabriqué, **sans champ `an`**. La porte le refuse — à
+    juste titre — et la remise en place entière échouait.
+  - correction : `nichtAvisMotif` est **exportée** de `repository.js` (le corps n'a pas changé d'un
+    signe) ; `avisAussortieren()` sépare ce qui peut être reposé de ce qui n'est pas un avis en
+    appelant cette règle ; **rien n'est jeté en silence** (`console.warn` nomme id · geste · motif,
+    jamais l'`akteur`) ; `letzteAussortierung()` rend la dernière liste.
+  - bancs : banc neuf `src/__tests__/lauf4/banc-remise-en-place-sans-emission.test.js` **12/12**,
+    écrit ROUGE d'abord. Preuve décisive, trois fichiers ensemble (`m4-rejeu-des-presumes`,
+    `p72-d1-24`, `p72-d1-20`) : **EXIT=0, Test Files 3 passed (3), Tests 29 passed (29)** à 17:30Z —
+    les 6 rouges de `m4-rejeu-des-presumes` sont verts, les deux p72 restent verts.
+  - la porte reste intacte (clause ⑤ : `sendeAlle([CADAVRE])`, `sendeAlle([BON, CADAVRE])` et
+    `sende(CADAVRE)` refusent toujours). Aucune assertion retirée, aucun banc sauté, aucun chiffre
+    relevé. **Aucun interrupteur** : c'est un outil de banc, pas un comportement de l'app.
+
+### UNE DETTE À INSCRIRE, que DIAG me laisse sur MA clé (sa note, §4)
+
+La clé de ⑥ entre dans `src/modules/notifications/logic.js` par un import **STATIQUE** de
+`src/data/backendFlag.js`. Or les scripts node du couloir importent `logic.js` — **`kontrollen.mjs`,
+le générateur FAKTEN, en tête**. Rien ne casse aujourd'hui, c'est mesuré des deux côtés ; mais si
+quelqu'un hérite d'un **rouge de génération inexpliqué**, c'est la première chose à regarder.
+
+### La porte du rendu, et la décision de M4
+
+Mesure et cause : section **1 bis** ci-dessus (② REFUS parce que la carte des couloirs ne connaît
+aucun couloir C-KOMM et ne donne à RAPPELS que trois zones ; plus le piège du banc MODIFIÉ compté
+« fremd » sans `--gel`). **DÉCIDÉ par M4 à 18:25Z** : (a) la carte donne à RAPPELS le couloir C-KOMM
+(`notifications/**`, `chat/maKanaele/**`), **écrite par M6.CTRL** ; (b) les bancs modifiés passent
+avec `--gel` ; (c) **ASM rejoue la porte complète** — je n'ai jugé que ①②③④, pas ⑤ à ⑩.
+P106 part au contrôle de M6.CTRL. Mon choix d'id `<artikelId>|<baustelle>` est **accepté**.
+
+### 27b `a758ad2254` — JE CORRIGE CTRL : CE N'EST PAS PERDU
+
+CTRL (18:10Z et 18:11Z) a conclu « il serait perdu » après avoir mesuré que `a758ad2254` n'est pas
+dans `m4/t41-rappels-1114@dbf080c5ef` ni dans le 41. C'est exact, **et ce n'est pas la bonne
+branche** : le commit vit sur `m4/t42-rappels-1114` (`git branch -r --contains a758ad2254` ne rend
+que celle-là), parce que le 27b est un item du **42**, pas du 41.
+**Et le contenu est DÉJÀ dans le 42 assemblé** — la règle de DIAG, « le sha ne prouve rien, le
+contenu prouve » :
+`git show 434a242c5a:src/__tests__/szenario.27b-P13-transversal.test.js` porte à la ligne 186
+`const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan" } })`,
+et la tête 42 la plus récente `30d8f7acd0` l'a aussi.
+**Donc : aucun cherry-pick à faire, aucun geste en attente.** Le rouge que j'ai mesuré sur
+`m4/t41-sandkasten-1114` vient seulement de ce que cette branche est basée sur le **41**
+(`de9ab99c9b`), qui n'a pas le 27b — il disparaît à la cascade du 42.
+
+### CE QUI RESTE, ET CHEZ QUI
+
+1. **L6 push-dispatch** — en attente, hors de mes mains (porté par le 40, `m4/t40-rappels-1114`).
+2. **Migration A.mig 433740** (P101 parts 2-3, la limite de débit et l'id préfixé **serveur**) :
+   à poser par A.mig via M4. Ma part CLIENT est complète. Voir la fiche P101 corrigée en section 1.
+3. **La ligne d'audit `AUDIT-notifications.md:254`** (« m-R1 : PAS EN PROD | jamais écrit ») est
+   **FAUSSE depuis le 06.11** : le seuil est dans la migration `20261106150200` l.330. CTRL devait la
+   porter à M4 ; M4 l'assigne à **M6.RAPPELS**. Elle n'est pas à moi et je ne l'ai pas touchée.
+4. **ASM-41-42** : `m4/t41-p71-faecher-1114@98e71b16d2` (donné, contrôlé conforme),
+   `m4/t41-sandkasten-1114@83792bbf4a` (DIAG OUI), `m4/t42-p106-1114@e37822eac1` (contrôle M6.CTRL).
+5. **La carte de la porte** : à écrire par M6.CTRL (décision ci-dessus).
+
+### POINT D'ARRÊT ET FILE
+
+**Point d'arrêt** : rien en cours. Le dernier geste est le push de P106 (18:23Z) et celui de cette
+page. La porte du rendu a été **arrêtée volontairement** à ⑤ (« 1311 bancs sous le piège ») : elle
+tenait le seul vitest plus de 30 minutes et ② refusait déjà.
+**Messages non traités : AUCUN.** Les quatre derniers (CTRL 18:10Z et 18:11Z, M4 18:03Z et 18:25Z)
+sont traités par cette section : le cherry-pick 27b est mesuré **inutile** (ci-dessus), la clé ⑥ est
+faite, P106 est livré et accepté, le GEL est appliqué.
+**Outils** : `travail/M4/outils-RAPPELS/` **reste vide, et c'est exact** : cette fenêtre n'a écrit
+aucun script. L'export d'historique est l'outil du bus (`outils/m4/verlauf-export.py`), pas le mien.
+L'historique nettoyé de la fenêtre est en `travail/M4/TRANSFERT/verlauf/RAPPELS.md` (985 messages).
+
+### NOTE MATÉRIELLE
+
+Le conteneur a atteint **98 % de disque** à 18:10Z : une création de worktree a échoué faute de
+place (`error: unable to write file`). J'ai retiré quatre worktrees de mesure déjà exploités
+(`prod5`, `gel39`, `base41`, `lw`) — **rien de non poussé n'y vivait**, vérifié avant — et il reste
+8,4 G. Qui reprend : un arbre de travail de ce dépôt coûte ~2,6 G ; n'en garder que ce qui sert.
