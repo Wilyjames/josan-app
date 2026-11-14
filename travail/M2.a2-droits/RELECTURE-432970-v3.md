@@ -1,0 +1,9 @@
+# Quatre yeux · 20261113432970 v3 (E7 K26.7d/c, notation:dispo_zusammenfassung) — m4/t41-sql-v2-1114 @68404700f8 — M2.a2-droits, 14.11
+## Verdict : ACCEPTÉ
+- **Sans DELETE** : e7_432970_zusatz garde l'historique (id, gesetzt_am, aufgehoben_am, aufgehoben_von) ; index unique PARTIEL sur les chemins ouverts (aufgehoben_am is null) ; AUS MARQUE les lignes (aufgehoben_am = now(), auth.uid()) et journalise (log_event 'e7.notation_dispo.aufgehoben', nombre de chemins) ; aucune ligne supprimée.
+- **AN** : ajoute à la 1re règle « ohne » sans « recht » de state:notation.dispo les 10 chemins (8 de bewertungEreignisse + stellungnahmen.*.text + schuldfrage.*.begruendung), SEULEMENT s'ils manquent, et n'inscrit que ceux-là ; AN deux fois = rien ne bouge (index partiel + test d'existence).
+- **AUS** : retire exactement les chemins inscrits ET ouverts ; un chemin présent avant la bascule n'étant pas inscrit, il reste. La pose sous AUS ne change rien (banc : specPose = spec0).
+- Retrait de vue sous interrupteur (clé absente = AUS) : règle du propriétaire respectée. Déclencheur AFTER insert/update sur app_config (key = read_from), sans effet si la valeur de la clé ne change pas. Table classée « system », RLS + REVOKE public/anon/authenticated ; les deux fonctions fermées (anon → 42501, banc).
+- Lecteurs entiers (master, chefin, teamleiter, einsatzleiter, lohn, qm) et projection du Mitarbeiter inchangés (banc).
+- Commande : `PIEGE_LOG=… lanceur-sur.sh node vitest run e7-1113/k26-notation-dispo + lecteurs (notation:dispo_zusammenfassung, e7_432970, state:notation)` → **23 fichiers : 22 verts, 381/382** (+1 expected fail), tentatives sortantes : 0.
+- Le seul rouge, rechte/zurueck-auf-27-10-entscheide ③ (« state:lohnfreigabe » en trop), n'est PAS de 432970 : c'est 433000 (P04, présente sur t41-sql) ; réglé par l'épingle m4/t40-ld-P04-1114 @07f078f1b2 à l'assemblage.
