@@ -1,0 +1,42 @@
+# T41 · VW-18 (PLAN-4 n°15) · MaStunden « Urlaubsanspruch <année> » · M1.a2-ma
+# Fichier : src/legacy/App.jsx — REMPLACEMENTS seuls, aucune insertion : 22520 lignes tenues.
+# Numérotées sur le candidat 41 m4/train41-cand-v2-1114 @a3d3320c5f.
+# Sous read_from["urlaub:jahreswechsel_18h"] (P1 P37, AUS) : AUS = la lecture d'aujourd'hui, mot pour mot.
+# L'aide urlaubMaKonto (src/modules/verwaltung/urlaubMaAnzeige.js) et son banc vw18-ma-titel-jahr sont sur
+# m5/t41-vw18-1114 @6741ea44c8, avec la part maDesign2/stunden/Stunden.jsx. Les poser ENSEMBLE : sans l'aide, l'import de la l.83 casse le build.
+# Après la pose, urlaubKontoAnzeige n'est plus appelé dans App.jsx ; il reste dans l'import de la l.83 (je ne retire pas un nom d'une ligne d'import).
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 83
+ANCIENNE: import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
+NOUVELLE: import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21329
+ANCIENNE:         const anzJ=urlaubKontoAnzeige(kontoRoh,now);
+NOUVELLE:         const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21330
+ANCIENNE:         const konto=anzJ.konto;
+NOUVELLE:         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21331
+ANCIENNE:         const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
+NOUVELLE:         const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21333
+ANCIENNE:         const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
+NOUVELLE:         // VW-18 : `yr` vient de urlaubMaKonto (l.21331) — AUS : « uebernommen ? année courante : année écrite », comme avant.
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21338
+ANCIENNE:         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
+NOUVELLE:         // VW-18 : `belegtU` est calculé l.21330, avant l'affichage du compte
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21339
+ANCIENNE:           schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus
+NOUVELLE:         //   (même appel, même autorité que le Nachweis : n°235, R3.2, audit 10.11 Urlaub B1).
