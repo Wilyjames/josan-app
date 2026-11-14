@@ -33,7 +33,7 @@ export const STANDARD_NACH_W4 = Object.freeze({
   "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
   // 14.11.2026 · A8 (F94 / L-REFUS-10 H3, DECISIONS-1111 n° 30) : la Geschäftsführung entre dans le standard de « Führerscheine pflegen »
   //  (la ligne role_permissions est à 20261111308000) ; nom du fichier = celui que pose A.mig pour 433210.
-  "sonder.fuehrerschein_pflegen": { neu: ["chefin"], migration: "20261114433210_a8_gf_fuehrerschein_standard.sql" },
+  "sonder.fuehrerschein_pflegen": { neu: ["chefin"], migration: "20261113433210_f94_gf_fuehrerschein_standard.sql" },
 });
 // L'ordre du Standard dans la W4 : master puis l'ordre des profils (roles.js DROLE_ORDER) — un profil `weg` y reprend sa place.
 const W4_ORDNUNG = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
