@@ -21,3 +21,10 @@
 .shell .content .dz-leiste[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .shell .content .dz-leiste[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .shell .content .dz-leiste[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+/* HOTFIX 14.11 (remarque nav37b, OUI M4 …lm8b) — au téléphone (refonte/szene.js : ≤ 640 px ou doigt) la bande à
+   plusieurs modules défile D'UN BLOC sur .zentrale elle-même (titre + pastilles), et son fondu propre a été retiré
+   (pastille dorée délavée). Elle se coupait donc net au bord : « Notation & Stellungna… ». La section porte maintenant
+   ueberlauf (ZentraleBand.jsx) : un fondu court du seul côté qui continue ; la pastille active reste ramenée au centre. */
+.shell .content .zentrale[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.shell .content .zentrale[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.shell .content .zentrale[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
