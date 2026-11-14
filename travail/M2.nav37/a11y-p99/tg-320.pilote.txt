@@ -1,0 +1,26 @@
+// PILOTE nav37 (non commité) : en-tête d'un groupe de chat et puce de groupe à 320 px, CSS réel de l'app.
+import { describe, it, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import { css } from "../../styles.js";
+const NAMEN = { kurz: "Team A", lang: "Unterweisung Arbeitssicherheit Baustelle Karlsruhe Hauptbahnhof Gleis 4 bis 9 Nachtschicht" };
+const seite = (name, typ, n) => `<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
+<section class="tg-band"><div class="tg-chips" role="list"><button type="button" role="listitem" class="tg-chip" id="chip"><span class="tg-bild tg-bild-${typ}" style="width:36px;height:36px">AB</span><span class="tg-chip-t"><b>${name}</b><span class="tg-chip-u">${typ} · ${n} Mitglieder</span></span></button></div></section>
+<div class="modal-bg"><div class="modal tg-fenster" role="dialog" id="fenster"><div class="modal-h"><b class="tg-fenster-t"><span class="tg-kopf" id="kopf"><span class="tg-bild tg-bild-${typ}" style="width:32px;height:32px">AB</span><span class="tg-kopf-t"><span id="kname">${name}</span><span class="tg-chip-u" id="ku">${typ} · ${n} Mitglieder</span></span></span></b><button type="button" class="m-x">×</button></div></div></div></body></html>`;
+let browser; const out = [];
+beforeAll(async () => { const { chromium } = await import("playwright"); browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }, 120000);
+afterAll(async () => { if (browser) await browser.close(); fs.writeFileSync(process.env.TG_OUT, JSON.stringify(out, null, 1)); });
+describe("tg 320", () => { it("mesure", async () => {
+  for (const [nn, name] of Object.entries(NAMEN)) for (const [typ, n] of [["allgemein", 3], ["unterweisung", 1234]]) for (const w of [320, 360]) for (const th of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 640 }, colorScheme: th });
+    await page.setContent(seite(name, typ, n));
+    const m = await page.evaluate(() => {
+      const R = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height), sw: e.scrollWidth, cw: e.clientWidth }; };
+      const zeilen = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size; };
+      const geteilt = (e) => { const t = e.textContent.split(/\s+/).filter(Boolean); const res = []; const tn = []; const wk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let nd; while ((nd = wk.nextNode())) tn.push(nd); for (const nd2 of tn) { const s = nd2.textContent; const re = /\S+/g; let mm; while ((mm = re.exec(s))) { const r = document.createRange(); r.setStart(nd2, mm.index); r.setEnd(nd2, mm.index + mm[0].length); const tops = new Set([...r.getClientRects()].map((q) => Math.round(q.top))); if (tops.size > 1) res.push(mm[0]); } } return res; };
+      const k = document.getElementById("kopf"), ku = document.getElementById("ku"), kn = document.getElementById("kname"), f = document.getElementById("fenster"), chip = document.getElementById("chip");
+      const cu = chip.querySelector(".tg-chip-u"), cb = chip.querySelector("b"), bild = k.querySelector(".tg-bild");
+      return { vw: innerWidth, fenster: R(f), kopf: R(k), kopfBild: R(bild), kname: { ...R(kn), zeilen: zeilen(kn), geteilt: geteilt(kn) }, kUntertitel: { ...R(ku), zeilen: zeilen(ku), geteilt: geteilt(ku), hyphens: getComputedStyle(ku).hyphens }, chip: R(chip), chipBild: R(chip.querySelector(".tg-bild")), chipName: { zeilen: zeilen(cb), geteilt: geteilt(cb) }, chipUnter: { zeilen: zeilen(cu), geteilt: geteilt(cu), w: Math.round(cu.getBoundingClientRect().width) }, seiteScroll: document.documentElement.scrollWidth };
+    });
+    out.push({ fall: `${nn}-${typ}-${n}-${w}-${th}`, ...m }); await page.close();
+  }
+}, 120000); });

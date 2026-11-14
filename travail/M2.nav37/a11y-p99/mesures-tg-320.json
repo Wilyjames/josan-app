@@ -1,0 +1,1130 @@
+[
+ {
+  "fall": "kurz-allgemein-3-320-light",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 84,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 38,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 127,
+   "h": 21,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 127,
+   "h": 15,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 189,
+   "h": 54,
+   "sw": 187,
+   "cw": 187
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 117
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "kurz-allgemein-3-320-dark",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 84,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 38,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 127,
+   "h": 21,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 127,
+   "h": 15,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 189,
+   "h": 54,
+   "sw": 187,
+   "cw": 187
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 117
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "kurz-allgemein-3-360-light",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 84,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 38,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 127,
+   "h": 21,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 127,
+   "h": 15,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 189,
+   "h": 54,
+   "sw": 187,
+   "cw": 187
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 117
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "kurz-allgemein-3-360-dark",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 84,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 38,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 127,
+   "h": 21,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 127,
+   "h": 15,
+   "sw": 127,
+   "cw": 127,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 189,
+   "h": 54,
+   "sw": 187,
+   "cw": 187
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 117
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "kurz-unterweisung-1234-320-light",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 93,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 53,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 21,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 30,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 2,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 224,
+   "h": 54,
+   "sw": 222,
+   "cw": 222
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 152
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "kurz-unterweisung-1234-320-dark",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 93,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 53,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 21,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 30,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 2,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 224,
+   "h": 54,
+   "sw": 222,
+   "cw": 222
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 152
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "kurz-unterweisung-1234-360-light",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 84,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 38,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 166,
+   "h": 21,
+   "sw": 166,
+   "cw": 166,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 166,
+   "h": 15,
+   "sw": 166,
+   "cw": 166,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 224,
+   "h": 54,
+   "sw": 222,
+   "cw": 222
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 152
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "kurz-unterweisung-1234-360-dark",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 84,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 38,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 166,
+   "h": 21,
+   "sw": 166,
+   "cw": 166,
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 166,
+   "h": 15,
+   "sw": 166,
+   "cw": 166,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 224,
+   "h": 54,
+   "sw": 222,
+   "cw": 222
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 1,
+   "geteilt": []
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 152
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "lang-allgemein-3-320-light",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 163,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 123,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 106,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 5,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Baustelle"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 15,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 256,
+   "h": 86,
+   "sw": 254,
+   "cw": 254
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Hauptbahnhof"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 184
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "lang-allgemein-3-320-dark",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 163,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 123,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 106,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 5,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Baustelle"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 15,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 256,
+   "h": 86,
+   "sw": 254,
+   "cw": 254
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Hauptbahnhof"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 184
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "lang-allgemein-3-360-light",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 142,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 102,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 202,
+   "h": 85,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 4,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Karlsruhe"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 202,
+   "h": 15,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 288,
+   "h": 86,
+   "sw": 286,
+   "cw": 286
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Baustelle"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 216
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "lang-allgemein-3-360-dark",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 142,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 102,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 202,
+   "h": 85,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 4,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Karlsruhe"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 202,
+   "h": 15,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 288,
+   "h": 86,
+   "sw": 286,
+   "cw": 286
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Baustelle"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 216
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "lang-unterweisung-1234-320-light",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 178,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 138,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 106,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 5,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Baustelle"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 30,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 2,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 256,
+   "h": 86,
+   "sw": 254,
+   "cw": 254
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Hauptbahnhof"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 184
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "lang-unterweisung-1234-320-dark",
+  "vw": 320,
+  "fenster": {
+   "x": 8,
+   "w": 304,
+   "h": 178,
+   "sw": 304,
+   "cw": 304
+  },
+  "kopf": {
+   "x": 30,
+   "w": 204,
+   "h": 138,
+   "sw": 204,
+   "cw": 204
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 162,
+   "h": 106,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 5,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Baustelle"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 162,
+   "h": 30,
+   "sw": 162,
+   "cw": 162,
+   "zeilen": 2,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 256,
+   "h": 86,
+   "sw": 254,
+   "cw": 254
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Hauptbahnhof"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 184
+  },
+  "seiteScroll": 320
+ },
+ {
+  "fall": "lang-unterweisung-1234-360-light",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 142,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 102,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 202,
+   "h": 85,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 4,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Karlsruhe"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 202,
+   "h": 15,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 288,
+   "h": 86,
+   "sw": 286,
+   "cw": 286
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Baustelle"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 216
+  },
+  "seiteScroll": 360
+ },
+ {
+  "fall": "lang-unterweisung-1234-360-dark",
+  "vw": 360,
+  "fenster": {
+   "x": 8,
+   "w": 344,
+   "h": 142,
+   "sw": 344,
+   "cw": 344
+  },
+  "kopf": {
+   "x": 30,
+   "w": 244,
+   "h": 102,
+   "sw": 244,
+   "cw": 244
+  },
+  "kopfBild": {
+   "x": 30,
+   "w": 32,
+   "h": 32,
+   "sw": 32,
+   "cw": 32
+  },
+  "kname": {
+   "x": 72,
+   "w": 202,
+   "h": 85,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 4,
+   "geteilt": [
+    "Arbeitssicherheit",
+    "Karlsruhe"
+   ]
+  },
+  "kUntertitel": {
+   "x": 72,
+   "w": 202,
+   "h": 15,
+   "sw": 202,
+   "cw": 202,
+   "zeilen": 1,
+   "geteilt": [],
+   "hyphens": "auto"
+  },
+  "chip": {
+   "x": 13,
+   "w": 288,
+   "h": 86,
+   "sw": 286,
+   "cw": 286
+  },
+  "chipBild": {
+   "x": 26,
+   "w": 36,
+   "h": 36,
+   "sw": 36,
+   "cw": 36
+  },
+  "chipName": {
+   "zeilen": 3,
+   "geteilt": [
+    "Baustelle"
+   ]
+  },
+  "chipUnter": {
+   "zeilen": 1,
+   "geteilt": [],
+   "w": 216
+  },
+  "seiteScroll": 360
+ }
+]
