@@ -167,7 +167,7 @@ describe("CHAÎNE · les sept indicateurs sur le chantier inventé", () => {
 
   it("un risque détecté APRÈS son échéance se dit en jours négatifs, il ne se cache pas", () => {
     const m = mass(k, "vorlauf");
-    expect(m.schlechtester).toBe(19);
+    expect(m.schlechtester).toBe(-5);   // JA7 12.11 : le pire vorlauf est le plus PETIT (vu 5 jours trop tard) ; 19 figeait la faute que ce titre interdit
     expect(m.mittel).toBe(7);          // (19 + (-5)) / 2
     expect(m.startpunkt).toMatch(/zu spät erkannt/);
   });
