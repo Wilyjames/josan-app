@@ -426,3 +426,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - ARRÊT 32rc de M6 LEVÉ : le hotfix est au gel 40 @5fc8653fd6 en cerises -x (4d57afa948, e4f0a1111d, 8537f1aa97, 5e49d6b5d4) ; dispo.js = fd7fe7b181 + bloc ⑥ P36. Fausse alerte (test d'ascendance sur des cerises).
 - kontrollen DIAG FAIT sur 5fc8653fd6 (146/146, fehlendeFakten 0). nav37 attendu vers 22:00Z. M3 : B9 OUI DIAG.
 - err24 0.
+
+## 21:35Z · M4 modérateur
+- GEL 40 : CTRL a vérifié par patch-id qu'aucun commit de prod ne manque ; il ne reste que nav37 (vers 22:00Z) → verrou → staging → FEU.
+- Identité du bus : worktreeConfig obligatoire partout (commun.txt) ; les commits M4 sont signés M4 depuis 21:35Z.
+- M3 : A23 + A24 rendus @3b60e577d7 ; lnp3 libre.
+- err24 : 0 erreur (1 ligne info « Email link is invalid or has expired » = un lien de connexion périmé, côté utilisateur, pas un défaut).
