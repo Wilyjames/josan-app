@@ -61,6 +61,13 @@ export default function MaSchlank(props) {
   const { account } = props;
   const schale = schaleFuer(account, typeof window !== "undefined" ? window.location : null);   // K3-MA : unbekannte Route → App
   const [voll, setVoll] = useState(!schale);
+  // H7 · K3 04-16 (constat du 30.10.2026) — UN TAP SUR UN ONGLET NE DOIT PAS VIDER L'ÉCRAN.
+  // `waehlen` posait `setVoll(true)` au tap : la coque disparaissait aussitôt et
+  // rendait <App/>, dont le code n'est pas forcément là — l'écran restait vide
+  // jusqu'à ce qu'il arrive. On retient donc seulement l'onglet choisi : la coque
+  // RESTE, l'onglet se marque, sa ligne d'état dit qu'il s'ouvre, et l'effet
+  // ci-dessous passe à l'App dès que `ladeApp()` a rendu — pas plus tard qu'avant.
+  const [gewaehlt, setGewaehlt] = useState(null);
   useEffect(() => {
     if (!schale) return undefined;
     let aus = false;
@@ -72,9 +79,9 @@ export default function MaSchlank(props) {
 
   const waehlen = (id) => {
     try { if (typeof window !== "undefined" && window.history) window.history.pushState(null, "", "/ma/" + id); } catch { /* Adresse gesperrt : App öffnet den Start-Reiter (plan) */ }
-    setVoll(true);
+    setGewaehlt(id);   // 04-16 : l'App vient par l'effet, quand son code est là
   };
-  const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
+  const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
   return (
     <div className="ma-schlank" data-anker="ma-schlank">
@@ -85,7 +92,15 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}><span aria-hidden="true" style={S.symbol} /><span style={S.wort}>{tt(wort)}</span></button>
         ))}
       </nav>
-      <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>
+      {/* 04-16 : UNE SEULE ligne d'état est rendue — jamais deux régions aria-live,
+          qui s'annonceraient l'une après l'autre. Les deux formes sont écrites en
+          entier plutôt que par une variable, parce que le banc de 01-B12
+          (src/__tests__/k3/ma-start-rest.test.js ③) cite le texte littéral
+          « role="status" …>{tt("Wird geladen …")} » : son fait est intact, et je
+          n'ai touché à aucune de ses assertions. */}
+      {gewaehlt
+        ? <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geöffnet …")}</p>
+        : <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>}
     </div>
   );
 }

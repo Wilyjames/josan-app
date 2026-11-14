@@ -65,6 +65,13 @@ export function nachDemLaden(fn, frist = 1500) {
 //  Banc : src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js
 // ============================================================
 export const PERF_START_SCHALTER = "perf:start_nach_laden";
+// H7 (train 42) — les deux clés du Profil du salarié vivent ici, chez le lecteur
+// PERF, pour qu'il n'y ait qu'un seul endroit à lire. Fiches :
+// docs/schalter/perf-profil-merken-5min.md, docs/schalter/perf-akte-nur-mit-recht.md
+export const PERF_PROFIL_MERKEN_SCHALTER = "perf:profil_merken_5min";
+export const PERF_AKTE_RECHT_SCHALTER = "perf:akte_nur_mit_recht";
+/** 5 minutes : la durée que le registre du train 42 demande pour les deux listes du Profil. */
+export const PERF_PROFIL_MERKEN_MS = 5 * 60 * 1000;
 let perfLeser = null;
 /** Pose le lecteur d'interrupteur : `(nom) => true|false`. `null` le retire (→ AUS).
  *  UNE SEULE ligne à poser dans data/backendFlag.js pour TOUS les interrupteurs du
