@@ -1,0 +1,45 @@
+# P3-P22 · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source a/u-app3-t51w1-1112 @1f3e342e65 (fautes F1–F6 de M1.ba-14)
+# T51 W1 : pastille Projekt·Los sur le Kasten et facette « Projekt » du filtre du Wochenplan.
+# Le MODULE (src/modules/projekte/*) est DÉJÀ au gel 39 ; il ne manque que ces 6 branchements.
+# REMPLACEMENT seul, 0 insertion (App.jsx reste à 22520 lignes). Chaque ancienne ligne est UNIQUE au candidat.
+# Interrupteur : read_from["projekte:nachtrag_tracker"] (déjà au gel) — AUS.
+# Banc de contrôle de ces lignes : src/__tests__/u-app3-t51w1-1112/faute-posee.test.js,
+#   à poser avec les lignes : git checkout 1f3e342e65 -- src/__tests__/u-app3-t51w1-1112/faute-posee.test.js
+#   (il est rouge tant que les 6 lignes ne sont pas posées, donc je ne le mets pas dans ma branche).
+# Les 4 bancs src/__tests__/t51-w1-1112/* sont déjà au gel : 4/4 verts chez moi (46 essais).
+
+--- LIGNE 620
+ANCIEN:
+import { globalDemoStatus } from "../modules/demo/global.js";
+NOUVEAU:
+import { globalDemoStatus } from "../modules/demo/global.js"; import EinsatzProjektChip from "../modules/projekte/components/EinsatzProjektChip.jsx"; import ProjektFacette from "../modules/projekte/components/ProjektFacette.jsx";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */
+
+--- LIGNE 6525
+ANCIEN:
+  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto);
+NOUVEAU:
+  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto||F.projekt);
+
+--- LIGNE 6531
+ANCIEN:
+    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;
+NOUVEAU:
+    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;if(F.projekt&&!F.projekt.passt(b,d))return false;
+
+--- LIGNE 10284
+ANCIEN:
+              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"pnr",v)}/></span>
+NOUVEAU:
+              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"pnr",v)}/></span><EinsatzProjektChip block={b} d={d} drole={drole} tt={tt}/>
+
+--- LIGNE 11933
+ANCIEN:
+      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
+NOUVEAU:
+      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto,filters.projekt].filter(v=>v&&v!==false).length;
+
+--- LIGNE 11942
+ANCIEN:
+          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl>
+NOUVEAU:
+          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl><ProjektFacette week={week} filters={filters} setFilters={setFilters} drole={drole} tt={tt}/>
