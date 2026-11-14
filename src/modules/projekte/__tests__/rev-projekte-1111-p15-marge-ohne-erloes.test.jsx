@@ -49,14 +49,14 @@ describe("P-15 — pas de « Marge gesichert » sans Erlös saisi", () => {
     _readFromFuerBank({ [P15_SCHALTER]: "an" });
     const { nichtMessbar, texte } = schirm();
     expect(nichtMessbar).toBe(1);
-    expect(texte).not.toContain("Marge gesichert");
+    expect(texte).not.toContain("Restbudget");   // PN-09 : le libellé « Marge gesichert » s'appelle « Restbudget »
     expect(texte).not.toContain("möglich bis");
   });
   it("interrupteur AUS (défaut) — l'écran d'avant, inchangé", () => {
     _readFromFuerBank({});
     const { nichtMessbar, texte } = schirm();
     expect(nichtMessbar).toBe(0);
-    expect(texte).toContain("Marge gesichert");
+    expect(texte).toContain("Restbudget");   // PN-09 : vorher « Marge gesichert »
     expect(projektForecast({ projekt: { id: "p15" }, stand, nachtraege }).erloesFehlt).toBe(false);
   });
 });

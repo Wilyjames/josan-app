@@ -49,7 +49,7 @@ export const ct = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) : 0);
 export const eur2 = (cents) => cents / 100;
 // n°482 : l'arithmétique des deux décimales vit dans `lib/format.js` ; ce
 // nom-ci reste, parce que seize appelants du module le lisent.
-import { rund2 } from "../../lib/format.js";
+import { rund2 } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { schalterAn as statSchalterAn } from "../../lib/schalterKarte.js";   // ST-06 (train 41) : jour de Berlin des périodes, sous statistik.perioden_berlin_tag
 export { rund2 };
 
 // ============================================================
@@ -102,7 +102,7 @@ export function periodeLabel(p) {
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
-}
+}   /* K4 · 30.10 Audit 27 — le pas d'une période (‹ ›), la règle de `verschiebe` (StatistikBereich) : le PREMIER du mois avant de changer de mois ou d'année, un Quartal = trois mois. */ export function periodeSchritt(anker, periode, richtung) { const d = new Date(anker); if (isNaN(d)) return new Date(); if (periode === "tag") d.setDate(d.getDate() + richtung); else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung); else if (periode === "monat" || periode === "quartal") { d.setDate(1); d.setMonth(d.getMonth() + richtung * (periode === "quartal" ? 3 : 1)); } else { d.setDate(1); d.setFullYear(d.getFullYear() + richtung); } return d; }
 
 const p2 = (x) => String(x).padStart(2, "0");
 function kwJahr(d) {
@@ -110,11 +110,11 @@ function kwJahr(d) {
   t.setHours(0, 0, 0, 0);
   t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
   return t.getFullYear();
-}
+} export const PERIODEN_BERLIN_TAG_SCHALTER = "statistik.perioden_berlin_tag"; function periodenBerlinAn() { try { return statSchalterAn(PERIODEN_BERLIN_TAG_SCHALTER); } catch { return false; } } const TAG_NUR = /^(\d{4})-(\d{2})-(\d{2})$/; function periodenDatum(iso) { if (!periodenBerlinAn() || iso instanceof Date || typeof iso !== "string") return new Date(iso); const tag = TAG_NUR.test(iso) ? iso : (/^\d{4}-\d{2}-\d{2}T/.test(iso) ? berlinTag(iso) : ""); const m = TAG_NUR.exec(tag); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(iso); }   /* ST-06 : sous EIN, un jour ISO nu est un jour du calendrier et un horodatage devient le jour de Berlin (règle de lib/smart/bilanzWoche.js) ; AUS : new Date(iso), comme avant. Sous TZ=Europe/Berlin, rien ne bouge. */
 
 /** Clé de regroupement triable pour une période (accepte Date ou ISO). */
-const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
-  const d = iso instanceof Date ? iso : new Date(iso);
+const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso + (periodenBerlinAn() ? "\u0002" : ""); let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
+  const d = iso instanceof Date ? iso : periodenDatum(iso);   // ST-06
   if (iso == null || isNaN(d)) return null;
   if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   if (periode === "woche") {
@@ -144,7 +144,7 @@ export function periodenTitel(key, periode) {
 
 /** 27.10.2026 R3.3 : la fenêtre {von, bis} (ISO local) de la période ancrée. */
 export function periodenFenster(periode, ankerIso) {
-  const d = new Date(ankerIso);
+  const d = periodenDatum(ankerIso);   // ST-06
   if (ankerIso == null || isNaN(d)) return null;
   const iso = (x) => `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}`;
   if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }

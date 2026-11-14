@@ -53,6 +53,7 @@ import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAuf
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { transferGrauAn, ttTransfer } from "../transferGrau.js";   // MT-08 (R33), sous clé AUS
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -94,7 +95,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht", eingebettet = false }) {   /* 03.11.2026 : eingebettet = im Reiter « QR-Verfolgung » des Moduls Material — dort trägt der Material-Kopf, hier keiner */
-  const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt(baustellenQrAn() ? "Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“" : BS_QR_AUS), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
+  const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const transferGrau = transferGrauAn(), transferAus = !darfIchSchreiben, transferZeigen = darfIchSchreiben || transferGrau;   /* MT-08 (R33) : sous la clé, « ⇄ Transferieren » se grise et dit pourquoi au lieu de disparaître ; AUS = l'écran d'aujourd'hui */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt(baustellenQrAn() ? "Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“" : BS_QR_AUS), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
@@ -1081,8 +1082,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans
                               l'écran de rapport, sous un « ⇄ » sans texte. */}
-                          {darfIchSchreiben && <button className="btn-ghost sm" data-anker="material-transferieren"
-                        title={tt("Auf eine andere Baustelle transferieren")}
+                          {transferZeigen && <button className="btn-ghost sm" data-anker="material-transferieren" disabled={transferAus}
+                        title={ttTransfer(transferAus)}
                         onClick={() => setTransfer({ artikelId: o.artikelId, artikel: o.name,
                           von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
                           empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>
@@ -1245,8 +1246,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
                           <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}{einheitZusatz(p)}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
-                            {darfIchSchreiben && <button className="linkbtn no-print" style={{ marginLeft: 4 }}
-                              title={tt("Auf eine andere Baustelle transferieren")}
+                            {transferZeigen && <button className="linkbtn no-print" style={{ marginLeft: 4 }} disabled={transferAus}
+                              title={ttTransfer(transferAus)}
                               onClick={() => setTransfer({ artikelId: p.artikelId, artikel: p.name,
                                 von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "",
                                 empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>⇄ {tt("Transferieren")}</button>}</span>

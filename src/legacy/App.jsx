@@ -126,7 +126,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx"; import * as ausstan
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
@@ -465,7 +465,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "../modules/kraftstoff/logic.js";
 import { unterkunftFehltListe } from "../modules/unterkunft/menue.js"; import UnterkunftWaechter from "../modules/unterkunft/components/UnterkunftWaechter.jsx"; import { unterkunftWaechterAktiv, kraftstoffWaechterAktiv, kraftstoffMenueLesen, praesenzTaktAktiv, useSeiteSichtbar } from "../lib/waechterGate.js";   // W1-k · 30.10.2026 (Audit 08-B2, 10-M5, 10-K1, 05-K1)
 import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER, fahrgemeinschaftRepository, FAHRG_QK } from "../modules/fahrgemeinschaft/repository.js"; import { meineHandFahrten } from "../modules/fahrgemeinschaft/meineFahrten.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js"; import { korrekturPruefen } from "../modules/durchfuehrung/abschluss.js";   /* P055-F3 */
@@ -3599,7 +3599,7 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
   const[busy,setBusy]=useState(false);const[err,setErr]=useState("");useEffect(()=>{const esc=(e)=>{if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */
-  const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
+  const save=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
@@ -20185,8 +20185,8 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
   // n°303 : « Ich komme », le signalement et le refus écrivent tous trois sous
   // SON nom. Le trajet, l'heure et le Treffpunkt restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
-  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:!!clean(name)});const meineFg=meineFgMeldungen(fgMeldQ.data||[],{maName:name}); /* BA-05 AB-11 : mes signalements, relus */
-  const heuteIso=isoDay(new Date());
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const handAn=(()=>{try{return schalterAn("fahrgemeinschaft:handfahrten_ma");}catch{return false;}})();const handQ=useQuery({queryKey:FAHRG_QK,queryFn:()=>fahrgemeinschaftRepository.liste(),enabled:handAn});const meldAn=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:meldAn&&!!clean(name)});const meineFg=meldAn?meineFgMeldungen(fgMeldQ.data||[],{maName:name}):[]; /* BA-05 AB-11 : mes signalements, relus — FZ-08 : seulement sous Schalter ma:meine_meldungen EIN (AUS = rien de plus, aucune lecture) */   /* 07-B-01 (FZ-09) : le Handweg « Fahrten » (le serveur ne livre au MA que les SIENNES, 20261029180700), seulement sous Schalter fahrgemeinschaft:handfahrten_ma EIN */
+  const heuteIso=isoDay(new Date());const hand=(handAn&&!fgQ.isLoading)?meineHandFahrten(handQ.data,{maId:me?.id,name},heuteIso):[];
   const ich=(x)=>x&&((me?.id&&x.maId===me.id)||clean(x.name)===clean(name));
   const meine=(fgQ.data||[])
     .filter(f=>(f.status==="Bestätigt"||f.status==="Problem")&&f.datum>=heuteIso
@@ -20332,12 +20332,12 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
             ✗ {tt("Kann nicht mitfahren")}</button>}
         </div>
       </div>);})
-      :<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+      :(handAn?null:<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}{hand.map(f=><div key={"h"+f.id} className="kf-item blau" data-testid="ma-fg-handfahrt"><div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b><span className="grow"/><span className="kf-chip blau">{f.binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div><div className="uk-fakten" style={{marginTop:6}}>{f.abfahrtZeit&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit}</span>}{f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}</div></div>)}{handAn&&!fgQ.isLoading&&!handQ.isLoading&&!meine.length&&!hand.length&&<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
   {meineFg.length?<div data-anker="fg-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineFg.map(x=><div key={x.id} className="hint" data-id={x.id}>⚠ {tt(x.art)}{x.text?" · "+x.text:""} — <b>{tt(x.status)}</b></div>)}</div>:null}</Sec>);
 }
 
 function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false}){
-  const fp=useFuhrpark();const meineMeld=meineMeldungen(fp,{maId:me?.id||null,maName:me?.name||""}); /* BA-05 AB2-0 : mes pannes et demandes, même source que la fiche */
+  const fp=useFuhrpark();const meldAnFz=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const meineMeld=meineMeldungen(fp,{maId:me?.id||null,maName:me?.name||""}); /* BA-05 AB2-0 : mes pannes et demandes, même source que la fiche — FZ-08 : affiché seulement sous Schalter ma:meine_meldungen EIN */
   const[sheetFz,setSheetFz]=useState(null);
   // n°303 : le protocole Übernahme/Rückgabe se SIGNE au nom du salarié, et la
   // panne comme la demande de véhicule partent de lui. Le véhicule qui lui est
@@ -20447,7 +20447,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
           <button data-anker="fuhrpark-anfrage-ma" className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>}
-    {!fp.laedt&&!fp.fehler&&(meineMeld.pannen.length||meineMeld.anfragen.length)?<div data-anker="fuhrpark-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineMeld.pannen.map(x=><div key={"p"+x.id} className="hint" data-id={x.id}>⚠ {tt("Panne")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.beschreibung?" · "+x.beschreibung:""} — <b>{tt(x.status)}</b></div>)}{meineMeld.anfragen.map(x=><div key={"a"+x.id} className="hint" data-id={x.id}>🙋 {tt("Fahrzeug-Anfrage")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.grund?" · "+x.grund:""} — <b>{tt(x.status)}</b>{x.antwort?<> · {x.antwort}</>:null}</div>)}</div>:null}</Sec>}
+    {!fp.laedt&&!fp.fehler&&meldAnFz&&(meineMeld.pannen.length||meineMeld.anfragen.length)?<div data-anker="fuhrpark-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineMeld.pannen.map(x=><div key={"p"+x.id} className="hint" data-id={x.id}>⚠ {tt("Panne")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.beschreibung?" · "+x.beschreibung:""} — <b>{tt(x.status)}</b></div>)}{meineMeld.anfragen.map(x=><div key={"a"+x.id} className="hint" data-id={x.id}>🙋 {tt("Fahrzeug-Anfrage")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.grund?" · "+x.grund:""} — <b>{tt(x.status)}</b>{x.antwort?<> · {x.antwort}</>:null}</div>)}</div>:null}</Sec>}
     {/* K036 / S46 — LA BOÎTE « Fahrzeug anfragen » PORTE ENFIN SON SELECT.
         Elle remplace un `frage()` à champ libre : la maison ne sait pas mettre
         de liste dans cette boîte-là, et la porte attendait un `fahrzeugId`
@@ -21648,7 +21648,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
   const down=async(l)=>{const r=await dateiLaden(l.fileId,{lesen:getFile,merken:true});const f=r.datei;   /* 04-11 : absent, hors ligne et refusé ne se confondent plus ; le dernier bulletin ouvert reste en mémoire, lié au compte */
     if(r.fehler)return toast(tt(r.fehler),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
+  const savePassword=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10))return toast(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"),"warn");
     if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
     if(error)return toast(tt(passwortFehlerText(error)),"warn");   /* 04-6 : jamais le texte brut (anglais) */

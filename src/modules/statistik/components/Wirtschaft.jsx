@@ -683,7 +683,7 @@ function WirtschaftInhalt({ ctx }) {
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
             {befunde.map((b) => (
               <li key={b.id} className={"wis-befund wis-b-" + b.status}
-                data-anker="wirtschaft.befund" data-befund-status={b.status}>
+                data-anker="wirtschaft.befund" data-id={b.id} data-befund-status={b.status}>
                 <div className="wis-befund-kopf">
                   <span className={"wis-art wis-art-" + b.ursacheArt}>
                     {tt(b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese")}

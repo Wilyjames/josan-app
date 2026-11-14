@@ -41,7 +41,7 @@ import {
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
-} from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js";
+} from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js"; import { panneStatusBekannt, reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js";   // GF-11 (09-H2)
 import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
@@ -1562,7 +1562,7 @@ const kv = {
     // mois de l'evenement, et un mois clos ne les reprend plus.
     await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
     const status = patch?.panneStatus;
-    if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    if (status && !panneStatusBekannt(status, PANNE_STATUS)) throw new Error("Unbekannter Status"); const rfR = reparaturFreigabeFehler(alt, patch); if (rfR) throw new Error(rfR);   // GF-11 (09-H2) : Freigabe nur mit Recht, „Erledigt“ erst danach (AUS : comme avant)
     // BA-05 / R-06 : `panneStatusSetzen({ kosten: -7 })` passait — même règle que l'Ereignis (logic.js:676).
     if (patch && patch.kosten != null && String(patch.kosten).trim() !== "" && !(+patch.kosten >= 0)) throw new Error("Kosten dürfen nicht negativ sein");
     // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
@@ -1592,10 +1592,10 @@ const kv = {
       throw new Error("Zuerst die Kosten schätzen");
     const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
-      ...(status ? { panneStatus: status } : {}) };
+      ...(status ? { panneStatus: status } : {}), ...reparaturFreigabeFelder(patch) };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });
     const fz = S.fahrzeuge.find((f) => f.id === alt.fahrzeugId);
-    const kz = fz ? fz.kennzeichen : alt.fahrzeugId;
+    const kz = fz ? fz.kennzeichen : alt.fahrzeugId; reparaturFreigabeMelden(fpMelden, neu, kz);
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7. `an_leitung`
     // envoie une facture à la direction et `geschaetzt` fixe le chiffre qu'elle
     // lira : deux décisions d'argent, tracées AVEC leur montant. L'étape d'où
@@ -1611,7 +1611,7 @@ const kv = {
         statusVorher: alt.panneStatus || null, statusNachher: neu.panneStatus || null,
         kosten: eur(neu.kosten), kostenVorher: eur(alt.kosten),
         rechnungDateiName: neu.rechnungDateiName || null,
-        beschreibung: alt.beschreibung || null } });
+        beschreibung: alt.beschreibung || null, ...(neu.freigabe ? { freigabe: neu.freigabe } : {}) }, ...reparaturFreigabeSpur(neu) });
     if (status === "geschaetzt" && alt.meldungMaId)
       fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
         titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${euro((+neu.kosten).toFixed(2))}`,

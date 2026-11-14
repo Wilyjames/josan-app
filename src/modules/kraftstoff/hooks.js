@@ -5,7 +5,7 @@
 //    useMeineSchichten(name)  : Schichten du MA via le repository
 //                               planung (étape ① du Stepper).
 // ============================================================
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { planungRepository } from "../../data/repositories/planung.js";
@@ -27,8 +27,6 @@ import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
 // Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
 // règle lue (verbrauchRegeln), jamais un second chiffre.
 import { wegToleranzWert } from "./wegToleranz.js";
-import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
-import { istOffline } from "./freigabeQuittung.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -41,14 +39,13 @@ export function useKraftstoff(me) {
     enabled: !!maId,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
-  const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
 
   return useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading,
-      anfragen: mitWartenden(maId, daten.anfragen),
+      anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
@@ -62,9 +59,7 @@ export function useKraftstoff(me) {
         return r;
       },
       einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
-        const offline = istOffline();
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
-        if (offline) wartendMerken(maId, anfrage);
         refresh();
         return r;
       }, korrigieren: async ({ anfrageId, eingabe, akteur }) => { const r = await kraftstoffKorrektur.anfrageKorrigieren({ anfrageId, maId, eingabe, akteur }); refresh(); return r; },   // HOTFIX TANK (C) 13.11 : sa demande offen, sous kraftstoff:anfrage_korrektur
@@ -101,7 +96,7 @@ export function useKraftstoff(me) {
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading, wartendN]);
+  }, [maId, maName, q.data, q.isLoading]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
@@ -272,7 +267,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       belegverlustErfassen: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.belegverlustErfassen(a, akteur, rolle)),
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
-      lohnabzugVorschlagen: entscheidung((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),   // BA-05 · AB-60 : la porte demande le droit, le relais le porte
+      lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
       // 04.09.2026 — LA CORBEILLE DU TANKBELEG. Une pièce comptable retirée
       // depuis le Baustellen-Postfach n'est plus détruite : elle attend ici, et
       // elle revient avec un motif. La liste voyage dans le modèle de lecture
@@ -320,8 +315,6 @@ export function useMeineSchichten(name, sd) {
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
-    // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
-    refetchOnMount: "always",
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
       // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement
