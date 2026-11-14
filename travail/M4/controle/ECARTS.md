@@ -423,3 +423,15 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:41Z — 41 @64bed1b133 (MT-04 net, conflit J1 résolu en gardant les deux) et 42 @09da85d3c8 (ST-17) CONFORMES.
 
 ## 15:45Z — fileindex VERLAUF d1edf3ef73 CONFORME (cause AUDIT3 T6-03, pas de chemin hors porte ; 8 compté là où vivent les chemins + 2 pinces ; 18/18) → ASM. sitzung-tot 982307821e = identique au 40 (rien à poser). c2a après C1a (sha attendu). befunde-01 → DIAG gel 41.
+
+## 15:47Z — 41 @c2024b1622 conforme (f26c, 66d7, siPose 15 clauses, 0 expect retiré). P67 81dbd7f272 : 3 lignes App.jsx jamais posées (révélé par siPose) → feu ASM branche + lignes ensemble. r33-lohn-sieht-urlaub-und-krank (4 rouges) → famille P68 (LZ M5) via M4.
+
+## 15:48Z — 41 @54e8193076 (fileindex d1edf3ef73 posé) : 3 des 4 rouges bisection fermés ; reste rollenlisten + r33 (P68, M5). P67 : feu déjà donné 15:47Z.
+
+## 15:49Z — 41 @5d9c80a6e2 : P67 posé (branche + 3 lignes App.jsx), abwesenheit 442 verts sauf r33 (P68). 42 @e893d97ec2.
+
+## 15:50Z — DIAG recascade 501f877d28 : noms résolus (0 nom kontrollen + 16 jours, 16 noms de plus purgés). ⚠ durchfuehrung remis côté 41 → ba04-8 du gel ABSENT du 41 : reco bloquant gel 41 jusqu au correctif ba04 M5. ⚠ 3 FAKTEN manquantes (rechnung.zuruecksetzen P40ln ; urlaubKuerzung.entscheiden/.zuruecknehmen P1 P36) → générateur bloqué, 12 clauses rouges ; reco porteurs écrivent leurs fiches au 41. P36 = décision À LA MAIN ≠ refus AD-4 automatique (vérifié registre) → confirmation M4 demandée.
+
+## 15:51Z — M4 : ASM prend 501f877d28 (recascade) ; « ba04-8 ABSENT du 41 » = ROUGE BLOQUANT gel 41 (levé seulement par ba04 M5.a2-ma, relu paiea39-r) ; FAKTEN par porteurs P40ln et P1 P36 au 41 ; P36 ≠ AD-4 CONFIRMÉ. Feu recascade donné à ASM.
+
+## 15:55Z — nav37 gel 39 local vs prod : 60 captures, 0 défaut neuf ; condition 1 PAS fermée : ba04-8 sans donnée (graine à semer, AUS = prod) + preuve « aucune vue » GF-Leitlinien/Bautagebuch/Smart KI. Différence visible MaHeute « Diese Woche »/« Ab morgen » (ba-01-ma f6a1e7f0f3) → M4. DIAG : feu B (grund antragBearbeiten) + C (citation 1589→1291) ; E 5C-R4 2f7b0a55c2 → ASM.

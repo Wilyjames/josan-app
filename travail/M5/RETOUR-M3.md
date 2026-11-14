@@ -18,3 +18,13 @@ Points ouverts, à garder en tête au retour de M3 :
 - La cascade du 41 attend ba04 (a2-ma), puis les quatre yeux de paiea39-r.
 - P49 v4 : verdict de paiea39-r attendu (a2-droits a accepté).
 - Leçon : une ligne numérotée sur le gel n'est pas sûre si une branche en vol réécrit le même fichier (A22, befehle.js). Il faut vérifier l'ANCIENNE ligne sur la branche cible.
+
+## Mise à jour 16:08Z
+- DÉCIDÉ M4 (15:42Z) : les 8 couloirs restent chez M5 jusqu'à la fin de leur train. M3 a des lots neufs.
+- Ordre du propriétaire : M3 reprend P3 P89, P90, P91, P92, P98 (plan-b) et P3 P93, P94, P76 (lnp3), au 42. Aucun début de code chez M5 (vérifié + confirmé par allumage).
+- plan-b + lnp3 (allumage) : zuruecksetzen ⑤ = défaut, corrigé @651d575644 ; fiche FAKTEN en cours.
+- rech (liaison-m3) : rollenlisten ⑥ + r33 = un correctif, m5/t41-rollen-r33-1114 @c82b8cc5c0 (28/28).
+- lu + lz + ma-b (a2-ma) : ba04 (réappliquer ba04-8 au 41 + 1 geste = 1 avis) EN COURS, bloquant pour la cascade du 41.
+- paiea39 (paiea39-r) : P49 v4 OK → feu SQL 42 donné par M4.
+- lohnein + app37 (a3-sql) : GF-05 ⑦ D1 faux rouge prouvé @c950878d9b ; 2 fiches FAKTEN urlaubKuerzung en cours.
+- ma-a (s-noms37) : P40 part Verwaltung (F-PLAN-01) lancée au 41.

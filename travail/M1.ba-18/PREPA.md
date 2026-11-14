@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 16:32Z — VEILLE jusqu au gel. Fusion a blanc du candidat f09c18d6d6 : aucun conflit, couloir vert 294/3360. MAIS mes 169 lignes decalent les 45 adresses de mon fichier dans src/diagnose/gate-sweep.json : apres fusion, lauf4/befunde-01 (3 essais) redevient rouge. Artefact engendre, hors de mon couloir : DEMANDE gpcd a M5, je ne touche a rien. Branches inchangees 41 @fe04f7df21, 42 @5b278a9cba.
+ETAT 17:09Z — GEL fe28c08b14 FUSIONNE sans conflit dans mes 3 branches : 40 @515668529d, 41 @3084eb0128, 42 @9b9571ce60, poussees. Verts 423 fichiers / 4372 essais. lauf4 : gel seul 6/6, moi 9/13 ; mes 3 de plus (befunde-01, kontrollen, liens) sont des registres engendres en retard sur mes 169 lignes, pas un defaut. problemMelden ⑪ = CHANGEMENT VOULU, preuve dans le RENDU 9cxi.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 

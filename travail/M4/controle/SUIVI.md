@@ -840,3 +840,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 15:44Z — ferme 40 partagée (M4) : ASM-40 par le bas, M3 par le haut, sur 18dd8c5534 ; condition CTRL : commande de liste + md5 identiques avant tout paquet M3. A11Y : .tabbar contraste 2,40-2,64:1 → M4 (TROUS ou train).
 
 ## 15:46Z — liste ferme 40 vérifiée (8197 lignes, md5 6f7b4a32…) → M4 pour M3. .tabbar → TROUS (M4). Buchung déjà OK 14:05Z → VERLAUF.
+
+## 15:54Z — passe : P49 v4 quatre yeux COMPLETS (a2-droits + paiea39-r). Contrôle t42-sql 89d92b94da vs 42 e893d97ec2 : 20 migrations nettes, DELETE/DROP/TRUNC 0, NUMEROS ok, 0 trailer → FEU SQL 42 PROPOSÉ à M4 avec 5 conditions (E4 client fbe11b76e0+063ff0d2e8 avec 433680, conflit à résoudre ; ordre ORDRE-SQL ; ETAT recomposé t12 vert ; c-eventlog 109 ; rejeux). m3/* inchangées. Prochaine passe 16:06Z.
