@@ -1,0 +1,34 @@
+# P3-P18 (suite) · src/modules/ma/MaPlan.jsx · base gel 39 origin/m4/train39-gel-1114 @cad00277cf
+# source m1/ba-22-d5-39-1113 @a25007278a (diff depuis a/train39b @bfb0ff2e17)
+# D5 : MaPlan se lit par maId (istMeineSchicht), et state:wa_ohne est caché au MA.
+# MaPlan.jsx est la zone C-MA-b : ces lignes sont déposées sur demande de M3 (12:11Z),
+#   elles ferment les 2 rouges vus chez ASM-40 (d3-ma-schicht-nach-maid, tour2a-d1-d3).
+# REMPLACEMENT seul, 0 insertion : MaPlan.jsx reste à 790 lignes. Les 4 anciennes lignes
+#   sont IDENTIQUES au gel (aucun recalage).
+# Interrupteur : mae:client — AUS.
+# Mesuré : avec ces 4 lignes + mes 23 lignes App.jsx/backup.js + les 2 migrations,
+#   les 25 bancs ma-erreichbarkeit sont VERTS (283/283).
+
+--- src/modules/ma/MaPlan.jsx LIGNE 36
+ANCIEN:
+import { useBestaetigung } from "../bestaetigung/hooks.js";
+NOUVEAU:
+import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js";
+
+--- src/modules/ma/MaPlan.jsx LIGNE 206
+ANCIEN:
+  const eins=useMemo(()=>all.filter(e=>gleicherName(e.name,name)),[all,name]);
+NOUVEAU:
+  const eins=useMemo(()=>all.filter(e=>maeClientAn()?istMeineSchicht(e,me,name):gleicherName(e.name,name)),[all,name,me]);   // LAUF 4 · D3 : maId d abord, nom sinon ; D5 (39) : sous mae:client
+
+--- src/modules/ma/MaPlan.jsx LIGNE 233
+ANCIEN:
+  const abwesendAm=(e)=>!!(week&&abs&&isAbsent(abs,name,dayDate(week.monday,e.tag)));const best=useBestaetigung(week,name,{ausser:abwesendAm,onLegacy:(alleGruen)=>{   // AUD-D06-G2-007
+NOUVEAU:
+  const abwesendAm=(e)=>!!(week&&abs&&isAbsent(abs,name,dayDate(week.monday,e.tag)));const best=useBestaetigung(week,name,{ausser:abwesendAm,maId:maeClientAn()?(me&&me.id||null):null,onLegacy:(alleGruen,zelle)=>{   // AUD-D06-G2-007 ; LAUF 4 · M3 : clé conf = nom de CELLULE (zelle n arrive que sous mae:client ; AUS : le nom, comme au 38)
+
+--- src/modules/ma/MaPlan.jsx LIGNE 242
+ANCIEN:
+    const k=wKey(week.tag,name);
+NOUVEAU:
+    const k=wKey(week.tag,zelle||name);
