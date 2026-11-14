@@ -13,7 +13,7 @@ Mis à jour : 14.11 08:56Z
 | M2.chef-serveur-2 | C5 : PREPA écrite et tranchée (…xydg) ; KS-09 remesuré sur le candidat e80fdb44ef : 0 conflit, 6 l. App.jsx | EN COURS (prépa finie) | — | commit définitif du gel du 39 ; JETON App.jsx KS-09 (après PN-14, FZ-06) ; porteur de geld.js (KS-12) |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | FZ-08 puis FZ-09 (41) ; FZ-14 (42, retrait demandé à M4) : PREPA faite, revérifiée sur le candidat @e80fdb44ef | EN COURS (prépa) | — | commit DÉFINITIF du gel du 39 ; puis jeton App.jsx (FZ-08+FZ-09) ; lignes FZ-07 de M1.a2-ma pour fahrgemeinschaft/repository.js |
-| M1.ba-22 | C7 : PREPA écrite (MT-01…MT-09 mesurés ; MT-07 déjà en prod) | EN COURS | — | commit du gel du 39 |
+| M1.ba-22 | C7 : PREPA écrite et mesurée sur le candidat gel 39 @e80fdb44ef (09:40Z) ; MT-07 déjà en prod | EN COURS | — | commit définitif du gel du 39 |
 | M1.ba-18 | PREPA C8 (11 items) écrite : travail/M1.ba-18/PREPA.md | EN COURS | — | commit du gel du 39 ; puis jeton backup.js (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a3-sql | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
