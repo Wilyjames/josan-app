@@ -532,3 +532,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 État du contrôle visuel 38 : bancs navigateur nav37 2486/2494 verts (RESULTAT-nav37.md), AUCUNE capture → captures des 11 interrupteurs commandées à nav37 après C1 (2026-11-14T09:44Z).
 
 | AJ 38-notiz | 40 (nouveau) | M5 | M5 C6a (M1.a2-ma) | PRÉVU | décision M4 09:42Z | 2026-11-14T09:44Z | corriger fuhrpark:fahrzeug_notiz_eng 403 sous EIN |
+
+## Lectures prod M4 (14.11 10:03Z, lecture seule)
+- err24 production 0.6 h : 2 lignes (info « Hook ran successfully ») → propre.
+- read_from : e42_40 = absent (AUS) ; nur_besetzte_rollen = absent (AUS) → R9/R10 au 43 partent de AUS.
+- monatsabschluesse : 0 ligne → aucun mois clos ; Lohn A–G ne heurte aucun mois fermé.
+- mitarbeiter sans fonction : 35 sur 142 → l'item « sans fonction = non planifiable » (42, allumage 43) exige l'avis à la Dispo et la liste AVANT allumage.
