@@ -75,6 +75,7 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   lohnkonditionen: { quelle: "kv:state:lohnkonditionen", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   lohnsonderfall: { quelle: "kv:state:lohnsonderfall", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   nachweis: { quelle: "kv:state:nachweis", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  azkeinstellungen: { quelle: "kv:state:azkeinstellungen", tabelle: "lohn_kv_eintraege", migration: "20261113433305_p26_kvs_azkeinstellungen.sql" },
   azkkorrektur: { quelle: "kv:state:azkkorrektur", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   buero: { quelle: "kv:state:buero", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   bueroabschluss: { quelle: "kv:state:bueroabschluss", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },

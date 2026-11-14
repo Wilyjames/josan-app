@@ -203,6 +203,8 @@ export const KV_LESE_QUELLEN = Object.freeze({
     spec: [{ teil: "", pfad: [], form: "objekt" }] },
   nachweis: { schluessel: "state:nachweis", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
     spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  azkeinstellungen: { schluessel: "state:azkeinstellungen", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
   azkkorrektur: { schluessel: "state:azkkorrektur", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
     spec: [{ teil: "", pfad: [], form: "liste" }] },
   buero: { schluessel: "state:buero", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
