@@ -452,3 +452,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   La plainte du propriétaire (22:23Z) n'est pas retrouvée dans le code. Je lui demande un CAS RÉEL (KW, Baustelle, nom). Sans cas, le point reste ouvert dans TROUS et n'est pas posé.
 - Textes « wie gemeldet » : ils restent, PARTOUT. L'ambiguïté levée par CTRL (50zx) est sans objet.
 - 23:25Z · Le propriétaire, mot pour mot : « J nai po acces au staging justw la prod ». → Plus aucune preuve n'est demandée au propriétaire SUR STAGING. Le n°7 (fuhrpark:schaden_jedes_fahrzeug) attendait sa preuve staging avec un compte MA de test : cette preuve sera faite par M6 sur staging avec un compte de test créé sur STAGING SEULEMENT (jamais le compte d'une personne), puis présentée au propriétaire en captures. Toute vérification du propriétaire se fait en prod, en lecture.
+
+## 23:38Z · ORDRE DU PROPRIÉTAIRE · « Corrige en hotfix » (lenteur du Wochenplan)
+- Mot pour mot : « Corrige en hotfix ». Il porte sur la lecture en série au clic sur le Wochenplan (18 paires kv_zeilen_lesen → kv_tabellen_lesen, environ 14 s, trace M4 kh7m).
+- Le propriétaire demande aussi qu'on ne casse pas la lecture et l'écriture ligne par ligne, domaine par domaine. Vérifié par M4 à 23:35Z : intactes (116 domaines, 7166 lignes, 120 domaines en zeile ein, 53 en tables).
+- PÉRIMÈTRE DU HOTFIX : uniquement la FAÇON DE LIRE côté client. On lit les clés ensemble (getViele ou Promise.all) au lieu d'une par une. AUCUN changement de données, de domaines, de portes serveur, ni d'app_config.
+- CHAÎNE : branche m4/hotfix-1114-lecture-serie sur le gel 40 @5fc8653fd6 → banc rouge d'abord (la chaîne en série reproduite avec 11 semaines) puis vert → staging → contrôle CTRL + capture nav37 → FEU M4 → prod → cerises sur 41/42.
