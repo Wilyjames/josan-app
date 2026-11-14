@@ -1700,6 +1700,11 @@
       "koerper:team_alle_entfernen(p_id text, p_grund text)",
       "spalte:team_alle_nachrichten.entfernt_am",
       "spalte:team_alle_nachrichten.entfernt_von"
+    ],
+    "20261113433615": [
+      "funktion:plan_a16_rest_spalten_garde()",
+      "koerper:plan_a16_rest_spalten_garde()",
+      "trigger:schichten.trg_02_a16_spalten_rest"
     ]
   },
   "jamais": {
