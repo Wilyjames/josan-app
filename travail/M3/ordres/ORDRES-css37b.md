@@ -10,67 +10,6 @@ Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b
 
 Comptes : INDÉTERMINÉ 1 · AU 39 65 · LOT EN PROD par une autre branche 112 · REFUSÉ/ABANDONNÉ (mention) 32 · LOT DU 39 non monté (halte ; base plus récente que la prod) 8 · REMPLACÉ (mention) 26 · INTERMÉDIAIRE (bancs, scripts de preuve, docs : aucun code de l'app) 59 · ACCEPTÉ, PAS EN PROD 7 · CODE DE L'APP, aucun verdict lu — à vérifier 32 · AU 39 (par contenu, squash) 12
 
-## 0. Vérifié à la main (preuve lue)
-
-### 0.a ORDRES DU PROPRIÉTAIRE — Lohn, QCM du 11.11 (inbox/A/20261111T202043Z-M2-A-dvxj.md ; mise en œuvre promise par M2 : m2/lohn-entscheide-1111)
-
-Le code de prod suit les réponses du QCM du **09.11** (src/lib/lnOptimierung.js:42-44), pas celles du **11.11**. La branche qui porte le 11.11, m2/lohn-entscheide-1111@f430fb0cae, n'est ni en prod ni au 39 (src/lib/lohnEntscheide1111.js absent des deux).
-
-| source | ordre (en clair) | verdict |
-|---|---|---|
-| dvxj point 2 | plafond du supplément de nuit à 6 h par Schicht, dès le 01.10.2026 | **PAS EN PROD** : 86cba9abef src/lib/lnOptimierung.js:50 `NZ_MAX_6H = false` et :182 exige ce drapeau ET la date `nachtDeckelAb` → aucune donnée datée ne peut l'allumer. Porté par m2/lohn-entscheide-1111@f430fb0cae |
-| dvxj point 6 | changement d'heure : heure de l'horloge (bis − von − pause) dès le 01.10.2026, au lieu du temps vécu | **PAS EN PROD** : prod compte le temps vécu (src/lib/lohn.js:696 et :1403 `gelebteMinuten`) ; `uhrzeitStattGelebtAb` absent de 86cba9abef et de 536a7f2678. Porté par m2/lohn-entscheide-1111@f430fb0cae |
-| dvxj point 3 | AZK Aufbau reste au compte dès le 01.09.2026 | CODE EN PROD (src/lib/lnOptimierung.js:84 `azkImKontoGilt`, champ daté `azkVortragenAb`, src/lib/lnAbgleich.js:153) ; la date par défaut du code est le 01.12.2026 (lnAbgleich.js:152 `LN_OPT_AB`) — le 01.09 dépend des Stammdaten datées, NON lues (prod jamais ouverte) |
-| dvxj points 9 et 12 | VMA Außendienst (code 999) et Werkstudent sans Zulagen, dès le 01.10.2026 | CODE EN PROD (lnOptimierung.js:52-53 ; champs datés `vmaAussendienstAb`, `werkstudentOhneZulagenAb`) ; défaut du code 01.12.2026 — le 01.10 dépend des Stammdaten datées, NON lues |
-| dvxj points 1, 4, 5, 7, 8, 10, 11 | garder l'état de l'app / du plan | sans objet (rien à changer) |
-| dvxj points 13, 14 | en attente | non tranché dans la source |
-| 20261111T193500 RENDU m1/lohn-algo-okt-1111@d549498862 | règle des Stundenzettel réglable (défaut = prod) + 3 bogues du module lohn | **PAS EN PROD** ni au 39 (0/600 lignes) ; aucun verdict trouvé après le RENDU au chef de train |
-
-### 0.b Autres lignes vérifiées à la main
-
-| source | ce qui était demandé | verdict |
-|---|---|---|
-| 20261112T1219 VERDICT A.chef-lib « OUI tl-l-02 : a/tl-l-02-lib-1112 @6e249137a0 » | 4 portes de lecture déclarées STABLES dans src/lib/frische.js:108 (lecture de chat, horloge du gardien…) | **PAS EN PROD** : 86cba9abef src/lib/frische.js:108 inchangé (aucun des 4 noms) ; ni au 39 → **accepté, jamais monté** |
-| 20261112T0903 RENDU A.chef-lib « a/kennzahlen-vorlauf-1112 @76bc1ee8f3 pour le train » | FAUTE kennzahlen : vorlauf.schlechtester corrigé | **PAS EN PROD** ni au 39 (0/24 lignes) ; aucun verdict trouvé |
-| 20261112T0306 RENDU M2 « lohnexport GESAMT : m2/fix-lohnexport-typ-1111 @3ced1f26d4 » (+ banc @e5225555bf) | le total du Lohnexport = le CSV, plus d'écart muet | **PAS EN PROD** ni au 39 (3/213 lignes) ; aucun verdict trouvé |
-| 20261113T1159 RENDU M2.a2-droits « 432360 @7c8cb15515 rejoué : 0 rouge neuf » | migration 432360 (Verlauf : sortie / Stundenlohn) | **PAS EN PROD** ni au 39 (3/214 lignes) ; aucun verdict trouvé |
-| 20261113T0920 RENDU M1.ba-23 « T51 correctif assets @1b1f2a83c7 » | tracker projets (TrackerCockpit/Kurve/Los) | **PAS EN PROD** ni au 39 (0/29 lignes) ; aucun verdict trouvé |
-| 20261113T1410 INFO « PASSÉ M1.a3-lib @d20c94e593 » | wagon 37 a3-lib (LN logic/management) | **AU 39 par contenu** (570/586 lignes dans 536a7f2678 ; 129/586 en prod) |
-| 20261112T1409 INFO « T25 : je retire ma partie écran @38488fad31 (doublon de chef-lib-a @77c4060c61) » | écran T25 « Monat zu » | REMPLACÉ, **EN PROD** : 77c4060c61 ancêtre de 86cba9abef |
-| 20261112T1729 RENDU « m2/nachweis-seul-1112 @7d652a5883 (= nw2, nachweis.js seul) » | fautes-app nachweis | REMPLACÉ, **EN PROD** : 7d652a5883 ancêtre de 86cba9abef |
-| 20261112T1336 RENDU ba-14 « supabase.js sans repli prod @43e2e350fc (OUI chef-lib-a) » | a/off-l-03-lib : supabase.js sans repli vers la prod | **EN PROD** : 43e2e350fc ancêtre de 86cba9abef |
-| 20261112T1745 RENDU fautes-serveur « P2 koepfe … NON proposé (pour la trace) » | m2/koepfe-direkt-1112 (migration 431370) | non proposé par l'auteur (gain trop faible) — rien à monter |
-| 20261112T0911 RENDU « 429970 sortie du 34 (décision A) » | m2/zero-plan-woche-archiv-1112 (migration 429970) | sortie par décision A (collision de fonction) — rien à monter |
-
-### 0.d URGENT / BLOQUE reçus par M2.* sans réponse liée (91 : 73 URGENT, 18 BLOQUE)
-
-La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, SIGNAL-UEBERGABE, gels des trains 35-37, ARRÊT des lectures de prod 13.11 18:24Z, HALTE 14.11 04:48Z) : pas une fonction à mettre en prod. Les lignes qui nomment du code :
-
-| source | ce qui était demandé | verdict |
-|---|---|---|
-| 20261113T0835 URGENT M1→M2.chef-37 « hotfix Quelle fehlt en prod @89ccf69722 » | fusionner le hotfix « source manquante » dans le train 37 | **EN PROD** : 89ccf69722 ancêtre de 86cba9abef |
-| 20261113T0855 URGENT M1→M2.chef-37 « fusionner da87c48200 (3 hotfix en prod) » | fusionner 3 hotfix | **EN PROD** : da87c48200 ancêtre de 86cba9abef |
-| 20261113T0853 URGENT M1→M2.chef-37 « express maj-ouverture @3df81ebcd3 » | fusionner l'express maj-ouverture | **EN PROD** : 3df81ebcd3 ancêtre de 86cba9abef |
-| 20261112T1926 URGENT M1→M2 « NACH_32 418520 = @f5fe6a1d01 » | ordre des migrations 418520 | **EN PROD** par contenu (1/1 ligne) ; 86cba9abef:supabase/migrations/20261112418520_ba09_umbenennen_warueck_verwaltung.sql |
-| 20261112T1935 BLOQUE A.chef-train « rouge neuf … hotfix sombre @5376b30437 » ; « css-403-405 @8ed3af3cb1 » | rouges neufs du train 35 | **EN PROD** : 5376b30437 et 8ed3af3cb1 ancêtres de 86cba9abef |
-| 20261112T1924 BLOQUE M1.ba-12 « T04 @f8ecd0c7ad … je ne tiens pas, revert » | T04 (migration 418410) au train 35 | @f8ecd0c7ad **EN PROD** (ancêtre) ; le revert de T04 annoncé 19:21Z n'est pas vérifié ici |
-| 20261112T1923 URGENT M1.ba-15 « T48 35 : 2 rouges corrigés @b32f4dc35f » | 2 rouges de T48 (bautagebuch/repository.js, diagnose/sammler.js) | **PAS EN PROD** (0/8 lignes) ; le rouge praefixliste de la prod nomme aujourd'hui un AUTRE fichier (modules/arbeitsunfall/warteschlange.js) → besoin actuel non prouvé |
-| 20261113T0352 BLOQUE M1.ba-02 « la chaîne liens demande le drehbuch → NON ; décision t06 à M1/M2 » | décision t06 (drehbuch) | décision non trouvée dans les sources → **INDÉTERMINÉ** |
-| 20261113T0312 BLOQUE M2.s-lib37 « orphelins (b) : lecture prod refusée ; requête prête travail/s-lib37/orph-mesure-b.sql » | mesure des fichiers orphelins en prod | non fait (lecture de prod interdite depuis) ; m2/s-lib37-waise-brouillon-1113@d33aa0e24f (migration 439990) **PAS EN PROD** |
-| 20261114T0446 URGENT M4→M2.chef-37 « PROPRIÉTAIRE : TOUT DOIT RETOURNER en prod — plus de verdict LAISSÉ » | ordre du propriétaire : remettre en prod tout ce qui a été écarté, fonction par fonction | **EN COURS** : c'est l'objet de cet audit |
-
-### 0.c Premières lignes vérifiées
-
-| source | ce qui était demandé | verdict |
-|---|---|---|
-| 20261111T215003Z… FAUTE audit-plan F-PLAN-11 ; décision 20261111T2301 « F-PLAN-11 = A.l-audit-mix (ba-02 retire) » | l'avis d'affectation doit partir pour le PREMIER JOUR planifié, pas le premier Kasten (planStille.js:73) | **PAS EN PROD** : prod @86cba9abef src/modules/einsatzsteuerung/planStille.js sans tri par jour. Correctif écrit et retiré : m1/ba-02-avis-tag-1111@07776d297c (planStille.js + banc f-plan-11-avis-erster-tag). Porteur nommé A.l-audit-mix : le correctif (tri par jour puis heure de début) EST écrit sur a/l-audit-mix-1111@d2c7aba6e7 (planStille.js), jamais monté ; RENDU l-audit-mix v1 (HALTE) 14.11 05:00Z → **accepté, écrit, pas en prod** |
-| 20261114T0449 RENDU « BON Zentrale 390 @8d266b1e65 … RENDU sans pose (HALTE) » | bande Zentrale à 390 px (débordement, voile) | **PAS EN PROD** — BON, non posé à cause de la halte : m4/hotfix-zentrale-390-1114@8d266b1e65 (ZentraleBand.jsx + zentraleBand.css + banc ; 0/118 lignes en prod) |
-| 20261114T0455 VERDICT « 433130 R2 purge : OUI FINAL @e29b453286 — HALTE : pas de montage » | purge R2 (migration 433130 + bancs purge_kopf) | **PAS EN PROD** ni au 39 — OUI final, non monté (halte) : m3/r2-purge-38-1113@e29b453286 |
-| 20261112T125558Z-A_mig-M2-x07d VERDICT « 431200 W1 : OUI » | migration 431200 verlauf_seite_brut (page de Verlauf côté serveur) | **PAS EN PROD** : aucune migration 431200 ni « verlauf_seite_brut » dans 86cba9abef:supabase/migrations ; portée par m3/perf-w1-verlauf-1112 / a/w1-verlauf-lib-1112@3600fbe41b (même constat chez ORDRES-app37 l.15) |
-| 20261111T101739Z-M2_chef-serveur-A-yxmr | relevés du chef-serveur (CHEF-SERVEUR-1111/*, RELEVE-*.md) | INTERMÉDIAIRE : 18 fichiers de documentation/relevé, aucun code ; rien à monter |
-| 20261111T100727Z-M2_chef-preuves-A-adu8 | preuves css-contraste (29 bancs *.rouge.test.js, docs/mesures) | INTERMÉDIAIRE : bancs de preuve rouges, pas un livrable |
-| 20261111T101423Z-M2_chef-profils-b-A-5dt1 | sondes profils gf-f (20 bancs *.rouge.test.js, docs/PROFILS) | INTERMÉDIAIRE : bancs de preuve rouges, pas un livrable |
-
 ## ACCEPTÉ (BON/OUI/monté), PAS EN PROD ni au 39 — oublis à confirmer en premier — 7
 
 | source | lot (le sujet n'est pas recopié : noms possibles) | verdict |
