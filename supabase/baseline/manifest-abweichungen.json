@@ -1334,6 +1334,10 @@
       "koerper:kraftstoff_schicht_neu_garde()",
       "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
       "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
+    ],
+    "20261113432680": [
+      "funktion:arbzg_regelung_setzen(p_an boolean)",
+      "koerper:arbzg_regelung_setzen(p_an boolean)"
     ]
   },
   "jamais": {
