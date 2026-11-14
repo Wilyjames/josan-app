@@ -27,10 +27,12 @@ Recette locale : surcharge `v2:read_from` (vite, `?demo=…`).
 update public.app_config set value = value - 'gf:profil_v2' where key = 'read_from';
 ```
 
-## L6 · le menu GF (13.11.2026, réponse du propriétaire : « Oui sort tout du menu sauf Disposition et Kommunikation »)
+## L6 · le menu GF (13.11.2026, réponse du propriétaire : « Oui sort tout du menu sauf Disposition et Kommunikation » ; réécrit le 14.11, décision M4 …44fl)
 Avec "an", et pour le profil chefin seulement :
-- en tête, GESCHÄFTSFÜHRUNG : Aufgabenblick (`gfaufgaben`, écran d'arrivée), Lagebild (`gfcockpit`), Abteilungen im Blick (`gfkontrolle`), Steuerung & Leitlinien (`gfsteuerung`) ;
+- en tête, GESCHÄFTSFÜHRUNG : une seule entrée, le cockpit (`gfcockpit`, écran d'arrivée). Il porte 4 ONGLETS (`GfReiter.jsx`) : Aufgabenblick (ouvert d'abord), Lagebild, Abteilungen im Blick, Steuerung & Leitlinien. Même vue, même droit `ansicht.gfcockpit` ;
 - puis PLANUNG (Material et Kraftstoff y sont), KOMMUNIKATION, UNTERKUNFT & FAHRTEN : copiés de NAVG tels quels, dans l'ordre de NAVG ;
-- tout le reste sort du MENU, mais pas des droits : on y arrive par « Details ansehen ». `DISPO_ALLOW.chefin` reçoit les 3 vues neuves et ne perd rien.
-AUS : `gfNav` rend NAVG lui-même, donc le menu ne change pas ; l'écran d'arrivée reste la Lage. Les 3 vues neuves y retombent sur l'écran `gfcockpit` d'aujourd'hui.
+- tout le reste sort du MENU, mais pas des droits : on y arrive par « Details ansehen ».
+- `DISPO_ALLOW` n'est PAS touché : aucune vue neuve, aucun droit neuf, aucune migration (la première version ajoutait 3 vues au roles.js l.223 : 3 droits sans libellé dans les Stammdaten même AUS, et 13 bancs rouges).
+AUS : `gfNav` rend NAVG lui-même, donc le menu ne change pas ; l'écran d'arrivée reste la Lage ; GfCockpit rend le cockpit d'aujourd'hui (sans onglets).
+Lignes : travail/M4/lignes/T41/GF-04.txt (App.jsx 7 lignes, roles.js 1 ligne : l'arrivée).
 Banc : src/modules/koordination/__tests__/gf38-l6-menu.test.js.
