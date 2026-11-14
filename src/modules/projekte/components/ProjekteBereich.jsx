@@ -22,10 +22,10 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import MonatGeaendertHinweis from "./MonatGeaendertHinweis.jsx"; import { MONAT_GEAENDERT_SCHALTER } from "../monatGeaendert.js";   /* PN-20 */ import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast, nachtragNaechste, NACHTRAG_ZAHLUNG_SCHALTER } from "../nachtrag.js"; import NachtragZahlung from "./NachtragZahlung.jsx"; import NachtragNachweis from "./NachtragNachweis.jsx";   /* PN-07, PN-08 */ import { schalterAn } from "../../../data/backendFlag.js"; import MonatGeaendertHinweis from "./MonatGeaendertHinweis.jsx"; import { MONAT_GEAENDERT_SCHALTER } from "../monatGeaendert.js";   /* PN-20 */ import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -759,7 +759,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   ? <span className="kf-chip grau" data-anker="projekte.marge.nicht-messbar">
                     {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
                   : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                    {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>}
+                    {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>}
                 {f.erloesMoeglichCt > 0 && !f.erloesFehlt &&   /* revue 11.11 (P-15) : sans Erlös, « möglich bis » non plus */
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
@@ -1073,8 +1073,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
-            const naechste = (NACHTRAG_UEBERGANG[n.status] || [])
-              .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt"));
+            const naechste = nachtragNaechste(n.status)   // PN-10 : genehmigt → storniert sous projekte:nachtrag_storno
+              .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt" && !(n.status === "genehmigt" && s === "storniert")));
             return (
               /* 14.10.2026, ANC3 — `chefin-nachtrag` (14 cit.) : LE GESTE QUI
                  TRANCHE un Nachtrag. Le circuit est ancré de bout en bout
@@ -1127,7 +1127,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
-                </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
+                </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-07 (K21.17 b) : Zahlungseingang, AUS = rien */}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-08 (K21.13) : Nachweis, AUS = rien */}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}
                 {(() => {

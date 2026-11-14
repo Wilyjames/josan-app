@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP 
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js"; import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
+import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -283,7 +283,7 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 // La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
 // première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
 // par useQuery — une constante ici la rendait invisible à la garde (29.09).
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
+const invalidiere = () => { try { return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["projekte"] })).then(() => {}, (e) => { console.warn("[projekte] Auffrischung", e); }); } catch { return Promise.resolve(); /* hors app */ } };   // PN-11 (sim5 O5) : l'écran attend la relecture
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
 /* ============================================================
@@ -357,7 +357,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -392,9 +392,9 @@ const _projekteRepositoryRoh = {
       await sSet(PROJEKTE_KEY, alle);
     });
     if (unveraendert) return;
-    invalidiere(); await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,   // W3 · 27.10 : l'écran relit le projet DÈS qu'il est écrit — il attendait la file du Verlauf (« Verbraucht » restait à 0,00 €)
+    await invalidiere(); await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,   // W3 · 27.10 : l'écran relit le projet DÈS qu'il est écrit — il attendait la file du Verlauf (« Verbraucht » restait à 0,00 €)
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
-    invalidiere();
+    await invalidiere();
   },
 
   /** ============================================================
@@ -474,7 +474,7 @@ const _projekteRepositoryRoh = {
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg, entschieden, archiviert: entschieden.length, papierkorb: weg > 0 } });
-    invalidiere();
+    await invalidiere();
   },
 
   // ============================================================
@@ -520,7 +520,7 @@ const _projekteRepositoryRoh = {
     if (schon) return schon;
     await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_gespeichert", akteur,
       grund: v.grund, ref: { projektId, varianteId: v.id, option: v.option }, nachher: varianteText(v) });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -559,7 +559,7 @@ const _projekteRepositoryRoh = {
       id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
       text: [titel, ...v.bedingungen].join(" · "),
       ziel: { view: "projekte" } });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -597,7 +597,7 @@ const _projekteRepositoryRoh = {
     if (vorher === "angenommen") {
       try { await notificationsRepository.zurueckziehen("mb-ann:" + varianteId); } catch { /* la cloche était déjà partie */ }
     }
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -613,7 +613,7 @@ const _projekteRepositoryRoh = {
     });
     if (gleich) return; await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
       ref: { kunde: k, funktion: code }, nachher: String(preis) });
-    invalidiere();
+    await invalidiere();
   },
 
   // ---------- Nachträge : le circuit ----------
@@ -660,7 +660,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -728,7 +728,7 @@ const _projekteRepositoryRoh = {
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
     if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
-    invalidiere();
+    await invalidiere();
     return n;
   },
 };
@@ -801,7 +801,7 @@ _projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, feld
     vorher: nachtragFelderText(aenderungen, "vorher"), nachher: nachtragFelderText(aenderungen, "nachher"),
     details: { aenderungen },
     ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
-  invalidiere();
+  await invalidiere();
   return n;
 };
 projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("nachtrag")).nachtragAendern;   // PJ-01 (07.11.2026) : le circuit Nachtrag sous `nachtrag`
@@ -852,7 +852,68 @@ _projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFest
   if (!neu) return n;
   await logEreignis({ domaene: "projekte", aktion: "nachtrag_antrag_datum", akteur, nachher: n.antragDatum,
     ref: { nachtragId: id, nr: n.nr, projektId: n.projektId } });
-  invalidiere();
+  await invalidiere();
   return n;
 };
 projekteRepository.antragDatumFestschreiben = mitWache({ antragDatumFestschreiben: _projekteRepositoryRoh.antragDatumFestschreiben }, torWache("nachtrag")).antragDatumFestschreiben;   // sous `nachtrag`, comme le circuit (PJ-01)
+
+// ============================================================
+//  PN-07 (train 41, couloir C3b, 14.11.2026) — QCM K21.17(b) : L'ENCAISSEMENT, UN PAS À PART ET FACULTATIF.
+//  Source feat/qcm-g1 @48a53638f6 (nachtragZahlung), réécrit sur le gel 39. Permis seulement sur un Nachtrag
+//  « abgerechnet » (encaisser ce qui n'est pas facturé n'est pas un fait du dossier) ; ne change NI le statut NI
+//  l'Erlös ; s'ajoute à `zahlungen` ; trace au Verlauf (nachtrag_zahlung_erfasst, libellé demandé à M4 VERLAUF).
+//  AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture). Même porte que le circuit (torWache « nachtrag »).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, betrag, datum, hinweis = "" } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Zahlungseingang ist noch nicht freigeschaltet");
+  const fehler = nachtragZahlungFehler({ betrag, datum });
+  if (fehler) throw new Error(fehler);
+  const wert = Math.round(Number(String(betrag).replace(",", ".")) * 100) / 100;
+  let n = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    if (alle[i].status !== "abgerechnet") throw new Error("Ein Zahlungseingang gehört zu einem abgerechneten Nachtrag");
+    const eintrag = { id: uid(), betrag: wert, datum: clean(datum), hinweis: clean(hinweis), erfasstVon: akteurPerson(akteur), ts: new Date().toISOString() };
+    n = { ...alle[i], zahlungen: [...(alle[i].zahlungen || []), eintrag] };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung_erfasst", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, nachher: String(wert), grund: clean(hinweis) || undefined });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteRepositoryRoh.nachtragZahlung }, torWache("nachtrag")).nachtragZahlung;
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 : LE NACHWEIS SE COMPLÈTE APRÈS LA SAISIE.
+//  Un Nachtrag se note avant d'avoir sa pièce sous la main ; ses pièces, Einsätze (SID) et
+//  Leistungsnachweise se posent ensuite ici, par la même porte que le circuit (torWache « nachtrag »),
+//  et laissent une trace au Verlauf (nachtrag_nachweis_ergaenzt, libellé demandé à M4 VERLAUF).
+//  Source feat/qcm-g1 @8297f28d0c (nachtragNachweisSetzen), réécrit sur le gel 39. Le statut, le montant
+//  et l'Erlös ne bougent pas. AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Nachweis am Nachtrag ist noch nicht freigeschaltet");
+  const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+  let n = null, vorher = 0;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    vorher = nachtragNachweis(alle[i]).anzahl;
+    n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis_ergaenzt", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, vorher: String(vorher), nachher: String(nw.anzahl),
+    details: { dateien: nw.dateien.length, einsaetze: nw.einsaetze.length, lnIds: nw.lnIds.length } });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;
