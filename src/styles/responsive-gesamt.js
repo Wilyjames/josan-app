@@ -41,18 +41,18 @@ export const CSS_RESPONSIVE_GESAMT = `
    Nutzers (80-200 %) multipliziert weiter : 140 % auf 2 560 px ergibt
    140 % × 1,3.
    ============================================================ */
-:root{
+html[data-r311]{
  --fsb-3xs:var(--fs-3xs);--fsb-xxs:var(--fs-xxs);--fsb-xs:var(--fs-xs);--fsb-sm:var(--fs-sm);
  --fsb-md:var(--fs-md);--fsb-lg:var(--fs-lg);--fsb-xl:var(--fs-xl);--fsb-2xl:var(--fs-2xl);
  --fsb-3xl:var(--fs-3xl);--fsb-4xl:var(--fs-4xl);--fsb-5xl:var(--fs-5xl);
  --sideb-w:var(--side-w);--sideb-w-eng:var(--side-w-eng);--sideb-w-max:var(--side-w-max);
  --gross-faktor:1;
 }
-@media screen and (min-width:1600px){:root{--gross-faktor:1.1}}
-@media screen and (min-width:1920px){:root{--gross-faktor:1.2}}
-@media screen and (min-width:2400px){:root{--gross-faktor:1.3}}
+@media screen and (min-width:1600px){html[data-r311]{--gross-faktor:1.1}}
+@media screen and (min-width:1920px){html[data-r311]{--gross-faktor:1.2}}
+@media screen and (min-width:2400px){html[data-r311]{--gross-faktor:1.3}}
 @media screen and (min-width:1600px){
- body{
+ html[data-r311] body{
   --fs-3xs:round(calc(var(--fsb-3xs) * var(--gross-faktor)),1px);
   --fs-xxs:round(calc(var(--fsb-xxs) * var(--gross-faktor)),1px);
   --fs-xs:round(calc(var(--fsb-xs) * var(--gross-faktor)),1px);
@@ -76,12 +76,12 @@ export const CSS_RESPONSIVE_GESAMT = `
    Rahmen : gemessen 1 571 und 1 595 px in 1 470. Sie wachsen deshalb mit dem
    HALBEN Faktor (1,05 / 1,1 / 1,15) : lesbarer als vorher, und die Spalten
    bleiben im Rahmen. Dieselben zwei Ebenen : --fsb-* kommt von :root. */
-:root{--tabellen-faktor:1}
-@media screen and (min-width:1600px){:root{--tabellen-faktor:1.05}}
-@media screen and (min-width:1920px){:root{--tabellen-faktor:1.1}}
-@media screen and (min-width:2400px){:root{--tabellen-faktor:1.15}}
+html[data-r311]{--tabellen-faktor:1}
+@media screen and (min-width:1600px){html[data-r311]{--tabellen-faktor:1.05}}
+@media screen and (min-width:1920px){html[data-r311]{--tabellen-faktor:1.1}}
+@media screen and (min-width:2400px){html[data-r311]{--tabellen-faktor:1.15}}
 @media screen and (min-width:1600px){
- :is(.table-scroll,.tbl-wrap,.matrix-scroll){
+ html[data-r311] :is(.table-scroll,.tbl-wrap,.matrix-scroll){
   --fs-3xs:round(calc(var(--fsb-3xs) * var(--tabellen-faktor)),1px);
   --fs-xxs:round(calc(var(--fsb-xxs) * var(--tabellen-faktor)),1px);
   --fs-xs:round(calc(var(--fsb-xs) * var(--tabellen-faktor)),1px);
@@ -119,25 +119,25 @@ export const CSS_RESPONSIVE_GESAMT = `
    dem Ort ; der Rest der Zeile bleibt leer, statt sie auseinanderzuziehen. Darunter bleibt die
    Flex-Zeile, die am Telefon umbricht, wie bisher.
    ============================================================ */
-[data-anker="einsatzleiter-cockpit-accueil"]>.sec{container-type:inline-size;container-name:cockheute}
+html[data-r311] [data-anker="einsatzleiter-cockpit-accueil"]>.sec{container-type:inline-size;container-name:cockheute}
 @container cockheute (min-width:520px){
- .sec-b:has(>.drow){display:grid;justify-content:start;column-gap:var(--sp-3);
+ html[data-r311] .sec-b:has(>.drow){display:grid;justify-content:start;column-gap:var(--sp-3);
   grid-template-columns:max-content minmax(0,14em) max-content minmax(0,11em) repeat(4,max-content)}
- .sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
- .sec-b>:not(.drow){grid-column:1/-1}
- .drow>.w150{width:auto;min-width:0}
- .drow>.time-pill,.drow>.tagfn{justify-self:start}
- .drow>.grow{min-width:0}
+ html[data-r311] .sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+ html[data-r311] .sec-b>:not(.drow){grid-column:1/-1}
+ html[data-r311] .drow>.w150{width:auto;min-width:0}
+ html[data-r311] .drow>.time-pill,html[data-r311] .drow>.tagfn{justify-self:start}
+ html[data-r311] .drow>.grow{min-width:0}
 }
 /* Die Etiketten der acht Kacheln : 10 px Versalien waren auf 2 000 px
    Fläche unlesbar. Eine Stufe höher (--fs-xs), nur im Cockpit-Kachelband. */
-.kpis.big .kl{font-size:var(--fs-xs)}
+html[data-r311] .kpis.big .kl{font-size:var(--fs-xs)}
 /* Die acht Kacheln des Cockpits brachen zwischen 1 021 und ~1 900 px als
    6 + 2 um (auto-fit, 150 px Mindestbreite) : eine verwaiste Zeile mit zwei
    Kacheln und sechs leeren Plätzen. Jetzt 4 + 4, ab 1 800 px alle acht in
    einer Reihe. Unter 1 021 px gelten die Regeln von styles.js (4, dann 2). */
-@media screen and (min-width:1021px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media screen and (min-width:1800px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media screen and (min-width:1021px){html[data-r311] [data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (min-width:1800px){html[data-r311] [data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}}
 /* ---- fin (b) ---- */
 /* ============================================================
    (c) TABELLEN UND LISTEN.
@@ -178,29 +178,29 @@ export const CSS_RESPONSIVE_GESAMT = `
    Tabelle 1 226 px in 1 066 : sie bricht jetzt in höchstens 16 em um.
    Unter 621 px ist die Tabelle eine Kartenliste (tbl-karten) : unberührt.
    ============================================================ */
-.ki-tabelle{container-type:inline-size;container-name:kitab}
+html[data-r311] .ki-tabelle{container-type:inline-size;container-name:kitab}
 @media screen and (min-width:1600px){
- .ki-kopf,.ki-zeile{grid-template-columns:minmax(calc(160px * var(--gross-faktor)),1.3fr) minmax(calc(176px * var(--gross-faktor)),1.2fr) calc(150px * var(--gross-faktor)) minmax(calc(128px * var(--gross-faktor)),.9fr) calc(128px * var(--gross-faktor))}
+ html[data-r311] .ki-kopf,html[data-r311] .ki-zeile{grid-template-columns:minmax(calc(160px * var(--gross-faktor)),1.3fr) minmax(calc(176px * var(--gross-faktor)),1.2fr) calc(150px * var(--gross-faktor)) minmax(calc(128px * var(--gross-faktor)),.9fr) calc(128px * var(--gross-faktor))}
 }
 @container kitab (max-width:839px){
- .ki-kopf{display:none}
- .ki-zeile{grid-template-columns:1fr auto;gap:8px;padding:12px 14px}
- .ki-kat,.ki-wahl,.ki-wahl-z,.ki-status{grid-column:1/-1}
- .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted)}
- .ki-wahl-z:before{display:block;margin-bottom:4px}
- .ki-wirkt{justify-content:flex-start;gap:8px;text-align:left}
- .ki-betrag{justify-content:flex-end;align-items:baseline;gap:8px}
+ html[data-r311] .ki-kopf{display:none}
+ html[data-r311] .ki-zeile{grid-template-columns:1fr auto;gap:8px;padding:12px 14px}
+ html[data-r311] .ki-kat,html[data-r311] .ki-wahl,html[data-r311] .ki-wahl-z,html[data-r311] .ki-status{grid-column:1/-1}
+ html[data-r311] .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted)}
+ html[data-r311] .ki-wahl-z:before{display:block;margin-bottom:4px}
+ html[data-r311] .ki-wirkt{justify-content:flex-start;gap:8px;text-align:left}
+ html[data-r311] .ki-betrag{justify-content:flex-end;align-items:baseline;gap:8px}
 }
 @container kitab (max-width:639px){
- .ki-zeile{grid-template-columns:1fr}
- .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
+ html[data-r311] .ki-zeile{grid-template-columns:1fr}
+ html[data-r311] .ki-wirkt,html[data-r311] .ki-betrag{grid-column:1/-1;justify-content:space-between}
 }
-.kf-chip:not(:where([hidden])),.wchip:not(:where([hidden])){display:inline-block}
-.kf-item-g:has(>.kf-chip){display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+html[data-r311] .kf-chip:not(:where([hidden])),html[data-r311] .wchip:not(:where([hidden])){display:inline-block}
+html[data-r311] .kf-item-g:has(>.kf-chip){display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
 @media (min-width:621px){
- .lohn-tbl>tbody>tr>td:first-child{min-width:12em}
- .lohn-tbl>tbody>tr>td:last-child{white-space:normal}
- .lohn-tbl>tbody>tr>td>.hint{white-space:normal;min-width:10em;max-width:16em;margin-left:auto}
+ html[data-r311] .lohn-tbl>tbody>tr>td:first-child{min-width:12em}
+ html[data-r311] .lohn-tbl>tbody>tr>td:last-child{white-space:normal}
+ html[data-r311] .lohn-tbl>tbody>tr>td>.hint{white-space:normal;min-width:10em;max-width:16em;margin-left:auto}
 }
 /* 4 · WOCHENPLAN AM TELEFON : die Tür « ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h »
    jeder Baustellen-Zeile (Wortlaut 400) hatte flex:1 mit Basis 0 in einer
@@ -209,7 +209,7 @@ export const CSS_RESPONSIVE_GESAMT = `
    « + Früh », der Rest unter overflow:hidden. Sie nimmt jetzt eine eigene
    volle Zeile ; die anderen Knöpfe brechen darunter um wie bisher. */
 @media (max-width:620px){
- .wm-band-tun>.wm-schicht-tuer{flex:1 1 100%}
+ html[data-r311] .wm-band-tun>.wm-schicht-tuer{flex:1 1 100%}
 }
 /* ---- fin (c) ---- */
 
@@ -223,11 +223,11 @@ export const CSS_RESPONSIVE_GESAMT = `
    Telefon und am Tablet (unter 1 600 px) ändert sich nichts.
    ============================================================ */
 @media screen and (min-width:1600px){
- .modal{max-width:calc(500px * var(--gross-faktor))}
- .modal.schmal{max-width:calc(420px * var(--gross-faktor))}
- .modal.mittel{max-width:calc(760px * var(--gross-faktor))}
- .modal.modal-weit{max-width:calc(880px * var(--gross-faktor))}
- .modal.gross{max-width:calc(900px * var(--gross-faktor))}
+ html[data-r311] .modal{max-width:calc(500px * var(--gross-faktor))}
+ html[data-r311] .modal.schmal{max-width:calc(420px * var(--gross-faktor))}
+ html[data-r311] .modal.mittel{max-width:calc(760px * var(--gross-faktor))}
+ html[data-r311] .modal.modal-weit{max-width:calc(880px * var(--gross-faktor))}
+ html[data-r311] .modal.gross{max-width:calc(900px * var(--gross-faktor))}
 }
 /* ---- fin (d) ---- */
 
@@ -243,11 +243,11 @@ export const CSS_RESPONSIVE_GESAMT = `
    621 px gelten weiter die Regeln von styles.js, hier ändert sich nichts.
    ============================================================ */
 @media (pointer:coarse) and (min-width:621px){
- :is(.content,.macontent,.modal) :is(button,[role=button],summary,a.ca-btn){min-height:44px}
- :is(.content,.macontent,.modal) :is(button,[role=button],a.ca-btn){min-width:44px}
- :is(.content,.macontent,.modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]),select){min-height:44px}
- :is(.content,.macontent,.modal) .linkbtn{display:inline-flex;align-items:center;justify-content:center}
- :is(.content,.macontent,.modal) :is(.jd-g,.ja-chip){display:inline-flex;align-items:center}
+ html[data-r311] :is(.content,.macontent,.modal) :is(button,[role=button],summary,a.ca-btn){min-height:44px}
+ html[data-r311] :is(.content,.macontent,.modal) :is(button,[role=button],a.ca-btn){min-width:44px}
+ html[data-r311] :is(.content,.macontent,.modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]),select){min-height:44px}
+ html[data-r311] :is(.content,.macontent,.modal) .linkbtn{display:inline-flex;align-items:center;justify-content:center}
+ html[data-r311] :is(.content,.macontent,.modal) :is(.jd-g,.ja-chip){display:inline-flex;align-items:center}
 }
 /* ---- fin (d2) ---- */
 
@@ -271,12 +271,12 @@ export const CSS_RESPONSIVE_GESAMT = `
    standen als 3 + 1. Unter 520 px 2 × 2, darüber vier in einer Reihe.
    ============================================================ */
 @media (max-width:620px){
- .maapp .lma-horizonte{align-items:stretch}
- .maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
- .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-r311] .maapp .lma-horizonte{align-items:stretch}
+ html[data-r311] .maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-r311] .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:519px){
- .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-r311] .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* ---- fin (e) ---- */
 `;
