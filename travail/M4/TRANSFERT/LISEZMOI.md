@@ -295,4 +295,5 @@ Un audit en lecture seule a relu tout le dossier contre DECISIONS et les boîtes
 ### 11.6 Historiques (Verlauf) au 17:42Z
 - Sur le bus (TRANSFERT/verlauf/) : M4, CTRL, A.mig, a2-droits, SOCLE-RESEAU, HORS-LIGNE, PERF, A11Y-TUTO, nav37, RAPPELS, ASM-41-42.
 - REFUSÉS par la garde de permission de LEUR session (publier un historique dans un dépôt), et ils ne l'ont pas contournée : ASM-40 (export local fait, 837 messages, relu) et DATENCENTER (export local fait, 466 messages, relu). Leur REPRISE est écrite et porte la substance. Pour qu'ils entrent au dépôt, il faut la permission du propriétaire DANS ces sessions. Sinon, la fenêtre neuve s'appuie sur la reprise.
-- En attente : VERLAUF, DIAG.
+- VERLAUF : présent (@f864e32fc9). DIAG : écrit sur sa branche m4/t41-transfert-reprise-diag-1114 @8b2b014d06, recopié sur le bus par DIAG (demandé 17:44Z).
+- Outil durci 17:44Z (noms dans les slugs) ; DIAG repasse sa vérification sur tous les historiques.

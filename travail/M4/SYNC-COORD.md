@@ -301,3 +301,11 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - TRANSFERT vers M6 : dossier complet (LISEZMOI, BRANCHES, PROMPT, reprises en cours). Plafond de sessions levé par le propriétaire.
 - Gel 41 : 41 @de9ab99c9b ; la fiche zuruecksetzen sans noms est le dernier verrou kontrollen. Livrés non posés (C-LN-a, ma-a, P33) → liste M5 → CTRL.
 - 42 : collision 433310 à trancher par A.mig et CTRL.
+
+## 17:44Z · M4
+- M6 ACTIF : ACCUSÉ M6 17:30Z ; 14 fenêtres neuves 17:31–17:35Z, elles ne poussent rien avant « REPRIS ». ACCUSÉS reçus : CTRL, ASM-41-42, ASM-40, A.mig, a2-droits, DIAG, SOCLE-RESEAU. Aucun « REPRIS » encore → aucune ancienne archivée.
+- Demande M6 17:43Z : lire LISEZMOI §10-11, vérifier les MODÈLES (archiver/recréer au mauvais modèle), donner son historique à chaque fenêtre neuve, push complet des anciennes avant REPRIS.
+- Audit indépendant corrigé (LISEZMOI §11, PROMPT-M6, DECISIONS 17:42Z, TROUS).
+- Historiques : 12 sur le bus ; DIAG sur sa branche (recopie demandée) ; ASM-40 et DATENCENTER refusés par leur garde (reprise suffit).
+- err24 prod 0.6 h : 0 erreur. Prod 39 : attend VERROU (nav37 60 captures 1440 + 2 cloche 390).
+- M5 et M3 : message 17:42Z (VW-04, B14 b', transfert → M6).
