@@ -36,8 +36,10 @@ describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
     expect(new Set(s).size).toBe(s.length);
   });
   it("die Standards sind die Konstanten des Codes", () => {
-    expect(eintragFuer("nz.max6h").wert).toBe(NZ_MAX_6H);
-    expect(eintragFuer("nz.maxStunden").wert).toBe(NZ_MAX_STUNDEN);
+    // P1 P49 (14.11) : A8 = Q4, refusé par le propriétaire → lecture seule (« code »), aucune clé réglable
+    expect(eintragFuer("nz.max6h")).toBe(null); expect(eintragFuer("nz.maxStunden")).toBe(null);
+    for (const id of ["A8-nz-6h", "A8-nz-stunden"]) { const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id); expect(e.art, id).toBe("code"); expect(e.schluessel, id).toBeUndefined(); }
+    expect(LOHN_EINSTELLUNGEN.find((x) => x.id === "A8-nz-6h").standard).toBe(NZ_MAX_6H ? "an" : "aus"); expect(LOHN_EINSTELLUNGEN.find((x) => x.id === "A8-nz-stunden").standard).toBe(`${NZ_MAX_STUNDEN} h`);
     expect(eintragFuer("fz.ganzeSchicht").wert).toBe(FZ_GANZE_SCHICHT);
     expect(eintragFuer("mindest.tagMinuten").wert).toBe(MINDEST_TAG_MINUTEN);
     expect(eintragFuer("vma.ln.satz").wert).toBe(LN_VMA.satz);
