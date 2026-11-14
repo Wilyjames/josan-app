@@ -1,0 +1,28 @@
+# PREPA — M1.ba-22, couloir C7 Material (compte M5)
+
+Mis à jour : 14.11 09:03Z. Lecture seule : AUCUN CODE avant le commit du gel du 39.
+Mesures sur la prod @86cba9abef (origin/coord/train-ecrans-5). « 39 » mesuré sur a/train39b-1113 @536a7f2678 (en attendant le commit du gel).
+Conflits : git merge-tree --write-tree prod × tête de la source.
+
+| item | source (tête) | derrière / devant la prod | fichiers src+supabase (taille) | conflit avec la prod | jeton | migration | interrupteur | état en prod / remarque |
+|---|---|---|---|---|---|---|---|---|
+| MT-01 | m1/ba-05-material-1111 @371e5ebea4 | 2471 / 34 | 65 (+1702 −131) | OUI : material/logic.js, repository.js, MaterialAktionSheet.jsx, MaterialMaBereich.jsx ; 3 bancs fuhrpark | non | non (418420 posée = 429310) | material.ma_nicht_erhalten | absent ; source hors du 39b. Branche très vieille : on reprend les fonctions une à une, pas une fusion. Prouver chaque fonction contre ba05-w2 avant d'écrire (3 copies de ba-05) |
+| MT-02 | m1/ba-05-material-1111 (même tête) | idem | material/repository.js, logic.js | OUI (mêmes fichiers) | non | non | — | absent ; après MT-01 |
+| MT-03 | m1/ba-05-material-1111 (même tête) | idem | material/* | OUI | non | non | — | absent ; après MT-01 ; taille G |
+| MT-04 | m1/ba-05-suite-1111 @b9d2a0f3b6 (doublon a/u-app3-c-1111 @3fe94aee66 : on ne prend qu'une source, ba-05-suite) | 2071 / 28 | 35 (+858 −73) | OUI : MaterialVerfolgung.jsx, material/repository.js, fahrgemeinschaft/repository.js, echtzeitKarte.js | App.jsx l.15776 (verbrauch30) | non | material_inventarfeld_recht AUS + Teilannahme AUS | absent. echtzeitKarte.js : jamais touché à la main (régénéré). fahrgemeinschaft/repository.js hors couloir : à rendre à C6b |
+| MT-05 | a/corr-g3-divers-1111 @28c8e4967b | 5413 / 7 | 21 (+1095 −29) | OUI : MaterialMiete.jsx, MaterialAktionSheet.jsx, MaterialVerfolgung.jsx, logic.js, repository.js, manifest-abweichungen.json | non | non | — | absent (aucune trace P064-02 / P064-06 ; « offener Vorschlag » absent). On reprend seulement la partie Miete |
+| MT-06 | l4c-d3 @013b50b65a | 15239 / 62 | 51 (+6718 −186), dont material/stammdaten.js +110, repository.js +14 | OUI : App.jsx, i18n.js, i18n.auto.js + bancs | App.jsx | non | — | absent (material/stammdaten.js n'existe pas en prod). La source touche aussi unterkunft et verwaltung : on ne prend que material + 1 ligne verlauf/aktionen.js (porteur SQL) |
+| MT-07 | revert-material-teamleiter @63c50e2650 | 13451 / 1 | 7 (+159 −123) | OUI (roles.js + bancs) | roles.js | non | — | DÉJÀ EN PROD : src/lib/roles.js:930 MATERIAL_SCHREIBT sans teamleiter. Rien à coder ; à retirer du 41 (M4 tranche) |
+| MT-08 | fix/r34-material-knopf @f196b19c59 (= fix/r33-modul-unterkunft-fuhrpark) | 12196 / 1 | 2 (+66 −5) | OUI : MaterialVerfolgung.jsx | non | non | — | absent : en prod le bouton est CACHÉ sans droit (MaterialVerfolgung.jsx:1084 « darfIchSchreiben && »), pas grisé avec motif. Petit |
+| MT-09 | l4c-anc2 @8b5d5c553e | 15248 / 5 | App.jsx 34 l. (10 ancres) | OUI : App.jsx | App.jsx | non | — | absent : data-anker="material" n'est pas dans la prod. On ne prend que l'ancre material (1 ligne remplacée) |
+| 42 : Mietmaterial Kaution + fin de Baustelle | aucune source (décision du propriétaire, PLAN-DE-TRAVAIL l.558) | — | — | — | à voir | à voir | AUS | jamais écrit. Pas de vue Buchhaltung pour la Lohnbuchhaltung |
+
+## Ordre proposé (après le gel du 39)
+1. MT-08, MT-05 (petits, sans jeton).
+2. MT-01 → MT-02 → MT-03 (même source, fonction par fonction).
+3. MT-04, puis MT-06 et MT-09 au jeton App.jsx (une demande groupée à M5).
+4. MT-07 : rien à coder (déjà en prod).
+
+## Besoins
+- Commit du gel du 39 (pour remesurer les conflits).
+- Tête exacte de ba05-w2 dans le 39 : m3/ba05-w2-38-1113 @691d7122d9 n'est pas ancêtre de a/train39b-1113.
