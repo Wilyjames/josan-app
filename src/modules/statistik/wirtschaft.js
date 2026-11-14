@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // ST-17 (train 42) : statistik:eingang_gedeckelt
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -1411,11 +1411,11 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
     if (fakturiert > 0)
       out.push({ datum, art: "erloes_fakturiert", betrag: fakturiert, id: r.nr, quelle: "rechnungsregister" });
     const eingegangen = R2((+r.eingNetto || 0) * q);
-    if (eingegangen > 0)
-      out.push({ datum, art: "erloes_eingegangen", betrag: eingegangen, id: r.nr, quelle: "rechnungsregister" });
+    const eingBetrag = eingangGedeckeltAn() ? R2(Math.min(eingegangen, Math.max(0, fakturiert))) : eingegangen; if (eingBetrag > 0)   // ST-17 : EIN, l'encaissé ne dépasse jamais le facturé net d'avoirs (= l'Erlös de buildGeld)
+      out.push({ datum, art: "erloes_eingegangen", betrag: eingBetrag, id: r.nr, quelle: "rechnungsregister" });
   }
   return out;
-}
+} export const EINGANG_GEDECKELT_SCHALTER = "statistik:eingang_gedeckelt"; export function eingangGedeckeltAn() { try { return eingSchalterAn(EINGANG_GEDECKELT_SCHALTER); } catch { return false; } }   // ST-17 (train 42), AUS par défaut
 
 /* ------------------------------------------------------------
  *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
