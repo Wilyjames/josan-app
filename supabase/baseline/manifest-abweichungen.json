@@ -1515,6 +1515,12 @@
     "20261113432950": [
       "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
       "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
+    ],
+    "20261111429943": [
+      "funktion:abschluss_journal_nur_anfuegen_an()",
+      "koerper:abschluss_journal_nur_anfuegen_an()",
+      "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
+      "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
     ]
   },
   "jamais": {
