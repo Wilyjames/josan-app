@@ -1,0 +1,38 @@
+# aktionen.js · train 41 · écrivain unique VERLAUF (M4) — 2 LIGNES, remplacement seul, 0 insertion.
+# ANCIENNES LIGNES LUES SUR origin/m4/train41-cand-v2-1114 @bf3d9a1ad9 (1486 lignes avant comme après).
+#
+# LIGNE 407 — DEMANDE : P82 (M2, Audit-Mappe · parcours guidé en six pas), relayée par CTRL le 14.11 12:57Z.
+#   Émetteur déjà dans le candidat : src/data/repositories/auditMappe.js:463 (`rahmenSetzen`, source P82
+#   @57be28b84c). C'est le SEUL code neuf du commit P82 (vérifié sur son diff entier).
+#
+# LIGNE 814 — PERSONNE NE L'A DEMANDÉE : TROUVÉE EN JOUANT LE BALAYAGE. Le candidat porte un SECOND
+#   code émis sans libellé — `rechnung_zuordnung_zurueckgesetzt`, émetteur
+#   src/modules/ln/rechnungRepository.js:397 (`zuruecksetzen`, P3 P40 part ln de M3.lnp3, entré au
+#   candidat par 6f53e301f2, source m3/t41-ln-a-1114 @d36263e1c6), sous l'interrupteur
+#   ln:rechnung_rueckweg (AUS). Son émetteur est donc déjà là : le libellé entre avec lui.
+#
+# ATTENTION — SANS CES DEUX LIGNES LE CANDIDAT 41 v2 EST ROUGE TOUT SEUL (mesuré sur @bf3d9a1ad9) :
+#   · src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js
+#     « ② CHAQUE code émis par le dépôt a son libellé allemand » — il nomme les deux codes ;
+#   · src/modules/audit/__tests__/m2-audit-parcours-1111.test.jsx:136
+#     « le magasin : une Mappe sans cadre se relit sans champ neuf, et le geste neuf a son libellé ».
+#
+# VÉRIFIÉ sur @bf3d9a1ad9 avec les deux lignes posées : node --check OK, 1486 lignes ; les 65 fichiers
+#   de bancs qui lisent AKTION_LABEL / verlauf/aktionen.js : les deux rouges ci-dessus sont VERTS,
+#   aucun nouveau rouge.
+# UN TROISIÈME ROUGE DU CANDIDAT N'EST PAS CELUI-CI, ET IL EST À MOI : le témoin ⑦ de K-1676
+#   (__tests__/agenten-reparatur-app-worte-des-journals-und-der-kraftstoff.test.js:234) épingle le TEXTE
+#   de la ligne que F3 bis a changée dans lib/verlauf.js. Corrigé à part, sur
+#   m4/t41-verlauf-1114 @26548cf9c1 (suite de c876f8a5cd) — à prendre avec ce dépôt.
+
+--- LIGNE 407   (P82 · auditmappe_rahmen — émetteur déjà présent)
+ANCIEN:
+  auditmappe_angelegt: "Audit-Mappe angelegt",
+NOUVEAU:
+  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
+
+--- LIGNE 814   (P3 P40 part ln · rechnung_zuordnung_zurueckgesetzt — émetteur déjà présent, trouvé au balayage)
+ANCIEN:
+  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben",
+NOUVEAU:
+  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben", rechnung_zuordnung_zurueckgesetzt: "Zuordnung der Rechnung auf den Stand von vorher zurückgesetzt",   // P3 P40 part ln (M3.lnp3, 14.11.2026 · source m3/t41-ln-a-1114 @d36263e1c6, posé au 41 par 6f53e301f2) : le retour arrière de `rechnungZuordnenMitPlan` quand le plan refuse — l'état d'AVANT revient tel quel, et le journal dit QUI l'a fait ; émetteur modules/ln/rechnungRepository.js:397 (`zuruecksetzen`), sous l'interrupteur ln:rechnung_rueckweg (AUS)
