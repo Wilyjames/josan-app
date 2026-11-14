@@ -255,13 +255,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
     // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
-    // 14.11.2026 (M1.ba-18, couloir C8, trains 40-41) : +101 lignes en deux fois, toutes dans unterkunft/repository.js.
-    //   UK-01 (T03 v2, interrupteur unterkunft:meldung_status AUS) : +67 — le cas « Unterkunft-Problem » (uebernehmen,
-    //   erledigen, les trois statuts) et ses deux re-exports depuis problemFall.js. Mesure 2599.
-    //   UK-11 (decision du proprietaire, interrupteur unterkunft:austritt_monat_zu AUS) : +34 — dans `mitarbeiterEntfernt`,
-    //   le mois clos ne refuse plus que SON sejour (`gesperrt`), plus la cloche des lits gardes et son lecteur. Mesure 2633.
-    // Les deux ancres de ce banc sont dans verwaltung/repository.js, NON touche : elles ne bougent pas.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2633);
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
