@@ -35,7 +35,7 @@ function depot(dateien) {
   writeFileSync(path.join(wo, "src/lib/imLeerlauf.js"), "export const a = 1;\n");
   writeFileSync(path.join(wo, "package.json"), JSON.stringify({ name: "x", scripts: { build: "true" } }));
   git(wo, "init", "-q", "-b", "haupt");
-  git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "--allow-empty", "-m", "base", "--no-verify");
+  git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "--allow-empty", "-m", `base ${Math.random()}`, "--no-verify");
   git(wo, "add", "-A"); git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "socle", "--no-verify");
   const base = git(wo, "rev-parse", "HEAD").trim();
   for (const [p, t] of Object.entries(dateien)) {
@@ -79,7 +79,11 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     expect(r.aus).toMatch(/hors couloir PERF/);
   });
 
-  it("⑤ une base qui n'est PAS un ancêtre", () => {
+  // Le message du commit de base porte un nombre tiré au hasard : sans cela, deux
+  // dépôts créés dans la MÊME seconde donnent au commit vide le même sha (même
+  // arbre, même auteur, même horodatage), les histoires ne sont plus étrangères et
+  // ce banc passait par chance. Trouvé le 14.11 en resserrant la porte.
+  it("⑤ une base qui n'est PAS un ancêtre : REFUS rendu, et rien ne plante", () => {
     const { wo } = neu({ "src/main.jsx": "// x\n" });
     const fremd = neu({ "src/main.jsx": "// y\n" });
     const fremdSha = git(fremd.wo, "rev-parse", "HEAD").trim();
@@ -87,6 +91,8 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     const r = porte(wo, ["--base", fremdSha, "--couloir", "PERF", "--ohne-build"]);
     expect(r.code).toBe(1);
     expect(r.aus).toMatch(/n'est PAS un ancêtre/);
+    expect(r.aus, "le verdict est rendu, la porte ne plante pas").toMatch(/VERDICT : REFUS/);
+    expect(r.aus, "aucune trace de plantage de node").not.toMatch(/no merge base|node:internal/);
   });
 
   it("⑥ un secret, un identifiant de modèle, un refus du propriétaire", () => {

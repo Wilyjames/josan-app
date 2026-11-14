@@ -62,8 +62,26 @@ const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: RACINE, enco
 const stumm = (cmd, args, opts = {}) => { try { return { ok: true, aus: sh(cmd, args, { stdio: ["ignore", "pipe", "pipe"], ...opts }) }; } catch (e) { return { ok: false, aus: `${e.stdout || ""}${e.stderr || ""}`, code: e.status }; } };
 
 const befunde = [];
-const sagen = (nr, name, stand, text, dazu = {}) => { befunde.push({ nr, name, stand, text, ...dazu }); };
+const sagen = (nr, name, stand, text, dazu = {}) => { befunde.push({ nr, name, stand, text, ...dazu }); process.stderr.write(`  … ${nr}. ${name} : ${stand}\n`); };
 const REFUS = "REFUS", PASSE = "PASSE", UNKLAR = "NE SAIT PAS";
+
+/** Écrit le rapport et sort. Appelée à la fin — et plus tôt si la branche n'est
+ *  même pas posée sur la base : sans ancêtre commun, `git diff base...tête` n'a
+ *  aucun sens (« no merge base ») et tout ce qui suit serait du bruit.
+ *  Trouvé le 14.11 par le banc ⑤ de la porte elle-même : elle plantait au lieu
+ *  de rendre son REFUS. */
+function schluss(kopfText, dateienZahl) {
+  const refusL = befunde.filter((b) => b.stand === REFUS);
+  const unklarL = befunde.filter((b) => b.stand === UNKLAR);
+  const breit = (s) => (s === PASSE ? "PASSE     " : s === REFUS ? "REFUS     " : "NE SAIT PAS");
+  console.log(`\nPORTE DU RENDU — couloir ${COULOIR}, item ${ITEM}`);
+  console.log(`${kopfText} · ${dateienZahl} fichier(s)\n`);
+  for (const b of befunde) console.log(`  ${breit(b.stand)} ${b.nr}. ${b.name}\n   ${b.text}\n`);
+  const v = refusL.length ? "REFUS" : unklarL.length ? "NE SAIT PAS" : "PASSE";
+  console.log(`VERDICT : ${v}${refusL.length ? ` — ${refusL.length} refus` : ""}${unklarL.length ? ` — ${unklarL.length} point(s) que la porte ne sait pas juger (à quatre yeux)` : ""}`);
+  if (JSON_AUS) writeFileSync(JSON_AUS, JSON.stringify({ couloir: COULOIR, item: ITEM, base: BASE_SHA, befunde, verdikt: v }, null, 1));
+  process.exit(refusL.length ? 1 : unklarL.length ? 2 : 0);
+}
 
 // ---------------------------------------------------------------------------
 // La carte des couloirs (copie du plan ; voir le fichier .json).
@@ -96,6 +114,7 @@ const ahn = stumm("git", ["merge-base", "--is-ancestor", BASE_SHA, kopf]);
 sagen(1, "la base est un ancêtre de la branche", ahn.ok ? PASSE : REFUS,
   ahn.ok ? `${BASE_SHA.slice(0, 10)} → ${kopf.slice(0, 10)}`
          : `${BASE_SHA.slice(0, 10)} n'est PAS un ancêtre de ${kopf.slice(0, 10)} : la branche n'est pas posée sur le candidat.`);
+if (!ahn.ok) schluss(`${BASE_SHA.slice(0, 10)} ↮ ${kopf.slice(0, 10)}`, 0);   // rien d'autre n'est lisible : on rend le refus tout de suite
 
 // ---------------------------------------------------------------------------
 // ② et ③ les fichiers touchés
@@ -150,18 +169,25 @@ if (OHNE_BUILD) {
 // ⑤ les bancs de l'item ET de leurs importeurs, SOUS LE PIÈGE
 // ---------------------------------------------------------------------------
 const PIEGE = "scripts/profils-1111/lanceur-sur.sh";
-/** Les bancs qui importent (même indirectement) un des fichiers touchés. */
+/** Les bancs qui citent un des fichiers touchés, par son NOM COMPLET et à une
+ *  place de chemin (après une apostrophe, un guillemet ou un « / »).
+ *
+ *  Première version (14.11, corrigée le jour même) : elle cherchait aussi le nom
+ *  SANS extension, donc « main » pour src/main.jsx — et tout banc qui contient le
+ *  mot « main » quelque part était pris. Mesuré sur la t41 de PERF : 1287 bancs au
+ *  lieu de 28, c'est-à-dire presque toute la suite ; la porte ne rendait plus la
+ *  main. Le nom complet, à une place de chemin, donne la bonne liste. */
 function importeure(ziele) {
   const treffer = new Set();
-  const basen = new Set();
-  for (const z of ziele) { basen.add(path.basename(z)); basen.add(path.basename(z, path.extname(z))); }
+  const muster = ziele.map((z) => new RegExp("[\"'`/]" + path.basename(z).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  if (!muster.length) return [];
   const gehen = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { gehen(p); continue; }
       if (!/\.test\.(js|jsx|mjs)$/.test(e.name)) continue;
       const t = readFileSync(p, "utf8");
-      for (const b of basen) if (b.length > 3 && t.includes(b)) { treffer.add(path.relative(RACINE, p)); break; }
+      if (muster.some((m) => m.test(t))) treffer.add(path.relative(RACINE, p));
     }
   };
   const wurzel = path.join(RACINE, "src/__tests__");
@@ -177,6 +203,7 @@ if (!zuSpielen.length) {
   sagen(5, "les bancs de l'item et de leurs importeurs sont verts, sous le piège", REFUS,
     `le lanceur-piège ${PIEGE} n'est pas dans cette branche (il vit sur origin/m2/piege-proxys-1112 @497c453ffc, item E52) : « 0 sortant » ne peut pas être tenu. ${zuSpielen.length} banc(s) à jouer : ${zuSpielen.slice(0, 12).join(" ")}${zuSpielen.length > 12 ? " …" : ""}`);
 } else {
+  process.stderr.write(`  … ⑤ ${zuSpielen.length} banc(s) sous le piège, cela peut prendre plusieurs minutes\n`);
   const r = stumm("env", ["-u", "CHROME_PATH", "-u", "VITE_SUPABASE_URL", "-u", "VITE_SUPABASE_ANON_KEY",
     PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"]);
   const zeile = (r.aus.match(/^\s*Tests\s+.*$/m) || [""])[0].trim();
@@ -332,13 +359,4 @@ if (!REGISTRE) {
 // ---------------------------------------------------------------------------
 //  Le verdict
 // ---------------------------------------------------------------------------
-const refus = befunde.filter((b) => b.stand === REFUS);
-const unklar = befunde.filter((b) => b.stand === UNKLAR);
-const breit = (s) => (s === PASSE ? "PASSE     " : s === REFUS ? "REFUS     " : "NE SAIT PAS");
-console.log(`\nPORTE DU RENDU — couloir ${COULOIR}, item ${ITEM}`);
-console.log(`base ${BASE_SHA.slice(0, 10)} → branche ${kopf.slice(0, 10)} · ${dateien.length} fichier(s)\n`);
-for (const b of befunde) console.log(`  ${breit(b.stand)} ${b.nr}. ${b.name}\n   ${b.text}\n`);
-const verdikt = refus.length ? "REFUS" : unklar.length ? "NE SAIT PAS" : "PASSE";
-console.log(`VERDICT : ${verdikt}${refus.length ? ` — ${refus.length} refus` : ""}${unklar.length ? ` — ${unklar.length} point(s) que la porte ne sait pas juger (à quatre yeux)` : ""}`);
-if (JSON_AUS) writeFileSync(JSON_AUS, JSON.stringify({ couloir: COULOIR, item: ITEM, base: BASE_SHA, kopf, dateien, befunde, verdikt }, null, 1));
-process.exit(refus.length ? 1 : unklar.length ? 2 : 0);
+schluss(`base ${BASE_SHA.slice(0, 10)} → branche ${kopf.slice(0, 10)}`, dateien.length);
