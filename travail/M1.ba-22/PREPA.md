@@ -237,3 +237,14 @@ Posée dans MaterialMaBereich (bloc « Nur teilweise … »), sous la MÊME clé
 lecture seule (n°310) ; `teilannahmeFehltAn` exporté (remplacement d'une ligne, aucun ajout :
 le drehbuch cite repository.js par numéro) ; banc neuf mt04-ma-case-rest-fehlt, 7 cas.
 Correction envoyée à M5 (…jtyo) AVANT de coder, puis le complément (…b3yo).
+
+## Fusion du gel 39 figé @fe28c08b14 (15:36Z) — ordre M5 …9fkm
+Merge normal dans les trois branches, aucun rebase, aucun force-push. AUCUN CONFLIT nulle part.
+  m5/t40-aenderung-geste-1114 @3a5cfbd8dd → @a06ed92e59
+  m5/t41-material-1114        @0ea8ce9bfb → @f4a6868fa8
+  m5/t42-material-1114        @8e8c52daa3 → @d8ee3ba382
+Rouges avant/après identiques : t41 250/251 fichiers, 3193 verts — le seul rouge est
+lauf4/sceaux-morts-aucun-de-plus ②, déjà rouge sur la base nue (mesuré pour MT-09) ;
+t42 193/193, 2611 verts ; t40 116/116, 692 verts, banc du lot 6/6.
+eslint : 6 problèmes sur material, 3 sur maTeamB1+abwesenheit — exactement ceux du gel nu,
+vérifiés l'un après l'autre sur @fe28c08b14.
