@@ -1,0 +1,53 @@
+# LIGNES A REMPLACER — TRAIN 41 · P3 P68 (T05 : Nachmeldung / Reklamation au bureau ; lié à P1 P15 = P3 P20, module src/modules/zeitMeldung livré par m3/t40-lz-1114)
+# fenetre M3.rech (couloir LZ) · base : candidat du gel 39 @e0744362ca · fichier : src/legacy/App.jsx (22520 lignes, compte inchangé)
+# source : PATCHS-T05/app-jsx-t05.diff de m1/ba-21-T05-37-1113 @2fc7d0d5d7 ; 6 lignes appliquées telles quelles, l.601 refaite sur le texte de la base (import ajouté après antraege/logic.js)
+# ordre : APRÈS P1 P20 (organisation). Interrupteur read_from["zeit:nachmeldung_reklamation"] AUS : sans demande T05 dans state:antraege, istZeitMeldung est faux partout = aujourd'hui.
+# dépend : src/modules/zeitMeldung/logic.js (m3/t40-lz-1114 @f9f36f0374) doit être fusionné avant.
+
+--- LIGNE 601
+ANCIEN:
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */ import { reOhneLnGrund } from "../modules/ln/rechnungLnPflicht.js";   /* T38 R9-c : sur cette ligne (remplacée, aucune ligne insérée) */
+NOUVEAU:
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js"; import { istZeitMeldung, darfZeitMeldungEntscheiden } from "../modules/zeitMeldung/logic.js";   /* T05 (M1.ba-13) · P3 P68 */   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */ import { reOhneLnGrund } from "../modules/ln/rechnungLnPflicht.js";   /* T38 R9-c : sur cette ligne (remplacée, aucune ligne insérée) */
+
+--- LIGNE 4315
+ANCIEN:
+    return siehtAltAntrag(drole,a.typ);   // Koordinator #36 6493013719 (29.10) : aus sonder.antrag_urlaub/_krank/_sonstige abgeleitet (antraege/logic.js), Standard wie vorher
+NOUVEAU:
+    return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);   /* T05 : Nachmeldung → Dispo, Reklamation → Lohn */ // Koordinator #36 6493013719 (29.10) : aus sonder.antrag_urlaub/_krank/_sonstige abgeleitet (antraege/logic.js), Standard wie vorher
+
+--- LIGNE 13161
+ANCIEN:
+  sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate}};
+NOUVEAU:
+  sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate},nachmeldung:{label:"Tag nachgemeldet",ic:"🕒",c:C.amber},reklamation:{label:"Stunden-Reklamation",ic:"⚠️",c:C.amber}};   /* T05 : demandes, jamais des heures (modules/zeitMeldung) */
+
+--- LIGNE 13167
+ANCIEN:
+  const darfEntscheiden=(t)=>((t==="tausch"||t==="vorschuss")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
+NOUVEAU:
+  const darfEntscheiden=(t)=>istZeitMeldung(t)?darfZeitMeldungEntscheiden(drole,t):((t==="tausch"||t==="vorschuss")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
+
+--- LIGNE 13342
+ANCIEN:
+    return siehtAltAntrag(drole,a.typ);   // R3.3 · F1 : même règle que `seesAntrag` (Zähler = Liste) — Koordinator #36 6493013719 : eine Funktion für beide
+NOUVEAU:
+    return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);   /* T05 */ // R3.3 · F1 : même règle que `seesAntrag` (Zähler = Liste) — Koordinator #36 6493013719 : eine Funktion für beide
+
+--- LIGNE 19751
+ANCIEN:
+        sonstige:["dispo:teamleiter"]};
+NOUVEAU:
+        sonstige:["dispo:teamleiter"],nachmeldung:["dispo:einsatzleiter"],reklamation:["dispo:lohn"]};   /* T05 : = ZEIT_MELDUNG_ZIELE (modules/zeitMeldung/logic.js) */
+
+--- LIGNE 19754
+ANCIEN:
+        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"};
+NOUVEAU:
+        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
+
+--- LIGNE 20011
+ANCIEN:
+      {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
+NOUVEAU:
+      {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
