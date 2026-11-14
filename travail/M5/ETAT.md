@@ -12,7 +12,7 @@ Mis à jour : 14.11 08:56Z
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-serveur-2 | KS-05 (porte du gel 39, ordre …p58j) : 4 rouges trouvés et corrigés localement, rejeu 931 bancs en cours | EN COURS | m4/t39-ks05-1114@5ee40d6282 (+ correctif à pousser) | — ; puis C5 : gel définitif + JETON KS-09 |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M2.s-droits37 | FZ-08 puis FZ-09 (41) ; FZ-14 (42, retrait demandé à M4) : PREPA faite, revérifiée sur le candidat @e80fdb44ef | EN COURS (prépa) | — | commit DÉFINITIF du gel du 39 ; puis jeton App.jsx (FZ-08+FZ-09) ; lignes FZ-07 de M1.a2-ma pour fahrgemeinschaft/repository.js |
+| M2.s-droits37 | T40 : P19, P24 (C-QM repris) ; T41 : FZ-08, FZ-09, P65, P84–P86 ; FZ-14 retrait demandé — PREPA faite (travail/M2.s-droits37/PREPA.md) | EN COURS (prépa) | — | commit DÉFINITIF du gel 39 ; numéros M4 pour les 5 migrations de P19 ; OUI sur entscheidungen:quelle_label ; accord M3.ma-a sur meineDokumente.js (ma-profil/) |
 | M1.ba-22 | C7 : PREPA écrite et mesurée sur le candidat gel 39 @e80fdb44ef (10:07Z) ; MT-07 déjà en prod | EN COURS | — | commit définitif du gel du 39 |
 | M1.ba-18 | 10:11Z · UK-12 : DÉJÀ EN PROD par le code (preuve PREPA.md) ; captures 390/1280 en local demandées à M2.nav37 (…df5t) | EN COURS | — | captures de M2.nav37 ; gel DÉFINITIF du 39 puis jeton backup.js à M4 (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |

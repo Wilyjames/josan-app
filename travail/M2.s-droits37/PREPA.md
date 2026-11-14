@@ -21,3 +21,18 @@ Lecture seule, AUCUN CODE avant le commit du gel du 39. Références : PROD = or
 - FZ-14 : retrait demandé à M4 par M5 ; M4 tranche.
 - Pas de recalage : les conflits se règlent ici. Branche : m5/t41-c6b-1114 (minuscules).
 - Candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (PAS de code dessus) : App.jsx 22520 lignes, les 10 lignes visées par FZ-08/FZ-09 aux MÊMES numéros que ci-dessus ; fix/k3-fg-ma : mêmes 2 conflits (logic.js, repository.js).
+
+# C-QM repris de M3.gf38 (M5 …3y17, ordre du propriétaire) — train 40 AVANT FZ-08/FZ-09
+Gel candidat actuel : origin/m4/train39-gel-1114 @e4e81dda84 (pas de code dessus). Fiche de départ : travail/M3/fiches/M3.gf38.md (lue).
+
+| item | train | source (tête) | conflit vs gel candidat @e4e81dda84 | fichiers | taille | jeton | migration | interrupteur | écran |
+|---|---|---|---|---|---|---|---|---|---|
+| P3 P19 E7 : « Meine Dokumente » MA ; Notation Dispo en résumé ; Notenpunkt jugé au serveur ; + Büro-Überlappung, K1 session MA | 40 | m1/e7-qcm-1113 @b6f33ab042 | 1 : supabase/baseline/manifest-abweichungen.json (docs : les deux côtés gardés) — la fiche gf38 disait « aucun », c'était sur l'ancien candidat | 23 fichiers ; app : ma-profil/ProfilMaquette.jsx (+17), ma-profil/meineDokumente.js (neuf) — posés par M3.ma-b sur m3/t40-p19-cma-1114, je fusionne ; 5 migrations ; bancs e7-1113/* ; docs/schalter | M | non | OUI : SQL déjà chez M4 (…M4-g9fl, fichiers travail/M3.gf38/sql-P19/ : 432970, 432980, 432990, 433010 en premier, 433050 après) ; je n'en écris pas | ma:schutz_kontoart, ma:meine_dokumente, notation:dispo_zusammenfassung, notation:note_korrigieren_server, lohn:buero_ueberlappung_server (AUS, dans la source) | MA Profil › Meine Nachweise ; Notation côté Dispo ; Wochenplan sous profil Material |
+| P3 P24 « Unvollständig gezählt » nomme la source muette (BA07-F6) | 40 | m1/ba-02-f6-quelle-1111 @b50ebcd30f | 0 | koordination/components/Entscheidungsfeld.jsx (+2/−1), koordination/quelleLabel.js (neuf), 1 banc | P | non | non | aucun dans la source → `entscheidungen:quelle_label` AUS proposée (à valider) | Entscheidungen (GF-Cockpit, Teamleiter) |
+| P3 P65 Arbeitsunfall hors ligne sans photo | 41 | m1/ba-04-t01-ohne-netz-1112 @db2c8225ea | à refaire sur le gel définitif (conflit ArbeitsunfallMelden.jsx selon PLAN-3) | arbeitsunfall | P | non | non | ma:arbeitsunfall | ArbeitsunfallMelden sans réseau |
+| P3 P84–P86 QM par visite, Notation, NK sans doublon | 41 | feat/qcm-los-q1 @e7660513e3 ; feat/qcm-nb1 @429fff8032 (+ sim5/korrektur-o5 notation/hooks.js) ; l4c-d1 @17d296bb40 (nichtkonformitaeten.js seul) | à refaire sur le gel définitif | voir fiche gf38 § TRAIN 41 | M | non | non (P85 : serveur = P19) | proposées : qm:nk_bewertung_offen, notation:abzug_nach_grund, nk:keine_doppel_massnahme (à valider) | Cockpit QM, Phase C, Notation, NK |
+
+## Décisions / coordinations en cours
+- meineDokumente.js : un seul module = ma-profil/ (proposition CTRL/M5) ; demandé à M3.ma-a (…zbzx) ; décision à M4, M5 en copie, à sa réponse.
+- P64 part FG (acc7f63d90) = mon FZ-08 : doublon, posé une fois sur m5/t41-c6b-1114 ; dit à M3.ma-b (…2fx0).
+- Ordre : P19 (m5/t40-p19-1114) → P24 (m5/t40-p24-1114) → FZ-08 → FZ-09 (m5/t41-c6b-1114) → P65, P84–P86 (m5/t41-qm-1114).
