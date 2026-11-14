@@ -1,0 +1,18 @@
+/m39-lot-000.json 3623 0 0
+/m39-lot-001.json 2341 8 12
+ R src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+ R src/__tests__/lauf4/kontrollen.test.js
+ R src/__tests__/lauf4/leser-anker-poser.test.js
+ R src/__tests__/lauf4/leser-anker.test.js
+ R src/__tests__/lauf4/liens.test.js
+ R src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
+/m39-lot-002.json 2449 1 2
+ R src/__tests__/lot-f-lesen-1111/datei-kopf-pglite.test.js
+/m39-lot-003.json 2682 2 4
+ R src/__tests__/sim5-a18-rechnungsausgang-v3-import.test.js
+ R src/__tests__/sim5-geld-meldung.test.js
+/m39-lot-004.json 4385 0 0
+/m39-lot-005.json 3424 1 2
+ R src/lib/__tests__/n297-das-wort-sagte-abmelden-und-meldete-niemanden-ab.test.js
+/m39-lot-006.json 2720 1 2
+ R src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js
