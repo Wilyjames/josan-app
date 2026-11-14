@@ -14,6 +14,6 @@ Mis à jour : 14.11 08:56Z
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.ba-22 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M1.ba-18 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
+| M1.ba-18 | PREPA C8 (11 items) écrite : travail/M1.ba-18/PREPA.md | EN COURS | — | commit du gel du 39 ; puis jeton backup.js (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a3-sql | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
