@@ -50,7 +50,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // P1 P58 (T42 LU)
 import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js";   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
@@ -241,7 +241,7 @@ const kv = {
       vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
       ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
-    return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
+    if (!ok && luAn(LU_SCHALTER.ZURUECK_EHRLICH)) return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch }; return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };   // P1 P58 : refus non nommé → rien d'écrit, on rend la ligne lue
   },
 
   /** 12.11.2026 · ba04-8 (M1.ba-03) — LA KRANKMELDUNG QUE LE SYSTÈME A OUVERTE, LE SYSTÈME LA RETIRE.

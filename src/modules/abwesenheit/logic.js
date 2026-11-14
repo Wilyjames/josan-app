@@ -31,10 +31,16 @@ import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import
 // règle du compte (`urlaubstage`, lundi–vendredi) ; l'export écrit ses champs
 // avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
 import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js";
-import { csvFeld } from "../../lib/export/datev.js";
+import { csvFeld } from "../../lib/export/datev.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // P1 P40
 import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 ZF-m1 (AUS = aujourd'hui)
 
 const tag = (x) => String(x || "").slice(0, 10);
+/** QCM ABW.3 — les jours CALENDAIRES de von à bis inclus ; `null` si illisible. */
+export function kalendertage(von, bis) {
+  const ms = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(tag(x)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+  const v = ms(von), b = ms(bis || von);
+  return Number.isFinite(v) && Number.isFinite(b) && b >= v ? Math.round((b - v) / 86400000) + 1 : null;
+}
 
 /** Statut temporel d'une période par rapport à aujourd'hui.
  *
@@ -93,6 +99,8 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
     ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage), ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
+    // P1 P40 · QCM ABW.3 (Inhaber, 30.10.2026) : « jours calendaires pour la maladie » — une Krankmeldung compte TOUS les jours de von à bis, week-end compris. Sous abwesenheit:resturlaub_spalte ; AUS = la liste d'aujourd'hui.
+    ...(art === "Krank" && luAn(LU_SCHALTER.RESTURLAUB_SPALTE) ? { tage: kalendertage(a.von, a.bis || a.von), tageArt: "kalender" } : {}),
   });
   // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et
   // c'est celui que le Zeitbefund lit. Le littéral « genehmigt » vivait ici en
