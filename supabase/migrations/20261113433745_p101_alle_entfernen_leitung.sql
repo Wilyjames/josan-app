@@ -17,8 +17,8 @@
 --     Une ligne retirée par son auteur garde entfernt_von/entfernt_am nuls (comme aujourd'hui).
 --   ⓑ public.team_alle_entfernen(p_id text, p_grund text default null) returns boolean — fonction NEUVE.
 --       • interrupteur AUS → 42501 « ausgeschaltet » (rien n'est lu ni écrit d'autre) ;
---       • appelant sans session, ou sans rôle administrator / geschaeftsfuehrung (public.aktuelle_rollen())
---         → 42501 ;
+--       • appelant sans session, ou sans le droit sonder.vollzugriff (public.hat_recht, matrice role_permissions ;
+--         standard master + chefin = administrator + geschaeftsfuehrung) → 42501 ;
 --       • p_grund : facultatif, 1-500 signes après btrim, sinon 22023 ; il va AU JOURNAL seulement ;
 --       • UPDATE de la seule ligne p_id, si elle n'est pas déjà retirée par la direction :
 --           zurueckgezogen_am = coalesce(zurueckgezogen_am, now()), entfernt_von = auth.uid(), entfernt_am = now() ;
@@ -29,9 +29,8 @@
 --       • rend true si la ligne vient d'être marquée ; false si id inconnue ou déjà retirée par la direction
 --         (rejouable, pas de second journal).
 --     REVOKE EXECUTE FROM public, anon ; GRANT authenticated, service_role.
--- DROIT : rôles administrator et geschaeftsfuehrung (la « direction »), sans droit nouveau au catalogue.
---   À CONFIRMER par a2-droits (quatre yeux, via CTRL) : si un droit du catalogue est voulu à la place, il se
---   pose dans une migration à part, avec son interrupteur.
+-- DROIT (v2, quatre yeux a2-droits + décision M4 12:50Z) : sonder.vollzugriff, lu dans la matrice par
+--   public.hat_recht — pas de nom de rôle dans le code (rollen-inventar-wache) ; aucun droit nouveau au catalogue.
 -- INTERRUPTEUR : app_config.read_from["chat:alle_entfernen_leitung"] = "an". Clé absente (aujourd'hui) : la
 --   fonction refuse ; les deux colonnes restent nulles ; aucun lecteur ne change.
 -- ALLUMAGE : après le client RAPPELS (bouton réservé à la direction), staging d'abord.
@@ -65,7 +64,7 @@ begin
                 where c.key = 'read_from' and jsonb_typeof(c.value) = 'object'), false) is not true then
     raise exception 'Entfernen durch die Leitung ist ausgeschaltet' using errcode = '42501';
   end if;
-  if ich is null or not (coalesce(public.aktuelle_rollen(), '{}'::text[]) && array['administrator', 'geschaeftsfuehrung']) then
+  if ich is null or not public.hat_recht('sonder.vollzugriff') then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
   if v_grund is not null and char_length(v_grund) > 500 then
