@@ -177,8 +177,8 @@ export const AUSNAHME_TEXT = Object.freeze({
 export const GRENZEN_TEXT = Object.freeze({
   ARBZG_WOCHE: "Die Ruhezeit wird innerhalb der Kalenderwoche geprüft; eine Schicht der Nachbarwoche wird nicht gesehen.",
   MATERIAL_DRAUSSEN: "Material, das heute auf einer Baustelle steht, wird für die Nächte nicht zurückgerechnet.",
-  KEINE_UHRZEIT: "Ohne lesbare Uhrzeit lassen sich weder Ruhezeit noch Stunden noch Nächte rechnen.",
-});
+  KEINE_UHRZEIT: "Ohne lesbare Uhrzeit lassen sich weder Ruhezeit noch Stunden noch Nächte rechnen.", ZEITRAUM_GEKUERZT: "Zeitraum gekürzt",   // 13.11.2026 · A3-lib-13 : la coupe se DIT, avec son compte (`zeitraumGekuerzt`)
+}); export const MAX_AUFTRAG_NAECHTE = 366; export const zeitraumGekuerzt = (n) => `${GRENZEN_TEXT.ZEITRAUM_GEKUERZT}: nur die ersten ${MAX_AUFTRAG_NAECHTE} Nächte werden geprüft, ${n} weitere nicht.`;   // A3-lib-13 — la borne NOMMÉE des nuits jugées d'un Auftrag donné par von/bis. Avant, `tageZwischen` de l'Unterkunft (borne 62, faite pour un candidat de logement) coupait SANS UN MOT : un Auftrag de 91 nuits était jugé sur 62, Erlös et lacunes compris. Une année au plus ; au-delà, la coupe est dite dans `grenzen`, jamais muette.
 
 /** Les sources que la projection lit, et leur nom lisible. */
 export const QUELLEN = Object.freeze({
@@ -208,15 +208,15 @@ const montagIso = (d) => {
 export function auftragNaechte(auftrag) {
   const a = auftrag && typeof auftrag === "object" ? auftrag : null;
   if (!a) return { naechte: [], unlesbar: [] };
-  const roh = Array.isArray(a.naechte) && a.naechte.length
-    ? a.naechte : tageZwischen(text(a.von), text(a.bis));
+  let gekuerzt = 0; const roh = Array.isArray(a.naechte) && a.naechte.length ? a.naechte : [];   // A3-lib-13 : même lecture des bornes que `tageZwischen` (unterkunft/entscheidung.js) ; seule la borne change, nommée, et dite quand elle coupe
+  if (!roh.length) { const va = revDate(clean(text(a.von)).slice(0, 10) + "T12:00:00"), bi = revDate(clean(text(a.bis)).slice(0, 10) + "T12:00:00"); if (va && bi && bi >= va) for (const d = new Date(va); d <= bi; d.setDate(d.getDate() + 1)) { if (roh.length < MAX_AUFTRAG_NAECHTE) roh.push(isoDay(d)); else gekuerzt++; } }
   const unlesbar = [];
   const gut = new Set();
   for (const r of roh) {
     const s = text(r).slice(0, 10);
     if (ISO.test(s) && isoDay(lokal(s)) === s) gut.add(s); else unlesbar.push(text(r));
   }
-  return { naechte: [...gut].sort(), unlesbar };
+  return gekuerzt > 0 ? { naechte: [...gut].sort(), unlesbar, gekuerzt } : { naechte: [...gut].sort(), unlesbar };   // `gekuerzt` n'apparaît QUE s'il y a une coupe : la forme d'avant reste la même (épinglée par s7 ⑦)
 }
 
 /** Les vacations demandées par nuit, en codes du catalogue. Une fonction
@@ -330,7 +330,7 @@ export function machbarkeit({
   dokumente = null, material = null, unterkuenfte = null, preise = null, jetzt = null,
 } = {}) {
   const a = auftrag && typeof auftrag === "object" ? auftrag : null;
-  const { naechte, unlesbar } = auftragNaechte(a);
+  const { naechte, unlesbar, gekuerzt } = auftragNaechte(a);
   const funktionen = auftragFunktionen(a);
   const baustelle = text(a && a.baustelle);
   const uhrzeit = text(a && a.uhrzeit);
@@ -358,7 +358,7 @@ export function machbarkeit({
     "schulungen", "maDokumente", "qualis"].includes(q));
 
   const grenzen = [GRENZEN_TEXT.ARBZG_WOCHE, GRENZEN_TEXT.MATERIAL_DRAUSSEN];
-  if (!zeitLesbar) grenzen.push(GRENZEN_TEXT.KEINE_UHRZEIT);
+  if (!zeitLesbar) grenzen.push(GRENZEN_TEXT.KEINE_UHRZEIT); if (gekuerzt > 0) grenzen.push(zeitraumGekuerzt(gekuerzt));
 
   const stand = {
     quelle: "machbarkeit",

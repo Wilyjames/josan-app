@@ -1,9 +1,10 @@
-// HOTFIX 13.11 — l'outil de marquage (à blanc, sans réseau) pose « ohne Pause » sur les seuls postes 12 h du Kasten choisi,
+// HOTFIX 13.11 — l'outil de marquage (à blanc, sans réseau) pose « P0 » (= ohne Pause) sur les seuls postes 12 h du Kasten choisi,
 // et la semaine relue par l'app paie alors 12 h (interrupteur AN) — 11 h (AUS).
 import { describe, it, expect, afterEach } from "vitest";
 import { ohnePauseMarkieren } from "../../scripts/hotfix-1113/ohne-pause-markieren.mjs";
 import { emptyBlock, packWeek, unpackWeek, weekEinsaetze } from "../lib/woche.js";
-import { ohnePauseSchichtSetzen } from "../lib/ohnePauseSchicht.js";
+import { ohnePauseSchichtSetzen, ohnePauseMarke } from "../lib/ohnePauseSchicht.js";
+import { zeile, ausfuehren } from "./lot-c-app-1111/_app.js";
 
 afterEach(() => ohnePauseSchichtSetzen(null));
 const woche = () => {
@@ -21,7 +22,7 @@ describe("hotfix 13.11 · outil ohne-pause-markieren", () => {
     const w = woche(); const vor = JSON.stringify(w);
     const { woche: neu, aenderungen } = ohnePauseMarkieren(w);
     expect(JSON.stringify(w)).toBe(vor);
-    expect(aenderungen.map((x) => [x.block, x.tag, x.nachher])).toEqual([[0, 0, "06:00-18:00 ohne Pause"], [0, 1, "18:00-06:00 ohne Pause"]]);
+    expect(aenderungen.map((x) => [x.block, x.tag, x.nachher])).toEqual([[0, 0, "06:00-18:00 P0"], [0, 1, "18:00-06:00 P0"]]);
     expect(JSON.stringify(neu.blocks[1])).toBe(JSON.stringify(w.blocks[1]));
     expect(ohnePauseMarkieren(neu).aenderungen).toEqual([]);
   });
@@ -33,5 +34,17 @@ describe("hotfix 13.11 · outil ohne-pause-markieren", () => {
       [1, 0, "06:00", "18:00", 660], [1, 1, "06:00", "18:00", 660]]);
     ohnePauseSchichtSetzen(false);
     expect(weekEinsaetze(neu).map((e) => e.net)).toEqual([660, 660, 450, 660, 660]);
+  });
+  it("l'écran du Kasten (App.jsx, le VRAI code des 2 contrôles) : la cellule marquée n'avertit pas ; le reste comme avant", () => {
+    const stueck = (anfang, ende) => { const z = zeile(anfang); const i = z.indexOf(anfang.trim()); return z.slice(i, z.indexOf(ende, i) + ende.length); };
+    const okCode = stueck("const ok=!clean(D.uhrzeit)||", 'i,"")));'), fmtCode = stueck("const formatOk=", 'i,""));');
+    const ok = (uhrzeit) => ausfuehren(`${okCode} return ok;`, { D: { uhrzeit }, clean: (x) => String(x || "").trim() });
+    const fmt = (uhrzeit) => ausfuehren(`${fmtCode} return formatOk;`, { D: { uhrzeit } });
+    for (const u of ["06:00-18:00 ohne Pause", "18:00-06:00 P0", "06:00-18:00 (ohne Pause)", "06:00-18:00 Pause 0"]) {
+      expect(ohnePauseMarke(u), u).toBe(true); expect(ok(u), u).toBe(true); expect(fmt(u), u).toBe(true);
+    }
+    for (const u of ["21:00-07:45 P45", "06:00-18:00 P30", "25:99-15:00 P0", "abc", "07:00-07:00 ohne Pause"]) expect(ok(u), u).toBe(false);
+    expect(fmt("21:00-07:45 P45")).toBe(false);
+    expect(ok("06:00-18:00")).toBe(true); expect(fmt("06:00-18:00")).toBe(true); expect(ok("")).toBe(true);
   });
 });

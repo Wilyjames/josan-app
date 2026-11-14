@@ -31,9 +31,9 @@
 // ============================================================
 import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
+import { clean } from "../../lib/format.js"; import { uebergabePruefen } from "./ausgabeArt.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
@@ -803,7 +803,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikel.qrNeu !== true && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
-    const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
+    if (alt) materialFassungPruefen(alt, artikel); const neu = alt ? { ...alt, ...felder, ...materialFassungWeiter(alt) } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
@@ -841,7 +841,7 @@ const kv = {
     const fehler = inventarZahlFehler(feld, wert) || (feld === "bestand" ? bestandStrengFehler(wert, { alt, S }) : null);   // P064-07/08 : la porte discrète juge comme le formulaire (interrupteur AUS)
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
-    const neu = { ...alt, [feld]: wertNum };
+    const neu = { ...alt, [feld]: wertNum, ...materialFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
     await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
@@ -912,7 +912,7 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null, uebergabe = null, ablageOrt = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     // 06.11.2026 · AUDIT-KOSTEN K12 — LA CLEF D'ENVOI, comme Kraftstoff, Unterkunft et Fuhrpark.
     // La seule garde était « même ligne que la DERNIÈRE, moins de 10 s » : un envoi rejoué
@@ -925,7 +925,7 @@ const kv = {
     if (schon) return schon;
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
-    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
+    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung"); const { ueb, ort, fehler: uebFehler } = uebergabePruefen({ typ, uebergabe, ablageOrt, fotoId }); if (uebFehler) throw new Error(uebFehler);   // HOTFIX ausgabe-art (Inhaber 13.11.) : persönlich = direkt ; abgelegt = depot + Ablageort + Foto (Pflicht) ; ohne Feld : die Zeile von heute
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
@@ -1009,7 +1009,7 @@ const kv = {
       // déjà parti. Une seule date, jamais dans le passé — une « planification »
       // rétroactive serait une écriture antidatée, pas un plan.
       geplantFuer: geplant,
-      uebergabeArt: clean(uebergabeArt) || "direkt",
+      uebergabeArt: ueb === "abgelegt" ? "depot" : ueb === "persoenlich" ? "direkt" : (clean(uebergabeArt) || "direkt"), ...(ueb ? { uebergabe: ueb } : {}), ...(ueb === "abgelegt" ? { ablageOrt: ort } : {}),   // HOTFIX ausgabe-art
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
       ts: new Date().toISOString(), ...(ruf ? { clientRequestId: ruf } : {}),   // K12
     };
@@ -1037,7 +1037,7 @@ const kv = {
       dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { typ, artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, empfaenger: neu.empfaenger, empfaengerId: neu.empfaengerId,
-        uebergabeArt: neu.uebergabeArt, zustand: neu.zustand,
+        uebergabeArt: neu.uebergabeArt, zustand: neu.zustand, ...(neu.uebergabe ? { uebergabe: neu.uebergabe } : {}), ...(neu.ablageOrt ? { ablageOrt: neu.ablageOrt } : {}),
         geplantFuer: neu.geplantFuer, notiz: neu.notiz } });
     if (typ === "ausgabe" && neu.empfaengerId)
       materialMelden(materialAusgegebenNotif(neu.empfaengerId, {
@@ -3628,3 +3628,28 @@ function verlustMitMeldung(S, meldungId) {
 
 // audit ba-16 MA-02 (12.11.2026) : seul le DESTINATAIRE répond à sa remise. Interrupteur client read_from, AUS par défaut.
 export const UEBERGABE_NUR_EMPFAENGER = "material:uebergabe_nur_empfaenger";
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-01 (M2.smart-f1, ordre M2) — LE CHEMIN DES DONNÉES
+//  AUSSI. La garde `_fp` du 11.11 protège l'ÉCRAN (la lecture pose `_fp`) ;
+//  un appelant qui envoie une fiche lue AVANT la livraison d'un autre, SANS
+//  `_fp`, écrasait encore le stock (10 au lieu de 25).
+//  VERROU OPTIMISTE : chaque fiche porte `fassung` (absente = 0). Toute
+//  écriture de la fiche l'avance de 1 ; une fiche envoyée sans `_fp` dont la
+//  `fassung` n'est plus celle du magasin est refusée (« inzwischen geändert »).
+//  INTERRUPTEUR `read_from["material.fiche_fassung"] = "ein"` ; absent ou
+//  toute autre valeur : AUS, la porte d'hier au bit près (rien n'est ajouté
+//  à la fiche, rien n'est refusé). Fiche : docs/schalter/material-fiche-fassung.md.
+// ============================================================
+const MATERIAL_FASSUNG = "material.fiche_fassung";
+function materialFassungAn() {
+  try { const k = verwCKarte(); return !!k && k[MATERIAL_FASSUNG] === "ein"; } catch { return false; }
+}
+const fassungVon = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
+function materialFassungPruefen(alt, artikel) {
+  if (!materialFassungAn() || !artikel || artikel._fp !== undefined) return;
+  if (fassungVon(artikel) !== fassungVon(alt)) throw new Error(ARTIKEL_VERALTET);
+}
+function materialFassungWeiter(alt) {
+  return materialFassungAn() ? { fassung: fassungVon(alt) + 1 } : {};
+}

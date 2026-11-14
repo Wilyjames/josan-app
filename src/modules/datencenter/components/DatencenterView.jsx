@@ -160,7 +160,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Elle n'agit que quand on l'allume : la recherche d'aujourd'hui reste
   // celle que les sondes et les habitudes connaissent.
   const suchErgebnis = useMemo(() => {
-    if (!volltext || !String(dz.suche || "").trim() || !lz.lesung) return null;
+    if (!volltext || dz.papierkorb || !String(dz.suche || "").trim() || !lz.lesung) return null;   // BA06-B3 (12.11) : la lecture ne porte que les pièces ACTIVES — au Papierkorb, la recherche filtre la liste du Papierkorb (`dz.sichtbar`)
     const dateiIds = eintraege.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean);
     return dokumenteSuchen(eintraege, dz.suche, {
       personen: (dz.quellen && dz.quellen.mitarbeiter) || [],
@@ -170,7 +170,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     });
     // textStandNr : l'index vit hors de React ; ce compteur dit qu'il a bougé.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [volltext, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
+  }, [volltext, dz.papierkorb, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
   const fundGruende = useMemo(() => (suchErgebnis ? suchTrefferZeilen(suchErgebnis) : null), [suchErgebnis]);
   const zeilen = fundGruende ? dz.sichtbarOhneSuche.filter((d) => fundGruende.has(String(d.id))) : dz.sichtbar;
   const textStand = suchErgebnis ? textStandAnzeige(suchErgebnis.stand) : null;
