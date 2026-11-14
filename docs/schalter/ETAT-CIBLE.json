@@ -559,8 +559,9 @@
    "cle": "ln:unterschrift_server",
    "prod": null,
    "staging": null,
-   "fiche": null,
-   "migration": "20261105040200_audit_e6_ln_unterschrift_erinnerung.sql"
+   "fiche": "docs/schalter/ln-unterschrift-server.md",
+   "migration": "20261105040200_audit_e6_ln_unterschrift_erinnerung.sql",
+   "item": "AUD E6 ③ — clé INVERSÉE : absente = « an » = le rappel MARCHE ; seule « aus » l'arrête (arrêt d'urgence). Aussi lue par 20261105050100."
   },
   {
    "quelle": "read_from",
@@ -785,8 +786,9 @@
    "cle": "schicht:nach_versand_streng",
    "prod": null,
    "staging": null,
-   "fiche": null,
-   "migration": "20261111430000_schicht_nach_versand_auch_vergangen.sql"
+   "fiche": "docs/schalter/schicht-nach-versand-streng.md",
+   "migration": "20261111430000_schicht_nach_versand_auch_vergangen.sql",
+   "valeur_ein": "an"
   },
   {
    "quelle": "read_from",
@@ -1544,6 +1546,76 @@
    "fiche": "docs/schalter/smart-ki-knopf.md",
    "migration": "20261113432960_smart_ki_schalter.sql",
    "item": "SMART (T42)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:ma_nachtraeglich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-ma-nachtraeglich.md",
+   "migration": "20261113432230_t04_ma_nachtraeglich.sql",
+   "item": "T04 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:ordre_entscheid_ln",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/ln-ordre-entscheid-ln.md",
+   "migration": "20261112432110_ln_ordre_w6_porte_ln.sql",
+   "item": "W6 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:umlauf_natur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/ln-ordre-umlauf-natur.md",
+   "migration": "20261112432100_ln_ordre_umlauf_natur.sql",
+   "item": "W6 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material.ma_bewegungen_eng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/material-ma-bewegungen-eng.md",
+   "migration": "20261111429300_m2_material_ma_bewegungen_eng.sql",
+   "item": "C1 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material.ma_nicht_erhalten",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/material-ma-nicht-erhalten.md",
+   "migration": "20261111429310_m2_material_ma_nicht_erhalten.sql",
+   "item": "C1 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material.ma_verlust_melden",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/material-ma-verlust-melden.md",
+   "migration": "20261112418530_material_ma_verlust_melden.sql",
+   "item": "C1 (T42) — règle d'écriture MA, forme « schalter »"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.kein_modell",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-kein-modell.md",
+   "migration": "20261113432960_smart_ki_schalter.sql",
+   "item": "SMART (T42) — posée/retirée par smart_ki_schalter, lue dans le journal ; « ein » = PAS de modèle"
   }
  ]
 }

@@ -45,3 +45,26 @@ client a sa fiche `docs/schalter`, pas de ligne ici) : `lohn:einstellungen`, `lo
 les ~120 domaines inscrits. Seul l'appel littéral `kv_spiegel_an('<d>')` / `schreib_zeile_an('<d>')` / `lies_zeile_an('<d>')`
 compte. C'est pourquoi `kv_spiegel.azkeinstellungen` n'a pas de ligne, et `schreib_zeile.azkeinstellungen` n'existe pas :
 20261113433305 est la variante « miroir seul » et n'inscrit rien dans `kv_zeilen_domaenen`.
+
+## Train 42 (suite) — la règle d'écriture MA « forme schalter » était invisible elle aussi
+20261111429300 (C1) a ajouté à `app_state_ma_pruefen` une forme de règle qui lit
+`read_from[regel ->> 'schalter'] = 'ein'`. Le NOM de la garde n'est jamais écrit en toutes lettres dans la migration
+qui la lit : il est POSÉ dans la règle par une autre migration. `inventar()` lit maintenant les deux écritures de cette
+pose (`'form', 'schalter', 'schalter', '<cle>'` et son équivalent JSON). Six gardes de plus :
+- `kraftstoff:ma_nachtraeglich` (T04, 20261113432230), fiche `kraftstoff-ma-nachtraeglich.md` ;
+- `ln:ordre_entscheid_ln` (W6, 20261112432110), fiche `ln-ordre-entscheid-ln.md` ;
+- `dokumente:umlauf_natur` (W6, 20261112432100), fiche `ln-ordre-umlauf-natur.md` ;
+- `material.ma_bewegungen_eng` (C1, 20261111429300), fiche `material-ma-bewegungen-eng.md` ;
+- `material.ma_nicht_erhalten` (C1, 20261111429310), fiche `material-ma-nicht-erhalten.md` ;
+- `material.ma_verlust_melden` (C1, 20261112418530), fiche `material-ma-verlust-melden.md`.
+Toutes `valeur_ein` = `ein`, toutes AUS aujourd'hui.
+
+`smart.kein_modell` entre aussi : 20261113432960 la pose et la retire dans `read_from`, et la relit pour son journal
+(forme en deux temps avec `->`). `ein` = PAS de modèle. Fiche `smart-kein-modell.md` (tenue par une autre fenêtre).
+
+Deux fiches manquaient pour des gardes déjà inscrites, elles sont écrites :
+`schicht-nach-versand-streng.md` (20261111430000) et `ln-unterschrift-server.md` (20261105040200 et 20261105050100 —
+**clé INVERSÉE : absente = « an » = le rappel marche ; seule « aus » l'arrête**).
+
+`chat:teamchat_id_drossel` N'ENTRE PAS : aucune migration ne la lit (vérifié sur tout `supabase/migrations`). Clé
+client, sa fiche `chat-teamchat-id-drossel.md` suffit, règle M4 du 14.11 16:28Z pt 3.

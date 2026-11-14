@@ -36,7 +36,12 @@ export function inventar() {
     // Sans elle, la garde est lue par la migration et l'alarme ne la voit pas (zeit:ist_person_zuordnen, chat:nach_abschluss, smart.ki_knopf).
     const vrf = new Set();
     for (const m of s.matchAll(/\bvalue\s+into\s+([a-z_][a-z0-9_]*)\b[^;]{0,200}?key\s*=\s*'read_from'/gi)) vrf.add(m[1]);
-    for (const v of vrf) for (const m of s.matchAll(new RegExp(`\\b${v}\\s*(?:->>|\\?)\\s*'([a-z0-9_.:]+)'`, "g"))) out.read_from.add(m[1]);
+    for (const v of vrf) for (const m of s.matchAll(new RegExp(`\\b${v}\\s*(?:->>|->|\\?)\\s*'([a-z0-9_.:]+)'`, "g"))) out.read_from.add(m[1]);
+    // Règle d'écriture MA « forme schalter » (20261111429300 C1) : app_state_ma_pruefen lit
+    // read_from[regel ->> 'schalter'] = 'ein'. Le nom de la garde est POSÉ par la migration dans la
+    // règle, jamais écrit en toutes lettres dans celle qui la lit. Les deux écritures de la règle :
+    for (const m of s.matchAll(/'form'\s*,\s*'schalter'\s*,\s*'schalter'\s*,\s*'([a-z0-9_.:]+)'/g)) out.read_from.add(m[1]);
+    for (const m of s.matchAll(/"form"\s*:\s*"schalter"\s*,\s*"schalter"\s*:\s*"([a-z0-9_.:]+)"/g)) out.read_from.add(m[1]);
   }
   return Object.entries(out).flatMap(([q, s]) => [...s].map((k) => `${q}|${k}`)).sort();
 }
