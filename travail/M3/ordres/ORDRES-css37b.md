@@ -2,6 +2,8 @@
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
+> ATTENTION (rendu 18) : les sections automatiques « REMPLACÉ » et « REFUSÉ » contiennent des faux positifs (le mot vise des lignes ou un nom de banc). Les sections 0.j et 0.k les corrigent ; en cas de conflit, les sections 0.* (vérifiées à la main) priment.
+
 ## Méthode
 - 905 branches citées « branche@sha » dans les messages M2* ; tête poussée (origin) jugée : ancêtre de la prod = EN PROD (428) ; contenu ≥ 90 % des lignes ajoutées présentes en prod = EN PROD par squash/reprise (93) ; sans code (21). Les EN PROD ne sont pas listés (preuve = ancêtre ou contenu, rejouable).
 - Pour le reste : même test contre le 39 ; puis lecture des messages qui citent la branche : refus / remplacement / BON. « LOT EN PROD par une autre branche » = une autre branche du MÊME lot a sa tête en prod (fait mesuré ; le contenu n'est pas encore comparé).
