@@ -20,7 +20,6 @@ import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { HANDBUECHER } from "../../lib/assistent/handbuchIndex.js";
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
 import { readFromKarte } from "../../data/backendFlag.js";
-import { berlinTag } from "../../lib/dates.js";   // T-04 : le jour de Berlin, pas le jour UTC
 
 const LEERE_WOERTER = new Set(["morgen", "heute", "gestern", "uebermorgen", "bitte", "einmal", "wieder", "demain", "aujourd", "tomorrow", "today", "yarin", "jutro", "maine", "zeigen", "machen", "welche", "welcher", "welches", "comment", "pourquoi"]);
 
