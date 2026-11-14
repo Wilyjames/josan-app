@@ -17,7 +17,7 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
 | 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | attend : captures nav37 (Ereignisse, Lohnabzüge) |
 | 8 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | idem rang 6 ; après schaden_jedes_fahrzeug | attend : captures nav37 + n°7 allumé |
-| 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + **P41 en prod (41) — à confirmer par M4** |
+| 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + F6 en prod (VERLAUF, train 40) — TRANCHÉ M4 09:51Z (P41 complète ensuite, pas requis) |
 | 10 | `fuhrpark:fuehrerschein_tl_el` | PLAN-2 § 4 rang 8 : A8 (41) et A9 (42, M5 Fuhrpark) en prod | attend : captures + A8 + A9 en prod |
 | après | `fuhrpark:fahrzeug_notiz_eng` | 403 sous EIN (banc 9/11) | attend : correctif M5 C6a (train 40) + captures |
 
