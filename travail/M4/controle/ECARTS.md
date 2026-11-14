@@ -417,3 +417,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:35Z — P49 v4 89d92b94da ACCEPTÉE a2-droits (14/14, contre-épreuve v3 rouge, contournements → 42501). Reste paiea39-r (M5) sur v4 avant feu SQL 42.
 
 ## 15:38Z — demo-welt-netz : SOCLE 66d70d5597 CONFORME (rouge textuel, aucune requête hors garde ; épingle élargie au seul membre auth + 2 mutants ; 12/12) ; fichier lot fix-tank → OUI M4 demandé (reco accepter).
+
+## 15:39Z — 66d70d5597 OUI M4 → ASM. P87 aea85968c1 (portail html[data-r311], clé neuve ui:responsive_gesamt) : manque fiche docs/schalter (règle ⑦) + poseur non appelé → reco main.jsx (comme maResponsiv) au 41 ; OUI M4 demandé. E64 = 0 sur 40 et 41.
