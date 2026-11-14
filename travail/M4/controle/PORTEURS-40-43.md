@@ -152,3 +152,4 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 | src/lib/geld.js | 41 | M5 chef-serveur-2 (KS-12) | écrivain unique (M4 13:29Z), quatre yeux a2-droits |
 
 | 40 | l.47 | P3 P31 « Sonde 15 fils × 390/820/1440 sans débordement » | A11Y-TUTO (décision M4 17:22Z) | m4/t40-p31-sonde-1114, base m4/train40-cand-v2-1114 @ea65521fc4 | réservé 14.11 17:24Z, inscrit par CTRL 17:24Z |
+| 40 | l.47 | P3 P31 | A11Y-TUTO | m4/t40-p31-sonde-1114@af93901a4f | RENDU 14.11 17:33Z, contrôlé CTRL 17:35Z |

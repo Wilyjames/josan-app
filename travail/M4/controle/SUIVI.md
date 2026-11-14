@@ -983,3 +983,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 41 @9602fc82b9 (+ a58cdfcf43) ; 42 @039db1b066 (cascade sans conflit + retrait déclaré de src/__tests__/a18-1114/, clauses mises en correspondance). 1038, ETAT 189, E64 = 0 ; 2eb7146154 n'est PAS ancêtre du 42 ; a18SchalterAn = 0 dans src ; seuls des bancs touchés. Bancs 42 : 140/140, AUCUN rouge. CONFORME.
 - M4 17:32Z : H10 433760 = (a), grant execute à service_role seul, forme gardée, PERF corrige + fiche du kit. Masque médical : a2-droits au 41 sous VW-04 ; B14 serveur au 42 (A.mig) ; B14 client se ferme par « couvert par VW-04 ». Message pour M5 dans controle/POUR-M5.md (M4 relaie).
 - Historiques reçus pour M4 : a2-droits @088ac2cd7, SOCLE-RESEAU @a8522bb87.
+
+## 17:35Z — A5, P31, banc B14 serveur
+- DIAG m4/t41-a5-idempotenz-1114 @7ff78affff (base de9ab99c9b) : 2 lignes retirées (v3 l.9952, l.13283), journal ⑦ +28, E64 = 0. CONFORME → 41 → 42.
+- A11Y m4/t40-p31-sonde-1114 @af93901a4f (base ea65521fc4) : 1 banc navigateur +195, 7 verts, 15 fils comptés, contre-épreuve dans le banc. CONFORME → 40 (banc navigateur → nav37 dans les fermes).
+- A.mig m4/t42-sql-b14-1114 @68a748a8e6 (base 89d92b94da) : banc seul +90, 10/10, 0 migration. CONFORME → relecture SOCLE ; ligne NUMEROS après la décision M4 (b').
+- I0 : 96 gestes, 2 réglés, 86 dans I0-86-GESTES, 8 dehors (5 ohne I3, 3 rot I1) → M4.
+- Historique ASM-41-42 @3d2a90352 reçu pour M4.
