@@ -49,6 +49,6 @@ Rejeu isolé sur le gel : les 8 fichiers restent rouges (déterministes). Logs c
 ## Rouges signalés hors quarts (2026-11-14T11:14Z)
 | fichier > test | source | sur le candidat | prod | suite |
 |---|---|---|---|---|
-| preuves-1111/p068-azk-ungueltig | SOCLE (balayage voisin) | rouge, en-tête « ROUGE VOULU » (P068 AZK-Korrektur, zone Lohn) | à vérifier | M4 : banc rouge voulu dans la base = porte du gel ? porteur Lohn (M3) |
-| m2-t12/t12-etat-cible ③ | a2-droits | rouge sur la base nue (ETAT-CIBLE porte read_from d8:ohne_zuweisungen, aucune migration du candidat ne la lit) | à vérifier | A.mig (lié à m02 / 433070) |
+| preuves-1111/p068-azk-ungueltig | SOCLE | .szenario.mjs, pas un banc vitest (M4 l'a lancé) | — | NE porte PAS le gel (M4 11:15Z) |
+| m2-t12/t12-etat-cible ③ | a2-droits | rouge sur la base nue | VERT en prod 6/6 (M4) → NEUF | BLOQUE le gel : A.mig sur m4/t39-m02-1114 avant 11:40Z |
 | hygiene c-eventlog ⑤ (103 déclencheurs app_state / 102 attendus) | A.mig (2026-11-14T11:15Z) | rouge sur la base nue | à vérifier | E60 : acte de registre dans le gel 39 |
