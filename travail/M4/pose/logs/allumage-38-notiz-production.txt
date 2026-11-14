@@ -1,0 +1,11 @@
+allumage 38 « après » · read_from["fuhrpark:fahrzeug_notiz_eng"] = "an" · PRODUCTION · M6 · verrou M6.CTRL nfhw · feu M4 17:51Z + confirmation CTRL w7gv
+19:25:36Z AVANT  : v=null · md5(read_from)=17b4f98e78b9c7333fb4b89d693bd80a
+          relacl fahrzeuge : {postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}
+          notiz_remplie=46 · total=48 (comptes seuls)
+UPDATE  : update public.app_config set value = value || jsonb_build_object('fuhrpark:fahrzeug_notiz_eng','an') where key='read_from' → v=an
+APRÈS   : v=an · md5(read_from)=5b81369d10bfe4673d4a643a93be4f94
+          relacl fahrzeuge : {postgres=arwdDxtm/postgres,authenticated=awdDxtm/postgres,service_role=arwdDxtm/postgres}  → SELECT de la table entière RETIRÉ pour authenticated
+          GRANT SELECT par colonne pour authenticated : 16 colonnes ; sans grant : notiz,daten → conforme à la fiche
+19:25:44Z err24 production 0,2 h : 0 erreur (2 lignes « info | Hook ran successfully »)
++15 min (vers 19:41Z) : à ajouter
+retour arrière : value - 'fuhrpark:fahrzeug_notiz_eng' (le trigger rend grant select on fahrzeuge to authenticated)
