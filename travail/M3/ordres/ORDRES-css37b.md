@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 19 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 20 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -177,6 +177,16 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | (doublon M4) 20261112T174904Z-A_u-app3-M2-yn9d | fzteam : ancienne branche abandonnée, remplacée par fzteam2 | vrai remplacement : a/u-app3-fzteam2-1112@e88cab1776 AU 39, PAS EN PROD |
 | 20261111T232416Z-A-A_chef-train-d4y7 | ba-06-verwaltung (squash au 33a) | PAS EN PROD par contenu (12/600 lignes, manque src/modules/dat…) ; cité parmi les orphelins du VERDICT COMPLÉMENT 20261113T180221Z |
 | 20261113T025227Z-M1_ba-20-M2_chef-36-kltw | T48 v2 (Bautagebuch, <select> maison) | PAS EN PROD ; AU 39 par contenu (BautagebuchBuero/Eintrag/Knopf.jsx présents à @536a7f2678, 595/600 lignes) : m1/ba-20-t48-v2-1113@5eb5aae7b2 ; besoin non prouvé (voir 0.d) |
+
+### 0.l V2 — lignes CODE de mes 23 boîtes vérifiées à la main
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| 20261113T221059Z-M1_ba-22-M2_chef-37-0h7b | T05 : les deux feuilles du Mitarbeiter (ZeitMeldung) dans Stunden, destiné au 39 (« T05→39 », RENDU 20261113T182934Z) | PAS EN PROD ni au 39 : m1/ba-21-T05-37-1113@2fc7d0d5d7 ; src/modules/zeitMeldung/ZeitMeldung.jsx absent de @86cba9abef et @536a7f2678 |
+| 20261113T092029Z-M1_ba-23-M2_chef-38-nx3b | T51-38 : feuilles de style du Nachtrag-Tracker posées dans <head> | PAS EN PROD ni au 39 : m1/ba-23-T51-37-1113@1b1f2a83c7 ; trackerStil.js existe @86cba9abef mais l'appel `trackerStilEinsetzen("t51-tracker")` manque dans src/modules/projekte/components/TrackerLos.jsx |
+| 20261114T042947Z-M3_gf38-M2_chef-37-aqo3 | gf38 L6 (travail en cours) | wip : voir ORDRES-gf38 / VERIF-paiea39 (12 PAS EN PROD) ; non recompté ici |
+| 20261113T213600Z-M3_app37-M2_chef-37-7zoa | D13 = ordres Lohn QCM 11.11 | PAS EN PROD (voir 0.a) |
+| 20261113T080252Z-M3_app37-M2_chef-37-wfug | T28 | PAS EN PROD (mon lot, halte) |
 
 ### 0.c Premières lignes vérifiées
 
