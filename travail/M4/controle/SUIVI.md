@@ -806,3 +806,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 14:25Z — ASM-40 : porte v2 posée tout de suite (DÉCIDÉ)
 - Ferme 1/17 sur arbre figé 18dd8c5534 (plusieurs heures) ; porte = 3 fichiers scripts/bancs → pose immédiate, la ferme continue ; au gel 40, contrôler diff 18dd8c5534..tête = 3 fichiers seulement.
+
+## 14:29Z — passe
+- m3/* inchangées. Verrou tenu, aucun allumage.
+- 39 : attente push M4 (@db9e585574 local) ; signal M5 kraftstoff-sans-source « non rangé » → à régler AU 39 (M4), contrôlé au contrôle complet.
+- 40 @84b3aef6dc conforme ; 41 SQL t41 en cours ; GF-04/GF-06/A22 (M5) → OUI/NON M4 demandé.
+- Prochaine passe 14:42Z (trig_012Jd1bc9LTZqWxMLqautn9a).
