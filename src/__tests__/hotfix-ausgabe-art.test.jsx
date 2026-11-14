@@ -162,9 +162,15 @@ describe("⑥ l'écran et le Verlauf (câblage)", () => {
   it("390 (nav37b …db0w) : le bloc se met en vue par le haut ; les cellules du Journal en cartes ont une marge intérieure (Material seulement)", () => {
     expect(src).toMatch(/material-ausgabe-art"\]'\); el && el\.scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
     const m = REFONTE_MATERIAL_CSS.indexOf("@media screen and (max-width:620px){");
-    const regel = ".shell .mat-verf .tbl.tbl-karten.mv-journal tbody td";
+    // le Journal est <div class="table-scroll tbl-karten mv-journal-wrap"><table class="tbl mv-journal"> : tbl-karten est sur l'ENVELOPPE
+    const v = QUELLE("../modules/material/components/MaterialVerfolgung.jsx");
+    expect(v).toMatch(/className="table-scroll tbl-karten mv-journal-wrap"[^>]*><table className="tbl mv-journal">/);
+    const regel = ".shell .mat-verf .tbl-karten>.tbl.mv-journal tbody td";
     expect(REFONTE_MATERIAL_CSS.indexOf(regel)).toBeGreaterThan(m);
-    expect(REFONTE_MATERIAL_CSS).toMatch(/\.shell \.mat-verf \.tbl\.tbl-karten\.mv-journal tbody td[^{]*\{padding-left:10px;padding-right:10px\}/);
+    expect(REFONTE_MATERIAL_CSS).toMatch(/\.shell \.mat-verf \.tbl-karten>\.tbl\.mv-journal tbody td[^{]*\{padding-left:10px;padding-right:10px\}/);
+  });
+  it("390 (nav37b …g5ux 1) : formulaire ouvert → la liste des Baustellen ne défile plus dans une boîte (.kf-liste.ganz) ; fermée : comme avant", () => {
+    expect(src).toMatch(/className=\{"kf-liste" \+ \(modus \? " ganz" : ""\)\}/);
   });
   it("le Journal montre la manière et le lieu", () => {
     const v = QUELLE("../modules/material/components/MaterialVerfolgung.jsx");

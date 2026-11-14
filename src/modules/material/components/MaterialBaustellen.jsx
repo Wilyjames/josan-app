@@ -322,7 +322,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         {modus && modus.art === "ausgabe" && !gruppen.some((g) => normName(g.baustelle) === normName(modus.bs)) && ausgabeFormular(modus.bs)}
         {!gruppen.length
           ? (gruppenAlle.length ? null : <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein Material auf einer Baustelle.")}</span></div>)
-          : <div className="kf-liste" style={{ marginTop: 10 }}>
+          : <div className={"kf-liste" + (modus ? " ganz" : "")} style={{ marginTop: 10 }}>
             {gruppen.map((g) => {
               const k = normName(g.baustelle);
               const istAuf = auf === k;
