@@ -113,3 +113,70 @@ Rouge du 41 : `.ma-antrag-aktionen` écrite dans `src/modules/abwesenheit/compon
 9. **Les fichiers à jeton** (`src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js`, `src/lib/backup.js`) ne se commettent pas : on dépose des REMPLACEMENTS de lignes entières dans `travail/M4/lignes/T4x/<item>.txt`, l'ancienne prise sur la TÊTE COURANTE du candidat visé, jamais sur le gel, jamais une insertion. `echtzeitKarte.js` n'entre dans aucun lot.
 10. **Aucune ligne de signature dans un commit** : aucune ligne d'auteur ajoutée en pied de message, aucun identifiant de session, aucun nom de modèle. Les quatre premiers commits de ce couloir, poussés AVANT que la règle n'arrive, en portent encore ; ils ne peuvent pas être corrigés sans réécrire l'histoire, donc **le message d'écrasement de l'assembleur doit les laisser tomber**.
 11. **Jamais retirer une assertion pour obtenir du vert.** Quand le sujet d'une assertion disparaît (P99 (c)), on la remplace par une assertion de garde et on le dit.
+
+## FINAL 18:06Z
+
+Gel du couloir A11Y-TUTO. Rien n'est en cours, rien n'attend d'être poussé.
+Cette section remplace la table de la §3, relevée à 17:21Z et incomplète.
+
+### Les branches, par `git ls-remote origin` à 18:05Z
+
+| branche | sha | contenu | état |
+|---|---|---|---|
+| `m4/t40-a11y-1114` | `785a192d4a` | J3 (= P26 + P35) et P36 | livré |
+| `m4/t40-a11y-ziele44-1114` | `edd793c20d` | P26 rouge n°1 (`.sx-link`) | livré |
+| `m4/t40-j5-garde-1114` | `33d61506ae` | J5 : la garde des 3 chapitres sans ancre | livré, **contrôlé conforme par CTRL, donné à ASM-40** |
+| `m4/t40-p31-sonde-1114` | `af93901a4f` | sonde navigateur 15 fils × 390/820/1440 | livré, inscrit à la ferme `NAVIGATEUR-40.txt` |
+| `m4/t41-a11y-1114` | `da3aeb8841` | J1 ①②, puis P87 | livré |
+| `m4/t41-a11y-p87-schalter-1114` | `e592a16743` | P87 sous interrupteur + fiche + poseur | livré |
+| `m4/t41-epingles-app-1114` | `36ccc4f3a4` | les 5 bancs d'épingles | livré, **attend un cherry-pick de l'assembleur du 41** |
+| `m4/t42-a11y-1114` | `951e0e35b0` | J4, P104, P99 A/a/a bis/b/d, retrait de (c) | livré |
+
+Les huit sont identiques à `origin` au sha près. Arbre de travail propre, aucun
+fichier non suivi, aucun stash, aucun arbre détaché, aucun commit hors d'une
+branche poussée (`git log --all --not --remotes=origin` vide).
+
+### Geste en cours et point d'arrêt
+
+Aucun geste en cours. Le dernier geste achevé est la vérification de la ligne
+P31 dans `travail/M4/fermes/NAVIGATEUR-40.txt` (ouverte par M4 à 17:51Z).
+Point d'arrêt : trois champs sur quatre exacts ; **le quatrième est faux et le mot
+est de moi** — la durée annoncée `~6 min` vaut en réalité **133 s** (7 cas verts,
+mesuré sonde seule sur conteneur au repos, code de sortie capturé avant le tube).
+`~3 min` proposé à M4 pour garder une marge sur machine chargée. **M4 écrit, pas
+moi** : au gel la ligne porte encore `~6 min`.
+
+### La note de M6 sur un banc J5 non poussé : périmée
+
+M6 signale un banc J5 « 3 chapitres sans garde » prêt en local et non poussé.
+Vérifié, il n'y a rien à pousser : ce banc **est** `m4/t40-j5-garde-1114`
+@`33d61506ae`, présent sur `origin`, un seul fichier
+(`src/__tests__/tutorial-13-39-1113/treize-chapitres.test.js`, +78 lignes),
+**21 verts** relancés au sha poussé à 18:04Z, code de sortie 0. La note date
+d'avant le push. Aucun geste pris sur cette note, sinon la vérification.
+
+### Prochaine étape pour qui reprend
+
+Rien d'assigné. Deux choses attendent la main d'un autre, pas la mienne :
+
+1. le cherry-pick des 5 bancs d'épingles par l'assembleur du 41. En cas de
+   conflit, il se règle sur `m4/t41-epingles-app-1114` rebasée sur la tête donnée ;
+2. la correction du champ durée de la ligne P31, par M4.
+
+### Messages non traités
+
+Aucun. Le dernier reçu est le GEL de M4 (18:03Z), auquel cette section répond.
+
+### Attentes
+
+Aucune de mon côté. L'outil de preuve est déposé dans le bus
+(`travail/M4/outils-A11Y-TUTO/`, @39ecd8767), avec son LISEZMOI et le mode
+d'emploi de ses trois essais de sabotage.
+
+### Un douzième piège, trouvé au gel
+
+**Un banc chronométré par un tube rend un code de sortie 0 même s'il n'a pas
+tourné.** Deux fois de suite : `/usr/bin/time` n'existe pas dans ce conteneur, et
+`--reporter=basic` n'existe plus dans vitest 4 (il est cherché comme module et la
+commande meurt). Dans les deux cas `… 2>&1 | tail` rendait 0 : le banc paraissait
+vert sans avoir démarré. Capturer le code AVANT le tube, ou lire `PIPESTATUS`.
