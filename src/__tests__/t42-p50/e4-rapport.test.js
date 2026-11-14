@@ -20,7 +20,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
-import { bloeckeLesen, rapport, LEGENDE, ausserhalbDesRepos, schreiben } from "../../../scripts/paie/e4/e4-rapport.mjs";
+import { bloeckeLesen, rapport, LEGENDE, ausserhalbDesRepos, schreiben, maKleeSicher } from "../../../scripts/paie/e4/e4-rapport.mjs";
 
 const SQL = fs.readFileSync(path.join(process.cwd(), "scripts/paie/e4/e4-bloecke.sql"), "utf8");
 const NAMEN = ["Probe Eins", "Probe Zwei", "Probe Drei", "Probe Vier", "Probe Fünf"];
@@ -31,6 +31,8 @@ const blob = { mitarbeiter: [
   { id: "m4", name: NAMEN[3], vertrag: "minijob_x" },
   { id: "m5", name: NAMEN[4], vertrag: "vollzeit_168", archiviert: true },
 ], absenzRegeln: { teilzeit_80_oz: { urlaub: true } }, pausenregelAb: "2026-09-01", minijobGrenze: 603 };
+// Monde du banc : ses refs m1…m4 ne sont pas de la forme uid() ; le banc les déclare lisibles, la garde réelle reste derrière (…38hi).
+const WELT = { kleeSicher: (k) => maKleeSicher(k) || /^m\d$/.test(String(k)) };
 const lohn = { loehne: { m1: { std: "15,50", zusaetze: { VA: 1 } }, m2: { std: 14 } }, funktionsZusaetze: { VA: 1.5, SAKRA: 2 },
   zuschlaege: { regeln: [{ id: "z-nacht", name: "Nacht", proz: 25, aktiv: true }, { id: "z-fei", name: "Feiertag", proz: 125, aktiv: true }] } };
 
@@ -84,14 +86,14 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     expect(nachher).toEqual(vorher);
   });
   it("③ chaque contrôle compte juste sur son cas posé", () => {
-    const r = rapport(resultate);
+    const r = rapport(resultate, WELT);
     const erwartet = { "E4-06": 3, "E4-07": 3 };
     for (const code of Object.keys(LEGENDE)) expect(r.zaehler[code], code).toBe(erwartet[code] ?? 1);
     expect(r.aktive).toBe(4);
     expect(resultate.TABLEAU.length).toBe(4);
   });
   it("④ le rapport LISIBLE : des clés et des codes, jamais un nom ni un montant", () => {
-    const { lisible } = rapport(resultate);
+    const { lisible } = rapport(resultate, WELT);
     for (const n of NAMEN) expect(lisible).not.toContain(n);
     for (const m of ["15,50", "15.5", "15,5", "13", "14", "12", "1.5", "2.5", "125", "€"]) expect(lisible, m).not.toMatch(new RegExp(`(^|[^\\w-])${m.replace(".", "\\.")}([^\\w]|$)`));
     expect(lisible).not.toMatch(/^\| m1 \| /m);   // m1 n'a aucun écart : pas de ligne
@@ -100,20 +102,20 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     for (const ligne of lisible.split("\n").filter((l) => /^\| m\d /.test(l))) expect(ligne).toMatch(/^\| m\d \| (E4-\d\d)( · E4-\d\d)* \|$/);
   });
   it("⑤ il finit par les PARAMÈTRES qui diffèrent, chacun avec son écran", () => {
-    const { lisible, parameter } = rapport(resultate);
+    const { lisible, parameter } = rapport(resultate, WELT);
     expect(parameter.map((p) => p.code)).toEqual(Object.keys(LEGENDE).sort());
     const fin = lisible.slice(lisible.lastIndexOf("## PARAMÈTRES"));
     for (const p of parameter) expect(fin).toContain(`| ${p.code} | ${LEGENDE[p.code].parameter} | ${p.personen} | ${LEGENDE[p.code].schirm} |`);
   });
   it("⑤bis un monde sans écart : aucun paramètre à réaligner", () => {
     const leer = Object.fromEntries(Object.keys(resultate).map((k) => [k, /COMPTE|DETAIL/.test(k) ? [] : resultate[k]]));
-    const r = rapport(leer);
+    const r = rapport(leer, WELT);
     expect(r.parameter).toEqual([]);
     expect(r.lisible).toContain("Aucun paramètre ne diffère.");
   });
   it("⑦ garde de clé (…wsqg) : une clé qui n'a pas la forme d'un maId sort en rang anonyme ; le lien ne va qu'au privé", () => {
     const mit = { ...resultate, "E4-01:DETAIL": [...(resultate["E4-01:DETAIL"] || []), { ref: NAMEN[0], name: NAMEN[0] }, { ref: "meier", name: "x" }, { ref: "Probe|Sieben" }] };
-    const { lisible, privat } = rapport(mit);
+    const { lisible, privat } = rapport(mit, WELT);
     expect(lisible).not.toContain(NAMEN[0]);
     expect(lisible).not.toMatch(/meier|Sieben/);
     expect(lisible).toMatch(/^\| k-00[1-3] \| E4-01 \|$/m);
@@ -121,13 +123,23 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     expect(privat).toMatch(/\| k-00\d \| Probe Eins \|/);
     expect(lisible).toMatch(/^\| m2 \| /m);   // un vrai maId reste lisible
   });
+  it("⑧ garde à la forme exacte de uid() (lib/format.js:323) : un nom avec un chiffre ne passe pas (…38hi)", () => {
+    for (const k of ["k7x2m9q", "0a1b2c3", "abcdefg"]) expect(maKleeSicher(k), k).toBe(true);
+    for (const k of ["meier2026", "probe3", "m2", "Probe7x", "anna 12", "k7x2m9q8", "", null]) expect(maKleeSicher(k), String(k)).toBe(false);
+    const mit = { ...resultate, "E4-01:DETAIL": [{ ref: "meier2026" }, { ref: "k7x2m9q" }] };
+    const { lisible, privat } = rapport(mit);   // la garde RÉELLE, sans le monde du banc
+    expect(lisible).not.toContain("meier2026");
+    expect(lisible).toMatch(/^\| k7x2m9q \| E4-01 \|$/m);
+    expect(lisible).not.toMatch(/^\| m\d \| /m);   // hors du monde du banc, m1…m4 sortent eux aussi anonymes
+    expect(privat).toMatch(/\| k-\d{3} \| meier2026 \|/);
+  });
   it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
     expect(ausserhalbDesRepos(path.join(process.cwd(), "tmp-e4"))).toBe(false);
     expect(ausserhalbDesRepos(process.cwd())).toBe(false);
-    expect(() => schreiben(rapport(resultate), path.join(process.cwd(), "tmp-e4"))).toThrow(/dépôt/);
+    expect(() => schreiben(rapport(resultate, WELT), path.join(process.cwd(), "tmp-e4"))).toThrow(/dépôt/);
     const aus = fs.mkdtempSync(path.join(os.tmpdir(), "e4-banc-"));
     expect(ausserhalbDesRepos(aus)).toBe(true);
-    const f = schreiben(rapport(resultate), aus);
+    const f = schreiben(rapport(resultate, WELT), aus);
     expect(f.map((x) => path.basename(x)).sort()).toEqual(["E4-LISIBLE.md", "E4-PRIVE.md"]);
     expect(fs.readFileSync(path.join(aus, "E4-PRIVE.md"), "utf8")).toContain(NAMEN[0]);   // le privé garde le détail, chez M4
     fs.rmSync(aus, { recursive: true, force: true });
