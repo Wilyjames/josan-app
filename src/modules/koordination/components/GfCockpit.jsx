@@ -292,7 +292,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
     let kachelDaten = null; const abteilungsKacheln = (d) => abteilungsKachelnAlle((kachelDaten = d));   // gf38 L2 (13.11) : les mêmes données, retenues pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
     const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
-      einsatz: kachelNichtGemessenAn() ? { schichten: week ? computeWeek(week).schichten : undefined, unbestaetigt: (week && !ub.laedt) ? (ub.badge || 0) : undefined } : { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 }, ...(kachelNichtGemessenAn() ? { nichtGemessen: true } : {}),   // GF-07 K23.16 : sous « an », non mesuré reste undefined (comme bestaetigungOffen) ; AUS = la ligne d'avant
+      einsatz: kachelNichtGemessenAn() ? { schichten: week ? einsatzKachelSchichten(week) : undefined, unbestaetigt: (week && !ub.laedt) ? (ub.badge || 0) : undefined } : { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 }, ...(kachelNichtGemessenAn() ? { nichtGemessen: true } : {}),   // GF-07 K23.16 / GF-08 K23.17 : sous « an », les Schichten prévues, et non mesuré reste undefined (comme bestaetigungOffen) ; AUS = la ligne d'avant
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
@@ -1274,4 +1274,16 @@ export function kachelLuecke(c, geldStumm) {
   if (!c) return null;
   if (geldStumm && KACHEL_GELD_ROLLEN.includes(c.rolle)) return tt(NICHT_GEMESSEN_KACHEL);
   return c.haupt === NICHT_GEMESSEN_KACHEL ? tt(c.haupt) : null;
+}
+
+// ============================================================
+//  GF-08 · COCKPIT-TEST K23.17 (train 41, C1a ; même source @2892a16e9c). Mesuré à l'écran
+//  (Staging, chefin, 390 et 1280) : « Einsatzleitung · 0 Schichten · ⚠ nicht bestätigt: 36 ». La
+//  Kachel comptait `computeWeek(week)` — la base « was zählt », où une Schicht non confirmée pèse
+//  zéro — et la métrique d'à côté comptait le plan. Même famille que n°190 (lib/woche.js, base
+//  « geplant ») : la Kachel répond à « qu'est-ce qui est prévu ? », comme le Wochenbericht. Sous
+//  gf:kachel_nicht_gemessen seulement (AUS = comme avant). L'argent ne lit pas cette fonction.
+// ============================================================
+export function einsatzKachelSchichten(week) {
+  return computeWeek(week, (e) => e.ab || e.gm, { basis: "geplant" }).schichten;
 }
