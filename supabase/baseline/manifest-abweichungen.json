@@ -1596,6 +1596,13 @@
     "20261113433120": [
       "funktion:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)",
       "koerper:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)"
+    ],
+    "20261113433298": [
+      "funktion:notifications_waechter_schutz()",
+      "funktion:waechter_glocke_recht(p_quelle text)",
+      "koerper:notifications_waechter_schutz()",
+      "koerper:waechter_glocke_recht(p_quelle text)",
+      "trigger:notifications.trg_10_waechter_recht"
     ]
   },
   "jamais": {
