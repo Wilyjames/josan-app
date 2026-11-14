@@ -157,7 +157,7 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 ## JAMAIS FAITS → M3.app37 (décision M4 17:57Z, ordre M3 18:01Z) — réservé 14.11 18:03Z
 | train | item | porteur | branche | état |
 |---|---|---|---|---|
-| 42 | P4 FZ-05 tuevNeu → ereignisSpeichern avec clientRequestId | M3.app37 | m3/t42d-app37-1114 (depuis m4/train42-cand-v2-1114 @30d8f7acd0) | réservé 18:03Z (anti-doublon : aucune branche m3/m4/m5/m6 n'a clientRequestId dans tuevNeu.js ; prévu C6a M5 dans REPARTITION, jamais codé) |
+| 42 | P4 FZ-05 tuevNeu → ereignisSpeichern avec clientRequestId | M3.app37 | m3/t42d-app37-1114 (depuis m4/train42-cand-v2-1114 @30d8f7acd0) | réservé 18:03Z (anti-doublon : aucune branche m3/m4/m5/m6 n'a clientRequestId dans tuevNeu.js ; prévu C6a M5 dans REPARTITION, jamais codé) ; RENDU @f4ac07fa46 18:06Z. ⚠ 18:25Z : porteur M5 C6a (M1.a2-ma) INSCRIT dans REPARTITION-PROGRAMME.md l.18 (« puis 42 ») — à TRANCHER par M4/CTRL (prendre m3/t42d-app37-1114 ou laisser à C6a) ; M3.app37 ne touche plus à FZ-05 |
 | 42 | P4 FZ-13 fahrzeuge.aktueller_mitarbeiter_id écrit par l'app + rattrapage | M3.app37 | m3/t42d-app37-1114 | DÉJÀ FAIT CÔTÉ SERVEUR, EN PROD (18:20Z) : migration 20261105010100_audit_e3_fahrzeuge_aktueller_ma.sql (miroir kvs_fuhrpark_fahrzeuge pose la colonne à chaque Zuordnung + Nachzug ②), dans le repo prod 86cba9abef ; banc audit-e3/e3-fahrzeuge-aktueller-ma-pglite.test.js ; lecture prod M4 13.11 19:50Z 3 = 3 sur 48 (TABLEAU-AUDIT D7 CLOS). Réservation LÂCHÉE, rien codé |
 | 41 | P4 UK-07 | — (DÉJÀ FAIT par M5 C8) | m5/t41-c8-unterkunft-1114 @dfab240fb9 « UK-07 (audit 08-B7/B8) » | pas pris |
 | 42 | P4 FZ-14 | — (DÉJÀ EN PROD) | 999894eb10, ancêtre de la prod 86cba9abef | pas pris |
