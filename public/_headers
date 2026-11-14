@@ -53,8 +53,10 @@
 #  personne prend plus de quelques secondes. Les deux passent a (self) : la page
 #  elle-meme, jamais un cadre tiers. L accord de la personne reste exige par le
 #  navigateur a chaque premiere demande.
+# 12.11.2026 PR-off-l-04 : 2e empreinte = public/boot-wache.js, mis inline dans dist/index.html au build
+#  (scripts/lib/boot-wache-inline.mjs ; le build s arrete si elle ne correspond plus).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FoRoL3K5vuBvBGvc8btzz94EdWZk3+laeHjJw6kvfPE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FoRoL3K5vuBvBGvc8btzz94EdWZk3+laeHjJw6kvfPE=' 'sha256-6wC0D3CP3F7AhORsIE6Qm+GZ8gj90a9q7CdRCtFlM2k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
