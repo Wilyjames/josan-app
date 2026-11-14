@@ -19,7 +19,7 @@
 //  Une seule allumée → l'écran se tait : il ne dit jamais un refus que
 //  l'écriture ne ferait pas. AUS → `{ erlaubt: true }` sans rien lire.
 // ============================================================
-import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js";
+import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js"; import { ARBZG_NACHT } from "../../lib/arbzg.js";   // FAUTE-A2-plan-09 (nuit, AUS)
 import { schalterAn } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 import { hatRecht } from "../../lib/rechte.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
@@ -59,13 +59,14 @@ export function arbzgRefusText(verstoesse) {
  *  @returns `{ erlaubt, grund, verstoesse }` — `grund` est le texte de T37.
  */
 export function arbzgZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "", wert = "", drole = null,
-  schalter = null, recht = null, wochen = null } = {}) {   // FAUTE-A2-plan-03 : `wochen` (data.weeks) → les semaines voisines, comme le dépôt
+  schalter = null, recht = null, wochen = null, nachtSchalter = null } = {}) {   // FAUTE-A2-plan-03 : `wochen` (data.weeks) → les semaines voisines, comme le dépôt ; FAUTE-A2-plan-09 : `nachtSchalter()`, par défaut schalterAn(ARBZG_NACHT)
   if (!josanSchalterAn(JOSAN_SCHALTER.ARBZG_TOR)) return FREI;
   const streng = (schalter || schalterAn)(ARBZG_STRENG);
   if (!streng) return FREI;
   if (!PERSONEN_FELDER.includes(feld) || !txt(wert)) return FREI;   // retirer un nom ne crée pas de travail
   const neu = wocheMitZelle(week, bi, pi, d, feld, txt(wert));
-  const { verstoesse } = arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week) });
+  const nacht = nachtSchalter ? nachtSchalter() === true : schalterAn(ARBZG_NACHT);
+  const { verstoesse } = nacht ? arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week), nacht: true }) : arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week) });
   if (!verstoesse.length) return FREI;
   const pruefen = recht || hatRecht;
   if (drole && pruefen(ARBZG_AUSNAHME_RECHT, drole)) {   // l'exception se pose à la porte de T37
