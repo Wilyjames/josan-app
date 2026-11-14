@@ -345,3 +345,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 
 ## 14:26Z — 40 @84b3aef6dc : porte v2 CONFORME par commande
 - 1 commit sur 18dd8c5534, 3 fichiers identiques à 1667b3d8b4, 164+/4-, 0 trailer/modèle ; ASM : 40/40, c-eventlog 8/8 à 104. H4/H6/E52/C2 dehors.
+
+## 14:34Z — 41 côté M5 (M4 OUI 14:30Z)
+- GF-04 @dc3d76ab35 : delta 38f5802b12..dc3d76ab35 0 conflit sur 41, 5 fichiers, 0 trailer. PIÈGE : le 41 porte déjà 8 lignes App.jsx GF-04 (6e8e11bffe) ; fichier réécrit = 3 → les 5 autres REMISES au gel. Essai delta seul = 2 rouges gf38-l6-menu (attendus, lignes manquantes) ; exigé koordination 92/92 après lignes.
+- A22 : 2 remplacements befehle.js → ASM.
+- GF-06 : aucune fiche préexistante (fiche créée dans 954304855c) → règle M4 = ligne du registre → smart:bilanz_luecken ; posé = smart:bilanz_luecke. Reco (a) envoyée à M4. GF-06 bloqué jusqu à décision.
