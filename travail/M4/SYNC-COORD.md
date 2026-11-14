@@ -386,3 +386,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Question du propriétaire « et le train 40 ? » : passe 7 sur le 40 @5e49d6b5d4 + heure du GEL 40 demandées à M6.CTRL pour 20:10Z (d4zn).
 - M3 : ma-a/ma-b actives ; plan-b/lnp3 à 20:30Z (ordre du propriétaire).
 - err24 0.
+
+## 20:06Z · M4 modérateur
+- TRAIN 40 (passe 7 de CTRL) : 53/56 dans le candidat ; P15/P20 et P19 contrôlés, cueillis par ASM-40 ; 0 absent, 0 sans porteur. GEL vers 21:15Z, staging vers 21:30Z, prod vers 22:10Z (après captures nav37 + FEU M4). Plan DÉCIDÉ.
+- err24 0.
