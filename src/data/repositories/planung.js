@@ -92,7 +92,7 @@ export function archiveAufAbruf() { return !DEMO && istTeamModus() && archivScha
 const TEAM_STANDARD = "tables";
 
 export function planungBackend() {
-  if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
+  if (DEMO || g13DemoImKv()) return "kv"; // démo : toujours l'implémentation mémoire actuelle ; G13 (M2 12.11 14:30Z) : la Globale Demo aussi, sous AN de planung:globale_demo_kv (fin de fichier)
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
     if (BACKENDS.includes(v) && !lokalerFlagNurOhneTeam()) return v;   // 12.11 · M2 F1 : sous read_from["planung:lokaler_flag_nur_ohne_team"] = "ein", en mode équipe, la décision d équipe prime (fin du fichier) ; AUS : comme avant
@@ -2034,4 +2034,24 @@ export function nichtPlanbarAusKv(e) {
   kv.writeWeek = async function writeWeek(tag, week) {
     try { return await _psKvWrite.call(this, tag, week); } catch (e) { throw nichtPlanbarAusKv(e); }
   };
+}
+
+// ============================================================
+//  G13 (12.11.2026, décision M2 14:30Z, piste (a), derrière AUS) — LA GLOBALE
+//  DEMO N'ÉCRIT PLUS DANS LES VRAIES TABLES DU PLAN.
+//  En mode équipe, sans entrée « planung » lue, planungBackend() vaut
+//  TEAM_STANDARD = "tables" : une Globale Demo écrivait donc par
+//  plan_woche_schreiben, SANS le préfixe demo: (qui ne vit que dans le KV).
+//  AN (`read_from["planung:globale_demo_kv"] = "an"`) : sous istGlobalDemo(),
+//  le plan reste au KV, préfixé demo: comme la démo locale (ligne 95).
+//  AUS (défaut, carte illisible, autre valeur) : le chemin d'aujourd'hui ; la
+//  garde d'activation (demo/global.js, g13PlanungKarte) refuse alors d'allumer
+//  la démo tant que le plan lit les tables. docs/schalter/planung-globale-demo-kv.md.
+// ============================================================
+import { istGlobalDemo as g13IstGlobalDemo } from "../../lib/storage.js";
+import { schalterAn as g13SchalterAn } from "../backendFlag.js";
+export const G13_DEMO_KV_SCHALTER = "planung:globale_demo_kv";
+/** AN et Globale Demo allumée : le plan reste au KV (préfixe demo:). */
+export function g13DemoImKv() {
+  try { return g13IstGlobalDemo() === true && g13SchalterAn(G13_DEMO_KV_SCHALTER) === true; } catch { return false; }
 }

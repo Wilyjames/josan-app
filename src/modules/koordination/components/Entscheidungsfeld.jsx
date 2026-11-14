@@ -44,6 +44,7 @@
 import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
@@ -716,7 +717,7 @@ export default function Entscheidungsfeld({
       {unvollstaendig.length
         ? (
           <div className="ef-hinweis ef-warn">
-            {`${tt("Unvollständig gezählt — mindestens eine Quelle schweigt:")} ${unvollstaendig.join(", ")}`}
+            {(() => { try { return schalterAn(QUELLE_LABEL_SCHALTER); } catch { return false; } })() ? quellenSchweigenText(unvollstaendig) : quellenRohText(unvollstaendig)}{/* BA07-F6 : la source par le libellé de son menu, plus la clé brute — P24 : seulement sous Schalter EIN ; AUS (Standard) = texte d'hier */}
           </div>
         )
         : null}

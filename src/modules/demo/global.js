@@ -1006,7 +1006,7 @@ export async function demoNeuerSpeicherPruefen({ karte = leseReadFrom, geladen =
     quelle = "geladen";
     try { readFrom = geladen(); } catch { readFrom = null; }
   }
-  const leser = neueSpeicherLeser(readFrom);
+  const leser = neueSpeicherLeser(g13PlanungKarte(readFrom));   // G13 (M2 12.11 14:30Z, sans AUS) : le plan d'équipe lit les tables PAR DÉFAUT (planung.js TEAM_STANDARD) ; la garde le compte (fin de fichier)
   if (leser.length) throw new Error(neueSpeicherSatz(leser));
   return { leser: [], quelle };
 }
@@ -1064,3 +1064,33 @@ let BANK_WACHE = null;
  *  Karte einer anderen erbt.
  *  @param {{karte?: function, geladen?: function}|null} [opts] */
 export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }
+
+// ============================================================
+//  G13 (12.11.2026, décision M2 14:30Z, piste (b), SANS AUS) — LA SPERRE
+//  COMPTE AUSSI LE DÉFAUT D'ÉQUIPE DU PLAN.
+//  Depuis le 30.10, le plan d'équipe lit les tables quand la carte read_from
+//  n'a pas de valeur « planung » (data/repositories/planung.js, TEAM_STANDARD).
+//  La sperre ne lisait que la carte : une carte SANS « planung » passait, et la
+//  Globale Demo écrivait alors dans plan_woche, sans préfixe demo:.
+//  SOUS SA PROPRE CLÉ `planung:globale_demo_sperre`, AUS PAR DÉFAUT (décision
+//  M5 du 14.11 12:32Z, voie b, règle 5 du propriétaire : tout comportement neuf
+//  derrière un AUS). AUS : la garde se tait et la démo s'allume comme
+//  aujourd'hui. AN : en mode équipe, une carte sans valeur de plan valide
+//  compte comme `planung = tables` — SAUF si `planung:globale_demo_kv` est AN
+//  (piste (a) : la démo garde alors son plan au KV, il n'y a donc rien à
+//  refuser). Hors mode équipe, le plan reste au KV (planungBackend) : rien ne
+//  change. Carte absente (null) : comme avant.
+// ============================================================
+import { istTeamModus as g13IstTeamModus } from "../../lib/storage.js";
+import { schalterAn as g13SchalterAn } from "../../data/backendFlag.js";
+const G13_PLAN_WERTE = ["kv", "dual", "tables"];
+export const G13_SPERRE_SCHALTER = "planung:globale_demo_sperre";
+export function g13PlanungKarte(readFrom) {
+  if (!readFrom || typeof readFrom !== "object") return readFrom;
+  let sperre = false; try { sperre = g13SchalterAn(G13_SPERRE_SCHALTER) === true; } catch { sperre = false; }
+  if (!sperre) return readFrom;   // AUS par défaut : la garde se tait, la démo s'allume comme aujourd'hui.
+  if (G13_PLAN_WERTE.includes(readFrom.planung)) return readFrom;
+  if (readFrom["planung:globale_demo_kv"] === "an") return readFrom;
+  let team = false; try { team = g13IstTeamModus() === true; } catch { team = false; }
+  return team ? { ...readFrom, planung: "tables" } : readFrom;
+}
