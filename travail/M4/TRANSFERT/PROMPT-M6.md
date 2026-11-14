@@ -29,7 +29,8 @@ Branche git `coord/bus-1111`. Clone-la à part :
 3. travail/M4/plan/registre/TRAIN-39..43.txt, PLAN-DE-TRAVAIL.md, PLAN-2-DROITS-SERVEUR.md, REGLE-TRAINS.md, ZERO-ERREUR.md, TROUS.md.
 4. travail/M4/FENETRES.md (couloirs, items) ; travail/M4/fen/<COULOIR>.txt (le brief de chaque fenêtre) ; travail/M4/fen/commun.txt (règles communes).
 5. travail/M4/TRANSFERT/reprise/<FENÊTRE>.md : l'état de chaque fenêtre, écrit par elle avant le transfert, ligne par ligne contre le registre.
-6. travail/M4/controle/ (SUIVI, COUVERTURE-40-42, ECARTS, VERROU-ALLUMAGE, ALLUMAGES-38, ALLUMAGES-43) ; travail/M4/SYNC-COORD.md.
+6. travail/M4/TRANSFERT/verlauf/<FENÊTRE>.md : l'historique nettoyé de chaque session (M4.md pour toi : lis au moins les 3 dernières heures). Chaque fenêtre neuve reçoit dans son prompt le chemin de l'historique de celle qu'elle remplace.
+7. travail/M4/controle/ (SUIVI, COUVERTURE-40-42, ECARTS, VERROU-ALLUMAGE, ALLUMAGES-38, ALLUMAGES-43) ; travail/M4/SYNC-COORD.md.
 
 ## Comment tu reprends (sans trou ni doublon)
 1. Pour chaque fenêtre, crée UNE session neuve dans ce compte (create_session). Son prompt contient :

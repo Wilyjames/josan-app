@@ -961,3 +961,57 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - H10 433760 : sans le grant, exécutable par postgres seul (ACL mesurée par PERF) ; les 3 sœurs accordent execute à service_role → M4 (a) aligner / (b) postgres seul. Reco (a).
 - HORS-LIGNE : fini (t40/t41 @a2c34dfba4, t42 @286c97045d). Règle du squash pour sw.js, _headers, vite.config.js (version HORS-LIGNE + ligne H8 DIAG).
 - VERLAUF : F8 (TRAIN-42 l.44) pas commencé → feu après la clause kunde et ⑦.
+
+## 17:29Z — ferme 4 du 40, kunde, P100
+- ASM-40 ferme 4 (18dd8c5534) : 498 joués, 487 verts, 11 rouges, tous dans lauf4. A (3, rouges aussi en prod) et B (5, déjà au gel 39) : pas neufs. C (7 fichiers neufs du 40) : cause lue dans le code, kontrollen.mjs l.475-477 (porte sans fiche → fehlendeFakten → tage {} → 0 geste). Pas de bisection : ASM-40 lit bericht.fehlendeFakten sur le 40, puis CTRL nomme les porteurs des fiches au 40. lot4-dispo absent du paquet 4 : à voir dans les paquets 1/2.
+- VERLAUF m4/t41-p52-kunde-1114 @a58cdfcf43 : 1 banc +26, E64 = 0, clause ⑧ (kunde) plus forte que a18 ⑤ (statistiker ajouté, mutant qui mord). CONFORME → 41 → cascade → retrait déclaré d'a18 du 42.
+- P100 (RAPPELS) : G4, m-S3b, b3-2, mn8 FAITES (avec shas) ; m-R1 PAS FAITE → feu de mesure. Résidu de données mn8 (avant le 29.10) dans TROUS, lecture en prod par M4.
+- ASM-41-42 : (i) confirmé (ETAT 189, t12 vert, push du 42).
+
+## 17:31Z — historique CTRL, B14 (b')
+- Historique nettoyé de CTRL écrit dans controle/VERLAUF-CTRL.md @48a52553b (3015 messages ; outil outils/m4/verlauf-export.py, lu avant usage). Relecture : 2 noms de personnes + 1 identifiant de personne + identifiant de modèle masqués (mots passés en ligne de commande, aucune liste en fichier) ; 0 restant ; 0 montant de paie ; 0 e-mail.
+- B14 serveur : A.mig montre que 20261106120500 (en prod) ferme déjà la fuite (serveur plus strict que le client). Reco CTRL (b') : pas de migration, banc de preuve, clé client seule. Feu au banc seul ; la migration attend M4.
+
+## 17:33Z — 42 POUSSÉ, 40 @21fd57d120, t17
+- 42 = m4/train42-cand-v2-1114 @9982329b92 : 1038 migrations, E64 = 0 (fe28c08b14..HEAD), ETAT 189 (2 entrées client retirées), t12 vert, A18 = forme du 41 (a18SchalterAn = 0). Balayage DELETE : 15, tous dans des bancs (p49 ×6, p94 ×4, h10 ×2, rueckzahlung, a17, a21), 0 dans les migrations. CONFORME. Seul rouge connu : a18-1114 ②.
+- 40 = @21fd57d120 : ACTE 433300 (cd2bb8cdb9), 25/25. CONFORME.
+- t17 einfuegen-nur-lesbar : migration fautive 433000 (LD7, au 40), seule (isolation ASM-40). → A.mig : ACTE (si voulu) ou plan.
+- a2-droits : feu ln.sakra_aendern + P48 sur 42 @9982329b92 (branche m4/t42-droits-p48-1114). B14 attend M4 (VW-04, catalogue gesundheit_lesen, repli strict, b').
+- SOCLE : lecture du patch B14, l'inertie sous AUS est démontrée ; 3 points à vérifier sur la branche.
+
+## 17:33Z — kunde + retrait a18, décisions M4 17:32Z
+- 41 @9602fc82b9 (+ a58cdfcf43) ; 42 @039db1b066 (cascade sans conflit + retrait déclaré de src/__tests__/a18-1114/, clauses mises en correspondance). 1038, ETAT 189, E64 = 0 ; 2eb7146154 n'est PAS ancêtre du 42 ; a18SchalterAn = 0 dans src ; seuls des bancs touchés. Bancs 42 : 140/140, AUCUN rouge. CONFORME.
+- M4 17:32Z : H10 433760 = (a), grant execute à service_role seul, forme gardée, PERF corrige + fiche du kit. Masque médical : a2-droits au 41 sous VW-04 ; B14 serveur au 42 (A.mig) ; B14 client se ferme par « couvert par VW-04 ». Message pour M5 dans controle/POUR-M5.md (M4 relaie).
+- Historiques reçus pour M4 : a2-droits @088ac2cd7, SOCLE-RESEAU @a8522bb87.
+
+## 17:35Z — A5, P31, banc B14 serveur
+- DIAG m4/t41-a5-idempotenz-1114 @7ff78affff (base de9ab99c9b) : 2 lignes retirées (v3 l.9952, l.13283), journal ⑦ +28, E64 = 0. CONFORME → 41 → 42.
+- A11Y m4/t40-p31-sonde-1114 @af93901a4f (base ea65521fc4) : 1 banc navigateur +195, 7 verts, 15 fils comptés, contre-épreuve dans le banc. CONFORME → 40 (banc navigateur → nav37 dans les fermes).
+- A.mig m4/t42-sql-b14-1114 @68a748a8e6 (base 89d92b94da) : banc seul +90, 10/10, 0 migration. CONFORME → relecture SOCLE ; ligne NUMEROS après la décision M4 (b').
+- I0 : 96 gestes, 2 réglés, 86 dans I0-86-GESTES, 8 dehors (5 ohne I3, 3 rot I1) → M4.
+- Historique ASM-41-42 @3d2a90352 reçu pour M4.
+
+## 17:36Z — 40 : groupe C levé, 433000
+- ASM-40 : sur l'arbre figé 18dd8c5534, fehlendeFakten = 3 (abwesenheitTor.ausDurchfuehrungErledigen, gfLeitlinienRepository.speichern, lnManagementRepository.tankbelegDateiWiederherstellen) ; sur la tête du 40 @21fd57d120, fehlendeFakten = 0, tage = 16 (fiches 88723899cf, 8f006db6c7, b036af68fc du gel 39). Les 11 lauf4 rejoués : 7 verts / 4 rouges ; groupe C entièrement VERT ; restent kontrollen ① (au gel), liens ⑧ (B), leser-anker ⑬, liens ⑦, sceaux-morts ② (A, rouges en prod). 0 rouge neuf.
+- A.mig 433000 / t17 : NON voulu en prod, c'est un artefact du monde du banc (_welt.js recharge l'instantané du 03.11, sans le semis ② de 433000). ACTE refusé (il serait faux). Feu : une ligne dans _welt.js comme droits-fuites/_basis.js l.51 + mesure des 10 bancs avant/après.
+
+## 17:36Z — A5 cascadé, diagnostic ⑦
+- 41 @b581e09414 (+ 7ff78affff), 42 @4ed0c1aed5 (cascade), E64 = 0, 1038. CONFORME.
+- Diagnostic ⑦ (VERLAUF) : porte-rendu.mjs l.293-302, clés reconnues seulement en _SCHALTER + littéral ; faux vert muet si schalterAn( est présent et l'ensemble vide. 109 sites neufs, 99 invisibles ; 13 clés client hors vue (toutes avec fiche) ; audit:mappe_pdf sans fiche (dette d'avant le gel). Reco CTRL : correction 1 par PERF au 41 ; correction 2 et audit:mappe_pdf → TROUS. Décision M4.
+- VERLAUF : feu de lecture + plan pour F8 (TRAIN-42 l.44).
+
+## 17:38Z — sandkasten, historiques
+- RAPPELS m4/t41-sandkasten-1114 @e4b7fb3263 (base de9ab99c9b) : sandkasten.mjs +65/-3, banc neuf (148 l.), repository.js = export de nichtAvisMotif seul, E64 = 0, 0 assertion retirée ; 29/29 (rejeu des présumés + p72-d1-20/24). En relecture DIAG avant RENDU.
+- Historiques : RAPPELS @c00da3c64 (985 messages) ; ASM-40 NON ÉCRIT (push refusé par la garde de sa session, il ne contourne pas) → M4/propriétaire.
+- A.mig 433000 : _welt.js sert à 90 bancs → mesure longue autorisée (environ 2 h max), table avant le push.
+
+## 17:38Z — B14 serveur relu
+- SOCLE-RESEAU, relecture tierce de A.mig @68a748a8e6 : OUI (monde = rollenrechte-produktion.json, 1864 lignes ; dokumente.medizinisch.select = administrator, geschaeftsfuehrung, verwaltung ; ④ mord par mutation ; ③ prouve que ① n'est pas muet ; même magasin state:verwaltung que le client). → ASM-41-42, cherry-pick dans le 42. La ligne NUMEROS « couvert par 120500 » attend la confirmation (b') de M4.
+
+## 17:39Z — 40 @8d89d9d126, J5
+- 40 = @8d89d9d126 (P31 af93901a4f, 1 banc navigateur → nav37), E64 = 0. dist/ jamais commis ; l'adresse réelle reposée par un build local a été rebâtie aussitôt avec les adresses factices (ASM-40) : incident sans faute.
+- J5 : PRÉSENT au gel 39. Feu à A11Y : garde des 3 chapitres non couverts (banc seul, au 40). seiten.js / HORS-PERIMETRE-1111.md hors de la ligne J5 → M4.
+
+## 17:40Z — 42 @c3ee45843a, P48 + P94 catalogue
+- 42 = @c3ee45843a (+ banc B14 serveur 68a748a8e6), 10/10, E64 = 0.
+- a2-droits m4/t42-droits-p48-1114 @c69231f4d5 (base 9982329b92) : P94 catalogue (ln.sakra_aendern), P48 (lohn.urlaubkuerzung_entscheiden, chefin seulement sous lohn:urlaub_kuerzung_entscheidung AN), recapture e2 +1433 avec 2 clauses nommées. 5 fichiers +73/-10, E64 = 0, 0 assertion retirée. CONFORME pour CTRL ; relecture tierce SOCLE avant la pose.
