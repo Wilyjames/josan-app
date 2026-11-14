@@ -170,20 +170,16 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     expect(relu.inventar.find((a) => a.id === kat.id).bestand).toBe(5);
   });
 
-  it("⑦ ce que la tranche ne corrige pas : le semis date l'article de la LECTURE", async () => {
-    // `createdAt: new Date().toISOString()` est pose au moment ou quelqu'un
-    // ouvre l'ecran. La date de creation d'un article du catalogue est donc
-    // « quand on a regarde », ce qui n'est l'histoire de personne. Hors
-    // perimetre L06 — ecrit ici pour que ce ne soit pas re-trouve comme neuf.
+  it("⑦ le semis ne date plus l'article de la LECTURE (corrigé BA-05 · L06 §10)", async () => {
+    // Ce témoin figeait le défaut (« createdAt: new Date() » à chaque lecture).
+    // Corrigé par BA-05 (banc M2 audit-1111-material-e, L06 §10) : la date du
+    // catalogue est STABLE ; le témoin dit désormais la correction.
     const REPO = lire("../../../modules/material/repository.js");
     const i = REPO.indexOf("const mitStammdaten = (S) => {");
     expect(i).toBeGreaterThan(-1);
-    expect(koerperAb(REPO, i)).toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
-
+    expect(koerperAb(REPO, i)).not.toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
     const avant = new Date().toISOString();
     const u = await materialRepository.uebersicht();
-    const seme = u.inventar[0];
-    expect(seme.createdAt >= avant,
-      "l'article du catalogue est date de cette lecture-ci").toBe(true);
+    expect(u.inventar[0].createdAt < avant, "l'article du catalogue n'est plus daté de cette lecture-ci").toBe(true);
   });
 });

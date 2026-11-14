@@ -98,7 +98,8 @@ export function materialAusgabeRueckgabe({ inventar = [], bewegungen, rueckgaben
     if (!echt(b) || (b.typ !== "ausgabe" && b.typ !== "rueckgabe")) continue;
     const a = art.get(b.artikelId) || {};
     const basis = { baustelle: clean(b.baustelle), datum: b.ts || null, titel: a.name || b.artikelId || "Artikel", bewegung: b };
-    const wer = clean(b.wer || b.empfaenger || b.person);
+    // BA-05 · C5 : sur une Ausgabe, `wer` est le Lager qui sort ; c'est le receveur (`empfaenger`) que la liste doit nommer
+    const wer = b.typ === "ausgabe" ? clean(b.empfaenger || b.wer || b.person) : clean(b.wer || b.empfaenger || b.person);
     const meta = [mengeText(b.menge, a.einheit), b.einheitNr != null ? `Nr. ${b.einheitNr}` : "", wer].filter(Boolean);
     if (b.typ === "ausgabe") {
       const k = paarKey(b.baustelle, b.artikelId);

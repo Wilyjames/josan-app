@@ -43,6 +43,7 @@
 // ============================================================
 import { EIGENTUM_WERT, EIGENTUM_WERTE } from "../einsatzsteuerung/zusatz.js";
 import { normName, mengeZahl, materialEngpass } from "./logic.js";
+import { berlinTag } from "../../lib/dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -192,8 +193,8 @@ function katalogNamen(inventar) {
  *
  * @returns le mouvement, ou `null` si aucun ne répond ; `undefined` JAMAIS.
  */
-export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
-  const liste = uebergabenFuer(meldung, bewegungen, { inventar });
+export function uebergabeFuer(meldung, bewegungen, { inventar = null, now = null } = {}) {
+  const liste = uebergabenFuer(meldung, bewegungen, { inventar, now });
   if (!liste) return null;
   const soll = mengeZahl(meldungLesen(meldung).menge);
   // ------------------------------------------------------------
@@ -232,7 +233,7 @@ export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
  *  plus récente — `null` si le magasin n'a pas été lu. Même juge pour tous
  *  les lecteurs : l'équipement, la personne, le chantier quand le
  *  signalement en nomme un, et l'heure APRÈS le signalement. */
-export function uebergabenFuer(meldung, bewegungen, { inventar = null } = {}) {
+export function uebergabenFuer(meldung, bewegungen, { inventar = null, now = null } = {}) {
   const m = meldungLesen(meldung);
   if (!m || !Array.isArray(bewegungen)) return null;
   // BUGS-947 · S176-5 — le catalogue, quand l'appelant l'a lu : il donne au
@@ -242,9 +243,14 @@ export function uebergabenFuer(meldung, bewegungen, { inventar = null } = {}) {
   const ort = normName(m.baustelle);
   const seit = m.gemeldetAm || "";
   const treffer = [];
+  const heute = now instanceof Date && !Number.isNaN(now.getTime()) ? berlinTag(now) : ""; // BA-05 · A6
   for (const b of bewegungen) {
     if (!b || typeof b !== "object") continue;
     if (txt(b.typ) !== "ausgabe") continue;
+    // BA-05 · A6 : une sortie annulée, fehlgeschlagen, ou seulement planifiée (`geplantFuer` après le jour de Berlin de `now`) n'a rien remis — elle ne ferme pas le manque.
+    // Sans `now` (fichier pur, pas d'horloge implicite), une sortie planifiée ne compte pas : le manque reste ouvert plutôt que fermé à tort.
+    if (b.storniert || b.fehlgeschlagen) continue;
+    if (txt(b.geplantFuer) && !(heute && txt(b.geplantFuer).slice(0, 10) <= heute)) continue;
     if (person && normName(b.empfaenger) !== person) continue;
     if (ort && normName(b.baustelle) !== ort) continue;
     if (!gleicherArtikel(m, b, nameVonId)) continue;
@@ -267,8 +273,8 @@ export function uebergabenFuer(meldung, bewegungen, { inventar = null } = {}) {
  *  Sakra-Mappe puissent dire « noch 5 von 6 » au lieu de faire disparaître le
  *  manque ou de le montrer entier. `offen`/`gemeldet` valent `null` quand le
  *  signalement n'a pas dit combien. `null` quand le magasin n'a pas été lu. */
-export function erhalteneMenge(meldung, bewegungen, { inventar = null } = {}) {
-  const liste = uebergabenFuer(meldung, bewegungen, { inventar });
+export function erhalteneMenge(meldung, bewegungen, { inventar = null, now = null } = {}) {
+  const liste = uebergabenFuer(meldung, bewegungen, { inventar, now });
   if (!liste) return null;
   const soll = mengeZahl(meldungLesen(meldung).menge);
   const erhalten = Math.round(liste.reduce((s, b) => s + (mengeZahl(b.menge) || 0), 0) * 100) / 100;
@@ -278,11 +284,11 @@ export function erhalteneMenge(meldung, bewegungen, { inventar = null } = {}) {
 }
 
 /** L'état d'un signalement, face au magasin d'aujourd'hui. */
-export function meldungStand(meldung, bewegungen, { inventar = null } = {}) {
+export function meldungStand(meldung, bewegungen, { inventar = null, now = null } = {}) {
   const m = meldungLesen(meldung);
   if (!m) return null;
   if (m.zurueckgezogen) return NICHT_ERHALTEN_STAND.ZURUECKGEZOGEN;
-  return uebergabeFuer(m, bewegungen, { inventar })
+  return uebergabeFuer(m, bewegungen, { inventar, now })
     ? NICHT_ERHALTEN_STAND.ERLEDIGT : NICHT_ERHALTEN_STAND.OFFEN;
 }
 
@@ -294,14 +300,14 @@ export function meldungStand(meldung, bewegungen, { inventar = null } = {}) {
  * états distincts : rendre `[]` ici ferait disparaître la règle de la file
  * sans un mot, et l'écran dirait « plus rien ne manque ».
  */
-export function offeneMeldungen(meldungen, bewegungen, { inventar = null } = {}) {
+export function offeneMeldungen(meldungen, bewegungen, { inventar = null, now = null } = {}) {
   if (!Array.isArray(meldungen)) return null;
   if (!Array.isArray(bewegungen)) return null;
   const out = [];
   for (const roh of meldungen) {
     const m = meldungLesen(roh);
     if (!m) continue;
-    if (meldungStand(m, bewegungen, { inventar }) !== NICHT_ERHALTEN_STAND.OFFEN) continue;
+    if (meldungStand(m, bewegungen, { inventar, now }) !== NICHT_ERHALTEN_STAND.OFFEN) continue;
     out.push(m);
   }
   // Un ordre STABLE, pour que deux lectures du même magasin rendent la même
