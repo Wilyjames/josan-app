@@ -1,0 +1,10 @@
+# Quatre yeux · 20261113433660 E3 v2 (ZEILE-C « Blob aus ») — m4/t42-sql-v2-1114 @055f328c09 (commit dc12c12542) — M2.a2-droits, 14.11
+## Verdict : ACCEPTÉ
+- **DELETE : 0** (hors commentaires ; vérifié sur le fichier sans commentaires).
+- **kv_blob_aus garde l'historique** : (id, domaene, gesetzt_am, paritaet, aufgehoben_am, aufgehoben_von) ; index unique PARTIEL des marques ouvertes par domaine ; pose : `insert … on conflict (domaene) where aufgehoben_am is null do nothing` ; retour (kv_blob_aus_zurueck) : `update … set aufgehoben_am = now(), aufgehoben_von = auth.uid() where domaene = … and aufgehoben_am is null` + log_event 'kv.blob_aus.aufgehoben', AVANT de rendre les blobs (le déclencheur ne gèle donc plus) ; tout dans la même fonction (atomique).
+- **Chaque lecteur filtre `aufgehoben_am is null`** : kv_blob_aus_an (l.92), greffes schreib_zeile_an / lies_zeile_an (l.104, l.122), déclencheur trg_zz_kv_blob_aus (l.378) ; kv_zeilen_form_trg passe par kv_blob_aus_an. Aucun autre accès à la table.
+- Table RLS sans policy, REVOKE public/anon/authenticated, classe system ; fonctions neuves propriétaire seul (revoke … service_role) ; kv_zeilen_wert : authenticated + service_role sous app_state_lesbar, comme la source.
+- Inerte sans marque (`not exists (select 1 from kv_blob_aus where aufgehoben_am is null)` → return new).
+- Commande : `PIEGE_LOG=… lanceur-sur.sh node vitest run t42-sql/e3-blob-aus + 25 lecteurs KERN (kv_blob_aus, schreib_zeile, lies_zeile, kv_zeilen_lesen)` → e3 vert (dont ④bis SANS DELETE et le chemin kv_blob_aus_zurueck) ; **24/26 fichiers, 590/598**, tentatives sortantes : 0.
+## ⚠ Les 2 rouges ne sont PAS de 433660 — ils sont de 433680 (E4 azkeinstellungen)
+- umzug-d7/d7-schreib-zeile (2) et umzug/zeile-a (6) : verts sur e0744362ca ; rouges sur @055f328c09 ; **verts si l'on retire seulement 20261113433680_e4_azkeinstellungen_zeilen.sql** ; toujours rouges si l'on retire 433660 + 433670. Ils portent sur l'inscription Client = Serveur de kv_zeilen_domaenen et le BLOB state:azkeinstellungen. → à A.mig (433680) : la liste client des domaines ou les bancs d'inscription doivent suivre.
