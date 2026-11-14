@@ -365,3 +365,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - ÉCARTS : A22 renvoyé (conflit P18 train 40 sur befehle.js l.271) → M4/M5 ; E66 147≠145 → DIAG ; t12-etat-cible rouge : 4 clés client entrées AU 41 (6f53e301f2, bc8efdc665) → reco retrait au 41, OUI M4 demandé ; e2-stammdaten (4) → clauses demandées ; porte 40 non cascadée → ASM.
 
 ## 14:47Z — E66 145/147 expliqué : 41 a ec6d92d53f sans 6069ba160d (H8 épingles, item 41). Essai 41+6069 : lecteurs 13+1 skip, projektion 14/14, E66 147 sans le banc. Reco 6069ba160d au 41 (ensemble ou aucun) → OUI M4 demandé.
+
+## 14:50Z — gel 39 poussé @db9e585574 (vérifié) ; RAPPELS feu liens sur ce sha.
+- A.mig feu : retrait 4 clés client ETAT au 41 (attendu 177, t12 vert).
+- H7 @81b5f12acd CONFORME (6/6, 57/57 ; lohn = durée cache seule) → ASM 42. ST-12 net au 41, ST-14 au 42 → ASM.
+- Rouges base 42 (PERF) : rollenlisten ⑥, fileindex Teil 2, demo-welt-netz, banc-spielen → M4.
+- Reco ferme 40 : passe ciblée related + familles sensibles ; ferme complète 2 arbres si nproc>=4 ; gel 40 figé seulement ferme complète verte ; pas d échantillon.
