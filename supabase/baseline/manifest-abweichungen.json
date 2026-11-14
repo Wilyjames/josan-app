@@ -1323,6 +1323,11 @@
       "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
       "koerper:a3_fahrzeug_notiz_schalter_folgen()",
       "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
+    ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   },
   "jamais": {
