@@ -1,0 +1,121 @@
+# P3-P47 · src/legacy/App.jsx + src/lib/roles.js · base origin/m4/train39-gel-1114 @e0744362ca · source feat/qcm-p1 @0f9e1de2c1
+# qcm-p1 : « offen » orange, liste des remplaçants (PK.1), présence lue sans écrire (W1K.3),
+#   démarrage direct sur le Wochenplan au choix du profil (F15), durée de conservation de la post Dispo (PK.2).
+# REMPLACEMENT seul, 0 insertion — VÉRIFIÉ en local : App.jsx 22521 → 22521 lignes, roles.js 1902 → 1902.
+# 12 lignes sont reprises telles quelles de la source ; 6 ont été RECALÉES sur le texte du candidat
+#   (436, 525, 4036, 12182, 17775, 18247 — le gel avait changé ces lignes). Elles sont marquées RECALÉE.
+# Bancs de livraison (à poser AVEC ces lignes ; rouges sans elles, donc absents de ma branche) :
+#   git checkout 0f9e1de2c1 -- src/modules/einsatzsteuerung/__tests__/qcm-pk-1-ersatz-liste.test.jsx \
+#        src/modules/einsatzsteuerung/__tests__/qcm-w1k-3-praesenz-lesen-ohne-schreiben.test.jsx
+#   (les bancs F15 et PK.2 vont avec startWahl.js chez M3.ma-b et postAufbewahrung.js chez M3.komm)
+# ESSAI FAIT : ces 15 lignes posées sur le candidat + les 4 modules → qcm-pk-1, qcm-w1k-3 et qcm-f15 VERTS (41 essais).
+# SEUL RESTE : qcm-pk-2 ⑨ cite « PRIVATE NACHRICHTEN » alors que le gel 39 écrit « Private Nachrichten » (l.18247).
+#   Ce banc est celui de M3.komm (PK.2) : prévenue, la citation doit suivre la casse du gel. Ma ligne 18247 est juste.
+
+--- src/legacy/App.jsx LIGNE 154
+ANCIEN:
+import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
+NOUVEAU:
+import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx"; import ErsatzListe from "../modules/einsatzsteuerung/components/ErsatzListe.jsx";   // QCM PK.1 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
+
+--- src/legacy/App.jsx LIGNE 155
+ANCIEN:
+import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx";
+NOUVEAU:
+import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx"; import { praesenzSchlag } from "../modules/einsatzsteuerung/praesenzSchlag.js";   // QCM W1K.3 : le lecteur garde « wer plant gerade » (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
+
+--- src/legacy/App.jsx LIGNE 436   (RECALÉE sur le candidat)
+ANCIEN:
+import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js";   // T36 W3 : pultAntwortZiel/Senden/FadenInhaber partent avec MsgsView (modules/mitteilungen/MsgsView.jsx)
+NOUVEAU:
+import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { postAufbewahrungSatz } from "../modules/chat/postAufbewahrung.js";   /* QCM PK.2 (import posé sur une ligne existante — App.jsx est cité par numéro de ligne) */   // T36 W3 : pultAntwortZiel/Senden/FadenInhaber partent avec MsgsView (modules/mitteilungen/MsgsView.jsx)
+
+--- src/legacy/App.jsx LIGNE 525   (RECALÉE sur le candidat)
+ANCIEN:
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+NOUVEAU:
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen } from "../modules/schale/startWahl.js";   /* QCM F15 (import posé sur une ligne existante) */ // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+
+--- src/legacy/App.jsx LIGNE 4036   (RECALÉE sur le candidat)
+ANCIEN:
+  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
+NOUVEAU:
+  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));const startWahlGetan=useRef(false);useEffect(()=>{if(startWahlGetan.current)return;const w=startWahlAnsicht(props.dispoProfiles,props.account&&props.account.email,drole);if(!w)return;startWahlGetan.current=true;setView((alt)=>(alt===startAnsicht(drole)?startAnsicht(drole,w):alt));},[props.dispoProfiles,props.account,drole]);   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic   /* QCM F15 : le profil qui a coché « direkt auf den Plan » y entre dès que sa fiche est lue ; sans la coche rien ne change, et un écran déjà quitté à la main n est jamais repris */
+
+--- src/legacy/App.jsx LIGNE 7052
+ANCIEN:
+  //  droit de manger une saisie.
+NOUVEAU:
+  //  droit de manger une saisie. QCM W1K.3 : ni de manger la LECTURE — « rendre l'indication aux profils en lecture seule » (praesenzSchlag.js).
+
+--- src/legacy/App.jsx LIGNE 7063
+ANCIEN:
+        await planungRepository.praesenzSetzen(weekTag,offenerKasten);
+NOUVEAU:
+        const pr=await praesenzSchlag({praesenzSetzen:(t,k)=>planungRepository.praesenzSetzen(t,k),   // QCM W1K.3 : chaque porte garde SA ligne (LIENS-LAUF-4 ancre les deux liens a 7063 et 7064)
+
+--- src/legacy/App.jsx LIGNE 7064
+ANCIEN:
+        const liste=await planungRepository.praesenzLesen(weekTag);
+NOUVEAU:
+          praesenzLesen:(t)=>planungRepository.praesenzLesen(t)},weekTag,offenerKasten);   // l'ordre et l'isolement vivent dans praesenzSchlag : le refus du SETZEN ne mange plus le LESEN (planung.js:1172 `nurLesen`)
+
+--- src/legacy/App.jsx LIGNE 7065
+ANCIEN:
+        if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
+NOUVEAU:
+        if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");if(lebt&&Array.isArray(pr.liste))setPlanPraesenz(pr.liste);
+
+--- src/legacy/App.jsx LIGNE 12182   (RECALÉE sur le candidat)
+ANCIEN:
+      onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}
+NOUVEAU:
+      onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}<ErsatzListe woche={week}/>
+
+--- src/legacy/App.jsx LIGNE 17770
+ANCIEN:
+  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
+NOUVEAU:
+  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");const[pStartPlan,setPStartPlan]=useState(()=>startPlanGewaehlt(dispoProfiles,em));const startPlanDa=startPlanMoeglich(drole);   // QCM F15 : la coche « direkt auf den Plan », eteinte par defaut
+
+--- src/legacy/App.jsx LIGNE 17772
+ANCIEN:
+  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
+NOUVEAU:
+  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");setPStartPlan(mp[START_PLAN_FELD]===true);
+
+--- src/legacy/App.jsx LIGNE 17775   (RECALÉE sur le candidat)
+ANCIEN:
+    const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
+NOUVEAU:
+    const kNeu=startWahlSetzen({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}},em,startPlanDa&&pStartPlan);   /* QCM F15 : le haken est posé ou RETIRÉ par startWahlSetzen (modules/schale/startWahl.js) */const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
+
+--- src/legacy/App.jsx LIGNE 17999
+ANCIEN:
+          </div>
+NOUVEAU:
+          </div>{startPlanDa&&(<label className="k2-marke" data-testid="konto-start-plan" title={tt("Beim Öffnen der App direkt den Wochenplan zeigen statt der Lage.")}><input type="checkbox" checked={!!pStartPlan} onChange={e=>setPStartPlan(e.target.checked)}/>{tt("Direkt auf den Wochenplan starten")}</label>)}{/* QCM F15 : la coche vit dans la fiche du profil, eteinte par defaut */}
+
+--- src/legacy/App.jsx LIGNE 18247   (RECALÉE sur le candidat)
+ANCIEN:
+      <Sec n="📥" t="Private Nachrichten" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
+NOUVEAU:
+      <Sec n="📥" t="Private Nachrichten" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist."><div className="hint" data-testid="dispopost-aufbewahrung">{tt(postAufbewahrungSatz())}</div>{/* QCM PK.2 : la duree de conservation, ecrite la ou la post se lit */}
+
+--- src/lib/roles.js LIGNE 196
+ANCIEN:
+export const LAGE_ANSICHT="lage";
+NOUVEAU:
+export const LAGE_ANSICHT="lage"; export const PLAN_ANSICHT="plan";   // QCM F15 : l'écran que la Lage remplaça pour tous reste choisissable DANS le profil (modules/schale/startWahl.js), éteint par défaut
+
+--- src/lib/roles.js LIGNE 650
+ANCIEN:
+export function startAnsicht(drole){
+NOUVEAU:
+export function startAnsicht(drole,wahl){
+
+--- src/lib/roles.js LIGNE 663
+ANCIEN:
+  const s=DROLE_START[drole];
+NOUVEAU:
+  const s=DROLE_START[drole];  if(wahl===PLAN_ANSICHT&&allow.includes(PLAN_ANSICHT))return PLAN_ANSICHT;   // QCM F15 : « oui, en option dans son profil (désactivée par défaut) » — sans `wahl` rien ne change, et un écran que le profil ne voit pas n'est jamais rendu
