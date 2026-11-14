@@ -46,3 +46,6 @@ Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch
 - R1-KRANK-DIREKT (après 43, PRIORITÉ HAUTE, paie) : passer en DIRECT de nicht_durchgefuehrt « krank » à durchgefuehrt ne retire pas la Krankmeldung, et aucune cloche ne sonne. Si la Verwaltung l'accorde ensuite, le jour est payé deux fois (Einsatz + Lohnfortzahlung). Déjà le cas en prod. Remède à faire sous abwesenheit:krank_df_zuruecknehmen (cloche ou retrait). Vu par M5.paiea39-r.
 - KRAFTSTOFF-SANS-SOURCE-OUTIL (après 43) : l'outil M4 docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/kraftstoff-sans-source.mjs dit « NON RANGÉ » sur le gel 39 : les gardes de rueckzahlungAnfordern et de bewegungId ont changé, et les lignes INSTRUMENT sont à relire. Ce n'est pas un banc, l'app n'est pas touchée.
 - A11Y-TABBAR, mesure ajoutée (15:44Z, A11Y-TUTO par CTRL) : le contraste de .tabbar est à 2,40–2,64:1, sous le seuil de 3:1 des composants d'interface (WCAG 1.4.11).
+
+## A11Y-P87-SYNCHRONE (16:22Z, M4)
+Variante synchrone de P87 (clé dans GEMERKTE_SCHALTER, lecture schalterAnGemerkt), proposée par A11Y, hors couloir. Refusée au 41 : le poseur à 5 regards suffit, AUS = rien. À revoir après l'allumage, après 43.
