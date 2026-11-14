@@ -1,0 +1,11 @@
+src/__tests__/audit-schirm-rendu.test.js
+src/__tests__/doku-d123/a2-speicher-woche-geteilte-datei.test.js
+src/__tests__/n171-belegt-war-kein-gesamt.test.js
+src/__tests__/qcm-los-r2/r2-einzelrechte-saat-pglite.test.js
+src/__tests__/t36/e1-stammdaten-gleicher-text.test.js
+src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx
+src/__tests__/t41b-ln-a-1114/p76-postfach-l2.test.js
+src/modules/antraege/__tests__/t2a-e3-antragmodal.test.js
+src/modules/chat/__tests__/team-ma-t2a.test.jsx
+src/modules/koordination/__tests__/gf38-l6-menu.test.js
+src/modules/ln/__tests__/agenten-konf2-S06-der-nachweis-ohne-zeile.test.js

@@ -1,0 +1,12 @@
+c-eventlog-stand-ohne-transition-pglite : 8 passed (8) ; rouges: 
+banc-kraftstoff-erinnern-ruf : 2 passed (2) ; rouges: 
+banc-kraftstoff-erinnern-veraltet : 2 failed | 1 passed (3) ; rouges: le geste veraltet relit « 2× erinnert » sur la carte de M03, sous s|aucun autre geste de la porte ne reçoit cette relecture|
+banc-kraftstoff-erinnern-zweites-onglet : 2 failed (2) ; rouges: le geste veraltet porte la saisie du second onglet, clef comprise|l'adaptateur construit deux écritures à clefs DISTINCTES sur le mêm|
+befunde-01-auszug-monat-geschlossen : 1 failed | 11 passed (12) ; rouges: L'EMPREINTE : AUCUNE porte sur quarante-trois ne reste verte sur la D�|
+g-reihe-vie-de-l-objet : 2 failed (2) ; rouges: l'écart est saisi avant d'être évalué|la Lehre est écrite avant d'être fermée|
+kontrollen-motif : 2 failed | 3 passed (5) ; rouges: ④ L'INVARIANT : le générateur ne rend aucun refus à motif vide|⑤ aucune phrase de collision ne reste à l'état de gabarit quand la|
+kontrollen : 3 failed | 7 passed (10) ; rouges: ① les fichiers de jour sont exactement ce que le générateur rend|③ chacun des contrôles est couvert exactement une fois, aucun n'est|⑦ chaque motif cité se lit à sa ligne de source|
+liens-format : 10 passed (10) ; rouges: 
+liens : 3 failed | 8 passed (11) ; rouges: ⑧ la table de jeu ne nomme que des liens du registre et des gestes q|⑨ la table écrite est celle du registre, et celle du Drehbuch quand|⑦ le registre écrit est complet, et ses lignes valent encore dans l|
+t12-etat-cible-pglite : 6 passed (6) ; rouges: 
+FINI

@@ -1,0 +1,11 @@
+src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+src/__tests__/lauf4/banc-kraftstoff-erinnern-ruf.test.js
+src/__tests__/lauf4/banc-kraftstoff-erinnern-veraltet.test.js
+src/__tests__/lauf4/banc-kraftstoff-erinnern-zweites-onglet.test.js
+src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js
+src/__tests__/lauf4/g-reihe-vie-de-l-objet.test.js
+src/__tests__/lauf4/kontrollen-motif.test.js
+src/__tests__/lauf4/kontrollen.test.js
+src/__tests__/lauf4/liens-format.test.js
+src/__tests__/lauf4/liens.test.js
+src/__tests__/m2-t12/t12-etat-cible-pglite.test.js
