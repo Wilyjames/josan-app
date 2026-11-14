@@ -1,0 +1,20 @@
+# H6 (41) · UNE entrée à ajouter à docs/schalter/ETAT-CIBLE.json
+# Même raison que H4-etat-cible.txt : ce fichier n'est pas à moi.
+# Déposé par la fenêtre PERF · source m4/t41-perf-1114 (H6)
+#
+# PLACE : dans "eintraege", parmi les "read_from", juste APRÈS l'entrée
+# {"cle": "perf:ma_heute_wartet"} n'existe pas encore — elle vient AVANT
+# {"cle": "perf:start_nach_laden"} (ma_heute_wartet précède start_nach_laden).
+# Si H4-etat-cible.txt est posé d'abord, insérer celle-ci juste au-dessus.
+#
+# "migration": null : interrupteur purement client, comme celui de H4. Son défaut
+# est l'absence de la clé, donc AUS : le démarrage du salarié est alors mot pour
+# mot celui d'avant.
+#
+# L'allumer : la MÊME ligne de backendFlag.js que H4 (un seul lecteur sert tous
+# les perf:*), puis la valeur en base :
+#   … value || '{"perf:ma_heute_wartet":"an"}'::jsonb …
+#   retour : value - 'perf:ma_heute_wartet'
+
+--- ENTRÉE À AJOUTER (telle quelle)
+    {"quelle": "read_from", "cle": "perf:ma_heute_wartet", "prod": null, "staging": null, "valeur_ein": "an", "fiche": "docs/schalter/perf-ma-heute-wartet.md", "migration": null},

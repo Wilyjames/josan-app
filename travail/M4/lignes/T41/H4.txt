@@ -1,0 +1,26 @@
+# H4 + H6 (41) · UNE SEULE LIGNE, et ce n'est PAS App.jsx
+#
+# ATTENTION : H4 ne touche AUCUNE ligne de src/legacy/App.jsx — la demande parlait
+# de « lignes App.jsx de H4 », il n'y en a pas. La ligne dont H4 et H6 ont besoin
+# est dans src/data/backendFlag.js (couloir LIGNES / SOCLE) : c'est elle qui POSE
+# le lecteur d'interrupteur. Sans elle, `perf:start_nach_laden` et
+# `perf:ma_heute_wartet` ne peuvent PAS être allumés : ils restent AUS, et le
+# démarrage est mot pour mot celui d'avant. Rien ne casse sans cette ligne.
+#
+# Pourquoi un lecteur posé et non un import : src/lib/imLeerlauf.js est lu AU
+# DÉMARRAGE, avant que la carte read_from du serveur soit là, et backendFlag.js
+# tire le magasin, le client Supabase et react-query. Même forme que
+# lib/schalterKarte.js, déjà posé sur cette même ligne 20.
+#
+# base e0744362ca · src/data/backendFlag.js · REMPLACER la ligne, jamais insérer
+# (l'ajout entre juste AVANT le commentaire « // 28.10 EXT-33 A04 : … » de fin de ligne)
+# Un seul lecteur sert TOUS les interrupteurs perf:* : le lecteur reçoit le nom,
+# il ne connaît pas la liste. Un item PERF de plus n'ajoutera donc pas de ligne.
+# Source : m4/t41-perf-1114 (H4 @941b24ba55, H6 à suivre) · banc du côté PERF :
+#   src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js (AUS par défaut, témoin EIN)
+
+src/data/backendFlag.js | 20
+--- ANCIENNE (exacte)
+import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
++++ NOUVELLE
+import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */ import { perfStartLeserSetzen } from "../lib/imLeerlauf.js"; perfStartLeserSetzen((d) => schalterAn(d) === true);   /* H4 + H6 (41, PERF) : UN SEUL lecteur pour tous les interrupteurs perf:* (perf:start_nach_laden, perf:ma_heute_wartet) — fiches docs/schalter/perf-start-nach-laden.md et perf-ma-heute-wartet.md ; AUS tant que la carte ne dit pas « an » */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)

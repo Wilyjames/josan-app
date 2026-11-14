@@ -1,0 +1,22 @@
+# H4 (41) · UNE entrée à ajouter à docs/schalter/ETAT-CIBLE.json
+# Ce fichier n'est pas à moi (« Écrit par M2.t-serveur (T12) »), et deux lots
+# n'écrivent jamais le même fichier : la voici donc déposée, à poser par ASM-41-42.
+# Déposé par la fenêtre PERF · source m4/t41-perf-1114 @941b24ba55
+#
+# PLACE : dans le tableau "eintraege", parmi les entrées "read_from", à sa place
+# alphabétique — juste APRÈS {"cle": "personalakte_datei_folgt"} et AVANT
+# {"cle": "planung"} (les clés read_from y sont rangées par nom).
+#
+# "migration": null, et ce n'est pas un oubli : cet interrupteur est PUREMENT
+# CLIENT. Aucune migration ne le pose. Son défaut est l'ABSENCE de la clé dans
+# read_from, c'est-à-dire AUS. Toutes les autres entrées read_from du fichier ont
+# une migration ; celle-ci est la première sans. Si la règle du fichier exige une
+# migration, dites-le-moi : je ne l'écris pas moi-même (le SQL passe par A.mig).
+#
+# L'allumer demande DEUX gestes, et aucun n'est fait par le train 41 :
+#   ① la ligne de src/data/backendFlag.js (travail/M4/lignes/T41/H4.txt) ;
+#   ② la valeur en base : … value || '{"perf:start_nach_laden":"an"}'::jsonb …
+#      retour : value - 'perf:start_nach_laden'
+
+--- ENTRÉE À AJOUTER (telle quelle)
+    {"quelle": "read_from", "cle": "perf:start_nach_laden", "prod": null, "staging": null, "valeur_ein": "an", "fiche": "docs/schalter/perf-start-nach-laden.md", "migration": null},
