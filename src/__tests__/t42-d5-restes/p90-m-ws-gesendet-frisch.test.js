@@ -1,61 +1,80 @@
 // ============================================================
-//  LAUF 4 · P3 P90 (train 42) · m-ws — « GESENDET » PARTAIT DE LA VALEUR DU
-//  RENDU, ET AURAIT ÉCRASÉ L'ÉCRITURE D'UN AUTRE.
+//  LAUF 4 · P3 P90 (train 42) · m-ws — « L'HEURE D'ENVOI S'ÉCRIT SUR LA VALEUR
+//  FRAÎCHE ». CE BANC A ÉTÉ REFAIT LE 14.11 APRÈS MESURE. VOICI POURQUOI.
 //
-//  LA PREUVE (audit mae tour 4, PREUVE-T5.md:45, ORDRES-LOT-18) :
+//  CE QUE DISAIT L'AUDIT (mae tour 4, PREUVE-T5.md:45, ORDRES-LOT-18) :
 //    « m-ws : gesendet() repart du waState du rendu ; une écriture concurrente
-//      serait écrasée. » — App.jsx écrit `{...waState,[curKey]:…}`.
+//      serait écrasée. »
 //
-//  CE QUE ÇA COÛTE. `state:wa` porte, par cellule, l'HEURE D'ENVOI du plan.
-//  Entre le rendu de l'écran et le clic sur « gesendet », il se passe des
-//  secondes : le temps réel peut poser l'heure d'une autre cellule, un second
-//  onglet peut envoyer une autre semaine. Réécrire la carte ENTIÈRE à partir de
-//  `waState` — la copie capturée au rendu d'avant — efface ces heures-là. Une
-//  heure d'envoi perdue n'est pas un détail d'affichage : c'est la cellule qui
-//  repasse pour « jamais envoyée », donc un plan renvoyé à quelqu'un qui l'a
-//  déjà reçu (et, sous mae:client, une marque « nicht gesendet » fausse).
+//  CE QUE LA MESURE A MONTRÉ. Le geste `gesendet` (App.jsx) a DEUX voies :
+//    — sous `mae:client` EIN, il appelle `waGesendet` (planSenden.js), qui
+//      écrit déjà PAR FONCTION : `setWaState((p) => ({ ...(p||{}), ...e }))`.
+//      Le point est donc DÉJÀ TENU là où il compte ;
+//    — hors `mae:client` (AUS), il garde `setWaState({...waState,[curKey]:…})`,
+//      la forme du 38.
+//  Ma première rédaction corrigeait la SECONDE. C'était une faute : AUS doit
+//  rendre le comportement d'avant mot pour mot, et le témoin du lot C
+//  (lot-c-app-1111/p077-1-wa-gesendet-nur-mit-recht) épingle précisément cette
+//  forme-là. Le témoin avait raison ; la ligne a été retirée du dépôt M4.
 //
-//  LA RÈGLE DE LA MAISON EST DÉJÀ ÉCRITE — BUGS-947 · L01
-//  (src/lib/bugs947/frischerWert.js) : « écrire sur la valeur fraîche, pas sur
-//  celle du rendu ». Et `setWaState` SAIT recevoir une fonction : il la passe à
-//  `frischRejouer`, qui la résout sur la boîte `frisch` avant d'écrire le
-//  magasin. Le correctif est donc la forme de la maison, pas une invention.
-//
-//  POURQUOI CE BANC LIT DU TEXTE : App.jsx ne s'importe pas dans un banc (il
-//  tire tout l'écran). Les autres bancs de la famille L01 lisent la source de
-//  la même façon.
+//  CE QUE CE BANC ÉPINGLE DONC MAINTENANT : que le point est tenu sous EIN —
+//  par le comportement, pas par la forme — et que la voie AUS n'a pas bougé.
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { waGesendet } from "../../modules/einsatzsteuerung/planSenden.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const PS = readFileSync(new URL("../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 
-describe("P90 · m-ws — l'heure d'envoi s'écrit sur la valeur fraîche", () => {
-  it("la ligne existe et c'est bien celle de l'audit", () => {
-    const i = APP.indexOf("const gesendet=()=>{");
-    expect(i, "le geste `gesendet` existe").toBeGreaterThan(-1);
+const SD = { mitarbeiter: [{ id: "ma-1", name: "Marek Wolf", telefon: "+49 170 0000000" }] };
+const WEEK = {
+  tag: "2026-W47", monday: "2026-11-16",
+  blocks: [{ baustelle: "Baustelle A", personen: [{ name: "Marek Wolf", maId: "ma-1" }],
+             tage: [{ von: "07:00", bis: "16:00" }, {}, {}, {}, {}, {}, {}] }],
+};
+const EINS = [{ id: "2026-W47_0_0_0", name: "Marek Wolf", maId: "ma-1", bi: 0, tag: 0, pi: 0,
+                baustelle: "Baustelle A", von: "07:00", bis: "16:00" }];
+
+describe("P90 · m-ws — sous EIN, une écriture concurrente n'est pas écrasée", () => {
+  it("① LE COMPORTEMENT : une heure posée entre le rendu et l'écriture SURVIT", async () => {
+    //  La carte du RENDU ne connaît qu'une cellule. Entre-temps (temps réel,
+    //  second onglet), une AUTRE cellule reçoit son heure dans le magasin.
+    const auRendu = { "2026-W46_marek wolf": "2026-11-09T08:00:00.000Z" };
+    let magasin = { ...auRendu, "2026-W45_ali": "2026-11-02T08:00:00.000Z" };   // ← l'écriture d'à côté
+    const ok = await waGesendet({
+      week: WEEK, eins: EINS, name: "Marek Wolf", stammdaten: SD,
+      waState: auRendu,                                   // la copie périmée
+      setWaState: async (v) => { magasin = typeof v === "function" ? v(magasin) : v; return true; },
+      setWaOhne: async (fn) => { fn({}); return true; },
+    });
+    expect(ok).toBe(true);
+    expect(magasin["2026-W45_ali"], "l'heure d'à côté n'a pas été effacée")
+      .toBe("2026-11-02T08:00:00.000Z");
+    expect(magasin["2026-W46_marek wolf"], "ni l'ancienne")
+      .toBe("2026-11-09T08:00:00.000Z");
+    expect(Object.keys(magasin).some((k) => k.startsWith("2026-W47")), "et la neuve est posée").toBe(true);
   });
 
-  it("① `gesendet` ne réécrit plus la carte capturée au rendu", () => {
-    const i = APP.indexOf("const gesendet=()=>{");
-    const ligne = APP.slice(i, APP.indexOf("\n", i));
-    expect(ligne, "plus de `{...waState,` : c'est la copie du rendu")
-      .not.toMatch(/setWaState\(\{\s*\.\.\.waState\s*,/);
+  it("② LA FORME : waGesendet écrit par fonction, pas par carte capturée", () => {
+    const i = PS.indexOf("export async function waGesendet(");
+    const corps = PS.slice(i, PS.indexOf("\n}", i));
+    expect(corps).toMatch(/setWaState\(\(p\) => \(\{ \.\.\.\(p \|\| \{\}\), \.\.\.e \}\)\)/);
+    expect(corps, "jamais la copie du rendu").not.toMatch(/setWaState\(\{\s*\.\.\.waState/);
   });
 
-  it("② il passe une FONCTION, que setWaState résout sur la valeur fraîche", () => {
-    const i = APP.indexOf("const gesendet=()=>{");
-    const ligne = APP.slice(i, APP.indexOf("\n", i));
-    expect(ligne, "la forme fonctionnelle de BUGS-947 L01")
-      .toMatch(/setWaState\(\s*\(\s*\w+\s*\)\s*=>\s*\(\{\s*\.\.\./);
-    expect(ligne, "et l'heure reste celle de l'envoi").toMatch(/new Date\(\)\.toISOString\(\)/);
-  });
-
-  it("③ `setWaState` accepte une fonction (la maison la résout, elle ne l'écrit pas)", () => {
+  it("③ `setWaState` résout la fonction sur la valeur fraîche (BUGS-947 L01)", () => {
     const i = APP.indexOf("const setWaState=(v)=>{");
     expect(i, "l'enveloppeur existe").toBeGreaterThan(-1);
-    const def = APP.slice(i, i + 260);
-    expect(def, "une fonction part vers frischRejouer, qui la résout")
+    expect(APP.slice(i, i + 260), "une fonction part vers frischRejouer, qui la résout")
       .toMatch(/typeof v==="function"[^;]*frischRejouer\("state:wa"/);
+  });
+
+  it("④ LA VOIE AUS N'A PAS BOUGÉ : la forme du 38, mot pour mot", () => {
+    const i = APP.indexOf("const gesendet=()=>{");
+    const ligne = APP.slice(i, APP.indexOf("\n", i));
+    expect(ligne, "sous mae:client, c'est waGesendet").toMatch(/if\(mae\)\{waGesendet\(/);
+    expect(ligne, "hors mae:client, la carte du 38 — et le témoin du lot C la lit")
+      .toContain("return setWaState({...waState,[curKey]:new Date().toISOString()});");
   });
 });
