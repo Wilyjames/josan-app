@@ -22,6 +22,7 @@ import path from "node:path";
 import process from "node:process";
 import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
 
+// 14.11 (M2.nav37, ordre M4) : les 7 define VITE_* ci-dessous (valeurs FACTICES) sont lus par src/supabase.js l.42-53 ; sans eux import.meta.env est undefined dans le paquet IIFE et window.__start n'existe jamais. NE PAS définir import.meta.env en objet (DEV n'est plus replié : seedPalette.js l.95 échoue).
 // L'assembleur de _chromium.js (buendeln) ne sait pas les imports à suffixe de vite (?url, ?inline, ?raw) qu'App.jsx
 // tire (pdf.js, CSS en ligne) : ici ils rendent une chaîne vide — l'écran Stammdaten n'en lit aucun au montage.
 async function buendelnApp(quelle) {
@@ -32,7 +33,7 @@ async function buendelnApp(quelle) {
   try {
     const b = await rolldown({
       input: eingang,
-      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.VITE_SUPABASE_URL_PRODUKTION": '"http://127.0.0.1:9"', "import.meta.env.VITE_SUPABASE_KEY_PRODUKTION": '"bank-fake"', "import.meta.env.VITE_SUPABASE_URL": '""', "import.meta.env.VITE_SUPABASE_KEY": '""', "import.meta.env.VITE_SUPABASE_URL_STAGING": '""', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '""', "import.meta.env.VITE_UMGEBUNG": "undefined" } },
       plugins: [{ name: "vite-suffixe-leer",
         resolveId(q) { return /\?(url|inline|raw|worker)$/.test(q) ? { id: "\0leer:" + q } : null; },
         load(id) { return id.startsWith("\0leer:") || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
