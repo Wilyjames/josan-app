@@ -40,3 +40,5 @@
 - E78 (12:29Z) : aucun prénom, même fictif ou de la graine, dans le bus ni dans un relevé. Avant de déposer un relevé de capture : grep sur le texte capturé, et remplacer le prénom par « compte MA de la graine ».
 
 - SOCLE E3 (12:32Z) : pour prouver un rouge, ne jamais SUPPRIMER un fichier neuf non commis. Le copier de côté (cp), puis le remettre. Même famille que le piège n°3.
+
+- E74-quinquies (13:01:15Z) : date -u dans un appel SEUL, lire la réponse, puis écrire les messages avec cette heure. Ne jamais mettre date -u dans le même lot que les messages, ni écrire une heure avant d'avoir lu la sortie.

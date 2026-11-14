@@ -129,3 +129,7 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 ## Contrôle gel 39 @e5aa6faa42 · 13:00Z — conforme (prouvé)
 - cb0202b0ba est l'ancêtre. Delta = a1banc @f4b69218c2, 1 fichier (banc anciens-39/a1-stamm-konten-404). 0 trailer sur e0744362ca..e5aa6faa42, 0 modèle, anteilig 0, cov 13.
 - Reste : kontrollen (DIAG, absent d'origin), liens (à refaire après FAKTEN ; @44ca5a7cb1 non recevable), e1 m5/t39-e1-1114 @192241bef1 (vérifié : base bb2bd27e98, 2 fixtures t36, 0 attribution, fusion avec e5aa6faa42 sans conflit → à M4).
+
+## E74-quinquies — CTRL · 13:01:15Z
+- 6 messages (SOCLE, DIAG, A11Y, ASM-41-42, ASM-40, M4) portent « 12:59Z ». J'avais appelé date -u DANS LE MÊME LOT, donc sans pouvoir lire sa réponse avant d'écrire, et il donnait 13:01:02Z : 2 min de retard. J'ai aussi annoncé la passe « 13:11Z », alors qu'elle part à 13:14Z.
+- La règle d'E74-quater était FAUSSE : dans le même lot, on ne voit pas la réponse. Règle corrigée : (1) appeler date -u seul, (2) LIRE la réponse, (3) écrire les messages juste après avec cette heure, sans arrondir vers le haut.
