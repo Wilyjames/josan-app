@@ -181,3 +181,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
   - origin/m5/t41-c9-1114 @388b212188 (C9). Mêmes imports, mot pour mot.
 - PERF H7 (origin/m4/t41-perf-1114) ne porte PAS akteNoetig.js. Il n'est pas en prod (86cba9abef) non plus.
 - Lecture : C9 a repris le fichier de la vieille branche K3 sans l'export rechteProfil de rechte.js qui allait avec. D'où le build cassé.
+
+## 13:28Z
+- VERLAUF t39 Tankbeleg @055d0426d1 : sur le gel 2e374e8ba3, 1 fichier ajouté (banc témoin, +100), 0 source, 0 trailer. Vérifié par commande : ln/managementRepository.js déclare son propre logEreignis avec domaene "ln" (l.69-70 du gel). Le défaut annoncé par DIAG (@88723899cf, « app par défaut ») est un FAUX POSITIF. → M4.
+- SOCLE acte d7-schreib-zeile @063ff0d2e8 : identité SOCLE@bus, 1 fichier +23/−4, 0 trailer, contient fbe11b76e0. Commit séparé du client E4 (pas d'amend, car pas de force-push) : accepté, l'assembleur prend la branche en bloc. E64 : 1 commit avec trailer après 11:30Z sur la branche, ddab98f425 (11:37Z) → l'assembleur l'écrase.
+- m4/t39-kontrollen-1114 (@88723899cf) EST chez origin à 13:28Z. SOCLE le disait absent à 13:25Z → relancé pour son verdict.
+- M4 13:26Z : la carte MA Heute est hors programme, elle va dans TROUS K-CHAT-2 après 43 (forme (c), porteur RAPPELS).
