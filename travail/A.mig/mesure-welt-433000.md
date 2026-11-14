@@ -1,0 +1,94 @@
+# Mesure _welt.js / 433000 (A.mig, 14.11) — 86 fichiers avant/après, monde du 40 @21fd57d120
+Commit local (NON poussé) : 9cf87c31a6. Format : (verts, rouges).
+lot4-dispo-gruppe-seit : assertion de TEMPS (9,79 ms > 9,31 ms) sous charge de 86 fichiers ; seul : 4/4 avec ET sans la ligne (2 passes chacun).
+
+| fichier | avant (verts/rouges) | après | bouge |
+|---|---|---|---|
+| __tests__/audit-ba17-1112/lohn-05-zeitbefund-abrechnung-ohne-lohnrecht-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/audit-droits/a3-geloeschtes-konto-behaelt-rechte-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/audit-droits/a5-zweitkonto-auf-fremder-akte-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/audit-droits/a6-tl-deaktiviert-gf-ueber-fiche-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/audit-droits/r-a5-kollision-droits-fuites-pglite.test.js | (1, 0) | (1, 0) |  |
+| __tests__/audit-droits/t1-aus-und-anon-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/audit-droits/t1-koord-garde-zeugen-pglite.test.js | (9, 0) | (9, 0) |  |
+| __tests__/audit-droits/t1-koord-pruefung-serverseitig-pglite.test.js | (2, 0) | (2, 0) |  |
+| __tests__/audit-droits/t1r-luecken-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/audit-droits/t1s-porteur-loescht-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/audit3-1113/a3-sql/a3-sql-01-preuve-profils-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/corr-verwaltung-1111/p042-1-akte-alte-schreibweise.test.js | (2, 0) | (2, 0) |  |
+| __tests__/corr-verwaltung-1111/p042-4-zeile-tag-baustelle.test.js | (1, 0) | (1, 0) |  |
+| __tests__/e7-1113/k3-meine-dokumente-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/e7-1113/w1d1-buero-ueberlappung-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/lot-f-lesen-1111/datei-kopf-pglite.test.js | (5, 0) | (5, 0) |  |
+| __tests__/lot-f-lesen-1111/dokumente-seit-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/lot-f-lesen-1111/eigen-viele-eintraege-pglite.test.js | (3, 0) | (3, 0) |  |
+| __tests__/lot-g2/spiegel-inkrementell-pglite.test.js | (12, 0) | (12, 0) |  |
+| __tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/lot-l-sicherheit/l1-rls-namensfang-pglite.test.js | (9, 0) | (9, 0) |  |
+| __tests__/lot-l-sicherheit/l10-personalakte-datei-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/lot-l-sicherheit/l12-verlauf-richtigstellung-recht-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/lot-l-sicherheit/l13-datei-namensrueckfall-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/lot-l-sicherheit/l2-nachrichten-nur-eigene-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/lot-l-sicherheit/l3-einreichen-garde-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/lot-l-sicherheit/l4-monatsabschluss-ma-nur-status-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/lot-l-sicherheit/l5-med-maske-nicht-direkt-pglite.test.js | (5, 0) | (5, 0) |  |
+| __tests__/lot-l-sicherheit/l6-dispoprofile-fremd-fest-pglite.test.js | (5, 0) | (5, 0) |  |
+| __tests__/lot-l-sicherheit/l7-inaktives-konto-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/lot-l-sicherheit/l8-zeitbefunde-ma-nur-eigene-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/lot-l-sicherheit/l9-glocke-server-fest-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/m2-s-droits/p021-f6-zeitbefunde-einsatzleiter-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/m2-s-droits/s-droits-01-konto-gueltig-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/m2-s-droits/s-droits-02-spiegel-nur-trigger-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/m2-s-droits/s-paie-02-einfuegen-nur-lesbar-pglite.test.js | (5, 0) | (5, 0) |  |
+| __tests__/m2-s-edge/admin-accounts.test.js | (19, 0) | (19, 0) |  |
+| __tests__/m2-s-edge/assistent-ki.test.js | (10, 0) | (10, 0) |  |
+| __tests__/m2-s-edge/backfill.test.js | (11, 0) | (11, 0) |  |
+| __tests__/m2-s-edge/konfig.test.js | (10, 0) | (10, 0) |  |
+| __tests__/m2-s-edge/notify.test.js | (9, 0) | (9, 0) |  |
+| __tests__/m2-s-edge/push-dispatch.test.js | (10, 0) | (10, 0) |  |
+| __tests__/m2-s-index/s-index-01-app-state-updated-at-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/m2-s-index/s-index-03-policies-une-fois-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/m2-s-index/s-index-04-papierkorb-lesen-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/m2-s-index/s-index-26-plan-lesen-pglite.test.js | (5, 0) | (5, 0) |  |
+| __tests__/m2-s-komm/lot1-gruppen-pglite.test.js | (11, 0) | (11, 0) |  |
+| __tests__/m2-s-komm/lot2-glocke-pglite.test.js | (11, 0) | (11, 0) |  |
+| __tests__/m2-s-komm/lot3-chat-tabellen-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/m2-s-komm/lot3-dispo-chat-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/m2-s-komm/lot4-dispo-gruppe-seit-pglite.test.js | (3, 1) | (4, 0) | OUI |
+| __tests__/m2-s-komm/rouge-client-chat-glocke.test.js | (0, 0) | (0, 0) |  |
+| __tests__/m2-s-komm/rouge-s-komm-01-sakra-kanal-empfaenger-pglite.test.js | (0, 0) | (0, 0) |  |
+| __tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js | (24, 0) | (24, 0) |  |
+| __tests__/m2-s-realtime/app-state-stempel-pglite.test.js | (17, 0) | (17, 0) |  |
+| __tests__/m2-s-realtime/double-envoi-pglite.test.js | (2, 0) | (2, 0) |  |
+| __tests__/m2-t12/t12-etat-cible-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/m2-t17/t17-preuve-ein-profils-pglite.test.js | (6, 1) | (7, 0) | OUI |
+| __tests__/mod-dokumentation-1111/bautagebuch-baustelle-einmal.test.js | (3, 0) | (3, 0) |  |
+| __tests__/mod-dokumentation-1111/bautagebuch-kraftstoff-am-tag-der-schicht.test.js | (3, 0) | (3, 0) |  |
+| __tests__/mod-dokumentation-1111/bautagebuch-rueckstand-fokus.test.js | (3, 0) | (3, 0) |  |
+| __tests__/mod-dokumentation-1111/deutsch-budget-und-marge.test.js | (3, 0) | (3, 0) |  |
+| __tests__/mod-dokumentation-1111/fuehrungsbuch-eroeffnung.test.js | (4, 0) | (4, 0) |  |
+| __tests__/mod-dokumentation-1111/lnbuch-kennzahlen-fokus.test.js | (3, 0) | (3, 0) |  |
+| __tests__/mod-dokumentation-1111/tankbuch-eroeffnung-fokus.test.js | (2, 0) | (2, 0) |  |
+| __tests__/mod-fahrgemeinschaft-1111/f1-einsteigen-ohne-person.test.js | (2, 0) | (2, 0) |  |
+| __tests__/mod-fahrgemeinschaft-1111/f2-f3-entscheidung-auf-wiederkehrendem-vorschlag.test.js | (6, 0) | (6, 0) |  |
+| __tests__/mod-fahrgemeinschaft-1111/f4-f5-ablehnung-simulation-und-privatadressen.test.js | (4, 0) | (4, 0) |  |
+| __tests__/mod-fahrgemeinschaft-1111/f7-empfang-nur-fuer-die-besatzung.test.js | (2, 0) | (2, 0) |  |
+| __tests__/s-secu37-anon/anon-public-42501-pglite.test.js | (6, 0) | (6, 0) |  |
+| __tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.js | (8, 0) | (8, 0) |  |
+| __tests__/t51-w1-1112/einsatz-projekt-los.test.js | (13, 0) | (13, 0) |  |
+| __tests__/t51-w1-1112/projekt-filter.test.js | (12, 0) | (12, 0) |  |
+| __tests__/t51-w2calc-1112/b-e2.test.js | (9, 0) | (9, 0) |  |
+| __tests__/t51-w2calc-1112/b-kpi-cockpit.test.js | (24, 0) | (24, 0) |  |
+| __tests__/t51-w2calc-1112/b-ln.test.js | (19, 0) | (19, 0) |  |
+| __tests__/t51-w2calc-1112/b-pos.test.js | (26, 0) | (26, 0) |  |
+| __tests__/team-chat-t2/t2-fuite-baustelle-faden-pglite.test.js | (7, 0) | (7, 0) |  |
+| __tests__/team-chat-t2/t2b-einreichen-bauleitung-pglite.test.js | (18, 0) | (18, 0) |  |
+| __tests__/team-chat-t2/t2f-eingaenge-pglite.test.js | (43, 0) | (43, 0) |  |
+| __tests__/team-chat-t2/t2i-alle-mitarbeiter-pglite.test.js | (13, 0) | (13, 0) |  |
+| __tests__/team-t2k/anforderungen-fuite-pglite.test.js | (13, 0) | (13, 0) |  |
+| __tests__/team-t2k/anforderungen-pglite.test.js | (14, 0) | (14, 0) |  |
+| __tests__/team-t2k/zurueckziehen-genau-pglite.test.js | (4, 0) | (4, 0) |  |
+| __tests__/zero-gf-c-12-1111/adresse-recht-entzogen-pglite.test.js | (12, 0) | (12, 0) |  |
+| __tests__/zero-smart-bilanz-1111/smart-bilanz-lesen-recht-pglite.test.js | (11, 0) | (11, 0) |  |
+
+BOUGÉS: ['__tests__/m2-s-komm/lot4-dispo-gruppe-seit-pglite.test.js', '__tests__/m2-t17/t17-preuve-ein-profils-pglite.test.js']
