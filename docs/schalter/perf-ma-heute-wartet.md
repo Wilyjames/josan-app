@@ -29,3 +29,19 @@ Aucun texte neuf, aucun écran neuf.
 La barre d'onglets de la coque (`src/ma/MaSchlank.jsx`, W2-k 36-10) est livrée SANS interrupteur. Deux raisons, dites franchement :
 * c'est la correction d'un défaut constaté à l'écran, pas un comportement neuf : la coque roulait de côté, coupait « Profil » et tenait sous 48 px, alors que `styles.js` l.803-806 dit que la barre appartient au cadre de l'app et qu'aucun module ne la redéfinit ;
 * un interrupteur y serait de toute façon INATTEIGNABLE : la coque se rend pendant le démarrage, avant que la carte `read_from` soit lue, donc il vaudrait toujours AUS.
+
+## H7, le tap qui vidait l'écran : PAS D'INTERRUPTEUR NON PLUS (même raison)
+`src/ma/MaSchlank.jsx`, même module, train 42, item H7 (défaut constaté le 30.10.2026).
+Un tap sur un onglet posait `setVoll(true)` : la coque disparaissait aussitôt et rendait
+`<App/>`, dont le code n'est pas forcément arrivé — l'écran restait vide. On retient
+maintenant l'onglet choisi, la coque reste, et l'App vient par l'effet déjà existant,
+donc PAS PLUS TARD qu'avant.
+
+Les deux mêmes raisons qu'au-dessus valent ici :
+* c'est la correction d'un défaut, pas un comportement neuf — on ne va pas garder un
+  écran vide atteignable derrière un interrupteur AUS ;
+* un interrupteur y serait INATTEIGNABLE : la coque se rend pendant le démarrage,
+  avant que la carte `read_from` soit lue, donc il vaudrait toujours AUS — c'est-à-dire
+  qu'il garderait le défaut allumé.
+
+Aucune clé neuve n'entre donc au train pour H7.
