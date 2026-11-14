@@ -115,3 +115,7 @@ Interrupteurs (condition ②), tous AUS :
 - 432970 : notation:dispo_zusammenfassung ; 432980 : notation:note_korrigieren_server ; 432990 : lohn:buero_ueberlappung_server ; 433050 : ma:meine_dokumente.
 - E1 : d8:* ; P04 à P07 et D5 : voir leurs fiches.
 Train 41 restant : A8 433210, C2 433220, D5 433230, A14 433270 (sur le corps de 433010), D8 433280, B16 433290 + 433295, H1 433260, P26 433305.
+
+## Manifeste D5 (M3.plan-b …vf5p) : à reprendre dans le commit D5
+"20261113432950": ["funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)", "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"]
+(source : git diff bfb0ff2e17 a25007278a). À contrôler par db-manifest vergleich ; 432940 ne crée aucune fonction, donc pas d'entrée.
