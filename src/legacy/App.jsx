@@ -10200,7 +10200,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               // Schicht, pas d'une seule. Deux hommes dehors dont un seul a
               // déclaré ses heures, c'est une Schicht dont les heures réelles
               // sont incomplètes — la paie du second vaudrait 0.
-              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit||"");
+              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,""));   // hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » (lib/ohnePauseSchicht.js) n'est pas une faute de format
               const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;
               const istAlleErfasst=b.pers.every((pp,pi)=>{
                 const pd=pp.perDay[d];
@@ -10228,7 +10228,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 style={{background:AMPEL_FARBE[am.ampel],color:"#fff",marginLeft:4,cursor:"help"}}>
                 ✔ {tt(AMPEL_WORT[am.ampel])}</span>;
             })()}
-            {(()=>{const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\s*(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})\s*$/.exec(D.uhrzeit||""));   /* 031-F2 / P061-2 / P091-4 (Lot C b58cf86fc7) : une heure impossible ou une durée nulle avertit ; 24:00 reste une fin ; le tiret long est un tiret — l écran avertit seulement, la paie est à lib/lohn.js */
+            {(()=>{const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\s*(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})\s*$/.exec(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,"")));   /* hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » n est pas une faute de format */   /* 031-F2 / P061-2 / P091-4 (Lot C b58cf86fc7) : une heure impossible ou une durée nulle avertit ; 24:00 reste une fin ; le tiret long est un tiret — l écran avertit seulement, la paie est à lib/lohn.js */
               /* 01.10.2026 · Wortlaut 311 — chaque champ du jour porte son ÉTIQUETTE
                  visible (k2-feld) : le texte d'attente disparaissait dès la saisie,
                  et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */

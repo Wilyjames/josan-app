@@ -636,6 +636,7 @@ export function ereignisTypLabel(t) {
     case "unfall":  return "Unfall";
     case "wartung": return "Wartung";
     case "tuev":    return "TÜV / HU";
+    case "bussgeld": return "Bußgeld";   // T07 : n'existe que derrière fuhrpark:bussgeld_abzug (bussgeld.js)
     case "sonstiges":
     default:        return "Sonstiges";
   }
@@ -648,6 +649,7 @@ export function ereignisTypInfo(t) {
     case "panne":   return { farbe: "orange", ic: "🛠" };
     case "wartung": return { farbe: "blau",   ic: "🔧" };
     case "tuev":    return { farbe: "blau",   ic: "📋" };
+    case "bussgeld": return { farbe: "orange", ic: "🚨" };   // T07
     case "sonstiges":
     default:        return { farbe: "grau",   ic: "📝" };
   }
@@ -667,10 +669,10 @@ export function ereignisZeitlage(datum, now = new Date()) {
   return { kuenftig: tage > 0, tage };
 }
 
-export function ereignisFehler(e) {
+export function ereignisFehler(e, { bussgeld = false } = {}) {   // T07 : `bussgeld` = l'interrupteur fuhrpark:bussgeld_abzug, lu par l'appelant (AUS : le type reste refusé)
   const x = e || {};
   if (!x.fahrzeugId) return "Fahrzeug wählen";
-  if (!EREIGNIS_TYPEN.includes(x.typ)) return "Ereignistyp wählen";
+  if (!EREIGNIS_TYPEN.includes(x.typ) && !(bussgeld && x.typ === "bussgeld")) return "Ereignistyp wählen";
   const datumFehler = !x.datum ? "Datum ist Pflicht" : ereignisDatumFehler(x.datum); if (datumFehler) return datumFehler;   // REP.4
   if (!clean(x.beschreibung)) return "Beschreibung ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";

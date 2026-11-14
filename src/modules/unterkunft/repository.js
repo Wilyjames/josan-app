@@ -45,7 +45,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -344,7 +344,7 @@ const _roh = {
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
         hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
     }
-    for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
+    await monateSperrePruefenMit({ stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen }, anlegenMonate({ von, bis }), "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)   // S-CHANTIER uk-06 (12.11, M1.ba-13) : le verrou de TOUTE la période se lit UNE fois (monateSperrePruefen, fin de fichier) — même ordre, même refus
       von, bis, bett: clean(bett) || "" };
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE PROPRIETAIRE, ET LA RÈGLE 15.
@@ -1643,21 +1643,21 @@ const _zahlungenNeu = {
     const fehler = zahlungFehler(daten);
     if (fehler) throw new Error(fehler);
     const id = daten.vertragId && daten.monat ? `uz:${daten.vertragId}:${daten.monat}` : rid();
-    const alt = await _zahlungenNeu.liste();
+    const alt = planKontext.aktiv ? planKontext.aktiv.liste : await _zahlungenNeu.liste();   // S-CHANTIER uk-07 : dans un plan, la liste du plan (planSammel.js)
     const schon = alt.find((x) => x.id === id);
     if (schon) return schon;                     // anti-doublon : l'existante fait foi
     // 17.09.2026 (Gate Sweep ④) — l'echeance NAIT dans le mois qu'elle porte.
     // Apres l'anti-doublon, comme partout ici : un plan rejoue rend ses
     // echeances deja plantees sans rien juger de neuf.
-    await monatSperrePruefen(daten.monat, "Zahlung planen");
+    await (planKontext.aktiv ? planKontext.aktiv.sperre(daten.monat, "Zahlung planen") : monatSperrePruefen(daten.monat, "Zahlung planen"));
     const z = { id, unterkunftId: daten.unterkunftId || "", vertragId: daten.vertragId || "",
       monat: daten.monat || "", faelligAm: daten.faelligAm,
       betragSoll: +daten.betragSoll, betragIst: 0, bezahltAm: "",
       status: "", notiz: daten.notiz || "", ts: new Date().toISOString() };
-    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: [...alt, z] });
-    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,
+    if (planKontext.aktiv) planKontext.aktiv.liste = [...alt, z]; else await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: [...alt, z] });
+    if (!planKontext.aktiv) await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,   // dans un plan : la trace part APRÈS l'écriture unique (planSammel.js)
       details: { monat: z.monat, betragSoll: z.betragSoll, faelligAm: z.faelligAm } });
-    invalidiere();
+    if (!planKontext.aktiv) invalidiere();
     return z;
   },
 
@@ -1704,19 +1704,19 @@ const _zahlungenNeu = {
     // continue ; toute autre panne s'arrete comme avant. Le retour reste la
     // liste des echeances (ses appelants lisent `.length`) et porte en plus
     // `uebersprungen` : [{ monat, grund }].
-    const erzeugt = [];
-    const uebersprungen = [];
-    for (const monat of monateVon(proxy, bisMonat)) {
-      let z;
-      try {
-        z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
-          monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
-      } catch (e) {
-        if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; }
-        throw e;
-      }
-      erzeugt.push(z);
-    }
+    // S-CHANTIER uk-07 (12.11.2026, M1.ba-13) — LE PLAN ENTIER EN UNE ÉCRITURE. `planen` mois par mois relisait
+    // la liste ENTIÈRE state:unterkunft_zahlungen, relisait le verrou, et RÉÉCRIVAIT la liste — 24 fois pour
+    // un bail de deux ans. `zahlungenPlanenMehrere` (planSammel.js) lit la liste une fois, le verrou une fois,
+    // applique la règle de `planen` à chaque mois (même id, même anti-doublon AVANT le verrou, même échéance),
+    // saute le mois clos avec le motif de `monatSperrePruefen` (LOT 524, ci-dessus : la suite continue),
+    // écrit la liste UNE fois, puis une trace `zahlung_geplant` par échéance neuve, comme avant.
+    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
+    const { fertig: erzeugt, uebersprungen } = await zahlungenPlanenMehrereMit({ liste: () => _zahlungenNeu.liste(), planen: (d, a) => _zahlungenNeu.planen(d, a), stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen, speicher: sSet, schluessel: UNTERKUNFT_ZAHLUNG_KEY, spur: logEreignis, invalidiere },
+      monateVon(proxy, bisMonat).map((monat) => ({ unterkunftId: v.unterkunftId, vertragId: v.id,
+        monat, faelligAm: `${monat}-01`, betragSoll: soll })),
+      akteur);
+    // Toute autre panne (forme de l'échéance) s'arrête comme avant — ici AVANT toute écriture : le plan est
+    // posé entier ou pas du tout (avant : les mois déjà plantés restaient, sans les suivants).
     Object.defineProperty(erzeugt, "uebersprungen", { value: uebersprungen, enumerable: false });
     return erzeugt;
   },

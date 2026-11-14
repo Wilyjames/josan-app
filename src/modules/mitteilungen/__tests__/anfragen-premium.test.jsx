@@ -80,7 +80,7 @@ describe("ANFR-1 · mieux sortiert : la file se lit en trois bandes", () => {
     expect(h).toMatch(/data-gruppe="dringend"/);
     expect(h).toMatch(/class="mz-band-titel">Dringend</);
     expect(h).toMatch(/class="mz-band-n">1</);
-    expect(h).toMatch(/class="mz-band-unter">überfällig oder heute fällig</);
+    expect(h).toMatch(/class="mz-band-unter">überfällig, bis morgen fällig, krank gemeldet oder seit 2 Tagen offen</);
     expect(h).toMatch(/data-anker="mitteilungen\.band\.dringend"/);
   });
 });

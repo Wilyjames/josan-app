@@ -48,6 +48,8 @@ let zaehler = 0;
  *  `zurueck` : la fonction qui défait — la même porte que le geste. */
 export function angebotBauen({ was = "", text = "", stand = null, standJetzt = null, zurueck = null, jetzt = Date.now(), dauerMs = RUECKGAENGIG_MS } = {}) {
   if (typeof zurueck !== "function") return null;
+  // FAUTE-A2-modules-02 (13.11, OUI (a) de M1) : sans `stand` ET `standJetzt`, la garde ③ ne relirait rien — pas d'offre, comme sans porte de retour.
+  if (stand == null || standJetzt == null) return null;
   zaehler += 1;
   return { id: "rg" + zaehler + ":" + jetzt, was, text, stand: stand == null ? null : String(stand), standJetzt, zurueck, bis: jetzt + Math.max(0, dauerMs) };
 }
