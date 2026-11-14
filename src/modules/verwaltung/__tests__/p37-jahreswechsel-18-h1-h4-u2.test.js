@@ -193,12 +193,13 @@ describe("P1 P37 · AN", () => {
       expect(await faktenSperre([Promise.resolve(1), Promise.reject(new Error("x"))])).toBe(false);
     });
     it("VerwaltungBereich : la liste, la fiche et le formulaire donnent contrat et faits, clé AN seulement", () => {
-      expect(JSX).toContain("urlaubKontoAnzeige(kRoh, now, luAn(LU_SCHALTER.JAHRESWECHSEL) ? kontoOpts(m.id) : undefined)");
-      expect(JSX).toMatch(/vw\.urlaubJahrUebernehmen\(maId, jahr, [^\n]*kontoOpts\(maId\)\)/);
+      expect(JSX).toContain("const jwAnz = luAn(LU_SCHALTER.JAHRESWECHSEL) ? urlaubKontoAnzeige(vw.urlaubKonto[m.id] || {}, now, kontoOpts(m.id)) : null;");
+      expect(JSX).toContain("const anzJahr = urlaubKontoAnzeige(kRoh, now);");
+      expect(JSX).toMatch(/luAn\(LU_SCHALTER\.JAHRESWECHSEL\) \? verwaltungRepository\.urlaubJahrUebernehmen\(maId, jahr, [^\n]*kontoOpts\(maId\)\) : vw\.urlaubJahrUebernehmen\(maId, jahr, \(verlaufAkteur\(\) && verlaufAkteur\(\)\.name\) \|\| "System"\)\)/);
       expect(JSX).toMatch(/basis: entwurf\.basis \|\| null, \.\.\.kontoOpts\(maId\)/);
       expect(JSX).toContain("if (luAn(LU_SCHALTER.JAHRESWECHSEL) && !faktenDa) return;");
       expect(JSX).toContain("{luAn(LU_SCHALTER.JAHRESWECHSEL) && <UrlaubJahreswechselKnopf ");
-      expect(KNOPF).toContain("vw.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id))");
+      expect(KNOPF).toContain("verwaltungRepository.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id))");
     });
     it("le bouton nomme les comptes restés sur l'an passé ; sans droit d'écrire, pas de bouton", async () => {
       const MA = [{ id: "m1", name: "Muster A" }, { id: "m2", name: "Muster B" }];

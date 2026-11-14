@@ -2125,8 +2125,7 @@ const kv = {
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag, ...(hinweisNeu ? { uebertragHinweisAm: hinweisNeu[String(k.jahr)] || null } : {}) } });
     // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
     // distinct de la correction manuelle, il a sa propre ligne.
-    if (jw && (ueb.uebernommen || ueb.gewechselt)) await spure(jahreswechselSpur(maId, wer, bisher, k, ueb));   // P1 P37 (AN) : l'ancien report à côté du nouveau, avec le reste de l'an passé — le Rückweg se lit
-    else if (ueb.uebernommen) await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,
+    if (jw && (ueb.uebernommen || ueb.gewechselt)) await spure(jahreswechselSpur(maId, wer, bisher, k, ueb)); else if (ueb.uebernommen) await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,   // P1 P37 (AN) : l'ancien report à côté du nouveau, avec le reste de l'an passé — le Rückweg se lit
       ref: { mitarbeiterId: maId, jahr: k.jahr },
       vorher: `${ueb.vonJahr || "?"}: genommen ${+bisher.genommen || 0}`,
       nachher: `${k.jahr}: genommen ${k.genommen}`,
@@ -2142,14 +2141,14 @@ const kv = {
    *  solde. Elle ne touche RIEN quand il n'y a pas de poche pour l'année visée
    *  — appelée cent fois, elle n'écrit qu'une fois (et donc ne trace qu'une
    *  fois : pas de Verlauf qui grossit à chaque ouverture d'écran). */
-  async urlaubJahrUebernehmen(maId, jahr, akteur, opts = {}) {   // P1 P37 (AN) · 18-H4 : bascule aussi un compte SANS poche ; `opts` = { standard, belegtDurch } — le report écrit est celui que l'écran affichait
+  async urlaubJahrUebernehmen(maId, jahr, akteur) { const opts = arguments[3] || {};   // P1 P37 (AN) · 18-H4 : bascule aussi un compte SANS poche ; 4e argument `opts` = { standard, belegtDurch } — le report écrit est celui que l'écran affichait (la signature reste celle de Q22)
     if (!maId) throw new Error("Mitarbeiter wählen");
     const ziel = +jahr || new Date().getFullYear();
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const bisher = (S.urlaubKonto || {})[maId] || null;
     if (!bisher) return { uebernommen: 0, konto: null };
     const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, ziel, jw ? (opts || {}) : {});
-    if (!ueb.uebernommen && !ueb.gewechselt) return { uebernommen: 0, konto: bisher };
+    if (!ueb.gewechselt) { if (!ueb.uebernommen) return { uebernommen: 0, konto: bisher }; }   // P1 P37 (AN) : un passage sans poche (gewechselt) s'écrit aussi ; AUS : `gewechselt` absent, la garde de Q22 inchangée
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "System";
     const k = { ...ueb.konto, ...herkunftFelder(wer) };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
@@ -3530,7 +3529,7 @@ const _verwaltungRepositoryRoh = {
   async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },
   // Q22 (03.09.2026) — le passage d'année sans le formulaire : la poche
   // `genommenJahre` de l'année qui s'ouvre se replie dans `genommen`.
-  async urlaubJahrUebernehmen(maId, jahr, akteur, opts) { return kv.urlaubJahrUebernehmen(maId, jahr, akteur, opts); },   // P1 P37 : `opts` lu clé AN seulement
+  async urlaubJahrUebernehmen(maId, jahr, akteur) { return kv.urlaubJahrUebernehmen(maId, jahr, akteur, arguments[3]); },   // P1 P37 : 4e argument `opts`, lu clé AN seulement
   // Décompte automatique d'un congé approuvé (correction 25.07).
   async urlaubVerbuchen(args) { return kv.urlaubVerbuchen(args); },
   async urlaubStornieren(args) { return kv.urlaubStornieren(args); },

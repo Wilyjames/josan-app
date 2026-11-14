@@ -981,8 +981,7 @@ export function urlaubKontoAnzeige(konto, now = new Date(), opts = undefined) { 
   const von = +k.jahr || 0;
   // Pas d'année écrite, ou fiche déjà à jour (voire en avance sur l'écran) :
   // rien à replier. On ne ramène JAMAIS un compte en arrière pour l'afficher.
-  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null };
-  if (opts && luAn(LU_SCHALTER.JAHRESWECHSEL)) { const u = jahresUebergang(k, jahr, opts); return { konto: u.konto, uebernommen: u.uebernommen, vonJahr: u.vonJahr, gewechselt: !!u.gewechselt }; }   // P1 P37 (AN) · 18-H1/H4 : le compte ENTIER tel que le passage l'écrira (année, genommen, report du reste de l'an passé) — lecture pure, rien n'est écrit. Sans `opts` (écrans MA qui ne passent pas le droit du contrat) : la lecture d'aujourd'hui
+  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null }; if (opts && luAn(LU_SCHALTER.JAHRESWECHSEL)) { const u = jahresUebergang(k, jahr, opts); return { konto: u.konto, uebernommen: u.uebernommen, vonJahr: u.vonJahr, gewechselt: !!u.gewechselt }; }   // P1 P37 (AN) · 18-H1/H4 : le compte ENTIER tel que le passage l'écrira (année, genommen, report du reste de l'an passé) — lecture pure, rien n'est écrit. Sans `opts` (écrans MA qui ne passent pas le droit du contrat) : la lecture d'aujourd'hui
   const ueb = jahresUebergang(k, jahr);
   if (!ueb.uebernommen) return { konto: k, uebernommen: 0, vonJahr: ueb.vonJahr };
   return { konto: { ...k, genommen: ueb.konto.genommen },
@@ -1307,8 +1306,7 @@ export function jahreVonTagen(tage) {
  *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
  *  L'`uebertrag` n'est pas touché ici : sa mort au 01.04 est une autre règle
  *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
-export function jahresUebergang(konto, jahr, opts = {}) {
-  if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest);   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
+export function jahresUebergang(konto, jahr, opts = {}) { if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest);   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
   const k = konto || {};
   const ziel = +jahr || +k.jahr || new Date().getFullYear();
   const vonJahr = +k.jahr || null;
@@ -1336,8 +1334,7 @@ export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.1
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
-  const jahr = uebertragJahrVon(k) || now.getFullYear();   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte
-  if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return !uebertragVerfallWirkt(k, now, jahr, uebertragVerfaelltAm);   // P1 P37 (AN) · QCM U2 : à partir du report 2027, la déchéance ne joue qu'après l'avertissement inscrit au compte
+  const jahr = uebertragJahrVon(k) || now.getFullYear(); if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return !uebertragVerfallWirkt(k, now, jahr, uebertragVerfaelltAm);   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte // P1 P37 (AN) · QCM U2 : à partir du report 2027, la déchéance ne joue qu'après l'avertissement inscrit au compte
   return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 } /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = konto || {}; const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = uebertragJahrVon(k) || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)).length; const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
 export function urlaubFehler(k) {

@@ -22,6 +22,7 @@ import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubKontoAnzeige } from "../logic.js";
 import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
+import { verwaltungRepository } from "../repository.js";   // P1 P37 : la porte existante, appelée avec son 4e argument `opts` (le passe-plat de hooks.js reste celui de Q22)
 
 /** Les Mitarbeiter dont le compte est écrit sur une année ANTÉRIEURE à `jahr`. */
 function kontenImVorjahr(mitarbeiter, urlaubKonto, jahr) {
@@ -57,7 +58,7 @@ export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], no
     let gebucht = 0;
     try {
       for (const m of liste) {
-        const r = await vw.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id));
+        const r = await verwaltungRepository.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id));
         if (r && r.gewechselt) gebucht++;
       }
       toast && toast("✓ " + tt("Jahreswechsel gebucht") + ": " + gebucht + " " + tt("Konten"));

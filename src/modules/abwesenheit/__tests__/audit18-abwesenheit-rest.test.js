@@ -34,7 +34,7 @@ describe("18-K1 · le champ de l'année du compte dit son nom (clé AN)", () => 
     expect(an).toMatch(/uebertragVerfaelltAm\(entwurf\.jahr/);
   });
   it("AUS : la cellule d'aujourd'hui, à l'identique", () => {
-    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>}');
+    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <>');   // P1 P37 : le champ « Hinweis » ne s'ajoute que clé urlaub:jahreswechsel_18h AN
   });
 });
 
