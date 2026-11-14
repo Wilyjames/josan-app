@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 8 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 9 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -103,7 +103,11 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | 20261113T080252Z-M3_app37-M2_chef-37-wfug | T28 (sources vides, GF cockpit) | PAS EN PROD : m3/t28-39-1114@96ccacf84f (mon lot, livré sous halte) ; partie App.jsx jamais écrite |
 | 20261114T044944Z-M2_s-droits37-M5-73j7 | D8 colonne « affecté » | PAS EN PROD : a/d8-1114@0c43792ded (halte) |
 | m3/sicht-38-ui, m3/t31-t32-reste-38, m3/gf-profil-38-l6-1113-wip | bancs visuels / travail en cours | INTERMÉDIAIRE : bancs de contrôle, rien à monter (wip : voir ORDRES-gf38) |
-| m2/s-lohn04-paie-1113@60fd119355, m3/paie-rouges-38-1113@9a72ad28b3, m2/fautes-app-nw-1112, m2/preuve-34-ensemble-1112, m1/ba-04-chantier(-2)-1111, m2/zero-g10-verlauf-maske-1111, m2/s-lib37-waise-brouillon-1113, m3/t36-w1-37-1113 | divers | NON VÉRIFIÉ À LA MAIN : mesure par contenu PAS EN PROD ou PARTIEL, à reprendre |
+| m2/s-lohn04-paie-1113@60fd119355, m3/paie-rouges-38-1113@9a72ad28b3 | rouges paie du 38 | DÉJÀ EN PROD (par contenu, repris par une autre branche) : src/modules/zeitbefund/spaeteKorrektur.js présent @86cba9abef |
+| m1/ba-04-chantier-2-1111@54bf442e1a | Unterkunft : Soll du mois au prorata des jours (aup-uk-03) | DÉJÀ EN PROD (par contenu) : commentaire aup-uk-03 dans src/modules/dokumentation/buecher/unterkunft.js @86cba9abef |
+| m2/s-lib37-waise-brouillon-1113@d33aa0e24f | migration « datei waise » | DÉJÀ EN PROD (dépôt) : une migration *waise* dans supabase/migrations @86cba9abef (numéro final, non le 439990 brouillon) |
+| m3/t36-w1-37-1113@709dfbf88f | Speicher : vue « tous les fichiers » (W1-38) | PAS EN PROD : src/modules/dateien/speicherAlle.js absent de @86cba9abef et de @536a7f2678 ; déjà listé dans le RENDU 20261114T044128Z (11 lots du 38 absents) |
+| m2/fautes-app-nw-1112, m2/preuve-34-ensemble-1112, m1/ba-04-chantier-1111, m2/zero-g10-verlauf-maske-1111 | divers | NON VÉRIFIÉ À LA MAIN : mesure par contenu PAS EN PROD ou PARTIEL, à reprendre |
 
 ### 0.c Premières lignes vérifiées
 
