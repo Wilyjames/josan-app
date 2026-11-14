@@ -123,16 +123,19 @@ export function maStartPlan(role, { win = typeof window !== "undefined" ? window
 export function _maStartPlanVergessen() { if (wache) wache.aus(); wache = null; }
 
 // ============================================================
-//  W2-k · 01-B1 c (Audit 30.10.2026) — WAS NUR « HEUTE » BRAUCHT, WARTET, BIS DER MA STEHT.
-//  Seit Punkt 21 ist der Start der Plan ; er braucht keinen faulen Bildschirm
-//  (MaPlan rendert ohne faul()). Die vier Chunks und die Katalog-Köpfe der
-//  « Heute »-Ansicht (lib/maStartVorladen.js) liefen trotzdem mitten im Boot
-//  und teilten Leitung, Verbindungen und CPU mit ihm.
-//  `wennMaSteht(fn)` ruft `fn` einmal, sobald die MA-Reiter stehen und kein
-//  Boot-Schirm mehr da ist (spätestens nach 30 s) — danach ist der Tipp auf
-//  « Heute » so schnell wie vorher.
-//  Bank : src/lib/__tests__/w2k-01-b1c-wenn-ma-steht.test.js
+//  H6 · W2-k 01-B1 c (Audit 30.10.2026) — CE QUI NE SERT QU'À « HEUTE » ATTEND QUE LE SALARIÉ SOIT LÀ.
+//  Depuis le point 21, le démarrage du salarié EST le plan ; il n'a pas besoin
+//  d'écran paresseux (MaPlan se rend sans faul()). Les quatre chunks et les têtes
+//  de catalogue de la vue « Heute » (lib/maStartVorladen.js) partaient pourtant au
+//  milieu du démarrage et lui prenaient la ligne, les connexions et le CPU.
+//  `wennMaSteht(fn)` appelle `fn` une fois, dès que les onglets du salarié sont
+//  debout et qu'aucun écran de démarrage ne reste (au plus tard après 30 s) :
+//  après quoi le tap sur « Heute » est aussi rapide qu'avant.
+//  Règle PURE : aucun interrupteur ici, aucun réseau, aucun React. C'est son
+//  APPELANT (lib/maStartVorladen.js) qui décide, derrière `perf:ma_heute_wartet`.
+//  Banc : src/__tests__/perf-h6-1114/h6-ma-heute-wartet.test.js
 // ============================================================
+export const MA_HEUTE_SCHALTER = "perf:ma_heute_wartet";
 export function wennMaSteht(fn, { win = typeof window !== "undefined" ? window : null, spaetestens = 30000 } = {}) {
   const doc = win && win.document;
   if (!doc || typeof win.MutationObserver !== "function") { fn(); return false; }
