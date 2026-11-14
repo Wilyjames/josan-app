@@ -640,3 +640,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - luecke-g21 : mutation par CTRL (arbre jetable, supprimé). Insertion G21 de l'appel PDF → rouge ; insertion G21 de l'import → rouge ; ligne étrangère en tête → vert. Décision M4 attendue ; ASM-41-42 ne prend pas DATENCENTER t41/t42 avant.
 - RAPPELS t42 @d5656a3b46 (A21 client + B17) : conforme → ASM-41-42. Allumage A21 inscrit dans ALLUMAGES-43 (client d'abord).
 - M4 12:53Z : nav37 porte a1banc (m4/t39-a1banc-1114 depuis cb0202b0ba). Reprise M3 = 8 fenêtres M5 (travail/M5/REPRISE-M3.md) ; e1 du gel → M2.s-maplan37 ; quatre yeux paie → M5.paiea39-r.
+
+## 12:57Z — synchro M4 12:54Z répartie, 17 têtes vérifiées (base ok, 0 trailer, 0 modèle)
+- a1banc @f4b69218c2 (depuis cb0202b0ba, 1 fichier, 0 expect retiré, fusion OK) → M4 pour le gel.
+- KS-10 @f2aafb515d : à NE PAS prendre (M4 12:54Z). CTRL l'avait passé à 12:45Z : retrait demandé à ASM-41-42.
+- SOCLE E4 @fbe11b76e0 (avec 433680) → 42 en bloc. A22 @0804b25aff. F4 @a28635926c (gs0-d2 ① ④ et gs0-d3 ② retournés, expect 16→18 et 11→12).
+- A.mig t41 @d6f81e1702 : GF-11 433297, UK-09 433298, FZ-03 = doublon d'A8. ST-12 rappelé.
+- À M4 : banc-spielen:3033 (porteur ?), identité git de SOCLE, client GF-11 (M1.a3-sql), d7-schreib-zeile contre 433680, tableau GATE-SWEEP-0 D2 ③.
+- RAPPELS : 27b C1 (notifications/logic.js:699). A11Y : l.69 gardée, l.72 (72 px inexistant) à justifier ou retirer.
