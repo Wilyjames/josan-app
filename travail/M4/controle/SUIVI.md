@@ -629,3 +629,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 12:51Z — M4 12:49Z
 - P18 MaPlan : lignes déjà déposées par plan-b (T40/P18.txt, P3-P18.txt, 34 lignes). ASM-40 les applique avec le chemin src/modules/ma/MaPlan.jsx ; une ligne qui ne correspond pas → M5.
 - FZ-06 : NON sans clé. Derrière fuhrpark:bussgeld_abzug AUS (PLAN-4 l.191, TRAIN-40 l.55). M5 refait avec un banc AUS + AN. ASM-40 retire le delta posé.
+
+## 12:53Z
+- M4 12:50Z : P47 v2 sans semis ansicht.* ; A14 = entrée bestand « kein_recht » (A.mig, relue par a2-droits), sans réécrire la migration ; P101 avec hat_recht('sonder.vollzugriff').
+- DATENCENTER luecke-g21 : garde « ne rien insérer » au lieu du nombre 118 (son banc, plus fort). Accepté. Têtes t41 @3541c7fc51, t42-b5 @c4f12956eb, t42-b4 @c8d54bd282 → ASM-41-42.
+- a2-droits A16 : verdict sur l'ancienne tête ; il relit A16 + 433615 ensemble sur @f5859cd9a3.
+- a1-stamm-konten-404 : banc périmé (7 define VITE_* manquants), prouvé vert 3/3 avec les define → M4 nomme le porteur (reco : nav37).
