@@ -39,3 +39,9 @@ Je prends les AUTRES lignes. Dossier par ligne de type A ou V ; les G et X sont 
 49 P4 KS-14 M3.plan-a 16:07Z (A)
 55 P2 A21 / P3 P101 M3.plan-a 16:07Z (A)
 11,13,14,15,16,17,30,34,35,37,38,41,42,43,44,45,46,50,51,52,53 M3.plan-a 16:07Z (G et X — LISTE-G-X.md)
+
+# 16:27Z — RÉATTRIBUTION PAR M3 (coordinateur), pour équilibrer : plan-a (en montant, au n°28) garde 28, 29, 31, 32, 33, 36, 39, 40.
+47 P4 MT-10 → RÉATTRIBUÉ par M3 à M3.app37 16:27Z
+48 P4 KS-13 → RÉATTRIBUÉ par M3 à M3.app37 16:27Z
+49 P4 KS-14 → RÉATTRIBUÉ par M3 à M3.app37 16:27Z
+55 P2 A21 / P3 P101 → RÉATTRIBUÉ par M3 à M3.app37 16:27Z
