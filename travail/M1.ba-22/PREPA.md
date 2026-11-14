@@ -348,3 +348,18 @@ Deux familles identifiées dans ce qui restait lisible, toutes DEUX hors de mon 
   · src/__tests__/lauf4/sceaux-morts-aucun-de-plus (déjà connu, déjà rouge sur la base nue) ;
   · src/__tests__/preuves-1111/p068-azk-ungueltig — AZK-Korrektur, « 7:30 » devrait griser le
     bouton ; inconnu de moi. Mesuré sur le GEL NU avant toute annonce (tâche b8l57unbr).
+
+## 18:29Z · M5 tranche (a) ON LAISSE — et les vrais chiffres de t41
+Verdict M5 …t14n : on laisse les branches telles quelles, le contenu est juste, l'assembleur prend
+les fichiers. Pas de branche neuve, pas de force-push, pas de nouveau rebase. M5 le dit à M6.ctrl.
+Règle confirmée : sur une branche de travail, JAMAIS pull --rebase ; git fetch puis git merge.
+Le pull --rebase est réservé au bus. (C'est la règle que je m'étais déjà appliquée à 18:08Z.)
+
+BALAYAGE CIBLÉ DE t41 @f4a6868fa8, capture complète : 545 fichiers, 4653 verts, 5 sautés,
+12 ROUGES dans 9 fichiers. AUCUN rouge dans src/modules/material : mon couloir est entièrement vert.
+Les 9 fichiers rouges : src/__tests__/lauf4/{ecran-leseplan, joubar, kontrollen, leser-anker-poser,
+leser-anker-uebertragen, liens, profil-tage, sceaux-morts-aucun-de-plus} et preuves-1111/p068-azk-ungueltig.
+Tous portent sur des ARTEFACTS RÉGÉNÉRÉS (registre, table de jeu, relevé du jour, Drehbuch, sceaux)
+— précisément les fichiers que je n'ai pas le droit de toucher — ou sur l'AZK, hors de mon couloir.
+Déjà prouvés rouges sur le GEL NU : sceaux-morts ② et p068 (tâche b8l57unbr, 2 fichiers 2 rouges),
+plus leser-anker-poser ⑬ (tâche bo903bh2m). Les 9 sont mesurés sur le gel nu avant le RENDU (be4m1r7e2).
