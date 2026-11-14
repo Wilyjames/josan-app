@@ -69,7 +69,7 @@ export const SAKRA_HERKUNFT = "sakra";
 export const SAKRA_GRUND = "Änderung durch den Sakra auf der Baustelle";
 
 /** Darf dieses Profil (der `drole` der Sitzung) den LN als Sakra ändern ? */
-export const darfSakraAendern = (drole) => rechtOderStandard("ln.sakra_aendern", drole, LN_SAKRA_AENDERN_STANDARD);
+export const darfSakraAendern = (drole) => !!drole && rechtOderStandard("ln.sakra_aendern", drole, LN_SAKRA_AENDERN_STANDARD);   // A2-droits-01 : sans profil = refus
 
 export const SAKRA_REFUS = Object.freeze({
   kein_recht: "Das Recht „Sakra: Leistungsnachweis der eigenen Baustelle ändern“ fehlt.",
@@ -138,7 +138,7 @@ export function sakraLnAendern(id, gabarit, { aenderungen = [], person = null, w
   if (!lnSakraAendernAn()) return Promise.resolve({ refus: nein("aus") });   // P94 : AUS = la porte d'hier (aucune Fassung du Sakra)
   return sSeriell(DOKUMENTE_KEY, async () => {
     const a = verlaufAkteur();
-    const rolle = drole || (a && a.drole) || "mitarbeiter";
+    const rolle = drole || (a && a.drole) || null;   // A2-droits-01 : sans profil, aucun repli sur mitarbeiter → kein_recht
     const roh = await sGet(DOKUMENTE_KEY, []);
     const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
     const dok = liste.find((d) => d.id === txt(id));
@@ -195,7 +195,7 @@ export function sakraLnAendern(id, gabarit, { aenderungen = [], person = null, w
 export function sakraFaeden({ dokument, kette = null, gabarit = null, data = null, person = null, nurLesen = false, onOeffnen = null, toast = null } = {}) {
   if (!lnSakraAendernAn() || nurLesen || !dokument || !istLnwVorlage(dokument.vorlage)) return {};   // P94 : AUS = aucun fil, l'écran d'hier
   const a = verlaufAkteur();
-  const drole = (a && a.drole) || "mitarbeiter";
+  const drole = (a && a.drole) || null;   // A2-droits-01 : sans profil, aucun fil
   const weeks = data && data.weeks;
   if (!darfSakraAendern(drole) || !istSakraDesLn(weeks, dokument, person)) return {};
   return {
