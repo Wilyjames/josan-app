@@ -19,7 +19,7 @@ Décision du propriétaire (QCM 07:17Z, n°1) : OUI, réduction à la main par l
      - src/modules/lohn/components/AbwesenheitHinweise.jsx ;
      - src/modules/lohn/abwesenheitHinweise.js ;
      - src/modules/lohn/components/LohnBereich.jsx : 1 ligne remplacée, l'appel `<AbwesenheitHinweise … drole={drole} toast={toast} …>`.
-   - src/modules/verlauf/aktionen.js : 1 ligne, deux libellés ajoutés sur la ligne de `vertragsart_geaendert`. Le plan met verlauf dans la zone de P36.
+   - src/modules/verlauf/aktionen.js : HORS DE MA BRANCHE. L'écrivain unique est M4 VERLAUF : mes deux clés sont demandées dans travail/M4/AKTIONEN-DEMANDES.md (consigne M3 6x5p).
    - ★ src/lib/backup.js : l.320, `"state:urlaubkuerzung"` collé à la ligne existante. JETON demandé.
    - Bancs :
      - neufs : src/modules/lohn/__tests__/b5-entscheidung/{_b5-aus-html.js, b5-aus-identique.test.js, b5-entscheidung.test.js}, src/modules/lohn/__tests__/hotfix-b5/b5-kuerzung-ausblenden.test.js, b5-urlaubkuerzung-garde-pglite.test.js ;
@@ -30,13 +30,13 @@ Décision du propriétaire (QCM 07:17Z, n°1) : OUI, réduction à la main par l
      - supabase/baseline/manifest-abweichungen.json : l'entrée « ausstehend » 433060 est écrite par M4 avec le numéro neuf.
 
 3. **Conflits contre @e80fdb44ef** (essai à sec, `git merge-tree --write-tree`, rien poussé)
-   - src/modules/verlauf/aktionen.js l.1062 : le gel ajoute `vertragsverlauf_nachgetragen` (D1) sur la même ligne que mes deux libellés. Je garde les trois sur la ligne.
+   - src/modules/verlauf/aktionen.js l.1062 : je ne fusionne pas ce fichier. Je garde la version du gel, et M4 VERLAUF y pose mes deux clés (AKTIONEN-DEMANDES.md).
    - supabase/baseline/manifest-abweichungen.json : le conflit vient de l'entrée 433060. Je retire le fichier de ma branche (voir point 2) ; M4 l'écrit à la pose.
    - wip-b5 : aucun conflit.
    - Je règle les conflits moi-même ; je ne recale rien.
 
 4. **Fichiers hors zone**
-   - backup.js (★) : JETON à M4, copie M3.
+   - backup.js (★) : JETON à M4 (u0he). Puis, branche verte, « JETON backup.js P36 PRÊT » à CTRL (consigne M3 6x5p).
    - Bancs partagés src/__tests__/* : une ligne réécrite chacun, déclarée dans le RENDU. Je ne leur connais pas d'autre porteur au 41. Si M3 en nomme un, je lui envoie la demande.
 
 5. **Migration** : SQL envoyé à M4 par le bus, dans le même passage que cette fiche (id dans le RENDU à M3). C'est la v2 relue : droit `lohn.urlaubkuerzung_entscheiden` au rôle lohn et à administrator seulement, lecture et écriture de la clé neuve, garde mois clos. Je ne pose rien et je ne choisis pas le numéro. Sonde avant pose (dans le SQL) : `state:urlaubkuerzung` doit être à 0 ligne.
@@ -55,9 +55,9 @@ Décision du propriétaire (QCM 07:17Z, n°1) : OUI, réduction à la main par l
      - CSS à 390 px et au bureau.
 
 8. **Ordre de travail** (m3/t41-le-b-1114, depuis le gel)
-   1. merge de b5-entscheidung, avec résolution de aktionen.js ;
+   1. merge de b5-entscheidung, en gardant aktionen.js du gel (les clés sont posées par M4 VERLAUF) ;
    2. retrait du SQL 433060 et de l'entrée du manifeste ;
    3. merge de wip-b5 ;
    4. bancs 4 bis ;
    5. RENDU P36 à M4, copie M3 ;
-   6. EN DERNIER, après le JETON de M4 : la ligne backup.js l.320, puis les bancs de sauvegarde et un RENDU complément.
+   6. EN DERNIER, après « JETON backup.js P36 PRÊT » à CTRL et le JETON reçu : la ligne backup.js l.320, puis les bancs de sauvegarde et un RENDU complément.
