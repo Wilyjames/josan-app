@@ -78,3 +78,28 @@ Porteur = celui du SUIVI (colonne fenêtre), sinon celui du registre.
 - **ABSENT : 16** — l.101 P71, l.104 P74, l.105 P75, l.129 GF-20, l.130 GF-21, l.135 SM-15, l.143 PN-08, l.149 ST-04, l.163 MT-06, l.167 KS-04, l.172 KS-12, l.184 UK-05, l.186 UK-07, l.192 VW-02, l.194 VW-04, l.195 VW-05. Porteurs déjà actifs parmi eux : KS-04, KS-12 (M5), UK-05 (ba-18, M5).
 - NON PROUVÉ : 1 — l.193 VW-03.
 - Remarque : 2 lignes du candidat diffèrent de leur source seulement par un commentaire où un PRÉNOM a été remplacé (ma-app.js:1456, roles.js:930) : correct (règle des noms).
+
+## Ajout 17:30Z — ABSENT / PARTIEL cherchés dans les branches livrées (ordre M3 17:07Z)
+Méthode : un marqueur de contenu par item (fonction, clé ou texte propre à la source), cherché dans src (hors bancs) des 361 têtes origin/m3/*, m4/*, m5/* (fetch 17:15Z).
+| l. | Item | Résultat |
+|---|---|---|
+| 101 | P3 P71 | **JAMAIS FAIT** — la garde `const kopf = id.indexOf(":")` n'est dans aucune branche m3/m4/m5 (seule source : m2/train33-candidat-1111 @5bef8e723a) |
+| 104 | P3 P74 | ABSENT du candidat, **LIVRÉ @m5/t41-ln-a-1114-r@4a6fe76925** (branche de lnp3 portée par M5, pas encore posée) ; aussi dans m3/t41-ln-a-1114@7013baf7d0, m3/t41-p75-cma-1114, m3/t42-ln-a-1114 (marqueur SCHALTER_AUF_KOMMANDO) |
+| 105 | P3 P75 | ABSENT du candidat, **LIVRÉ @m5/t41-ln-a-1114-r@4a6fe76925** ; aussi m3/t41-ln-a-1114, m3/t41-p75-cma-1114, m3/t42-ln-a-1114 (marqueur folgeLn) |
+| 108 | P3 P78 | **PRÉSENT, corrigé** : la ligne de l4c-d2 est bien là @src/modules/ln/hooks.js:898 ; sa confirmation « Fehlende LN anmahnen? » est passée dans App.jsx:14594. P78 n'est donc plus partiel |
+| 129 | P4 GF-20 | ABSENT du candidat, **LIVRÉ @m5/t41-c1a-2-1114@b9d09fc1c5** (marqueur K23.13) |
+| 130 | P4 GF-21 | ABSENT du candidat, **LIVRÉ @m5/t41-c1b-1114@68e0663c67** (marqueur faktenGesehen) |
+| 132 | P4 SM-04 | partie « bande » **JAMAIS FAITE** — bandMitVorwarnen / vorwarnReihen / vorwarnenFuer (m2/josan-ja7-rp-1112 @88f6c955cc) dans aucune branche m3/m4/m5, ni dans m5/t41-c4-1114 |
+| 135 | P4 SM-15 | **JAMAIS FAIT** (bloc « LA BANDE REDESSINEE » de josan-band-chic dans aucune branche) |
+| 143 | P4 PN-08 | ABSENT du candidat, **LIVRÉ @m5/t41-c3b-1114@069044ec84** (marqueur K21.13) |
+| 149 | P4 ST-04 | **JAMAIS FAIT** (laufenderMonatWarnung dans aucune branche) |
+| 163 | P4 MT-06 | **JAMAIS FAIT** (stammdatenSaen dans aucune branche, ni m5/t41-material-1114, ni m5/t42-material-1114) |
+| 167 | P4 KS-04 | ABSENT du candidat, **LIVRÉ @m5/t41-c5-1114@c5f2951ad7** (rueckzahlungAusnahme) |
+| 172 | P4 KS-12 | ABSENT du candidat, **LIVRÉ @m5/t41-c5-1114@c5f2951ad7** (flotte:fuelwk_treffpunkt) |
+| 184 | P4 UK-05 | ABSENT du candidat, **LIVRÉ @m5/t41-c8-unterkunft-1114@9b02e7da68** (MIETE_ANTEILIG_AB) ; aussi m5/t42-leerstand-1114@636b59b9f5 |
+| 186 | P4 UK-07 | **JAMAIS FAIT** — la prop schreibRechte n'est pas dans UnterkunftBereich.jsx de m5/t41-c8-unterkunft-1114 ni d'une autre branche |
+| 189 | P4 UK-10 | PRÉSENT (inchangé) |
+| 192 | P4 VW-02 | ABSENT du candidat, LIVRÉ seulement @m3/fix-verw-2-reste-39-1113@f2213a7a23 (vieille branche du 39, source du plan) ; **pas dans m5/t41-c9-1114** |
+| 194 | P4 VW-04 | **JAMAIS FAIT** (K26.7e / notfallkontakt.js dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
+| 195 | P4 VW-05 | **JAMAIS FAIT** (rufSaat / envoiRuf de l4c-d3 dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
+Bilan corrigé : PRÉSENT 50 (P78 passe en présent) · ABSENT du candidat mais LIVRÉ 8 (P74, P75, GF-20, GF-21, PN-08, KS-04, KS-12, UK-05) + VW-02 (vieille branche) · JAMAIS FAIT 8 (P71, SM-04 bande, SM-15, ST-04, MT-06, UK-07, VW-04, VW-05) · NON PROUVÉ 1 (VW-03).
