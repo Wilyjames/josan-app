@@ -1908,7 +1908,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
   const einsaetze = useMemo(() => {
     if (!data || !data.weeks || !data.weeks.length) return [];
     return allEinsaetze(data)
-      .filter((e) => e.auto && e.personQuelle === "abgerechnet")   // hotfix 14.11 : abgerechnet als seul
+      .filter((e) => e.auto)
       .map((e) => {
         const d = dayDate(e.monday, e.tag);
         return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };

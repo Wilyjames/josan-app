@@ -247,7 +247,7 @@ function planTageAufBaustelleRoh({ weeks = [], maName = "", baustelle = "" } = {
         if (niemandVorOrt((info && info.status) || "")) continue;
         const dabei = (b.pers || []).some((p) => {
           const pd = p && p.perDay && p.perDay[d];
-          return pd && gleicherName(pd.abgerechnet || "", maName);   // hotfix 14.11 (propriétaire) : abgerechnet als seul
+          return pd && gleicherName(pd.abgerechnet || pd.gemeldet || "", maName);
         });
         if (!dabei) continue;
         const dt = dayDate(w.monday, d);

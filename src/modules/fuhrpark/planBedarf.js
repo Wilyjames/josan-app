@@ -77,7 +77,7 @@ export function autoZeilen(data, montage = []) {
     g.personen += 1; if (e.auto) g.autos += 1;
     gruppe.set(k, g);
   }
-  return alle.filter((e) => e.auto && e.personQuelle === "abgerechnet").map((e) => {   // hotfix 14.11 (propriétaire) : la voiture suit abgerechnet als seul
+  return alle.filter((e) => e.auto).map((e) => {
     const g = gruppe.get(`${e.datum}|${clean(e.baustelle).toLowerCase()}`) || { personen: 1, autos: 1 };
     return { maId: clean(e.maId), name: clean(e.name), baustelle: clean(e.baustelle), datum: e.datum, montag: e.montag,
       ort: ortEingabe({ tp: e.tp, baustelle: e.baustelle, buch: (data.stammdaten && data.stammdaten.baustellenAdr) || null }),
@@ -231,7 +231,7 @@ const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(monta
 export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [], jetzt = new Date() } = {}) {
   const sonntag = plusTage(montag, 6);
   const w = bedarf.filter((b) => b.montag === montag);
-  const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data).filter((e) => e.auto && e.personQuelle === "abgerechnet").map((e) => {
+  const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data).filter((e) => e.auto).map((e) => {
     const d = dayDate(e.monday, e.tag); return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };
   }).filter((e) => inWoche(e.datumIso, montag)) : [];
   const proFz = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, zuordnungen, periode: "woche", ankerIso: `${montag}T12:00:00` });
