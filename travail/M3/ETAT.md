@@ -4,7 +4,7 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 ## RÉPARTITION CORRIGÉE (M3, 09:30Z) — fait foi, selon la colonne « train · couloir » de PLAN-1 / PLAN-3 et les registres TRAIN-41/42
 | fenêtre | T40 | T41 | T42 | jetons seuls (41) |
 |---|---|---|---|---|
-| rech (LZ) | P1 P15 (=P3 P20), PN-06 | P1 P17–P20 | P1 P55, P56, P57, P59 | P3 P68 (T05, lié à P20) |
+| rech (LZ) | P1 P15 (=P3 P20) | P1 P17–P20 (P20 = PN-06, un seul RENDU) | P1 P55, P56, P57, P59 | P3 P68 (T05, lié à P20) |
 | app37 (LM) | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 | P1 P54, P60 | — |
 | lohnein (LE-a) | P1 P11, P12, P16 | P1 P24, P27–P35, ST-03, ST-04 | — | — ; + découpe R5 |
 | paiea39 (LE-b) | — | P1 P36 | P1 P49 | — |
