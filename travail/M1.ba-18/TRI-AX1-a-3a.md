@@ -1,4 +1,5 @@
 # TRI AX1-a-3a — 11 premières branches de AX1-a-3 (travail/M5/TRI-OUBLIS.md) — M1.ba-18 (clone M5), 14.11
+NON LU : rien. Les 11 branches sont lues en entier (fini 05:53Z, RENDU …49u5).
 Référence : PROD = origin/coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @bfb0ff2e17. Lecture seule.
 Méthode : fusion à blanc `git merge-tree --write-tree 86cba9abef <branche>`, puis `git diff 86cba9abef <arbre>` sur src/, supabase/migrations, supabase/functions, public/, index.html (hors bancs) ; chaque bloc de différence est relu contre le fichier de PROD (git show / git grep). Un conflit de fusion à blanc dont le côté PROD contient déjà le geste de la branche (en forme plus récente) = DÉJÀ.
 Aucune des 11 têtes n'est ancêtre de PROD, du 38 (@945914d17c) ni du 39.
