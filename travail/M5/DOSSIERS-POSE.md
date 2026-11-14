@@ -9,12 +9,12 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
-## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 00:03Z
+## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 00:01Z
 Base : 718cd806cf. Têtes vues par ls-remote à 00:00Z.
 | hotfix | branche @tête | état | verdict M5 |
 |---|---|---|---|
 | rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | ENTRE (M4 23:55Z), clé rechnung.register_v5 ÉTEINTE ; allumage interdit avant le correctif 390 | COMPLET pour la pose |
-| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c | BON reçu par M4 ; propre | MANQUE : rendu nav37b 390 « défauts vus : 0 » |
+| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c | BON reçu par M4 ; rendu nav37b 23:59Z : 390 clair + sombre, défauts vus : 0 | COMPLET |
 | ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | lecteurs 0 neuf ; propre | MANQUE : re-rendu nav « défauts vus : 0 » |
 | lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | MANQUE : passe 4239 + nav verts |
 | arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas prêt | n°6 |
