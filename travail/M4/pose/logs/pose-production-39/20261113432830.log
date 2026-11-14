@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432830_a2m_notification_upsert.sql
+Contenu  : 131 lignes, dont 77 qui agissent
+Fonctions: notification_upsert
+Registre : 20261113432830 · a2m_notification_upsert (inscrit APRES une application reussie)
+État     : notification_upsert existe · security definer oui · search_path="" · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : notification_upsert existe · security definer oui · search_path="" · execute: postgres, service_role
+Registre : 20261113432830 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432920_t1_koord_aufgaben_garde.sql
+Contenu  : 235 lignes, dont 146 qui agissent
+Fonctions: c15_e18_garde, koord_t1_urteil, c15_e18_garde
+Registre : 20261113432920 · t1_koord_aufgaben_garde (inscrit APRES une application reussie)
+État     : c15_e18_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : koord_t1_urteil existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : c15_e18_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432920 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql
+Contenu  : 244 lignes, dont 185 qui agissent
+Fonctions: abwesenheit_aenderung_nach_genehmigung_an, app_state_antraege_ma_garde
+Registre : 20261113432320 · t06_urlaub_aenderung_garde (inscrit APRES une application reussie)
+État     : app_state_antraege_ma_garde existe · security definer oui · search_path="" · execute: postgres
+
+… application …
+appliqué. Relecture :
+État     : app_state_antraege_ma_garde existe · security definer oui · search_path="" · execute: postgres
+État     : abwesenheit_aenderung_nach_genehmigung_an existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+Registre : 20261113432320 inscrit dans supabase_migrations.schema_migrations, et relu.

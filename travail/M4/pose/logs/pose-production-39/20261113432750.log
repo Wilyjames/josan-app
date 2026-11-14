@@ -1,0 +1,14 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432750_app_state_datei_waise_marke.sql
+Contenu  : 280 lignes, dont 194 qui agissent
+Fonctions: app_state_datei_waise_an, app_state_datei_waisen_berechnen, app_state_datei_waise_demarque_trg, app_state_datei_waise_urteil
+Registre : 20261113432750 · app_state_datei_waise_marke (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : app_state_datei_waise_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_datei_waisen_berechnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_datei_waise_demarque_trg existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_datei_waise_urteil existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432750 inscrit dans supabase_migrations.schema_migrations, et relu.

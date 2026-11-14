@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113433080_d8_e3_push_nicht_stoeren_ohne_zuweisungen.sql
+Contenu  : 78 lignes, dont 53 qui agissent
+Fonctions: push_nicht_stoeren_lage
+Registre : 20261113433080 · d8_e3_push_nicht_stoeren_ohne_zuweisungen (inscrit APRES une application reussie)
+État     : push_nicht_stoeren_lage existe · security definer oui · search_path="" · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : push_nicht_stoeren_lage existe · security definer oui · search_path="" · execute: postgres, service_role
+Registre : 20261113433080 inscrit dans supabase_migrations.schema_migrations, et relu.

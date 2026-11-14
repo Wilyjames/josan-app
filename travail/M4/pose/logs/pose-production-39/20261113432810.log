@@ -1,0 +1,13 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432810_a2m_smart_mineurs.sql
+Contenu  : 94 lignes, dont 65 qui agissent
+Fonctions: smart_relais_lage, smart_dauerauftrag_setzen
+Registre : 20261113432810 · a2m_smart_mineurs (inscrit APRES une application reussie)
+État     : smart_relais_lage existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : smart_dauerauftrag_setzen existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+
+… application …
+appliqué. Relecture :
+État     : smart_relais_lage existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : smart_dauerauftrag_setzen existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+Registre : 20261113432810 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432620_gf38_leitlinien_lese_rest.sql
+Contenu  : 32 lignes, dont 10 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432620 · gf38_leitlinien_lese_rest (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432620 inscrit dans supabase_migrations.schema_migrations, et relu.

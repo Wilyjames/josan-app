@@ -1,0 +1,16 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql
+Contenu  : 159 lignes, dont 104 qui agissent
+Fonctions: d8_ohne_zuweisungen, schicht_version_sync, schicht_storno_benachrichtigen, presence_genehmigt_pruefen
+Registre : 20261113433070 · d8_e1_schichten_presence_ohne_zuweisungen (inscrit APRES une application reussie)
+État     : schicht_version_sync existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : schicht_storno_benachrichtigen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : presence_genehmigt_pruefen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : schicht_version_sync existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : schicht_storno_benachrichtigen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : d8_ohne_zuweisungen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : presence_genehmigt_pruefen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433070 inscrit dans supabase_migrations.schema_migrations, et relu.

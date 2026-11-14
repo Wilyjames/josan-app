@@ -1,0 +1,2 @@
+# Ferme NAVIGATEUR du train 40 (ouverte par M4 17:51Z, sur reco CTRL)
+src/__tests__/p31-sonde-1114/sonde-15-fils-390-820-1440.test.js | P3 P31 | 15 fils × 390/820/1440 | chromium + vite 127.0.0.1 | 7 cas | ~6 min | m4/t40-p31-sonde-1114@af93901a4f

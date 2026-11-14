@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql
+Contenu  : 173 lignes, dont 119 qui agissent
+Fonctions: kraftstoff_schicht_neu_garde
+Registre : 20261113432670 · hotfix_tank_anfrage_korrektur (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : kraftstoff_schicht_neu_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres
+Registre : 20261113432670 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,13 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432860_a2m_rechnung_zuordnen.sql
+Contenu  : 170 lignes, dont 131 qui agissent
+Fonctions: rechnung_zeitraum_zuordnen, rechnung_zuordnen
+Registre : 20261113432860 · a2m_rechnung_zuordnen (inscrit APRES une application reussie)
+État     : rechnung_zuordnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : rechnung_zeitraum_zuordnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : rechnung_zeitraum_zuordnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : rechnung_zuordnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432860 inscrit dans supabase_migrations.schema_migrations, et relu.

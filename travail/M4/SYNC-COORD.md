@@ -309,3 +309,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Historiques : 12 sur le bus ; DIAG sur sa branche (recopie demandée) ; ASM-40 et DATENCENTER refusés par leur garde (reprise suffit).
 - err24 prod 0.6 h : 0 erreur. Prod 39 : attend VERROU (nav37 60 captures 1440 + 2 cloche 390).
 - M5 et M3 : message 17:42Z (VW-04, B14 b', transfert → M6).
+
+## 17:51Z · M4
+- PROD 39 FAITE (migrations 17:48–17:49Z, front 17:49:39Z index-B38gCppZ.js, err24 0). Verrou rendu à CTRL.
+- Allumages 38 + résidu mn8 → M6 après REPRIS CTRL (feu écrit donné).
+- F8 : (A)+(B) sous planung:kaskade_foto_h3. NAVIGATEUR-40 ouvert (P31).

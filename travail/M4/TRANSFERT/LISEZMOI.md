@@ -254,6 +254,7 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 Un audit en lecture seule a relu tout le dossier contre DECISIONS et les boîtes. Voici ce qui manquait ou avait vieilli.
 
 ### 11.1 Têtes au 17:38Z (toujours relire origin : elles bougent)
+- 39 : EN PROD depuis 17:49Z (index-B38gCppZ.js).
 - 40 @21fd57d120 CONFORME (ACTE 433300, ma-schreiben 25/25). Ferme 4 : le groupe C était un effet de l'arbre figé ; sur la tête, fehlendeFakten = 0, 0 rouge neuf. 433000/t17 = artefact du monde du banc (_welt.js) : A.mig corrige le monde du banc (90 fichiers, mesure longue ≤ 2 h autorisée), ACTE refusé.
 - 41 @b581e09414 (A5 posé ; kunde + retrait a18 @9602fc82b9 avant).
 - 42 @4ed0c1aed5 (poussé et CONFORME depuis @9982329b92 : 1038 migrations, ETAT 189, t12 vert, bancs 140/140, 0 rouge ; 2eb7146154 n'est PAS ancêtre).
@@ -310,7 +311,7 @@ Pour CHAQUE fenêtre X, dans cet ordre, sans sauter d'étape :
 Ordre : CTRL d'abord (il tient le VERROU 39 : il le passe à M6.CTRL dans son FINAL, ou la prod 39 se fait avant), puis ASM-41-42, ASM-40, et les autres. Une fenêtre à la fois pour les couloirs du chemin critique ; les autres peuvent aller en parallèle.
 
 ## 13. M4 À LA MINUTE (ce que M4 avait en vol au transfert, pour que M6 reprenne exactement)
-- PROD 39 : attend « VERROU prêt » de CTRL (nav37 : 60 captures 1440 + 2 cloche 390 sur fe28c08b14). Procédure : §4 et le texte du scheduled task M4 (copié ici) : (a) `REPO=<wt-gel39> LOGS=<logs> bash outils/m4/poser.sh production <liste pose39 = travail/M4/pose/logs, 030100 HORS prod>` ; relire le registre prod (seule 030100 absente) ; (b) `npm run deploy` dans le gel 39, curl https://josan-cockpit.de → index-B38gCppZ.js ; (c) err24 production ; (d) rendre le verrou ; (e) allumages 38 un par un (n°1, n°5 + `app_state_datei_waisen_berechnen()` tout de suite, n°6, n°7, n°8, notiz) selon controle/ALLUMAGES-38.md, chacun avec verrou CTRL et contrôle CSS avant, staging puis prod, err24 après ; puis lecture seule du résidu mn8 (compter seulement) ; informer le propriétaire. Qui : M4 si avant « REPRIS CTRL » ; sinon M6 avec le feu écrit de M4.
+- PROD 39 : FAITE par M4 à 17:49Z (DECISIONS 17:51Z). Reste du point : allumages 38 un par un + lecture du résidu mn8 → M6, après « REPRIS CTRL », avec le feu écrit déjà donné (DECISIONS 17:51Z). Procédure de chaque allumage : §11.4 et controle/ALLUMAGES-38.md.
 - 15.11 après 01:30Z : vérifier le premier run de sicherung-taeglich (cron créé par 20261113432690) et la photo « taeglich ».
 - P107 / P1 P51 : quand le propriétaire a mis « P0 » sur les 2 Kästen Main KORIDOR de la KW47, M4 vérifie en lecture.
 - Routine 10 min de M4 (scheduled task « Synchro coordinateurs ») : M4 la garde pour la modération ; M6 a la sienne (PROMPT-M6 § routine).
