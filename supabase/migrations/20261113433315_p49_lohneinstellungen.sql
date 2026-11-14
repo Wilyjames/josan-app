@@ -2,6 +2,10 @@
 -- v2 A.mig (14.11, remarques de paiea39-r, décision M4 13:17Z) : R1 = exception master (précédent 20261106150400 l.106,
 --   même fonction public._dispo_dispomsgs_master_weg) dans la garde, avec un banc de restauration ; R2 (simplification
 --   permise) non prise : le résultat reste identique ; RÜCKWEG SANS DELETE (règle dure).
+-- v3 A.mig (14.11, R3 de paiea39-r, décision M4 14:52Z) : RESSERRÉ. Le master réel n'est dispensé QUE de la règle
+--   « ajout seul » (il peut retirer ou changer des versions : restauration). La forme (liste ; chaque version touchée :
+--   schluessel, gueltigAb, grund) et le mois clos (aucune version touchée — neuve, changée OU retirée — dont un mois
+--   entre gueltigAb et le mois courant est clos) le gardent comme tout le monde.
 -- =============================================================================
 --  14.11.2026 · P1 P49 (train 42, couloir LE-b, M3.paiea39) — LOHN-EINSTELLUNGEN : LE DROIT, LA CLÉ, LA GARDE
 --  Numéro : à choisir par A.mig / M4 (bloc 4333xx paie). Ce fichier n'est PAS posé par la fenêtre.
@@ -91,6 +95,8 @@ declare
   v_alt    jsonb;
   v_neu    jsonb;
   v_n_alt  int;
+  v_k      int;
+  v_meister boolean := false;
   v_v      jsonb;
   v_ab     text;
   v_m      date;
@@ -100,8 +106,9 @@ begin
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
   -- R1 (v2) : l'exception master de 20261106150400 (l.106) — le master ACTIF et RÉEL (pas de compte de test) écrit la
   -- ligne entière : restauration (backup.js), reset. Personne d'autre ; anon jamais.
-  if coalesce(v_claims::jsonb ->> 'role', '') = 'authenticated' and public._dispo_dispomsgs_master_weg() then return new; end if;
-  if not public.hat_recht('lohn.einstellungen_pflegen') then
+  -- v3 (R3) : cette exception ne lève QUE la règle « ajout seul » ; forme et mois clos restent gardés.
+  v_meister := coalesce(v_claims::jsonb ->> 'role', '') = 'authenticated' and public._dispo_dispomsgs_master_weg();
+  if not v_meister and not public.hat_recht('lohn.einstellungen_pflegen') then
     raise exception 'Lohn-Einstellungen: nur der Lohnmanager pflegt sie'
       using errcode = '42501', hint = 'lohneinstellungen_recht';
   end if;
@@ -118,15 +125,38 @@ begin
   end if;
   if jsonb_typeof(v_alt) <> 'array' then v_alt := '[]'::jsonb; end if;
   v_n_alt := jsonb_array_length(v_alt);
-  if jsonb_array_length(v_neu) < v_n_alt then
+  if v_meister then
+    -- v3 : premier rang où la liste change ; tout ce qui suit (neuf, changé ou retiré) est « touché »
+    v_k := 0;
+    while v_k < least(v_n_alt, jsonb_array_length(v_neu)) and (v_neu -> v_k) is not distinct from (v_alt -> v_k) loop
+      v_k := v_k + 1;
+    end loop;
+  elsif jsonb_array_length(v_neu) < v_n_alt then
     raise exception 'Lohn-Einstellungen: Versionen werden nie entfernt' using errcode = '42501', hint = 'lohneinstellungen_nur_anfuegen';
   end if;
-  for i in 0 .. v_n_alt - 1 loop
-    if (v_neu -> i) is distinct from (v_alt -> i) then
-      raise exception 'Lohn-Einstellungen: eine bestehende Version wird nie geändert' using errcode = '42501', hint = 'lohneinstellungen_nur_anfuegen';
-    end if;
+  if not v_meister then
+    for i in 0 .. v_n_alt - 1 loop
+      if (v_neu -> i) is distinct from (v_alt -> i) then
+        raise exception 'Lohn-Einstellungen: eine bestehende Version wird nie geändert' using errcode = '42501', hint = 'lohneinstellungen_nur_anfuegen';
+      end if;
+    end loop;
+    v_k := v_n_alt;
+  end if;
+  -- v3 : une version de l'ancienne liste touchée (changée ou retirée, master seul) ne doit toucher aucun mois clos
+  for i in v_k .. v_n_alt - 1 loop
+    v_ab := coalesce(v_alt -> i ->> 'gueltigAb', '');
+    continue when v_ab !~ '^\d{4}-(0[1-9]|1[0-2])$';
+    v_m := (v_ab || '-01')::date;
+    while v_m <= v_heute + interval '24 months' loop
+      if public.lohnmonat_geschlossen(to_char(v_m, 'YYYY-MM'), v_vor) then
+        raise exception 'Lohn-Einstellungen: Monat % ist abgeschlossen', to_char(v_m, 'YYYY-MM')
+          using errcode = '42501', hint = 'lohneinstellungen_monat_zu';
+      end if;
+      exit when v_m >= v_heute;
+      v_m := (v_m + interval '1 month')::date;
+    end loop;
   end loop;
-  for i in v_n_alt .. jsonb_array_length(v_neu) - 1 loop
+  for i in v_k .. jsonb_array_length(v_neu) - 1 loop
     v_v := v_neu -> i;
     v_ab := coalesce(v_v ->> 'gueltigAb', '');
     if jsonb_typeof(v_v) <> 'object' or coalesce(btrim(v_v ->> 'schluessel'), '') = '' or coalesce(btrim(v_v ->> 'grund'), '') = ''

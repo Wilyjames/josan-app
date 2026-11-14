@@ -121,6 +121,27 @@ describe("P49 · migration Lohn-Einstellungen : le droit, la clé, la garde", ()
     expect(JSON.parse(v).map((x) => x.schluessel)).toEqual(["nz.maxStunden"]);
     await leeren(neu);
   });
+  it("R3 (v3, M4 14:52Z) : le master réel n'est dispensé QUE de l'ajout seul ; forme et mois clos le gardent", async () => {
+    await leeren(neu); await oeffnen(neu);
+    const sub = (await neu.query("select id from public.profiles where drole = 'master' limit 1")).rows[0].id;
+    await roh(neu, "update public.profiles set email = 'master@df.test', aktiv = true where id = $1", [sub]);
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10")])).toBe("ok");     // mois ouvert
+    await schliessen(neu, "2026-10");
+    // ① écrire dans un mois clos : version neuve, version CHANGÉE, version RETIRÉE → refus
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10"), V("nz.maxStunden", 5, "2026-10")])).toEqual({ code: "42501", hint: "lohneinstellungen_monat_zu" });
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 700, "2026-10")])).toEqual({ code: "42501", hint: "lohneinstellungen_monat_zu" });
+    expect(await schreiben(neu, "master", [])).toEqual({ code: "42501", hint: "lohneinstellungen_monat_zu" });
+    // ② mauvaise forme → refus (version neuve sans grund ; valeur qui n'est pas une liste)
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10"), V("nz.maxStunden", 5, ZUKUNFT, { grund: "" })])).toEqual({ code: "22P02", hint: "lohneinstellungen_form" });
+    expect(await schreiben(neu, "master", { kein: "array" })).toEqual({ code: "22P02", hint: "lohneinstellungen_form" });
+    // ③ un ajout → permis ; puis retirer/changer une version d'un mois OUVERT → permis (seule dispense : ajout seul)
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10"), V("nz.maxStunden", 5, ZUKUNFT)])).toBe("ok");
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10"), V("nz.maxStunden", 6, ZUKUNFT2)])).toBe("ok");
+    expect(await schreiben(neu, "master", [V("minijob.grenze", 650, "2026-10")])).toBe("ok");
+    const v = (await neu.query("select value from public.app_state where key = $1", [K])).rows[0].value;
+    expect(JSON.parse(v).map((x) => x.schluessel)).toEqual(["minijob.grenze"]);
+    await oeffnen(neu); await leeren(neu);
+  });
   it("RÜCKWEG sans DELETE (v2) : aucun « delete from » dans la migration, commentaires compris", () => {
     expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")).not.toMatch(/\bdelete\s+from\b/i);
   });
