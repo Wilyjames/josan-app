@@ -57,3 +57,8 @@ a/corr-g3-divers-1111 touche 8 fichiers de material. Seules ces trois fonctions 
 - Colonne « Menge » du tableau Miete (MaterialMiete.jsx, en-tête + cellule, classe num tnum) : affichage seul, pas de clé.
 - Garde « Artikel wurde inzwischen gelöscht — bitte neu laden » et le refus d'un Bestand vidé sur un article qui existe (repository.js, inventar) : refus plus clair, pas de clé.
 Bancs : un rouge par part avant le code.
+
+## Règles reçues le 14.11 (à appliquer au 41)
+- Plus de jetons (M4, 11:20Z) : App.jsx, styles.js, roles.js, backup.js ne se touchent JAMAIS dans ma branche. Mes lignes vont dans travail/M4/lignes/T41/<item>.txt (fichier · n° · ancienne ligne exacte · nouvelle ligne), numérotées sur la tête du gel. Concerne MT-04 (verbrauch30), MT-06 (import + montage) et MT-09 (ancre data-anker="material"). MT-07 : rien à faire, déjà en prod.
+- verlauf/aktionen.js : pas écrit non plus ; ma ligne MT-06 est déjà dans travail/M4/AKTIONEN-DEMANDES.md.
+- Banc k4-material-qr-je-baustelle : si je le touche, repartir de la version de DIAG (noms purgés).
