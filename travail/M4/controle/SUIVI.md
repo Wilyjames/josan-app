@@ -1007,3 +1007,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 17:38Z — B14 serveur relu
 - SOCLE-RESEAU, relecture tierce de A.mig @68a748a8e6 : OUI (monde = rollenrechte-produktion.json, 1864 lignes ; dokumente.medizinisch.select = administrator, geschaeftsfuehrung, verwaltung ; ④ mord par mutation ; ③ prouve que ① n'est pas muet ; même magasin state:verwaltung que le client). → ASM-41-42, cherry-pick dans le 42. La ligne NUMEROS « couvert par 120500 » attend la confirmation (b') de M4.
+
+## 17:39Z — 40 @8d89d9d126, J5
+- 40 = @8d89d9d126 (P31 af93901a4f, 1 banc navigateur → nav37), E64 = 0. dist/ jamais commis ; l'adresse réelle reposée par un build local a été rebâtie aussitôt avec les adresses factices (ASM-40) : incident sans faute.
+- J5 : PRÉSENT au gel 39. Feu à A11Y : garde des 3 chapitres non couverts (banc seul, au 40). seiten.js / HORS-PERIMETRE-1111.md hors de la ligne J5 → M4.

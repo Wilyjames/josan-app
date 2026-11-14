@@ -761,3 +761,4 @@ Lignes retenues : non prouvées « dans le candidat » par message de commit, ni
 - P12 (40) : M5 paie (prévenu par M4). B14 (42) : a2-droits client + catalogue ; serveur couvert par le droit existant ; la fuite serveur attend la décision M4.
 - uk.entscheiden rot N1 : M5 paie, au 41, part de P36.
 - LIVRÉ non posé (colonne) : M5 C-LN-a m5/t41-ln-a-1114-r (reste), m3/t41-ma-a-1114 (P41 = P3 P56, P42 = P3 P55), P33 m5/t41-LE-a-1114-r @f18fc3631e ; M3.plan-b m3/t42b-plan-b-1114 @54c57c417a (P92 7913b7eb0d, P98 54c57c417a, déplacés par M3 lui-même, avance rapide). Liste complète de M5 attendue. Contrôle CTRL puis lot à ASM-41-42 après le RENDU 42.
+- 17:39Z : J5 (40 l.32) = PRÉSENT, absorbé dans le gel 39 (58fdd91534 ancêtre de fe28c08b14). 10 chapitres prouvés par treize-chapitres (16 verts sur le 40), 3 vérifiés par lecture (statistiker.js:54/76, projektmanager.js:45). Garde des 3 chapitres en cours (A11Y, banc seul). P31 (40) = posé @8d89d9d126.
