@@ -3,11 +3,18 @@
 -- A.mig, 14.11.2026 ; numéro réservé 09:01Z (PLAN-2 433460), ligne NUMEROS mise à jour avant le commit ;
 -- feu CTRL 17:11Z, décision M4 17:09Z : INVENTAIRE SEUL.
 -- SOURCE : modèle de la fenêtre PERF, bus travail/M4.perf/433760-MODELE-pour-A.mig.sql (jamais posé),
---   corps repris TEL QUEL, SAUF la dernière ligne (grant execute … to service_role) : retirée (0 GRANT). Les
---   droits par défaut de Supabase donnent déjà EXECUTE à service_role ; seuls public, anon et authenticated
---   sont révoqués.
+--   corps repris TEL QUEL, la ligne « grant execute … to service_role » comprise : d'abord RETIRÉE (0 GRANT),
+--   puis REMISE sur décision M4 17:32Z (a), après mesure de la fenêtre PERF.
+--   La mesure, pour que personne ne la retire une seconde fois pour la même raison : les droits par défaut ne
+--   rattrapent RIEN ici. Sans ce grant, l'ACL de la fonction est {postgres=X/postgres} et service_role est
+--   REFUSÉ (« permission denied for function kv_familien_befund_markieren ») ; avec, elle devient
+--   {postgres=X/postgres,service_role=X/postgres}. Dans tout le dépôt, les « alter default privileges » sur
+--   les fonctions ne font que RÉVOQUER (public, anon) : aucun n'accorde execute à service_role.
+--   Les trois sœurs de la famille hygiène l'accordent toutes, dans cette même forme gardée : 150300
+--   (aufbewahrung_inventar), 150310 (eventlog_kv_tage_archivieren), 150320 (speicher_befund_markieren).
+--   public, anon et authenticated restent révoqués.
 -- CONTRAT : banc PERF src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js (m4/t42-h10-1114
---   @9489bf2f14, 11 cas).
+--   @9489bf2f14, 11 cas ; + ⑪ « service_role est le seul rôle autorisé » sur m4/t42-h10-grant-1114 : 12 cas).
 -- CONSTAT (kit PERF, prod 14.11 16:57Z) : app_state = 71 Mo pour 459 lignes, presque tout en TOAST ;
 --   state:eventlog a déjà sa règle (150310) ; state:dokumente, backup:woche-ersetzen, file:, foto: n'en ont pas.
 -- CE QUE CE FICHIER POSE (rejouable ; aucune donnée d'app_state touchée ; 0 suppression) :
@@ -96,4 +103,5 @@ begin
 end $$;
 revoke all on function public.kv_familien_befund_markieren(boolean) from public;
 do $do$ begin execute 'revoke all on function public.kv_familien_befund_markieren(boolean) from anon, authenticated';
+  execute 'grant execute on function public.kv_familien_befund_markieren(boolean) to service_role';   -- décision M4 17:32Z (a) : comme 150300 / 150310 / 150320
 exception when undefined_object then null; end $do$;
