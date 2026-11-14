@@ -65,7 +65,7 @@ import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effiz
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
-import { useFuhrpark } from "../hooks.js";
+import { useFuhrpark } from "../hooks.js"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
 import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
@@ -2199,7 +2199,7 @@ const mitRecht = (a, recht) =>
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole = "" }) {
+export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamFahrzeugeAnsicht data={p.data} account={p.account}/> : FuhrparkBereichInnen(p); } function FuhrparkBereichInnen({ view, mitarbeiter, data, toast, drole = "" }) {   // fzteam : aiguillage AVANT tout hook ; dans App, l'instance fzteam et celle des autres vues sont deux places distinctes → nombre de hooks stable par instance ; hors fzteam : même arbre qu'avant
   // Surcharge des droits d'écriture décidée par la direction (Wortlaut).
   const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
   const fpRoh = useFuhrpark();

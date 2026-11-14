@@ -223,6 +223,11 @@ async function schirm(sitz, s) {
   await page.keyboard.press("Tab");
   r.fokus = r.wurzel ? await page.evaluate(fokusMessen, s.wurzel) : null;
   r.zeichen = s.zeichen ? (await page.locator(s.zeichen).count()) : null;
+  // n°6 (nav37b …yxn4) : une boîte à défilement INTERNE dans le bloc Erlös (contenu plus haut que la boîte) cache des cartes
+  // à la capture pleine page. On relève chaque boîte de la racine dont le contenu dépasse et qui défile (overflow-y auto/scroll).
+  r.innen = r.wurzel ? await page.evaluate((w) => [...document.querySelectorAll(w + " *")].filter((el) => {
+    const st = getComputedStyle(el); return /auto|scroll/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0;
+  }).map((el) => (el.getAttribute("data-anker") || el.className || el.tagName) + " " + el.clientHeight + "/" + el.scrollHeight), s.wurzel) : null;
   if (NUR334) {
     r.domaenen = await page.evaluate(() => [...document.querySelectorAll('[data-anker="datencenter.postfach"] [data-domaene]')].map((b) => b.getAttribute("data-domaene")));
     r.stumm = await page.evaluate(() => [...document.querySelectorAll("[data-quelle-stumm]")].map((b) => b.getAttribute("data-quelle-stumm")));
