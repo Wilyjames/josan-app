@@ -1,0 +1,10 @@
+# KS-04 (train 41, C5) — AUCUNE LIGNE à poser dans src/lib/roles.js — M2.chef-serveur-2
+# Verdict M5 (…pv71) : voie A ; « le domaine kraftstoff_rueckzahlung_ausnahme en remplacements ».
+# MESURÉ en posant la ligne à blanc (roles.js l.1255) : 9 bancs rougissent — ils comptent ou listent les domaines d'écriture
+# (lauf500.familie17 « 57 domaines », sim5-teamleiter-nur-lesen « 53 domaines », agenten-axe-r06 la matrice, agenten-bauB, sim5-drei-rechte)
+# et w4-rechte-einheit-pglite exige une ligne au catalogue serveur des droits (migration) pour chaque domaine du code.
+# Poser le domaine = monter des bornes de banc + une migration, pour un seul droit de LIRE.
+# FAIT À LA PLACE (m5/t41-c5-1114@d3ad7a0627) : le registre se lit par le droit EXISTANT `berichte_lesen`
+# (standard master, chefin, teamleiter, qm = les témoins de l'ordre moins l'Einsatzleitung, voie A) + `kraftstoff` (celui qui décide).
+# roles.js n'est pas touché ; DISPO_ALLOW non plus (l'Einsatzleitung n'a pas « fuel », borne qm1 33 tenue).
+# Si M4 veut malgré tout un domaine à part : il faut la migration du catalogue et le relèvement déclaré des bornes — décision de M4.

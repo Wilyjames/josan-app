@@ -1,0 +1,3 @@
+# KS-04 (train 41, C5) — AUCUNE LIGNE i18n — M2.chef-serveur-2
+# src/i18n.auto.js n'existe plus sur le gel @f09c18d6d6 : depuis le 26.10.2026 (décision du propriétaire), la maison ne parle
+# qu'allemand et tt("…") rend le texte tel quel (src/i18n.js). Les 65 lignes de traduction de la source (fr) n'ont plus de place.
