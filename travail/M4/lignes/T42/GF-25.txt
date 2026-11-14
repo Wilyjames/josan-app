@@ -1,0 +1,8 @@
+# GF-25 — M2.s-maplan37, 14.11 11:42Z — déposé AVANT le gel : les numéros sont ceux de la prod @86cba9abef, à renuméroter sur la tête du gel.
+# Clé AUS : antraege:gespraech_teamleiter (AUS = la prod d'aujourd'hui, rien ne bouge).
+# Décision M5 …ntxd : Urlaub, Gespräch et Sonstiges → GF ou Admin ; le Teamleiter ne décide aucun Antrag.
+# UNE SEULE LIGNE d'App.jsx est touchée, par remplacement (jamais d'insertion) : la dernière ligne de la table ANTRAG_ZIELE.
+src/legacy/App.jsx · 19751 · `        sonstige:["dispo:teamleiter"]};` · `        sonstige:["dispo:teamleiter"]}; if(gespraechTeamleiterAus()===false){ANTRAG_ZIELE.sonstige=antragGlockenZiele("sonstige");ANTRAG_ZIELE.gespraech=antragGlockenZiele("gespraech");}   /* GF-25 (AUS antraege:gespraech_teamleiter) : sous EIN la table lit la source unique antraege/logic.js (D5) ; sous AUS, le routage d'aujourd'hui */`
+# DEUX RÉSERVES, à lever au moment d'écrire :
+#  (a) les deux noms `gespraechTeamleiterAus` et `antragGlockenZiele` n'existent pas encore : je les pose dans src/modules/antraege/logic.js (ma zone) et je les importe ; la ligne ci-dessus ne vaut qu'une fois ces deux exports en place.
+#  (b) le numéro 19751 est celui de la prod ; à relever sur la tête du gel avant la pose (le contexte est la table ANTRAG_ZIELE ouverte l.19742).
