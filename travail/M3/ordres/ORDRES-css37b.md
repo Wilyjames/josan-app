@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 10 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 11 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -67,6 +67,10 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M4/20261114T043129Z-M2_a2-droits-M4-du6x.md | D6 : la règle « la cellule gagne » efface un rattachement — la marque bat-elle une cellule ? | question ouverte, pas de réponse trouvée sur le bus ; code : voir ligne D6 ci-dessus |
 | DEMANDE M2.a2-droits → M2.s-droits37 (FAUTE-A2-droits-03) | droit `sonder.verdienst_eigen` mort : standard [] sous interrupteur | DÉJÀ EN PROD : src/lib/rechteKatalog.js:91-93 et :270-283 @86cba9abef (interrupteur `rechte:verdienst_eigen_leer`, éteint par défaut) |
 | inbox/A.chef-lib/20261111T114640Z-A-A_chef-lib-n672.md | migration 20261105030100 « ausstehend » | DÉJÀ EN PROD (dépôt) : supabase/migrations/20261105030100_audit_e4_verlauf_am_begrenzt.sql @86cba9abef ; pose en base non lue (lecture prod interdite) |
+| inbox/M2/20261112T103531Z (DEMANDE) | rafale de 8 notifications « Abweichung Ist/Soll » sur des dates passées : regrouper | DÉJÀ EN PROD : m2/ist-glocke-sammeln-1112@2ea59353f2 ancêtre de @86cba9abef (sous interrupteur, état en base non lu) |
+| 20261112T142456Z (FAUTE VerbrauchWoche.jsx:236) | corriger VerbrauchWoche avant d'allumer kraftstoff:alarm_server | DÉJÀ EN PROD : m2/r7xm-1112@909ef5be1a ancêtre de @86cba9abef |
+| 20261112T131833Z / 132122Z (questions au propriétaire ln-02, ln-07, pd-05) | GF juge les LN ? MA voit sa demande LN ? statistiker supprime ? | correction LN DÉJÀ EN PROD : m1/fix-ln-1112@7f3f73e5f4 ancêtre de @86cba9abef ; réponse écrite du propriétaire non retrouvée sur le bus |
+| inbox/M2/20261112T081718Z (PATCH rechteKatalog plan.archivieren) | droit « plan.archivieren » côté client | SANS OBJET : sa migration 429970 est sortie (doublon de 20261112402100, en prod) ; droit absent de src/lib/rechteKatalog.js @86cba9abef |
 
 ### 0.f ORDRES DU PROPRIÉTAIRE cités dans les messages reçus par M2 — vérifiés à la main
 
