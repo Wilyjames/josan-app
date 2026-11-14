@@ -681,3 +681,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Synchro 13:06Z → ASM-41-42 (GF-19, GF-06, PN-07, C2b, UK-11, P84+P85, MT-05 après sa clé, GF-26).
 - VERLAUF : P82-aktionen (l.407, l.814) + témoin ⑦ @26548cf9c1 → 3 rouges aktionen du 41 fermés.
 - Gel : rueckweg-im-passage ×3 → DIAG (M4).
+
+## 13:10Z
+- 432590 : DÉCIDÉ M4, au 40 par A.mig (t40-sql, pose hors ordre déclarée), quatre yeux a2-droits + CTRL, puis la ligne kvEigen + w4-kv-eigen-adapter au même train.
+- CONTRÔLE NUMEROS → gel 2e374e8ba3 (règle M4) : seule 432590 manque sans raison. Les autres absentes du gel sont dans ORDRE-SQL 40/41 ou RETIRÉES.
+- Le 41 @c75ff7fa67 contient l'ancien 40 @6528c7044b, pas la tête du 40 → cascade 40 → 41 à refaire après le RENDU d'ASM-40.
+- A.mig, plan-b 433730 : proposition 433735 (greffe wkarte_sicht par maId) → M4 (reco CTRL : OUI).
