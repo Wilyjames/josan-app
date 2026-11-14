@@ -65,7 +65,7 @@ describe("P36 · N1 — la cloche au Mitarbeiter", () => {
   });
   it("sans maId (vide ou absent) : aucune cloche vers « ma: » ou « ma:undefined », la décision reste écrite", async () => {
     urlaubKuerzungEntscheidungSetzen(true);
-    const { maId: _weg, ...ohne } = A;
+    const ohne = { ...A }; delete ohne.maId;
     await expect(urlaubKuerzungRepository.entscheiden(ohne)).resolves.toMatchObject({ status: "gilt", tage: 2 });
     await expect(urlaubKuerzungRepository.entscheiden({ ...A, maId: "", jahr: 2027 })).resolves.toMatchObject({ status: "gilt" });
     expect(GLOCKE).toEqual([]);
