@@ -8,7 +8,7 @@ import { allEinsaetze, weekEinsaetze } from "./woche.js"; import { lohnMineurAn,
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
-import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js";
+import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js"; import { fuelVerbrauch, fuelZielMitTreffpunkt, FLOTTE_FUELWK_SCHALTER } from "./fuelwkTreffpunkt.js"; import { schalterAn as fuelwkSchalterAn } from "./schalterKarte.js";   // KS-12 · F-01/F-02 (AUS flotte:fuelwk_treffpunkt) ; lecteur pur T40 B, pas backendFlag
 
 export const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
 export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};const fnLesen=(x)=>(x&&x.funktion?{...x,funktion:normFunktion(x.funktion)||x.funktion}:x); // 21.10.2026 (Wortlaut 553) : une Pauschale ou une Ausgabe « 200 ARB » vise le 200 HELFER des Schichten
@@ -623,7 +623,7 @@ export function fuelProTag(roh,ziel,verbrauch,preis,recoller){
   tage.forEach(t=>{out[t]={km:ganz[t].km/10,l:ganz[t].l/10,eur:ganz[t].eur/100,n:((roh[t]||{}).n)|0};});
   return out;}
 
-export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
+export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast,schalterEin=fuelwkSchalterAn(FLOTTE_FUELWK_SCHALTER)){
   const week=data.weeks.find(x=>x.tag===wt);if(!week)return null;
   const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
   let km2=0,fails=0;
@@ -642,13 +642,13 @@ export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
     // state:fuelwk — et `fails` restait à 0, donc rien ne le disait. La porte
     // de baustellen-adresse.js l'interdit nommément ; ce chemin-ci, celui de
     // l'argent, ne l'importait pas. Sans adresse : "" → fails++ → « ohne Route ».
-    const zl=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
+    const basis=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle),zl=schalterEin?await fuelZielMitTreffpunkt(week,e,basis):basis;   // KS-12 · F-01 (AUS = la base, comme aujourd'hui ; EIN = le Treffpunkt du jour, comme l'écran FuelSec)
     if(!st||!zl){fails++;continue;}
     const km=await distanceKm(st,zl);
     if(km==null){fails++;continue;}
     km2+=km*2;
     if(iso)roh[iso].km+=km*2;}
-  const l=km2*sd.verbrauch/100;
+  const l=km2*fuelVerbrauch(sd,schalterEin)/100;   // KS-12 · F-02 (AUS = tel quel ; EIN = le défaut 8 l/100 de l'écran quand le champ est vide)
   // Q23 : les totaux d'abord en unités ENTIÈRES — ce sont EUX que la
   // répartition doit retrouver, pas une seconde version arrondie autrement.
   const zKm=Math.round(km2*10),zL=Math.round(l*10),zEur=Math.round(l*sd.preis*100);

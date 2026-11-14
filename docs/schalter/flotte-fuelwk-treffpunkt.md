@@ -1,7 +1,7 @@
 # Schalter `flotte:fuelwk_treffpunkt` — die Euro der Woche rechnen wie der Bildschirm FuelSec (F-01, F-02)
 
 12.11.2026 · AUDIT-1111 Flotte, Fauten F-01 und F-02 (`docs/AUDIT-1111/flotte.md` §2).
-Client `src/lib/geld.js` (`calcFuelWeek`) et `src/lib/fuelwkTreffpunkt.js` (`FLOTTE_FUELWK_SCHALTER`, `fuelZielMitTreffpunkt`, `fuelVerbrauch`) ; lecture par `lib/schalterKarte.js` (KS-12, lignes travail/M4/lignes/T41/KS-12.txt).
+Client `src/lib/geld.js` (`calcFuelWeek`) et `src/lib/fuelwkTreffpunkt.js` (`FLOTTE_FUELWK_SCHALTER`, `fuelZielMitTreffpunkt`, `fuelVerbrauch`) ; lecture par `lib/schalterKarte.js` (KS-12, écrit par M2.chef-serveur-2, seul écrivain de geld.js au 41).
 Keine Migration. Bank: `src/__tests__/a-l-audit-mix-1111/f-01-f-02-fuelwk-schalter.test.js` —
 beide Stellungen gemessen, AUS wie heute, EIN wie der Bildschirm.
 
