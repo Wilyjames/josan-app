@@ -103,3 +103,6 @@ Méthode : un marqueur de contenu par item (fonction, clé ou texte propre à la
 | 194 | P4 VW-04 | **JAMAIS FAIT** (K26.7e / notfallkontakt.js dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
 | 195 | P4 VW-05 | **JAMAIS FAIT** (rufSaat / envoiRuf de l4c-d3 dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
 Bilan corrigé (66) : PRÉSENT 49 (P78 n'est plus partiel ; SM-04 reste présent pour la clé, sa part « bande » est JAMAIS FAITE ; UK-10 à confirmer) · ABSENT 16 = LIVRÉ ailleurs 9 (P74, P75, GF-20, GF-21, PN-08, KS-04, KS-12, UK-05 ; VW-02 sur une vieille branche du 39) + JAMAIS FAIT 7 (P71, SM-15, ST-04, MT-06, UK-07, VW-04, VW-05) · NON PROUVÉ 1 (VW-03).
+
+## Correction 18:15Z
+- l.186 P4 UK-07 : mon « JAMAIS FAIT » de 17:30Z était FAUX (marqueur trop étroit). UK-07 est LIVRÉ @m5/t41-c8-unterkunft-1114 : commit dfab240fb9 « UK-07 (audit 08-B7/B8) », UnterkunftBereich.jsx:21 (ukSchreibRechte), l.324/326 (`schreibRechte={ukRechte}`), banc uk07-schreibrechte-bis-zu-den-reitern.test.jsx. Bilan : LIVRÉ ailleurs 10, JAMAIS FAIT 6.
