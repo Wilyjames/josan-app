@@ -53,14 +53,16 @@ export function bloeckeLesen(text) {
   });
 }
 
-/** Forme d'un maId (uid de lib/format.js : minuscules et chiffres, au moins un chiffre). Toute autre clé
- *  (un vieux mitarbeiter_ref qui serait un nom, par exemple) ne sort JAMAIS en clair dans le lisible. */
-export const maKleeSicher = (k) => /^[a-z0-9_-]{1,40}$/.test(String(k == null ? "" : k)) && /\d/.test(String(k));
+/** Forme EXACTE d'un maId : uid() de lib/format.js:323 (7 caractères, minuscules et chiffres) (…38hi).
+ *  Toute autre clé (un vieux mitarbeiter_ref qui serait un nom, même avec un chiffre) ne sort JAMAIS en
+ *  clair dans le lisible : elle y devient « k-NNN », et le lien ne va qu'au PRIVÉ. */
+export const maKleeSicher = (k) => /^[a-z0-9]{7}$/.test(String(k == null ? "" : k));
 
 const zelle = (v) => String(v == null ? "" : v).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 
-/** Met les résultats (id → lignes) en rapport. Rend { lisible, privat, zaehler, parameter, aktive }. */
-export function rapport(resultate) {
+/** Met les résultats (id → lignes) en rapport. Rend { lisible, privat, zaehler, parameter, aktive }.
+ *  `kleeSicher` ne sert qu'au banc (monde inventé m1…m4) ; la ligne de commande garde toujours maKleeSicher. */
+export function rapport(resultate, { kleeSicher = maKleeSicher } = {}) {
   const R = resultate || {};
   const codes = Object.keys(LEGENDE).sort();
   const zaehler = {}, personen = {};
@@ -77,7 +79,7 @@ export function rapport(resultate) {
     jeKlee.get(k).add(c);
   }
   const anonym = new Map();   // vraie clé → « k-NNN », dans l'ordre des vraies clés ; le lien ne va qu'au PRIVÉ
-  for (const k of [...jeKlee.keys()].sort()) if (k !== "(sans clé)" && !maKleeSicher(k)) anonym.set(k, `k-${String(anonym.size + 1).padStart(3, "0")}`);
+  for (const k of [...jeKlee.keys()].sort()) if (k !== "(sans clé)" && !kleeSicher(k)) anonym.set(k, `k-${String(anonym.size + 1).padStart(3, "0")}`);
   const zeigen = (k) => anonym.get(k) || k;
   const parameter = codes.filter((c) => zaehler[c] > 0).map((c) => ({ code: c, personen: personen[c], lignes: zaehler[c] }));
   const L = [];
