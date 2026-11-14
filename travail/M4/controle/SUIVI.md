@@ -1023,3 +1023,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 608dcaaa49 = correctif kein_recht P94 (sakraAendern.js 3/3) → débloque P94 client.
 - Refus : 0 planifié.
 - Verrou 39 : attend nav37 (60 captures 1440 + 2 cloche 390).
+
+## 17:43–17:49Z (date -u)
+- nav37 @0e753e07f : 60 captures sur fe28c08b14, 0 défaut ; cloche 38 px 1/255 statique, cause non bissectée (réserve signalée). → VERROU-39.md : conditions 1-3 tenues, VERROU prêt, dit à M4 17:48Z.
+- A11Y J5 m4/t40-j5-garde-1114@33d61506ae : CONFORME (base 8d89d9d126, banc seul +78, E64 0) → ASM-40.
+- M4 17:42Z : B14 (b') OUI ; gesundheit_lesen catalogue OUI ; ⑦ correction 1 PERF au 41 → feu donné (m4/t41-porte7-1114) ; I0 = un trou agrandi à 94 ; point 6 porteurs (B13, 27 du 42, 16 du 41) → passe 17:56Z ; point 7 relayé aux 13.
+- couv.py poussé dans controle/outils/.
+- À M4 : F8 (A)+(B) recommandé ; P31 NAVIGATEUR-40 ; noms de graine nav37b.
+- SOCLE : relectures P48 c69231f4d5 et banc B14 @68a748a8e6 ; VW-04 non poussé par a2-droits (relancé).
