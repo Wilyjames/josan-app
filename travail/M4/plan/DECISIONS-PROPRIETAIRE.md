@@ -8,3 +8,19 @@
 - 07:01Z — Blob aus (zeile-c/d) et Leerstand : explication demandée, PAS ENCORE TRANCHÉ.
 - 07:01Z — ABANDONNÉS À RÉINTÉGRER (ordre du propriétaire) : (a) droit LN-Postfach séparé ; (b) backfill « lignes vides seulement », réécrit sur la version de prod ; (c) correction « Duplizieren » (h3-appjsx-dup) ; (d) l-perf (absent du 39). Entrent au programme ; démarrage avec le programme validé.
 - 07:03Z — « on suit ton Vorschlag / ta proposition » : Blob aus = OUI, EN DERNIER (après le train 43, un domaine à la fois, petit domaine sans paie d'abord, comparaison bloc/lignes avant). Leerstand = REPRENDRE (maison vide = 100 % Leerstand en Gemeinkosten, décisions manuelles gardées).
+
+## QCM du propriétaire (07:17Z, réponses à l'écran)
+- 1 B5 : OUI, réduction à la main par le Lohnmanager (l'app ne réduit jamais seule). P36 reste au train 41.
+- 2 Lohn A–G : « les décisions du Lohn s'appliquent ab September » ; « aucun mois n'est clos donc les corrections peuvent s'appliquer ». → recalcul à partir de septembre. À VÉRIFIER avant allumage : état réel des verrous de mois en prod (lecture seule).
+- 3.1 FZ 125 %/100 % : garder les deux pour l'instant, l'écran montre l'écart.
+- 3.2 Stichtage : modifiables par le Lohnmanager seul, confirmation + Verlauf.
+- 3.3 Défauts contraires à la loi : afficher avec avertissement, paie inchangée.
+- 3.4 Mindestlohn, Midijob, Pfändungsfreigrenze : ajouter, alerte seule.
+- 3.5 Bundesland : un Land pour l'entreprise (Hessen par défaut).
+- 3.6 Pausen : une table, avertissement sans blocage.
+- 3.7 Minijob-Grenze : « le Lohnmanager doit pouvoir avoir ce réglage, l'activer, mais au préalable il doit comprendre ce que c'est ; TOUS les réglages doivent être bien expliqués ». → réglage daté à l'écran, activé par le Lohnmanager ; texte d'explication obligatoire pour CHAQUE réglage de Lohn-Einstellungen.
+- 4.1 arrondi CSV/DATEV : garder l'actuel. 4.2 Feiertag/Urlaub futurs : comptent une fois le jour passé. 4.3 arrondi Büro : garder l'actuel.
+- 4.4 Krank chantier : garder aujourd'hui + avertissement. 4.5 heures d'octobre : revue par le Lohnmanager dans l'app.
+- 5 Lit dans un mois clos : retrait accepté + cloche Verwaltung.
+- 6 Loyer au jour : à partir du 01.12.2026.
+- 7 IA Josan : allumée ; « c'est l'Admin qui peut couper » (pas la GF).
