@@ -140,3 +140,8 @@
 - FEU M4 kxtz (staging seul). STAGING 40 posé : 14/14 rc=0 (22:08:50–22:09:53Z), deploy index-D1oSZj9M.js (22:10:29Z), schema_migrations 14/14, NUMEROS ok. err24 +2 = 0.
 - RENDU M4 q232, CTRL bs43. +15 à 22:25Z. Porte prod : témoin 30 min (redeploy staging si FEU prod après 22:40Z).
 - Erreur de ma part, refusée par le garde-fou : commande qui signait un message M4 et faisait reset --hard. Rien exécuté. Refait proprement.
+
+## 22:28Z
+- Staging 40 contrôlé CTRL (qtsz) ; err24 staging +15 = 0. DEMANDE de FEU PROD 40 envoyée à M4. Verrou CTRL gardé.
+- ORDRE PROPRIÉTAIRE hotfix Zuweisung Unterkunft + voiture sur abgerechnet seul (M4 amjj, 6dgg) → M6.socle-reseau, branche m4/hotfix-1114-uk-abgerechnet ; après la prod 40.
+- ST-21 (M5) : nav37 après le hotfix. err24 prod : 0.
