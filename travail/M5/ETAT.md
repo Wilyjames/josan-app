@@ -12,7 +12,7 @@ Mis à jour : 14.11 08:56Z
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-serveur-2 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M2.s-droits37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
+| M2.s-droits37 | FZ-08, FZ-09 (41), FZ-14 (42) : sources relues → travail/M2.s-droits37/PREPA.md ; FZ-14 déjà en prod (retrait proposé) | EN COURS | — | commit du gel du 39 ; OUI sur 2 interrupteurs ; qui porte fahrgemeinschaft/repository.js (C6a FZ-07 aussi) ; 1 jeton App.jsx pour FZ-08+FZ-09 |
 | M1.ba-22 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.ba-18 | PREPA C8 (11 items) écrite : travail/M1.ba-18/PREPA.md | EN COURS | — | commit du gel du 39 ; puis jeton backup.js (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
