@@ -900,6 +900,7 @@
    "cle": "verlauf:austritt_satz_maske",
    "prod": null,
    "staging": null,
+   "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-austritt-satz-maske.md",
    "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql"
   },
