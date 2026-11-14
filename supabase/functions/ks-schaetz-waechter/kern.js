@@ -28,13 +28,17 @@ export function alarmServerAn(karte) {
 }
 
 /** Un passage. `karteLesen` : () => carte (lecture de app_config.read_from). Le reste n'est appelé que sous AN. */
-export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "" } = {}) {
+export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "", leserSetzen = null } = {}) {
   let karte;
   try { karte = karteNorm(await karteLesen()); } catch { return { aus: true, grund: "read_from nicht lesbar" }; }
   if (!alarmServerAn(karte)) return { aus: true };
   if (typeof quellenBauen !== "function" || typeof lauf !== "function" || typeof fuehren !== "function") {
     return { aus: false, bereit: false, grund: "T40 e5 : Quellen nicht angeschlossen" };
   }
+  // ③ LES INTERRUPTEURS DE LA RÈGLE. La règle lit des interrupteurs PENDANT le calcul (schalterKarte.js : vertrag,
+  //    lohn ohne_pause_schicht, einsatzsteuerung…). Dans l'app, backendFlag pose son lecteur ; ici, c'est la carte lue
+  //    À CETTE exécution qui est posée (sinon tout serait AUS côté serveur et le calcul différerait de l'écran).
+  if (typeof leserSetzen === "function") leserSetzen(() => karte);
   const r = await lauf({ quellen: quellenBauen({ karte, heuteIsoTag }), heuteIsoTag });
   if (!r || !r.bereit) return { aus: false, bereit: false, fehlt: (r && r.fehlt) || null };
   return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis: await fuehren({ lot: r.lot, jeWoche: r.jeWoche }) };

@@ -13,6 +13,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { waechterLauf, berlinTag, FUNKTION_VERSION } from "./kern.js";
 import { serverQuellen } from "./serverQuellen.js";
+import { schalterLeserSetzen } from "../../../src/lib/schalterKarte.js";
 import { schaetzLauf } from "../../../src/modules/kraftstoff/schaetzLauf.js";
 import { FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "../../../src/modules/kraftstoff/fuelreqRein.js";
 
@@ -51,7 +52,7 @@ Deno.serve(async (req: Request) => {
   };
   try {
     const r = await waechterLauf({
-      karteLesen, lauf: schaetzLauf, fuehren, heuteIsoTag: berlinTag(),
+      karteLesen, lauf: schaetzLauf, fuehren, heuteIsoTag: berlinTag(), leserSetzen: schalterLeserSetzen,
       quellenBauen: ({ karte, heuteIsoTag }: { karte: Record<string, unknown>; heuteIsoTag: string }) => serverQuellen({ db, karte, heuteIsoTag }),
     });
     return Response.json({ version: FUNKTION_VERSION, ...r });

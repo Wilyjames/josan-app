@@ -58,6 +58,8 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
 - `src/modules/fuhrpark/fuhrparkRein.js` : norm de `fuhrpark/repository.js` ;
 - `src/modules/kraftstoff/schaetzNahe.js` : `nahe` de `schaetzQuellen.js`.
 
+**Les interrupteurs de la règle** : la règle lit des interrupteurs PENDANT le calcul (`schalterKarte.js` : vertrag, `lohn:ohne_pause_schicht`, einsatzsteuerung…). L'edge pose `schalterLeserSetzen(() => carte)`, avec la carte lue à CETTE exécution. Sans cela, tout serait AUS côté serveur : par exemple 660 min au lieu de 720 pour un poste « ohne Pause » quand `lohn:ohne_pause_schicht` est allumé, ce qui est le cas en prod. Banc : `ks-schaetz-waechter-tor-pglite` ⑥.
+
 **Différences DÉCLARÉES avec l'écran** :
 1. `read_from.planung = tables` (et planung absente, qui vaut « tables » par TEAM_STANDARD) **n'est pas branché**. Il faudrait la porte `plan_wochen_lesen` et `tabellenAbgleichen`, qui écrit. La source « weeks » lève, donc **rien n'est écrit**. kv et dual sont branchés (le KV reste la vérité).
 2. Sans compte (clé service), la porte `kv_tabellen_lesen` refuse la clé (`verweigert`, mesuré sur PGlite). L'edge lit alors app_state, qui reste l'écrivain.

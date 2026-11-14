@@ -129,6 +129,21 @@ describe("T40 e5 · la porte du gardien serveur", () => {
     expect(lotEcran(20).lot.length).toBe(0);
   });
 
+  it("⑥ la règle lit, PENDANT le calcul, les interrupteurs de la carte lue (lecteur posé), pas un AUS par défaut", async () => {
+    const vu = [];
+    const lauf = async () => { vu.push(schalterAn("lohn:ohne_pause_schicht"), schalterAn("vertrag:x")); return { bereit: false, fehlt: ["test"] }; };
+    for (const wert of ["an", "aus"]) {
+      await setzen({ [SCHALTER]: "an", "lohn:ohne_pause_schicht": wert, "vertrag:x": "an" });
+      schalterLeserSetzen(null);
+      await waechterLauf({ karteLesen, quellenBauen: () => ({}), lauf, fuehren, heuteIsoTag: HEUTE, leserSetzen: schalterLeserSetzen });
+    }
+    expect(vu).toEqual([true, true, false, true]);
+    vu.length = 0; schalterLeserSetzen(null);
+    await waechterLauf({ karteLesen, quellenBauen: () => ({}), lauf, fuehren, heuteIsoTag: HEUTE });
+    expect(vu, "sans lecteur posé : tout AUS — c'est le trou que leserSetzen ferme").toEqual([false, false]);
+    schalterLeserSetzen(null);
+  });
+
   it("le jour de Berlin (la semaine de l'écran)", () => {
     expect(berlinTag(new Date("2026-10-07T22:30:00Z"))).toBe("2026-10-08");
     expect(berlinTag(new Date("2026-10-07T21:30:00Z"))).toBe("2026-10-07");
