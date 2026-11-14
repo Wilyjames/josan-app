@@ -1,0 +1,15 @@
+src/data/repositories/stammdatenTabellen.js → src/supabase.js
+src/lib/arbzgSchreiben.js → src/lib/verlauf.js
+src/lib/arbzgSchreiben.js → src/supabase.js
+src/lib/lohnsaetze.js → src/data/backendFlag.js
+src/lib/lohnsaetze.js → src/lib/schreibZeile.js
+src/lib/lohnsaetze.js → src/lib/storage.js
+src/lib/lohnsaetze.js → src/lib/verlauf.js
+src/lib/umzugU3Zeilen.js → src/lib/schreibZeile.js
+src/lib/umzugU3Zeilen.js → src/lib/storage.js
+src/lib/umzugU3Zeilen.js → src/supabase.js
+src/lib/vertrag.js → src/data/backendFlag.js
+src/modules/lohn/mindestGrund.js → src/lib/storage.js
+src/modules/lohn/urlaubsentgelt.js → src/data/backendFlag.js
+src/modules/verwaltung/medizinUrteil.js → src/supabase.js
+src/modules/zeitbefund/adapter.js → src/data/backendFlag.js
