@@ -370,3 +370,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - PASSATION FINIE : REPRIS nav37 (M6 3p98, ACCUSÉ FINAL gjlq, 5 têtes = FINAL) → ancienne nav37 ARCHIVÉE 19:27Z. 13 anciennes archivées ; ASM-40 gardée pour son historique (propriétaire « Garde »), en attente de VERLAUF ÉCRIT.
 - HOTFIX PARTIE 4 EN PROD 19:28:34Z (fd7fe7b181, index-BQm51HOR.js), err24 0 ; verrou rendu. Hotfix Dispo fini.
 - notiz_eng PROD faite par M6 à 19:25:40Z, err24 0 ; contrôle +15 vers 19:41Z. Suite : n°7 staging → preuve propriétaire → n°7 prod → n°8.
+
+## 19:34Z · M4 modérateur
+- M5 : P50/P52 rendus (scripts en lecture seule, après quatre yeux) ; clés fahrgemeinschaft:* et ma:meine_meldungen absentes en staging et en prod (vérifié) ; K09.8b clos (l'ordre du 10.11 prime).
+- M3 : rien de neuf ; ma-a/ma-b attendent les shas.
+- err24 0.
