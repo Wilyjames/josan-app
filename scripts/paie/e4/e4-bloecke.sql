@@ -58,13 +58,13 @@ select (select count(*) from ma) as personnes_stammdaten, (select count(*) from 
        (select count(*) from monate) as mois_personne_12m, (select count(*) from kv_fz) as funktionszusaetze_kv,
        (select count(*) from kv_zr) as zuschlag_regeln_kv;
 
--- ===== E4-01 · COMPTE · E4-01 : actif sans Grundlohn (ni dans l'app ni dans la table) → l'app paie 0
+-- ===== E4-01 · COMPTE · E4-01 : actif sans Grundlohn (ni daté, ni dans l'app, ni dans la table) → l'app paie 0
 with
 kv as (
   select a.key,
          case when a.value is not null and left(ltrim(a.value), 1) in ('{', '[') then a.value::jsonb end as j
   from public.app_state a
-  where a.key in ('app:stammdaten', 'state:lohnsaetze')
+  where a.key in ('app:stammdaten', 'state:lohnsaetze', 'state:lohnkonditionen')
 ),
 sd as (  -- la lecture de l'app : le blob, puis la clé de paie par-dessus (lohnsaetze.js, garde-fou ③)
   select coalesce((select j from kv where key = 'app:stammdaten'), '{}'::jsonb)
@@ -94,11 +94,21 @@ tab_std as (
   from public.lohn_stundensaetze s
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
+),
+kond as (  -- …2kzh : la version datée EN VIGUEUR (« Konditionen mit Gültig-ab », state:lohnkonditionen) passe avant
+           -- le taux non daté, comme loehneAm : vivante (non reprise), art grundlohn, gültig ab atteint, la plus récente.
+  select distinct on (x.e->>'mitarbeiterId') x.e->>'mitarbeiterId' as ref, replace(btrim(x.e->>'wert'), ',', '.')::numeric as wert
+  from kv, jsonb_array_elements(case when jsonb_typeof(kv.j) = 'array' then kv.j else '[]'::jsonb end) with ordinality as x(e, n)
+  where kv.key = 'state:lohnkonditionen' and x.e->>'art' = 'grundlohn' and nullif(x.e->>'mitarbeiterId', '') is not null
+    and coalesce(x.e->>'zurueckgenommen', '') in ('', 'false', '0')
+    and (x.e->>'wert') ~ '^\s*[0-9]+([.,][0-9]+)?\s*$'
+    and (x.e->>'gueltigAb') ~ '^\d{4}-\d{2}-\d{2}' and left(x.e->>'gueltigAb', 10) <= to_char(current_date, 'YYYY-MM-DD')
+  order by x.e->>'mitarbeiterId', left(x.e->>'gueltigAb', 10) desc, x.n
 )
 select code, parametre, count(distinct ref) as personnes_ou_cles, count(*) as lignes from (
 select 'E4-01' as code, 'Grundlohn absent' as parametre, m.ref, m.name, null::text as monat, 'ni KV ni table' as detail
-  from aktiv m left join kv_std k using (ref) left join tab_std t using (ref)
-  where coalesce(k.std, 0) <= 0 and t.satz is null
+  from aktiv m left join kv_std k using (ref) left join tab_std t using (ref) left join kond kd using (ref)
+  where coalesce(case when kd.ref is not null then kd.wert else k.std end, 0) <= 0 and t.satz is null
 ) e(code, parametre, ref, name, monat, detail) group by code, parametre;
 
 -- ===== E4-01 · DÉTAIL (PRIVÉ)
@@ -107,7 +117,7 @@ kv as (
   select a.key,
          case when a.value is not null and left(ltrim(a.value), 1) in ('{', '[') then a.value::jsonb end as j
   from public.app_state a
-  where a.key in ('app:stammdaten', 'state:lohnsaetze')
+  where a.key in ('app:stammdaten', 'state:lohnsaetze', 'state:lohnkonditionen')
 ),
 sd as (  -- la lecture de l'app : le blob, puis la clé de paie par-dessus (lohnsaetze.js, garde-fou ③)
   select coalesce((select j from kv where key = 'app:stammdaten'), '{}'::jsonb)
@@ -137,11 +147,21 @@ tab_std as (
   from public.lohn_stundensaetze s
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
+),
+kond as (  -- …2kzh : la version datée EN VIGUEUR (« Konditionen mit Gültig-ab », state:lohnkonditionen) passe avant
+           -- le taux non daté, comme loehneAm : vivante (non reprise), art grundlohn, gültig ab atteint, la plus récente.
+  select distinct on (x.e->>'mitarbeiterId') x.e->>'mitarbeiterId' as ref, replace(btrim(x.e->>'wert'), ',', '.')::numeric as wert
+  from kv, jsonb_array_elements(case when jsonb_typeof(kv.j) = 'array' then kv.j else '[]'::jsonb end) with ordinality as x(e, n)
+  where kv.key = 'state:lohnkonditionen' and x.e->>'art' = 'grundlohn' and nullif(x.e->>'mitarbeiterId', '') is not null
+    and coalesce(x.e->>'zurueckgenommen', '') in ('', 'false', '0')
+    and (x.e->>'wert') ~ '^\s*[0-9]+([.,][0-9]+)?\s*$'
+    and (x.e->>'gueltigAb') ~ '^\d{4}-\d{2}-\d{2}' and left(x.e->>'gueltigAb', 10) <= to_char(current_date, 'YYYY-MM-DD')
+  order by x.e->>'mitarbeiterId', left(x.e->>'gueltigAb', 10) desc, x.n
 )
 select * from (
 select 'E4-01' as code, 'Grundlohn absent' as parametre, m.ref, m.name, null::text as monat, 'ni KV ni table' as detail
-  from aktiv m left join kv_std k using (ref) left join tab_std t using (ref)
-  where coalesce(k.std, 0) <= 0 and t.satz is null
+  from aktiv m left join kv_std k using (ref) left join tab_std t using (ref) left join kond kd using (ref)
+  where coalesce(case when kd.ref is not null then kd.wert else k.std end, 0) <= 0 and t.satz is null
 ) e(code, parametre, ref, name, monat, detail) order by ref, monat;
 
 -- ===== E4-02 · COMPTE · E4-02 : Grundlohn de l'app ≠ Grundlohn de la table miroir (dernier gültig ab ≤ aujourd'hui)

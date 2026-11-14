@@ -164,8 +164,10 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
       { id: "d", mitarbeiterId: "m3", art: "fest", schluessel: "Helfer", wert: 13, gueltigAb: "2026-01-01" },
     ]);
     expect(refs(nichtInKraft)).toEqual(["m3"]); // future, reprise, autre art : rien ne paie m3 aujourd'hui
-    const null_ = await e401([{ id: "e", mitarbeiterId: "m1", art: "grundlohn", wert: 0, gueltigAb: "2026-02-01" }]);
-    expect(refs(null_)).toEqual(["m1", "m3"]);  // la version en vigueur dit 0 : elle passe avant le 15,50 non daté
+    const null_ = await e401([{ id: "e", mitarbeiterId: "m3", art: "grundlohn", wert: 13, gueltigAb: "2026-01-01" }, { id: "f", mitarbeiterId: "m3", art: "grundlohn", wert: 0, gueltigAb: "2026-02-01" }]);
+    expect(refs(null_)).toEqual(["m3"]);        // la plus récente en vigueur dit 0 : elle passe avant la plus ancienne
+    const plusRecente = await e401([{ id: "g", mitarbeiterId: "m3", art: "grundlohn", wert: 0, gueltigAb: "2026-01-01" }, { id: "h", mitarbeiterId: "m3", art: "grundlohn", wert: 13, gueltigAb: "2026-02-01" }]);
+    expect(refs(plusRecente)).toEqual([]);
     expect(await zaehlen()).toEqual(vorher);    // rollback : le monde du banc est intact
   });
   it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
