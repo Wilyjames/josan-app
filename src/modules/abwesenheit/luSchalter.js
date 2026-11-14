@@ -10,6 +10,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const LU_SCHALTER = Object.freeze({
   RESTURLAUB_SPALTE: "abwesenheit:resturlaub_spalte",   // P1 P40 · QCM ABW.1 colonne Resturlaub + ABW.3 Krank en jours calendaires
+  KONTOJAHR_ANZEIGE: "urlaub:kontojahr_anzeige",        // P1 P38 · 18-K1 champ « Kontojahr » + date de déchéance ; 18-M5 « laut Register : n » à côté de « Genommen »
 });
 
 const forciert = new Map();
