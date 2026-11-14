@@ -4,9 +4,9 @@ Console : 0 ligne ; requêtes hors localhost : 0 ; aucun débordement horizontal
 **Limite** : « lm-lohn-nachweis » n'a PAS atteint l'onglet Nachweis (clic « text=Nachweis » absent : l'onglet n'est pas dans la rangée Lohn & Gehalt) → ces 4 captures montrent l'écran Lohnabrechnungen, pas le Nachweis. Non couverts : Nachweis (P09 NachweisTab, BueroKalender, SammelFreigabe), paquet Nachweis du Datencenter avec période (P14 b4), refus de chevauchement Büro P08 (migration 432990 + interrupteur lohn_buero_ueberlappung_server + graine). Il me faut le chemin d'entrée de ces écrans (ou une graine) pour les capturer.
 Défauts vus : 0 sur les écrans atteints.
 
-NB 12:40Z : les PNG de ce dossier ont été retirés (ils montraient des noms fictifs de la graine : colonne « Von » du Datencenter, sélecteur Lohn). Gardés en local ; mesures.json reste.
+NB 12:38Z : les PNG de ce dossier ont été retirés (ils montraient des noms fictifs de la graine : colonne « Von » du Datencenter, sélecteur Lohn). Gardés en local ; mesures.json reste.
 
-## 12:50Z — P09 Nachweis et Büro atteints (chemin de CTRL : LohnBereich)
+## 12:48Z — P09 Nachweis et Büro atteints (chemin de CTRL : LohnBereich)
 Profil lohn de la graine, vue « Lohn & Gehalt » › onglet « Lohn (automatisch) » (sinon c'est l'écran Lohnabrechnungen) › barre `.lohn-bar .seg2` : « Nachweis » (3e bouton) et « Büro » (4e). Candidat 40 v2 @5ac1e98bc5, 390/1440 × clair/sombre = 8 captures locales, 0 sortie, console 0, pas de débordement horizontal de la page (scrollWidth = largeur).
 - Nachweis 390 : Stundenzettel – Zusammenstellung, boutons, sélecteurs Mitarbeiter/Monat, champ AZK : lisibles, rien de coupé hors rangées d'onglets.
 - Büro 1440 sombre : carte Rechnungsausgang, tableau Büro-Personal complet, lisible.
