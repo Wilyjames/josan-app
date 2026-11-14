@@ -1,0 +1,101 @@
+# KS-12 (train 41, C5) — LIGNES À REMPLACER dans src/lib/geld.js + 1 FICHIER NEUF src/lib/fuelwkTreffpunkt.js — M2.chef-serveur-2
+# geld.js n'est JAMAIS dans ma branche : M5 demande à M4 qui l'écrit (…syol). src/lib est hors C5 : le fichier neuf va au même porteur.
+# base : candidat du gel 39 @f09c18d6d6 ; 4 lignes REMPLACÉES, aucune insertion ; geld.js reste à 767 lignes.
+# source : a/l-audit-mix-1111 @d2c7aba6e7, commit d34c314986 (F-01/F-02 calcFuelWeek), qui INSÉRAIT 55 lignes en fin de geld.js :
+#   déplacées dans le fichier neuf ; l'interrupteur se lit dans lib/schalterKarte.js (pur), pas dans data/backendFlag.js
+#   (geld.js est atteint par le graphe pur de la paie, t40-regel-graph-rein).
+# interrupteur : read_from["flotte:fuelwk_treffpunkt"] = "an" (schalterAn), STANDARD AUS — AUS = les euros de la semaine d'aujourd'hui.
+# banc + fiche sur m5/t41-c5-1114 : src/modules/kraftstoff/__tests__/ks12-fuelwk-schalter.test.js (rouge tant que ces lignes ne sont pas posées),
+#   docs/schalter/flotte-fuelwk-treffpunkt.md.
+# vérifié à blanc (13:5xZ) : ces 4 lignes + le fichier neuf posés → 142 bancs (tout ce qui lit geld.js/calcFuelWeek/fuelwk, t40 dont le graphe pur, le banc KS-12 7/7) : 1701 tests verts, tentatives 0.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+
+src/lib/geld.js | 11
+--- ANCIENNE (exacte)
+import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js";
++++ NOUVELLE
+import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js"; import { fuelVerbrauch, fuelZielMitTreffpunkt, FLOTTE_FUELWK_SCHALTER } from "./fuelwkTreffpunkt.js"; import { schalterAn as fuelwkSchalterAn } from "./schalterKarte.js";   // KS-12 · F-01/F-02 (AUS flotte:fuelwk_treffpunkt) ; lecteur pur T40 B, pas backendFlag
+
+src/lib/geld.js | 626
+--- ANCIENNE (exacte)
+export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
++++ NOUVELLE
+export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast,schalterEin=fuelwkSchalterAn(FLOTTE_FUELWK_SCHALTER)){
+
+src/lib/geld.js | 645
+--- ANCIENNE (exacte)
+    const zl=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
++++ NOUVELLE
+    const basis=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle),zl=schalterEin?await fuelZielMitTreffpunkt(week,e,basis):basis;   // KS-12 · F-01 (AUS = la base, comme aujourd'hui ; EIN = le Treffpunkt du jour, comme l'écran FuelSec)
+
+src/lib/geld.js | 651
+--- ANCIENNE (exacte)
+  const l=km2*sd.verbrauch/100;
++++ NOUVELLE
+  const l=km2*fuelVerbrauch(sd,schalterEin)/100;   // KS-12 · F-02 (AUS = tel quel ; EIN = le défaut 8 l/100 de l'écran quand le champ est vide)
+
+# ============ FICHIER NEUF : src/lib/fuelwkTreffpunkt.js (contenu complet entre les deux marques) ============
+<<<<<< DÉBUT src/lib/fuelwkTreffpunkt.js
+// ============================================================
+//  KS-12 (C5, train 41) — fichier NEUF, pour que geld.js ne prenne que 4 lignes REMPLACÉES (lignes travail/M4/lignes/T41/KS-12.txt).
+//  Source : a/l-audit-mix-1111 @d2c7aba6e7, commit d34c314986 (F-01/F-02), bloc de fin de geld.js repris tel quel.
+//  L'interrupteur se lit dans lib/schalterKarte.js (lecteur pur, T40 voie B), pas dans data/backendFlag.js : geld.js est
+//  atteint par le graphe pur de la paie (t40-regel-graph-rein).
+// ============================================================
+import { clean } from "./format.js";
+import { baustellenOrt } from "./baustellenOrt.js";
+
+// ============================================================
+//  AUDIT-1111 FLOTTE · F-01 et F-02 — `calcFuelWeek` ÉCRIT DES EUROS, ET ILS
+//  NE DISAIENT PAS LA MÊME CHOSE QUE L'ÉCRAN.
+//
+//  F-01 · l'ordre HOTFIX-FLOTTE (11.11, propriétaire §3) dit « partout, l'adresse
+//  du chantier est celle du Treffpunkt » (`lib/baustellenOrt.js`). L'écran
+//  FuelSec le suit (App.jsx `zielVon`) ; ce calcul-ci, qui écrit les euros de
+//  la semaine dans `state:fuelwk` — ceux que lisent la Statistik et le Cockpit
+//  — prenait encore l'adresse de base du bloc. Les deux chiffres divergeaient.
+//
+//  F-02 · le Verbrauch vidé dans les paramètres (App.jsx écrit "") donnait
+//  0 l et 0 € ici, pendant que l'écran affichait avec son défaut de 8 l/100.
+//
+//  POURQUOI UN INTERRUPTEUR, ET LIVRÉ ÉTEINT. Les deux corrections changent un
+//  MONTANT DÉJÀ VISIBLE : les euros carburant d'une semaine déjà calculée
+//  bougent au prochain calcul. Un montant ne change pas sans que quelqu'un
+//  l'ait décidé. L'interrupteur est donc livré AUS — la prod garde exactement
+//  son comportement d'aujourd'hui — et sa fiche est dans `docs/schalter`.
+//
+//  ÉCRIT EN FIN DE MODULE à dessein : M2 travaille au même moment sur la marge
+//  de ce fichier (`FIN_DEF`, en tête), et rien ne doit décaler ses lignes.
+// ============================================================
+export const FLOTTE_FUELWK_SCHALTER = "flotte:fuelwk_treffpunkt";
+
+/** F-02 · le Verbrauch que PREND L'ÉCRAN. `normSd` pose 8 avec `??`, qui ne
+ *  rattrape pas la chaîne vide ; l'écran, lui, lit `verbrauch||8`. On lit donc
+ *  comme l'écran. (Conséquence nommée : un 0 saisi vaut 8, exactement comme à
+ *  l'écran — aucun véhicule ne consomme 0 l/100, et les deux chiffres doivent
+ *  d'abord se rejoindre.) */
+export function fuelVerbrauch(sd, schalterEin) {
+  const v = sd && sd.verbrauch;
+  if (!schalterEin) return v;
+  return (+v) || 8;
+}
+
+/** F-01 · la destination d'un Einsatz, Treffpunkt d'abord, comme `zielVon` de
+ *  l'écran FuelSec. Le repli est la `basis` déjà calculée — jamais le NOM du
+ *  chantier (R08) — et toute panne de résolution retombe dessus en silence,
+ *  comme à l'écran : un calcul d'euros ne s'arrête pas sur un Treffpunkt
+ *  illisible, il garde l'adresse de base.
+ *  Les deux chemins de résolution (`kurzLinkPunkt`, `adresseAusPunkt`) ne sont
+ *  pas injectés ici : un Treffpunkt écrit en clair se lit sans eux, un lien
+ *  court ne se suit pas depuis ce calcul et retombe sur la base. */
+export async function fuelZielMitTreffpunkt(week, e, basis) {
+  try {
+    const b = week && week.blocks && week.blocks[e.block];
+    const o = await baustellenOrt({ days: b && b.days, addr: basis }, e.tag, {});
+    if (o && o.quelle === "treffpunkt" && clean(o.adresse)) return clean(o.adresse);
+  } catch { /* repli : l'adresse de base */ }
+  return basis;
+}
+
+>>>>>> FIN src/lib/fuelwkTreffpunkt.js
