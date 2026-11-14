@@ -1,0 +1,246 @@
+{
+ "1-ein-1440-false": [
+  {
+   "titel": [
+    "Leistungsnachweise"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 897,
+     "ySeite": 897
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "27,37,55",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "27,37,55",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "27,37,55",
+    "hoehe": {
+     "seite": 1791,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Lohn-Monat"
+   ],
+   "sondeVier": {
+    "ort": null,
+    "animVor": null,
+    "fondVor": null
+   }
+  },
+  {
+   "titel": [
+    "Rentabilität je Baustelle"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 177,
+     "ySeite": 177
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "255,255,255",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "251,249,245",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "255,255,255",
+    "hoehe": {
+     "seite": 2456,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Dokumente & Befähigungen"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 177,
+     "ySeite": 177
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "255,255,255",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "253,252,250",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "255,255,255",
+    "hoehe": {
+     "seite": 3628,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Dokumentation"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 155,
+     "ySeite": 155
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "253,253,253",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "253,253,253",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "253,253,253",
+    "hoehe": {
+     "seite": 1104,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Fahrzeugliste"
+   ],
+   "sondeVier": {
+    "ort": null,
+    "animVor": null,
+    "fondVor": null
+   }
+  }
+ ],
+ "1-ein-1440-true": [
+  {
+   "titel": [
+    "Leistungsnachweise"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 897,
+     "ySeite": 897
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "27,37,55",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "27,37,55",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "27,37,55",
+    "hoehe": {
+     "seite": 1791,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Lohn-Monat"
+   ],
+   "sondeVier": {
+    "ort": null,
+    "animVor": null,
+    "fondVor": null
+   }
+  },
+  {
+   "titel": [
+    "Rentabilität je Baustelle"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 177,
+     "ySeite": 177
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "255,255,255",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "45,50,58",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "255,255,255",
+    "hoehe": {
+     "seite": 2456,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Dokumente & Befähigungen"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 177,
+     "ySeite": 177
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "255,255,255",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "72,76,83",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "255,255,255",
+    "hoehe": {
+     "seite": 3628,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Dokumentation"
+   ],
+   "sondeVier": {
+    "ort": {
+     "x": 320,
+     "yFenster": 155,
+     "ySeite": 155
+    },
+    "animVor": [],
+    "fondVor": "rgb(27, 37, 55)",
+    "pxFenster": "253,253,253",
+    "animNachFenster": [],
+    "fondNachFenster": "rgb(27, 37, 55)",
+    "pxSeite": "253,253,253",
+    "animNachSeite": [],
+    "fondNachSeite": "rgb(27, 37, 55)",
+    "pxSeiteStarr": "253,253,253",
+    "hoehe": {
+     "seite": 1104,
+     "fenster": 1000
+    }
+   }
+  },
+  {
+   "titel": [
+    "Fahrzeugliste"
+   ],
+   "sondeVier": {
+    "ort": null,
+    "animVor": null,
+    "fondVor": null
+   }
+  }
+ ]
+}
