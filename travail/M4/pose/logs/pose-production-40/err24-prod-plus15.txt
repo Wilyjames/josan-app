@@ -1,0 +1,3 @@
+production 0.3 h : 2 lignes d'erreur (plafond 1000)
+   1 | permission denied for table app_config
+   1 | permission denied for function dokumente_ketten_der_ids
