@@ -12,3 +12,12 @@ DÉCISIONS M4 : P18 (M3.plan-b) : le fichier NEUF verlauf/ablehnungProtokoll.js 
 - a2-droits → recevoir de M3.plan-b la ligne src/lib de P18 → PROCHAINE ÉTAPE : la poser après le gel 39.
 - RAPPELS → P34 push-dispatch reste chez toi (L6) → PROCHAINE ÉTAPE : après le gel 39.
 - DATENCENTER, VERLAUF, PERF, DIAG → finir leurs quarts → PROCHAINE ÉTAPE : rendre nombres et rouges à CTRL avant 11:20Z.
+
+## 10:57Z — ORGANISATION PARALLÈLE (ordre du propriétaire)
+Lire travail/M4/plan/ORGANISATION-PARALLELE.md. Départ MAINTENANT sur e0744362ca ; « pas de code avant le gel » levé.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- Les 11 fenêtres à couloir → branches en escalier m4/t40-<couloir>-1114 → t41 → t42, RENDU par item ; lignes des fichiers à jeton déposées dans travail/M4/lignes/T4x/<item>.txt (fini la file des jetons) → PROCHAINE ÉTAPE : démarrer l'item 40 tout de suite.
+- A.mig → préparer l'ordre SQL 40 + 41 + 42 ensemble ; dry-run cumulé 39 → 40 → 41 → 42 ; + cron horaire app_state_datei_waisen_berechnen (40) ; + manifeste m02 (6 écarts) → PROCHAINE ÉTAPE : ORDRE-SQL-40-41-42.md.
+- nav37 → captures en continu sur les candidats, dès qu'un item à écran est fusionné.
+- ASM-40 / ASM-41-42 (nouvelles) → accusé, puis fusion au fil de l'eau. Les RENDUS des fenêtres vont à elles par CTRL.
+- Fenêtres de bancs (quarts 1, 2, 3A, 3B) → finir les quarts du gel 39 d'abord, puis leurs items.
