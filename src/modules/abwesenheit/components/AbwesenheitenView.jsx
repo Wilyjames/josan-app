@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js";   // QCM ABW.1
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -38,7 +38,7 @@ function StatusPille({ status }) {
   return <span className={"abw-pille " + status}>{tt(status)}</span>;
 }
 
-function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null }) {   // QCM ABW.1 : `rest` (Map nom → solde) seulement pour qui lit les comptes
+function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
   const sichtbar = nurAktuelle ? zeilen.filter((z) => z.status !== "vorbei") : zeilen;
   return (
     <section className="sec">
@@ -55,18 +55,15 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
           <table className="tbl tbl-karten">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
               {mitQuelle ? <th className="abw-md">{tt("Quelle")}</th> : <th className="r">{tt("Tage")}</th>}
-              {rest && <th className="r" data-anker="abw-resturlaub-kopf">{tt("Resturlaub")}</th>}<th className="c">{tt("Status")}</th></tr></thead>
+              <th className="c">{tt("Status")}</th></tr></thead>
             <tbody>{sichtbar.map((z, i) => (
               <tr key={z.antragId || z.name + z.von + i} data-such-key={fam ? abwSchluessel(fam, z) : undefined}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
-                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && (z.tageArt === "kalender"
-                  /* QCM ABW.3 : la maladie se compte en jours calendaires ; audit2 A1 (R3.2) cite la seconde branche mot pour mot, on la laisse telle quelle */
-                  ? <span className="abw-quelle"> · {String(z.tage)} {tt(z.tageArt === "kalender" ? "Kalendertage" : "Tage")}</span>
-                  : <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>)}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
                   : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>}
-                {rest && <td className="r tnum" data-lbl={tt("Resturlaub")}>{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}</td>}<td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
+                <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
               </tr>))}</tbody>
           </table>
         </div>}
@@ -506,16 +503,6 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     [liste, filterName, filterMonat]);
   const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);   /* SUCHE-MODULE L5 : la recherche lit la liste ENTIÈRE ; arrivée, elle lève les filtres pour que la ligne existe. */ const suchQuellen = useMemo(() => abwesenheitSuchQuellen({ liste, oeffnen: (k) => zuSchirm("abwesenheiten", k, { aktuelleView: "abwesenheiten" }) }), [liste]); const suchKopf = <SucheKopf modulId="abwesenheiten" quellen={suchQuellen} views={["abwesenheiten"]} view="abwesenheiten" beimZiel={() => { setNurAktuelle(false); setFilterName(""); setFilterMonat(""); }} label={tt("Abwesenheiten durchsuchen")} platzhalter={tt("Mitarbeiter, Datum oder Quelle suchen")} kurz={tt("Abwesenheiten durchsuchen")} />;
   const nurAkt = nurAktuelle && !filterMonat;
-  // QCM ABW.1 : la colonne « Resturlaub » — seulement pour qui lit déjà les
-  // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
-  const darfRest = darfResturlaubLesen(drole);
-  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
-  const bueroQ = useQuery({ queryKey: ["abwesenheit", "buero-fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest });
-  const rest = useMemo(() => (darfRest && vwQ.data ? resturlaubJeName({
-    mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
-    urlaubKonto: vwQ.data.urlaubKonto || {}, antraege: antraege || [],
-    buero: Array.isArray(bueroQ.data) ? bueroQ.data : [], schulungen: vwQ.data.schulungen || [],
-    sd: (data && data.stammdaten) || null }) : null), [darfRest, vwQ.data, bueroQ.data, antraege, data]);
   const exportieren = () => {
     const name = `Abwesenheiten_${filterMonat || "alle"}.csv`;
     downloadText(name, csvMitBom(name, abwesenheitenCsv(gefiltert)), "text/csv;charset=utf-8");
@@ -565,7 +552,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
-      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} rest={rest} />
+      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
       {liste.abwesend.length > 0 && (
