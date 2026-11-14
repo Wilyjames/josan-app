@@ -1500,15 +1500,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "lohn:urlaub_kuerzung_entscheidung",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
-   "migration": "20261113433790_gf05_urlaubkuerzung_recht_gf.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "ma:homonym_kein_namensrueckfall",
    "prod": null,
    "staging": null,
@@ -1560,15 +1551,6 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/statistik-lohnkosten-server.md",
    "migration": "20261113433299_t41_st12_lohnkosten_je_baustelle.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "verlauf:austritt_satz_maske",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": null,
-   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql"
   },
   {
    "quelle": "read_from",
