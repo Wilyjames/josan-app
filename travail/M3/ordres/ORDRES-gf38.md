@@ -424,6 +424,19 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | l3-audit-9:06d92da63e | Audit LAUF 3, lot 9 : les helpers partagés des recettes | DÉJÀ : scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs:147 @86cba9abef (même ligne, portée par un autre commit) |
 | t10-gs-audit:90b2935986 | GS④ · AUDIT : 3 défauts d'app (la personne au Verlauf), le feld sous son droit, 5 faux positifs rendus au générateur | DÉJÀ : src/modules/fuhrpark/repository.js:1164 @86cba9abef (même ligne, portée par un autre commit) |
 <!-- RAPPORTS -->
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:25 | P18 (P0) : feuille CSS de plus d'1 Mo, surtout des commentaires, dans le bundle d'entrée | PAS EN PROD : src/styles.js fait encore 1 494 691 octets et 1 878 lignes de commentaire @86cba9abef ; jamais écrit |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:26 | P20 (P0) : registerNachfuehrung importé tout de suite au démarrage | DÉJÀ : src/main.jsx:175 l'importe en différé (import()) @86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:27 | P17 (P0) : le boot attend une chaîne de barrières | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:33 | P04 (P1) : clé temps réel inconnue → invalidation globale | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:34 | P14 (P1) : notifications lues par pages de 1000 | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:35 | P10 (P1) : posteingang du chat lu en série | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:36 | P11 (P1) : badge non lu lu fil par fil | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:37 | P15 (P1) : journal lu et réécrit à chaque entrée | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:38 | P09 (P1) : saveFile relit le binaire, index et Data-URL dans le KV | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:39 | P06 (P2) : Outbox en JSON global dans localStorage | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:41 | P08 (P2) : dateiNamenFuer lit des blobs entiers pour un nom | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:46 | S02 (P1) : une lecture déclenche une écriture | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
+| ext/audit-status-355:docs/AUTOPILOT/AUDIT-STATUS-355.md:47 | S03 (P1) : délais sans AbortSignal, RPC Planung non bornée | À VÉRIFIER : partiel au 26.10 (prod 3.5.4) ; le reste n'est pas mesuré sur 86cba9abef |
 | docs/business-audit-20261104:docs/BUSINESS-AUDIT-20261104/ECARTS.md:41 | AUD-D01-G1-001 (S1) : Un Mitarbeiter sans droit lit par REST ≈ 48 Mo d'état métier d'autrui : tous les file: (PDF Lohnbuchhaltung/Bestätigungen/Durchführung du mo | DÉJÀ : statut CORRIGÉ au rapport = commit dans audit/integration-20261104, ancêtre de la prod (ca85b48a40) ; aucun commit ne cite le code (ligne à pointer) |
 | docs/business-audit-20261104:docs/BUSINESS-AUDIT-20261104/ECARTS.md:42 | AUD-D01-G1-002 (S2) : 28 migrations d'origin/zug5 absentes de staging (20261103170000 … 20261103180395), dont la fermeture RLS S1, le masquage des PIN, l'Aufbewah | DÉJÀ : statut CORRIGÉ au rapport = commit dans audit/integration-20261104, ancêtre de la prod (ca85b48a40) ; aucun commit ne cite le code (ligne à pointer) |
 | docs/business-audit-20261104:docs/BUSINESS-AUDIT-20261104/ECARTS.md:43 | AUD-D01-G1-009 (S2) : Les actions de comptes (setRole, setDroles, setActive, resetPassword, delete, invite) ne laissent aucune trace côté serveur ; la seule trace | DÉJÀ : commit e88b4ba7d8 « AUD-D01-G1-009 » dans la prod 86cba9abef (ligne à pointer) |
@@ -861,6 +874,10 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- coord/audit-einsatzsteuerung (rapport) : 5 défauts, 2 en prod, 3 pas en prod (T1 et R3 RETIRÉS de la prod au train 25) -->
 <!-- coord/audit-fonctions (rapport) : 1 perte non voulue (n°2 et n°3 confirmées par décision), 1 en prod (bouton à pointer) -->
 <!-- docs/business-audit-20261104 (ECARTS.md, 242 constats) : 217 en prod (131 par commit qui cite le code, le reste par statut CORRIGÉ + intégration ancêtre), 24 pas en prod (dont 6 décisions/propositions), 1 à vérifier -->
+<!-- ext/audit-status-355 (rapport au 26.10, 36 points : 23 « erledigt », 13 « teilweise ») : sur les 13 partiels, 1 en prod (P20), 1 pas en prod (P18), 11 à vérifier (perf, non mesurés sur 86cba9abef) -->
+<!-- ext/audit-abgleich : 39 constats d'un audit externe (BEFUNDE-39.txt), comparés dans ext/audit-status-355 ; pas de ligne en double -->
+<!-- audit/rechte-matrix : 0 défaut ; une PROPOSITION de matrice des droits par profil (docs/RECHTE-MATRIX-VORSCHLAG.md), non posée -->
+<!-- audit/train21 : 0 défaut ; commits d'artefacts de la chaîne LAUF 4 seulement -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
