@@ -74,7 +74,7 @@ Porteur = celui du SUIVI (colonne fenêtre), sinon celui du registre.
 | 197 | P4 VW-18 Urlaub au changement d'année | PRÉSENT @src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:44 (et VerwaltungBereich.jsx:26) — 117/287 lignes de fix/k1-urlaub-jahreswechsel (cand41-v2 @a8a77b8ead) |
 
 ## Bilan (66 lignes) — 17:20Z
-- PRÉSENT : 45 (dont 3 « en partie » : l.108 P78, l.132 SM-04, l.189 UK-10 à confirmer par leur couloir).
-- **ABSENT : 19** — l.101 P71, l.104 P74, l.105 P75, l.129 GF-20, l.130 GF-21, l.135 SM-15, l.143 PN-08, l.149 ST-04, l.163 MT-06, l.167 KS-04, l.172 KS-12, l.184 UK-05, l.186 UK-07, l.192 VW-02, l.194 VW-04, l.195 VW-05 ; + porteurs déjà actifs : KS-04, KS-12 (M5), UK-05 (ba-18, M5).
+- PRÉSENT : 49 (dont 3 « en partie » : l.108 P78, l.132 SM-04, l.189 UK-10 à confirmer par leur couloir).
+- **ABSENT : 16** — l.101 P71, l.104 P74, l.105 P75, l.129 GF-20, l.130 GF-21, l.135 SM-15, l.143 PN-08, l.149 ST-04, l.163 MT-06, l.167 KS-04, l.172 KS-12, l.184 UK-05, l.186 UK-07, l.192 VW-02, l.194 VW-04, l.195 VW-05. Porteurs déjà actifs parmi eux : KS-04, KS-12 (M5), UK-05 (ba-18, M5).
 - NON PROUVÉ : 1 — l.193 VW-03.
 - Remarque : 2 lignes du candidat diffèrent de leur source seulement par un commentaire où un PRÉNOM a été remplacé (ma-app.js:1456, roles.js:930) : correct (règle des noms).
