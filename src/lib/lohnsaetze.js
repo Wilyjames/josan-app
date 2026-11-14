@@ -72,7 +72,7 @@ import { ansichtenVon, istProfil, darfDokumentRegel, darfSchreiben, schreibRecht
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE, rechtOderStandard } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer, schalterAn } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE, rechtOderStandard } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -658,7 +658,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       darfLohn: lohnSchreibrecht(drole), nameVon: (ref) => namen.get(String(ref)) || null,
     });
   }
-  const blob = ohneLohnTeil(sd); schreiben = ohneKonfigSchreiben(schreiben, drole);   // R355 (Ende-zu-Ende lohn) : rollen/dispoPin nur mit config.write — beim Schreiben selbst (siehe Dateiende)
+  const blob = blobLohnBewahren(ohneLohnTeil(sd), lohnWeg); schreiben = ohneKonfigSchreiben(schreiben, drole);   // R355 (Ende-zu-Ende lohn) : rollen/dispoPin nur mit config.write — beim Schreiben selbst (siehe Dateiende)   // VW-15 : sous l'interrupteur, un profil sans droit sur la paie ne PURGE pas le blob (le serveur lui refuse ce retrait) — voir fin de fichier
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
   // role `lohn` qui regle UN taux sans toucher aux fiches — la part paie a
@@ -1177,3 +1177,63 @@ async function lohnZuerstOderMitZeile(altLs, neuLs) {
 }
 /** Bank : der Schritt « Sätze » von stammdatenSchreiben (unter read_from.lohn = tables), so wie die Fiche ihn geht. */
 export const _lohnZuerstOderMitZeileFuerBank = (altLs, neuLs) => lohnZuerstOderMitZeile(altLs, neuLs);
+// ============================================================
+//  VW-15 (TRAIN-42 l.110) — LA VERWALTUNG NE PURGE PLUS CE QUE LE SERVEUR LUI
+//  REFUSE DE PURGER. Interrupteur `verwaltung:loehne_nicht_purgen`, AUS.
+//
+//  LE SIGNALEMENT (ORDRES-LOT-19, simulation KW46) : « les taux Std. sont
+//  effacés après une modification des fiches par la Verwaltung ».
+//
+//  LA MESURE, pièce par pièce, sans toucher à la production :
+//   · le client dépose TOUJOURS le blob par `ohneLohnTeil` (l.661) : c'est la
+//     faille n°370, geste 4 — le blob hérité se nettoie à la première
+//     sauvegarde de n'importe qui, et deux bancs l'exigent
+//     (`n370-die-loehne-hinter-dem-schloss`, `agenten-rollen-lohnsaetze-am-netz`) ;
+//   · le serveur, lui, REFUSE ce retrait à qui n'a pas `config.write` :
+//     projection `"loehne":{"g":"-"}` (20261028020400), mesurée sous un vrai
+//     Postgres par `p059-1-lohn-darf-blob-ein-pglite` ③ — la Verwaltung reçoit
+//     `42501`, pendant que la Geschäftsführung (④) et le Lohnbüro (①, sous son
+//     propre interrupteur) passent.
+//  Les deux décisions sont justes chacune de son côté et se heurtent sur UN
+//  profil : tant que le blob de production porte encore `loehne`, CHAQUE
+//  enregistrement de Stammdaten par la Verwaltung part avec un retrait que le
+//  serveur refuse.
+//
+//  LA RÈGLE, en une phrase : un profil qui n'écrit pas la clef de paie
+//  (`lohnWeg` faux) ne RETIRE pas non plus du blob ce qu'il y a lu — il le
+//  repose tel quel. Il n'AJOUTE rien et ne CHANGE rien : la valeur reposée
+//  vient de `letzterBlob`, c'est-à-dire de ce que le magasin portait déjà, et
+//  jamais de `sd` (qui, pour un profil qui voit la paie, pourrait porter la
+//  valeur de la clef — ce serait rouvrir n°370). Sans lecture préalable
+//  (`letzterBlob === null`), on écrit comme avant : on ne devine pas.
+//
+//  LE NETTOYAGE DU BLOB N'EST PAS ABANDONNÉ : il reste le geste de ceux à qui
+//  le serveur l'accorde — `chefin`, `master`, et `lohn` sous
+//  `stammdaten.loehne_entfernen_lohn`. On cesse seulement de l'envoyer de la
+//  part de qui ne peut que se le faire refuser.
+//
+//  CE QUE CET INTERRUPTEUR CONTREDIT, ET QUE JE NOMME : allumé, il contredit
+//  une phrase écrite d'un banc existant — « un blob hérité se nettoie à la
+//  première sauvegarde de N'IMPORTE QUI — ici la Verwaltung »
+//  (`agenten-rollen-lohnsaetze-am-netz`). ÉTEINT (défaut), ce banc reste vert
+//  et l'app est l'app d'aujourd'hui à l'identique. Allumer est donc une
+//  décision, pas un correctif : elle appartient au propriétaire.
+//  Fiche : docs/schalter/verwaltung-loehne-nicht-purgen.md.
+// ============================================================
+export const VW15_SCHALTER = "verwaltung:loehne_nicht_purgen";
+/** L'interrupteur est-il allumé ? Toute erreur de lecture vaut ÉTEINT. */
+export function loehneNichtPurgenAn() {
+  try { return schalterAn(VW15_SCHALTER) === true; } catch { return false; }
+}
+/** Le blob à déposer. Sous l'interrupteur, et seulement pour un profil qui
+ *  n'écrit pas la clef de paie, les champs de paie que CE BLOB portait déjà
+ *  (`letzterBlob`) y restent : on ne purge pas ce que le serveur refuse de
+ *  nous laisser purger. Pur à l'exception de la lecture de `letzterBlob`. */
+function blobLohnBewahren(blob, lohnWeg) {
+  if (lohnWeg || blob == null || letzterBlob == null || !loehneNichtPurgenAn()) return blob;
+  const out = { ...blob };
+  let bewahrt = 0;
+  for (const f of LOHN_FELDER)
+    if (letzterBlob[f] != null && out[f] === undefined) { out[f] = letzterBlob[f]; bewahrt += 1; }
+  return bewahrt ? out : blob;
+}
