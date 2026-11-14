@@ -19752,15 +19752,15 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
         sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
-      for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
-        notificationsRepository.sende({
+      const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
+        glocken.push({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
           id:antragGlockenId(antragId,an.split(":")[1]),
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
-          ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
+          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
       toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
