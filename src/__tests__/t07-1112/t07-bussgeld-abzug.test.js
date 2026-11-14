@@ -64,6 +64,10 @@ describe("T07 ① le conducteur proposé est juste", () => {
   it("le lendemain sans protocole : la Zuordnung ouverte (B)", () => {
     expect(fahrerZurTatzeit({ zuordnungen: ZUO, protokolle: [] }, FZ.id, "2026-11-04", "09:00")).toMatchObject({ maId: B.id, quelle: "zuordnung" });
   });
+  it("l'heure DÉCLARÉE du protocole (zeitpunkt, T08) prime sur l'heure de saisie", () => {
+    const p = [{ id: "p9", fahrzeugId: FZ.id, art: "uebernahme", maId: B.id, maName: B.name, ts: "2026-11-03T16:00:00.000Z", zeitpunkt: "2026-11-03T07:00:00.000Z" }];
+    expect(fahrerZurTatzeit({ zuordnungen: [], protokolle: p }, FZ.id, TAG, "10:00")).toMatchObject({ maId: B.id, quelle: "protokoll" });
+  });
   it("un protocole révoqué ne compte pas", () => {
     const p = PROT.map((x) => (x.id === "p3" ? { ...x, widerrufen: true } : x));
     expect(fahrerZurTatzeit({ zuordnungen: [], protokolle: p }, FZ.id, TAG, "15:30").maId).toBeNull();
