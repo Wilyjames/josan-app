@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | GF-04 RENDU ; GF-07 (+GF-08) | EN COURS | m5/t41-c1a-1114@fbe26a86e0 | — |
+| M2.a2-durch | GF-04 RENDU, GF-07 RENDU (logic.js passé à GF-19) ; GF-08 | EN COURS | m5/t41-c1a-1114@34d4d0e716 | M4 : registre des clés d’écran (t12 refuse) |
 | M2.s-maplan37 | C1b (vu 12:24Z) : GF-25 (42) FINI, poussé et JOUÉ — m5/t41-c1b-1114 @efebe0113b, 945 verts / 1 rouge (garde d'environnement parcours-015, n'importe aucun module de l'app). GF-27 DÉJÀ EN PROD (699c00f6bd), 3e retrait après GF-12 et GF-28. GF-19 et GF-21 prêts à écrire (PREPA-GF19.md, PREPA-GF21.md) : j'attends le RENDU de GF-07 par M2.a2-durch. ST-21 et ST-22 demandent une mesure à l'écran | EN COURS | m5/t41-c1b-1114@efebe0113b | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35 RENDU ; suite GF-06 (statistik), GF-10/ST-06, ST-02, 5C-R2, F2 | P35 RENDU, GF-06 EN COURS | m5/t41-c2a-1114@4400086823 | gel 39 = commit à fusionner quand il tombe |
 | M2.s-wagons37b | (12:18Z) 41 C2b : ST-10 fait ; en cours ST-11 (puis ST-24, 08, 07, 12) ; B rendu (t39 @c24ddaec50) | EN COURS | m5/t41-c2b-statistik-1114@a22d01739b | — |
