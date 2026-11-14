@@ -14,7 +14,7 @@ const tagFelder = { kunde: "", anr: "", ln: "", lo: "", re: "", status: "", krit
 const leer = { funktion: "", gemeldet: "", abgerechnet: "", auto: "" };
 const block = (titel, von, personen) => ({ addr: "", rechnr: "", titles: ["", titel, "", "", "", "", ""],
   days: [{ ...tagFelder, uhrzeit: "" }, { ...tagFelder, uhrzeit: `${von}-15:00` }, ...Array(5).fill({ ...tagFelder, uhrzeit: "" })],
-  pers: personen.map((n) => ({ perDay: [leer, { funktion: "100 SI", gemeldet: n, abgerechnet: "", auto: "" }, ...Array(5).fill(leer)] })), mat: [] });
+  pers: personen.map((n) => ({ perDay: [leer, { funktion: "100 SI", gemeldet: n, abgerechnet: n, auto: "" }, ...Array(5).fill(leer)] })), mat: [] });
 const WEEKS = [{ tag: "09.11-15.11.26", monday: MONTAG, blocks: [block("Kaiserslautern Hbf", "07:00", ["Dorian Hellmann", "Fabian Nack"])] }];
 const MA = [{ id: "dorian-hellmann", name: "Dorian Hellmann", start: "Hauptstr. 1, 67655 Kaiserslautern" },
   { id: "fabian-nack", name: "Fabian Nack", start: "Ringweg 2, 67655 Kaiserslautern" }];
