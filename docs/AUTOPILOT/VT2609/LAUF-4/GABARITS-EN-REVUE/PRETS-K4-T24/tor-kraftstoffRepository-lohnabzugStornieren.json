@@ -1,0 +1,28 @@
+{
+  "familie": "tor-kraftstoffRepository-lohnabzugStornieren",
+  "schirm": "lohnauto",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "kraftstoffRepository.lohnabzugStornieren"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lohn-abzuege-kraftstoff-storno\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"lohn-abzuege-kraftstoff-storno-grund\"][data-id=\"${eingabe.id}\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"lohn-abzuege-kraftstoff-storno-bestaetigen\"][data-id=\"${eingabe.id}\"]"
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/lohn/components/LohnabzuegeTab.jsx:165 déclencheur « ↩ Entscheidung zurücknehmen » ; modules/lohn/components/LohnabzuegeTab.jsx:173 motif ; modules/lohn/components/LohnabzuegeTab.jsx:177 confirmation : storno() → stornieren({id,grund}) sans frage(). Seulement les retenues en statut « bestaetigt » sans rueckzahlungId (sinon le déclencheur est grisé). RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; gabarit correct dans sa forme, il attend que K4 pose l'id réel."
+}

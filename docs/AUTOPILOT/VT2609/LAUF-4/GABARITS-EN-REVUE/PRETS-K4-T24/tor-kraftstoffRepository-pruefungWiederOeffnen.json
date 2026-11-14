@@ -1,0 +1,32 @@
+{
+  "familie": "tor-kraftstoffRepository-pruefungWiederOeffnen",
+  "schirm": "fuel",
+  "braucht": [
+    "belegId",
+    "grund"
+  ],
+  "toren": [
+    "kraftstoffRepository.pruefungWiederOeffnen"
+  ],
+  "schritte": [
+    {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+    },
+    {
+      "klick": "kraftstoff.reiter-belege",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"kraftstoff-pruefung-wieder-oeffnen\"][data-id=\"${eingabe.belegId}\"]"
+    },
+    {
+      "fuelle": ".kf-revision textarea",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"kraftstoff-pruefung-wieder-oeffnen\"][data-id=\"${eingabe.belegId}\"]"
+    }
+  ],
+  "anmerkung": "Lu à la tête 39f14f7cc (train 24 déployé), 07.11.2026. modules/kraftstoff/components/LeitstandBelege.jsx:392 RevisionKnopf anker=\"kraftstoff-pruefung-wieder-oeffnen\" datenId ; modules/kraftstoff/components/RevisionKnopf.jsx:43 déclencheur replié (1er clic) ; modules/kraftstoff/components/RevisionKnopf.jsx:55 bouton de confirmation (2e clic), même ancre, après le textarea. Même idiome RevisionKnopf pour toute la famille ; la confirmation est inline (pas de frage()), donc ni bestaetige ni mot à recopier. RÉSERVE (id prose) : sur les gestes #kontrolle la clef d'id d'eingabe est une phrase de remplacement entre accolades, jamais un id réel — le sélecteur ne trouve alors pas la ligne et le geste est refusé honnêtement ; le gabarit est correct dans sa forme, il attend que K4 pose l'id réel (même règle que les gabarits CET-S3 du 15.10)."
+}

@@ -1,0 +1,14 @@
+{
+  "familie": "tor-zeitbefundRepository-istSetzen",
+  "schirm": "durchfuehrung",
+  "braucht": ["person", "ort", "von", "bis"],
+  "toren": ["zeitbefundRepository.istSetzen"],
+  "schritte": [
+    { "klick": "df-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "fuelle": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}.\")) [data-anker=\"ze-zeile\"]:has(.ze-name:text-is(\"${eingabe.person.name}\")) [data-anker=\"ze-ist-von\"]", "wert": "$eingabe.von" },
+    { "fuelle": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}.\")) [data-anker=\"ze-zeile\"]:has(.ze-name:text-is(\"${eingabe.person.name}\")) [data-anker=\"ze-ist-bis\"]", "wert": "$eingabe.bis" },
+    { "klick": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}.\")) [data-anker=\"ze-zeile\"]:has(.ze-name:text-is(\"${eingabe.person.name}\")) [data-anker=\"ze-ist-speichern\"]" }
+  ],
+  "anmerkung": "Vue durchfuehrung, volet Zeiterfassung : App.jsx:5764 (data-anker=\"df-volet-zeit\") -> App.jsx:5771 monte <Zeiterfassung sicht=\"durchfuehrung\">. Ancres de src/modules/zeitbefund/components/Zeiterfassung.jsx : ze-schirm :807, ze-kasten :973 avec span.ze-kasten-tag = berlinDatum(k.tag) (:975, « 26.11.2026 » : eingabe.ort.d « 26.11 » suivi d'un point en est un préfixe exact, comme tor-zeitbefundRepository-abrechnungNachtragen), ze-zeile :1128 avec span.ze-name = z.person.name (:1130, text-is : plusieurs personnes peuvent partager un segment de nom), ze-ist-von / ze-ist-bis (input time, :1151, :1154), ze-ist-speichern (:1156) dont onClick = onIst(z, von, bis) -> istSetzen (:371) -> zeitbefundRepository.istSetzen({sid,tag,person,ort,von,bis,pause,abgleich,planNetto,akteur,rolle,kanal}). Le bouton est disabled tant que von/bis sont identiques à l'existant : le geste porte une nouvelle heure. sid/tag/pause/abgleich/planNetto sont recalculés par la ligne, pas lus. DOUTES : (1) la semaine affichée par défaut (week) peut différer de ort.weekTag : la ligne n'existe pas, le pas échoue franchement ; (2) une personne doublement planifiée le même jour (ze-doppelt-eingeteilt, :1141) apparaît dans deux Kasten du même jour, et ort.bi (non rendu) ne les départage pas : le premier est pris."
+}

@@ -1,0 +1,10 @@
+{
+  "familie": "tor-todoRepository-vorschlagUebernehmen",
+  "schirm": "todos",
+  "braucht": ["draft"],
+  "toren": ["todoRepository.vorschlagUebernehmen"],
+  "schritte": [
+    { "klick": ".kf-item:has(.kf-item-t:has-text(\"${eingabe.draft.titel}\")) button.btn-ghost.sm.no-print:text-is(\"＋ Übernehmen\")" }
+  ],
+  "anmerkung": "Chemin (07.11.2026, base 39f14f7cc) : vue `todos` (App.jsx:6122 -> AufgabeSchirm.jsx -> TodoEcke.jsx, racine data-anker=\"todos\" l.820). Section « SYSTEM-VORSCHLÄGE » (TodoEcke.jsx:884, montée seulement si vorschlaege.length>0) : chaque proposition est <div key={d.vorschlagKey} className=\"kf-item …\"> (l.901) SANS data-id : sa clef vorschlagKey n'est pas rendue (elle ne s'affiche qu'une fois la tâche née, l.515). Le seul trait rendu qui désigne la proposition est son titre `🤖 {d.titel}` (l.902, .kf-item-t, non traduit : calculé par le système). Le sélecteur vise donc la rangée par eingabe.draft.titel (même texte que le draft passé à la porte : td.vorschlagUebernehmen(d), uebernehmen l.812-813) puis son bouton « ＋ Übernehmen » (l.906, onClick uebernehmen(d), seul bouton de la rangée). DOUTE NOMMÉ : on ne vise pas par vorschlagKey (non rendu) ; si deux propositions portaient le même titre, la première serait cliquée — le titre porte ici la Baustelle (« B04 »), donc distinct par construction. Remède côté app (hors de mon ressort) : `data-id={d.vorschlagKey}` sur la rangée l.901."
+}

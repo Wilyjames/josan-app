@@ -1,0 +1,14 @@
+{
+  "familie": "tor-notificationsRepository-markUngelesen",
+  "schirm": "ma",
+  "braucht": ["id", "grund"],
+  "toren": ["notificationsRepository.markUngelesen"],
+  "schritte": [
+    { "klick": "schale-glocke-knopf" },
+    { "warte": "schale-glocke-panel" },
+    { "klick": "[data-anker=\"glocke.entscheidung-aendern\"][data-id=\"${eingabe.id}\"]", "nav": true },
+    { "fuelle": "[data-anker=\"glocke.korrektur-grund\"][data-id=\"${eingabe.id}\"]", "wert": "$eingabe.grund" },
+    { "klick": ".nc-rueck:has([data-anker=\"glocke.korrektur-grund\"][data-id=\"${eingabe.id}\"]) button:has-text(\"Als ungelesen markieren\")" }
+  ],
+  "anmerkung": "Cloche de la coque (écran du Mitarbeiter), même chemin que tor-notificationsRepository-ablehnungGrundKorrigieren. Ancres : schale-glocke-knopf = src/modules/notifications/components/NotificationBell.jsx:246, schale-glocke-panel = :287, glocke.entscheidung-aendern = NotificationCenter.jsx:82 (data-id={n.id}), glocke.korrektur-grund = :90 (data-id={n.id}, champ Pflicht). Le bouton « ↩ Als ungelesen markieren » n'a pas d'ancre propre (NotificationCenter.jsx:93-96, rendu seulement si n.gelesen_am, onClick -> onKorrigieren(n,\"ungelesen\",grund) -> NotificationBell.jsx:212 markUngelesen(n.id, grund)) : il est visé par son libellé source allemand (de : tt rend le texte tel quel) DANS le bloc .nc-rueck qui porte le champ de CETTE notification (le champ a data-id) : un seul bloc ouvert à la fois, donc un seul bouton visé. Aucun pas de confirmation (pas de frage sur ce chemin, au contraire de quittungZuruecknehmen). L'id du geste est un id de notification réel (schicht-zuweisung:m03:...), rendu tel quel par data-id. Défaut de départ : la notification doit être déjà lue ; sinon Ruecknahme ne rend rien (NotificationCenter.jsx:73) et le pas ③ échoue franchement, sans écrire à côté."
+}

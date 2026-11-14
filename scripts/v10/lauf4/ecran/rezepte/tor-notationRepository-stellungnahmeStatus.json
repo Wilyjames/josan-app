@@ -1,0 +1,10 @@
+{
+  "familie": "tor-notationRepository-stellungnahmeStatus",
+  "schirm": "notation",
+  "braucht": ["id", "status"],
+  "toren": ["notationRepository.stellungnahmeStatus"],
+  "schritte": [
+    { "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"notation.notation.stellungnahme-status\"][data-wert=\"${eingabe.status}\"]" }
+  ],
+  "anmerkung": "Chemin (07.11.2026, base 39f14f7cc) : vue `notation` (StellungnahmeBereich.jsx, racine data-anker=\"notation\" l.775). Chaque affaire ouverte est <div data-notation-key={s.id}> (l.807, clef RÉELLE, ex. \"st-vt2609-b05-2026-11-28\", même clef que le gabarit schuldEntscheiden) ; son bouton « ✓ Erledigt » l.824 porte data-anker=\"notation.notation.stellungnahme-status\" ET data-wert=\"erledigt\" (seul statut que l'écran sait poser : erledigen(id) l.693-695 -> no.stellungnahmeStatus({id, status:\"erledigt\"})). Le sélecteur interpole eingabe.status dans data-wert : un statut que l'écran ne propose pas ne trouve aucun bouton (refus honnête, pas un clic à côté). Pas de question, pas de champ : un seul clic appelle la porte. DOUTE : aucun ; le gabarit ne vise pas un objet écrit en dur."
+}
