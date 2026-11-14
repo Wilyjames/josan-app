@@ -19226,7 +19226,7 @@ html[data-tut-leiste] [data-anker]{scroll-margin-top:72px}
 
 /* 8 . LA SAISIE ET LE PIED. Le champ a le lisere de la maison, la barre
    collee porte un filet au-dessus, le pied est une note en petit. */
-.ja-gross .ja-eingabe{border-top:1px solid var(--linie-weich);padding:var(--sp-3) 0 var(--sp-2)}
+.ja-gross .ja-eingabe{border-top:1px solid var(--linie-weich);padding:var(--sp-3) 0 var(--sp-2)}@media (min-width:431px){.ja-gross .ja-eingabe{padding-right:calc(56px + var(--sp-4))}}   /* GF-15 (ba-07 F3) : la barre collante garde la place du bouton flottant Josan ; sous 431 px il est dans la barre du bas. */
 .ja-inp{border:1px solid var(--linie);border-radius:var(--r-s);font-size:var(--t-text)}
 .ja-inp:focus-visible{border-color:var(--akzent);outline:none;box-shadow:var(--ring)}
 .ja-fuss{font-size:var(--t-klein);color:var(--tx-muted)}
