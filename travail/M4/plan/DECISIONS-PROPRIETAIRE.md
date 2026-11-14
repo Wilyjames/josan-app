@@ -262,3 +262,10 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:41Z · Sweep élargi au writer pur (jusqu'à 125 portes) : NON au 41 → TROUS.
 - 16:41Z · urlaubKuerzung grund (P36) : écrivain unique = DIAG (kontrollen.mjs + banc). M5 ne refait pas ce remplacement.
 - 16:44Z · H10 : kit au 40 FAIT (4 migrations hygiene déjà en prod) ; correctifs au 42 = PERF + A.mig (433760), 0 DELETE ; pose-hygiene.mjs par M4 à la pose prod du 42.
+- 16:54Z · ba04 OK paie @3a8464a797 → pose au 41, avec les 3 fiches FAKTEN (2c6b9074e4, 4a6fe76925) : chemin critique du gel 41.
+- 16:54Z · e1-maplan (P18) : choix (a), mêmes 4 remplacements des deux côtés, fixture non régénérée ; n462 ⑧ à la nouvelle forme + repli AUS vérifié. ASM-40, au 40.
+- 16:54Z · sonder.vollzugriff (158a2eebc2) : correction inscrite au 40 (P2 A3 du 39 est figé et posé en staging), a2-droits.
+- 16:54Z · P90 m-a : ré-ancrage EXPLICITE du témoin tour10-t9-majeurs dans P90 (le texte épinglé change par dessein), raison écrite, 0 assertion retirée, relecture a2-droits. Au 42.
+- 16:54Z · Commande de ferme : retirer toutes les VITE_SUPABASE_* (y compris _STAGING et _PRODUKTION), pas de liste d'exclusion.
+- 16:54Z · 172 bancs navigateur écartés de la ferme 40 : rejoués sous borne par nav37 par module ; CTRL compte.
+- 16:54Z · P1 P51 (= P107), KW47 « P0 » sur les 2 Kästen Main KORIDOR : geste humain dans l'app (profil Einsatzleitung/GF/Admin), demandé au propriétaire ; M4 vérifie en lecture après.

@@ -57,3 +57,10 @@ P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 4
 # n°28 : ui-zentrale-kopf et ui-zentrale-kopf-fuhrpark = UNE clé → UN geste.
 # P1 P66 : allumage au 43 des clés eigen_zeile / eigen_eintrag dont le CODE est P1 P40 au 41 (même source feat/qcm-los-u1). Pas de doublon : code au 41, allumage au 43. Un seul dossier (n°5).
 # Valeurs d'allumage « ein » (pas « an ») : lohn.abzug_folgemonat, lohn_grundlage_ausgleich, kraftstoff:ma_nachtraeglich, chat:nach_abschluss, ecrire:direkt_part.
+# CORRECTIONS M4 16:54Z (2e relevé de M3.plan-a)
+# n°31 GF-29 : grille visuelle sans clé → classe V, pas A.
+# ln:auf_kommando, ln:menage : clés inexistantes → retirées des dossiers ; n°39 : la clé est projekte:nachtrag_tracker (projekt.tracker.alarm est un champ de projet).
+# ln:unterschrift_server : INVERSÉE (défaut « an », « aus » arrête).
+# smart.kein_modell = "ein" COUPE l'appel au modèle (retrait). 432960 et kiSchalter.js entrent en prod avec le 39 (pose39.txt).
+# n°39 PN-13 : condition, le 40 doit être en prod (F1–F6 App.jsx T40/P3-P22).
+# Doublons : P3 P107 = P1 P51 (TRAIN-42 l.5) ; n°13 E6 → n°24 P115 ; n°50 FZ-16 → n°7 A10 ; n°29 P120 → n°5 P66.

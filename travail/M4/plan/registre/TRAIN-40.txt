@@ -54,3 +54,4 @@ P4 PN-14 | T51 W1 : pastille Projekt·Los du Kasten et facette « Projekt » du 
 P4 KS-09 | u-app3-e : bandeau des lectures en échec (FG, Tankbeleg-Zuordnung) ; l'avertissement MA dit « konnte nicht gelesen werden » ; ZertPflege demande confirmation et trace `stammdaten/nachweis_en | 40 | jeton | (③ `plan:storno_grund_pflicht` : autre p
 P4 FZ-06 | T07 Bußgeld : le conducteur à la date lit l'heure DÉCLARÉE du protocole (zeitpunkt) avant ts | 40 | jeton | `fuhrpark:bussgeld_abzug` AUS
 P4 UK-01 | T03 v2 : le signalement Unterkunft du MA devient un CAS (photo facultative, « Meine Meldungen » chez le MA, « Gemeldete Probleme » au bureau, Übernehmen → in Bearbeitung…) | 40 | jeton | `unterkunft:meldung_status` AUS
+# M4 16:54Z · CORRECTION INSCRITE de P2 A3 (39, figé) : rechteSpeicher.js:124 sonder.vollzugriff ["master"] → ["master","chefin"] (catalogue), a2-droits, relecture tierce. Effet nul à AUS (rechte:menue_erst_nach_tabelle).
