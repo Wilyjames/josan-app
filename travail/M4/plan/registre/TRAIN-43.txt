@@ -52,6 +52,7 @@ P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloch
 P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | 43 (abandon de 422000/422200 : couvert) | — | `geld_sicht.material` (état à relire)
 P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 43 | — | —
 
+P2 H9-M | H9 part « mesure finale » : re-mesurer sur la prod après la pose du 42 — Verlauf (AUD-D19-G1-001), Diagnose (G1-002), démarrage Dispo (G1-011), crash Chromium (G1-013), Dokumente & Befähigung ; lecture de la prod par M6 (TRAIN-42 l.47, M4 17:24Z ; ligne posée par M6.CTRL sur ordre M6 18:12Z) | 43 | PERF | —
 # CORRECTIONS M4 16:41Z (relevées par M3.plan-a, sans changer de train)
 # n°29 : l'interrupteur est chat:nach_abschluss = "ein" ; chat:nach_abschluss_tage est un NOMBRE (30), pas une clé ; eigen_eintrag est une famille à suffixe ; « c15 e21_02 » / « c15 e23 » sont des lignes de PLAN-2 (migrations 418650, 418520), pas des clés.
 # n°28 : ui-zentrale-kopf et ui-zentrale-kopf-fuhrpark = UNE clé → UN geste.
