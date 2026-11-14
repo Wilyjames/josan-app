@@ -1,0 +1,28 @@
+# T41 · P12 (couloir paie, M4.r-paie-39) — l'appel de lohnabrechnungenGruppen dans App.jsx
+# Fonction pure + banc : m5/t40-p12-1114 @8858f96b12 (train 40 ; sur le gel 39 fe28c08b14). Ce fichier = la part du 41.
+# REMPLACEMENT SEUL, 3 lignes de src/legacy/App.jsx, numérotées sur le gel 39 (fe28c08b14). App.jsx garde ses 22520 lignes.
+#   · l.281 : l'import est AJOUTÉ en fin de ligne (ligne d'import sans commentaire final) ;
+#   · l.13880 : `const grouped={};lohn.forEach(…)` ôté de la ligne (remplacé par un commentaire), le reste mot pour mot ;
+#   · l.13926 : `Object.keys(grouped).length?Object.entries(grouped)….map(([name,list])=>(` → `lohn.length?lohnabrechnungenGruppen(lohn,mas,q).map(({key:name,liste:list})=>(`.
+#   l.13927 (kopfName(name,list)) et l.13928 (list.sort) restent : même titre, même ordre (la liste est déjà une copie triée).
+#   « Empty » : Object.keys(grouped).length > 0 ⇔ lohn.length > 0 (chaque fiche ouvre ou rejoint un groupe).
+# À DÉPOSER AVEC : P12/p056-lohnabrechnungen.test.js → src/__tests__/u-app1-d-1111/ (RÉÉCRIT, déclaré : il exécutait
+#   le morceau `grouped` d'App.jsx ; il exécute maintenant la fonction appelée — mêmes fixtures, mêmes attentes, 14 → 16 expect).
+#   Il est ROUGE sans l'appel : à poser EN MÊME TEMPS que ces 3 lignes.
+# PREUVE (piège v2, 0 sortie) : 47 lecteurs (Lohnabrechnungen / grouped / kopfName / App.jsx) — gel 39 pur : 47/47, 552 tests ;
+#   gel 39 + ces 3 lignes + p056 réécrit : 47/47, 553 tests (le +1 = le test « l'écran appelle la fonction »). Sans p056 réécrit :
+#   p056 rouge (garde de texte `const grouped={}`) — c'est la seule. Lint App.jsx : aucune erreur neuve (passt reste lu l.13908).
+#   Le banc P12 (6e test) accepte la logique en ligne OU l'appel, jamais les deux ni aucun : vert avant ET après.
+
+src/legacy/App.jsx · 281
+ANCIENNE: import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js";
+NOUVELLE: import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js"; import { lohnabrechnungenGruppen } from "../modules/lohn/lohnabrechnungen.js";   // P12 (train 41) : le groupement des Lohnabrechnungen
+
+src/legacy/App.jsx · 13880
+ANCIENNE:   const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;/* 056-1 / P098-3 : le groupe porte le nom des Stammdaten */const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});/* 23.10 · Wortlaut : « doit pouvoir etre VISIBLE » — le bulletin ne pouvait que SORTIR de l app */const[lohnVorschau,setLohnVorschau]=useState(null);const lohnAnsehen=async(l)=>{const f=await getFile(l.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setLohnVorschau({...f,name:f.name||("Lohn_"+l.monat+".pdf")});};
+NOUVELLE:   const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;/* 056-1 / P098-3 : le groupe porte le nom des Stammdaten *//* P12 : le groupement vit dans modules/lohn/lohnabrechnungen.js *//* 23.10 · Wortlaut : « doit pouvoir etre VISIBLE » — le bulletin ne pouvait que SORTIR de l app */const[lohnVorschau,setLohnVorschau]=useState(null);const lohnAnsehen=async(l)=>{const f=await getFile(l.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setLohnVorschau({...f,name:f.name||("Lohn_"+l.monat+".pdf")});};
+
+src/legacy/App.jsx · 13926
+ANCIENNE:       {Object.keys(grouped).length?Object.entries(grouped).filter(([k,list])=>passt(kopfName(k,list))).sort(([a,la],[b,lb])=>kopfName(a,la).localeCompare(kopfName(b,lb))).map(([name,list])=>(
+NOUVELLE:       {lohn.length?lohnabrechnungenGruppen(lohn,mas,q).map(({key:name,liste:list})=>(
+
