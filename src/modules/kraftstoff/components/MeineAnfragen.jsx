@@ -5,6 +5,7 @@
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
 import { useRef, useState } from "react";
+import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -492,6 +493,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
               <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+              {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>

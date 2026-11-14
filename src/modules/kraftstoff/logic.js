@@ -2235,9 +2235,12 @@ export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
   // Ne rien accorder, c'est « ablehnen » (avec son motif) ; 0 € voulu = des jours, montant 0.
   if (!fahrtenFreigegeben.length) return "Mindestens eine Fahrt freigeben — sonst bitte ablehnen.";
   const nachId = new Map(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f]));
+  const gesehen = new Set();   // BA-05 F-04 (NON COUVERT n°12 de M2) : un jour n'est payé qu'une fois, comme au dépôt
   for (const f of fahrtenFreigegeben) {
     const v = f && nachId.get(clean(f.schichtId));
     if (!v) return "Freigegebene Fahrt gehört nicht zu dieser Anfrage.";
+    if (gesehen.has(v.schichtId)) return "Freigegebene Fahrten: jeder Tag nur einmal.";
+    gesehen.add(v.schichtId);
     const w = +f.wege;
     if (!Number.isInteger(w) || w < 1) return "Freigegebene Fahrten: Anzahl muss mindestens 1 sein.";
     if (w > v.wege) return "Mehr Fahrten freigegeben als beantragt.";

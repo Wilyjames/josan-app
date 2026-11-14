@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx";   // FZ-02 (09-K6)
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
@@ -103,5 +103,5 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
-  useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); return null;
+  useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); return <FuehrerscheinWaechter fp={fp} />;   // FZ-02 (09-K6) : le permis sonne comme le TÜV (AUS : rend null, aucune cloche)
 }

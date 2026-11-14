@@ -47,7 +47,7 @@ const SENDER = /notificationsRepository\.(sendeAlle|sende)\(|alarmGlockenSenden\
 const INVENTAR = {
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx": 1,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 1,
-  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1,
+  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1, "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx": 1,   // FZ-02 (09-K6) : par lot (sendeAlle), derrière waechterTor, et derrière fuhrpark:fz02_fristen_glocken
   "src/modules/fuhrpark/bedarfGlocke.js": 1,   // HOTFIX-FLOTTE F-BEDARF (11.11) : besoin véhicule du plan, par lot, derrière l'interrupteur AUS fuhrpark:bedarf_glocke
   "src/modules/koordination/components/KoordinationWaechter.jsx": 1,
   "src/modules/kraftstoff/components/KraftstoffWaechter.jsx": 1,
