@@ -29,7 +29,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -155,7 +155,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste",
+   "text": "Einsatzleitung : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -187,7 +187,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "mitarbeiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -280,7 +280,7 @@
      "dateiname": "Josan_Dokumentation_Einsatzleitung_Woche_2026-W49.pdf",
      "bloecke": []
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master",
     "stand": "vorlaeufig",
     "_zweitesOnglet": {
@@ -346,7 +346,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentationRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -379,11 +379,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -499,7 +499,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste",
+   "text": "Materialwirtschaft : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -529,11 +529,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -618,11 +618,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -686,7 +686,7 @@
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -791,7 +791,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste",
+   "text": "Einsatzleitung : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -814,7 +814,7 @@
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "lohn",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -857,7 +857,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug (sans le droit) tente dokumentationRepository.erstellen : refus, l'action est visible et refusée",
+   "text": "Lohnbuchhaltung (sans le droit) tente dokumentationRepository.erstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -890,7 +890,7 @@
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -952,7 +952,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -1069,7 +1069,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|dokumentationRepository.monatArchivieren#kontrolle"
    },
-   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
+   "text": "Inhaber : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -1089,7 +1089,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -1164,7 +1164,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -1233,11 +1233,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -1353,7 +1353,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste",
+   "text": "Teamleitung : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
@@ -1380,11 +1380,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -1466,11 +1466,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -1534,7 +1534,7 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1658,7 +1658,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste",
+   "text": "Geschäftsführung : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1681,7 +1681,7 @@
      "lnTage": 10
     },
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1731,7 +1731,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente dokumentationRepository.regelnSpeichern : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente dokumentationRepository.regelnSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1764,7 +1764,7 @@
      "lnTage": 14
     },
     "drole": "master",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
     }
@@ -1832,7 +1832,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.regelnSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentationRepository.regelnSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1868,7 +1868,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -1988,7 +1988,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Hakan Öz : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste",
+   "text": "Kraftstoff : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -2021,7 +2021,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "drole": "unterkunft",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -2065,7 +2065,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk (sans le droit) tente dokumentationRepository.senden : refus, l'action est visible et refusée",
+   "text": "Unterkunft (sans le droit) tente dokumentationRepository.senden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -2108,7 +2108,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -2396,7 +2396,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -2434,7 +2434,7 @@
     "text": "Nicht wirksam laut zweiter Prüfung.",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
     }
@@ -2498,7 +2498,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -2732,7 +2732,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -2766,7 +2766,7 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -2831,7 +2831,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeErteilen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeErteilen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -2860,7 +2860,7 @@
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -2983,7 +2983,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
+   "text": "Teamleitung : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -3009,7 +3009,7 @@
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
     "drole": "statistiker",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -3060,7 +3060,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -3096,7 +3096,7 @@
     "text": "second onglet, même clôture",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
     }
@@ -3164,7 +3164,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -3217,7 +3217,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3252,7 +3252,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -3304,7 +3304,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.archivieren : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -3342,11 +3342,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3389,7 +3389,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivMitBelegen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.archivMitBelegen : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3420,7 +3420,7 @@
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -3463,7 +3463,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.erstellen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.erstellen : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3491,7 +3491,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3534,7 +3534,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.monatArchivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.monatArchivieren : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -3569,11 +3569,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3616,7 +3616,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.postfachArchiv : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.postfachArchiv : refus",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
@@ -3647,7 +3647,7 @@
      "lnTage": 10
     },
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3697,7 +3697,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.regelnSpeichern : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.regelnSpeichern : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3738,7 +3738,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -3782,7 +3782,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.senden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.senden : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3837,7 +3837,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Dokumentation (erstellen & senden) » à Marek Wolf",
+   "text": "Le Master rend le droit « Dokumentation (erstellen & senden) » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -4007,7 +4007,7 @@
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "frage": "Warum wurde die PSA nicht angelegt?",
     "von": null,
     "drole": "qm",
@@ -4695,7 +4695,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -4775,11 +4775,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -4843,7 +4843,7 @@
     "art": "monat",
     "datum": "2026-11-04",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf"
+    "akteur": "Einsatzleitung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4903,7 +4903,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -4971,11 +4971,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -5039,7 +5039,7 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5120,7 +5120,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-m2"
    },
@@ -5334,7 +5334,7 @@
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -5478,7 +5478,7 @@
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -5601,7 +5601,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
+   "text": "Teamleitung : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -5931,7 +5931,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -5965,7 +5965,7 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "second onglet, même retrait",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6030,7 +6030,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -6068,7 +6068,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -6146,7 +6146,7 @@
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -6215,7 +6215,7 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6301,7 +6301,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -6453,7 +6453,7 @@
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",

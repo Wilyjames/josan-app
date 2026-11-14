@@ -152,7 +152,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : la boîte de réception des fils d'Abteilung (lecture) ; au passage, un fil qui porte des messages et manque à state:chatindex y est réinscrit (réparation) avec une ligne de Verlauf (chatRepository.abteilungPosteingang), passage du geste",
+   "text": "Lohnbuchhaltung : la boîte de réception des fils d'Abteilung (lecture) ; au passage, un fil qui porte des messages et manque à state:chatindex y est réinscrit (réparation) avec une ligne de Verlauf (chatRepository.abteilungPosteingang), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
@@ -222,7 +222,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente chatRepository.abteilungPosteingang : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente chatRepository.abteilungPosteingang : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
@@ -316,7 +316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug, second onglet ouvert avant le passage, écrit chatRepository.abteilungPosteingang depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Lohnbuchhaltung, second onglet ouvert avant le passage, écrit chatRepository.abteilungPosteingang depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
@@ -339,7 +339,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "lohn"
    },
    "erwartet": {
@@ -397,7 +397,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
     "basis": {
@@ -490,7 +490,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : l'archivage n'envoie aucun avis ; ni Jonas Weber (M01) ni les cloches de lohn, gf et master ne reçoivent rien de ce geste (le fil se rouvre seul si l'homme réécrit, par senden)"
+     "erwartung": "N0 : l'archivage n'envoie aucun avis ; ni Mitarbeiter 1 (M01) ni les cloches de lohn, gf et master ne reçoivent rien de ce geste (le fil se rouvre seul si l'homme réécrit, par senden)"
     }
    ],
    "deckt": [
@@ -507,7 +507,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : le fil d'Abteilung d'un homme : archiviertAm, archiviertVon et archivGrund posés sur chat:konv:a_lohn_jonas-weber ; le fil sort du Posteingang et reste lisible dans l'Archiv (chatRepository.archivieren), passage du geste",
+   "text": "Lohnbuchhaltung : le fil d'Abteilung d'un homme : archiviertAm, archiviertVon et archivGrund posés sur chat:konv:a_lohn_jonas-weber ; le fil sort du Posteingang et reste lisible dans l'Archiv (chatRepository.archivieren), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
@@ -530,7 +530,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "mitarbeiter",
     "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
     "basis": {
@@ -614,7 +614,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "drole": "chefin",
     "grund": "second onglet, même classement",
     "_zweitesOnglet": {
@@ -632,7 +632,7 @@
      },
      {
       "was": "état final",
-      "wert": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
+      "wert": "le fil est archivé une seule fois, par Lohnbuchhaltung (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
      }
     ]
    },
@@ -667,7 +667,7 @@
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
-     "endzustand": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
+     "endzustand": "le fil est archivé une seule fois, par Lohnbuchhaltung (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
     }
    ],
    "deckt": [
@@ -680,7 +680,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit chatRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit chatRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
@@ -931,7 +931,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.korrekturMelden : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.korrekturMelden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -968,7 +968,7 @@
     "text": "second onglet, même déclaration",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
     }
@@ -1036,7 +1036,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.korrekturMelden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.korrekturMelden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1089,7 +1089,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1162,7 +1162,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
@@ -1240,7 +1240,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -1274,7 +1274,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
     "basis": {
@@ -1326,7 +1326,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.archivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.archivieren : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
@@ -1405,7 +1405,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1439,7 +1439,7 @@
    "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
-    "michName": "Kamil Nowak",
+    "michName": "Mitarbeiter 7",
     "partnerName": "<nom de M14>",
     "partnerProfilId": "<id de profil de M14>"
    },
@@ -1483,7 +1483,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.direktOeffnen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.direktOeffnen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -1520,7 +1520,7 @@
     "msg": {
      "text": "LAUF 4, essai : Material fuer B01 ist unterwegs, Ankunft 14:00.",
      "vonId": "marek-wolf",
-     "vonName": "Marek Wolf",
+     "vonName": "Einsatzleitung",
      "baustelle": "VT2609-B01 Frankfurt",
      "sendeSchluessel": "lauf4-dispo-01"
     },
@@ -1575,7 +1575,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.dispoSenden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.dispoSenden : refus",
    "rezept": {
     "schirm": "msgs",
     "anker": [
@@ -1659,7 +1659,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -1745,7 +1745,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -1831,7 +1831,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -1865,7 +1865,7 @@
    "torOrt": "src/modules/chat/repository.js:1294",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -1916,7 +1916,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.reaktivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.reaktivieren : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
@@ -1946,7 +1946,7 @@
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {
      "vonId": "m07",
-     "vonName": "Kamil Nowak",
+     "vonName": "Mitarbeiter 7",
      "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
      "baustelle": "VT2609-B06 Nürnberg",
      "sendeSchluessel": "lauf4-k4-m07-01"
@@ -2003,7 +2003,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente chatRepository.senden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente chatRepository.senden : refus",
    "rezept": {
     "schirm": "ma:chat",
     "anker": [
@@ -2040,7 +2040,7 @@
     "wert": "Ja",
     "wer": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "basis": {
      "art": "rpc",
@@ -2091,7 +2091,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.antworten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.antworten : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.antworten : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Frage reçue › Ja / Nein / la réponse »"
@@ -2168,7 +2168,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeAbgelehnt : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeAbgelehnt : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeAbgelehnt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe d'un expéditeur sans droit › « Nicht übernommen » »"
@@ -2198,7 +2198,7 @@
     "id": "dm-aufg-lauf4-01",
     "wer": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "basis": {
      "art": "rpc",
@@ -2249,7 +2249,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeErledigt : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeErledigt : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeErledigt : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Aufgabe › « Erledigt » »"
@@ -2327,7 +2327,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeVermerken : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.aufgabeVermerken : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.aufgabeVermerken : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › Gespräch › Empfehlung › « Als Aufgabe übernehmen » »"
@@ -2358,7 +2358,7 @@
     "id": "dm-erin-lauf4-01",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "basis": {
      "art": "rpc",
@@ -2409,7 +2409,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.erinnerungAbsagen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.erinnerungAbsagen : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.erinnerungAbsagen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › une Erinnerung planifiée › « Absagen » »"
@@ -2489,7 +2489,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.gelesen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.gelesen : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.gelesen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › le fil s'ouvre (la lecture se pose seule) »"
@@ -2520,7 +2520,7 @@
     "emoji": "👍",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "basis": {
      "art": "rpc",
@@ -2571,7 +2571,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.reagieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.reagieren : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.reagieren : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › un message › appui long › 👍 »"
@@ -2600,7 +2600,7 @@
    "eingabe": {
     "id": "dm-lauf4-01",
     "von": "marek.wolf@josan.app",
-    "vonName": "Marek Wolf",
+    "vonName": "Einsatzleitung",
     "an": [
      "annie@josan.app"
     ],
@@ -2655,7 +2655,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.senden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.senden : refus",
    "rezept": {
     "schirm": "msgs",
     "anker": [
@@ -2750,7 +2750,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.uebernehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.uebernehmen : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.uebernehmen : ansicht « msgs », chemin « Mitteilungen › Showroom › un message posté »"
@@ -2780,7 +2780,7 @@
     "id": "dm-lauf4-01",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "grund": "LAUF 4, essai : au mauvais collègue",
     "basis": {
@@ -2832,7 +2832,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zuruecknehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.zuruecknehmen : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zuruecknehmen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team › un collègue › mon message › « Zurücknehmen » (motif Pflicht) »"
@@ -2861,7 +2861,7 @@
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Marek Wolf"
+     "name": "Einsatzleitung"
     },
     "basis": {
      "art": "rpc",
@@ -2912,7 +2912,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dispoNachrichtenRepository.zustellen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dispoNachrichtenRepository.zustellen : refus",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dispoNachrichtenRepository.zustellen : ansicht « msgs », chemin « Kopfleiste › Dispo-Team (la réception se pose seule, à l'ouverture ou au signal) »"
@@ -2967,7 +2967,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Nachrichten & Abteilungs-Postfach » à Marek Wolf",
+   "text": "Le Master rend le droit « Nachrichten & Abteilungs-Postfach » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3152,7 +3152,7 @@
     "id": "NK-20261202-0001",
     "art": "korrektur",
     "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
-    "verantwortlich": "Tim Reuter",
+    "verantwortlich": "Materialwirtschaft",
     "frist": "2026-12-10",
     "aufgabeId": null,
     "von": null,
@@ -3534,7 +3534,7 @@
    "torOrt": "src/modules/chat/repository.js:1280",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
     "basis": {
@@ -3680,7 +3680,7 @@
    "torOrt": "src/modules/chat/repository.js:1294",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "basis": {
      "art": "rest",
@@ -3819,7 +3819,7 @@
    "torOrt": "src/modules/chat/repository.js:1294",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "basis": {
      "art": "rest",
@@ -3922,7 +3922,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : la réouverture n'envoie aucun avis ; Jonas Weber (M01) et les cloches de lohn, gf et master ne reçoivent rien de ce geste (la cloche du message qui a provoqué une réouverture automatique est celle de senden)"
+     "erwartung": "N0 : la réouverture n'envoie aucun avis ; Mitarbeiter 1 (M01) et les cloches de lohn, gf et master ne reçoivent rien de ce geste (la cloche du message qui a provoqué une réouverture automatique est celle de senden)"
     },
     {
      "porte": "chatRepository.reaktivieren",
@@ -3960,7 +3960,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : le fil d'Abteilung archivé : archiviertAm, archiviertVon et archivGrund retirés de chat:konv:a_lohn_jonas-weber, le fil revient dans le Posteingang (chatRepository.reaktivieren), passage du geste",
+   "text": "Lohnbuchhaltung : le fil d'Abteilung archivé : archiviertAm, archiviertVon et archivGrund retirés de chat:konv:a_lohn_jonas-weber, le fil revient dans le Posteingang (chatRepository.reaktivieren), passage du geste",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
@@ -3988,7 +3988,7 @@
    "torOrt": "src/modules/chat/repository.js:1294",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "drole": "mitarbeiter",
     "basis": {
      "art": "rest",
@@ -4071,7 +4071,7 @@
    "torOrt": "src/modules/chat/repository.js:1294",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
-    "akteur": "Jonas Weber",
+    "akteur": "Mitarbeiter 1",
     "automatisch": true,
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
@@ -4088,7 +4088,7 @@
      },
      {
       "was": "état final",
-      "wert": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
+      "wert": "le fil est rouvert une seule fois, par Lohnbuchhaltung ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
      }
     ]
    },
@@ -4123,7 +4123,7 @@
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
-     "endzustand": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
+     "endzustand": "le fil est rouvert une seule fois, par Lohnbuchhaltung ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
     }
    ],
    "deckt": [
@@ -4136,7 +4136,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit chatRepository.reaktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit chatRepository.reaktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "msgs",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
@@ -4290,7 +4290,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -4327,7 +4327,7 @@
     "grund": "second onglet, même retrait",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -4396,7 +4396,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.massnahmeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.massnahmeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
