@@ -1,0 +1,37 @@
+# F3 · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source a/u-app3-archiv-1112 @19d42293a9
+# ATTENTION : la ligne 2601 est aussi visee par P3 P45 (train 41) — la version donnee ici est DEJA combinee.
+# Les commentaires qui citent la migration 20261111429970 renvoient a une DOUBLURE jamais posee :
+# la RPC reellement en base est 20261112402100 (+ gardes 431170, 432890). Le code, lui, est juste.
+# REMPLACEMENT seul, 0 insertion (App.jsx reste à 22520 lignes).
+
+--- LIGNE 377
+ANCIEN:
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+NOUVEAU:
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, wocheArchivAn } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+
+--- LIGNE 2601   (COLLISION : P3 P45 du train 41 remplace DEJA cette ligne. Ci-dessous, F3 est posee SUR le resultat de P45.
+        Si P45 n'a pas ete applique, prendre a la place : ANCIEN = la ligne de base, NOUVEAU = la ligne de base + le fragment F3 seul.)
+ANCIEN (= la ligne telle que P3 P45 l'a laissee) :
+    if(j<JAHR_MIN||j>JAHR_MAX)return "jahr"; if(jahrFrei.current!==mondayStr&&(kastenKarte()||{})["plan:woche_jahr_garde"]==="ein"){const h=new Date();h.setHours(0,0,0,0);const vor=new Date(h),nach=new Date(h);vor.setFullYear(h.getFullYear()-1);nach.setFullYear(h.getFullYear()+1);if(m<vor||m>nach){frage({titel:tt("Woche mehr als 12 Monate entfernt"),text:`${tt("Jahr")} ${isoJahr(m)} · KW ${isoWeek(m)} — ${tt("Tippfehler im Jahr? Die Woche liegt mehr als 12 Monate vom heutigen Tag entfernt.")}`,okLabel:tt("Ja, Woche anlegen"),gefahr:false}).then(ok=>{if(!ok)return;jahrFrei.current=mondayStr;let r;try{r=addWeek(mondayStr);}finally{jahrFrei.current=null;}if(r==="ok")toast(tt("Woche angelegt"));else toast(tt("Woche existiert schon"),"warn");},()=>{});return "frage";}}   /* train 34 (A, enquête M2 dbik : la semaine 2056 née d’une faute de frappe) · read_from["plan:woche_jahr_garde"] : à plus de 12 mois, on DEMANDE (année + KW), on ne bloque pas ; AUS = comme avant */
+NOUVEAU:
+    if(j<JAHR_MIN||j>JAHR_MAX)return "jahr"; if(jahrFrei.current!==mondayStr&&(kastenKarte()||{})["plan:woche_jahr_garde"]==="ein"){const h=new Date();h.setHours(0,0,0,0);const vor=new Date(h),nach=new Date(h);vor.setFullYear(h.getFullYear()-1);nach.setFullYear(h.getFullYear()+1);if(m<vor||m>nach){frage({titel:tt("Woche mehr als 12 Monate entfernt"),text:`${tt("Jahr")} ${isoJahr(m)} · KW ${isoWeek(m)} — ${tt("Tippfehler im Jahr? Die Woche liegt mehr als 12 Monate vom heutigen Tag entfernt.")}`,okLabel:tt("Ja, Woche anlegen"),gefahr:false}).then(ok=>{if(!ok)return;jahrFrei.current=mondayStr;let r;try{r=addWeek(mondayStr);}finally{jahrFrei.current=null;}if(r==="ok")toast(tt("Woche angelegt"));else toast(tt("Woche existiert schon"),"warn");},()=>{});return "frage";}}   /* train 34 (A, enquête M2 dbik : la semaine 2056 née d’une faute de frappe) · read_from["plan:woche_jahr_garde"] : à plus de 12 mois, on DEMANDE (année + KW), on ne bloque pas ; AUS = comme avant */if(typeof wocheArchivAn==="function"&&wocheArchivAn()&&j>new Date().getFullYear()+2)return "jahr";   // 12.11 · M2 ARCHIV (fiche plan-woche-archivieren) : sous EIN, au plus l'année courante + 2 (la semaine 2056 était une faute de frappe) ; AUS = 2000..2099 comme avant
+
+--- LIGNE 7772
+ANCIEN:
+        else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+NOUVEAU:
+        else if(r==="jahr")toast(wocheArchivAn()?tt("Nur Jahre von 2000 bis {j} — eine Woche weiter in der Zukunft ist meist ein Tippfehler im Jahr.").replace("{j}",String(Math.min(2099,new Date().getFullYear()+2))):tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+
+--- LIGNE 11144
+ANCIEN:
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
+NOUVEAU:
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}{/* 12.11 · M2 ARCHIV (20261111429970, fiche docs/schalter/plan-woche-archivieren.md) : sous read_from["plan.woche_archivieren"]="ein" seulement, et par le droit nommé plan.archivieren (à défaut master seul : le serveur n'accepte que administrator, 42501 sinon) ; le serveur ne prend qu'une semaine VIDE. */}{!nurLesen&&wocheArchivAn()&&rechtOderStandard("plan.archivieren",drole,["master"])&&week?.tag&&<button className="btn-ghost" data-anker="plan-woche-archivieren" onClick={async()=>{const ok=await frage({titel:tt("Woche archivieren?"),text:weekLabel(week),details:tt("Die Woche verschwindet aus der Wochenliste. Nur eine leere Woche kann archiviert werden. Nichts wird gelöscht."),gefahr:true,okLabel:tt("Ja, archivieren")});if(!ok)return;const {data:r,error}=await supabase.rpc("plan_woche_archivieren",{p_tag:week.tag});if(error){toast(error.code==="42501"?tt("Nur der Administrator kann eine Woche archivieren."):(error.message||tt("Archivieren fehlgeschlagen")),"err");return;}if(!r||r.ok!==true){const g=r&&r.grund;toast(g==="woche_nicht_leer"?tt("Die Woche ist nicht leer — nur eine leere Woche kann archiviert werden."):g==="aus"?tt("Archivierung ist ausgeschaltet"):g==="schon_archiviert"?tt("Die Woche ist schon archiviert."):g==="woche_fehlt"?tt("Die Woche ist auf dem Server nicht bekannt."):tt("Archivieren fehlgeschlagen"),"warn");return;}toast(tt("Woche archiviert — die Wochenliste wird neu geladen."));setTimeout(()=>window.location.reload(),800);}}><LinienIcon name="doc" size={18}/><span>{tt("Woche archivieren")}</span></button>}
+
+--- LIGNE 11156
+ANCIEN:
+          else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+NOUVEAU:
+          else if(r==="jahr")toast(wocheArchivAn()?tt("Nur Jahre von 2000 bis {j} — eine Woche weiter in der Zukunft ist meist ein Tippfehler im Jahr.").replace("{j}",String(Math.min(2099,new Date().getFullYear()+2))):tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+
