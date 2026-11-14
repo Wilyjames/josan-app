@@ -786,7 +786,7 @@ export const AKTION_LABEL = {
   plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
-  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // UK-01 : les deux pas du bureau (übernehmen, erledigen) — unterkunft/repository.js:2560 et :2579
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
