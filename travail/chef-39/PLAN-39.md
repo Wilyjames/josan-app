@@ -160,3 +160,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D14 précision (…ilr0) : 4 des 5 rouges D1 VERTS sur @be46 ; reste sim5-verlauf-spanne-appelants (buero.js:810 cité) rouge aussi sur D13 seule → demandé à paiea39 + app37 (remettre la ligne). verw-c complet hors banc sondes (…x69h).
 - 00:25Z : verw-c COMPLET (nav37b …vqne) : banc sondes vert seul sur 39 @5a99 et @5963 → nav 294/294, node 4209/4209, 0 rouge.
 - 00:28Z : jeton App.jsx rendu sans usage par css37b (design-stamm5 pas prêt) → DONNÉ à gf38 (rang 7, T36 W3), base @9e4c. sim5 réglé par paiea39 (m3/d13-sim5-39-1114 @c4bae9bcea) → app37 le prend dans D13.
+- sim5 : corrigé par app37 dans D13 @e29e1484b9 (fait foi) ; r-paie-39 la merge dans D14 ; branche de paiea39 m3/d13-sim5-39-1114 abandonnée.
