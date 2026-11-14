@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | C1a : PREPA + décisions M5 …1cjp intégrées ; GF-04 @97460a1211 sans conflit sur le candidat @e80fdb44ef ; 1er jeton App.jsx+roles.js au gel définitif | EN COURS | — | commit définitif du gel du 39 |
+| M2.a2-durch | C1a : PREPA à jour (GF-04 en attente M4 ; F1 préparé : conflit App.jsx, 2 l. passées dans StammdatenSchirm.jsx = C9 ; lignes GfCockpit de C2a reçues) | EN COURS | — | gel définitif du 39 ; porteur des 2 l. StammdatenSchirm de F1 |
 | M2.s-maplan37 | C1b : PREPA écrite (5 items, travail/M2.s-maplan37/PREPA.md) ; GF-12 déjà en prod (retrait proposé) ; GF-26 est dans projekte/logic.js (→ C3 ?) ; GF-25 bloqué (texte de l'ordre du 24.10 introuvable) | EN COURS | — | commit du gel du 39 ; OUI sur 2 interrupteurs (GF-19, GF-21) ; ordre logic.js GF-07 → GF-19 → GF-20 → GF-21 ; texte de l'ordre du 24.10 |
 | M4.r-paie-39 | C2a : PREPA + carte des conflits sur gel candidat @e80fdb44ef ; GfCockpit remis à C1a | RENDU (prépa) | coord/bus-1111 travail/M4.r-paie-39/PREPA.md | gel 39 définitif ; décisions M4 (ST-03/04, D1/D3–D6, GF-14) |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
