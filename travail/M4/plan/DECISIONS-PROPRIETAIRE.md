@@ -97,3 +97,12 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - L5 (RAPPELS, 42) « Letzte Erinnerung » : (b), sans colonne, clé AUS.
 - A18 (ablage.js, src/lib, écrit par a2-droits) : s-lib37 est archivée. Les quatre yeux sont faits par SOCLE.
 - t12 (ETAT-CIBLE 153/154) : il est porté par M5 B. B n'est pas COMPLET tant que 154/154 n'est pas vert.
+
+## 12:05Z — décisions M4 (suite)
+- P100 G4 : la « décision écrite » (audit des notifications l.348, « pas de correctif ») vient d'un audit. Elle n'est PAS dans les décisions du propriétaire. Le PLAN prime : G4 au 42, derrière une clé AUS.
+- L5 : la décision (b) de 12:03Z est RETIRÉE. CTRL a établi que m-R1 est couvert et que le reste relève de R1 ancien, refusé par le propriétaire. L5 = la lecture seule (faite, voir L5-RESULTAT.md). Pas de 3e étage, pas de texte « Letzte Erinnerung ».
+- A11Y P99-D :
+  - (a) toast ≥1440 : ancré au bord droit de la colonne de contenu, pas de la fenêtre. À 320 : pleine largeur moins 16 px de chaque côté, au-dessus de la barre du bas. Derrière la clé du lot, contrôle nav37 avant allumage.
+  - (b) seuil 430 → 620 pour les 3 pièces solidaires seulement (.mobbar, --mobbar-raum, .content). Le reste du bloc @media(max-width:430px) ne bouge pas.
+  - (c) on retire la place de 72 px quand il n'y a pas d'image. Rien ne change quand l'image existe. .wis-kopf : mesure nav37 avant d'écrire.
+- Captures n°7 et fahrzeug_notiz_eng prouvées : allumage APRÈS la pose du 39, une à la fois, avec le verrou.

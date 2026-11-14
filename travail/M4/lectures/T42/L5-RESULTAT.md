@@ -5,4 +5,4 @@
 - ③ 0 marque auto_vor/auto_nach sur 30 jours ; 0 ligne dans le journal. MAIS 0 team_anforderung créée sur 30 jours : le cron tourne à vide parce qu'il n'y a rien à prévenir, pas parce qu'il est en panne.
 - ④ 0 cas nach-frist non prévenu, 0 cas vor-frist : aucun défaut mesuré.
 - ⑤ empreintes identiques prod = staging : auto_erinnern 441d54a0…, team_ma_konto dffb3cd4… (toutes deux security definer).
-DÉCIDÉ (M4) « Letzte Erinnerung d'emblée » : (b) le texte « Letzte Erinnerung » sur la cloche d'après-frist quand la frist a plus de 3 jours. Pas de colonne neuve, pas de 3e étage. Clé AUS.
+RETIRÉ 12:05Z : pas de « Letzte Erinnerung » (m-R1 couvert, le reste est R1 ancien, refusé). L5 = lecture seule.
