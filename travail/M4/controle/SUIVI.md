@@ -1196,3 +1196,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 2026-11-14T22:35:56Z — passe 22:35Z (M6.CTRL)
 - FEU prod 40 M4 22:31Z (vrzj/htuu) ; geste M6 en cours ; pose-production-40/ pas encore là. Verrou TRAIN 40 tenu.
 - Hotfix abgerechnet, partie voiture : liste socle-reseau (6b94) VALIDÉE avec 3 compléments (Tankgeld DEDANS par M4 bqh9 ; App.jsx:10576 autoNamen à classer ; banc témoin Doppelschicht inchangée). kostenAnteil + conso kraftstoff + autres lecteurs e.auto → HORS du hotfix, vers l'AUDIT DIAG (M4 bqh9, avant 23:30Z) pour choix du propriétaire.
+
+## 2026-11-14T22:43:35Z — TRAIN 40 EN PRODUCTION, contrôlé (M6.CTRL)
+- Contrôle par commande de pose-production-40/ : 14 logs ; les 14 versions de LISTE-40 dans schema_migrations prod, aucune dans schema-avant ; 030100 absent ; bundle index-D1oSZj9M.js (= staging 5fc8653fd6) ; err24 prod +2 = 0 ; aucun motif de secret. VERROU LEVÉ. +15 prod à 22:51Z = lecture due.
+- VW-04 (41) T41/VW-04.txt recontrôlé : l.102 (avec eigeneBueroTage), 21835, 21898, 3289 IDENTIQUES au 41 @a7d49295c2 → CONFORME.
+- Hotfix abgerechnet : socle-reseau signale le DOUBLE SERVEUR (Wächter uk_bedarf, 20261111305000 l.82 repli gemeldet) → migration A.mig nécessaire pour « aucune Glocke » ; élargit le périmètre (« aucun autre fichier ») → décision M4.
+- ST-21 (42) m5/t42-st21-1114@b6c3ec29b9 : en attente des captures nav37 (après le hotfix).

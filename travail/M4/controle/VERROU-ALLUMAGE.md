@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = TRAIN 40** (posé par M6.CTRL 2026-11-14T21:59:41Z ; STAGING FAIT 22:08:50Z→22:10:29Z, contrôlé 2026-11-14T22:13:15Z ; GARDÉ jusqu'à la prod 40 (FEU M4 séparé) : la porte prod n'accepte le témoin staging que 30 min ; n°7 prod et n°8 ATTENDENT)
+**allumage en cours = AUCUN** (levé par M6.CTRL 2026-11-14T22:43:35Z ; TRAIN 40 en PROD 22:34:51Z→22:38Z, err24 prod +2 = 0 ; +15 prod (22:51Z) = lecture due — une erreur = rollback prioritaire ; suite : hotfix abgerechnet (nouveau verrou), n°7 prod, n°8)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
@@ -16,3 +16,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-14T19:32:00Z | fuhrpark:schaden_jedes_fahrzeug (n°7) | STAGING SEUL 19:43:01Z an, err24 staging 0 | LEVÉ M6.CTRL 2026-11-14T19:44:26Z (prod : nouveau verrou après la preuve) |
 | 2026-11-14T21:59:41Z | TRAIN 40 staging (gel @5fc8653fd6, LISTE-40) | conditions : (1) captures nav37 60/0 sur 6534be05d0, valables pour 5fc8653fd6 (build des deux arbres par M6.CTRL : après normalisation des empreintes de noms, seul le morceau de données gate-sweep diffère ; sw.js = ordre de liste) ; (2) prérequis : ferme diff 0 neuf, kontrollen DIAG 146/146, E66 nommé, gel ⊇ prod (patch-id) ; (3) rien d'autre en cours | POSÉ M6.CTRL 2026-11-14T21:59:41Z — en attente du FEU M4 |
 | 2026-11-14T22:13:15Z | TRAIN 40 staging — contrôle CTRL | poser.sh 14/14 rc=0 (22:08:50Z→22:09:53Z) ; schema_migrations staging : 14/14 versions de LISTE-40 présentes (grep par commande), total 1004 ; deploy:staging index-D1oSZj9M.js, version f5415f89…, témoin 22:10:29Z ; journaux sans secret (seuls des noms de rôle) | GARDÉ pour la prod 40 ; err24 +2 et +15 (22:25Z) dus |
+| 2026-11-14T22:43:35Z | TRAIN 40 PRODUCTION (gel @5fc8653fd6, LISTE-40) | FEU M4 22:31Z ; deploy:staging refait 22:34:36Z ; photo avant 987 versions, aucune des 14 ; poser.sh 14/14 rc=0 22:34:51Z→22:35:53Z ; schema_migrations prod 14/14 de LISTE-40 (grep par commande), 1001 ; 030100 absent ; bundle prod index-D1oSZj9M.js = staging ; err24 prod +2 = 0 ; journaux sans secret | LEVÉ M6.CTRL 2026-11-14T22:43:35Z (+15 prod 22:51Z dû) |
