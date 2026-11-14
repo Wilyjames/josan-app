@@ -1045,3 +1045,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Point 6 : remesure des lignes passe 3 sur les têtes actuelles en cours (scratchpad), tableau à la passe 18:11Z.
 - m3/* inchangés (191). Refus : 0.
 - 18:06Z : GEL CTRL (M4 18:03Z). Section FINAL écrite dans REPRISE-CTRL.md. Outils poussés sous controle/outils/. Passe 18:11Z annulée. Veille sans geste.
+
+## 2026-11-14T18:13:25Z — M6.CTRL reprend (REPRIS CTRL 18:11Z) ; VERROU n°1 allumage 38
+- M6.CTRL est le contrôleur (feux, verrou, SUIVI, COUVERTURE). ACCUSÉ FINAL 18:08Z ; COUVERTURE passe 6 : controle/COUVERTURE-PASSE6.md.
+- Hotfix m4/hotfix-1114-dispo-fein : absent d'origin → ordre M6 : allumage 38 n°1 d'abord.
+- n°1 `abwesenheit:aenderung_nach_genehmigung`, 3 conditions vérifiées par commande :
+  (1) captures nav37 AUS/EIN 390/1440 clair/sombre 0 défaut sur cad00277cf (12:11Z) ; cad00277cf ancêtre de fe28c08b14 (prod) et les 4 fichiers lecteurs (aenderung.js, MaUrlaubAenderung.jsx, UrlaubAenderungen.jsx, abwesenheit/repository.js) IDENTIQUES entre les deux (git diff vide) = même preuve que n°7 ; nav37 60 captures fe28c08b14 0 défaut (17:43Z) ;
+  (2) clé absente de PLAN-2/PLAN-4 § 4 (grep 0) ; garde SQL 20261113432320 dans le gel ET posée en prod (pose/logs/pose-production/20261113432320.log) ; « après la pose du 39 » tenu (prod 39 17:49Z) ;
+  (3) aucun autre allumage en cours (verrou AUCUN depuis 17:52Z).
+- VERROU POSÉ. Geste : M6 seul, feu M4 (DECISIONS 17:51Z). Forme : value || clé, avant/après relus, staging → err24 staging → prod → err24 2 et 15 min ; rollback value - clé. Le verrou se lève sur la preuve de M6.
