@@ -938,3 +938,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Résolution donnée à ASM-41-42 (URGENT, avant la cascade) : forme du 41 gardée, (B) et son import sortent, fiche VERLAUF ; banc a18-1114 rejoué, remplacé par p52-feld clause par clause s'il juge (B). a2-droits corrige sa reprise. Rien ne change de train.
 - PERF : la mesure finale H9 au 43 n'a pas de ligne dans TRAIN-43 → M4. H7 = m4/t42-h7-base42-1114 @81b5f12acd.
 - SOCLE : feu pour rejouer audit-schirm-rendu sur 41 @de9ab99c9b.
+
+## 17:24Z — décisions M4 17:23Z, B14, A18, 433310, ST-04
+- 41 @a3d3320c5f = de9ab99c9b + e7dba5fa1d + a3d3320c5f (uk-suite), E64 = 0. CONFORME.
+- Cascade 41 → 42 ARRÊTÉE par ASM (A18 : deux clauses coexisteraient). La résolution CTRL de 17:23Z correspond à sa proposition → feu confirmé.
+- B14 serveur (A.mig) : 9642d99804 sans SQL ; le droit personal.gesundheit_lesen EXISTE déjà (catalogue 20261028030000 l.1268, semis, prod). Rien à créer. Trou réel : le masque n'est qu'à l'écran, le serveur envoie le nom de l'examinateur et la note → décision M4 (projection serveur sous clé AUS : au 42 ou au 43). Reco CTRL : (a) au 42 (B14 = client, comme la source), projection → TROUS ou 43 sur décision M4. personal.gesundheit_lesen absent de rechteKatalog.js → a2-droits, dans B14.
+- 433310 : PAS de collision dans NUMEROS. 433310 = B5 (P36), attribué 12:03Z (l.223) ; A16 a reçu 433610 (l.197, « PLAN-2 433310 »). Seule la table de PLAN-2-DROITS-SERVEUR.md l.250 dit encore 433310 pour A16 : texte périmé (fichier M4).
+- ST-04 (A7 : avertissement à la clôture du mois en cours) : l'écran REFUSE déjà la clôture du mois courant (AUD-D16-G5-002, au gel) ; abschluss.laufender_monat_zu (13.11) ferme aussi la porte du dépôt, mais seulement sous EIN. Cette clé n'est ni dans ALLUMAGES-38 ni dans ALLUMAGES-43 ni dans TRAIN-43. Verdict : le geste visible est COUVERT (refus plus fort qu'un avertissement) ; la porte n'est couverte que si l'allumage est inscrit → à M4.
+- P31 réservé à A11Y dans PORTEURS-40-43 (sonde navigateur, jsdom vert par construction).
+- RAPPELS : la ligne P100 (TRAIN-42 l.68) est tronquée après « ; No ». Le texte complet (PLAN-3 l.125) ajoute « Notfall d'avant le 01.11 sans bouton (b3-2) ; retrait d'une Erinnerung adressée par la présence (mn8) » → M4 corrige le registre.
