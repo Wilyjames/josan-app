@@ -295,3 +295,9 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 
 ## 17:13Z — M4 : sicherung-taeglich (signal PERF via CTRL)
 Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en prod le 14.11 vers 04:03Z. Premier passage : 15.11 à 01:17Z. 0 passage aujourd'hui = normal. Tâches cron : 0 échec. À VÉRIFIER le 15.11 après 01:30Z : un passage succeeded + une photo « taeglich » dans public.sicherungen.
+
+## 17:22Z — M4
+- err24 0.6 h : 3 lignes, toutes « Hook ran successfully » → 0 erreur.
+- TRANSFERT vers M6 : dossier complet (LISEZMOI, BRANCHES, PROMPT, reprises en cours). Plafond de sessions levé par le propriétaire.
+- Gel 41 : 41 @de9ab99c9b ; la fiche zuruecksetzen sans noms est le dernier verrou kontrollen. Livrés non posés (C-LN-a, ma-a, P33) → liste M5 → CTRL.
+- 42 : collision 433310 à trancher par A.mig et CTRL.
