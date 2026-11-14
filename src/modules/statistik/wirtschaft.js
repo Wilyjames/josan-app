@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js";   // M2 hotfix marge : la part d'une facture, une seule règle import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // ST-17 (train 42)
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
