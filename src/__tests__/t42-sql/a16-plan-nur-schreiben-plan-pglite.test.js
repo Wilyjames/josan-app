@@ -5,7 +5,8 @@
 //   ① AUS : teamleiter réécrit l'heure (RPC et REST), ln_manager coche sa LN — comme aujourd'hui ;
 //   ② AN : teamleiter refusé (RPC 42501, REST 0 ligne) ; ln_manager garde SES colonnes, pas l'heure ;
 //      Material garde sa mosaïque ; Geschäftsführung écrit tout ; la branche MA de zuweisungen reste ;
-//   ③ rejeu : une seule greffe, mêmes policies ; droits d'exécution des fonctions neuves.
+//   ③ rejeu : une seule greffe, mêmes policies ; droits d'exécution des fonctions neuves ;
+//   ④ (a2-droits) croisés RPC, geste mixte, d[5], REST ln_nr + von en un UPDATE.
 //  Monde de la matrice RLS (droits de PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -121,5 +122,47 @@ describe("A16 · 433610 · le Wochenplan s'écrit avec schreiben.plan (sous AUS)
       "public.plan_spalten_ohne(jsonb,boolean,boolean):anon": false, "public.plan_spalten_ohne(jsonb,boolean,boolean):authenticated": false,
       "public.plan_woche_nur_eigene_spalten(text,jsonb,jsonb):anon": false, "public.plan_woche_nur_eigene_spalten(text,jsonb,jsonb):authenticated": false,
     });
+  });
+
+  // ── Compléments demandés par a2-droits (quatre yeux, RELECTURE-A16-433610.md, 14.11) ──────────────
+  it("④a AN, RPC croisé : LN sur la mosaïque, Material sur la LN, LN sur une personne ou le client → 42501", async () => {
+    await schalter(true);
+    expect(await geste("lnb", matGeste)).toEqual({ fehler: "42501" });
+    expect(await geste("material", lnGeste)).toEqual({ fehler: "42501" });
+    expect(await geste("lnb", (w) => { w.blocks[0].p[0][0][1] = "Test Bernd"; })).toEqual({ fehler: "42501" });
+    expect(await geste("lnb", (w) => { w.blocks[0].d[1][1] = "Kunde Y"; })).toEqual({ fehler: "42501" });
+    await schalter(false);
+  });
+  it("④b AN, RPC geste mixte : LN + heure dans la même écriture → refus entier, rien d'écrit (relu en chefin)", async () => {
+    await schalter(true);
+    expect(await geste("lnb", (w) => { lnGeste(w); heure(w); })).toEqual({ fehler: "42501" });
+    const w = (await als("chefin", lesen)).woche;
+    expect([w.blocks[0].d[0][3], w.blocks[0].rn, w.blocks[0].d[1][0]]).toEqual(["", "", "07:00 - 15:00"]);
+    await schalter(false);
+  });
+  it("④c AN, RPC : la colonne LN d[5] est à LN", async () => {
+    await schalter(true);
+    const l = await geste("lnb", (w) => { w.blocks[0].d[0][5] = "L-5"; });
+    expect(l.ok, JSON.stringify(l)).toBe(true);
+    expect(l.woche.blocks[0].d[0][5]).toBe("L-5");
+    await schalter(false);
+  });
+  it("④d AN, REST : un seul UPDATE ln_nr + von par LN → refus entier (jeton du hook, comme en prod)", async () => {
+    await schalter(true);
+    const ev = { user_id: KONTEN.lnb.sub, claims: { sub: KONTEN.lnb.sub, role: "authenticated" } };
+    const claims = (await q("select public.custom_access_token_hook($1::jsonb) r", [JSON.stringify(ev)]))[0].r.claims;
+    expect(claims.user_role).toBe("ln_manager");
+    const sk = `plan:${TAG}:b0:t0`;
+    const vor = (await q("select ln_nr, von from public.schichten where source_key = $1", [sk]))[0];
+    await db.exec("begin");
+    let r;
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(claims)]);
+      await db.exec("set local role authenticated");
+      r = (await db.query("update public.schichten set ln_nr = coalesce(ln_nr, '') || 'x', von = von + interval '1 hour' where source_key = $1", [sk])).affectedRows;
+    } catch (e) { r = { fehler: e.code }; } finally { await db.exec("rollback"); }
+    expect(r).toEqual({ fehler: "42501" });
+    expect((await q("select ln_nr, von from public.schichten where source_key = $1", [sk]))[0]).toEqual(vor);
+    await schalter(false);
   });
 });
