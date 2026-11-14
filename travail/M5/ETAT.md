@@ -16,4 +16,4 @@ Mis à jour : 14.11 08:56Z
 | M1.ba-22 | T40 geste 38 n°1 : correctif fusionné dans le gel (cad00277cf) ; PREPA 41 en cours d'affinage | RENDU | m5/t40-aenderung-geste-1114@3a5cfbd8dd | commit du gel DÉFINITIF pour écrire MT-08 et MT-05 |
 | M1.ba-18 | 12:19Z · UK-01 (T40) | RENDU | m5/t40-uk-01-1114@fe80ed4f43 | lignes backup.js l.279 + kvEigen.js l.38 dans lignes/T40/UK-01.txt (a2-droits) ; ProfilMaquette.jsx (ecran MA) hors couloir : a placer |
 | M2.s-noms37 | P57 + P18 D5 (part Verwaltung) | RENDU | m5/t41-c9-1114@388b212188 ; m5/t40-p18-verw-1114@6e7170e233 | VW-05 hors couloir ; 2 décisions du C ; recaler t39-rouges ? |
-| M1.a3-sql | T41 : FZ-03 + GF-11 + UK-09 rendus ; ST-12 en cours | EN COURS | m5/t41-sql-1114@c02f3faa81 | 3 numéros de migration (M4) |
+| M1.a3-sql | T41 : FZ-03, GF-11, UK-09, ST-12 rendus | ATTENTE | m5/t41-sql-1114@b2545316d6 | 4 numéros de migration (M4) |
