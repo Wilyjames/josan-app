@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 12 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 13 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -114,6 +114,8 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | m1/ba-04-chantier-1111@0e9e7fe4dd (et wagon 1 @f594927c7b) | projekte F1–F13, H2/H3 krank, Lohn-Monat | PAS EN PROD : ni @f594927c7b ni @0e9e7fe4dd ancêtres de @86cba9abef ou @536a7f2678 ; src/modules/durchfuehrung/krankZurueck.js, src/modules/projekte/lvGesendet.js, lvNachtragTuer.js, feldWert.js absents de @86cba9abef ; déjà compté par AX1-m1-2 (19 À REPRENDRE, RENDU 20261114T051950Z) |
 | m2/zero-g10-verlauf-maske-1111@02e5d83bde | masque Lohn du Verlauf côté serveur (429910) | DÉJÀ EN PROD sous un autre numéro : supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql et 20261112431410 @86cba9abef ; LAISSÉ par h0qw « 429910 (posé sous 431350) » |
 | m2/fautes-app-nw-1112@f8b8e63c4b, m2/preuve-34-ensemble-1112@0c3793fefb | fautes app (hors ligne, material, LN) | PARTIEL : fichiers neufs material/LN/Postfach/Gerät présents @86cba9abef ; src/data/netzTot.js absent, la notion est reprise dans src/AuthGate.jsx:669 (`notausgangRef.netzTot`) ; reste non détaillé |
+| inbox/M2/20261112T071652Z-A-M2-gamn.md (ordre du propriétaire 07:20Z) | Josan Assistant « nouvelle dimension » : constats à corriger | PARTIEL : plan m2/plan-smart-1112@b28ad9eb8b en prod ; kennzahlen désormais affichées (src/modules/kennzahlenSchirm/), zustaendigkeit lue (src/modules/assistent/zustaendig.js), tagesvers/maVers importés @86cba9abef. RESTE PAS EN PROD : titres de manuel en français cités par l'assistant, src/lib/assistent/handbuchIndex.js:16 « Index par tâche » @86cba9abef ; aucune branche de correction trouvée (« jamais écrit ») |
+| inbox/M2/20261113T040554Z-M1-M2-g3sk.md (« Où en est le SMART ? ») | plan d'allumage SMART, interrupteur par interrupteur, avec heures | code DÉJÀ EN PROD (selon le message, depuis le 35) ; état des interrupteurs en base non lu (lecture prod interdite) ; plan d'allumage avec heures non retrouvé sur le bus |
 
 ### 0.h VERDICT FINAL « ABANDONNÉS » (inbox/M2.chef-37/20261113T195048Z-M4-M2_chef-37-h0qw.md, tranché sur demande du propriétaire) — items PRIS au 39
 
