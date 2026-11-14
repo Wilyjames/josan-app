@@ -184,3 +184,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - verlauf.ein_lesen : fiche docs/schalter par VERLAUF (+ ETAT-CIBLE seulement si une migration la lit) ;
   - lohn.abschluss_journal_nur_anfuegen : fiche + ETAT-CIBLE par A.mig (elle vient de la SQL) ;
   - plan.woche_archivieren : elle disparaît avec la correction de F6 (clé canonique planung:woche_archivieren).
+- 13:28Z · akteNoetig.js (41) : un seul écrivain, PERF (H7, PLAN-2 l.138 ; sa demande de 12:39Z listait akteNoetig.js « neuf » et 3 lignes en fin de rechte.js). PERF livre akteNoetig.js ET l'export rechteProfil de rechte.js (quatre yeux a2-droits) dans H7. C9 (P57, M5) RETIRE sa copie venue de la vieille branche K3 (fix/k3-ma-dokumente, jamais en prod) et n'importe que le fichier de PERF. Ordre de fusion au 41 : H7, puis C9.
