@@ -23,7 +23,7 @@
  *  exige l'égalité. */
 export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung",
   // 27.10.2026 — sans montants par personne pour qui n'a pas lohn.betraege_lesen (20261027040400)
-  "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
+  "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss", "state:lohnfreigabe",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)  + L-D7 v2 13.11.2026 : Freigabe sans Brutto sans lohn.freigabe_brutto_lesen (20261113433000)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
   // notation-brett 07.11.2026 — Schwarzes Brett : sa Zielgruppe, sa signature (20261107132600)
