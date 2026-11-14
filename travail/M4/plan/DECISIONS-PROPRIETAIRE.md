@@ -70,3 +70,12 @@ Application (M4) :
 4. Restent INTERDITS quoi qu'il arrive (aucune « recommandation » ne les lève) : DELETE en prod, refus du propriétaire (vidéo, AD-4, 030100, T45, R1 ancien, kvs:lohnsaetze, Q4), ArbZG allumé, correction de paie par SQL, secret dans un commit, force-push, PR, toucher main, retirer un droit sans interrupteur AUS.
 5. GF-25 (texte de l'ordre du 24.10 introuvable) : n'attend plus. M5 le code selon sa meilleure lecture du plan (PLAN-4), DERRIÈRE un interrupteur AUS, et l'écrit dans DECISIONS (« GF-25 : lecture retenue … ») ; le propriétaire pourra corriger avant l'allumage.
 6. Les boucles tournent seules : M4 (synchro 10 min), CTRL (passe 12 min), coordinateurs M3 et M5 (synchro 10 min, programmée par eux-mêmes avec send_later). Aucun ne s'arrête faute de réponse.
+
+## 14.11 ~11:06Z — RÈGLE DES TRAINS (ordre du propriétaire, reçu par CTRL, travail/M4/controle/REGLE-TRAINS.md)
+Verbatim : « Rien ne part dans un autre train. S'il y a un conflit, le conflit doit être solutionné immédiatement par une fenêtre. Rien n'a le droit d'aller dans un autre train ou d'être déplacé dans un autre train parce qu'il fait conflit. Le déplacement hors programme d'un train pour l'autre doit être fait en cas de force extrêmement majeure. Mais sinon, le plan doit être scrupuleusement respecté, quelles qu'en soient les conditions. »
+Remises en ordre par M4 (11:08Z) :
+- P029-3 reste au 41 dans P2 E5 (SOCLE) ; ma mention « en tête du 42 » est ANNULÉE.
+- A5 (433010), A7 (432980), B15 (432970) REVIENNENT au 41 (programme). Le conflit de dépendance (433050 / 432990 d'E7 au 40 lisaient la reconnaissance de session de 433010) est RÉSOLU au 40 par A.mig : 433050 et 432990 ne doivent dépendre d'aucun objet du 41 (garde propre, ou absence tolérée), dry-run cumulé à l'appui.
+- GF-04 REVIENT au 41 (TRAIN-41.txt l.119). Il quitte la tête de la file du 40. Au 41, ordre des lignes : J1 d'abord, GF-04 ensuite, E5 en dernier.
+- J5 (40) : son contenu était déjà présent AVANT la fusion de m3/tutorial-13-39-1113 (la fusion n'a rien apporté). Rien n'a donc été avancé : J5 reste un item du 40, livré au 40 comme CONTRÔLE (les 13 chapitres vérifiés sur le candidat 40). Aucun retrait de code.
+- Correctifs des allumages 38 (n°1 geste MA, fahrzeug_notiz 403, n°7 défaut 390, n°5 cron) : ce sont des corrections d'un train DÉJÀ EN PROD (38). Ils sont faits TOUT DE SUITE et entrent dans le gel 39 comme petites corrections. Le gel les attend (petits, déjà en cours) ; les allumages 38 suivent la pose du 39.
