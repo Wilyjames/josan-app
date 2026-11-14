@@ -595,7 +595,7 @@ export function normDokument(d) {
   return {
     id: txt(d.id),
     wurzel: txt(d.wurzel) || txt(d.id),
-    vorgaenger: txt(d.vorgaenger) || null,
+    vorgaenger: txt(d.vorgaenger) || null, ...(txt(d.folgeVon) ? { folgeVon: txt(d.folgeVon) } : {}),   // P75 · QCM D4 : der Folge-LN zeigt auf die signierte Fassung (folgeLn.js) ; nur wenn gesetzt (AUS ln:folge_ln : nie gesetzt)
     version: Number(d.version) > 0 ? Number(d.version) : 1,
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),

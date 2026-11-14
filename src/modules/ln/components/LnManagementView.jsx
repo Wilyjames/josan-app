@@ -106,7 +106,7 @@ function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
   return <span className="wchip" style={{ background: C.primPale, color: lesbarAufHell(C.primDeep) }}
-    title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
+    title={tt(m.hinweis || "Herkunft des Leistungsnachweises")} data-anker="lnb-quelle" data-quelle={quelle}>{tt("Quelle")}: {m.ic} {tt(m.label)}{m.zusatz ? <> · {tt(m.zusatz)}</> : null}</span>;   // P75 · QCM D6 : « Digital » mit klarem Hinweis (m.hinweis/zusatz n'existent que sous AN ln:digital_hinweis)
 }
 function ContactActions({ tel, mail }) {
   if (!tel && !mail) return null;
