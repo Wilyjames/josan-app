@@ -1,3 +1,5 @@
+> **2026-11-14T10:58Z — FILE DE JETONS CLOSE** (ORGANISATION-PARALLELE § 4, ordre du propriétaire) : plus de jeton ; lignes de remplacement dans travail/M4/lignes/T4x/<item>.txt, appliquées par ASM-40 / ASM-41-42 dans l'ordre ci-dessous (inchangé). Ce fichier reste comme historique.
+
 # JETONS — état tenu par CTRL (délégation M4 du 14.11 ~09:54Z)
 
 Référence : travail/M4/JETONS.md (ordre). Ici : qui a le jeton, et les demandes reçues.

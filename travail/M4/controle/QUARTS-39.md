@@ -33,3 +33,12 @@ Rejeu isolé sur le gel : les 8 fichiers restent rouges (déterministes). Logs c
 |---|---|---|
 | w2-datenschicht P04 (2) : carte echtzeit-karte engendrée ≠ dépôt ; clé state:gfleitlinien nommée sans lecteur | non | OUI — porteur gfleitlinien (GF-02, gf38 L5) ; echtzeitKarte.js régénérée |
 | w2/m02-manifest-rekonstruktion-pglite (1) : 6 écarts hors manifest-abweichungen.json (d8_ohne_zuweisungen ×2, presence_genehmigt_pruefen, push_nicht_stoeren_lage, schicht_storno_benachrichtigen, schicht_version_sync) | non | OUI — A.mig (registre manifeste ; lié à 433070/433080 remis au dépôt) |
+
+## Quart 1 (PERF) — RENDU 2026-11-14T10:58Z, sur e4e81dda84, prod de réf. 86cba9abef
+| fichier > test | rouge en prod ? | suite |
+|---|---|---|
+| anciens-39/a1-stamm-konten-404 ①②③ | fichier absent | = 3A ; M5 B |
+| k4/quelle-fehlt-lesematrix ⑤ (miroir en retard, voulu par 0290b1bb68) | test absent en prod | NEUF → M5 B : corriger le miroir ou sortir le test avant gel |
+| lauf4/sceaux-morts-aucun-de-plus ② (12 sceaux) | OUI, mêmes 12 | dette, pas au gel |
+| q6-app-1112/kraftstoff-adressen-freigegeben (2 imports rechte.js dans App.jsx l.227/289) | fichier absent, défaut présent en prod | App.jsx = lignes ; porteur à nommer par M4 |
+| parcours-015-1111/tl-abwesenheiten-schirm, tl-antraege-schirm : REFUS de garde (lanceur-sur.sh absent du gel, vit sur m2/piege-proxys-1112 @497c453ffc) | — | ÉCART E52 : à inscrire au train (rien ne se perd) |
