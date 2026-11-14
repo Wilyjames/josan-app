@@ -1004,3 +1004,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - RAPPELS m4/t41-sandkasten-1114 @e4b7fb3263 (base de9ab99c9b) : sandkasten.mjs +65/-3, banc neuf (148 l.), repository.js = export de nichtAvisMotif seul, E64 = 0, 0 assertion retirée ; 29/29 (rejeu des présumés + p72-d1-20/24). En relecture DIAG avant RENDU.
 - Historiques : RAPPELS @c00da3c64 (985 messages) ; ASM-40 NON ÉCRIT (push refusé par la garde de sa session, il ne contourne pas) → M4/propriétaire.
 - A.mig 433000 : _welt.js sert à 90 bancs → mesure longue autorisée (environ 2 h max), table avant le push.
+
+## 17:38Z — B14 serveur relu
+- SOCLE-RESEAU, relecture tierce de A.mig @68a748a8e6 : OUI (monde = rollenrechte-produktion.json, 1864 lignes ; dokumente.medizinisch.select = administrator, geschaeftsfuehrung, verwaltung ; ④ mord par mutation ; ③ prouve que ① n'est pas muet ; même magasin state:verwaltung que le client). → ASM-41-42, cherry-pick dans le 42. La ligne NUMEROS « couvert par 120500 » attend la confirmation (b') de M4.
