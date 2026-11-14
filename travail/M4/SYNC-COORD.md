@@ -249,3 +249,7 @@ PROCHAINE ÉTAPE : verrou → prod → allumages 38.
 ## 15:30Z — synchro des coordinateurs (M4 + M5)
 GEL 39 = fe28c08b14 ; staging posé ; prod en attente de nav37 (comparaison locale gel/prod) et du verrou CTRL. 40 @1f7cd7d9f9 a le gel. Décidé : P26 sans clé (hotfix du registre) ; P57-B câblé dans ProfilMaquette ; doublon P57/H7 → H7 seul ; 5(a) define DEV dans les 7 bancs ; documents générés régénérés au gel de chaque train. Prod err24 : 0 erreur (1 ligne info).
 PROCHAINE ÉTAPE : verrou → prod 39 ; 16:20Z RETOUR-M3 (M5) ; 16:30Z décision du retour de M3.
+
+## 15:43Z — synchro des coordinateurs (M4 + M5 + M3)
+M3 DE RETOUR : couloirs anciens chez M5 jusqu'à la fin de leur train ; M3 = LOT A (ferme 40 par le haut, puis fermes 41/42 sur shas figés par CTRL) + LOT B (dossiers d'allumage 43, à blanc). Gel 39 : staging posé, prod en attente de nav37 + verrou. P49 v4 acceptée par a2-droits, paiea39-r en cours. Prod err24 : 0 erreur.
+PROCHAINE ÉTAPE : verrou prod 39 ; accusé de M3 ; recascade 41 (DIAG + ba04).
