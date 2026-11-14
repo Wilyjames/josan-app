@@ -435,3 +435,4 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:51Z — M4 : ASM prend 501f877d28 (recascade) ; « ba04-8 ABSENT du 41 » = ROUGE BLOQUANT gel 41 (levé seulement par ba04 M5.a2-ma, relu paiea39-r) ; FAKTEN par porteurs P40ln et P1 P36 au 41 ; P36 ≠ AD-4 CONFIRMÉ. Feu recascade donné à ASM.
 
 ## 15:55Z — nav37 gel 39 local vs prod : 60 captures, 0 défaut neuf ; condition 1 PAS fermée : ba04-8 sans donnée (graine à semer, AUS = prod) + preuve « aucune vue » GF-Leitlinien/Bautagebuch/Smart KI. Différence visible MaHeute « Diese Woche »/« Ab morgen » (ba-01-ma f6a1e7f0f3) → M4. DIAG : feu B (grund antragBearbeiten) + C (citation 1589→1291) ; E 5C-R4 2f7b0a55c2 → ASM.
+- 16:30Z (date -u) : ÉCART CTRL — mes messages de 16:31Z à 16:36Z portaient des heures écrites sans date -u, en avance de 2 à 6 min. Corrigé ; date -u avant chaque heure.

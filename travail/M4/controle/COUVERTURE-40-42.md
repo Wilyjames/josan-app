@@ -397,7 +397,7 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 42 | l.110 P4 VW-15, l.111 VW-16 | M5 / C9, sommé de lancer ou montrer la trace | à vérifier 16:40Z |
 | 42 | l.75 P3 P107 | M3 (plan-b, sinon plan-a) ; donnée prod → M4 par l'app | à vérifier 16:40Z |
 
-## Passe 2 (16:38Z) — corrections par commande
+## Passe 2 (16:30Z, date -u) — corrections par commande
 | Train | Ligne | Porteur | État | Note |
 |---|---|---|---|---|
 | 41 | l.82 P3 P52 part 2 | VERLAUF | EN COURS : fahrzeug_dokument_angelegt + kanal senden à refaire sur 41 @7b3ddd1fdf ; adresseGeaendert déjà au 41 | « feld » : attend M4 (A)/(B) |
