@@ -99,3 +99,11 @@ DÉCIDÉ M4 :
 - ASM-41-42 ← lu P37 @1faf89ac72 (après la relecture paie), P39 v2 @8129ad4fc1 ; lohnein P28–P31 @1ae4bbd404 ; app37 P22 corrigé @c5fb66783c ; ma-a P61 @18de31b430 ; et au 42 : rech P57 @828f86865a, app37 P54 (a)+(b) @e5cc75997e + lignes T42/P54.txt, ma-b P104 (à refaire selon la décision ci-dessus).
 - nav37 ← bancs à processus de lohnein (banc-doublon, banc-spielen, qcm-b6 vier-augen, umzug/d9-pglite).
 - PERF ← la porte ne connaît pas le couloir LU (carte des couloirs) ; ⑦ a des faux positifs (node:fs, state:buero, entwurf.jahr) : à corriger.
+
+## 12:01Z — complément
+À RÉPARTIR AUX FENÊTRES M4 :
+- ASM-41-42 : RENDU P1 P43 (M3.lu) · m3/t41-lu-1114 @1410214ade (clé urlaub:op_id_einmal AUS). Fusion au 41. Bancs : p43 + p37. Rouges connus de la base : kontrollen ①⑦, sceaux-morts ②.
+- ASM-40 : FEU pour fusionner la SQL v2 m4/t40-sql-v2-1114 @652e6a0e97 sur le gel @cad00277cf (m02 est dans le gel).
+- RAPPELS : correction liens.test.js ④⑧⑩ AU GEL, sur la branche m4/t39-liens-1114 partie de e0744362ca. Seulement les 3 portes neuves du 39. RENDU avant 12:15Z.
+- Retours du 41 envoyés à M3 (…40nu) et à M5 (…p0wg).
+PROCHAINE ÉTAPE : gel 39 figé dès que M5 B COMPLET, C lint, quarts 2/3A, liens, capture n°1 sont verts.
