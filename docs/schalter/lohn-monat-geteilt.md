@@ -1,0 +1,20 @@
+# Interrupteur `read_from["lohn:monat_geteilt"]` — P1 P28 (train 41, couloir LE-a, 14.11.2026)
+
+Code : `src/modules/lohn/components/monatGeteilt.js` (neuf), `LohnBereich.jsx` (l. 22, 331, 391, 2643, 2787, 2792, 2801 — remplacées), `NachweisTab.jsx`, `KlaerungTab.jsx` (signature + état du mois). Part Büro (`BueroTab.jsx`) : après P23 du couloir LM.
+Banc : `src/__tests__/t41-le-a/p28-monat-geteilt.test.js`. Source : fix/k3-sperre-failclosed f497b31eec (Audit Business 16-M1).
+Aucune migration.
+
+## Ce que c'est
+Chaque onglet du Lohn (Monat, Nachweis, Büro, Klärung) gardait son propre mois : on choisissait octobre dans « Monat », on passait à « Nachweis », il fallait re-choisir octobre.
+
+## AUS (défaut)
+Aucune prop n'est passée : chaque onglet garde son mois, comme avant.
+
+## EIN
+`LohnBereich` tient un mois commun. Un onglet part de ce mois et y renvoie le choix fait à la main ; tant que personne n'a choisi, chaque onglet garde son mois par défaut (Monat : le mois dérivé des données).
+
+## Qui perd quoi
+Personne. Lohnbuchhaltung / Administrator : un geste de moins.
+
+## Basculer
+`… value || '{"lohn:monat_geteilt":"an"}'::jsonb …` ; retour : `value - 'lohn:monat_geteilt'`.
