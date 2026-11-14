@@ -595,3 +595,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Reste (1) : la relecture d'a2-droits.
 - sonder.verdienst_je_person : M4 a lu le journal en prod. Le droit a été donné par un compte administrator le 30.10, donc APRÈS la décision du 27.10. Question au propriétaire, rien n'est retiré sans sa réponse (inscrit dans TROUS ; un retrait irait avec le geste G n°54).
 - rollen : M4 le fusionne au gel après les quatre yeux de SOCLE. CTRL le prévient.
+
+## 12:42:28Z — E4 433680 rendue (A.mig @2a0e3aaf76)
+- 2 fichiers (migration + banc e4 3/3), attribution 0, DELETE seulement en commentaire. COUPLAGE : 433680 + le client E4 de SOCLE entrent ENSEMBLE (zeile-a-pglite ⑧ a 6 rouges sinon). Dit à SOCLE et à ASM-41-42.

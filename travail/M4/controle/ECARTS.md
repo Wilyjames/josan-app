@@ -114,3 +114,6 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 - f09c18d6d6 en est l'ancêtre. Delta = 2 commits (v10.loi ③c), 1 fichier docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md. 0 fichier à jeton.
 - Attribution : 0 trailer sur e0744362ca..bb2bd27e98 ; 0 mention sur le delta. anteilig : 0. cov.mjs : 13 hors « DANS » (inchangé).
 - origin/m4/train39-gel-1114 = bb2bd27e98. Les branches de gel partent de là (f09c18d6d6 accepté aussi).
+
+## E74-ter — CTRL, heure écrite sans date -u juste avant · 12:42:28Z
+- Dans 3 messages (SOCLE, ASM-41-42, A.mig), j'ai écrit « 12:42Z ». Le dernier date -u disait 12:41Z, et le suivant, juste après l'envoi, 12:42:18Z. L'heure est donc probablement juste, mais elle n'était PAS prouvée au moment de l'écrire. Même règle qu'E74-bis : date -u dans le même bloc, juste avant chaque groupe de messages.
