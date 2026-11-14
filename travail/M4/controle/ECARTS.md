@@ -302,3 +302,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - ASM-40, SQL t40 @89e4a4286a : suite de 9dcb87cf19, 10 fichiers, 432590 seule migration neuve (0 DELETE), 0 trailer. Carte non touchée. Bancs 9/9 sous le piège selon ASM-40. CONTRÔLÉ.
 - ÉCART A.mig, CONFIRMÉ par commande : l'entrée ETAT-CIBLE read_from « verlauf » (d2, prod kv) a DISPARU de toutes ses branches SQL (t40 1a730ccaf1, t41 67d79fded8/68404700f8, t42 2de60b0783/055f328c09). Son retrait des doublons (5371b290f8) l'a prise pour verlauf:austritt_satz_maske. Elle est présente au gel, au 40 @89e4a4286a (ASM-40 a écarté la part ETAT d'A.mig), au 41 et au 42. → A.mig la remet sur ses branches (nouveau commit) ; ASM-41-42 ne prend AUCUNE part ETAT-CIBLE.json des branches A.mig telle quelle.
 - A.mig, passage large E3 v2 : 1538/1548 ; les 10 rouges sont connus, aucun n'est rouge de base.
+
+## 14:03Z — contrôle GEL 39 @48b0970094 (ba04-8 poussé par M4) : CONFORME, par commande
+- Parents : 1d36fd43c5 + c6d43e3407. Delta = 4 fichiers, chacun identique à l'octet à c6d43e3407. 0 migration, 0 trailer, 0 modèle, anteilig 0, cov hors DANS = 13.
+- Banc ba04-8 rejoué dans un worktree jetable : 5/5.
+- NUMEROS : aucune migration nouvelle, donc conforme. Pas d'annonce « gel 39 = » (il reste kontrollen et liens).
+- M4 14:02Z : DIAG arrête tout jusqu'aux 4 corrections de kontrollen. Si elles ne sont pas poussées à 14:12Z, M4 reprend la fiche lui-même.
