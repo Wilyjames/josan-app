@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -1998,7 +1998,7 @@ const kv = {
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
   async urlaubSpeichern(maId, konto, akteur) {
-    if (!maId) throw new Error("Mitarbeiter wählen");
+    if (!maId) throw new Error("Mitarbeiter wählen"); if (!konto) throw new Error("Urlaubskonto fehlt");   // P1 P43 (l4c-d3 04a305890e) : le compte manquant se NOMME au lieu de casser vingt lignes plus bas
     const fehler = urlaubFehler(konto);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -2055,7 +2055,7 @@ const kv = {
     //  comportement : la saisie fait foi — c'est le seul sens possible quand
     //  on ne sait pas ce que l'appelant avait sous les yeux.
     // ------------------------------------------------------------
-    const basis = konto.basis || null;
+    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true };   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois
     const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
     const feld = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
@@ -2114,7 +2114,7 @@ const kv = {
         : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),   // P1 P37 (AN) · 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE
       uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr, ...(hinweisNeu ? { uebertragHinweise: hinweisNeu } : {}),
-      ...herkunftFelder(wer), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
+      ...herkunftFelder(wer), ...urlaubOpMerken(bisher, opId), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
@@ -2608,7 +2608,7 @@ const kv = {
   //  le bureau : il n'y a personne à prévenir (audit 24.07, pruefeEmpfaenger).
   // ------------------------------------------------------------
   async dokumentAblaufMelden({ mitarbeiter = [], now = new Date() } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    if (mitarbeiter != null && !Array.isArray(mitarbeiter)) throw new Error("Mitarbeiterliste fehlt"); const S = norm(await sGet(VERWALTUNG_KEY, null));   // P1 P43 (l4c-d3 04a305890e) : une porte qui rend un COMPTE refuse une liste qui n'en est pas une, au lieu de casser
     const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now);
     // L'IDEMPOTENCE SE LIT CHEZ LE DESTINATAIRE, ELLE NE S'ÉCRIT PAS ICI.
     // Une marque dans `state:verwaltung` aurait fait de l'OUVERTURE d'un écran
