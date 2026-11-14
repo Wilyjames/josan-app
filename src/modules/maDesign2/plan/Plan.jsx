@@ -538,7 +538,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
   const psaRef = useRef(null);   // V-19 : la section PSA dépliée et amenée à l'écran (avant : la feuille s'ouvrait en haut, PSA ~2000 px plus bas, repliée)
-  useEffect(() => { const el = psaRef.current && psaRef.current.closest ? psaRef.current.closest("details") : null; if (!psaZiel || !el) return; el.open = true; if (typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "start" }); }, [psaZiel]);
+  // 1440 (nav37 14.11) : la page défile, html{scroll-behavior:smooth} → un saut « instant », après la mise en page (image + tâche), comme A3
+  useEffect(() => { const el = psaRef.current && psaRef.current.closest ? psaRef.current.closest("details") : null; if (!psaZiel || !el) return undefined; el.open = true; if (typeof el.scrollIntoView !== "function") return undefined; const zeigen = () => el.scrollIntoView({ block: "start", behavior: "instant" }); if (typeof requestAnimationFrame !== "function") { zeigen(); return undefined; } let t = null; const f = requestAnimationFrame(() => { t = setTimeout(zeigen, 0); }); return () => { cancelAnimationFrame(f); if (t) clearTimeout(t); }; }, [psaZiel]);
   const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
   const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
   const psa = useMemo(() => psaFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
