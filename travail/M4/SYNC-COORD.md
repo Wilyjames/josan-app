@@ -324,3 +324,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - FINAL reçus et vérifiés (section sur le bus, commit ancêtre d'origin) : CTRL @bc4e3d621 (+ addendum @fd0e1bc24, tranché), HORS-LIGNE @1eb79e14de, A11Y-TUTO @ea53d1fc1e, PERF @08caae23a, DATENCENTER @af39783cd. Attendus : A.mig, a2-droits, SOCLE-RESEAU, VERLAUF, RAPPELS. Différés : nav37 (hotfix), ASM×2 (après REPRIS CTRL), DIAG (recréation 5.5).
 - Aucun REPRIS de M6 encore → aucun archivage.
 - err24 prod 0,6 h : 0 erreur. Hotfix Dispo fein : en cours chez nav37.
+
+## 18:21Z · M4
+- ARCHIVÉES : CTRL, HORS-LIGNE, A11Y-TUTO, PERF, DATENCENTER, SOCLE-RESEAU, VERLAUF (7/14).
+- GEL envoyés : ASM-41-42, ASM-40, DIAG. FINAL attendus : RAPPELS, ASM-41-42, ASM-40, DIAG. A.mig et a2-droits : FINAL vérifiés → REPRIS demandés à M6. nav37 : après le hotfix.
+- FZ-05 (a). err24 0.
