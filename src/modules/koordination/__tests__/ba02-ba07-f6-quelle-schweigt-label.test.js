@@ -30,4 +30,15 @@ describe("BA07-F6 · la source muette se nomme comme son menu", () => {
     expect(src).toContain("quellenSchweigenText(unvollstaendig)");
     expect(src).not.toContain("unvollstaendig.join(");
   });
+  // P24 (T40) : le nouveau libellé n'est servi que sous Schalter EIN ; AUS (Standard) = texte d'hier.
+  it("P24 · AUS : la clé brute reste, texte d'hier mot pour mot", () => {
+    expect(Q.QUELLE_LABEL_SCHALTER).toBe("entscheidungen:quelle_label");
+    expect(Q.quellenRohText(["dokumente"])).toBe("Unvollständig gezählt — mindestens eine Quelle schweigt: dokumente");
+    expect(Q.quellenRohText(["ln", "lohnmonat"])).toBe("Unvollständig gezählt — mindestens eine Quelle schweigt: ln, lohnmonat");
+  });
+  it("P24 · le bandeau choisit par schalterAn(QUELLE_LABEL_SCHALTER), dans un try → AUS", () => {
+    const src = fs.readFileSync(new URL("../components/Entscheidungsfeld.jsx", import.meta.url), "utf8");
+    expect(src).toContain("try { return schalterAn(QUELLE_LABEL_SCHALTER); } catch { return false; }");
+    expect(src).toContain("? quellenSchweigenText(unvollstaendig) : quellenRohText(unvollstaendig)");
+  });
 });
