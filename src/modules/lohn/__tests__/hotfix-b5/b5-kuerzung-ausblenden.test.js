@@ -38,4 +38,19 @@ describe("hotfix B5 · la réduction au prorata du droit à l'Urlaub ne s'affich
     expect(html).not.toContain("anteilig gekürzt");
     expect(html).toContain('data-anker="lohn-krank-7-woche"');
   });
+  it("P1 P36 (14.11) : ausblenden AN + entscheidung AN, profil lohn : la ligne devient la PROPOSITION à décider (elle ne disparaît pas)", async () => {
+    KARTE.werte = { "lohn:urlaub_kuerzung_ausblenden": "an" };
+    const { urlaubKuerzungEntscheidungSetzen } = await import("../../urlaubKuerzung.js");
+    urlaubKuerzungEntscheidungSetzen(true);
+    try {
+      const { createElement } = await import("react");
+      const { renderToStaticMarkup } = await import("react-dom/server");
+      const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+      const AbwesenheitHinweise = (await import("../../components/AbwesenheitHinweise.jsx")).default;
+      const html = renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() },
+        createElement(AbwesenheitHinweise, { antraege: ANTRAEGE, sd: { mitarbeiter: [MA] }, monat: "2026-10", heute: "2026-10-30", drole: "lohn" })));
+      expect(html).toContain('data-anker="lohn-urlaub-kuerzung-vorschlag"');
+      expect(html).not.toContain('data-anker="lohn-urlaub-kuerzung-unbezahlt"');
+    } finally { urlaubKuerzungEntscheidungSetzen(null); }
+  });
 });
