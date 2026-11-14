@@ -12,7 +12,7 @@ Méthode :
 - Pour le train 38, posé par UN commit squash de M4, aucune tête n'est ancêtre de la prod. La preuve est donc le CONTENU : le fichier de migration présent dans supabase/migrations de la prod, ou la ligne retrouvée.
 - « dans le 39 » = présent sur a/train39b-1113, mais PAS en prod.
 
-Pas encore fait : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, et les TOURS de M4). C'est la section 5, écrite à la suite.
+Section 5 : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, et les TOURS de M4), dans l'ordre du temps. Un ordre déjà couvert par les sections 1 à 3 renvoie à sa ligne. Les ordres de pure coordination (transfert, tour, fiches, demandes de passe navigateur, accusés) sont comptés à la fin, sans ligne.
 
 | source | date | qui | ce qui était demandé | EN PROD (preuve sur @86cba9abef) / PAS EN PROD |
 |---|---|---|---|---|
@@ -106,3 +106,29 @@ Pas encore fait : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BL
 | TABLEAU G | 13.11 | propriétaire | la vidéo | REFUSÉ PROPRIÉTAIRE (vidéo) |
 | TABLEAU G | — | propriétaire | R1 unterkunft, kvs:lohnsaetze, Q1/Q4 | REFUSÉ PROPRIÉTAIRE (R1 / kvs:lohnsaetze / Q1 / Q4) |
 | TABLEAU G | — | propriétaire | 030100 | REFUSÉ PROPRIÉTAIRE (030100, hors prod par règle permanente) |
+| **5. inbox/M5 : les ordres (1 à 48 sur 96)** | | | | |
+| …94es | 13.11 20:31Z | propriétaire, relayé par M4 | Urlaub au prorata : « c'est à enlever » ; lohn:urlaub_anteilig et AD-4 ne montent nulle part ; contrôle de la prod et du 38, retrait s'il existe | REFUSÉ PROPRIÉTAIRE (AD-4). Contrôle : « urlaub_anteilig » est absent de src sur la prod. Reste en prod un AFFICHAGE de réduction : src/modules/lohn/abwesenheitHinweise.js:17 et src/modules/lohn/components/AbwesenheitHinweise.jsx:10 ; il est traité par B5 (section 3, PAS EN PROD) |
+| …a7yb, …ejcu | 13.11 20:36Z, 22:43Z | M2.s-maplan37 | l-revue-b au 39 (26 commits, ~22 fichiers src/lib ; jeton src/lib) | PAS EN PROD : m2/l-revue-b-39-1113 @9a17bb3528, ni prod ni 39 (jeton accordé par M4 …ye0t, 25 fichiers) |
+| …j93r | 13.11 20:49Z | M2.s-wagons37b | l-audit-mix au 39 (20 commits, 15 fichiers src/lib) | PAS EN PROD : m2/l-audit-mix-39-1113 @5a4ef097dc, ni prod ni 39 |
+| …uiv2 | 13.11 20:52Z | M2.chef-serveur-2 | hotfix 2 du tutoriel à la demande (App.jsx l.611/616 en faul(…, {still:true})), bloqué par la borne de 140 fichiers | PAS EN PROD : src/legacy/App.jsx:611 reste un import direct de TutorialHost (forme (a) au 39, décision n°24) ; la borne 140 n'a pas été montée (lot chunk-plan, section 3 G) |
+| …ib1d | 13.11 21:04Z | M4 | e42_40 ARMÉE en prod 21:01Z (c15) | PAS LUE : c'est un état de la base, aucune lecture de la prod (règle) ; armement rapporté par M4 seul |
+| …m0do, …uu2m, …5k0u, …t4rn | 13.11 21:16Z–23:14Z | M2.s-droits37 | D3 v2 : porte e18_01, 432920 v2, 1 ligne de rechteKatalog.js | PAS EN PROD : voir D3 (section 3) ; m2/s-koord-d3-39-1113 (dernière tête citée @0eaad36a18) |
+| …6mqq, …mi7s, …wjhy | 13.11 21:18Z–22:05Z | M3.rech | rech v5 : banc de rendu @3a77d3a84e ; défaut 390 corrigé @7027829e53 | EN PROD : 3a77d3a84e et 7027829e53 sont ancêtres de la prod ; dans le n°5 @2217856c8b (section 1) |
+| …obye, …yt83, …dzpk | 13.11 21:35Z–22:50Z | M3.css37b | Planungsassistent hotfix 1 + 2 sur une tête, banc corrigé | EN PROD : fd0bbe73bb et 140c716938 sont ancêtres de la prod ; src/styles/refonte/dispo.js:331 |
+| …7wx2 | 13.11 21:49Z | M1.a3-sql | E7 k3_meine_dokumente : écart confirmé (fichier et nom en Personalakte fermée), OUI/ABANDON + numéro | PAS EN PROD : 433050 absente de la prod et du 39 ; m1/e7-qcm-1113 @b6f33ab042 |
+| …nsd7 | 13.11 22:01Z | M4 | n°34 : le 39 = a/train39b-1113, auteurs neutres ; aucun commit d'auteur « Claude » ne monte en prod | PAS EN PROD : c'est une règle de pose, pas de code ; le 39 n'est pas posé |
+| …l51o | 13.11 22:07Z | propriétaire, relayé par M4 | B5 : le Lohnmanager décide par un écran (proposition, jamais de retrait sec) | PAS EN PROD : voir B5 (section 3) |
+| …ur30 | 13.11 22:20Z | M4 | gs0-d2 voie A : acte de registre 298 → 300 dans le 38 | EN PROD : fait dans le 38 (regel m2/chef-serveur-2-regel38-1113 = tête du 38 @945914d17c), posé par le commit unique d1566eb86a |
+| …ur30 | 13.11 22:20Z | M4 | rech : cartes sous AUS = NON maintenant, OUI au 39 ; L07 au 39 | PAS EN PROD : au 39 (L07 : section 3, D24) |
+| …w9a1, …a9we, …cesv | 13.11 22:24Z–22:34Z | M4 | 432670 (tank) : garde fausse, puis migration posée 22:32Z, clé kraftstoff:anfrage_korrektur AUS | EN PROD : supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql (section 1) |
+| …c1x7, …7nvm (n°44) | 13.11 22:25Z–22:43Z | M4.r-paie-39 ; M4 | suite D14 sous piège : un Chromium sortait par un intermédiaire (93 tentatives refusées) ; exclure les bancs navigateur, y compris ceux lancés par un sous-processus | PAS EN PROD (outil du bus, pas de l'app) : le filtre qui suit les sous-processus est sur m2/filtre-nav-1112 @f020af9521, absent de coord/bus-1111 (travail/outils/filtre-transitif.mjs = 33 lignes) |
+| …7nvm | 13.11 22:43Z | M4 | jeton a posteriori src/lib/backup.js l.279 → t03 v2 @71c384c88f | PAS EN PROD : voir D19 (section 3) |
+| …0l7i | 13.11 22:54Z | M4 | D6 : écriture R7 par SQL refusée (règle du propriétaire), question posée ; étapes 1-2 sans écriture | PAS EN PROD : voir D6 (section 3) ; le propriétaire a tranché « par l'app » à 04:00Z |
+| …z5yz, …ye0t, …v0yk | 13.11 23:13Z–23:28Z | M4 | n°4 = lohn-pause @c5f8472e85 + Planungsassistent @140c716938 | EN PROD (section 1) |
+| …nncy | 13.11 23:41Z | M4 | lohn-pause KW47, voie (b) : corriger l'écran, puis marquer « P0 » et allumer | Écran EN PROD : 62ecc34f0e est ancêtre de la prod, src/legacy/App.jsx:10203. Marquage KW47 : PAS FAIT, il attend du propriétaire le compte qui signe (DECISIONS n°67) |
+| …2tiw, …f3d9, …udr2 (1) | 13.11 23:43Z – 14.11 00:51Z | M3.css37b ; M4 | T31 au 39 : 5 lignes a11y de MaPlan.jsx, épingle maplan-e1 réécrite déclarée (voie A) | PAS EN PROD : m3/t31-39-1113 @1a31f73280, ni prod ni 39 |
+| …k09d | 14.11 00:00Z | M3.rech | rech n°6 : cartes coupées à 390 (@045f25cc3c) | EN PROD : m3/rech-v5-n6-1113 @89205b1387 est ancêtre de la prod ; src/modules/ln/components/ErloesMehrfach.jsx:24 |
+| …de46 | 14.11 00:10Z | M4 | n°5 = rech v5 (AUS) + Datencenter et lueur | EN PROD (section 1) |
+| …1z7f, …fzur | 14.11 00:19Z–00:22Z | M2.chef-serveur-2 ; M4 | regel du 38 (rg-000 à rg-007, ancres T07, torWache) ; le 38 fusionne la prod 4220 avant la suite | EN PROD : contenu du 38, posé par d1566eb86a (section 1) |
+| …c0t0 | 14.11 00:36Z | M4 | D8 étape 0 (lecture agrégée : prod zuweisungen = 0) | PAS EN PROD : lecture seule faite par M4, aucun code ; suite de D8 en section 3 |
+| …udr2 (2) | 14.11 00:51Z | M4 | B5 : jeton src/lib/backup.js + acte de registre c-eventlog 101 → 102 | PAS EN PROD pour B5 (section 3). Le compte de déclencheurs de c-eventlog ⑤ vaut 102 sur la prod, mais 103 sur le 39 : rouge hérité du 39, vu dans le banc L-D7 (rejoué seul sur bfb0ff2e17) |
