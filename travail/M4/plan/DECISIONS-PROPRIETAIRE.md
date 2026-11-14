@@ -269,3 +269,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:54Z · Commande de ferme : retirer toutes les VITE_SUPABASE_* (y compris _STAGING et _PRODUKTION), pas de liste d'exclusion.
 - 16:54Z · 172 bancs navigateur écartés de la ferme 40 : rejoués sous borne par nav37 par module ; CTRL compte.
 - 16:54Z · P1 P51 (= P107), KW47 « P0 » sur les 2 Kästen Main KORIDOR : geste humain dans l'app (profil Einsatzleitung/GF/Admin), demandé au propriétaire ; M4 vérifie en lecture après.
+- 16:58Z · P94 part serveur (droit ln.sakra_aendern, ln_sakra_fassung_grund, trg_15) : entre au SQL 42 (A.mig, numéro 4334xx dans NUMEROS AVANT le commit, après 433010 et 433050, 0 DELETE), mêmes 5 conditions que le feu SQL 42.
