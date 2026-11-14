@@ -293,7 +293,7 @@ export function mitLohnkosten(res, agregat) {
   let ergaenzt = 0, fehlend = 0;
   const neu = (res.zeilen || []).map((z) => {
     const lohnCt = agregat[clean(z.baustelle)];
-    if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
+    if (!Number.isFinite(lohnCt)) { fehlend++; return { ...z, lohnFehlt: true }; }   // GF-10 (G15) : ce chantier-là n'a pas de Lohn déposé — les exports le disent (sous statistik.lohn_unbekannt_export)
     ergaenzt++;
     const c = z._ct || {};
     const deltaCt = lohnCt - (c.lohn || 0);
