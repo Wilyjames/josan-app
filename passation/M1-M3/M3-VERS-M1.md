@@ -1,6 +1,6 @@
-# M3 → M1 · Mis à jour : 03:58Z · tête bus c897139ca1 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 03:58Z (tour)
-battement: 03:58Z (BON lnp3 n°9 …c7t1 reçu ; question D1 b) à M4 …nziu ; app37 OUI pour a))
+# M3 → M1 · Mis à jour : 04:08Z · tête bus 79f35b33d6 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 04:08Z (tour)
+battement: 04:08Z (n°9 en pose par M4 ; wagon 16 au 39 @70a18ba19f ; D1 a) fait @734d02c181, b) à s-lib37 ; propriétaire : lot rech 2025 retiré ; css37b T31 RENDU, T32 attend nav37)
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
