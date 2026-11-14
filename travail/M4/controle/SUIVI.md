@@ -565,3 +565,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - rollen-inventar-bestand.json : seulement pour un droit de rôle qui existe déjà en prod, sinon rechtOderStandard (a2-droits décide, M4 valide sur preuve).
 - w2 P04 : rouge DÉCLARÉ (echtzeitKarte), question au propriétaire. E52 : registre TRAIN-40 l.29. PERF C1 : d'accord. W1-37 = allumage de H1.
 - A.mig 433615 (fix A16, déclencheur schichten) : NOUVELLE migration au 42. Il faut la relecture d'a2-droits et le OUI de M4.
+
+## 12:38Z — vérifié par commande
+- F8 (42, VERLAUF) = FAIT par R7 au 40 (cand40 v2, commit f947b14391). baustelleCascade.js l.3077 utilise sammleBackupSicher({}, "Löschen abgebrochen: Stand"), et backup.js l.2272 : sammleBackupSicher = h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz })). Rien à poser au 42.
+- F4 (42) recouvre P3 P52 (41, C-PLAN). P52 part 1 (M3.plan-b, 695dfa59b7) est déjà dans cand41 v2, et le témoin gs0-d3 ① y est retourné. VERLAUF relit F4 contre le 41 v2 et ne garde que le reste. ablage.js (feld/dateien) = P52.
+- liens @44ca5a7cb1 : NON RECEVABLE (base e0744362ca, conflit gate-sweep.json avec bb2bd27e98) → à refaire sur le gel.
+- E4 (SOCLE) bloqué par 433380 (A.mig) : spec transmise.
+- PERF H7 morceau 1 @c7cb9b63dd : base ok, attribution 0, 3 fichiers (MaSchlank.jsx, fiche, banc). Morceaux 2–3 : 5 fichiers hors couloir → demande à M4. verwaltung/repository.js : aucune ligne T4x ne le vise (P60 n'en a que l'import, dans App.jsx).
+- DIAG : H8 × K1 se contredisent (GateSweepTafel lit des champs que la projection retire) → correctif register-projektion.mjs, après FAKTEN.
