@@ -9,7 +9,7 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 | M3.paiea39 | LE-b B5 + Einstellungen | — | P1 P36, P49 | LECTURE DU PLAN | — | commit du gel |
 | M3.lu | LU Urlaub/Abwesenheit | — | P1 P38, P40, P43, P44, P46, P58, P61 | PRÊT (plan lu, sources vérifiées, aucun code) | — | commit du gel du 39 ; P58/P61 = train 42 au registre ; P44 doublon P3 P48 (C-PLAN) |
 | M3.t40e5 | LD droits paie | P1 P04, P05, P06, P07 | P1 P47, P48 | LECTURE DU PLAN | — | commit du gel |
-| M3.plan-a | C-PLAN-a planung/Plansperre/archive | P3 P21, P27 | P3 (part C-PLAN-a) | LECTURE DU PLAN | — | commit du gel |
+| M3.plan-a | C-PLAN-a planung/Plansperre/archive | P3 P21, P27 | P3 (part C-PLAN-a) | PRÊT (plan lu ; P21 m2/a2-plan-14-1113@117606bb42 et P27 a/perf-plan-2-verlauf-1111@78bc3693bc = plan, merge-tree propre vs 39 @536a7f2678, 0 AD-4) | — | commit du gel ; à trancher M4 : (1) P27 = doublon de P2 H2 (même branche, couloir VERLAUF) — qui le porte ? (2) P21 touche aussi lib/duplikationFrisch.js et modules/verlauf/aktionen.js (hors zone C-PLAN listée) + App.jsx 2 lignes remplacées (JETON) ; (3) liste exacte des items 41 de C-PLAN-a (proposé : P40, P41, P42, P43, P50, P51, P52 part 1) |
 | M3.plan-b | C-PLAN-b einsatzsteuerung/bestaetigung | P3 P18, P22, P23, P25 | P3 (part C-PLAN-b) | LECTURE DU PLAN | — | commit du gel |
 | M3.ma-a | C-MA-a Anträge/Abwesenheit MA | P3 P29 | P3 P55–P61 (part) | LECTURE DU PLAN | — | commit du gel |
 | M3.ma-b | C-MA-b coque/Heute/Profil | P3 P33 | P3 P62, P63, P64, P66 | LECTURE DU PLAN | — | commit du gel |
