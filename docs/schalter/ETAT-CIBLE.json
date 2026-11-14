@@ -1424,6 +1424,33 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/d8-arbzg-zeilen.md",
    "migration": "20261113433110_d8_arbzg_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:schutz_kontoart",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-schutz-kontoart.md",
+   "migration": "20261113433010_e7_k1_ma_schutz_kontoart.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:dispo_zusammenfassung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-dispo-zusammenfassung.md",
+   "migration": "20261113432970_e7_k26_notation_dispo_zusammenfassung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:note_korrigieren_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-note-korrigieren-server.md",
+   "migration": "20261113432980_e7_k27_6b_note_korrigieren_server.sql"
   }
  ]
 }

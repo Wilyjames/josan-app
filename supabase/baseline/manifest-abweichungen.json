@@ -1521,6 +1521,31 @@
       "koerper:abschluss_journal_nur_anfuegen_an()",
       "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
       "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
+    ],
+    "20261113432970": [
+      "constraint:e7_432970_zusatz.e7_432970_zusatz_pkey",
+      "funktion:e7_notation_dispo_schalten(p_an boolean)",
+      "funktion:e7_notation_dispo_schalter_folgen()",
+      "index:e7_432970_zusatz_pkey",
+      "koerper:e7_notation_dispo_schalten(p_an boolean)",
+      "koerper:e7_notation_dispo_schalter_folgen()",
+      "recht:e7_432970_zusatz anon",
+      "recht:e7_432970_zusatz authenticated",
+      "recht:e7_432970_zusatz service_role",
+      "spalte:e7_432970_zusatz.gesetzt_am",
+      "spalte:e7_432970_zusatz.pfad",
+      "tabelle:e7_432970_zusatz",
+      "trigger:app_config.trg_95_e7_notation_dispo_schalter"
+    ],
+    "20261113432980": [
+      "funktion:app_state_notation_korrektur_recht()",
+      "koerper:app_state_notation_korrektur_recht()",
+      "trigger:app_state.trg_19_app_state_notation_korrektur",
+      "trigger:dokumente_wache_probe.probe_trg_19_app_state_notation_korrektur"
+    ],
+    "20261113433010": [
+      "koerper:app_state_ma_sitzung()",
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
     ]
   },
   "jamais": {
