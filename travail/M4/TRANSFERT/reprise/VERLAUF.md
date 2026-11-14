@@ -123,3 +123,50 @@ Attention : le préfixe `m4/` est partagé par les treize fenêtres. Seules cell
 2. **A18** — attendre l'arbitrage sur le double écrit (piège n°1) : fondre, ou retirer ma part.
 3. Les **trois libellés en attente** d'`AKTIONEN-DEMANDES.md`, à poser avec leur émetteur.
 4. Rien d'autre : aucun item du registre de ce couloir n'est en cours, tous les travaux sont poussés.
+
+---
+
+## FINAL 18:09Z — gel de la fenêtre VERLAUF (ordre « GEL VERLAUF » de M4, 18:03Z)
+
+### Branches sur origin (vérifiées par `git ls-remote`, pas de mémoire)
+| branche | sha | état |
+|---|---|---|
+| `m4/t42-f8-1114` | **24663adea6** | F8 ENTIER, 2 commits : 1dfd6993df = (B), 24663adea6 = (A). Base 42 @f3d59a446a. |
+| `m4/t42-f4-1114` | a28635926c | F4 livré, enfant propre de la ligne v2 (base dd012644c6). |
+| `m4/t41-p52-kunde-1114` | a58cdfcf43 | clause ⑧ kunde, CONFORME à ASM-41-42. |
+| `m4/t41-p52-feld-1114` | ef40cd176c | P52 (2) variante (A). |
+| `m4/t41-p52-akteur-1114` | 6532afa4a8 | P52 (1) + renommage du dossier de bancs. |
+| `m4/t41-fileindex-1114` | d1edf3ef73 | tour de banc fileindex ②, au 41. |
+| `m4/t40-aktionen-1114` | 72e6993fba | 4 libellés du 40, poussés au 40 par ASM (@d98b227071). |
+| `m4/t40-verlauf-1114` | 8e4d5f40ea | **ne pas cascader** : sœur du gel, pas du candidat (piège n°3). |
+| `m4/t41-verlauf-1114` | dff64463e1 | porte 2 commits à attribution interdite (piège n°2) : ni l'un ni l'autre n'est ancêtre d'un candidat. |
+
+Dépôts sur le bus : REPRISE @fa88e850a0 · historique nettoyé @f864e32fc9 (997 messages) · lignes T40 @5dd0870c6e · demandes de libellés @80a99706b3.
+
+### F8 — POINT D'ARRÊT EXACT
+F8 n'est pas « en cours » : il est **livré en entier**, les deux moitiés, poussé.
+- (B) @1dfd6993df : `src/lib/kaskadeFotoH3.js` (neuf) · `baustelleCascade.js` l.16 + l.3077 remplacées · `aktionen.js` l.115 remplacée (label `kaskade_foto_unlesbar`) · fiche `docs/schalter/planung-kaskade-foto-h3.md` · banc `src/__tests__/m4-t42-verlauf/f8-die-photo-sagt-was-sie-nicht-lesen-konnte.test.js`. Contrôlé par CTRL (18:11Z) : conforme.
+- (A) @24663adea6, **jeton M4 tenu à la lettre** : `src/lib/backup.js` l.2266 et l.2267 REMPLACÉES, 2307 lignes avant et après, `BACKUP_VERSION` intact, l.2272 (2306 car., 3 autres fonctions) intacte, aucune signature changée, aucun interrupteur lu dans le fichier à jeton. Le garde est dans le couloir (`fotoOhneNotizWennAus`, baustelleCascade.js:3078).
+- Interrupteur `planung:kaskade_foto_h3` **AUS**. Rien posé, rien allumé, rien déployé.
+- Bancs : f8 7/7 · h3-module 208/208 · cascade+backup+hotfix+r35+szenario-100 123/123 · r26+werksreset (5 fichiers) 117/117 · k1676 8/9.
+- Les deux fichiers modifiés gardent leur nombre de lignes exprès (3189 et 1486) : `src/diagnose/gate-sweep.json` cite `baustelleCascade.js` par numéro (:3033, :3077, :3078).
+
+### CE QUI N'EST PAS FAIT, ET POURQUOI
+**Le libellé `lohn_einstellung_gesetzt`.** CTRL a donné le GO à 18:11Z (un commit SÉPARÉ, 1 ligne remplacée, Wortlaut repris d'une source existante). Le « GEL VERLAUF » de M4 (« rien de neuf ») est arrivé dans le même paquet. **J'ai choisi le gel** : le commit n'est pas fait. Mesure à reprendre telle quelle : l'émetteur `src/modules/lohn/einstellungen/repository.js` est DANS le 42, le libellé manque à `aktionen.js`, donc **k1676 ② est rouge au 42 sans moi** ; une ligne remplacée dans `aktionen.js` le rend vert pour tout le train. La condition de CTRL (Wortlaut d'une source existante, sinon s'arrêter et le dire) n'a PAS été vérifiée : à faire avant de poser.
+
+### PROCHAINE ÉTAPE POUR LE REPRENEUR
+1. Relecture tierce de F8 par DIAG (src/lib + backup.js). Trois points nommés : (1) le message de l.2266 est-il identique au caractère près ? (2) un champ frère de `keys` est-il sans effet sur `backupPruefen`/`backupFormFehler` et sur le fichier téléchargé ? (3) `fotoMitNotiz` laisse-t-il le refus repartir intact et avale-t-il sa propre panne de journal ?
+2. Le libellé de Lohn, au feu, avec la condition de Wortlaut ci-dessus.
+3. La 42 a avancé (@30d8f7acd0, P48) : **pas de rebase**, ASM cherry-pickera.
+4. Correction du registre TRAIN-42 l.44 (`sammleBackup` est dans backup.js l.751, pas dans baustelleCascade.js) : c'est M4 qui l'écrit, pas ce couloir.
+
+### MESSAGES NON TRAITÉS
+Aucun en attente de lecture. Un seul non EXÉCUTÉ : le GO de CTRL de 18:11Z sur le libellé de Lohn, gelé (ci-dessus).
+
+### ATTENTES
+Relecture tierce DIAG · vérification de (A) par CTRL · décision sur le libellé de Lohn · correction du registre par M4.
+
+### Ce que le diagnostic ⑦ a laissé au train (hors de ce couloir)
+`scripts/porte-rendu.mjs` ⑦ n'extrait les clés que par 5 motifs exigeant une chaîne EN DUR (l.294-300) : 109 sites de lecture neufs depuis le gel, **10** littéraux, **99** invisibles ; **13** clés client neuves hors de sa vue (toutes avec fiche à ce jour). Correction recommandée, la plus petite : si `schalterWort` est vrai et l'ensemble des clés VIDE, dire NE SAIT PAS au lieu de PASSE. Couloir PERF — ce couloir n'y a pas touché. Même angle mort dans `aktionen-balayage.js` (l.42) : un code émis en variable est compté MORT (il m'a mordu sur F8, corrigé en littéral).
+
+PROPRE VERLAUF : couloir gelé à 18:09Z. Tout est poussé (origin = les sha du tableau ci-dessus), les deux arbres de travail sont propres, 0 attribution interdite (E64) sur mes commits du 42, aucun geste en cours, aucun item de registre de ce couloir ouvert sauf le libellé de Lohn décrit ci-dessus.
