@@ -170,7 +170,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
   const zusammen = useMemo(() => zusammenlegungsVorschlaege(alle, datum), [alle, datum]);
   const leer = useMemo(() => leerfahrten(alle, datum), [alle, datum]);
-  const doppel = useMemo(() => doppelFahrer(alle, datum), [alle, datum]);
+  const doppel = useMemo(() => doppelFahrer([...alle, ...fgFahrten], datum), [alle, fgFahrten, datum]);   // BA-05 · G-01 : la FG confirmée compte aussi
   const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter,
     fuehrerscheine: fpk.fuehrerscheine || {}, zuordnungen: fpk.zuordnungen || [],
     baustellenAdr, fahrten: [...alle, ...fgFahrten], unterkuenfte,   // audit 10.11 (tank M3) : une FG confirmée n'est plus « nicht optimiert »
