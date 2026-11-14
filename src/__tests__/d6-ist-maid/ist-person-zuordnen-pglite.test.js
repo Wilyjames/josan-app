@@ -6,7 +6,7 @@
 //   ① AUS (clé absente) : 42501 même pour le Lohnmanager ; rien n'est écrit ;
 //   ② EIN : les profils sans le droit → 42501 ; anon → 42501 ; rien n'est écrit ;
 //   ③ EIN, Lohnmanager : A (sans personne) → X « hand », B (personne du plan) → confirmée
-//     « plan » : seul maId bouge, version + 1, le miroir prend la personne, une trace par case ;
+//     « plan » : seuls maId et la marque « zugeordnet » bougent, version + 1, le miroir prend la personne, une trace par case ;
 //   ④ refus nommés, TOUT OU RIEN : case qui a déjà un maId, maId inconnu, mois clos, clé
 //     absente, doublon, entrée vide ; version périmée → 40001 ; rien n'est écrit ;
 //   ⑤ administrator et geschaeftsfuehrung passent aussi ; le droit est LU (donné au
@@ -146,7 +146,7 @@ describe("D6 · ist_person_zuordnen : la porte serveur", { timeout: 600000 }, ()
       expect(r.r).toEqual({ ok: true, version: vor.version + 1, zugeordnet: 2 });
       const nach = await ist();
       expect(nach.version).toBe(vor.version + 1);
-      expect(nach.v).toEqual({ ...vor.v, [KA]: { ...vor.v[KA], maId: ID_X }, [KB]: { ...vor.v[KB], maId: ID_B } });
+      expect(nach.v).toEqual({ ...vor.v, [KA]: { ...vor.v[KA], maId: ID_X, zugeordnet: true }, [KB]: { ...vor.v[KB], maId: ID_B, zugeordnet: true } });
       expect(await spiegel(KA)).toBe(UUID[ID_X]);
       expect(await spiegel(KB)).toBe(UUID[ID_B]);
       expect(await spiegel(KE)).toBe(UUID[ID_E]);

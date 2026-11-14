@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle, istMaIdWahl } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -470,10 +470,10 @@ const _roh = {
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
     const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
-    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
+    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
-      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId, ...(vorher && vorher.zugeordnet === true && clean(vorher.maId) === zMaId ? { zugeordnet: true } : {}) } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
       ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
@@ -1414,7 +1414,7 @@ async function wocheLesen(weekTag) {
  *     sinon celui d'avant (on ne sait pas mieux), sinon "".
  *  `cache` : une lecture par semaine pour une boucle (kastenNachPlan).
  *  La fiche (app:stammdaten) n'est pas relue ici : voir le RENDU (mineur 4). */
-async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
+async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet = false) {   // D6 (14.11) : vorherZugeordnet = la case d'avant porte la marque « zugeordnet » (istMaIdWahl)
   const tag = clean(ort && ort.weekTag);
   let week = null;
   if (tag) {
@@ -1422,7 +1422,7 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
     week = cache.get(tag);
   }
   const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
-  if (istZelle(week, ort)) return istZellenMaId(week, ort) || (genannt && genannt !== vorher ? genannt : "");
+  if (istZelle(week, ort)) return istMaIdWahl({ zelleDa: true, zellenMaId: istZellenMaId(week, ort), genannt, vorher, vorherZugeordnet });
   return genannt || vorher || "";
 }
 

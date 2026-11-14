@@ -23,8 +23,9 @@
 --      absente, la case porte DÉJÀ un maId (on ne change jamais la personne d'une heure),
 --      le maId est inconnu (kv_mitarbeiter_id nul), la date de la case est illisible, ou
 --      son mois de paie est clos (lohnmonat_geschlossen) ;
---    - UNE écriture de state:ist (compare-and-swap sur la version) : SEUL le champ maId est
---      ajouté aux cases nommées ; le miroir ist_zeiten suit par le déclencheur existant ;
+--    - UNE écriture de state:ist (compare-and-swap sur la version) : SEULS maId et la marque
+--      « zugeordnet: true » sont ajoutés aux cases nommées (les écrivains de l'app gardent le maId
+--      d'une case marquée quand sa cellule n'en a pas : zeitbefund/istMaId.js, repository.js) ; le miroir ist_zeiten suit par le déclencheur existant ;
 --      les gardes de state:ist (trg_15z, R1) jugent l'écriture comme aujourd'hui ;
 --    - log_event('ist_person_zugeordnet', 'app_state', null, {key, maId, quelle, von}) par case,
 --      dans la MÊME transaction. Aucun nom, aucune heure dans la trace.
@@ -147,7 +148,7 @@ begin
       v_fehler := v_fehler || (v_key || ' : monat_geschlossen');
       continue;
     end if;
-    v_ist := jsonb_set(v_ist, array[v_key], v_fall || jsonb_build_object('maId', v_ma));
+    v_ist := jsonb_set(v_ist, array[v_key], v_fall || jsonb_build_object('maId', v_ma, 'zugeordnet', true));
     v_gesetzt := v_gesetzt || jsonb_build_array(jsonb_build_object('key', v_key, 'maId', v_ma, 'quelle', v_quelle));
   end loop;
 
