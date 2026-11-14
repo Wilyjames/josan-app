@@ -7,6 +7,7 @@ import { clean } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { krankDfZuruecknehmenAn } from "../abwesenheit/krankDfSchalter.js";
 
 // Train 41 · P1 P20 (= P4 PN-06), couloir LZ : la cloche est un comportement NEUF → derrière
 // read_from["durchfuehrung:krank_zurueck_melden"] = "an" ; AUS (défaut) = aujourd'hui, aucune cloche.
@@ -23,6 +24,9 @@ export function krankZurueckgenommen(vorherEintrag, status, grund) {
 
 export async function krankZurueckMelden({ vorherEintrag, status, grund, name, schichtDatum, baustelle = "", akteur = null } = {}) {
   if (!krankZurueckMeldenAn() || !krankZurueckgenommen(vorherEintrag, status, grund)) return false;
+  // T41 · « 1 geste = 1 avis » (décision M4) : sous ba04-8 EIN, le retour à « offen » suit le seul chemin
+  // ba04-8 (retrait de la Krankmeldung, ou sa cloche de repli) ; H3 ne sonne pas en plus.
+  if (status === "offen" && krankDfZuruecknehmenAn()) return false;
   const wer = clean(name); const t = String(schichtDatum || "").slice(0, 10);
   const jetzt = status === "durchgefuehrt" ? "jetzt als „durchgeführt“ festgehalten" : status === "offen" ? "der Befund wurde zurückgenommen" : "jetzt mit einem anderen Grund festgehalten";
   await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung_zurueck", prioritaet: "wichtig",
