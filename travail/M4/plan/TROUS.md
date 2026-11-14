@@ -27,3 +27,7 @@ Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch
 - APRÈS LE 43 (14.11, M4) : en prod, 13 des 16 clés chat:konv:* contiennent probablement des noms (lecture par comptage, rien d'affiché) → changement de forme des clés = migration à programmer, avec accord du propriétaire ; P70 garde la forme actuelle.
 - APRÈS LE 43 (14.11, M4) : monde de démonstration VT2609 (27 noms, 959 occurrences dans 188 fichiers, 3 bancs dont le sujet est un nom). Si ces noms sont de vraies personnes : item neuf (DIAG + une fenêtre de bancs, noms d'essai inventés), avec accord du propriétaire. B12 au 41 reste le texte du plan.
 - APRÈS LE 43 (14.11, M4) : un prénom en clair dans src/modules/chat/components/DispoChatFaeden.jsx l.30 et l.56 (en prod depuis le 04.09). Exception : si RAPPELS modifie déjà ce fichier dans un item du programme, il remplace le prénom dans le même commit (pas d'item neuf, pas de changement de train).
+
+## Ajouts 12:03Z (M4, DÉCIDÉ : après 43, hors train)
+- K-CHAT-1 : chat_ungelesen_tabellen (migration 20261111423230) compte `autor_id <> auth.uid()`. Un auteur supprimé (NULL) n'est donc pas compté, alors que le client le compte (K4, S-KOMM-22). La pastille groupée sous-compte. Trouvé par RAPPELS. N'est dans aucun item : à traiter après 43 (correctif SQL `autor_id is distinct from auth.uid()` par A.mig, avec banc).
+- L3-TICK : le navigateur ne lit pas l'âge du dernier tick si le cron s'arrête. Relevé par A.mig. Risque côté client : à traiter après 43.
