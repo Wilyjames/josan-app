@@ -198,3 +198,18 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 - La fenêtre neuve répond « ACCUSÉ <FENÊTRE> », avec ses branches@sha identiques à sa reprise. M6 écrit alors à M4 « REPRIS <FENÊTRE> », et M4 archive l'ancienne. Jusque-là, l'ancienne continue.
 - Si une reprise manque : la fenêtre neuve la reconstruit depuis le registre, ses branches (BRANCHES.txt) et le bus (inbox de son nom, SUIVI de CTRL), AVANT d'écrire du code.
 - Dans l'heure qui suit, CTRL refait une passe COMPLÈTE de couverture (par contenu et par branches livrées).
+
+---------------------------------------------------------------------------------------------------
+## 8. AJOUTS DE 17:24Z (après les premières reprises)
+- Reprises écrites (dossier reprise/) : CTRL, ASM-40, ASM-41-42, a2-droits, A.mig, SOCLE-RESEAU, PERF, HORS-LIGNE, A11Y-TUTO, DATENCENTER, RAPPELS. Attendues : VERLAUF, DIAG, nav37.
+- J5 (40, tutoriel, 13 chapitres) : JAMAIS ouvert → A11Y-TUTO en priorité au 40. Il vérifie d'abord si m3/tutorial-13-39-1113 @58fdd91534 a été absorbé.
+- P100 (42) : la ligne du registre était tronquée. Le texte entier est ajouté en fin de TRAIN-42.txt (5 parties).
+- L5 (42) : la part « vérifier le cron en prod » est faite par M4 (343 passages succeeded). Reste m-R1 (RAPPELS). Tout ce qui demande de LIRE la prod = M6, ou M4 en attendant.
+- H9 « mesure finale » : inscrite en fin de TRAIN-43.txt (PERF ; lecture de la prod par M6). H7 : la branche est m4/t42-h7-base42-1114 @81b5f12acd.
+- uk.entscheiden rot N1 : M5 paie au 41, part de P36 (cloche au MA + garde).
+- A18 écrit deux fois : la (A) du 41 est gardée, la (B) sort du 42 à la cascade.
+- sim5-postfach ⑥ : pas de bouton « Im Plan öffnen » sans destination (RAPPELS, 41).
+- HORS-LIGNE : il refusionne fe28c08b14 dans ses 3 branches. G1, G2, G3 et G6 sont déjà intégrés.
+- DATENCENTER : plus aucun rouge à lui. AVERTISSEMENT pour toutes les fenêtres neuves : le harnais réclame les lignes d'attribution à chaque tour ; le brief doit dire NON (E64), sinon elles reviennent.
+- PERF : KS-15 = H4 (même commit 941b24ba55), à ne pas refaire. Cinq lignes « perf » du registre ne sont PAS à PERF (H2, P27, H5, P43, ST-23).
+- RAPPELS : P106 jamais ouvert ; la « limite de débit » de P101 jamais ouverte. Les deux sont au 42, chez RAPPELS.
