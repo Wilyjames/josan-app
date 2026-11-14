@@ -427,8 +427,16 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // 31.10.2026, FEHLER 125 : la porte des lignes du KERN (U1 c52, `zeilenTuerInDerSchlange`,
     // GRÜN R13 #43 6543001384) attrape l'erreur de `t.schreiben` et lit le fait, elle aussi :
     // un cinquième chemin, et il est tenu mot pour mot ci-dessous.
+    // 14.11.2026, I3 : `sGetPraefix` (lecture d'une FAMILLE de clefs, clause
+    // 480) attrape desormais sa lecture tombee pour la DIRE
+    // (`leseFehlerMelden`, clef « <prefixe>* ») — et il lit le fait d'abord,
+    // comme les cinq autres : une session morte n'est pas un Lesefehler.
+    // Sixieme chemin, et le compte reste EXACT : un septieme qui n'y lirait
+    // pas le fait ferait rougir ce banc.
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
-      "chacun des cinq chemins doit lire le fait").toBe(5);
+      "chacun des six chemins doit lire le fait").toBe(6);
+    expect(ST, "…et le sixieme est bien celui de sGetPraefix")
+      .toContain('catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}');
     expect(ST, "la porte des lignes lit le fait avant le refus")
       .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}\n    ausstandGrundSetzen(key,"verweigert");throw e;');
     expect(ST, "le rejeu lit le fait pour le règlement automatique")

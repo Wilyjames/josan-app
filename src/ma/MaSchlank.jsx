@@ -34,9 +34,26 @@ const App = faul(ladeApp);
 
 const S = {
   kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "var(--jf)" },
-  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
-  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
-  an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
+  // H6 · W2-k 36-10 (Audit 30.10.2026) — LA MÊME BARRE QUE L'APP, ET AUCUN SAUT QUAND ELLE PREND LA SUITE.
+  // styles.js l.803-806 dit : « la barre d'onglets appartient au cadre de l'app — aucune grammaire de
+  // module ne la redéfinit », et la coque porte bien className="tabbar". Mais la feuille styles.js NE SE
+  // CHARGE QU'AVEC L'APP (son en-tête le dit) : pendant la coque, `.tabbar` n'existe pas encore, et ces
+  // styles en ligne sont donc la SEULE barre que le salarié voit. Ils reprennent la géométrie de .tabbar
+  // à l'identique (en bas, fixe, centrée, 520 px au plus, z-index 30, safe-area) au lieu d'une barre qui
+  // roulait de côté, coupait « Profil » et tenait sous 48 px. Quand l'App arrive, .tabbar prend la suite
+  // sans que rien bouge. Le symbole est une place VIDE de même taille (les symboles vivent dans App.jsx).
+  // UN SEUL ÉCART, VOULU : le mot inactif garde C.slate, et non le C.slate2 de « .tabbar button ».
+  // slate2 sur fond clair tient autour de 2,3:1 — je ne pose pas une coque sous le contraste. La
+  // couleur de .tabbar elle-même appartient au couloir A11Y, pas à PERF : c'est donc la seule chose
+  // qui peut encore bouger quand l'App prend la suite, et elle est dite ici. (Aucun code de couleur
+  // en clair dans ce fichier : le banc r355-ma-schlank-einstieg ① l'interdit, et il a raison.)
+  nav: { position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 520, display: "flex",
+    background: "rgba(255,255,255,.92)", borderTop: `1px solid ${C.line}`, zIndex: 30, paddingBottom: "env(safe-area-inset-bottom)", fontFamily: "var(--jf)" },
+  knopf: { flex: "1 1 0", minWidth: 0, minHeight: 48, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "9px 0 8px",
+    border: 0, background: "none", font: "inherit", fontSize: "var(--fs-xxs)", fontWeight: 800, color: C.slate, cursor: "pointer", overflow: "hidden" },
+  symbol: { width: 22, height: 22, flex: "0 0 auto" },
+  wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  an: { color: C.prim },   // comme .tabbar button.on
   laedt: { margin: 0, padding: "12px 16px", color: C.muted, fontFamily: "var(--jf)" },   // 01-B12 : la coque dit qu'elle charge
 };
 
@@ -65,7 +82,7 @@ export default function MaSchlank(props) {
       <nav className="tabbar" data-anker="ma-tabbar" style={S.nav}>
         {MA_REITER.map(([id, wort]) => (
           <button key={id} type="button" data-anker={"ma-tab-" + id} className={jetzt === id ? "on" : ""}
-            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
+            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}><span aria-hidden="true" style={S.symbol} /><span style={S.wort}>{tt(wort)}</span></button>
         ))}
       </nav>
       <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>

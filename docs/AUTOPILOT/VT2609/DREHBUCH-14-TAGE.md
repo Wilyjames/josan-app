@@ -19,14 +19,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Couverture · Diagnose (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles [master-auto-pruefungen] ; FEHLER & BUGS › Journal leeren [master-journal-leeren] ; WARNUNGEN ALLER BEREICHE [master-warnungen-bereiche] ; SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine [master-lese-umschalter] ; SYNCHRO › v2-Rollen simulieren / setzen [master-v2-rollen] ; SYSTEM-LUPE › Sentinelle (Konstate) [master-lupe-sentinelle] _(ancre master-demo-globale-on, master-demo-globale-off, master-auto-pruefungen, master-journal-leeren, master-warnungen-bereiche, master-lese-umschalter, master-v2-rollen, master-lupe-sentinelle)_
 6. Couverture · Lohn-Monat : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Monat wieder öffnen (réouverture d'un mois clos) [master-mois-reouvrir] _(ancre master-mois-reouvrir)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Vorschuss de M01 (300 €) genehmigt
 2. Vorschuss de M14 (400 €) genehmigt
 3. Morgen-Digest ; 20 Ziele posés (Alle LN des Abschnitts 1 vollständig, keine kritische Schicht unbestätigt, keine Lohnfreigabe durch Dokumente blockiert, Tankbelege > 3 Tage, Material-Rückgaben klären, B04 Defizitmaßnahme…)
 4. T11 ① Le Digest du matin et les vingt Ziele sont posés au Zahlen-Cockpit de la Geschäftsführung _(T11·1 — ancre PROPOSÉE, à confirmer : gf-ziele)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Les Ziele deviennent des Aufgaben : 15/15 comptes de bureau reçoivent une Aufgabe assignée, une System-Aufgabe et une Selbst-Aufgabe ; Organisation vorgeschlagen → akzeptiert
 2. T11 ② Les Ziele deviennent des Aufgaben pour les seize comptes (assignée, System, Selbst) ; l'Organisation est proposée puis acceptée _(T11·2 — ancre PROPOSÉE, à confirmer : teamleiter-aufgaben)_
@@ -36,7 +36,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Projekte : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Nachtrag erfassen & einreichen (sans décider) [teamleiter-nachtrag-einreichen] _(ancre teamleiter-nachtrag-einreichen)_
 7. Couverture · Wochenplan : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan (plan) — poser un Kasten (droit rarement exercé) [teamleiter-plan-kasten] _(ancre teamleiter-plan-kasten)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 2. Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00
@@ -69,7 +69,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 29. T2 ② Le brouillon de semaine est ACCEPTÉ : les Kästen naissent du brouillon, aucun n'écrit sans un oui _(T2·2 — ancre PROPOSÉE, à confirmer : planungsassistent.woche)_
 30. T4 ② La Baustellen-Checkliste porte une LIGNE PAR ARTICLE planifié, avec son Eigentum (Josan ou Fremdfirma, posé une fois au Baustellenkasten) ; toutes les vues du matériel (Material, Material-QR, la Material-Lage et le Verbrauch) sont dans le menu de l'Einsatzleitung, et ses notifications de matériel s'ouvrent chez elle _(T4·2 — ancre PROPOSÉE, à confirmer : baustellen-checkliste.material)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M01 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 2. Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
@@ -79,7 +79,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Lohn-Monat : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — ouvrir le mois, déplier une ligne [lohn-monat-ouvrir] ; Export PDF (Premium) [lohn-export-pdf] ; Export Excel (Premium) [lohn-export-excel] ; Export CSV [lohn-export-csv] ; Export DATEV [lohn-export-datev] ; Lohn freigeben (par salarié) [lohn-freigeben] ; Freigabe zurücknehmen [lohn-freigabe-zurueck] ; Prüfassistent (le panneau des anomalies) [lohn-pruefassistent] _(ancre lohn-monat-ouvrir, lohn-export-pdf, lohn-export-excel, lohn-export-csv, lohn-export-datev, lohn-freigeben, lohn-freigabe-zurueck, lohn-pruefassistent)_
 7. Couverture · Recherche globale : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « Mitarbeiter suchen … » [lohn-suche-globale] _(ancre lohn-suche-globale)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Dossiers des quinze relus ; radar J-60 / J-30 / J-7 ; Schulung planifiée ; Urlaubskonto
 2. Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « ☎ Abwesenheit erfassen » — un appel téléphonique reçu [verwaltung-abwesenheit-telefonisch] _(ancre verwaltung-abwesenheit-telefonisch)_
@@ -87,7 +87,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · PSA & Kleidung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ PSA-Artikel » et sa corbeille [verwaltung-psa-artikel] ; « ＋ » — commander [verwaltung-psa-bestellung-anlegen] ; « ✓ Buchen » et « ↩ zurücknehmen » — la livraison [verwaltung-psa-livraison] ; 🗑 entfernen et ↩ wiederherstellen la Bestellung [verwaltung-psa-bestellung-loeschen-retour] _(ancre verwaltung-psa-artikel, verwaltung-psa-bestellung-anlegen, verwaltung-psa-livraison, verwaltung-psa-bestellung-loeschen-retour)_
 5. Couverture · Unterlagenkasten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « Funktionen bearbeiten » [verwaltung-funktionen] ; « ＋ Dokument hinzufügen » — déposer une pièce [verwaltung-dokument-hinzufuegen] ; « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle [verwaltung-dokument-pruefen] ; 🗑 retirer et ↩ rendre un document [verwaltung-dokument-entfernen-retour] _(ancre verwaltung-funktionen, verwaltung-dokument-hinzufuegen, verwaltung-dokument-pruefen, verwaltung-dokument-entfernen-retour)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, destinataire M03
 2. Ausgabe par QR : 3 × VT2609 Signalmittel → VT2609-B01 Frankfurt, destinataire M03
@@ -100,11 +100,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 9. Couverture · Material (2/2) : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Bestand & Radar — RÜCKGABE-RADAR (lecture + lien) [material-rueckgabe-radar] ; Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT » [material-kaskade-storno] ; Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass) [material-engpass-avant-einsatz] ; Lage & Analyse — BESTANDSLAGE (les neuf états réels) [material-lage-bestandslage] ; Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation) [material-lage-reutilisation] ; Lage & Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock) [material-lage-cout-pour-rien] _(ancre material-rueckgabe-radar, material-kaskade-storno, material-engpass-avant-einsatz, material-lage-bestandslage, material-lage-reutilisation, material-lage-cout-pour-rien)_
 10. Couverture · QR-Verfolgung (2/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours [material-nicht-angekommen] ; Journal — « ↺ Fehlschlag aufheben » [material-fehlschlag-aufheben] ; Journal — « ✎ Menge » (corriger la quantité d'une écriture) [material-menge-korrigieren] ; Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe) [material-annahme-korrigieren] ; Journal — « ✖ Verlust » (l'objet perdu) [material-verlust-melden] ; Journal — « 💥 Schaden » (matériel détruit sur place) [material-schaden-melden] ; Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator) [material-journal-supprimer-ligne] ; Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator) [material-etiketten-qr-einzel] _(ancre material-nicht-angekommen, material-fehlschlag-aufheben, material-menge-korrigieren, material-annahme-korrigieren, material-verlust-melden, material-schaden-melden, material-journal-supprimer-ligne, material-etiketten-qr-einzel)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. T10 ① La Zuordnung d'un véhicule à un homme est posée, avec son Übergabe-Protokoll SIGNÉ (kilomètres, tank, état) _(T10·1 — ancre PROPOSÉE, à confirmer : fuhrpark-zuordnung)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Anfrage nr 1 libérée : 300 €
 2. Anfrage nr 5 libérée : 350 €
@@ -116,11 +116,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 8. T3 ③ Le Leitstand libère la demande ; l'estimation de la semaine se DÉFALQUE du décaissement en temps réel, et un motif hors planning compte à part _(T3·3 — ancre PROPOSÉE, à confirmer : kraftstoff-verbrauch-woche)_
 9. Couverture · Leitstand (1/3) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Anfragen › ✓ Annehmen [kraftstoff-annehmen] ; Anfragen › ✕ Ablehnen [kraftstoff-ablehnen] ; Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus) [kraftstoff-wieder-oeffnen] ; Anfragen › ✎ Freigegeben — Korrigieren [kraftstoff-freigabe-korrigieren] ; Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren) [kraftstoff-tankbeleg-pruefen] ; Belege › ↩ Prüfung wieder öffnen [kraftstoff-pruefung-wieder-oeffnen] ; Belege › 🔔 Erinnern [kraftstoff-erinnern] ; Belege › 🚫 Beleg verloren (Belegverlust erfassen) [kraftstoff-belegverlust] _(ancre kraftstoff-annehmen, kraftstoff-ablehnen, kraftstoff-wieder-oeffnen, kraftstoff-freigabe-korrigieren, kraftstoff-tankbeleg-pruefen, kraftstoff-pruefung-wieder-oeffnen, kraftstoff-erinnern, kraftstoff-belegverlust)_
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Couverture · unterkunft-haeuser : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Une carte dit le prix de SON contrat et la période du MÊME contrat [uh-r1] ; Créer un logement est une écriture, et l'état vide a une forme [uh-r2] ; Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent [uh-r3] ; Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas [uh-r4] ; Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message [uh-r5] ; La distance se calcule, et un calcul qui échoue dit pourquoi [uh-r6] ; Le statut se DÉCIDE, et « Voll » se reconnaît tout seul [uh-r7] ; Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part [uh-r8] _(ancre uh-r1, uh-r2, uh-r3, uh-r4, uh-r5, uh-r6, uh-r7, uh-r8)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 13:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -128,19 +128,19 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Couverture · Kostenmodell : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Eigene Kosten erfassen [statistiker-eigene-kosten-erfassen] ; Eigene Kosten korrigieren [statistiker-eigene-kosten-korrigieren] ; Eigene Kosten löschen (→ Papierkorb) [statistiker-eigene-kosten-loeschen] ; Eigene Kosten wiederherstellen [statistiker-eigene-kosten-wiederherstellen] ; Remontées aus den Abteilungen (lecture) [statistiker-remontees] _(ancre statistiker-eigene-kosten-erfassen, statistiker-eigene-kosten-korrigieren, statistiker-eigene-kosten-loeschen, statistiker-eigene-kosten-wiederherstellen, statistiker-remontees)_
 2. Couverture · Wirtschafts-Cockpit : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — lire et ouvrir une alarme [statistiker-alarme] ; ouvrir une ligne du Baustellen-Pilotage [statistiker-pilotage] ; Entscheidung vorschlagen [statistiker-entscheidung-vorschlagen] ; Vorschlag korrigieren (avant qu'un humain n'ait tranché) [statistiker-entscheidung-korrigieren] ; Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode) [statistiker-wirtschaftsregeln-aendern] ; Wirtschafts-Regeln auf Standard zurücksetzen [statistiker-wirtschaftsregeln-reset] ; Simulation (§L, « ändert nie die echten Daten ») [statistiker-simulation] _(ancre statistiker-alarme, statistiker-pilotage, statistiker-entscheidung-vorschlagen, statistiker-entscheidung-korrigieren, statistiker-wirtschaftsregeln-aendern, statistiker-wirtschaftsregeln-reset, statistiker-simulation)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Les 7 slots LN de l'Abschnitt 1 ouverts (26.11. au 30.11.)
 2. Couverture · Klärung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Poser une question à l'Einsatzleitung [lnb-klaerung-fragen] ; Lire la réponse et clore par une décision [lnb-klaerung-reponse-cloture] _(ancre lnb-klaerung-fragen, lnb-klaerung-reponse-cloture)_
 3. Couverture · Rechnung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Bestätigen & RE setzen / Ablehnen / Wiederherstellen [lnb-rechnung-abgleich] ; Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben [lnb-rechnung-manuel-zeitraum-anr] _(ancre lnb-rechnung-abgleich, lnb-rechnung-manuel-zeitraum-anr)_
 4. Couverture · Sakra-Kanal : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Message de groupe / annonce épinglée [lnb-sakra-kanal] _(ancre lnb-sakra-kanal)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. Couverture · Nachträge : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « Als Nachtrag erfassen » (le candidat détecté par la machine) [pm-nachtrag-candidat] ; Faire avancer le circuit (Prüfung → Eingereicht) [pm-nachtrag-circuit] ; La décision du client — ce que le Projektmanager voit sans pouvoir trancher [pm-nachtrag-decision] ; Abrechnet (dernière étape, définitive) [pm-nachtrag-abrechnen] _(ancre pm-nachtrag-candidat, pm-nachtrag-circuit, pm-nachtrag-decision, pm-nachtrag-abrechnen)_
 2. Couverture · Schwarzes Brett : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Veröffentlichen (publier un Aushang) [pm-aushang-veroeffentlichen] ; Ändern / Löschen / Lesung zurücknehmen / Erinnern [pm-aushang-suivi] _(ancre pm-aushang-veroeffentlichen, pm-aushang-suivi)_
@@ -189,7 +189,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 3. Couverture · Diagnose (2/2) : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — SYSTEM-LUPE › Datei-Integrität [master-lupe-datei] ; SYSTEM-LUPE › Warteschlange [master-lupe-warteschlange] ; DATENSICHERUNG › Backup herunterladen [master-backup-herunterladen] ; DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen [master-backup-mois-reouvert] ; ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen [master-dashboards-zuruecksetzen] ; ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen [master-baustellen-waisen] ; ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren [master-protokolle-leeren] _(ancre master-lupe-datei, master-lupe-warteschlange, master-backup-herunterladen, master-backup-mois-reouvert, master-dashboards-zuruecksetzen, master-baustellen-waisen, master-protokolle-leeren)_
 4. Couverture · Stammdaten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte › cocher/décocher une case [master-schreibrecht-case] ; Schreibrechte › Standard (effacer une surcharge) [master-schreibrecht-standard] ; Nachweise › Sperrregel für die Planung [master-sperrregel] ; Mitarbeiter › ajouter / retirer un Mitarbeiter [master-mitarbeiter-crud] _(ancre master-schreibrecht-case, master-schreibrecht-standard, master-sperrregel, master-mitarbeiter-crud)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Vorschuss de M04 (200 €) genehmigt
 2. Vorschuss de M07 (250 €) genehmigt
@@ -198,14 +198,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte _(T11·4 — ancre PROPOSÉE, à confirmer : schwarzes-brett — cloche chez mitarbeiter)_
 6. T5 ③ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif _(T5·3 — ancre PROPOSÉE, à confirmer : gf-vorschuss)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Couverture · Aufgaben : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — escalade automatique (24 h sans réponse) [teamleiter-eskalation-aufgabe-fallige] _(ancre teamleiter-eskalation-aufgabe-fallige)_
 2. Couverture · Entscheidungen umsetzen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Entscheidungen umsetzen — un droit sans écran atteignable [teamleiter-entscheidung-umsetzen] _(ancre teamleiter-entscheidung-umsetzen)_
 3. Couverture · Schwarzes Brett : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schwarzes Brett (msgs) — publier un Aushang [teamleiter-schwarzes-brett] _(ancre teamleiter-schwarzes-brett)_
 4. Couverture · Ziele : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Ziel anlegen [teamleiter-ziel-anlegen] ; Prüfung (Abschließen / Unzureichend d'une Rückmeldung) [teamleiter-ziel-pruefung] ; erreicht / verfehlt / offen (verdict direct, sans Rückmeldung) [teamleiter-ziel-verdict-manuel] ; 🗑 Ziel löschen [teamleiter-ziel-loeschen] _(ancre teamleiter-ziel-anlegen, teamleiter-ziel-pruefung, teamleiter-ziel-verdict-manuel, teamleiter-ziel-loeschen)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B01 Frankfurt · 150 SA · 06:00-17:44 · (Schicht justierbar : -16 min nettes, l'heure de fin ci-dessus en tient compte)
 2. Schicht M02 · VT2609-B05 Darmstadt · 175 SA W · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
@@ -231,7 +231,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 22. T2 ⑤ Le Zusatz de la cellule (Art der Arbeit, Betra, SiPla, interne Nr.) est saisi dans le Schicht-Detail _(T2·5 — ancre PROPOSÉE, à confirmer : wochenplan.zusatz)_
 23. T2 ⑦ La Baustellen-Checkliste est RECALCULÉE depuis le plan modifié — une seule par A-Nummer, sur tous ses jours, l'annexe Personal dans l'ordre du temps _(T2·7 — ancre baustellen-checkliste)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M02 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 2. Bürotag M04 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
@@ -247,7 +247,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 12. T8 ① Octobre est DÉJÀ clos : le geste de préparation du J0 (25.11.) est relu, et le mois d'octobre refuse toute saisie en nommant son motif _(T8·1 — ancre PROPOSÉE, à confirmer : monatsabschluss.oktober)_
 13. T8 ② Le Büro-Kalender saisit les heures de bureau PAR EXCEPTION : le mois est prérempli par la règle du contrat, on ne coche que les jours d'absence _(T8·2 — ancre PROPOSÉE, à confirmer : buero-kalender)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. T6 ① Le radar des documents rend ses trois paliers J-60, J-30 et J-7 ; le document de M12 franchit le J-7 le 29.11. et celui de M06 expire le 02.12. _(T6·1 — ancre PROPOSÉE, à confirmer : verwaltung-dokumente)_
 2. T6 ② Le Prüfungsschein se lit PAR FONCTION : la matrice dit quelle fonction chaque homme peut tenir, et laquelle il ne peut plus. La liste de TOUS les Mitarbeiter classés par fonction est tenue aux Stammdaten, proposée par le système et confirmée par l'Einsatzleitung ; un homme sans fonction confirmée se montre « nicht eingeordnet » et jamais classé au hasard _(T6·2 — ancre PROPOSÉE, à confirmer : verwaltung-pruefungsschein)_
@@ -257,7 +257,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Schulungen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ Schulung » [verwaltung-schulung-anlegen] ; « ⏳ offen — bezahlt? » — marquer réglé [verwaltung-schulung-bezahlt] ; 🗑 entfernen et ↩ wiederherstellen [verwaltung-schulung-loeschen-retour] _(ancre verwaltung-schulung-anlegen, verwaltung-schulung-bezahlt, verwaltung-schulung-loeschen-retour)_
 7. Couverture · Urlaub-Verwaltung : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « 📤 Vorlage hochladen » — le formulaire officiel [verwaltung-urlaub-vorlage] ; « ✎ bearbeiten » — corriger le compte de congés [verwaltung-urlaubskonto-bearbeiten] ; « ↩ Verfall aufheben » — démentir une péremption [verwaltung-verfall-aufheben] _(ancre verwaltung-urlaub-vorlage, verwaltung-urlaubskonto-bearbeiten, verwaltung-verfall-aufheben)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 1 × VT2609 Verbrauchsmaterial → VT2609-B01 Frankfurt, destinataire M04
 2. Ausgabe par QR : 4 × VT2609 Verbrauchsmaterial → VT2609-B02 Mannheim, destinataire M09
@@ -265,7 +265,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Ausgabe par QR : 5 × VT2609 Signalmittel → VT2609-B06 Nürnberg, destinataire M07
 5. Couverture · Material-QR : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Scannen — résoudre un code (caméra ou saisie manuelle) [material-qr-scannen] ; Artikel — Ausgeben (sortie directe vers un chantier) [material-ausgeben-direkt] ; Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer) [material-ausgeben-depot] ; Artikel — Zurücknehmen (retour direct au comptoir) [material-zuruecknehmen-direkt] _(ancre material-qr-scannen, material-ausgeben-direkt, material-ausgeben-depot, material-zuruecknehmen-direkt)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Anfrage nr 4 libérée : 300 €
 2. Anfrage nr 6 libérée : 400 €
@@ -273,13 +273,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Anfrage nr 25 libérée : 225 €
 5. Multi-files, clientRequestId, brouillon persistant (M14, nr 32), refus « adresse invalide » (nr 28)
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. T9 ① L'Unterkunft-Übersicht rend les quatre logements et leurs dix lits occupés au J0, avec leurs cartes _(T9·1 — ancre PROPOSÉE, à confirmer : unterkunft-uebersicht)_
 2. T9 ② « Entfernung berechnen » fait le relevé de distance, et le relevé S'ENREGISTRE (il ne vit plus dans l'état du composant) _(T9·2 — ancre PROPOSÉE, à confirmer : unterkunft.entfernung)_
 3. Couverture · unterkunft-uebersicht : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne [uu-r1] ; Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet [uu-r2] ; Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air [uu-r3] ; « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien [uu-r4] _(ancre uu-r1, uu-r2, uu-r3, uu-r4)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; après confirmation, les adresses privées disparaissent, seul le Treffpunkt reste
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 13:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -288,20 +288,20 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 6. T9 ③ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste _(T9·3 — ancre PROPOSÉE, à confirmer : fg-startpunkt)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Couverture · Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — choisir une Baustelle et lire les Maßnahmen chiffrées [statistiker-defizit] _(ancre statistiker-defizit)_
 2. Couverture · Mitteilungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — un onglet sans sujet assigné [statistiker-mitteilungen] _(ancre statistiker-mitteilungen)_
 3. Couverture · Wochenbilanz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lire les neuf blocs (dont le bloc 04, Kraftstoff en euros) [statistiker-bilanz] _(ancre statistiker-bilanz)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. T1 ⑦ La LNW-Vorbereitung prend le DERNIER état modifié, dit sa source et sa date, et rend les mêmes heures _(T1·7 — ancre lnw-vorbereitung)_
 2. T1 ⑧ Le LNW se corrige à la main avant l'envoi (LNW bearbeiten), et la correction se date _(T1·8 — ancre lnw-bearbeiten)_
 3. T2 ⑥ La Bemerkung du Leistungsnachweis SUIT la modification de matériel, sans une seule ressaisie _(T2·6 — ancre PROPOSÉE, à confirmer : lnw-vorbereitung.bemerkung)_
 4. LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture _(ancre lnw.baustelle-waehlen, lnw.wahl)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. Soll des 7 Projekte relu (les sept Projekte VT2609-B01 à B07 sont au stock du staging) ; Leistungszeitraum et prix complétés à l'écran ; premières Abweichungen surveillées
 2. Couverture · Projekte : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Neues Projekt (créer une Maßnahme) [pm-projekt-anlegen] ; Baustellen übernehmen (rattacher les numéros du plan) [pm-baustellen-uebernehmen] ; Soll, Budget, Preise, Ist-Korrektur [pm-projekt-bearbeiten] ; Kundenkatalog — prix de vente par code, par client [pm-katalog-preis] ; Projekt löschen (avec ses Nachträge) [pm-projekt-loeschen] _(ancre pm-projekt-anlegen, pm-baustellen-uebernehmen, pm-projekt-bearbeiten, pm-katalog-preis, pm-projekt-loeschen)_
@@ -359,7 +359,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · Verwaltung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Personalakte trennen (migration automatique, PAS un bouton du Master) [master-personalakte-trennen] _(ancre master-personalakte-trennen)_
 5. Couverture · les vues du menu de ce profil (1/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — datencenter, ueberwachung, monat, finanzen, rentab, defizit, plan, quartal _(ancre PROPOSÉE, à confirmer : navg.datencenter, navg.ueberwachung, navg.monat, navg.finanzen, navg.rentab, navg.defizit, navg.plan, navg.quartal)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Couverture · Berichte : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Bericht lesen [chefin-bericht-lesen] ; Bericht archivieren [chefin-bericht-archivieren] ; Archiv › Bericht wiederherstellen [chefin-bericht-wiederherstellen] ; Bericht löschen [chefin-bericht-loeschen] _(ancre chefin-bericht-lesen, chefin-bericht-archivieren, chefin-bericht-wiederherstellen, chefin-bericht-loeschen)_
 2. Couverture · Koordination : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Organisation d'une tâche — la retirer [chefin-organisation-zuruecknehmen] ; Prüfung d'une tâche — l'annuler [chefin-pruefung-aufheben] _(ancre chefin-organisation-zuruecknehmen, chefin-pruefung-aufheben)_
@@ -369,13 +369,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Stammdaten : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte — régler la matrice des droits [chefin-schreibrechte] _(ancre chefin-schreibrechte)_
 7. Couverture · Zahlen-Cockpit : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Morgen-Digest — « Heute zuerst » [chefin-digest] ; Dashboards je Abteilung — la tuile cliquable [chefin-kacheln] ; Mitarbeiter-Dashboard — la ligne qui ouvre le dossier [chefin-mitarbeiter-dashboard] ; Aufgabe zuweisen [chefin-zuweisen] _(ancre chefin-digest, chefin-kacheln, chefin-mitarbeiter-dashboard, chefin-zuweisen)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — le dossier complet d'un chantier [teamleiter-postfach] _(ancre teamleiter-postfach)_
 2. Couverture · Koordination : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Berichte der Abteilungen — lesen [teamleiter-berichte-lesen] ; Berichte — archivieren / wiederherstellen [teamleiter-berichte-archiv] _(ancre teamleiter-berichte-lesen, teamleiter-berichte-archiv)_
 3. Couverture · Stammdaten : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte — régler la matrice des domaines d'écriture [teamleiter-schreibrechte] _(ancre teamleiter-schreibrechte)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)
 2. Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:46 · Samstag (kein SZ) · (Schicht justierbar : -14 min nettes, l'heure de fin ci-dessus en tient compte)
@@ -408,18 +408,18 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 29. Couverture · wochenplan-material : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE [ma-r1] _(ancre ma-r1)_
 30. Couverture · zeiterfassung (2/2) : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Les trois vides ne se confondent pas [U-ZE-09] ; La case et son passe [U-ZE-10] ; Telephone, 375 px [U-ZE-11] ; Les deux sorties [U-ZE-12] ; Les cinq portes montrent la MEME journee [U-ZE-13] _(ancre U-ZE-09, U-ZE-10, U-ZE-11, U-ZE-12, U-ZE-13)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Couverture · buero-kalender : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Le volet et la grille du mois [U-BK-01] ; Ce qui se pose SANS clic [U-BK-02] ; Le clic pose une ABSENCE [U-BK-03] ; La reprise du mois, et sa seconde passe [U-BK-04] ; Mois clos, droit retire, telephone [U-BK-05] _(ancre U-BK-01, U-BK-02, U-BK-03, U-BK-04, U-BK-05)_
 2. Couverture · Mitarbeiter-Verlauf : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — exports (PDF Vorlage, Übersicht, CSV) [lohn-verlauf-exports] _(ancre lohn-verlauf-exports)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule [verwaltung-bestaetigungen] _(ancre verwaltung-bestaetigungen)_
 2. Couverture · kunden : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir les Stammdaten, onglet Kunden [kunden-r1] ; Cliquer un kunden.waehlen [kunden-r2] ; Sans droit d'écriture [kunden-r3] ; Dans kunden.fiche [kunden-r4] ; Lire kunden.codes [kunden-r5] ; Taper dans kunden.neu-name puis kunden.neu-anlegen [kunden-r6] ; À 375 px [kunden-r7] _(ancre kunden-r1, kunden-r2, kunden-r3, kunden-r4, kunden-r5, kunden-r6, kunden-r7)_
 3. Couverture · Stammdaten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « + Mitarbeiter » — entrée d'un nouvel homme [verwaltung-stamm-nouveau-mitarbeiter] ; « × » — un départ (Austritt) [verwaltung-stamm-mitarbeiter-entfernen] ; « Sperrregel für die Planung ändern? » — le régime documentaire [verwaltung-sperrregel] ; journal filtré — relire ses propres écritures [verwaltung-eigener-verlauf] _(ancre verwaltung-stamm-nouveau-mitarbeiter, verwaltung-stamm-mitarbeiter-entfernen, verwaltung-sperrregel, verwaltung-eigener-verlauf)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 1 × VT2609 Warnmittel → VT2609-B01 Frankfurt, destinataire M05
 2. Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B05 Darmstadt, destinataire M01
@@ -429,14 +429,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Rückgaben, Teilrückgabe, refus/photo, Vorschlag rueckgabe_faellig
 7. Couverture · Mitarbeiter : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Material — « ➡ Mitnehmen » (scan QR pour prendre) [material-ma-mitnehmen] ; Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen) [material-ma-rueckgabe-einreichen] ; Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen) [material-ma-uebergabe-bestaetigen] ; Material — « Mein Verlauf » (lecture personnelle) [material-ma-mein-verlauf] _(ancre material-ma-mitnehmen, material-ma-rueckgabe-einreichen, material-ma-uebergabe-bestaetigen, material-ma-mein-verlauf)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Couverture · Ereignisse : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Ereignis (Panne/Unfall/Wartung/TÜV/Sonstiges) [fuhrpark-ereignis-anlegen] ; 🗑 Ereignis entfernen [fuhrpark-ereignis-loeschen] ; 💶 Kosten schätzen (cycle Panne) [fuhrpark-panne-schaetzen] ; ➡ Rechnung an die Leitung senden [fuhrpark-panne-leitung] ; ✓ Erledigt (Panne réparée) [fuhrpark-panne-erledigt] _(ancre fuhrpark-ereignis-anlegen, fuhrpark-ereignis-loeschen, fuhrpark-panne-schaetzen, fuhrpark-panne-leitung, fuhrpark-panne-erledigt)_
 2. Couverture · Fahrzeugpostfach : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — 📎 Dokument hochladen [fuhrpark-postfach-hochladen] ; 👁 Öffnen [fuhrpark-postfach-oeffnen] ; 🗑 Dokument entfernen [fuhrpark-postfach-loeschen] _(ancre fuhrpark-postfach-hochladen, fuhrpark-postfach-oeffnen, fuhrpark-postfach-loeschen)_
 3. Couverture · Übergabe-Protokolle : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten [fuhrpark-anfrage-beantworten] ; ↩ Protokoll widerrufen [fuhrpark-protokoll-widerrufen] _(ancre fuhrpark-anfrage-beantworten, fuhrpark-protokoll-widerrufen)_
 4. Couverture · Zuordnung / Übergabe-Protokolle : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — 📝 Übergabe / Rückgabe-Protokoll unterschreiben [fuhrpark-protokoll-unterschreiben] ; 📥 Papier-Protokoll hochladen [fuhrpark-protokoll-papier-hochladen] ; 🖨 Fahrzeug-QR drucken [fuhrpark-qr-drucken] _(ancre fuhrpark-protokoll-unterschreiben, fuhrpark-protokoll-papier-hochladen, fuhrpark-qr-drucken)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 1 contrôlé : 250 € (différence 50 €)
 2. Anfrage nr 2 libérée : 300 €
@@ -454,12 +454,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 14. Couverture · Fuhrpark : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen [kraftstoff-fuhrpark-lecture] _(ancre kraftstoff-fuhrpark-lecture)_
 15. Couverture · Leitstand (2/3) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Belege › ↩ Belegverlust zurücknehmen [kraftstoff-belegverlust-zuruecknehmen] ; Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur) [kraftstoff-buchung-zuruecknehmen] ; Belege › Aufrechnung (case à cocher par Mitarbeiter) [kraftstoff-aufrechnung] ; Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire) [kraftstoff-lohnabzug-vorschlagen] ; Belege › Papierkorb — Tankbeleg wiederherstellen [kraftstoff-tankbeleg-papierkorb] ; Rückzahlungen › ↩ Rückzahlung anfordern [kraftstoff-rueckzahlung-anfordern] ; Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet [kraftstoff-rueckzahlung-erledigen] ; Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld [kraftstoff-nicht-zurueckgezahlt] _(ancre kraftstoff-belegverlust-zuruecknehmen, kraftstoff-buchung-zuruecknehmen, kraftstoff-aufrechnung, kraftstoff-lohnabzug-vorschlagen, kraftstoff-tankbeleg-papierkorb, kraftstoff-rueckzahlung-anfordern, kraftstoff-rueckzahlung-erledigen, kraftstoff-nicht-zurueckgezahlt)_
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Couverture · Baustellen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — + Zuordnung anlegen [unterkunft-zuordnung-anlegen] ; ⏹ Zuordnung beenden [unterkunft-zuordnung-beenden] ; ↺ Zuordnung wieder öffnen (Beendete Zuordnungen) [unterkunft-zuordnung-wieder-oeffnen] _(ancre unterkunft-zuordnung-anlegen, unterkunft-zuordnung-beenden, unterkunft-zuordnung-wieder-oeffnen)_
 2. Couverture · Unterkünfte (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — + (Unterkunft anlegen) [unterkunft-anlegen] ; ✏️ Ändern [unterkunft-aendern] ; 🗑 Löschen [unterkunft-loeschen] ; + einquartieren (loger une équipe) [unterkunft-einquartieren] ; champs von/bis d'une Belegung (déplacer un séjour) [unterkunft-belegung-datum] ; ↩ auszieht heute (freigeben) [unterkunft-auszieht-heute] ; ↺ Auszug zurücknehmen [unterkunft-auszug-zuruecknehmen] ; 💶 Zahlung erfassen (encaissement rapide) [unterkunft-zahlung-erfassen-legacy] _(ancre unterkunft-anlegen, unterkunft-aendern, unterkunft-loeschen, unterkunft-einquartieren, unterkunft-belegung-datum, unterkunft-auszieht-heute, unterkunft-auszug-zuruecknehmen, unterkunft-zahlung-erfassen-legacy)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -470,13 +470,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. Couverture · Probleme : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Klären [fg-problem-klaeren] ; ↺ Wieder öffnen [fg-problem-wieder-oeffnen] _(ancre fg-problem-klaeren, fg-problem-wieder-oeffnen)_
 8. Couverture · Vorschläge (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — ✓ durchgeführt / ↩ Durchführung zurücknehmen [fg-durchgefuehrt] _(ancre fg-durchgefuehrt)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Couverture · Kosten & Erlöse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen [statistiker-finanzen-rechnung] _(ancre statistiker-finanzen-rechnung)_
 2. Couverture · Projekte & Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule [statistiker-projekte-lecture] _(ancre statistiker-projekte-lecture)_
 3. Couverture · Wochenplan, Baustellen-Postfach, Datencenter : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule (le socle STATS_BASE) [statistiker-socle-lecture] _(ancre statistiker-socle-lecture)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. T1 ⑩ Le LN signé arrive au Leistungsnachweis-Postfach, s'y trie (jour, semaine, mois, année) et reçoit sa Zuordnung à sa Baustelle _(T1·10 — ancre ln-postfach)_
 2. LA MARQUE « GEPLANT » N'EST PLUS UNE PORTE · un Leistungsnachweis dont des lignes portent « geplant » S'ENVOIE au client : l'app AVERTIT au lieu de refuser, et le message DIT quoi faire. Un avertissement qui n'explique rien vaudrait un refus muet ([[refuser-ou-avertir-la-regle-de-partage]]) _(ancre lnw-bearbeiten)_
@@ -484,7 +484,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · ln-postfach (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie [lnp-r1] ; Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois [lnp-r2] ; Un scan sans période se range sous sa réception, marqué, et il réclame son rangement [lnp-r3] ; Réaffecter un LN accepté conserve son PDF et rouvre le réexamen [lnp-r4] ; Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule [lnp-r5] ; Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée [lnp-r6] ; Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une [lnp-r7] ; La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée [lnp-r8] _(ancre lnp-r1, lnp-r2, lnp-r3, lnp-r4, lnp-r5, lnp-r6, lnp-r7, lnp-r8)_
 5. Couverture · lnw-vorbereitung : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir le module LN, onglet LNW-Vorbereitung [lnw-vorbereitung-r1] ; Ouvrir lnw.baustelle-waehlen [lnw-vorbereitung-r2] ; Choisir un chantier sans AKTE [lnw-vorbereitung-r3] ; Choisir un chantier avec AKTE [lnw-vorbereitung-r4] ; À 375 px [lnw-vorbereitung-r5] _(ancre lnw-vorbereitung-r1, lnw-vorbereitung-r2, lnw-vorbereitung-r3, lnw-vorbereitung-r4, lnw-vorbereitung-r5)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif _(T2·8 — ancre PROPOSÉE, à confirmer : machbarkeit)_
 2. Couverture · machbarkeit : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs [mb-r1] ; Une source non lue ne rend pas « faisable » [mb-r2] ; La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas [mb-r3] _(ancre mb-r1, mb-r2, mb-r3)_
@@ -531,7 +531,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Couverture · lage : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Une file non lue n'est pas une file vide [lage-r1] ; Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque [lage-r2] ; Später reporte à demain six heures, et la tâche revient avec le matin [lage-r3] _(ancre lage-r1, lage-r2, lage-r3)_
 6. Couverture · les vues du menu de ce profil (2/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — material, unbest, lohnauto, lohn, loehne, projekte, stamm, bestaetigungen _(ancre PROPOSÉE, à confirmer : navg.material, navg.unbest, navg.lohnauto, navg.lohn, navg.loehne, navg.projekte, navg.stamm, navg.bestaetigungen)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Couverture · Alle Aufgaben : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Aufgabe prüfen (abschließen ou renvoyer « unzureichend ») [chefin-aufgabe-pruefen] _(ancre chefin-aufgabe-pruefen)_
 2. Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — répondre stellvertretend (à la place du Mitarbeiter) [chefin-bestaetigung-stellvertretend] _(ancre chefin-bestaetigung-stellvertretend)_
@@ -542,7 +542,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. Couverture · Überwachung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — radar des escalades [chefin-ueberwachung] _(ancre chefin-ueberwachung)_
 8. Couverture · Ziele : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Ziel prüfen (jour/semaine) [chefin-ziel-pruefen] _(ancre chefin-ziel-pruefen)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Wochenbericht KW 48 ; Ziele ajustés ; Aufgabe blockiert → Eskalation
 2. Couverture · Alle Aufgaben : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Aufgabe zuweisen [teamleiter-aufgabe-zuweisen] ; ligne d'une tâche — cycle de statut [teamleiter-aufgabe-statut] ; Abschließen (geprüft) / Unzureichend [teamleiter-aufgabe-pruefung] ; Prüfung aufheben [teamleiter-aufgabe-pruefung-aufheben] ; 🗑 (corbeille d'une tâche) [teamleiter-aufgabe-loeschen] ; 💬 Kommentare [teamleiter-aufgabe-kommentare] _(ancre teamleiter-aufgabe-zuweisen, teamleiter-aufgabe-statut, teamleiter-aufgabe-pruefung, teamleiter-aufgabe-pruefung-aufheben, teamleiter-aufgabe-loeschen, teamleiter-aufgabe-kommentare)_
@@ -550,7 +550,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · Koordinations-Cockpit : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — accueil) [teamleiter-koord-cockpit] _(ancre teamleiter-koord-cockpit)_
 5. Couverture · Überwachung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Organisation akzeptieren [teamleiter-aufgabe-organisation] ; Organisation zurücknehmen [teamleiter-aufgabe-organisation-zurueck] ; toutes les Abteilungen (tableau + clic-through) [teamleiter-ueberwachung-abteilungen] ; tâches assignées (avancée & Organisation) [teamleiter-ueberwachung-zugewiesen] _(ancre teamleiter-aufgabe-organisation, teamleiter-aufgabe-organisation-zurueck, teamleiter-ueberwachung-abteilungen, teamleiter-ueberwachung-zugewiesen)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B01 Frankfurt · 300 SAS · 06:00-18:00 · SONNTAG → SZ
 2. Schicht M02 · VT2609-B05 Darmstadt · 350 HBÜP · 06:00-18:00 · SONNTAG → SZ
@@ -595,33 +595,33 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 41. Couverture · Wochenplan (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan — copier la semaine (+7 jours) [einsatzleiter-plan-semaine-copier] ; Kasten — Material posé et colonne « mit Auto » [einsatzleiter-plan-material-auto] ; Kasten — bandeau Stellungnahme ouverte [einsatzleiter-plan-stellungnahme-banner] _(ancre einsatzleiter-plan-semaine-copier, einsatzleiter-plan-material-auto, einsatzleiter-plan-stellungnahme-banner)_
 42. Couverture · wochenplan-zelle-zusatz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La bande se replie au pouce et le lien descend [wp-r1] _(ancre wp-r1)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Couverture · Klärung : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Fall anlegen (« Klärung erforderlich ») [lohn-klaerung-anlegen] ; poser la question à l'Einsatzleitung (« Frage gesendet ») [lohn-klaerung-fragen] ; trancher (« geklärt ») [lohn-klaerung-geklaert] ; libérer pour la paie (« für Lohn freigegeben ») [lohn-klaerung-freigeben] ; reprendre une libération (« für Lohn freigegeben » → « geklärt ») [lohn-klaerung-freigabe-zurueck] ; écarter un cas / le reprendre (corbeille) [lohn-klaerung-verwerfen] _(ancre lohn-klaerung-anlegen, lohn-klaerung-fragen, lohn-klaerung-geklaert, lohn-klaerung-freigeben, lohn-klaerung-freigabe-zurueck, lohn-klaerung-verwerfen)_
 2. Couverture · Monatsabschluss : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — fermer le mois (photo) [lohn-abschluss-schliessen] ; fermer malgré des points ouverts (trotzdem schließen) [lohn-abschluss-erzwungen] ; rouvrir le mois (motif, point de restauration) [lohn-abschluss-oeffnen] _(ancre lohn-abschluss-schliessen, lohn-abschluss-erzwungen, lohn-abschluss-oeffnen)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. LES FONCTIONS D'UNE PERSONNE, PLUSIEURS À LA FOIS · à l'Unterlagenkasten, « Funktionen bearbeiten » porte PLUSIEURS fonctions sur le même homme (519), elles s'assignent EN UN SEUL GESTE et non une par clic (521), et la liste des préfixes offerte est celle que le CODE connaît, « réparer » comprise comme un geste à part entière (520). La Zuordnung se modifie ensuite à tout moment, fonction par fonction, et le Prüfungsschein de T6 ② relit la même matrice : une valeur, deux lecteurs _(ancre verwaltung-funktionen)_
 2. Couverture · Datencenter : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — « Dokument prüfen » — Bearbeitungsstand & Notiz [verwaltung-datencenter-pruefen] ; « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a [verwaltung-datencenter-anfordern] _(ancre verwaltung-datencenter-pruefen, verwaltung-datencenter-anfordern)_
 3. Couverture · Medizinische Unterlagen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ Hochladen » [verwaltung-medizinisch-hochladen] ; « 🔓 Öffnen (protokolliert) » [verwaltung-medizinisch-oeffnen] ; « 🗑 löschen » [verwaltung-medizinisch-loeschen] _(ancre verwaltung-medizinisch-hochladen, verwaltung-medizinisch-oeffnen, verwaltung-medizinisch-loeschen)_
 4. Couverture · stammdaten-kombinationen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Le code s'aligne à droite, et une collision se lit dans sa pastille [ko-r1] _(ancre ko-r1)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 2 × VT2609 Verbrauchsmaterial → VT2609-B06 Nürnberg, destinataire M15
 2. Ausgabe par QR : 8 × VT2609 Verbrauchsmaterial → VT2609-B07 Kaiserslautern, destinataire M05
 3. Couverture · Cascade : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel [material-mitarbeiter-entfernt] _(ancre material-mitarbeiter-entfernt)_
 4. Couverture · Mitteilungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schwarzes Brett — publier / modifier / supprimer un Aushang [material-aushang-publier] _(ancre material-aushang-publier)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Couverture · ADAC : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — ✎ Bearbeiten [fuhrpark-adac-bearbeiten] ; 📮 ADAC-Ausweis hochladen [fuhrpark-adac-postfach] _(ancre fuhrpark-adac-bearbeiten, fuhrpark-adac-postfach)_
 2. Couverture · Fahrten je Fahrzeug : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fahrten je Fahrzeug (Tag/Woche/Monat/Alle) [fuhrpark-fahrten] _(ancre fuhrpark-fahrten)_
 3. Couverture · Kfz-Kosten : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Kfz-Kosten [fuhrpark-kfzkosten-erfassen] ; 🗑 Kostenposition entfernen [fuhrpark-kfzkosten-loeschen] _(ancre fuhrpark-kfzkosten-erfassen, fuhrpark-kfzkosten-loeschen)_
 4. Couverture · Versicherung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Versicherung / ✎ Bearbeiten [fuhrpark-versicherung-anlegen] ; 🗑 Vertrag löschen [fuhrpark-versicherung-loeschen] _(ancre fuhrpark-versicherung-anlegen, fuhrpark-versicherung-loeschen)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Lohnabzug proposé pour M03 : 50 € ; le Lohn confirme
 2. Beleg nr 4 contrôlé : 300 €
@@ -631,12 +631,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Kraftstoff : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Auswertung (Wochen-Tabelle) › berechnen [kraftstoff-auswertung-berechnen] ; Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin [kraftstoff-whatsapp-bericht] ; Auswertung › Adressen & Budget (Parameter) [kraftstoff-parametres] _(ancre kraftstoff-auswertung-berechnen, kraftstoff-whatsapp-bericht, kraftstoff-parametres)_
 7. Couverture · Leitstand (3/3) : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Rückzahlungen › ↩ Rückzahlung wieder öffnen [kraftstoff-rueckzahlung-wieder-oeffnen] ; Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier) [kraftstoff-zuordnung-manuell] ; Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen [kraftstoff-zuordnung-auto] ; Zuordnung › ✕ Zuordnung aufheben [kraftstoff-zuordnung-aufheben] ; Bericht › Σ Bericht — Baustellen vs Besonderheiten [kraftstoff-bericht] ; Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet) [kraftstoff-abweichungen] _(ancre kraftstoff-rueckzahlung-wieder-oeffnen, kraftstoff-zuordnung-manuell, kraftstoff-zuordnung-auto, kraftstoff-zuordnung-aufheben, kraftstoff-bericht, kraftstoff-abweichungen)_
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Couverture · Mitteilungen : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Schwarzes Brett — Veröffentlichen [unterkunft-schwarzes-brett] ; fils « Allgemein » et « Problem » [unterkunft-msgs] _(ancre unterkunft-schwarzes-brett, unterkunft-msgs)_
 2. Couverture · Unterkünfte (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — × (Zahlung löschen, legacy) [unterkunft-zahlung-loeschen-legacy] _(ancre unterkunft-zahlung-loeschen-legacy)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -646,19 +646,19 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Couverture · Fahrten : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — + Fahrt anlegen (manuelle) [fg-fahrt-anlegen] ; 🗑 Fahrt löschen [fg-fahrt-loeschen] ; Papierkorb › ↩ Wiederherstellen [fg-fahrt-wiederherstellen] ; Einsteigen [fg-einsteigen] ; Aussteigen [fg-aussteigen] _(ancre fg-fahrt-anlegen, fg-fahrt-loeschen, fg-fahrt-wiederherstellen, fg-einsteigen, fg-aussteigen)_
 7. Couverture · Statistik : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Regeln einstellen [fg-regeln] _(ancre fg-regeln)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Couverture · Kosten-Inventar : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut) [statistiker-kostenmodell-aendern] ; Auf Standard zurücksetzen [statistiker-kostenmodell-standard] _(ancre statistiker-kostenmodell-aendern, statistiker-kostenmodell-standard)_
 2. Couverture · Rentabilität : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungen — Leistungszeitraum übernehmen / ändern [statistiker-leistungszeitraum] ; Rechnungen — Leistungszeitraum zurücksetzen [statistiker-leistungszeitraum-reset] ; Exports (PDF/Excel Premium, CSV, DATEV) [statistiker-rentab-export] ; « Analysieren » / « Details » (ouvrir la Defizit-Analyse d'un chantier) [statistiker-rentab-analysieren] _(ancre statistiker-leistungszeitraum, statistiker-leistungszeitraum-reset, statistiker-rentab-export, statistiker-rentab-analysieren)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Tagesbericht / Wochenbericht LN
 2. Couverture · Leistungsnachweise (2/3) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Zuordnung manuelle (période ajustée à la main) [lnb-box-manuell] ; Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) [lnb-zeitraum-multi] ; Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) [lnb-box-zuordnung-aufheben] ; Réassignation d'une Baustellenbox à une AUTRE box [lnb-box-neu-zuordnen] ; Uploader lui-même un LN (3ᵉ source) [lnb-ln-hochladen] ; « per WhatsApp / analog erhalten » [lnb-als-erhalten] ; Écrire au Sakra / Relancer tous les manquants [lnb-sakra-anschreiben] ; LN anfordern (réclamation formelle, avec suivi) [lnb-ln-anfordern] _(ancre lnb-box-manuell, lnb-zeitraum-multi, lnb-box-zuordnung-aufheben, lnb-box-neu-zuordnen, lnb-ln-hochladen, lnb-als-erhalten, lnb-sakra-anschreiben, lnb-ln-anfordern)_
 3. Couverture · ln-postfach (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La scène du §13, rejouée sur un monde inventé [lnp-r9] _(ancre lnp-r9)_
 4. Couverture · Tankbelege : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen [lnb-tankbeleg] _(ancre lnb-tankbeleg)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. Couverture · Projekte / Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Export PDF [pm-pdf-export] _(ancre pm-pdf-export)_
 
@@ -701,7 +701,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · bilanz-listen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Cinq listes, chacune lue ou dite non lue [bilanz-listen-r1] _(ancre bilanz-listen-r1)_
 5. Couverture · les vues du menu de ce profil (3/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — kosten _(ancre PROPOSÉE, à confirmer : navg.kosten)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Krankmeldung (AU) de M06 : décision genehmigt
 2. Vorschuss de M12 (150 €) genehmigt
@@ -715,13 +715,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 10. Couverture · Rentabilität je Baustelle / Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rentabilität je Baustelle / Defizit-Analyse — lecture [chefin-rentab-defizit] _(ancre chefin-rentab-defizit)_
 11. Couverture · Urlaub : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Einsatz-Freigabe zurücknehmen [chefin-einsatzfreigabe-zurueck] _(ancre chefin-einsatzfreigabe-zurueck)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Bestätigungen (unbest) — surveiller les confirmations, sans les signer [teamleiter-unbest-board] _(ancre teamleiter-unbest-board)_
 2. Couverture · LN-Management : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Sakra-Kanal [teamleiter-sakra-kanal] ; réclamer un Nachweis (LN anfordern) — chasser, pas décider [teamleiter-ln-anfordern] _(ancre teamleiter-sakra-kanal, teamleiter-ln-anfordern)_
 3. Couverture · Verlauf : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — lire le journal global de l'application [teamleiter-verlauf-lire] ; Richtigstellung d'une ligne [teamleiter-verlauf-richtigstellen] _(ancre teamleiter-verlauf-lire, teamleiter-verlauf-richtigstellen)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B01 Frankfurt · 325 BÜP · 06:00-18:00
 2. Schicht M02 · VT2609-B05 Darmstadt · 375 HIB · 06:00-16:00 · 9 h netto → Reise/VMA
@@ -741,19 +741,19 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 16. Kraftstoff-Anfrage nr 27 pour M07, VT2609-B07 Kaiserslautern, 300 € · Umweg
 17. Couverture · zeiterfassung (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — La grille, plan a cote du reel [U-ZE-01] ; La pastille, jamais le bouton [U-ZE-02] ; Tous presents — ce qui est saute est nomme [U-ZE-03] ; Heures du plan — une DECISION, pas un defaut [U-ZE-04] ; Annulation dans la session [U-ZE-05] ; La cloture refuse en NOMMANT [U-ZE-06] ; Clavier [U-ZE-07] ; Vue sakra — son equipe, son jour [U-ZE-08] _(ancre U-ZE-01, U-ZE-02, U-ZE-03, U-ZE-04, U-ZE-05, U-ZE-06, U-ZE-07, U-ZE-08)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Couverture · Abzüge : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — couper un Vorschuss au 15 (abziehen) [lohn-abzuege-vorschuss] ; reprendre une coupe de Vorschuss (abzugStornieren) [lohn-abzuege-vorschuss-storno] ; décider une retenue carburant (bestätigen/ablehnen) [lohn-abzuege-kraftstoff-decide] ; reprendre une retenue carburant confirmée (lohnabzugStornieren) [lohn-abzuege-kraftstoff-storno] _(ancre lohn-abzuege-vorschuss, lohn-abzuege-vorschuss-storno, lohn-abzuege-kraftstoff-decide, lohn-abzuege-kraftstoff-storno)_
 2. Couverture · Konditionen : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Stundenlöhne — Grundlohn & Funktionszusatz [lohn-stundenloehne] ; Zuschlag-Sätze (règles + Lohnart DATEV) [lohn-zuschlag-saetze] ; Pausenregeln [lohn-pausenregeln] ; Absenzen × Lohn (payé/non payé par Vertragsart) [lohn-absenzen-lohn] ; Automatischer Lohn — réglages (v2) [lohn-konfig-auto] ; Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés) [lohn-nachweis-saetze] _(ancre lohn-stundenloehne, lohn-zuschlag-saetze, lohn-pausenregeln, lohn-absenzen-lohn, lohn-konfig-auto, lohn-nachweis-saetze)_
 3. Couverture · Nachweis : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — générer le Stundenzettel (PDF Vorlage) [lohn-nachweis-pdf] ; AZK Vormonat (la chaîne du compte-temps) [lohn-nachweis-azk] ; Baustelle/Büro — deux documents indépendants [lohn-nachweis-buero-baustelle] _(ancre lohn-nachweis-pdf, lohn-nachweis-azk, lohn-nachweis-buero-baustelle)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Couverture · Dokumente & Scheine : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — « + Typ » — créer un Dokumenttyp [verwaltung-dokumenttyp-anlegen] ; les deux radars — « Wer ist nicht planbar » / « Läuft demnächst ab » [verwaltung-radare-dokumente] _(ancre verwaltung-dokumenttyp-anlegen, verwaltung-radare-dokumente)_
 2. Couverture · pflichten-deckung : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Une pièce qui expire avant la vacation se lit « échue » pour cette vacation [pfl-r1] ; Le geste ouvre le formulaire sur LE type que la ligne nomme (S38) [pfl-r2] ; Une source non lue produit une limite lisible, jamais un faux zéro [pfl-r3] _(ancre pfl-r1, pfl-r2, pfl-r3)_
 3. Couverture · Unterkunft : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — contrats & paiements — co-écriture [verwaltung-unterkunft-vertrag] _(ancre verwaltung-unterkunft-vertrag)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 1 × VT2609 Verbrauchsmaterial → VT2609-B03 Karlsruhe, destinataire M08
 2. Ausgabe par QR : 4 × VT2609 Verbrauchsmaterial → VT2609-B04 Saarbrücken, destinataire M12
@@ -762,7 +762,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Couverture · Material (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Woche (bearbeiten) — éditer une position matérielle [material-woche-position-editer] ; Woche — « Bedarf aus der Historie » (prévision proposée) [material-bedarf-historie] ; Woche — message au jour à l'équipe (MatTeamMsg) [material-message-equipe-jour] ; Verlauf — consulter le journal du matériel (filtrable) [material-verlauf-filtrable] ; Bestand & Radar — « + Artikel » (créer une fiche d'inventaire) [material-artikel-anlegen] ; Bestand & Radar — modifier un article (formulaire ✎ / édition rapide) [material-artikel-modifier] ; Bestand & Radar — supprimer un article (🗑) [material-artikel-supprimer] ; Bestand & Radar — NACHBESTELL-RADAR (lecture) [material-nachbestell-radar] _(ancre material-woche-position-editer, material-bedarf-historie, material-message-equipe-jour, material-verlauf-filtrable, material-artikel-anlegen, material-artikel-modifier, material-artikel-supprimer, material-nachbestell-radar)_
 6. Couverture · QR-Verfolgung (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno » [material-storno-position] ; Journal — « ↺ Storno aufheben » [material-storno-aufheben] ; Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle) [material-transferieren] ; Übersicht — Sammel-Rückgabe (retour par exception) [material-sammel-rueckgabe] ; Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter) [material-rueckgabe-freigeben] ; Prüfung — « Ablehnen » (une Rückgabe soumise, refusée) [material-rueckgabe-ablehnen] ; Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus) [material-rueckgabe-decision-changer] ; Vorschläge — accepter / refuser un Vorschlag du radar [material-vorschlaege-radar] _(ancre material-storno-position, material-storno-aufheben, material-transferieren, material-sammel-rueckgabe, material-rueckgabe-freigeben, material-rueckgabe-ablehnen, material-rueckgabe-decision-changer, material-vorschlaege-radar)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Kfz-Kosten kfz_steuer · KA-VT 2603 · Kfz-Steuer · 80 €
 2. Kfz-Kosten kfz_steuer · KL-VT 2607 · Kfz-Steuer · 40 €
@@ -778,7 +778,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 12. Couverture · TÜV & Wartung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — TÜV FÄLLIG / DEMNÄCHST (radar) [fuhrpark-tuev-radar] ; cloches automatiques (FuhrparkWaechter) [fuhrpark-tuev-waechter] _(ancre fuhrpark-tuev-radar, fuhrpark-tuev-waechter)_
 13. Couverture · Zuordnung : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — FÜHRERSCHEIN-DATENBANK [fuhrpark-fuehrerschein-datenbank] ; WELCHES FAHRZEUG (recommandation) [fuhrpark-welches-fahrzeug] ; Aktueller Fahrer (sofort) [fuhrpark-zuordnen-sofort] ; ➕ Neue Periode (von–bis) [fuhrpark-zuordnen-periode] ; Historie › ✎ Periode bearbeiten [fuhrpark-periode-bearbeiten] ; Historie › 🗑 Periode löschen [fuhrpark-periode-loeschen] _(ancre fuhrpark-fuehrerschein-datenbank, fuhrpark-welches-fahrzeug, fuhrpark-zuordnen-sofort, fuhrpark-zuordnen-periode, fuhrpark-periode-bearbeiten, fuhrpark-periode-loeschen)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 2 contrôlé : 300 €
 2. Anfrage nr 3 libérée : 250 €
@@ -793,12 +793,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 11. Couverture · Baustellen-Postfach : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — 📎 Tankbeleg hochladen (dépôt direct) [kraftstoff-postfach-hochladen] ; 🗑 Tankbeleg entfernen [kraftstoff-postfach-entfernen] _(ancre kraftstoff-postfach-hochladen, kraftstoff-postfach-entfernen)_
 12. Couverture · kraftstoff-verbrauch-woche : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — La semaine estimée par Mitarbeiter, et la source de la consommation dite [kfv-r1] ; Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part [kfv-r2] ; Au-delà du seuil, l'alerte se lit, rien n'est bloqué [kfv-r3] _(ancre kfv-r1, kfv-r2, kfv-r3)_
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Couverture · unterkunft-entscheidung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré [ue-r1] ; Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison [ue-r2] _(ancre ue-r1, ue-r2)_
 2. Couverture · Verträge : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — + Vertrag anlegen [unterkunft-vertrag-anlegen] ; ⏹ Vertrag beenden [unterkunft-vertrag-beenden] ; ↺ Vertrag wieder öffnen [unterkunft-vertrag-wieder-oeffnen] ; Gezahlten Betrag korrigieren [unterkunft-zahlung-korrigieren] ; 🗑 Fälligkeit löschen [unterkunft-faelligkeit-loeschen] ; Regeln einstellen [unterkunft-regeln] _(ancre unterkunft-vertrag-anlegen, unterkunft-vertrag-beenden, unterkunft-vertrag-wieder-oeffnen, unterkunft-zahlung-korrigieren, unterkunft-faelligkeit-loeschen, unterkunft-regeln)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
@@ -806,7 +806,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Couverture · Nicht optimiert : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — doublons, voitures vides, conflit Kraftstoff (lecture + relance) [fg-nicht-optimiert] _(ancre fg-nicht-optimiert)_
 5. Couverture · Vorschläge (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Analyse aktualisieren (calcul des propositions) [fg-analyse] ; ✓ Bestätigen [fg-bestaetigen] ; ✗ Ablehnen [fg-ablehnen] ; ↩ Bestätigung zurücknehmen [fg-bestaetigung-aufheben] ; ↩ Ablehnung aufheben [fg-ablehnung-aufheben] ; 🔁 Fahrer wechseln [fg-fahrer-wechseln] ; ✏ ändern (Treffpunkt / Abfahrtszeit) [fg-treffpunkt-aendern] ; ⚠ Problem melden [fg-problem-melden-vorschlaege] _(ancre fg-analyse, fg-bestaetigen, fg-ablehnen, fg-bestaetigung-aufheben, fg-ablehnung-aufheben, fg-fahrer-wechseln, fg-treffpunkt-aendern, fg-problem-melden-vorschlaege)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Affecte la position « Kfz-Steuer » (80 €) à VT2609-B03 Karlsruhe, manuell
 2. Affecte la position « Kfz-Steuer » (40 €) à VT2609-B07 Kaiserslautern, manuell
@@ -821,14 +821,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 11. Couverture · Rentabilität / Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier [statistiker-periode] _(ancre statistiker-periode)_
 12. Couverture · wirtschaft : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt » [wi-r1] ; « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque [wi-r2] ; Le simulateur calcule au bouton et n'écrit rien [wi-r3] _(ancre wi-r1, wi-r2, wi-r3)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Fin de l'Abschnitt 1 : 7 LN — états korrekt, digital, fehlt, falsch zugeordnet ; Klärung LN posée à l'Einsatzleitung
 2. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié) [lnb-postfach-dokument] _(ancre lnb-postfach-dokument)_
 3. Couverture · Leistungsnachweise (3/3) : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — 🗑 Datei löschen / Wiederherstellen (corbeille) [lnb-datei-loeschen] ; Sakra-Qualität (taux de rejet, lecture) [lnb-sakra-qualitaet] _(ancre lnb-datei-loeschen, lnb-sakra-qualitaet)_
 4. Couverture · lnw-bearbeiten : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Toutes les informations se corrigent, et chaque correction porte son origine [lnwb-r1] ; Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas [lnwb-r2] ; Une signature gèle le contenu : la correction passe par une version neuve [lnwb-r3] _(ancre lnwb-r1, lnwb-r2, lnwb-r3)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Consulter (sans écrire) [pm-postfach-lecture] _(ancre pm-postfach-lecture)_
 2. Couverture · Rentabilität je Baustelle : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker) [pm-rentabilitaet] _(ancre pm-rentabilitaet)_
@@ -868,7 +868,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 1. Couverture · nk-register : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Un registre non lu n'est pas un registre vide [nk-r1] ; Les six étapes, dans l'ordre, et la clôture qui se refuse [nk-r2] ; Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse [nk-r3] ; Celui qui ne peut que signaler ne voit que ce qu'il a signalé [nk-r4] ; L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi [nk-r5] _(ancre nk-r1, nk-r2, nk-r3, nk-r4, nk-r5)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Krankmeldung (AU) de M05 : décision genehmigt
 2. Krankmeldung (AU) de M07 : décision genehmigt
@@ -878,11 +878,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. Droit kraftstoff retiré en session vivante : Annehmen refusé sans reload ; droit restauré, la même action passe (AQ)
 7. T14 ③ Un droit est RETIRÉ en session vivante : l'action refuse SANS rechargement ; le droit rendu, la même action passe _(T14·3 — ancre PROPOSÉE, à confirmer : rechte-live)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00
 2. Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB W · 06:00-18:00
@@ -898,22 +898,22 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 12. T5 ⑤ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche) _(T5·5 — ancre PROPOSÉE, à confirmer : einsatzleiter-antrag-krank)_
 13. T5 ⑥ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé _(T5·6 — ancre PROPOSÉE, à confirmer : planungsassistent.ersatz)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. T3 ⑨ Le Prüfassistent du Lohn signale la même alerte de son côté, avec le responsable et le geste _(T3·9 — ancre PROPOSÉE, à confirmer : pruefassistent)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Schulung de M02 enregistrée (8 h)
 2. Schulung de M03 enregistrée (8 h)
 3. Schulung de M12 enregistrée (8 h)
 4. Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; l'AU de M10 (Krankmeldung du 27.11.) est arrivée au J+3 le 30.11. : le dossier se ferme et le palier s'éteint
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B07 Kaiserslautern, destinataire M04
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Ereignis panne · N-VT 2606 Sprinter Nürnberg · Panne auf der Fahrt zur Baustelle B06 — Getriebe · 2200 €
 2. Kfz-Kosten leasing · KA-VT 2603 · Leasingrate Dezember · 300 €
@@ -931,21 +931,21 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 14. Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung
 15. T10 ④ Une PANNE parcourt ses quatre états : gemeldet, geschätzt, an Leitung, erledigt ; chaque état se voit _(T10·4 — ancre PROPOSÉE, à confirmer : fuhrpark-ereignis — cloche chez gf)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Anfrage nr 7 libérée : 350 €
 2. Lohnabzug proposé pour M11 : 35 € ; le Lohn confirme
 3. Anfrage nr 11 libérée : 400 €
 4. Anfrage nr 26 libérée : 300 €
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût _(T3·8 — ancre unterkunft-entscheidung)_
 2. T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source _(T9·4 — ancre PROPOSÉE, à confirmer : unterkunft-vertrag)_
 3. T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence _(T9·5 — ancre PROPOSÉE, à confirmer : unterkunft-belegung — cloche chez einsatzleiter)_
 4. T9 ⑥ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter) : l'alerte est là sans que personne ait ouvert l'écran, et c'est le Wächter qui l'a posée, pas le rendu _(T9·6 — ancre PROPOSÉE, à confirmer : unterkunft.waechter)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B03 Karlsruhe, manuell
 2. Affecte la position « Kfz-Versicherung Q4 » (120 €) à VT2609-B03 Karlsruhe, manuell
@@ -999,14 +999,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 1. CAS : deux navigateurs, session A écrit, session B stale → aucun silent overwrite (Plan, Material, Fuel, Kosten, Unterkunft)
 2. T14 ④ Deux navigateurs, session A écrit, session B périmée : aucun écrasement silencieux (Plan, Material, Fuel, Kosten, Unterkunft) _(T14·4 — ancre PROPOSÉE, à confirmer : cas-zwei-sitzungen)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Krankmeldung (AU) de M02 : décision genehmigt
 2. Krankmeldung (AU) de M08 : décision genehmigt
 3. Krankmeldung (AU) de M09 : décision genehmigt
 4. Krankmeldung (AU) de M12 : décision genehmigt
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 06:00-18:00
 2. Schicht M04 · VT2609-B07 Kaiserslautern · 250 BAE · 06:00-18:00
@@ -1017,11 +1017,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible _(T2·11 — ancre PROPOSÉE, à confirmer : kasten.loeschen)_
 8. T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date _(T6·5 — ancre PROPOSÉE, à confirmer : wochenplan.refus-dokument)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Fin de mois : Büro de novembre contrôlé par le Büro-Kalender (saisie par exception), Ist verrouillés ; Klärungen préparées
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Schulung de M01 enregistrée (8 h)
 2. Schulung de M06 enregistrée (8 h)
@@ -1032,24 +1032,24 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. Dokument M06 EXPIRÉ (02.12.) : nicht planbar, Lohnfreigabe bloquée ; PSA-Kosten saisis (§5 P)
 8. T6 ④ Le document de M06 EXPIRE pendant le lauf (02.12.) : la dokumentRegel le rend non planifiable, et la Lohnfreigabe se bloque _(T6·4 — ancre PROPOSÉE, à confirmer : dokument-regel — cloche chez einsatzleiter)_
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ; code inconnu ; caméra indisponible
 2. T4 ⑤ Un Verlust est consigné avec son motif et son porteur ; le coût tombe sur la Baustelle de l'article _(T4·5 — ancre PROPOSÉE, à confirmer : material-verlust)_
 3. T4 ⑥ Une DOUBLE Ausgabe (deux scans du même code sous dix secondes) est stornée : un seul mouvement reste, le stock n'a pas bougé deux fois _(T4·6 — ancre PROPOSÉE, à confirmer : material-storno)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 3 contrôlé : 250 €
 2. Beleg nr 18 contrôlé : 200 € (différence 30 €)
 3. Beleg nr 27 contrôlé : 300 €
 4. Anfrage nr 28 REFUSÉE : adresse invalide → refus
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 
@@ -1088,7 +1088,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 1. Diagnose : après Offline/CAS (synchro)
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 150 SA · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 2. Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
@@ -1110,7 +1110,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 18. Kraftstoff-Anfrage nr 29 pour M13, VT2609-B04 Saarbrücken · véhicule TÜV expiré → refus
 19. Planungsassistent dans le monde perturbé de l'acte 2 (les Krankmeldungen du 01.12. et du 02.12., les Sicherheitsunterweisungen, M06 bloqué par son document expiré, le Kombi SB-VT 2604 immobilisé par son TÜV, un Tausch en cours, M10 chargé de deux cellules le 01.12.) ; les nuits de l'acte ; Ersatzplanung
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M01 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 2. Bürotag M02 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
@@ -1134,23 +1134,23 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 20. T8 ④ Le Büro-Monat de novembre est verrouillé avec lui _(T8·4 — ancre PROPOSÉE, à confirmer : monatsabschluss.buero)_
 21. T8 ⑦ Un Lohnsatz à DATE D'EFFET au 01.12. (M03 de 45,60 à 48,00 €, M08 de 45,60 à 44,40 €) coupe au bon jour : novembre garde l'ancien taux, décembre prend le neuf _(T8·7 — ancre PROPOSÉE, à confirmer : lohn-konditionen)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Schulung de M09 enregistrée (8 h)
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. Verlust : 4 × VT2609 Funkgerät sur VT2609-B04 Saarbrücken, porteur M13, motif
 2. Verlust : 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg, porteur M14, motif
 3. Ausgabe par QR : 2 × VT2609 Absperrmaterial → VT2609-B05 Darmstadt, destinataire M02
 4. Ausgabe par QR : 2 × VT2609 Warnmittel → VT2609-B06 Nürnberg, destinataire M14
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. TÜV du Kombi Saarbrücken (SB-VT 2604) expiré le 03.12. : Kraftstoff refuse (nr 29) ; Fahrzeug-Anfrage
 2. T10 ⑤ Le TÜV du Kombi SB-VT 2604 expire le 03.12. : le radar l'annonce, le Wächter le voit sans qu'on ouvre l'écran, et le Kraftstoff REFUSE la demande nr 29 en nommant le TÜV _(T10·5 — ancre PROPOSÉE, à confirmer : fuhrpark-tuev)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 7 contrôlé : 350 €
 2. Beleg nr 11 contrôlé : 400 €
@@ -1161,11 +1161,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. Beleg nr 26 contrôlé : 300 €
 8. Anfrage nr 29 REFUSÉE : véhicule TÜV expiré → refus
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif _(T8·6 — ancre PROPOSÉE, à confirmer : unterkunft.monatssperre)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 13:00 · Fahrer M05 (KL-VT 2607) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 13:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
@@ -1173,7 +1173,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Fahrgemeinschaft VT2609-B05 Darmstadt · 13:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M07 (AB-VT 2608) · Mitfahrer M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue
 2. T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle _(T1·13 — ancre PROPOSÉE, à confirmer : statistik.kosten)_
@@ -1213,13 +1213,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 3. Couverture · datencenter-fiche : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La fiche s'ouvre même sans fichier, et son adresse se copie [dcf-r1] _(ancre dcf-r1)_
 4. Couverture · datencenter-zu-klaeren : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Confirmer une proposition la retire de la file et la compte comme preuve [dcz-r1] ; Écarter exige un motif, et un profil hors du domaine est refusé avec le sien [dcz-r2] ; Une source absente se dit absente [dcz-r3] _(ancre dcz-r1, dcz-r2, dcz-r3)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Krankmeldung (AU) de M01 : décision genehmigt
 2. Krankmeldung (AU) de M03 : décision genehmigt
 3. Krankmeldung (AU) de M13 : décision genehmigt
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M02 · VT2609-B05 Darmstadt · 175 SA W · 06:00-18:00
 2. Schicht M06 · VT2609-B02 Mannheim · 225 ARB W · 06:00-18:00
@@ -1230,12 +1230,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 7. Kraftstoff-Anfrage nr 15 pour M12, VT2609-B04 Saarbrücken, 300 € · véhicule changé
 8. Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M09 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 2. Klärungen corrigées dans les modules source, Lohn recalculé ; double Freigabe refusée ; Freigabe zurücknehmen avec motif ; re-Freigabe ; DATEV novembre
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Schulung de M04 enregistrée (8 h)
 2. Schulung de M05 enregistrée (8 h)
@@ -1245,21 +1245,21 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 6. T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable _(T6·6 — ancre PROPOSÉE, à confirmer : verwaltung-dokument-erneuern)_
 7. T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO) _(T6·7 — ancre PROPOSÉE, à confirmer : akte)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Kfz-Kosten reparatur · N-VT 2606 · Reparatur nach Panne — Getriebe · 2200 €
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Anfrage nr 15 libérée : 300 €
 2. Anfrage nr 16 libérée : 300 €
 3. OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Affecte la position « Reparatur nach Panne — Getriebe » (2200 €) à VT2609-B06 Nürnberg, manuell
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. LN-Klärung répondue ; Sakra angefordert
 
@@ -1287,7 +1287,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ## 05.12. (samedi) · acte PERTURBER
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-18:00 · Samstag (kein SZ)
 2. Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-18:00 · Samstag (kein SZ)
@@ -1308,11 +1308,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 17. Kraftstoff-Anfrage nr 30 pour M09, VT2609-B02 Mannheim · confirmed shift obligatoire → refus
 18. Samedi 05.12. (sans majoration, aucun Feiertag dans la fenêtre) : douze hommes au travail, Durchführung, nicht durchgeführt, Ausfall de M13 sur sa Schicht du jour (B04, 06:00-18:00) avec sa Klärung AH
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. AU J+3 de M02 (Krankmeldung du 02.12.) relancée puis reçue
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 19 contrôlé : 200 €
 2. Beleg nr 22 contrôlé : 250 €
@@ -1321,7 +1321,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Anfrage nr 30 REFUSÉE : confirmed shift obligatoire → refus
 6. Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage traités
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -1329,7 +1329,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra angefordert
 
@@ -1365,15 +1365,15 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 2. T8 ⑨ Le Master ROUVRE le mois de novembre avec son motif, puis le referme — le seul chemin qui rouvre un mois clos _(T8·9 — ancre PROPOSÉE, à confirmer : master-monat-oeffnen)_
 3. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. T11 ⑤ La Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé _(T11·5 — ancre PROPOSÉE, à confirmer : notation)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Wochenbericht KW 49
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 300 SAS · 06:00-18:00 · SONNTAG → SZ
 2. Schicht M02 · VT2609-B05 Darmstadt · 350 HBÜP · 06:00-18:00 · SONNTAG → SZ
@@ -1393,14 +1393,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 16. Kraftstoff-Anfrage nr 12 pour M11, VT2609-B03 Karlsruhe, 500 € · Umweg
 17. Kraftstoff-Anfrage nr 31 pour M03, VT2609-B01 Frankfurt · offline sans km → refus
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Correction du Monatsabschluss NOVEMBRE après coup : corrections tentées sur Ist, Büro, Lohnabzug, Statistik Kosten, Rechnung Zeitraum, Unterkunft, Fuhrpark → 0 changement, 0 faux Verlauf, 0 notification ; Freigabe retirée avec motif ; corriger ; recalcul ; Nachweise ; DATEV ; Statistik ; redonner la Freigabe ; refermer
 2. T8 ⑧ Une correction APRÈS COUP : la Freigabe se retire AVEC SON MOTIF, la donnée se corrige dans son module source, la Freigabe se redonne _(T8·8 — ancre lohn-freigabe-zurueck)_
 3. T8 ⑩ Le DATEV de novembre sort après la refermeture, et porte les mêmes montants que le Lohn-Monat _(T8·10 — ancre PROPOSÉE, à confirmer : lohn-datev)_
 4. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Anfrage nr 12 libérée : 500 €
 2. Beleg nr 15 contrôlé : 300 €
@@ -1409,18 +1409,18 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 5. Offline sans km : refus (nr 31)
 6. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim
 2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
 3. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
 4. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Material über geplant…) → GF
 
@@ -1455,7 +1455,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 1. Diagnose : après Austritt / Baustelle (dead refs)
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Urlaubsantrag de M01 : décision genehmigt
 2. Urlaubsantrag de M02 : décision genehmigt
@@ -1471,21 +1471,21 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 12. Urlaubsantrag de M14 : décision genehmigt
 13. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M03 · VT2609-B01 Frankfurt · 325 BÜP · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 2. Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge
 2. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Ereignis tuev · KL-VT 2607 Kombi Kaiserslautern · TÜV-Nachuntersuchung
 2. Kfz-Kosten reparatur · KL-VT 2607 · Bremsen hinten · 250 €
@@ -1493,26 +1493,26 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. T10 ⑦ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même _(T10·7 — ancre PROPOSÉE, à confirmer : fuhrpark-nachuntersuchung)_
 5. T10 ⑧ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout _(T10·8 — ancre PROPOSÉE, à confirmer : fuhrpark-postfach)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 24 contrôlé : 500 €
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 » _(T9·8 — ancre PROPOSÉE, à confirmer : unterkunft-auszug)_
 2. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Affecte la position « Bremsen hinten » (250 €) à VT2609-B07 Kaiserslautern, manuell
 2. Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Rechnung RE-VT2609-9005 (21000 €) rattachée à VT2609-B05 Darmstadt — Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 07.12.
 2. B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)
 
-### VT2609 Projektmanager · Ruben Alt
+### VT2609 Projektmanager · Projektmanagement
 
 1. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
@@ -1540,19 +1540,19 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ## 08.12. (mardi) · acte EXPLIQUER ET CLÔTURER
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. Urlaubsantrag de M03 : décision genehmigt
 2. Urlaubsantrag de M04 : décision genehmigt
 3. Urlaubsantrag de M05 : décision genehmigt
 4. La direction tranche B04 : la mesure est exécutée par le profil opérationnel et suivie ; Nachträge genehmigt
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. Frist dépassée sur une Aufgabe ; Prüfung : Geprüft / Unzureichend → correction → Erledigt → nouvelle Prüfung ; Berichte archivés / restaurés / supprimés
 2. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B01 Frankfurt · 100 SI · 08:00-11:10 · Ausgleich dérivé, 190 minutes nettes (cellule S)
 2. Schicht M02 · VT2609-B05 Darmstadt · 375 HIB · 06:00-18:00
@@ -1566,40 +1566,40 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 10. Schicht M13 · VT2609-B04 Saarbrücken · 425 WS HFE · 06:00-18:00
 11. Schicht M14 · VT2609-B06 Nürnberg · 275 MO LF · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Bürotag M14 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Bestellung PSA livrée : stock ET Kostenposition ; « Lieferung zurücknehmen » défait exactement les deux
 
-### VT2609 Material · Tim Reuter
+### VT2609 Material · Materialwirtschaft
 
 1. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. Kfz-Kosten sonstiges · AB-VT 2608 · Innenreinigung · 150 €
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. Beleg nr 12 contrôlé : 500 €
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. Zahlung, Teilzahlung, Restbetrag, Zahlung löschen/korrigieren ; Leerstand ; Monatsabschluss lock
 2. T9 ⑨ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part _(T9·9 — ancre PROPOSÉE, à confirmer : unterkunft-zahlung)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Affecte la position « Innenreinigung » (150 €) à VT2609-B07 Kaiserslautern, manuell
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Rechnung RE-VT2609-9003-N1 (2600 €) rattachée à VT2609-B03 Karlsruhe — Nachtrag : Stunden über Soll + zusätzliches Fahrzeug
 2. Rechnung RE-VT2609-9007 (18700 €) rattachée à VT2609-B07 Kaiserslautern — B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 07.12. et refusée (scénario d'écran) ; celle-ci est la bonne.
@@ -1638,15 +1638,15 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. SESSION DE 25 MINUTES · au TEMPS RÉEL, hors de l'horloge de test, une seule fois et seule sur le pool : une session ouverte reste inactive vingt-cinq minutes, l'avertissement de la dernière minute paraît, puis la session se ferme d'elle-même ; un mouvement de souris pendant l'attente la prolonge, et une horloge illisible ou qui recule ne déconnecte PAS _(ancre PROPOSÉE, à confirmer : sitzungswache)_
 5. Couverture · datencenter-nachweis-paket : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune [dcnp-r1] ; Sans choix, le bouton refuse en le disant [dcnp-r2] _(ancre dcnp-r1, dcnp-r2)_
 
-### VT2609 GF · Bettina Rau
+### VT2609 GF · Geschäftsführung
 
 1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Teamleiter · Marco Lenz
+### VT2609 Teamleiter · Teamleitung
 
 1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Einsatzleitung · Marek Wolf
+### VT2609 Einsatzleitung · Einsatzleitung
 
 1. Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 08:00-15:10 · Ausgleich dérivé, 400 minutes nettes (cellule H)
 2. Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 08:00-15:20 · Ausgleich dérivé, 410 minutes nettes (cellule H)
@@ -1667,7 +1667,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 17. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 18. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Lohn · Sabine Krug
+### VT2609 Lohn · Lohnbuchhaltung
 
 1. Vorschuss de M01 (300 €) retenu sur 2026-12 (n°115)
 2. Vorschuss de M04 (200 €) retenu sur 2026-12 (n°115)
@@ -1680,25 +1680,25 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 9. T8 ⑪ Décembre reprend le VORMONAT AZK de novembre (Aufbau, Abbau, NEU) ; le Lohn-Monat Dezember est partiel et le dit _(T8·11 — ancre PROPOSÉE, à confirmer : lohn-azk)_
 10. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Verwaltung · Petra Sommer
+### VT2609 Verwaltung · Verwaltung
 
 1. Palier J+7 de M06 (Krankmeldung du 30.11.) mesuré par le temps piloté ; le radar annonce son J+14 au 14.12., hors fenêtre, et le dit comme une échéance à venir et non comme un manque
 2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 3. COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant _(ancre PROPOSÉE, à confirmer : verwaltung-einladen)_
 
-### VT2609 Fuhrpark · Dennis Baum
+### VT2609 Fuhrpark · Fuhrpark
 
 1. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 Kraftstoff · Hakan Öz
+### VT2609 Kraftstoff · Kraftstoff
 
 1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 1) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Unterkunft · Rita Falk
+### VT2609 Unterkunft · Unterkunft
 
 1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
-### VT2609 Fahrgemeinschaft · Nils Broder
+### VT2609 Fahrgemeinschaft · Fahrgemeinschaft
 
 1. Fahrgemeinschaft VT2609-B01 Frankfurt · 08:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
 2. Fahrgemeinschaft VT2609-B02 Mannheim · 08:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim
@@ -1706,12 +1706,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Fahrgemeinschaft VT2609-B05 Darmstadt · 08:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 08:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M07 meldet
 
-### VT2609 Statistik · Jonas Reuter
+### VT2609 Statistik · Statistik
 
 1. Erlös 189 300 € reconstruit par la chaîne (Plan → LN → Rechnung → Leistungszeitraum → Zuordnung → Nachtrag) ; Finance Gate ; Kosten 130 830 € par sept sources
 2. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
-### VT2609 LN-Management · Carla Ihde
+### VT2609 LN-Management · LN-Management
 
 1. Fin de l'Abschnitt 3 : 7 LN — Klärung, akzeptiert, Rechnung zugeordnet ; les 21 cycles sont clos
 2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T1 9) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_

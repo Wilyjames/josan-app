@@ -7,7 +7,8 @@
 //  dieselben Chunks ; `faul()` findet sie geladen. Nur Code, keine Daten.
 //  Banc : src/__tests__/r355-ma-start-vorladen.test.js
 // ============================================================
-import { maStartPlan, wennMaSteht } from "./maStartPlan.js";
+import { maStartPlan, wennMaSteht, MA_HEUTE_SCHALTER } from "./maStartPlan.js";
+import { perfSchalterAn } from "./imLeerlauf.js";
 
 export const MA_START_MODULE = Object.freeze([
   "components/SakraMappe.jsx",
@@ -44,8 +45,10 @@ export function maStartVorladen(role, lade = (m) => LADER[m]()) {
     // H6b : der Katalog der « Heute »-Ansicht und seine Köpfe (dokument/maKatalog.js#kopfVorlesen)
     Promise.resolve().then(() => import("./dokument/maKatalog.js").then((m) => m.kopfVorlesen())).catch(() => {});
   };
-  // W2-k 01-B1 c : startet der MA auf dem Plan, braucht der Boot diese Chunks nicht — sie folgen, sobald er steht
-  if (aufPlan) wennMaSteht(los); else los();
+  // H6 · W2-k 01-B1 c : le salarié démarre SUR LE PLAN (aufPlan) — le démarrage n'a alors
+  // besoin ni de ces chunks ni du catalogue : ils suivent dès qu'il est debout (wennMaSteht).
+  // AUS (défaut) : tout part comme avant, au milieu du démarrage.
+  if (aufPlan && perfSchalterAn(MA_HEUTE_SCHALTER)) wennMaSteht(los); else los();
   return true;
 }
 

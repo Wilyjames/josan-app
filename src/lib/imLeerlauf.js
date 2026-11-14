@@ -66,9 +66,13 @@ export function nachDemLaden(fn, frist = 1500) {
 // ============================================================
 export const PERF_START_SCHALTER = "perf:start_nach_laden";
 let perfLeser = null;
-/** Pose le lecteur d'interrupteur : `(nom) => true|false`. `null` le retire (→ AUS). */
+/** Pose le lecteur d'interrupteur : `(nom) => true|false`. `null` le retire (→ AUS).
+ *  UNE SEULE ligne à poser dans data/backendFlag.js pour TOUS les interrupteurs du
+ *  couloir PERF : le lecteur reçoit le nom, il ne connaît pas la liste. */
 export function perfStartLeserSetzen(fn) { perfLeser = typeof fn === "function" ? fn : null; }
-/** Vrai SEULEMENT si un lecteur est posé et dit « an ». Sans lecteur : AUS. */
-export function perfStartAn() {
-  try { return !!perfLeser && perfLeser(PERF_START_SCHALTER) === true; } catch { return false; }
+/** Vrai SEULEMENT si un lecteur est posé et dit « an » pour CE nom. Sans lecteur : AUS. */
+export function perfSchalterAn(name) {
+  try { return !!perfLeser && perfLeser(name) === true; } catch { return false; }
 }
+/** L'interrupteur du démarrage (C1b + C4). */
+export function perfStartAn() { return perfSchalterAn(PERF_START_SCHALTER); }

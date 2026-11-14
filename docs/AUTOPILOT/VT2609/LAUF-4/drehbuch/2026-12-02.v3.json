@@ -29,7 +29,7 @@
     "bis": "18:00",
     "funktion": "150 SA",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Camille Perrin"
+    "maName": "Mitarbeiter 3"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -106,7 +106,7 @@
     "bis": "18:00",
     "funktion": "250 BAE",
     "baustelleName": "VT2609-B07 Kaiserslautern",
-    "maName": "Oliver Grant"
+    "maName": "Mitarbeiter 4"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -183,7 +183,7 @@
     "bis": "18:00",
     "funktion": "100 SI",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Lukas Brandt"
+    "maName": "Mitarbeiter 5"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -260,7 +260,7 @@
     "bis": "18:00",
     "funktion": "100 SI",
     "baustelleName": "VT2609-B07 Kaiserslautern",
-    "maName": "Kamil Nowak"
+    "maName": "Mitarbeiter 7"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -337,7 +337,7 @@
     "bis": "18:20",
     "funktion": "150 SA",
     "baustelleName": "VT2609-B03 Karlsruhe",
-    "maName": "Tobias Reim"
+    "maName": "Mitarbeiter 10"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4821,7 +4821,7 @@
     "patch": {
      "notiz": "VT2609-CAS-A"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Unterkunft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4877,7 +4877,7 @@
     "patch": {
      "notiz": "VT2609-CAS-B"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Unterkunft"
    },
    "erwartet": {
     "ergebnis": "refus",
