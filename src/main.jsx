@@ -56,7 +56,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
-import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
 import { queryClient } from "./data/queryClient.js";
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 
@@ -153,7 +153,7 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
-import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
+import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
 // 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le
@@ -169,7 +169,22 @@ if (typeof window !== "undefined") {
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
 }
 
-if (import.meta.env.PROD) installiereChunkNeuladung(); if (import.meta.env.PROD) installiereVersionswache();
+if (import.meta.env.PROD) installiereChunkNeuladung();
+// C4 · 14.11.2026 (PERF, train 41, reprise de A.l-perf @3fadf21efd) — LA VEILLE DE VERSION NE PART PLUS
+// AU MILIEU DU DÉMARRAGE, dès que l'interrupteur `perf:start_nach_laden` est allumé.
+// `installiereVersionswache()` contrôle EN PARTANT : un `fetch("/index.html?frisch=…")` de plus, mesuré à
+// ~640 ms (scripts/l-perf/mesures), pendant qu'App (436 Ko gz), geteilt (1126) et stil (299) occupent la
+// ligne — c'est le second `index.html` du relevé. La page vient d'arriver : si elle est périmée, elle l'est
+// depuis son chargement, et la veille a de toute façon son intervalle et son contrôle au retour de
+// visibilité. Sous EIN elle s'installe donc APRÈS le chargement du document, au premier creux — mais à coup
+// sûr (`nachDemLaden` garde la frist d'`imLeerlauf` : une veille est une sécurité, pas une optimisation, et
+// ne doit jamais être perdue si le repos ne vient pas). Rien n'est retiré : seul l'instant du premier
+// contrôle change. Sous AUS (défaut) : l'appel d'avant, mot pour mot.
+// Bancs : src/__tests__/l-perf-1111/c4-nach-dem-start.test.js, src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js
+if (import.meta.env.PROD) {
+  if (perfStartAn()) nachDemLaden(() => installiereVersionswache());
+  else installiereVersionswache();
+}
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
 // Import dynamique : rien ne s ajoute au demarrage.
 import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));

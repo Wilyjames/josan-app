@@ -220,7 +220,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.anlegen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.anlegen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -319,7 +319,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -601,7 +601,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.umfangSetzen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.umfangSetzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -723,7 +723,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.umfangSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.umfangSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -2078,7 +2078,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -2183,7 +2183,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -2218,7 +2218,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"
@@ -2376,7 +2376,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"
@@ -2423,7 +2423,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -2465,7 +2465,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"
@@ -2538,7 +2538,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -2783,7 +2783,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"
@@ -3201,7 +3201,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Benachrichtigungen » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Benachrichtigungen » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3278,7 +3278,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.ablehnen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.ablehnen : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -3359,7 +3359,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.ablehnungGrundKorrigieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.ablehnungGrundKorrigieren : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -3443,7 +3443,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.bestaetigen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.bestaetigen : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -3518,7 +3518,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.deletePushSubscription : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.deletePushSubscription : refus",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -3603,7 +3603,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.erinnern : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.erinnern : refus",
    "rezept": {
     "schirm": "Glocke (en-tête)",
     "anker": [
@@ -3687,7 +3687,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.letzteLesemarkierungZuruecknehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.letzteLesemarkierungZuruecknehmen : refus",
    "rezept": {
     "schirm": "Glocke (en-tête)",
     "anker": [
@@ -3770,7 +3770,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.markAlleGelesen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.markAlleGelesen : refus",
    "rezept": {
     "schirm": "Glocke (en-tête)",
     "anker": [
@@ -3854,7 +3854,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.markGelesen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.markGelesen : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -3942,7 +3942,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.markUngelesen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.markUngelesen : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -3976,7 +3976,7 @@
    "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4020,7 +4020,7 @@
     "spielbar": false,
     "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche cloches (aucun écran propre)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.mitarbeiterEntfernt : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.mitarbeiterEntfernt : refus",
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ],
@@ -4093,7 +4093,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.pushGeraetAbgleichen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.pushGeraetAbgleichen : refus",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -4167,7 +4167,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.pushProbeAnfordern : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.pushProbeAnfordern : refus",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -4252,7 +4252,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.quittungZuruecknehmen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.quittungZuruecknehmen : refus",
    "rezept": {
     "schirm": "Glocke",
     "anker": [
@@ -4335,7 +4335,7 @@
     "spielbar": false,
     "motif": "aucun écran : geste de fond du FuhrparkWaechter (monté dans la Schale)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.raeumeAuf : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.raeumeAuf : refus",
    "funktion": [
     "BE|fuhrpark|fuhrpark-tuev-waechter"
    ],
@@ -4410,7 +4410,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.savePushSubscription : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.savePushSubscription : refus",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -4498,7 +4498,7 @@
     "spielbar": false,
     "motif": "aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) quand une Schicht est posée ; le Mitarbeiter lit la cloche dans la Glocke de l'en-tête"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.sende : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.sende : refus",
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ],
@@ -4609,7 +4609,7 @@
     "spielbar": false,
     "motif": "aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) et par les fils de chat ; chaque Mitarbeiter lit sa cloche dans la Glocke de l'en-tête"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.sendeAlle : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.sendeAlle : refus",
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ],
@@ -4677,7 +4677,7 @@
     "spielbar": false,
     "motif": "aucun écran : la porte est appelée par les modules émetteurs (Wochenplan, Durchführung, Fahrgemeinschaft…) quand le fait est réglé ; la cloche disparaît de la Glocke du destinataire"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.zurueckziehen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.zurueckziehen : refus",
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ],
@@ -4749,7 +4749,7 @@
     "spielbar": false,
     "motif": "aucun écran : la porte est appelée par les modules émetteurs et par la lecture des fils de chat ; les cloches disparaissent de la Glocke de leurs destinataires"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.zurueckziehenAlle : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.zurueckziehenAlle : refus",
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ],
@@ -4815,7 +4815,7 @@
     "spielbar": false,
     "motif": "Chargement de la Verwaltung (aucun bouton : effet au montage de VerwaltungBereich et au démarrage de l'app)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente verwaltungRepository.dokumentAblaufMelden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente verwaltungRepository.dokumentAblaufMelden : refus",
    "rezept": {
     "anker": [
      "verwaltung-radare-dokumente"
@@ -4875,7 +4875,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Benachrichtigungen » à Marek Wolf",
+   "text": "Le Master rend le droit « Benachrichtigungen » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -5424,7 +5424,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"
@@ -5884,7 +5884,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.zurueckziehen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.zurueckziehen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -5986,7 +5986,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.zurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.zurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -6214,7 +6214,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.wiederherstellen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente auditMappeRepository.wiederherstellen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -6315,7 +6315,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.wiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit auditMappeRepository.wiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "auditmappe",
     "anker": [
@@ -6846,7 +6846,7 @@
     "posten": [
      {
       "id": "p1",
-      "name": "Jonas Weber",
+      "name": "Mitarbeiter 1",
       "funktion": "SAS",
       "fortbildung": "2026-03-01",
       "nachweisArt": "ELBA"

@@ -21,7 +21,7 @@
     "pflicht": false,
     "voraussetzungFuerFunktionen": [],
     "warnungTage": "60, 30, 7",
-    "akteur": "Petra Sommer"
+    "akteur": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38,7 +38,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer legt den Dokumenttyp « LAUF 4 Essai-Typ F » an : le type que la purge définitive vise",
+   "text": "Verwaltung legt den Dokumenttyp « LAUF 4 Essai-Typ F » an : le type que la purge définitive vise",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -61,7 +61,7 @@
    "torOrt": null,
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ F}",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "grund": "LAUF 4, amont : Dokumenttyp für die endgültige Löschung in den Papierkorb"
    },
    "erwartet": {
@@ -79,7 +79,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer legt « LAUF 4 Essai-Typ F » in den Papierkorb : l'objet que la purge définitive achève",
+   "text": "Verwaltung legt « LAUF 4 Essai-Typ F » in den Papierkorb : l'objet que la purge définitive achève",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -111,7 +111,7 @@
     "betrag": 200,
     "datum": "2026-12-07",
     "status": "bestellt",
-    "akteur": "Petra Sommer"
+    "akteur": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -128,7 +128,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer erfasst die PSA-Bestellung vt2609-psa-best-dez (2026-12-07) : la Bestellung que la livraison et sa reprise visent",
+   "text": "Verwaltung erfasst die PSA-Bestellung vt2609-psa-best-dez (2026-12-07) : la Bestellung que la livraison et sa reprise visent",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -154,7 +154,7 @@
     "wieder": false,
     "notiz": "",
     "istUnterkunftEuro": 540,
-    "akteur": "Rita Falk"
+    "akteur": "Unterkunft"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -224,7 +224,7 @@
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -337,7 +337,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : le retour de fin de séjour sur une décision de logement (wieder oui ou non, remarque, coût réel) (unterkunftEntscheidungRepository.rueckblickSetzen), passage du geste",
+   "text": "Unterkunft : le retour de fin de séjour sur une décision de logement (wieder oui ou non, remarque, coût réel) (unterkunftEntscheidungRepository.rueckblickSetzen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -454,7 +454,7 @@
     "wieder": false,
     "notiz": "Zimmer zu laut",
     "istUnterkunftEuro": 560,
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
     }
@@ -518,7 +518,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.rueckblickSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.rueckblickSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -545,8 +545,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": ""
    },
    "erwartet": {
@@ -587,7 +587,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.mitarbeiterEntfernt sans motif : refus (la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines)",
+   "text": "Verwaltung tente verwaltungRepository.mitarbeiterEntfernt sans motif : refus (la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines)",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -613,8 +613,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -729,7 +729,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
    },
-   "text": "Petra Sommer : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), passage du geste",
+   "text": "Verwaltung : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), passage du geste",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -763,8 +763,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Marco Lenz",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Teamleitung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -816,7 +816,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente verwaltungRepository.mitarbeiterEntfernt : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente verwaltungRepository.mitarbeiterEntfernt : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -852,8 +852,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Bettina Rau",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Geschäftsführung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt, second onglet",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
@@ -918,7 +918,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -974,7 +974,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Marco Lenz pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Teamleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1000,7 +1000,7 @@
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -1051,7 +1051,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1085,7 +1085,7 @@
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -1136,7 +1136,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente nichtkonformitaetenRepository.wiedereroeffnen : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente nichtkonformitaetenRepository.wiedereroeffnen : refus",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1194,7 +1194,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Nichtkonformität abschließen » à Marco Lenz",
+   "text": "Le Master rend le droit « Nichtkonformität abschließen » à Teamleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1248,7 +1248,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Unterkunft » à Rita Falk pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Unterkunft » à Unterkunft pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1273,7 +1273,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
     "grund": "LAUF 4, essai : Einsatz verschoben, Aufenthalt entfällt",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1323,7 +1323,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente aufenthaltRepository.aufenthaltEntfernen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente aufenthaltRepository.aufenthaltEntfernen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1355,10 +1355,10 @@
    "torOrt": "src/modules/unterkunft/elMarke.js:77",
    "eingabe": {
     "maId": "m01-jonas-weber",
-    "name": "Jonas Weber",
+    "name": "Mitarbeiter 1",
     "baustelle": "VT2609-B05 Darmstadt",
     "gesetzt": true,
-    "akteur": "Einsatzleitung",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1408,7 +1408,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftElMarkeRepository.setzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftElMarkeRepository.setzen : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1440,10 +1440,10 @@
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
-     "bestaetigtVon": "Rita Falk",
+     "bestaetigtVon": "Unterkunft",
      "bestaetigtAm": "2026-11-30"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1493,7 +1493,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRegelnRepository.parameterSetzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRegelnRepository.parameterSetzen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1525,7 +1525,7 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
-     "mitarbeiterName": "Lukas Brandt",
+     "mitarbeiterName": "Mitarbeiter 5",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-01",
      "bis": "2026-12-09",
@@ -1536,10 +1536,10 @@
      "kostenEuro": 540,
      "naechte": 9,
      "formel": "9 Nächte x 60 €",
-     "entschiedenVon": "Rita Falk",
+     "entschiedenVon": "Unterkunft",
      "notiz": ""
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1589,7 +1589,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungFesthalten : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungFesthalten : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1625,7 +1625,7 @@
    "eingabe": {
     "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1675,7 +1675,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungZuruecknehmen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungZuruecknehmen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1711,7 +1711,7 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1761,7 +1761,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatEntfernen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatEntfernen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
@@ -1791,14 +1791,14 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
-     "mitarbeiterName": "Lukas Brandt",
+     "mitarbeiterName": "Mitarbeiter 5",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-02",
      "bis": "2026-12-09",
      "grund": "Anfahrt über 400 km",
      "quelle": "hand"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1848,7 +1848,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1882,7 +1882,7 @@
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1932,7 +1932,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.rueckblickSetzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.rueckblickSetzen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1966,7 +1966,7 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
     "grund": "",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2016,7 +2016,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.schrittSetzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftEntscheidungRepository.schrittSetzen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -2050,7 +2050,7 @@
     "patch": {
      "warnAuslastung": 0.75
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2100,7 +2100,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRegelnRepository.setzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRegelnRepository.setzen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -2137,7 +2137,7 @@
     "patch": {
      "kostenMonat": 720
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2187,7 +2187,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.aendern : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.aendern : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2235,7 +2235,7 @@
      "vertragsEnde": "2026-12-09",
      "kontakt": "Pension Fruchthalle"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2285,7 +2285,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.anlegen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.anlegen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2323,12 +2323,12 @@
     "id": "vt2609-uk-02",
     "belegung": {
      "maId": "m05",
-     "name": "Lukas Brandt",
+     "name": "Mitarbeiter 5",
      "von": "2026-11-30",
      "bis": "2026-12-04",
      "bett": "B7"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2378,7 +2378,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.belegen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2419,7 +2419,7 @@
     "patch": {
      "bett": "M10"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2469,7 +2469,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegungAendern : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.belegungAendern : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2506,7 +2506,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 close par freigeben>",
     "grund": "LAUF 4, essai : Auszug irrtümlich gesetzt",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2556,7 +2556,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegungWiederOeffnen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.belegungWiederOeffnen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2593,7 +2593,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
     "bis": "2026-11-28",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2643,7 +2643,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.freigeben : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.freigeben : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2677,7 +2677,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:181",
    "eingabe": {
     "id": "<id de la fiche VT2609-U05 créée par anlegen>",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "LAUF 4, essai : maison de test retirée"
    },
    "erwartet": {
@@ -2720,7 +2720,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.loeschen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.loeschen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -2757,7 +2757,7 @@
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "rolle": "unterkunft",
     "basis": {
      "art": "rest",
@@ -2808,7 +2808,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.nachfassBestaetigen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.nachfassBestaetigen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -2842,10 +2842,10 @@
    "torOrt": "src/modules/unterkunft/repository.js:550",
    "eingabe": {
     "maId": null,
-    "name": "Tobias Reim",
+    "name": "Mitarbeiter 10",
     "datum": "2026-11-27",
     "unterkunftId": "vt2609-uk-02",
-    "akteur": "Einsatzleitung",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2895,7 +2895,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.tagSetzen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.tagSetzen : refus",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.tagSetzen : ansicht « plan », chemin « Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour »"
@@ -2929,7 +2929,7 @@
      "bezahltAm": "2026-11-28",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2979,7 +2979,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.zahlungErfassen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.zahlungErfassen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -3016,7 +3016,7 @@
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "LAUF 4, essai : Zahlung saisie en double",
     "basis": {
      "art": "rest",
@@ -3067,7 +3067,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.zahlungLoeschen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftRepository.zahlungLoeschen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -3105,7 +3105,7 @@
     "patch": {
      "betrag": 720
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3148,7 +3148,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.aendern : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftVertragRepository.aendern : refus",
    "rezept": {
     "schirm": "Unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
@@ -3187,7 +3187,7 @@
      "zyklus": "monatlich",
      "kuendigungsfristTage": 14
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3237,7 +3237,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.anlegen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftVertragRepository.anlegen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3272,7 +3272,7 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
     "basis": {
      "art": "rest",
@@ -3323,7 +3323,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.beenden : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftVertragRepository.beenden : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3359,7 +3359,7 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-04 posé le même jour par unterkunftVertragRepository.anlegen, von 2026-12-15>",
     "grund": "LAUF 4, essai : Baustelle verschoben, Wohnung nicht bezogen",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3409,7 +3409,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.stornieren : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftVertragRepository.stornieren : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3441,7 +3441,7 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3491,7 +3491,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.wiederOeffnen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftVertragRepository.wiederOeffnen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3531,7 +3531,7 @@
      "bezahltAm": "2026-11-30",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3581,7 +3581,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.erfassen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.erfassen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "ankerVorschlag": [
@@ -3618,7 +3618,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "Rechnung der Hausverwaltung unklar",
     "basis": {
      "art": "rest",
@@ -3669,7 +3669,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.klaerung : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.klaerung : refus",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"
@@ -3704,7 +3704,7 @@
      "betragIst": 300
     },
     "grund": "LAUF 4, essai : Betrag falsch erfasst (350 statt 300)",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3754,7 +3754,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.korrigieren : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.korrigieren : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3788,7 +3788,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:1899",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
     "basis": {
      "art": "rest",
@@ -3839,7 +3839,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.loeschen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.loeschen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -3879,7 +3879,7 @@
      "betrag": 800,
      "nebenkosten": 0
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3929,7 +3929,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.planAbgleichen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.planAbgleichen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planAbgleichen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen »"
@@ -3967,7 +3967,7 @@
      "faelligAm": "2026-12-01",
      "betragSoll": 700
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4017,7 +4017,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.planen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.planen : refus",
    "rezept": {
     "schirm": "Unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planen : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen) »"
@@ -4050,7 +4050,7 @@
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4100,7 +4100,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.planErzeugen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZahlungRepository.planErzeugen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planErzeugen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen »"
@@ -4135,7 +4135,7 @@
     "patch": {
      "tatsaechlich": 6
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4185,7 +4185,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.aendern : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZuordnungRepository.aendern : refus",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.aendern : ansicht « unterkunft », chemin « Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung »"
@@ -4220,7 +4220,7 @@
      "geplant": 1,
      "tatsaechlich": 0
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4270,7 +4270,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.anlegen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZuordnungRepository.anlegen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -4305,7 +4305,7 @@
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-11-28",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
     "basis": {
      "art": "rest",
@@ -4356,7 +4356,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.beenden : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZuordnungRepository.beenden : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -4391,7 +4391,7 @@
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4441,7 +4441,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.wiederOeffnen : refus",
+   "text": "Unterkunft, droit retiré dans la même session, tente unterkunftZuordnungRepository.wiederOeffnen : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -4503,7 +4503,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Unterkunft » à Rita Falk",
+   "text": "Le Master rend le droit « Unterkunft » à Unterkunft",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -4592,7 +4592,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Personalakte & Verwaltung » à Petra Sommer pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Personalakte & Verwaltung » à Verwaltung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -4614,8 +4614,8 @@
    "tor": "bestaetigungNamenRepository.umhaengen",
    "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:54",
    "eingabe": {
-    "alt": "Camille Perrin",
-    "neu": "Camille Perrin-Roth",
+    "alt": "Mitarbeiter 3",
+    "neu": "Mitarbeiter 3-Roth",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -4659,7 +4659,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente bestaetigungNamenRepository.umhaengen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente bestaetigungNamenRepository.umhaengen : refus",
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ],
@@ -4691,7 +4691,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "Von Hand zugeordnet",
     "basis": {
      "art": "rest",
@@ -4743,7 +4743,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente funktionenRepository.funktionenBestaetigen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente funktionenRepository.funktionenBestaetigen : refus",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -4777,7 +4777,7 @@
     "codes": [
      "100 SI"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt",
     "basis": {
      "art": "rest",
@@ -4829,7 +4829,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente funktionenRepository.funktionenZuruecknehmen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente funktionenRepository.funktionenZuruecknehmen : refus",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -4861,9 +4861,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "verwaltung",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber Jamesson",
     "mitarbeiter": "M03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -4906,7 +4906,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltung.dokumentRegelSetzen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltung.dokumentRegelSetzen : refus",
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
@@ -4985,7 +4985,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentAnfordern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentAnfordern : refus",
    "rezept": {
     "schirm": "Dokumente & Scheine",
     "anker": [
@@ -5018,9 +5018,9 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
-    "mitarbeiterName": "Burak Şahin",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -5063,7 +5063,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentEndgueltigLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentEndgueltigLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
     "ankerVorschlag": [
@@ -5097,7 +5097,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "grund": "LAUF 4, essai : pièce saisie par erreur",
     "basis": {
      "art": "rest",
@@ -5148,7 +5148,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5184,7 +5184,7 @@
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "notiz": "LAUF 4, essai : scan illisible, pièce à renvoyer"
    },
    "erwartet": {
@@ -5227,7 +5227,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentPruefen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentPruefen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5268,7 +5268,7 @@
     "notiz": "LAUF 4, essai : renouvellement",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "Verwaltung"
     }
    },
    "erwartet": {
@@ -5311,7 +5311,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentSpeichern : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5348,7 +5348,7 @@
     "id": "{typ:LAUF 4 Essai-Typ F, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ F",
     "grund": "LAUF 4, essai : purge du type de test",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -5400,7 +5400,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypEndgueltigLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentTypEndgueltigLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5435,7 +5435,7 @@
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {
      "art": "rest",
@@ -5486,7 +5486,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentTypLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5520,7 +5520,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "pflicht": false,
     "basis": {
      "art": "rest",
@@ -5571,7 +5571,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypPflichtUmschalten : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentTypPflichtUmschalten : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5658,7 +5658,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentTypSpeichern : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5695,7 +5695,7 @@
     "id": "{typ:LAUF 4 Essai-Typ F, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ F",
     "grund": "LAUF 4, essai : type remis au registre",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -5747,7 +5747,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentTypWiederherstellen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5783,9 +5783,9 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
-    "mitarbeiterName": "Burak Şahin",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai : pièce remise au dossier",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -5836,7 +5836,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.dokumentWiederherstellen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5927,7 +5927,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.funktionenSetzen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.funktionenSetzen : refus",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -5962,7 +5962,7 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
-    "akteur": "Petra Sommer"
+    "akteur": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6004,7 +6004,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.kostenLoeschen : refus",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -6095,7 +6095,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.kostenSpeichern : refus",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -6132,7 +6132,7 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -6175,7 +6175,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.kostenWiederherstellen : refus",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -6209,7 +6209,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3515",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6259,7 +6259,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.medizinischOeffnen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.medizinischOeffnen : refus",
    "rezept": {
     "schirm": "medizinisch",
     "anker": [
@@ -6293,8 +6293,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -6346,7 +6346,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.mitarbeiterEntfernt : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.mitarbeiterEntfernt : refus",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -6381,7 +6381,7 @@
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6431,7 +6431,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaArtikelLoeschen : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6519,7 +6519,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaArtikelSpeichern : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6554,7 +6554,7 @@
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -6605,7 +6605,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaArtikelWiederherstellen : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6688,7 +6688,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLiefern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLiefern : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6723,7 +6723,7 @@
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6773,7 +6773,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLoeschen : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6862,7 +6862,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaBestellungSpeichern : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6897,7 +6897,7 @@
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -6948,7 +6948,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaBestellungWiederherstellen : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -6983,7 +6983,7 @@
    "eingabe": {
     "id": "vt2609-psa-best-lief",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -7034,7 +7034,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaLieferungStornieren : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.psaLieferungStornieren : refus",
    "rezept": {
     "schirm": "psakleidung",
     "anker": [
@@ -7069,7 +7069,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7119,7 +7119,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungLoeschen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.schulungLoeschen : refus",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -7207,7 +7207,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.schulungSpeichern : refus",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -7243,7 +7243,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -7294,7 +7294,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungWiederherstellen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.schulungWiederherstellen : refus",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -7329,7 +7329,7 @@
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -7380,7 +7380,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallAufheben : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallAufheben : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -7415,23 +7415,23 @@
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
-     "Jonas Weber (1)",
-     "Emre Kaya (1)",
-     "Camille Perrin (1)",
-     "Oliver Grant (1)",
-     "Lukas Brandt (1)",
-     "Andrei Popescu (1)",
-     "Kamil Nowak (1)",
-     "Léa Martin (1)",
-     "Mehmet Yıldız (1)",
-     "Tobias Reim (1)",
-     "Sarah Collins (1)",
-     "Ioana Dumitru (1)",
-     "Piotr Zieliński (1)",
-     "Stefan Huber (1)",
-     "Burak Şahin (1)"
+     "Mitarbeiter 1 (1)",
+     "Mitarbeiter 2 (1)",
+     "Mitarbeiter 3 (1)",
+     "Mitarbeiter 4 (1)",
+     "Mitarbeiter 5 (1)",
+     "Mitarbeiter 6 (1)",
+     "Mitarbeiter 7 (1)",
+     "Mitarbeiter 8 (1)",
+     "Mitarbeiter 9 (1)",
+     "Mitarbeiter 10 (1)",
+     "Mitarbeiter 11 (1)",
+     "Mitarbeiter 12 (1)",
+     "Mitarbeiter 13 (1)",
+     "Mitarbeiter 14 (1)",
+     "Mitarbeiter 15 (1)"
     ],
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7481,7 +7481,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallBuchen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallBuchen : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallBuchen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton) »"
@@ -7510,7 +7510,7 @@
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "grund": "Antrag storniert: Urlaub zurückgebucht",
     "basis": {
      "art": "rest",
@@ -7561,7 +7561,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubStornieren : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubStornieren : refus",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -7598,7 +7598,7 @@
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "von": "2026-11-30",
     "bis": "2026-11-30",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7648,7 +7648,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVerbuchen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubVerbuchen : refus",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -7682,7 +7682,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -7734,7 +7734,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageEntfernen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageEntfernen : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -7769,7 +7769,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7819,7 +7819,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageSetzen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageSetzen : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -7880,7 +7880,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Personalakte & Verwaltung » à Petra Sommer",
+   "text": "Le Master rend le droit « Personalakte & Verwaltung » à Verwaltung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7943,8 +7943,8 @@
    "torOrt": "src/modules/antraege/repository.js:1804",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -8002,7 +8002,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Dennis Baum",
+    "akteur": "Fuhrpark",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -8079,8 +8079,8 @@
    "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -8156,8 +8156,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:863",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -8244,7 +8244,7 @@
     "wieder": true,
     "notiz": "Rückblick nach Abschluss",
     "istUnterkunftEuro": 520,
-    "akteur": "Rita Falk"
+    "akteur": "Unterkunft"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8284,7 +8284,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk écrit unterkunftEntscheidungRepository.rueckblickSetzen daté de novembre après la clôture : refus",
+   "text": "Unterkunft écrit unterkunftEntscheidungRepository.rueckblickSetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -8311,8 +8311,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -8379,7 +8379,7 @@
    "torOrt": "src/modules/antraege/repository.js:1804",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -8434,8 +8434,8 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai M3 : Austritt après la clôture"
    },
    "erwartet": {
@@ -8503,7 +8503,7 @@
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -8572,8 +8572,8 @@
    "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -8631,7 +8631,7 @@
    "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -8686,7 +8686,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:863",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "stichtag": "2026-11-30"
    },
    "erwartet": {
@@ -8727,7 +8727,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer écrit unterkunftRepository.mitarbeiterEntfernt daté de novembre après la clôture : refus",
+   "text": "Verwaltung écrit unterkunftRepository.mitarbeiterEntfernt daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "Stammdaten",
     "anker": [
@@ -8754,8 +8754,8 @@
    "torOrt": "src/modules/antraege/repository.js:1804",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Marek Wolf",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Einsatzleitung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -8811,8 +8811,8 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai G3 : Austritt zum 07.12."
    },
    "erwartet": {
@@ -8877,7 +8877,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle"
     }
@@ -8941,7 +8941,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit fuhrparkRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Stammdaten",
     "anker": [
@@ -8970,8 +8970,8 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Dennis Baum",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Fuhrpark",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai W0 : Austritt tenté sans le droit verwaltung",
     "basis": {
      "art": "rest",
@@ -9055,7 +9055,7 @@
     "grund": "",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -9104,7 +9104,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz tente nichtkonformitaetenRepository.wiedereroeffnen sans motif : refus (la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique)",
+   "text": "Teamleitung tente nichtkonformitaetenRepository.wiedereroeffnen sans motif : refus (la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique)",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -9130,7 +9130,7 @@
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
     "drole": "statistiker",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -9181,7 +9181,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wiedereroeffnen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.wiedereroeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -9217,7 +9217,7 @@
     "grund": "second onglet, même réouverture",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
     }
@@ -9285,7 +9285,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wiedereroeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wiedereroeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -9311,8 +9311,8 @@
    "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Petra Sommer",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Verwaltung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt"
    },
    "erwartet": {
@@ -9370,8 +9370,8 @@
    "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m05",
-    "akteur": "Bettina Rau",
-    "mitarbeiterName": "Lukas Brandt",
+    "akteur": "Geschäftsführung",
+    "mitarbeiterName": "Mitarbeiter 5",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle"
     }
@@ -9423,7 +9423,7 @@
     "spielbar": false,
     "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit materialRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "anker": [
      "material-mitarbeiter-entfernt"
@@ -9451,8 +9451,8 @@
    "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Marek Wolf",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Einsatzleitung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -9526,7 +9526,7 @@
    "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9598,7 +9598,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:863",
    "eingabe": {
     "maId": "m15",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "stichtag": "2026-12-08",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle"
@@ -9663,7 +9663,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Stammdaten",
     "anker": [
@@ -9693,8 +9693,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:863",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Marek Wolf",
-    "mitarbeiterName": "Burak Şahin",
+    "akteur": "Einsatzleitung",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "Austritt",
     "basis": {
      "art": "rest",
@@ -9732,7 +9732,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "erwartung": "W0 : le mauvais acteur est refusé par la porte appelante : Marek Wolf (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
+     "erwartung": "W0 : le mauvais acteur est refusé par la porte appelante : Einsatzleitung (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
     }
    ],
@@ -9746,7 +9746,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "WRONG ACTOR (W0) de unterkunftRepository.mitarbeiterEntfernt : W0 : le mauvais acteur est refusé par la porte appelante : Marek Wolf (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
+   "text": "WRONG ACTOR (W0) de unterkunftRepository.mitarbeiterEntfernt : W0 : le mauvais acteur est refusé par la porte appelante : Einsatzleitung (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
    "rezept": {
     "schirm": "Stammdaten",
     "anker": [
@@ -9779,7 +9779,7 @@
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9844,7 +9844,7 @@
       "wieder": false,
       "notiz": "Zimmer zu laut",
       "istUnterkunftEuro": 560,
-      "akteur": "Rita Falk"
+      "akteur": "Unterkunft"
      }
     }
    }

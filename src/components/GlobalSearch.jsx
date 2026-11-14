@@ -15,7 +15,7 @@ import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // leurs portes de lecture : les faire descendre depuis App.jsx aurait ajouté
 // deux lectures à CHAQUE rendu de l'application pour un écran qu'on ouvre
 // trois fois par jour.
-import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js";
+import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js"; import { dialogA11y } from "../lib/dialogFokus.js";
 import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : têtes sous tables
 
 const norm = (s) => String(s || "").toLowerCase();
@@ -91,11 +91,11 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           (`agenten-bauD-app-zusage-kachel-feld`), et les déplacer dans la
           feuille aveuglerait la garde qui prouve qu'un texte coupé se
           laisse lire. */}
-      <div className="modal suche-modal" data-anker="schale-suche"
+      <div className="modal suche-modal" {...dialogA11y(tt("Suchen"))} data-anker="schale-suche"
         style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
         <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
-          <button className="m-x" data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
+          <button className="m-x" aria-label={tt("Schließen")} data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}
         <input ref={inputRef} className="inp suche-feld" data-anker="schale-suche-feld"
           aria-label={tt("Suche in der ganzen App")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}

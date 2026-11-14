@@ -231,7 +231,7 @@ describe("⑦ K-1676 — l'entrée du seuil d'archive a un libellé, et le balay
     // un `sSet` direct sur la clef de la tranche, et jamais par un appel
     // récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
     // perf-0311 (03.11) : la tranche ne se réécrit que si elle CHANGE (filtre des ids déjà archivés) — la marque reste dans la MÊME passe, par sSet direct
-    expect(V).toContain("const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k))");
+    expect(V).toContain("const dazu = k === letzte ? [...nurNeu.get(k), ...marke] : nurNeu.get(k);");   // F3 bis (M4 T41, 14.11.2026) — LA LIGNE A CHANGÉ UNE SECONDE FOIS, LA RAISON N'A PAS BOUGÉ. Le compteur de l'archive dérivait : la file rejouée réarchivait des entrées déjà archivées et `standVorher + N` comptait plusieurs fois le même débordement (mesuré : version de tranche 8 pour un seul acte). La passe ne pose donc plus que les entrées VRAIMENT neuves (`nurNeu`, filtrées sur les ids déjà archivés), et le compteur suit ce chiffre. Ce que ce banc garde est inchangé, et l'assertion suivante le dit : la marque est posée dans la MÊME passe, par un `sSet` direct sur la clef de la tranche, jamais par un appel récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
     expect(V).toContain("await sSet(k, [...gelesen.get(k), ...dazu]);");
   });
 

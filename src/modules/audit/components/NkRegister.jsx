@@ -33,7 +33,7 @@
 // ============================================================
 import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
@@ -206,7 +206,7 @@ export default function NkRegister({
     } catch (e) {
       // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
       // montre au lieu de blanchir la page.
-      setRefus({ code: "ausnahme", text: String((e && e.message) || e), geste: nom });
+      console.warn("[nk] " + nom, e); setRefus({ ...nkSchreibFehler(e), geste: nom });   // G20 (24 #7) : un refus du serveur en mots allemands, jamais le texte brut (cles, bereiche, teilnamen) ; le brut reste a la console
       return null;
     } finally {
       setBusy(false);

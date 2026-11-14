@@ -51,7 +51,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv, seauExportZeilen,
+  rentabilitaetCsv, seauExportZeilen, rentabilitaetExportSicht,   // GF-10
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -972,7 +972,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
   // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
   // l'un ni l'autre, et alors seulement la colonne se tait.
-  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat;
+  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat; const sicht = rentabilitaetExportSicht(res, { lohnUnbekannt, ohneSatz: +(ctx.rentab && ctx.rentab.ohneSatz) || 0 });   // GF-10 (G15) : la vue d'export ; AUS : { res, hinweis: null }, rien ne change
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
   // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
   // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
@@ -993,7 +993,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
   // compris. Deux exports du même module ne peuvent pas avoir deux formats.
   const csv = () => {
-    csvDownload(rentabilitaetCsv(res, { ohneLohn: lohnUnbekannt }), `Josan_Rentabilitaet_${res.ankerKey}.csv`);   // mod-statistik 15 : sans Lohn, les en-têtes le disent
+    csvDownload(rentabilitaetCsv(sicht.res, { ohneLohn: lohnUnbekannt, hinweis: sicht.hinweis }), `Josan_Rentabilitaet_${res.ankerKey}.csv`);   // mod-statistik 15 : sans Lohn, les en-têtes le disent
     ctx.toast && ctx.toast(tt("CSV exportiert"));
   };
 
@@ -1012,15 +1012,15 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const ol = lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : "";   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn") + ol, tt("Marge %") + ol];
-  const summeRow = res.summe;
+  const summeRow = sicht.res.summe; const exU = (v) => (v == null && sicht.lohnUnbekannt ? tt("unbekannt") : exEuro(v));   // GF-10 : « unbekannt » seulement sous EIN
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
   const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
-  const resExport = { ...res, zeilen: exportZeilen };
+  const resExport = { ...res, zeilen: exportZeilen }; if (sicht.res !== res) { resExport.zeilen = [...sicht.res.zeilen, ...seauExportZeilen(res)]; resExport.summe = sicht.res.summe; }   // GF-10 : sous EIN seulement, la vue d'export (AUS : sicht.res === res, rien ne change)
   const anzahlBaustellen = res.zeilen.length;
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
-    { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
-    { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
+    { label: tt("Kosten"), wert: exU(summeRow.kosten) },
+    { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
@@ -1128,16 +1128,16 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
             // VÉRIFIER le tableau.
             ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
-              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
-              exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
+              exU(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exU(r.kosten), `${r.gewinn == null && sicht.lohnUnbekannt ? "" : r.gewinn >= 0 ? "▲ " : "▼ "}${exU(r.gewinn)}`,
               prozent(r.marge)]),
-            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
+            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
               exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
-              exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
+              exU(summeRow.kosten), exU(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
-          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null, lohnUnbekannt ? textBlock(tt("Ohne Lohnkosten — die Marge ist unvollständig."), "hinweis") : null,
+          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null, lohnUnbekannt && !sicht.hinweis ? textBlock(tt("Ohne Lohnkosten — die Marge ist unvollständig."), "hinweis") : null, sicht.hinweis ? textBlock(tt(sicht.hinweis), "hinweis") : null,
         ],
       });
       await erzeugePremiumPdf(dok);
@@ -1148,7 +1148,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   const excel = async () => {
     const res = resExport;   // R3.3 : lignes = chantiers + seaux
     try {
-      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ") + (lohnUnbekannt ? " · " + tt("Ohne Lohnkosten — die Marge ist unvollständig.") : "");
+      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ") + (sicht.hinweis ? " · " + tt(sicht.hinweis) : lohnUnbekannt ? " · " + tt("Ohne Lohnkosten — die Marge ist unvollständig.") : "");
       await erzeugePremiumExcel({
         titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
         dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),

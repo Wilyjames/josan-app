@@ -5,6 +5,7 @@
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
 import { useRef, useState } from "react";
+import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -20,7 +21,7 @@ import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBas
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
-import { useKraftstoff } from "../hooks.js";
+import { useKraftstoff, useAufrechnungFreigeschaltet } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import AnfrageFrise from "./AnfrageFrise.jsx";   // 07.11 LAUF 4 MA : la frise de la maquette v22
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
@@ -412,7 +413,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
-  const ansicht = useDateiAnsicht({ toast });
+  const ansicht = useDateiAnsicht({ toast }); const aufrechnungFreigeschaltet = useAufrechnungFreigeschaltet(me);   // KS-08 · 10-K3 : la même requête, aucune lecture de plus
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
@@ -422,7 +423,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="kf-saldo-l">
           <span className="lbl" style={{ margin: 0 }}>{tt("Mein Kraftstoff-Konto")}</span>
           <b className="kf-saldo-v">{euro(saldo)}</b>
-          {saldo < 0 && <span className="kf-saldo-h">{tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.")}</span>}
+          {saldo < 0 && <span className="kf-saldo-h" data-aufrechnung={aufrechnungFreigeschaltet ? "an" : "aus"}>{aufrechnungFreigeschaltet ? tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet.") : tt("Offene Differenz — bitte mit dem Kraftstoff-Manager klären; ein Lohnabzug ist möglich.")}</span>}{/* KS-08 · 10-K3 : le texte dit si l'Aufrechnung est ouverte pour LUI */}
         </div>
         {bewegungen.length > 0 &&
           <button className="linkbtn" onClick={() => setVerlaufOffen((v) => !v)}>
@@ -492,6 +493,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
               <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+              {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>

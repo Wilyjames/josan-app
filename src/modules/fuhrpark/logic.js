@@ -1190,7 +1190,7 @@ export function panneStatusInfo(s, ereignis = null) {
     return { label: "vom Fuhrpark erfasst", farbe: "rot" };
   switch (s) {
     case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
-    case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };
+    case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" }; case "freigegeben": return { label: "Reparatur freigegeben", farbe: "gruen" }; case "abgelehnt": return { label: "Reparatur abgelehnt", farbe: "rot" };   // GF-11
     case "erledigt":   return { label: "erledigt", farbe: "gruen" };
     case "gemeldet":
     default:           return { label: "vom Mitarbeiter gemeldet", farbe: "rot" };

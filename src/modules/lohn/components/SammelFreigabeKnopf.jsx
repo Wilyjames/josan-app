@@ -12,7 +12,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
-import { istFreigegeben } from "../repository.js";
+import { istFreigegeben, lohnZeilenVon } from "../repository.js";
 import { lohnSammelRepository, freigabeFehler } from "../sammelfreigabe.js";
 import { sammelRueckfrage } from "./sammelRueckfrage.jsx";
 
@@ -30,7 +30,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   const kandidaten = (zeilen || []).filter((A) => !(gesperrt && gesperrt(A)))
     .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name), auszahlung: A.auszahlung,
     hinweis: hinweisVon ? hinweisVon(A.name) || null : null }))
-    .filter((k) => !istFreigegeben(freigaben, monat, k.mitarbeiterId));
+    .filter((k) => !istFreigegeben(freigaben, monat, k.mitarbeiterId, lohnZeilenVon(lohnRes, k.mitarbeiterId, k.name)[0] || null));   // L-2 (porte c-lohn1, L-M8) : une Freigabe PÉRIMÉE ne compte plus
   if (kandidaten.length < 2) return null;
   const los = async () => {
     setLaeuft(true);

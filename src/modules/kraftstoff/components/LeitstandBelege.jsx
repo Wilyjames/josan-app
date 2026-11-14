@@ -610,7 +610,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                     if (lohnLaeuft(s.maId)) return;
                     lohnNimm(s.maId);
                     try {
-                      const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer });
+                      const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer, rolle: drole, schreibRechte: (lt && lt.schreibRechte) || null });
                       toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
                     } catch (err) { toast && toast(err.message, "err"); }
                     finally { lohnGib(s.maId); }

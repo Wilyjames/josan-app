@@ -67,11 +67,11 @@ import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
 const {useEffect,useMemo,useState}=React;
 
-export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
+export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,startSuche="",toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
   const sd=data.stammdaten;
   // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
   // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
-  const [maSuche,setMaSuche]=useState(""); const [maSucheFeld,maSuchePh,maSucheTitel]=usePasstPlatzhalter(tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …"),tt("Mitarbeiter suchen …"));/* r363.6 (O1) */
+  const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const [maSucheFeld,maSuchePh,maSucheTitel]=usePasstPlatzhalter(tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …"),tt("Mitarbeiter suchen …"));/* r363.6 (O1) */
   // ============================================================
   //  01.10.2026 · W7 (Wortlaut 259) — LA ZUORDNUNG DE LA VERWALTUNG, LUE ICI
   //  PARCE QUE LA LISTE DES FONCTIONS EN A BESOIN.

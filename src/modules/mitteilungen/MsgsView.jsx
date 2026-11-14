@@ -160,7 +160,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
         silence — on lui DIT pourquoi. Le Schwarzes Brett au-dessus et le
         Showroom restent ses canaux ; les fils des Mitarbeiter ne le sont pas. */}
     {ohneThemen
-      ? <div className="sec"><div className="sec-b"><div className="hint">
+      ? <div className="sec" data-anker="statistiker-mitteilungen" data-wert={drole}><div className="sec-b"><div className="hint">
           {tt("Für dieses Profil sind keine Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über die zuständigen Profile. Aushänge am Schwarzen Brett und der Showroom stehen dir offen.")}
         </div></div></div>
       : <>

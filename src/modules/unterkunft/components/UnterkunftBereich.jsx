@@ -48,7 +48,7 @@ import { faelleAusPlan } from "../pruefung.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
+import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx"; import UkProbleme from "./UkProbleme.jsx"; import { ukProblemFallAn } from "../problemFall.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukKandidatenAus, ukEntscheidungenAus } from "../entscheidungRoh.js";   // UK-08 (même ligne : le banc sim5-a15 ⑤ épingle les 362 lignes de ce fichier)   // M1.ba-01 12.11 : Gemeldete Probleme (même ligne : fichier tenu 1:1, sim5-a15)
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx"; import UnterkunftBuchhaltung, { WochenBedarfTafel } from "./UnterkunftBuchhaltung.jsx";
@@ -83,7 +83,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"], queryFn: () => unterkunftZuordnungRepository.liste() });
   const qV = useQuery({ queryKey: ["unterkunft", "vertraege"], queryFn: () => unterkunftVertragRepository.liste() });
   const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste() });
-  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() }); const qEl = useQuery({ queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
+  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, queryFn: () => unterkunftEntscheidungRepository.beides() }); const qEl = useQuery({ queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
   const zuordnungen = useMemo(() => qZ.data || [], [qZ.data]);
   const vertraege = useMemo(() => qV.data || [], [qV.data]);
@@ -109,8 +109,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
-  const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
-    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe() });
+  const qKand = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus,   // UK-08 : une seule lecture de la clé, partagée avec l'onglet et le veilleur
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
 
   // ============================================================
@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{alleGeladen && seg === "entscheidung" &&
+      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}

@@ -16,6 +16,9 @@ const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 const RUECKBAU = [
   ['const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',
    "const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;", "eigeneNachricht"],
+  // ST-24 (train 41, C2b) : l'ancre de banc `statistiker-mitteilungen` sur l'écran « aucun sujet » (attributs seuls, aucun comportement).
+  ['      ? <div className="sec" data-anker="statistiker-mitteilungen" data-wert={drole}><div className="sec-b"><div className="hint">',
+   '      ? <div className="sec"><div className="sec-b"><div className="hint">', null],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {

@@ -320,7 +320,10 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     // coordination) ; son CLOSED MONTH est « ohne M2 », pas vert, donc rien à juger ici.
     // Train 24 · 07.11.2026 : quarante-cinq — « unterkunftZahlungRepository.planAbgleichen » (lot
     // unterkunft-f2, F2 : le plan de paiement aligné sur le contrat) ; jugée par la suite de ce banc.
-    expect(uk).toHaveLength(45);
+    // Train 41 · 14.11.2026 (DIAG) : quarante-six — « unterkunftEntscheidungRepository.beides », entrée au
+    // registre par la régénération ordonnée du 41 (752 → 762 portes, dix entrées, aucune sortie). Porte NON
+    // écrivante (repository.js:2060) : son CLOSED MONTH est « ohne L », donc rien à juger ici non plus.
+    expect(uk).toHaveLength(46);
 
     const q = REPO_SRC.split("\n");
     const ligneDe = (motif, quoi) => {

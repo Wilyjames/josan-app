@@ -114,7 +114,7 @@ export const AKTION_LABEL = {
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
-  nachweis_erzeugt: "Stundenzettel erzeugt",
+  nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
@@ -404,7 +404,7 @@ export const AKTION_LABEL = {
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
-  auditmappe_angelegt: "Audit-Mappe angelegt",
+  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
   auditmappe_umfang: "Umfang der Audit-Mappe festgelegt",
   auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
   auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
@@ -611,7 +611,7 @@ export const AKTION_LABEL = {
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
-  kasten_dupliziert: "Kasten dupliziert",
+  kasten_dupliziert: "Kasten dupliziert", kasten_neu_zugeordnet: "Kästen nach Duplikat neu zugeordnet",   // P3 P21 (FAUTE-A2-plan-14, AUS planung:duplikat_neu_zuordnen ; source m2/a2-plan-14-1113 @117606bb42)
   katalog_preis: "Katalogpreis geändert",
   // 01.10.2026 · S6 — LES TROIS GESTES DE L'ERFAHRUNGSGEDÄCHTNIS
   // (`lib/erfahrung/repository.js`). Une leçon ne se supprime pas : elle se
@@ -725,7 +725,7 @@ export const AKTION_LABEL = {
   // 12.09.2026 — l'archivage des anciennes conversations (ordre de Proprietaire).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
-  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös
   nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
@@ -786,7 +786,7 @@ export const AKTION_LABEL = {
   plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
-  problem_gemeldet: "Problem gemeldet",
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
@@ -811,7 +811,7 @@ export const AKTION_LABEL = {
   rechnung_vorschlag_wiederhergestellt: "Rechnungsvorschlag wiederhergestellt",
   rechnung_zeitraum_zugeordnet: "Rechnung dem Zeitraum zugeordnet",
   rechnung_zugeordnet: "Rechnung zugeordnet",
-  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben",
+  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben", rechnung_zuordnung_zurueckgesetzt: "Zuordnung der Rechnung auf den Stand von vorher zurückgesetzt",   // P3 P40 part ln (M3.lnp3, 14.11.2026 · source m3/t41-ln-a-1114 @d36263e1c6, posé au 41 par 6f53e301f2) : le retour arrière de `rechnungZuordnenMitPlan` quand le plan refuse — l'état d'AVANT revient tel quel, et le journal dit QUI l'a fait ; émetteur modules/ln/rechnungRepository.js:397 (`zuruecksetzen`), sous l'interrupteur ln:rechnung_rueckweg (AUS)
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
@@ -1059,7 +1059,7 @@ export const AKTION_LABEL = {
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
   steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
-  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag
+  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",
   zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",
@@ -1210,7 +1210,7 @@ export const AKTION_LABEL = {
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
   papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
-  bewegung_storniert: "Materialbewegung storniert",
+  bewegung_storniert: "Kraftstoff-Buchung storniert",   // BA-05 · AB-98 (M2.audit-flotte ; libellé posé par VERLAUF, 14.11.2026) — LE LIBELLÉ NOMMAIT LE MAUVAIS MODULE. MESURÉ : `bewegung_storniert` n'a qu'UN émetteur dans tout le dépôt, modules/kraftstoff/repository.js:2314 (`kraftstoffRepository.bewegungStornieren`, domaene "kraftstoff") — aucun code du matériel ne l'émet (le matériel a les siens, `material_verbrauch_zurueckgenommen` et compagnie). La reprise d'une dette carburant se lisait donc « Materialbewegung storniert » : un geste du compte Kraftstoff rangé sous le nom d'un autre module. « Buchung » est le mot que la porte elle-même dit à l'écran (« Diese Buchung ist bereits storniert »). Banc : kraftstoff/__tests__/ba05-ab98-verlauf-label.test.js
   buero_bearbeitet: "Büro-Eintrag bearbeitet",
   buero_wiederhergestellt: "Büro-Eintrag wiederhergestellt",
   dashboards_zurueckgesetzt: "Dashboards zurückgesetzt",

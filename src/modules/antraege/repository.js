@@ -513,7 +513,7 @@ const kv = {
     // une décision reste possible — mais par le chemin nommé
     // (`abgelehnt → pruefung`), pas en re-signant la même.
     if ((status === "genehmigt" || status === "abgelehnt") && a.status === status)
-      return a;
+      { if (a.typ === "tausch" && status === "genehmigt" && schichtSchluessel(a.schichtRef)) await antraegeEntfallenLassen({ trifft: (x) => x.typ === "tausch" && gleicheTauschCase(x.schichtRef, a.schichtRef), grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: a.bearbeitetVon || null, ausser: id }); return a; }   // PR-gf-c-16 (11.11.2026) : rejouée après collision, la décision est déjà là — le balayage « entfallen » (idempotent, ouvertes seules) repart quand même
     // ============================================================
     //  06.09.2026 · S30 — ⑫ LA TROISIÈME FOIS QUE LE RETOUR EST MIEUX GARDÉ
     //  QUE L'ALLER, SUR LE MÊME ARGENT.
@@ -566,7 +566,7 @@ const kv = {
     const kollegeFehler = tauschKollegeFehler(a, status);
     if (kollegeFehler) throw new Error(kollegeFehler);
     if (status === "rueckfrage" && !clean(notiz))
-      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
+      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"); if (a.status === "abgelehnt" && status === "pruefung" && !clean(notiz)) throw new Error("Grund ist Pflicht");   // PR-gf-c-10 (11.11.2026) : un refus motivé ne se défait pas d'un clic sans motif (écran périmé) — seul « Entscheidung zurücknehmen », motivé, rouvre
     // n°221 : la même règle, un cran plus haut — décision du 09.08, déjà
     // portée par n214 (Anträge) et n220 (Tausch-Absage) : un refus exige son
     // motif. Mesuré en production : un Vorschuss refusé en un clic, notiz

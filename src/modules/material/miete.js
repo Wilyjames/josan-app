@@ -55,6 +55,9 @@ export const MIETE_ARCHIV_WORT = Object.freeze({ storniert: "Storniert", archivi
 // la porte les jette tels quels.
 export const MIETE_FEHLER = Object.freeze({
   recht: "Nur die Materialverwaltung darf Mietmaterial erfassen oder ändern",
+  // MT-05 · P064-02 : deux onglets ouverts sur la même location — le second brouillon
+  // écrasait en silence ce que le premier venait d'enregistrer.
+  veraltet: "Der Mietvorgang wurde inzwischen geändert — bitte neu öffnen",
   bezeichnung: "Die Bezeichnung des Mietmaterials fehlt",
   vermieter: "Der Vermieter fehlt",
   baustelle: "Die Baustelle fehlt",

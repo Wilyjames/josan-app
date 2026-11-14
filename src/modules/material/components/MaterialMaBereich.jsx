@@ -21,10 +21,11 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
 // vieillisse pas en six endroits différents » (roles.js l. 400-402) —
 // il était exporté, traduit, et ce fichier ne le lisait pas.
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
+import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « Der Rest fehlt » n'existe que sous sa clé (AUS), dont le magasin est l'autorité
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
-import MaterialScan from "./MaterialScan.jsx";
+import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import VerlustMaMelden from "./VerlustMaMelden.jsx";   // H-MAT volet MA : rien sans les deux clés
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -230,7 +231,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             </div>
             <UebergabeFoto fileId={b.fotoId} name={b.fotoName} onOpen={setVorschau}
               onLoaded={()=>setUebergabeDetails((x)=>x[b.id]?.fotoGeprueft?x:{...x,[b.id]:{...(x[b.id]||{}),fotoGeprueft:true}})} />
-            <div className="hint">{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
+            <div className={"hint"+((!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?" orange":"")} data-anker="material-ma-uebergabe-pruefen" role={(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?"status":undefined}>{(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?"⚠ ":""}{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>{/* BA-05 · VT2609 mitarbeiter-2 — DÉCISION M1 (12.11.2026, option B) : pas d'infobulle (invisible au toucher) ; la consigne déjà là S'ALLUME tant que la photo n'est pas ouverte et « Alles annehmen » grisé. */}
             <JosanWahl className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
               <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
             </JosanWahl>
@@ -259,13 +260,20 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <span>{tt("Angenommen")}: <ZahlFeld className="inp cell r w-menge" min="1" max={Math.min(draussen,Number(b.menge)-1)}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
               <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,draussen-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
+              {/* BA-05 · MT-04, la cloche `restFehlt` du plan : le wagon la juge déjà côté porte, aucun écran ne la posait.
+                  Sous sa clé AUS (repository.js) elle n'est pas rendue du tout : l'écran d'aujourd'hui ne bouge pas.
+                  EIN : le MA dit que le reliquat MANQUE, sans avoir à écrire le mot dans le motif. */}
+              {teilannahmeFehltAn()&&<label className="lbl" data-anker="material-ma-rest-fehlt">
+                <input type="checkbox" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} checked={!!uebergabeDetails[b.id]?.restFehlt}
+                  onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),restFehlt:e.target.checked}}))} />
+                {" "}{tt("Der Rest fehlt — nicht ins Lager zurück")}</label>}
             </div>}
             {/* n°291 : la phrase qui NOMME l'obligation vivait DANS le bloc
                 `teil` — la branche REFUS ne la lisait jamais. Le motif est
                 pourtant Pflicht pour les DEUX (repository l. 338). Elle sort
                 donc du bloc et gouverne la carte entière, comme
                 « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
-            <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
+            <span className="fns">{tt(MA_GRUND_PFLICHT)}</span>
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
               {/* n°310 (famille (ii), Wortlaut 162) — « les contrôles sont
                   masqués ou inertes, AVEC UN MOT QUI DIT POURQUOI ». Ces
@@ -319,7 +327,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
                 :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
-                  const d=uebergabeDetails[b.id]||{};
+                  const d=uebergabeDetails[b.id]||{}; if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;} /* BA-05 · DÉCISION M1 (12.11.2026, option B) : le motif se dit AVANT l'envoi, par issue, même hors ligne — la dette ci-dessous est tranchée. */
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
                   // Ce qui était JUSTE dans le constat : le motif est Pflicht
                   // pour la Teilannahme comme pour le refus (repository,
@@ -343,7 +351,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   // banc n291 ⑨ se révise alors expressément, pas en silence.
                   // Le verrou du magasin reste l'autorité dans les deux cas.
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
-                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
+                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten,restFehlt:!!d.restFehlt});   /* BA-05 · la case ; sous AUS la porte ne la lit pas */
                     // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS
                     // DE FEUILLE : ce toast est LA SEULE phrase que l'homme lit
                     // sur le reliquat. « der Rest geht zurück » ne dit pas OÙ, et
@@ -357,7 +365,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
                       :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" disabled={nurLesen}
-                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
+                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt(MA_GRUND_PFLICHT)}
                 onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -366,7 +374,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 // « Material wirklich KOMPLETT ablehnen? », confirmait, et
                 // n'apprenait qu'ensuite — par un toast de 2,6 s — que rien
                 // n'était parti. Sur un chantier, il croit avoir refusé.
-                if(!clean(d.notiz)){toast&&toast(tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht."),"err");return;}
+                if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;}
                 // n°145 : refuser n'est pas supprimer. Sans `okLabel`, la boîte
                 // proposait « OK, löschen » sous une corbeille rouge — le geste
                 // affiché n'était pas le geste demandé. Voir « ✓ Alles annehmen »
@@ -546,7 +554,8 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         await mat.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe", einheitNr,
           gueltigeBaustellen: baustellen.length ? baustellen : undefined,
           baustelle, menge, wer: maName, empfaenger: maName, empfaengerId: maId, zustand, notiz });
-        if(vorgabe&&vorgabe.wi!=null&&vorgabe.bi!=null&&vorgabe.mi!=null&&onPlanMengeAendern&&Number(menge)!==Number(vorgabe.menge))onPlanMengeAendern(vorgabe,einheitNr?1:Number(menge));
+        const mengeFuerPlan=einheitNr?1:Number(menge); // BA-05 · E1 : le porteur de ce rappel (l.478) convertit lui-même en TOTAL par planMengeNachEntnahme (juge du gel, audit ba-16 du 12.11) — d'ici part la quantité prise
+        if(vorgabe&&vorgabe.wi!=null&&vorgabe.bi!=null&&vorgabe.mi!=null&&normName(baustelle)===normName(vorgabe.baustelle)&&onPlanMengeAendern&&mengeFuerPlan!==Number(vorgabe.menge))onPlanMengeAendern(vorgabe,mengeFuerPlan); // BA-05 · E1 : seulement sur la Baustelle de la vorgabe
         toast && toast("✓ " + tt("Mitgenommen") + " · " + menge);
       } else {
         if (!foto) throw new Error("Foto der Rückgabe ist Pflicht");
@@ -564,7 +573,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
-      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+      <div className="modal ma-mat-sheet" {...dialogA11y(artikel.name)} onClick={(e) => e.stopPropagation()}>
           <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,

@@ -19,6 +19,7 @@
 //  manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir
 //  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
 // ============================================================
+import { lnZeitraumEinstellung } from "./lnZeitraum.js"; import { lnZeitraumBaustelleAn } from "./lnZeitraumSchalter.js"; // HOTFIX LN-ZEITRAUM 11.11 · P3 P74 (T41) : sous ln:zeitraum_baustelle
 import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
 import { lnwVorbereiten, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
@@ -297,7 +298,7 @@ export function lnwPlanGrundlage(data, gruppe) {
     offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
   }
   return {
-    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, abwesende, eingaben,
+    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, abwesende, eingaben, lnZeitraum: lnZeitraumBaustelleAn() ? lnZeitraumEinstellung(sd, txt(gruppe.baustelle) || kopf.baustelle) : null, // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle, le même pour l'écran et le planFolger
     personalnummern: lnwPersonalnummern(sd), kopf, offen, sd, // LN-ZUSCHLAG : les règles de Zuschlag de l'App, jusqu'à la ligne
   };
 }
@@ -317,6 +318,7 @@ export function lnwPlanVorbereitenArgs(g, kunde) {
     material: g.eingaben.material, sakraProTag: g.eingaben.sakraProTag,
     gemeldetProTag: g.eingaben.gemeldetProTag, bemerkungProTag: g.eingaben.bemerkungProTag,
     baustelleKey: g.baustelleKey, kopf: g.kopf, sd: g.sd || null,
+    lnZeitraum: g.lnZeitraum || null, // HOTFIX LN-ZEITRAUM 11.11
   };
 }
 

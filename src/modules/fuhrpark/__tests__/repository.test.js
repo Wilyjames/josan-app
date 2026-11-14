@@ -4,7 +4,7 @@
 // cohérent avec les Anfragen Kraftstoff, et intégration : le Stepper ④ /
 // Leitstand lisent la MÊME liste via kraftstoffRepository.fahrzeuge().
 import { describe, it, expect, beforeEach } from "vitest";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";   // BA-05 / FZ-04 : la fenêtre de minuit
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -143,7 +143,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     // Le bis se CALCULE : ecrit en dur ("2026-09-01"), il est passe DERRIERE le von
     // (= aujourd hui) le 2 septembre, et la regle « Bis muss nach Von liegen » a
     // refuse a juste titre. Le test etait faux, pas la regle.
-    const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    const morgen = berlinTagPlus(berlinTag(new Date()), 1);
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: morgen });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.find((z) => z.id === offen.id).bis).toBeTruthy();

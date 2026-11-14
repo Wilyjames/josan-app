@@ -650,10 +650,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
         return oa !== ob ? oa - ob : a2.key.localeCompare(b2.key);
       })) {
         if (genug <= 0) break;
-        if (!frischGelesen(z.key)) continue;     // pas relue : on n'y touche pas
-        const raus = z.wert.slice(0, Math.min(genug, z.wert.length));
+        let wert = z.wert; if (!frischGelesen(z.key)) { const frisch = await sGet(z.key, null); if (!frischGelesen(z.key)) continue; wert = Array.isArray(frisch) ? frisch : []; } if (!wert.length) continue;   /* F3 (n°484-PAQUET, 25.10.2026 ; repris de lot-n484-paquet @0871a980d9) : `liveScheiben()` lit PAR PRÉFIXE et `sGetPraefix` ne pose AUCUNE version — `frischGelesen(z.key)` était donc toujours faux et le corps de cette boucle ne drainait JAMAIS rien : cent actes faisaient cent écritures d'archive là où le paquet de cinquante en promet deux. La garde ne se LÈVE pas, elle se MÉRITE : on relit la tranche par `sGet`, la seule porte qui pose une version ; si cette lecture-là ne vient pas du serveur (hors ligne, repli), on passe comme avant — conserver passe avant borner, une tranche non relue n'est jamais réécrite. Le coût est d'UNE lecture par tranche et par session de page, pas par acte : la version posée tient ensuite. Aucune politique d'éviction ne change : le plus vieux sort d'abord, par paquets de cinquante. */
+        const raus = wert.slice(0, Math.min(genug, wert.length));   // F3 : c'est la valeur RELUE qu'on draine, pas celle du préfixe — l'écriture qui suit (`liveKuerzen`) devient un vrai compare-and-swap contre la version qu'on vient de lire
         ueberlauf = [...ueberlauf, ...raus];
-        liveKuerzen.push({ key: z.key, rest: z.wert.slice(raus.length) });
+        liveKuerzen.push({ key: z.key, rest: wert.slice(raus.length) });
         genug -= raus.length;
         zuviel -= raus.length;
       }
@@ -715,7 +715,7 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       // puisqu'on ne la lit plus en entier. `null` = « je ne sais pas » : on
       // archive quand même (conserver passe avant alerter) et on se taira.
       const standVorher = await archivStandLesen();
-      const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
+      const nurNeu = new Map([...nachTag].map(([k, v]) => { const da = new Set((gelesen.get(k) || []).map((x) => x && x.id).filter(Boolean)); return [k, v.filter((x) => !(x && x.id && da.has(x.id)))]; })); const echtNeu = [...nurNeu.values()].reduce((n, v) => n + v.length, 0); const standNachher = standVorher == null ? null : standVorher + echtNeu;   /* F3 bis (M4 T41, 14.11.2026 ; écart S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01, banc sim5-n484-paquet-02 ②) — LE COMPTEUR NE SUIT PLUS `ueberlauf.length`, MAIS CE QUI ENTRE VRAIMENT. `logEreignis` tourne dans `sSeriell`, qui enveloppe le rappel ENTIER dans `mitWiederholung` (dix reprises) : à la reprise, les écritures d'archive ont déjà abouti, le contenu est protégé par la déduplication par `id` (perf-0311, plus bas), mais le compteur avançait de `ueberlauf.length` à CHAQUE reprise — mesuré : 500 pour 50 entrées, et c'est le compteur qui porte le seuil d'alerte. Les entrées neuves sont donc comptées UNE fois, ici, avant la marque de franchissement, qui se décide sur le même chiffre. */
       // 02.09.2026 — décision de Proprietaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
@@ -767,8 +767,8 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       for (const k of tage) {
         // perf-0311 : une tranche ne se réécrit que si elle CHANGE — une entrée
         // déjà archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois.
-        const da = new Set(gelesen.get(k).map((x) => x && x.id).filter(Boolean));
-        const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k)).filter((x) => !(x && x.id && da.has(x.id)));
+        // perf-0311 : la déduplication par `id` est faite une fois, au-dessus (`nurNeu`) — une entrée déjà
+        const dazu = k === letzte ? [...nurNeu.get(k), ...marke] : nurNeu.get(k);   // archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois ; le compteur suit le même chiffre
         if (dazu.length) await sSet(k, [...gelesen.get(k), ...dazu]);
       }
       // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un

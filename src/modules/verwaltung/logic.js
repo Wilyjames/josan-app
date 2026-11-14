@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
+import { clean } from "../../lib/format.js"; import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -885,7 +885,7 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
 //  3) Urlaub-Verwaltung (§2.5) — cahier 25.07 : « Les jours de congé
 //  restants de l'année précédente doivent être automatiquement remis à
 //  zéro le 30 MARS de l'année suivante. »
-//  CORRECTION 04.08 : le code disait 31.03 — le Wortlaut fait foi (30.03),
+//  CORRECTION 04.08 (30.03), PUIS 27.10 (F3, Inhaber) : valable jusqu'au 31.03 inclus, zéro le 01.04 —
 //  et la remise à zéro est AUTOMATIQUE : le solde l'applique lui-même,
 //  personne n'a besoin d'aller corriger un compteur à la main.
 // ============================================================
@@ -941,7 +941,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
   const k = konto || {};
   const roh = k.anspruch;
   const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
-  const anz = urlaubKontoAnzeige(k, now).konto;
+  const anz = urlaubKontoAnzeige(k, now, luAn(LU_SCHALTER.JAHRESWECHSEL) ? { standard, belegtDurch } : undefined).konto;   // P1 P37 (AN) · 18-H1 : le report de l'an passé se calcule avec le MÊME droit et les MÊMES faits que l'écriture
   return { wert: urlaubRest(anz, now, standard, belegtDurch), unbekannt };
 }
 
@@ -965,7 +965,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *  ANTÉRIEURE à celle qu'on affiche), et on n'en garde que `genommen`. Le
  *  reste — `jahr`, `uebertrag`, `genommenJahre`, `gebuchteAntraege` — vient du
  *  magasin, inchangé : un écran ne décide pas d'un passage d'année, il le
- *  montre. La mort du report au 30.03 continue donc de se juger sur l'année
+ *  montre. La mort du report (le 01.04) continue donc de se juger sur l'année
  *  ÉCRITE (`uebertragGueltig`), au plus prudent.
  *
  *  Idempotente par construction : une fois la reprise ÉCRITE, la poche de
@@ -974,14 +974,14 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *
  *  Rend { konto, uebernommen, vonJahr } — `uebernommen === 0` signifie
  *  « rien à replier », et `konto` est alors l'objet reçu, inchangé. */
-export function urlaubKontoAnzeige(konto, now = new Date()) {
+export function urlaubKontoAnzeige(konto, now = new Date(), opts = undefined) {   // P1 P37 : `opts` = { standard, belegtDurch }, lus clé AN seulement
   const k = konto || {};
   const d = now instanceof Date ? now : new Date(now);
   const jahr = isNaN(d) ? new Date().getFullYear() : d.getFullYear();
   const von = +k.jahr || 0;
   // Pas d'année écrite, ou fiche déjà à jour (voire en avance sur l'écran) :
   // rien à replier. On ne ramène JAMAIS un compte en arrière pour l'afficher.
-  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null };
+  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null }; if (opts && luAn(LU_SCHALTER.JAHRESWECHSEL)) { const u = jahresUebergang(k, jahr, opts); return { konto: u.konto, uebernommen: u.uebernommen, vonJahr: u.vonJahr, gewechselt: !!u.gewechselt }; }   // P1 P37 (AN) · 18-H1/H4 : le compte ENTIER tel que le passage l'écrira (année, genommen, report du reste de l'an passé) — lecture pure, rien n'est écrit. Sans `opts` (écrans MA qui ne passent pas le droit du contrat) : la lecture d'aujourd'hui
   const ueb = jahresUebergang(k, jahr);
   if (!ueb.uebernommen) return { konto: k, uebernommen: 0, vonJahr: ueb.vonJahr };
   return { konto: { ...k, genommen: ueb.konto.genommen },
@@ -1304,9 +1304,9 @@ export function jahreVonTagen(tage) {
  *
  *  Fonction PURE — rend `{ konto, uebernommen, vonJahr }` ; `uebernommen === 0`
  *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
- *  L'`uebertrag` n'est pas touché ici : sa mort au 30.03 est une autre règle
+ *  L'`uebertrag` n'est pas touché ici : sa mort au 01.04 est une autre règle
  *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
-export function jahresUebergang(konto, jahr) {
+export function jahresUebergang(konto, jahr, opts = {}) { if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest);   // P1 P37 (AN) : 18-H1/H4 — passage même sans poche, report = reste de l'an passé au 31.12 (jahreswechsel.js) ; AUS = la règle ci-dessous, inchangée
   const k = konto || {};
   const ziel = +jahr || +k.jahr || new Date().getFullYear();
   const vonJahr = +k.jahr || null;
@@ -1326,15 +1326,15 @@ export function jahresUebergang(konto, jahr) {
   return { konto: { ...k, jahr: ziel, genommen, genommenJahre: poche, ...uebertragNachBascule(k, ziel) }, uebernommen, vonJahr };   // AD-2 (décision du propriétaire 11.11) : le report de l'année quittée garde SON année (uebertragJahr) — échu le 01.04, il reste PERDU, il ne renaît pas jusqu'au 31.03 suivant
 }
 
-/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
- *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
- *  prend jusqu'au 29 inclus. */
+/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 01.04.
+ *  Le report se prend jusqu'au 31.03 inclus (« gilt bis 31.03. ») ; le 01.04,
+ *  c'est zéro. (Audit 18-K5 : texte aligné sur la règle du 27.10, F3.) */
 export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
 /** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
-  const jahr = uebertragJahrVon(k) || now.getFullYear();   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte
+  const jahr = uebertragJahrVon(k) || now.getFullYear(); if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return !uebertragVerfallWirkt(k, now, jahr, uebertragVerfaelltAm);   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte // P1 P37 (AN) · QCM U2 : à partir du report 2027, la déchéance ne joue qu'après l'avertissement inscrit au compte
   return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 } /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = konto || {}; const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = uebertragJahrVon(k) || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)).length; const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
 export function urlaubFehler(k) {

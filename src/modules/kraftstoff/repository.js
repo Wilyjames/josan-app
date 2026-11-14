@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -544,7 +544,7 @@ const kv = {
     const lohnabzuege = (S.lohnabzuege || [])
       .filter((l) => l.maId === maId)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege };
+    const aufrechnungFreigeschaltet = !!((S.konten || {})[maId] || {}).aufrechnungFreigeschaltet; return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege, aufrechnungFreigeschaltet };   // KS-08 · 10-K3 : son propre compte dit si l'Aufrechnung est ouverte (la projection MA garde konten[maId])
   },
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */
@@ -862,9 +862,34 @@ const kv = {
     // second clic (réseau lent, double-tap) fabriquait un deuxième Beleg avec
     // le même PDF et le même montant — et le chantier payait son plein deux
     // fois dans `kraftstoffProBaustelle`. On rend celui qui existe déjà.
-    const dubl = dateiId
-      ? (S.belege || []).find((b) => b && b.direkt && !b.geloescht && b.dateiId === dateiId)
-      : null;
+    // 15.10.2026 · D1 — LA GARDE ÉTAIT ACCROCHÉE AU FICHIER, ET LE POSTFACH
+    // EN ENVOIE SANS. La signature laisse `dateiId` absent, et la porte écrit
+    // alors `dateiId: null` : un Tankbeleg du Postfach sans pièce passait donc
+    // DEUX FOIS cette garde, et le chantier payait son plein deux fois dans
+    // `kraftstoffProBaustelle` — exactement le dommage que le commentaire
+    // ci-dessus dit empêcher. Mesuré : avec un fichier 1 Beleg, sans fichier 2.
+    // (Relevé du banc de K12, `BEWEIS-BANC-2026-12-04.jsonl:78`, DOUBLE CLICK
+    // et IDEMPOTENCE : le seul des neuf FAIL de ce lot qui était un défaut
+    // d'app encore ouvert.)
+    //
+    // Faute de fichier, c'est le CONTENU qui identifie le dépôt : le montant,
+    // la période de l'Einsatz, la station, la note. Un second plein réel en
+    // diffère toujours par l'un des quatre — et s'il n'en diffère par aucun,
+    // il est indiscernable d'un double-clic, ce que la maison a déjà tranché
+    // pour la pièce jointe (« un seul justificatif »). Pour qu'un dépôt
+    // vraiment distinct passe, il suffit de ce qui le distingue : son fichier,
+    // son montant, sa période ou sa note.
+    const gleich = (b) => b && b.direkt && !b.geloescht
+      && (dateiId
+        ? b.dateiId === dateiId
+        : !b.dateiId
+          && (b.belegBetrag == null ? null : b.belegBetrag)
+             === (belegBetrag == null ? null : rund2(belegBetrag))
+          && (b.von || null) === (von || null)
+          && (b.bis || null) === (bis || null)
+          && clean(b.tankstelle) === clean(tankstelle)
+          && clean(b.note) === clean(note));
+    const dubl = (S.belege || []).find(gleich);
     if (dubl) return { beleg: dubl };
     // 17.09.2026 (Gate Sweep ④) — ce Beleg n'a pas de transaction, mais il
     // porte un MONTANT que le Baustellenkasten compte dans ses Kosten et que
@@ -1356,7 +1381,7 @@ const kv = {
         + (weicht ? ` Abweichung zum Vorschlag (${euro(a.betragVorschlag)}): `
           + `${abw > 0 ? "+" : ""}${euro(abw)} — Grund: ${clean(notiz)}` : "")
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
-        + (fahrtenFrei ? ` Freigegeben für: ${fahrtenText(fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: fahrtenFrei }), { immer: true })}.` : "") + " Bitte Tankbeleg einreichen.",
+        + (fahrtenFrei ? ` Freigegeben für: ${fahrtenText(fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: fahrtenFrei }), { immer: true })}.` : "") + (vollVerrechnet({ auszahlung, aufrechnung }) ? " " + VOLL_VERRECHNET_HINWEIS : " Bitte Tankbeleg einreichen."),   // KS-08 · 10-K4 : la Freigabe toute mangée par l'Aufrechnung le dit
       ziel: { tab: "antr" } });
     await meldeAlle([anMa, ...ueberwachungAvise(a, betrag)]);
     // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est
@@ -1479,6 +1504,19 @@ const kv = {
         });
       })(),
       verbuchtDifferenz: neuDiff };
+    // 15.10.2026 · D1 (Gate Sweep ⑦) — LE MÊME FICHIER REDÉPOSÉ N'EST PAS UN
+    // COMPLÉMENT. La garde du dessus (`alt.status !== "eingereicht" → refus`)
+    // porte sur un statut que le SUCCÈS DE CETTE PORTE NE DÉPLACE PAS : un
+    // Beleg complété reste « eingereicht ». Le second appel passait donc, et
+    // n'écrivait rien — `dateien` est un `new Set`, le même fichier n'y entre
+    // pas deux fois ; sans `belegBetrag` la somme ne bouge pas ; `delta` vaut
+    // 0, donc aucune Bewegung — mais la cloche « bitte erneut prüfen » repartait
+    // au gestionnaire, sans `id`, donc elle S'EMPILAIT : on le rappelait sur un
+    // dossier qui n'avait pas changé. Une garde de transition ne suffit pas à
+    // tenir une porte : il faut qu'elle surveille quelque chose que le succès
+    // déplace. Ici, c'est le CONTENU qui tranche. Un vrai complément (fichier
+    // neuf, montant, ticket OCR) change `beleg` et passe comme avant.
+    if (JSON.stringify(beleg) === JSON.stringify(alt)) return { beleg: alt, korrektur: 0 };
     await sSet(FUELREQ_KEY, {
       ...S,
       belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)), ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, alt.id, jetzt) } : {}),
@@ -1835,10 +1873,53 @@ const kv = {
             refId: belegId, notiz: `Prüfung: Beleg ${euro(final)}`, createdAt: jetzt }]
         : S.bewegungen,
     });
+    // 14.10.2026 · LAUF 4 · D1 — LA PRÜFUNG SONNE TOUJOURS, ET PAS SEULEMENT
+    //  QUAND L'ARGENT BOUGE (`D-AVIS-QUI-NE-PART-PAS`, 3 gestes :
+    //  `2026-12-03|kraftstoff|beleg-pruefen|nr7#v3`, `nr11#v3`, `nr26#v3`).
+    //
+    //  L'avis était sous condition d'argent : `if (delta !== 0)`. Quand le
+    //  montant contrôlé ÉGALE ce qui avait été versé, rien ne partait — alors
+    //  que la porte vient de mettre le ticket à `geprueft`, de FERMER la
+    //  demande, de fixer le montant qui compte et de classer le justificatif.
+    //  Le Mitarbeiter ne l'apprenait jamais : LA BONNE NOUVELLE ÉTAIT MUETTE,
+    //  et seule la correction sonnait. Code N1 du catalogue, « le tore décide
+    //  et ne prévient personne ».
+    //
+    //  L'asymétrie était interne au module, et c'est elle qui tranche : les
+    //  trois autres décisions sur une demande sonnent SANS condition —
+    //  `annehmen`, `ablehnen`, `revisionAnfordern`. La Prüfung est une
+    //  décision comme elles.
+    //
+    //  DEUX AVIS DISTINCTS, JAMAIS DEUX À LA FOIS, et le second ne MENT pas :
+    //  sans correction il ne parle pas de correction, il dit le montant
+    //  retenu. Un avis qui annoncerait un ajustement de compte inexistant
+    //  serait pire que le silence qu'il remplace.
+    //  15.10.2026 · D1 — ET LA CLÉ DE LA PIÈCE SUR LES DEUX BRANCHES, parce
+    //  que « jamais deux à la fois » doit être MÉCANIQUE et pas une intention.
+    //  CE QUE ÇA PAIE : en coupant cette cloche en deux (plus haut, le
+    //  14.10), j'ai fait monter de 8 à 9 les émissions SANS clé stable de ce
+    //  fichier, et le compteur du Wortlaut 477 ③ « ne doit que baisser »
+    //  (plafond 64, mesuré 65 sur ma branche contre 64 sur le socle). Un
+    //  plafond est une GARDE : on ne le relève pas, on paie la dette.
+    //  POURQUOI LA MÊME CLÉ POUR LES DEUX : c'est LE MÊME FAIT — la Prüfung
+    //  de CE ticket — dit de deux façons selon que le compte bouge ou non.
+    //  `sende` rend alors exactement ce que la phrase ci-dessus promet : même
+    //  clé + même contenu → l'avis d'origine AVEC SA DATE DE NAISSANCE ; même
+    //  clé + contenu neuf → la ligne est REMPLACÉE. L'homme ne porte donc
+    //  jamais les deux avis contradictoires en même temps, et une Prüfung
+    //  rejouée ne fait pas sonner une seconde cloche.
+    const pruefGlocke = "tankbeleg-pruefung:" + belegId;
     if (delta !== 0)
-      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
+      await melde({ id: pruefGlocke,
+        an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
         titel: "Tankbeleg korrigiert",
         text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
+        ziel: { tab: "antr" } });
+    else if (pruefGlockeImmerAn())   // KS-11 (C5, train 41) : la cloche SANS correction est neuve → read_from["kraftstoff:pruefung_glocke_immer"] = "ein", STANDARD AUS (docs/schalter/kraftstoff-pruefung-glocke-immer.md)
+      await melde({ id: pruefGlocke,
+        an: "ma:" + a.maId, typ: "tankbeleg_geprueft", prioritaet: "info",
+        titel: "Tankbeleg geprüft",
+        text: `Geprüfter Betrag: ${euro(final)} — keine Korrektur, Anfrage abgeschlossen.`,
         ziel: { tab: "antr" } });
     // Wortlaut 25.07 (31) : « si ses documets sont approuver (tankbeleg par le
     // kraftstop) … le document par directement etre zugeordnet au baustelle
@@ -1863,7 +1944,8 @@ const kv = {
 
   /** Le Kraftstoff-Manager fait remonter la dette dans la paie du mois.
    *  Il PROPOSE, il ne coupe pas : la paie n'est pas son domaine. */
-  async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund }) {
+  async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund, rolle = null, schreibRechte = null }) {
+    const rf = lohnabzugRechtStrengAn() ? entscheidungsRechtFehler(rolle, schreibRechte) : null; if (rf) throw new Error(rf);   // BA-05 · AB-60 : une retenue sur salaire est une décision d'ARGENT — même porte que `annehmen`
     const S = norm(await sGet(FUELREQ_KEY, null));
     if (!maId) throw new Error("Mitarbeiter fehlt");
     const schuld = schuldVon(S.bewegungen, maId);
@@ -3604,6 +3686,12 @@ async function doppelVersucheLesen() {
   return ALS_LISTE(S.doppelVersuche).filter((v) => v && (v.status === "offen" || wartend(v)))
     .map((v) => ({ ...v, wartet: v.status !== "offen", gegen: S.belege.find((b) => b.id === v.gegenBelegId) || null }));
 }
+/** KS-11 (C5) : la cloche de la Prüfung sans correction. « ein » seulement ; une lecture tombée = AUS. */
+export const PRUEF_GLOCKE_SCHALTER = "kraftstoff:pruefung_glocke_immer";
+export function pruefGlockeImmerAn(karte = null) { try { return (karte || readFromKarte())[PRUEF_GLOCKE_SCHALTER] === "ein"; } catch { return false; } }
+/** KS-10 (C5, verdict M5) : lohnabzugVorschlagen exige le droit de décision Kraftstoff seulement si read_from["kraftstoff:lohnabzug_recht_streng"] = "ein" (STANDARD AUS = le contrôle d'aujourd'hui). */
+export const LOHNABZUG_RECHT_SCHALTER = "kraftstoff:lohnabzug_recht_streng";
+export function lohnabzugRechtStrengAn(karte = null) { try { return (karte || readFromKarte())[LOHNABZUG_RECHT_SCHALTER] === "ein"; } catch { return false; } }
 import "./schreibZeile.js";   // K1-UMZUG-U5 (31.10.2026) : fuelreq / tankbelegzuordnung / fuelwk schreiben je Zeile (Schalter schreib_zeile.<d>, Standard AUS) — en fin de fichier : les lignes citées restent
 
 /** KA-<n> : le numéro lisible d'une demande, servi par le serveur (migration 250900, RPC kraftstoff_anfrage_nummern_lesen).

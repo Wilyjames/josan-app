@@ -14,7 +14,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/0",
    "prosa": "Schicht M02 · VT2609-B05 Darmstadt · 175 SA W · 06:00-18:00",
-   "text": "L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2609-B05 Darmstadt, fonction 175 SA W, de 06:00 à 18:00",
+   "text": "L'Einsatzleitung planifie M02 (Mitarbeiter 2) sur VT2609-B05 Darmstadt, fonction 175 SA W, de 06:00 à 18:00",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -26,7 +26,7 @@
     "bis": "18:00",
     "datum": "2026-12-04",
     "baustelleName": "VT2609-B05 Darmstadt",
-    "maName": "Emre Kaya"
+    "maName": "Mitarbeiter 2"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -92,7 +92,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/1",
    "prosa": "Schicht M06 · VT2609-B02 Mannheim · 225 ARB W · 06:00-18:00",
-   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 225 ARB W, de 06:00 à 18:00",
+   "text": "L'Einsatzleitung planifie M06 (Mitarbeiter 6) sur VT2609-B02 Mannheim, fonction 225 ARB W, de 06:00 à 18:00",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -104,7 +104,7 @@
     "bis": "18:00",
     "datum": "2026-12-04",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Andrei Popescu"
+    "maName": "Mitarbeiter 6"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -170,7 +170,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/4",
    "prosa": "Schicht M12 · VT2609-B04 Saarbrücken · 200 HELFER · 06:00-18:00",
-   "text": "L'Einsatzleitung planifie M12 (Ioana Dumitru) sur VT2609-B04 Saarbrücken, fonction 200 HELFER, de 06:00 à 18:00",
+   "text": "L'Einsatzleitung planifie M12 (Mitarbeiter 12) sur VT2609-B04 Saarbrücken, fonction 200 HELFER, de 06:00 à 18:00",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -182,7 +182,7 @@
     "bis": "18:00",
     "datum": "2026-12-04",
     "baustelleName": "VT2609-B04 Saarbrücken",
-    "maName": "Ioana Dumitru"
+    "maName": "Mitarbeiter 12"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1778,7 +1778,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/3",
    "prosa": "Schicht M11 · VT2609-B07 Kaiserslautern · 175 SA W · 08:00-16:00 · Ausgleich dérivé, 450 minutes nettes (cellule S)",
-   "text": "L'Einsatzleitung planifie M11 (Sarah Collins) sur VT2609-B07 Kaiserslautern, fonction 175 SA W, de 08:00 à 16:00 (Ausgleich dérivé, 450 minutes nettes (cellule S))",
+   "text": "L'Einsatzleitung planifie M11 (Mitarbeiter 11) sur VT2609-B07 Kaiserslautern, fonction 175 SA W, de 08:00 à 16:00 (Ausgleich dérivé, 450 minutes nettes (cellule S))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1791,7 +1791,7 @@
     "datum": "2026-12-04",
     "fall": "Ausgleich dérivé, 450 minutes nettes (cellule S)",
     "baustelleName": "VT2609-B07 Kaiserslautern",
-    "maName": "Sarah Collins"
+    "maName": "Mitarbeiter 11"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1857,7 +1857,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/5",
    "prosa": "Schicht M15 · VT2609-B06 Nürnberg · 150 SA · 08:00-15:38 · Ausgleich dérivé, 428 minutes nettes (cellule H)",
-   "text": "L'Einsatzleitung planifie M15 (Burak Şahin) sur VT2609-B06 Nürnberg, fonction 150 SA, de 08:00 à 15:38 (Ausgleich dérivé, 428 minutes nettes (cellule H))",
+   "text": "L'Einsatzleitung planifie M15 (Mitarbeiter 15) sur VT2609-B06 Nürnberg, fonction 150 SA, de 08:00 à 15:38 (Ausgleich dérivé, 428 minutes nettes (cellule H))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1870,7 +1870,7 @@
     "datum": "2026-12-04",
     "fall": "Ausgleich dérivé, 428 minutes nettes (cellule H)",
     "baustelleName": "VT2609-B06 Nürnberg",
-    "maName": "Burak Şahin"
+    "maName": "Mitarbeiter 15"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2134,7 +2134,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/einsatzleiter/2",
    "prosa": "Schicht M09 · VT2609-B02 Mannheim · 175 SA W · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
-   "text": "L'Einsatzleitung planifie M09 (Mehmet Yıldız) sur VT2609-B02 Mannheim, fonction 175 SA W, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
+   "text": "L'Einsatzleitung planifie M09 (Mitarbeiter 9) sur VT2609-B02 Mannheim, fonction 175 SA W, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -2147,7 +2147,7 @@
     "datum": "2026-12-04",
     "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
     "baustelleName": "VT2609-B02 Mannheim",
-    "maName": "Mehmet Yıldız"
+    "maName": "Mitarbeiter 9"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3325,7 +3325,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/0",
    "prosa": "Schulung de M04 enregistrée (8 h)",
-   "text": "La Verwaltung enregistre la Schulung de M04 (Oliver Grant), 8 h, le 04.12",
+   "text": "La Verwaltung enregistre la Schulung de M04 (Mitarbeiter 4), 8 h, le 04.12",
    "tor": "verwaltungRepository.schulungSpeichern",
    "torOrt": "src/modules/verwaltung/repository.js:3187",
    "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
@@ -3494,7 +3494,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/1",
    "prosa": "Schulung de M05 enregistrée (8 h)",
-   "text": "La Verwaltung enregistre la Schulung de M05 (Lukas Brandt), 8 h, le 04.12",
+   "text": "La Verwaltung enregistre la Schulung de M05 (Mitarbeiter 5), 8 h, le 04.12",
    "tor": "verwaltungRepository.schulungSpeichern",
    "torOrt": "src/modules/verwaltung/repository.js:3187",
    "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
@@ -3586,7 +3586,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/2",
    "prosa": "Schulung de M07 enregistrée (8 h)",
-   "text": "La Verwaltung enregistre la Schulung de M07 (Kamil Nowak), 8 h, le 04.12",
+   "text": "La Verwaltung enregistre la Schulung de M07 (Mitarbeiter 7), 8 h, le 04.12",
    "tor": "verwaltungRepository.schulungSpeichern",
    "torOrt": "src/modules/verwaltung/repository.js:3187",
    "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
@@ -3733,7 +3733,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/3",
    "prosa": "Schulung de M08 enregistrée (8 h)",
-   "text": "La Verwaltung enregistre la Schulung de M08 (Léa Martin), 8 h, le 04.12",
+   "text": "La Verwaltung enregistre la Schulung de M08 (Mitarbeiter 8), 8 h, le 04.12",
    "tor": "verwaltungRepository.schulungSpeichern",
    "torOrt": "src/modules/verwaltung/repository.js:3187",
    "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
@@ -3825,7 +3825,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/4",
    "prosa": "Schulung de M10 enregistrée (8 h)",
-   "text": "La Verwaltung enregistre la Schulung de M10 (Tobias Reim), 8 h, le 04.12",
+   "text": "La Verwaltung enregistre la Schulung de M10 (Mitarbeiter 10), 8 h, le 04.12",
    "tor": "verwaltungRepository.schulungSpeichern",
    "torOrt": "src/modules/verwaltung/repository.js:3187",
    "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
@@ -4936,7 +4936,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/lohn/0",
    "prosa": "Bürotag M09 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn saisit le Bürotag de M09 (Mehmet Yıldız) du 04.12, 08:00-12:00",
+   "text": "Le Lohn saisit le Bürotag de M09 (Mitarbeiter 9) du 04.12, 08:00-12:00",
    "tor": "bueroRepository.eintragen",
    "torOrt": "src/modules/lohn/buero.js:208",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:586 « Erfassen » (carte « Tag für Tag »)",

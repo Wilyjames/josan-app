@@ -13,6 +13,10 @@ export const DESIGN_STAMM_5_TEXT = [
   { neu: '<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauch} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" value={sd.verbrauch} readOnly disabled ' + TITEL, anzahl: 1 },
   { neu: '<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauchBus??12} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled ' + TITEL, anzahl: 1 },
   { neu: '<ZahlFeld className="inp" nachkomma={3} value={sd.preis} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled ' + TITEL, anzahl: 1 },
+  // F1 · VT2609 #26 (train 41, M2.a2-durch, 14.11.2026) : « startSuche », vide par défaut, sème la recherche des Mitarbeiter
+  // (stammdaten:start_suche). Sans lui l'écran est celui d'avant ; les deux endroits, et seulement eux, ramenés ici.
+  { neu: 'onZiel=null,startSuche="",toast', alt: "onZiel=null,toast", anzahl: 1 },
+  { neu: 'const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l\'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const', alt: 'const [maSuche,setMaSuche]=useState(""); const', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la

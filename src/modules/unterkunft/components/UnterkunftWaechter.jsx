@@ -45,6 +45,7 @@ import {
   unterkunftVertragRepository, unterkunftRegelnRepository,
   UNTERKUNFT_QK,
 } from "../repository.js";
+import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js";   // UK-08
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
@@ -83,8 +84,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
     queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
-  const qK = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
-    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe(), enabled: !!aktiv });
+  const qK = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus, enabled: !!aktiv,   // UK-08 : la même lecture que l'écran
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
   const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
@@ -271,8 +272,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
-  const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste(), enabled: !!aktiv });
+  const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, enabled: !!aktiv,   // UK-08 : même clé, même lecture
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   useEffect(() => {
     if (!aktiv) return;
     if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;

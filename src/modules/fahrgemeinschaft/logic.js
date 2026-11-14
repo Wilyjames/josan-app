@@ -227,7 +227,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 //  crée la Fahrt (n°34).
 // ============================================================
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { dayDate, berlinTag } from "../../lib/dates.js";
+import { dayDate, berlinTag, berlinInstant, berlinTeile, berlinTageDiff } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
@@ -1045,7 +1045,7 @@ export function fgAnalyse({
         for (const { p, umweg } of bewertet) {
           if (mitfahrer.length >= kand.plaetze) break;
           if (umweg != null && (umweg > (+R.umwegMaxKm || 15)
-            || umwegMin(umweg) > (+R.umwegMaxMin || 20))) continue;
+            || umwegMin(umweg) > Math.max(+R.umwegMaxMin || 20, umwegMin(+R.umwegMaxKm || 15)))) continue;   // BA-05 · G-04 : la limite en minutes ne coupe jamais sous la « Umweg-Grenze (km) » réglée à l'écran
           mitfahrer.push({ ...p, umweg });
           genommen.add(p);
         }
@@ -1111,9 +1111,9 @@ export function fgAnalyse({
         const abfahrt = (() => {
           const frueh = alle.reduce((f, p) => (p.min != null && (f == null || p.min < f) ? p.min : f), null); if (frueh == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };   // audit 11.11.2026 : le début le plus TÔT de l'équipage fait foi, pas celui du conducteur
           const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
-          const roh = frueh - fahrminuten;
-          const tageVorher = roh < 0 ? Math.ceil(-roh / 1440) : 0;
-          const t = roh + tageVorher * 1440;
+          const roh = frueh - fahrminuten; const [jj, mm, tt0] = String(datum || "").split("-").map(Number); const ab = berlinInstant(jj, mm, tt0, 0, frueh); const real = ab ? berlinTeile(new Date(ab.getTime() - fahrminuten * 60000)) : null;   // BA-05 · G-05 : en INSTANTS (nuit de bascule 23/25 h), pas en minutes d'horloge
+          const tageVorher = real ? Math.max(0, berlinTageDiff(berlinInstant(real.jahr, real.monat, real.tag, 12), berlinInstant(jj, mm, tt0, 12)) || 0) : (roh < 0 ? Math.ceil(-roh / 1440) : 0);
+          const t = real ? real.stunde * 60 + real.minute : roh + tageVorher * 1440;
           return { zeit: String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"),
             tageVorher };
         })();
@@ -1532,11 +1532,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
   //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
   //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
   // ============================================================
-  if (regeln) {
-    const R = fgRegelnMitStandard(regeln);
-    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
-      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
-      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+  if (regeln) {   // BA-05 · G-07b (décision M1, 12.11.2026) : la tuile = la SOMME DES CARTES affichées (chaque carte arrondie comme elle s'affiche, `ersparnisAnzeige`), ce que la GF et le Büro vérifient à la main — plus « arrondie une fois »
+    const karten = (fahrgemeinschaften || []).filter((f) => f && f.status === "Bestätigt" && f.kmErsparnis != null).map((f) => ({ real: !!f.durchgefuehrt, k: ersparnisAnzeige(f, regeln) }));
+    for (const [t, nurReal] of [[st.geschaetzt, false], [st.bestaetigtReal, true]]) {
+      t.liter = R1(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.liter || 0), 0));
+      t.betrag = R2(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.betrag || 0), 0));
     }
   }
   return st;
@@ -1674,7 +1674,7 @@ export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
     .map((fg) => ({
       id: "fg:" + fg.id, ausFahrgemeinschaft: true, fgId: fg.id, fgStatus: fg.status,
       datum: fg.datum, baustelle: clean(fg.baustelle), zielOrt: clean(fg.baustelle),
-      abfahrtZeit: clean(fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""),
+      abfahrtZeit: clean(fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""), abfahrtTageVorher: +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0,   // BA-05 · G-02 : l'heure CONFIRMÉE d'abord, et son jour
       fahrerId: (fg.fahrer && fg.fahrer.maId) || "", fahrerName: (fg.fahrer && clean(fg.fahrer.name)) || "",
       fahrzeugId: fg.fahrzeugId || "", privatAuto: fg.fahrzeugArt === "privat" || fg.fahrzeugId === "privat",
       plaetze: fg.plaetze != null ? +fg.plaetze || 0 : null,
@@ -1718,4 +1718,21 @@ export function belegungsFehler(fahrten, kandidat, { ausserId = null, fahrzeuge 
     if (f) return `${clean(k.fahrerName) || clean(f.fahrerName) || "Der Fahrer"} fährt am ${tag} schon als Fahrer: ${clean(f.baustelle) || "—"} — anderen Fahrer wählen.`;
   }
   return null;
+}
+
+/** K14.9b (K4-COCKPIT-K14, 30.10.2026) — PAS PLUS DE PLACES QUE DE SIÈGES.
+ *  Une Fahrt dans un véhicule du Fuhrpark ne promet pas une place que la
+ *  voiture n'a pas : un nombre EXPRÈS au-delà de `sitzplaetze(fz)` est refusé,
+ *  avec le motif. Voiture privée ou véhicule inconnu : la maison ne connaît
+ *  pas ses sièges, rien n'est jugé. Rend le motif, ou null.
+ *  FZ-09 (T41) : la porte ne l'applique que sous le Schalter `fahrgemeinschaft:plaetze_deckel` (Standard AUS). */
+export function plaetzeDeckelFehler(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (!(n > 0) || !fahrzeugId || fahrzeugId === "privat") return null;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  if (!fz) return null;
+  const sitze = sitzplaetze(fz);
+  return Math.floor(n) > sitze
+    ? `Mehr Plätze (${Math.floor(n)}) als das Fahrzeug Sitze hat (${sitze}) — bitte höchstens ${sitze} eintragen.`
+    : null;
 }

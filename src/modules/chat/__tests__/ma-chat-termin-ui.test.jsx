@@ -79,7 +79,7 @@ describe("Termin MA · écran", () => {
     expect(baueChatNachricht({ text: "📅 Termin: x", terminId: "ter-0001" }).terminId).toBe("ter-0001");
     expect("terminId" in baueChatNachricht({ text: "Hallo" })).toBe(false);
     const ma = lies("../components/MaChatSchichten.jsx");
-    expect(ma).toContain("<TerminKarte termin={ter.von(m.terminId)}");
+    expect(ma).toContain("<TerminKarte termin={terVon(m.terminId)}");
     expect(ma).toContain("<TerminErstellen tt={tt} onErstellen={terminSenden}");
     expect(ma).toContain("&& !m.terminId;");
     expect(ma).toContain('sendeSchluessel: "termin:" + id');

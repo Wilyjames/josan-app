@@ -1164,7 +1164,7 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku, verbrauchIndex = nu
  *
  *  Rien n'est écrit ici : la porte (`dokumentAblage`) en fait un document.
  */
-export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } = {}) {
+export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null, sammelAnr = false } = {}) { // HOTFIX LN-ZEITRAUM 11.11 : `sammelAnr` = la Checkliste d'une PÉRIODE réglée sur la Baustelle (lnZeitraum.js) couvre toutes ses A-Nummern
   const offen = [];
   const fnMax = funktionAnzahlMax(bund);
   const { felder, offen: kopfOffen } = kopfFelder(bund, akte, fnMax);
@@ -1175,6 +1175,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   if (!anrs.length) {
     offen.push(manko("anr", "A-Nummer", true,
       "Diese Baustelle trägt keine A-Nummer. Eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer — sie wird im Wochenplan am Tag der Schicht eingetragen."));
+  } else if (anrs.length > 1 && sammelAnr) {
+    offen.push(manko("anr", `A-Nummern im Zeitraum: ${anrs.join(", ")}`, false,
+      "Für diese Baustelle ist ein LN-Zeitraum eingestellt: eine Checkliste umfasst alle A-Nummern des Zeitraums."));
   } else if (anrs.length > 1) {
     offen.push(manko("anr", `A-Nummer (${anrs.join(", ")})`, true,
       "Diese Auswahl umfasst mehrere A-Nummern. Je A-Nummer entsteht eine eigene Checkliste — die A-Nummer ist zu wählen."));

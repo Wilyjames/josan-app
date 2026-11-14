@@ -528,7 +528,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
-      "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
+      "abwesenheit/AbwesenheitWaechter", "abwesenheit/MaAuNachreichen", "abwesenheit/MaAntragAktionen",   // rien à signaler → pas de bandeau · K3-FIX-MA-AU (30.10) : MaAuNachreichen ne rend rien sans Krankmeldung sans AU, MaAntragAktionen rien sans motif ni Rückfrage (02-M2)
       "abwesenheit/UrlaubArbeitHinweis",   // audit 10.11 Urlaub B1 : `if (!konflikte.length) return null` — sans Urlaub sur un jour travaillé, rien à dire ; sa liste est bancée dans lohn/__tests__/audit1011-urlaub-arbeit-geht-vor (④⑤)
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
@@ -572,13 +572,21 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // une liste ; son banc de livraison le mesure ainsi
       // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
       "einsatzsteuerung/PlanPraesenz", "einsatzsteuerung/WochePruefen", /* SMART CH9 (12.11.) : sans read_from["smart.zwilling_woche"] = "an" le panneau se tait ; peint dans einsatzsteuerung/__tests__/woche-pruefen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */
+      // 30.10.2026 · QCM PK.1 — la liste des remplaçants du plan. Une
+      // semaine où personne n'a remplacé personne ne porte pas de liste :
+      // `if (!liste.anzahl) return null`, et le plan reste libre. Une
+      // section « aucun remplaçant » occuperait l'écran pour dire qu'il
+      // n'y a rien à dire. Elle PEINT dès qu'une cellule porte deux noms
+      // différents (gemeldet ≠ abgerechnet als) ; son banc de livraison le
+      // mesure ainsi (einsatzsteuerung/__tests__/qcm-pk-1-ersatz-liste).
+      "einsatzsteuerung/ErsatzListe",
       // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
       // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
       // tels quels, et sans enfants elle ne rend rien. Elle peint au
       // téléphone autour des panneaux de PlanEdit ; son banc la mesure ainsi
       // (src/__tests__/wortlaut-474-portrait.test.js).
       "einsatzsteuerung/DispoFalten",
-      "fuhrpark/FuhrparkWaechter", "fuhrpark/FuehrerscheinWaechter", "fuhrpark/AnfrageZuordnen", "fuhrpark/SchadenMelden",        // les Wächter ne peignent que l'alerte ; T02 (12.11.2026, M1.ba-05) SchadenMelden : `if (!schadenJedesFahrzeugAn({ an }) || nurLesen) return null` — interrupteur fuhrpark:schaden_jedes_fahrzeug AUS par défaut, le profil d'aujourd'hui ; il PEINT allumé : src/__tests__/t02-schaden/t02-schaden-jedes-fahrzeug.test.jsx. Sur la ligne de son voisin : aucune ligne citée ne bouge. · FZ-02 (09-K6, 09-K5) : le permis monté par FuhrparkWaechter ; AnfrageZuordnen sans demande (ou clé AUS) ne peint rien, peint par FuhrparkBereich (banc fz02-fristen-glocken)
+      "fuhrpark/FuhrparkWaechter", "fuhrpark/FuehrerscheinWaechter", "fuhrpark/AnfrageZuordnen", "fuhrpark/ReparaturFreigabe", "fuhrpark/SchadenMelden",        // les Wächter ne peignent que l'alerte ; T02 (12.11.2026, M1.ba-05) SchadenMelden : `if (!schadenJedesFahrzeugAn({ an }) || nurLesen) return null` — interrupteur fuhrpark:schaden_jedes_fahrzeug AUS par défaut, le profil d'aujourd'hui ; il PEINT allumé : src/__tests__/t02-schaden/t02-schaden-jedes-fahrzeug.test.jsx. Sur la ligne de son voisin : aucune ligne citée ne bouge. · FZ-02 (09-K6, 09-K5) : le permis monté par FuhrparkWaechter ; AnfrageZuordnen sans demande (ou clé AUS) ne peint rien, peint par FuhrparkBereich (banc fz02-fristen-glocken)
       "koordination/KoordinationWaechter", "projekte/LvWaechter",   // lv-lose L4 (09.11.2026) : la cloche LV, un Wächter comme les autres
       "kraftstoff/DateiLink", "kraftstoff/FahrtenWahl", "kraftstoff/FreigabeFahrten",   // DateiLink : `if (!dateiId) return null` ; cs4n 09.11.2026 : sans jours de Schicht (FahrtenWahl) ou sans Anfrage multi-jours (FreigabeFahrten), rien à choisir — ils PEIGNENT dans kraftstoff/__tests__/cs4n-mehrtage-ma-schirm et cs4n-mehrtage-leitstand
       "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege", "kraftstoff/KraftstoffDossier",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre) ; 12.11.2026 (M2.reste-non-fait, Wortlaut 523 ①) : KraftstoffDossier rend `null` sous l’interrupteur AUS kraftstoff:wochen_archiv — il PEINT allumé (m2-reste-1112/k523-1-kraftstoff-wochenarchiv)
@@ -631,7 +639,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
-      "unterkunft/UnterkunftWaechter",
+      "unterkunft/UnterkunftWaechter", "verwaltung/UebertragVerfallWaechter", "verwaltung/UrlaubJahreswechselKnopf", /* P1 P37 (lu, repris par M1.a2-ma) : `if (!luAn(LU_SCHALTER.JAHRESWECHSEL) || !liste.length …) return null` — clé AUS, le bouton ne peint rien */ // 30.10 · Audit 18-K4 : le veilleur du report échu (01.04) — il booke la marque et sa ligne de Verlauf, il ne peint rien. Posé sur la ligne de son voisin : aucune ligne citée ne bouge.
       // 07.10.2026 · SMART v2 — cinq hôtes qui ne peignent que ce qu'on leur
       // donne, et dont le silence est la règle écrite dans le composant :
       // `ketten/AufgabenKetteBlock` sans code de chaîne connu (un bouton qui ne
@@ -710,7 +718,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
       "ln/PflichtOffen", "ln/LnEinreichungen", "ln/LnPruefDialog", "ln/LnPlanLuecken", /* K3-LN-MITTEL (Audit 13-M1/M2, 12-4/7) : `if (!wert) return null` — le dialogue n'existe qu'après le geste ; `if (!liste.length) return null` — sans Baustelle sautée, rien à dire. NOURRIS : modules/ln/__tests__/k3-ln-mittel-postfach-pruefen, lib/__tests__/k3-ln-mittel-plan-luecken. */ // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
-      "verwaltung/SchulungOrtFeld",
+      "verwaltung/SchulungOrtFeld", "einsatzsteuerung/NichtGesendetMarke", "bestaetigung/ErinnerungVermerk",   // LAUF 4 · ma-erreichbarkeit D1 (06.11 ; D5 au 39) : rendent `null` sans marque à poser ; peints nourris par src/__tests__/ma-erreichbarkeit/
       // K3/fn-datencenter : `statistik/BefundRueckwege` rend `null` sans droit « kosten » ou sans geste
       // possible pour l'état du Befund ; `datencenter/DatencenterPlan` rend `null` sans plan ouvert.
       // Les deux PEIGNENT nourris : modules/statistik/__tests__/fn-befund-rueckwege-am-schirm (droits)
@@ -755,7 +763,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.
-      "lohn/RechnungsausgangImport", "lohn/FuhrparkAbzuegeTeil", /* T07 (13.11.2026, M1.ba-22) : `if (!an) return null` (lohn/components/FuhrparkAbzuegeTeil.jsx) — interrupteur fuhrpark:bussgeld_abzug AUS = l'écran Lohnabzüge d'aujourd'hui, à l'identique ; il PEINT sous EIN (banc t07-1112). */
+      "lohn/RechnungsausgangImport", "lohn/UrlaubKuerzungEntscheidung", /* B5 (13.11.2026, M3.paiea39) : `if (!k || !k.name) return null` — sans proposition rien à peindre ; peint nourri : modules/lohn/__tests__/b5-entscheidung ③ */ "lohn/FuhrparkAbzuegeTeil", /* T07 (13.11.2026, M1.ba-22) : `if (!an) return null` (lohn/components/FuhrparkAbzuegeTeil.jsx) — interrupteur fuhrpark:bussgeld_abzug AUS = l'écran Lohnabzüge d'aujourd'hui, à l'identique ; il PEINT sous EIN (banc t07-1112). */
       // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
@@ -771,6 +779,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // modules/projekte/__tests__/t51-w4-onglet (AN, un Los). Le nom n'est attendu que si le fichier existe (W4 pas encore
       // fusionné sur W1) : sitôt présent, il doit se taire ici, et il rougit ce banc le jour où il peint ou disparaît d'un arbre qui l'a.
       ...(Object.keys(SOURCES).some((p) => nomDe(p) === "projekte/TrackerAlarm") ? ["projekte/TrackerAlarm"] : []),
+      "zeitbefund/IstOhnePerson",          // T41 · P1 P18 (D6) : sous read_from["zeit:ist_person_zuordnen"] AUS (ou sans le droit sonder.ist_person_zuordnen) → `return null` ; peint AN dans zeitbefund/__tests__/d6-ohne-person ③
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

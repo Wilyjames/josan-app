@@ -85,3 +85,107 @@ export function sitzungMagazinLeeren(magazin, basis) {
   } catch { /* magasin refusé : c'est déjà le cas dénoncé, on ne le double pas d'une exception */ }
   return entfernt;
 }
+
+// ============================================================
+//  23.10.2026 — URGENCE PRODUCTION : « Der Dienst ist vorübergehend
+//  gesperrt » À UN COMPTE DONT LE MOT DE PASSE ÉTAIT JUSTE.
+//
+//  Capture d'écran de ce matin, josan-cockpit.de (index-B41FnQFB.js), compte
+//  de Disposition. Mesuré dans la foulée : les deux projets Supabase
+//  répondaient normalement (une sonde reçoit 400 `invalid_credentials`,
+//  aucun 402) — le service n'était PAS coupé. Reproduit sur le bundle de
+//  production, réseau intercepté, aucun vrai compte touché : localStorage
+//  rempli à ras bord → `signInWithPassword` reçoit sa session (200) →
+//  `_saveSession` → `setItem` lève `QuotaExceededError` (« … exceeded the
+//  quota ») → `auth-js` relance tout ce qui n'est pas une AuthError →
+//  `anmeldeFehlerText` lit « quota » et prend la branche du 402. La phrase
+//  exacte de la capture, mot pour mot.
+//
+//  Ce qui remplit le magasin : le miroir hors ligne de storage.js
+//  (`spiegel:<clé>`), copie de chaque valeur lue, dont l'écriture avale son
+//  propre échec (« quota plein → tant pis »). Le miroir se tait, et c'est la
+//  session — la seule écriture qui ne peut pas se perdre — qui paie. Le même
+//  `_saveSession` sert au rafraîchissement horaire du jeton : un magasin
+//  plein y coûte la session en plein travail.
+//
+//  LE REMÈDE : le magasin de session d'`auth-js` passe par l'adaptateur
+//  ci-dessous. Quand `setItem` lève pour quota, il retire des miroirs — les
+//  plus gros d'abord, et seulement jusqu'à ce que la session tienne — puis
+//  réécrit. Un miroir est une COPIE de ce que le serveur détient : la
+//  prochaine lecture en ligne le reconstruit. Son `spiegelstand:` part avec
+//  lui, pour qu'aucune version ne garantisse un miroir disparu. Rien d'autre
+//  n'est touché : ni la file hors ligne (`ausstand*`, des saisies pas encore
+//  parties), ni les réglages, ni les autres sessions.
+// ============================================================
+
+const SPIEGEL = "spiegel:";
+
+/** Vrai si `e` est le refus du NAVIGATEUR (magasin plein), pas celui du
+ *  serveur. Chrome/Edge : `QuotaExceededError`, code 22 ; ancien Firefox :
+ *  `NS_ERROR_DOM_QUOTA_REACHED`, code 1014 ; Safari : « The quota has been
+ *  exceeded. ». Le 402 de Supabase (`exceed_egress_quota`) n'a aucune de
+ *  ces formes, et il garde sa phrase. */
+export function istSpeicherVoll(e) {
+  if (!e || typeof e !== "object") return false;
+  if (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED") return true;
+  if (e.code === 22 || e.code === 1014) return true;
+  return /exceeded the quota|quota has been exceeded/i.test(String(e.message || ""));
+}
+
+/** Les miroirs présents dans `magazin`, du plus gros au plus petit. */
+function spiegelNachGroesse(magazin) {
+  const liste = [];
+  for (let i = 0; i < magazin.length; i++) {
+    const k = magazin.key(i);
+    if (k && k.indexOf(SPIEGEL) === 0) liste.push({ k, n: String(magazin.getItem(k) || "").length });
+  }
+  return liste.sort((a, b) => b.n - a.n);
+}
+
+/** Retire un miroir et sa version. */
+function spiegelEntfernen(magazin, spiegelKey) {
+  for (const k of [spiegelKey, "spiegelstand:" + spiegelKey.slice(SPIEGEL.length)]) magazin.removeItem(k);
+}
+
+/** Le magasin de session donné à `auth-js` (option `auth.storage`).
+ *  `undefined` quand le navigateur n'a pas de magasin : `auth-js` garde
+ *  alors son propre repli (mémoire), exactement comme avant.
+ *  @param {Storage|null} magazin le localStorage, ou null s'il est refusé. */
+//  C5 (14.11.2026) — LE VIDE-MIROIRS EST UN COMPORTEMENT NEUF : il passe donc
+//  par un interrupteur, AUS. Le lecteur est posé par src/data/backendFlag.js
+//  (`schalterAnGemerkt`), car cet interrupteur sert sur L'ECRAN DE CONNEXION :
+//  la carte des interrupteurs du serveur n'est pas encore lue, et un appareil
+//  hors ligne ne la lira pas du tout. AUS, l'adaptateur ne retire RIEN et
+//  laisse remonter l'erreur, exactement comme sans adaptateur. La PHRASE de
+//  l'ecran (« Speicher voll ») n'a pas d'interrupteur : nommer la vraie cause
+//  est une correction, pas un comportement neuf.
+export const SPEICHER_RAEUMEN_SCHALTER = "anmeldung:speicher_voll_raeumen";
+let raeumenLesen = () => false;
+/** Pose le lecteur de l'interrupteur (backendFlag.js). */
+export function speicherRaeumenSchalterSetzen(f) { raeumenLesen = typeof f === "function" ? f : () => false; }
+function raeumenAn() { try { return !!raeumenLesen(SPEICHER_RAEUMEN_SCHALTER); } catch { return false; } }
+/** Pour les bancs : remet le lecteur a AUS. */
+export function _speicherRaeumenFuerBank() { raeumenLesen = () => false; }
+export function sitzungsSpeicher(magazin) {
+  if (!magazin) return undefined;
+  return {
+    getItem: (k) => magazin.getItem(k),
+    removeItem: (k) => magazin.removeItem(k),
+    setItem(k, wert) {
+      try { magazin.setItem(k, wert); return; }
+      catch (e) { if (!istSpeicherVoll(e) || !raeumenAn()) throw e; }
+      let entfernt = 0;
+      for (const { k: spiegelKey } of spiegelNachGroesse(magazin)) {
+        spiegelEntfernen(magazin, spiegelKey);
+        entfernt++;
+        try {
+          magazin.setItem(k, wert);
+          console.warn(`[auth] Speicher voll — ${entfernt} Offline-Spiegel entfernt, Sitzung gespeichert.`);
+          return;
+        } catch (e) { if (!istSpeicherVoll(e)) throw e; }
+      }
+      // Plus aucun miroir à rendre : l'erreur réelle remonte, et l'écran la nomme.
+      magazin.setItem(k, wert);
+    },
+  };
+}

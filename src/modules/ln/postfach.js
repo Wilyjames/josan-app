@@ -49,7 +49,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
-import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
+import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js"; import { klassischPlanWoche, ohneZuordnungGemessen } from "./kompassWoche.js"; import { lnPostfachTafelAn, lnPapierPruefenAn } from "../../lib/dokument/lnL2Schalter.js"; // P3 P77, P76 (T41)
 import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -700,7 +700,7 @@ export function naechsteAktion(dossier) {
     || dossier.kontrolle.stand === KONTROLLE_UNBEKANNT) {
     return { code: AKTION.ABGLEICH_PRUEFEN, ...AKTION_TABELLE[AKTION.ABGLEICH_PRUEFEN] };
   }
-  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN) return nichts;
+  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN || (lnPostfachTafelAn() && dossier.kontrolle.stand === KONTROLLE_KLASSISCH)) return nichts;   // P76 · QCM K10.12b (AN ln:postfach_tafel) : die Annahme auf der LN-Tafel genügt, das Postfach übernimmt sie
   // Un refus, historique ou non, laisse la prestation SANS justificatif
   // accepté : la suite est un nouveau LN, pas un contrôle du refus.
   if (dossier.kontrolle.stand === KONTROLLE_ABGELEHNT) {
@@ -709,7 +709,7 @@ export function naechsteAktion(dossier) {
   if (dossier.nachweise.papier || dossier.nachweise.digital
     || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
     const v = dossier.nachweise.vollstaendigkeit;
-    if (v.gemessen && v.offenImApp && v.offenImApp.length) {
+    if (v.gemessen && v.offenImApp && v.offenImApp.length && !(lnPapierPruefenAn() && dossier.nachweise.papier)) {   // P76 · QCM K10.4b (AN ln:papier_pruefen) : ein Papier-Rücklauf wird « geprüft » — die App misst keine Unterschrift auf Papier
       return { code: AKTION.UNTERSCHRIFT_ANFORDERN, ...AKTION_TABELLE[AKTION.UNTERSCHRIFT_ANFORDERN] };
     }
     // REV-LN 1111 · P032-2 : un LN ACCEPTÉ sur la LN-Tafel (`TAFEL_AKZEPTIERT`, postfachAdapter.js) est contrôlé — par la tafel. Il n'est plus « Prüfen, dann annehmen » ici, ni « Rücklauf liegt vor » au Kompass et à la Lage. Un `geprueft` du flux classique SANS la tafel garde sa lecture.
@@ -763,7 +763,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
   }
 
   const kl = ausKlassisch(klassisch, { kaesten, tafel: weeks ? lnTafelStaende(weeks, klassisch, { dokumente }) : null });
-  for (const e of kl.eintraege) dossiers.push(dossierAusKlassisch(e));
+  for (const e of kl.eintraege) dossiers.push(klassischPlanWoche(dossierAusKlassisch(e), e, kaesten, weeks));   // P3 P77 : la semaine du dépôt a-t-elle été lue ? (marque seule ; lue sous ln:kompass_nur_gelesen)
 
   for (const d of dossiers) {
     d.lageTeile = lageTeile(d);
@@ -1179,8 +1179,8 @@ export function attentenAusPlan(schichten, { einheit = EINHEIT_SCHICHT } = {}) {
  *  « contrôle attendu ».
  */
 function deckungsStandVon(d) {
-  if (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && !d.neuPruefen) return ERWARTUNG_STAND.GEDECKT;
-  if (d.nachweise.papier || d.nachweise.digital || d.kontrolle.stand === KONTROLLE_KLASSISCH
+  if ((d.kontrolle.stand === KONTROLLE_ANGENOMMEN || (lnPostfachTafelAn() && d.kontrolle.stand === KONTROLLE_KLASSISCH)) && !d.neuPruefen) return ERWARTUNG_STAND.GEDECKT;   // P76 · QCM K10.12b (AN ln:postfach_tafel) : auf der Tafel angenommen = gedeckt ; AUS : la ligne d'hier
+  if (d.nachweise.papier || d.nachweise.digital || (!lnPostfachTafelAn() && d.kontrolle.stand === KONTROLLE_KLASSISCH)   // P76 · QCM K10.12b : sous AN, la Tafel couvre (ligne du dessus)
     || (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && d.neuPruefen)) {
     return ERWARTUNG_STAND.PRUEFUNG_ERWARTET;
   }
@@ -1395,7 +1395,7 @@ export function postfachQuellen(lesung, deckungsStand = null) {
   const hatKlassische = D.some((d) => d.herkunft === HERKUNFT_KLASSISCH);
   return {
     lnScanOhneZuordnung: planGelesen || !hatKlassische
-      ? D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz)
+      ? D.filter((d) => (!d.baustelleKey || !d.zeitraumBestaetigt) && ohneZuordnungGemessen(d)).map(kurz)   // P3 P77 : AUS = file d'hier
       : null,
     lnFreigabeOhneEmpfaenger: D.filter((d) => d.aktion.code === AKTION.EMPFAENGER_WAEHLEN).map(kurz),
     lnUnterschriftFehlt: D.filter((d) => d.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN).map(kurz),

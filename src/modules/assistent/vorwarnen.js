@@ -59,7 +59,7 @@ export const VORWARN_TEXT = Object.freeze({
 });
 
 /** Le mot de chaque infraction de `arbzgMap`. */
-const ARBZG_WORT = Object.freeze({ ">10h": "Mehr als zehn Stunden", "<11h Ruhe": "Weniger als elf Stunden Ruhe" });
+const ARBZG_WORT = Object.freeze({ ">10h": "Mehr als zehn Stunden", "<11h Ruhe": "Weniger als elf Stunden Ruhe", "Nacht > 8h": "Nachtarbeit über acht Stunden" });   // FAUTE-A2-plan-09
 /** Où mène chaque phrase. */
 const ZIEL_VIEW = Object.freeze({
   [VORWARN_ART.ARBZG]: "plan", [VORWARN_ART.RUECKSTAND]: "abweichungen",
@@ -112,13 +112,13 @@ const satz = (art, id, { anzahl = null, namen = [], drole, jetzt, filter }) => (
  *           n'a PAS été mesuré).
  */
 export function vorwarnungen({ drole = null, week = null, kennzahlenQuellen = null, anomalie = null,
-  wachen = null, jetzt = null, arbzgSchalter = null } = {}) {
+  wachen = null, jetzt = null, arbzgSchalter = null, nacht = false } = {}) {   // FAUTE-A2-plan-09 : `nacht` = planung:arbzg_nacht (AUS par défaut)
   const zeit = jetzt || new Date().toISOString();
   const saetze = [];
   const opts = { drole, jetzt: zeit };
 
   if (week && zielFuer(VORWARN_ART.ARBZG, drole) && arbzgRegelungAn(arbzgSchalter)) {
-    const karte = arbzgMap(week);
+    const karte = nacht === true ? arbzgMap(week, { nacht: true }) : arbzgMap(week);
     const anzeige = {};
     for (const e of weekEinsaetze(week)) if (e && e.name) anzeige[namensSchluessel(e.name)] = e.name;
     //  UNE PHRASE PAR PERSONNE EN INFRACTION. `arbzgMap` marque un repos trop

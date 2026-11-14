@@ -199,7 +199,12 @@ describe("n°462 · un homme, un message", () => {
 // ============================================================
 describe("n°462 · un geste, un seul écran", () => {
   it("⑧  l'écran d'envoi lit l'autorité du plan, plus `wirk.zaehlt`", () => {
-    expect(APP).toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);");
+    // P18 (d56bfef1cc, vague 3 App.jsx ; ordre M4 16:54Z) : la ligne passe sous mae:client. Le repli AUS reste
+    // l'ancienne lecture MOT POUR MOT (avant : const eins=useMemo(()=>ALT,[week]); ).
+    const ALT = "weekEinsaetze(week).filter(geplanteSchicht)";
+    expect(APP, "P18 : forme nouvelle, sous mae:client")
+      .toContain(`const eins=useMemo(()=>mae?personenKanon(${ALT},data.stammdaten).eins:${ALT},[mae,week,data.stammdaten]);`);
+    expect(APP, "repli AUS = l'ancienne lecture du plan, mot pour mot").toContain(`.eins:${ALT},[mae,week,data.stammdaten]);`);
     expect(APP, "le filtre fautif a disparu de cet écran")
       .not.toContain("const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);");
   });

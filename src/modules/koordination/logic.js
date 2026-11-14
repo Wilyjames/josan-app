@@ -30,7 +30,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
 import { schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // GF-19 (K23.9) : lecteur PUR de la carte des interrupteurs — ce fichier reste pur, et aucune ligne n'est ajoutée ici (les numéros sont cités par les registres).   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
 
 // ---------- Rôles-cibles d'une tâche / d'un rapport (= Abteilungen Dispo) ----------
@@ -161,7 +161,7 @@ export function todoFehler(t) {
   // née — la porte de NAISSANCE, elle, laissait tout passer : la tâche
   // existait (gesamt 1) et n'était nulle part (offen 0, erledigt 0).
   if (x.status && !TODO_STATUS.includes(x.status)) return "Unbekannter Status";
-  if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";
+  if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";   if (fristPflichtFuerAuftrag(x) && !clean(x.deadline)) return "Ein zugewiesener Auftrag braucht einen Termin (K23.9)";   /* GF-19 · K23.9 (30.10, Entscheid des Inhabers : « obligatoire pour une tâche donnée à un autre service, facultative pour ses propres tâches »). Derrière l'interrupteur AUS koordination:frist_pflicht_auftrag : AUS, fristPflichtFuerAuftrag rend toujours false et cette porte juge comme aujourd'hui. La règle porte sur la tâche TELLE QU'ELLE SERA : en édition, repository.js:257 appelle déjà todoFehler({ ...bisher, ...t }). Déclaré en fin de fichier : aucun numéro ne bouge. */
   return null;
 }
 
@@ -1365,7 +1365,7 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
 // GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
 // l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
 // devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
-export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
+export function berichtAufgabeVorlage(b, aufgaben = null, { frist = "" } = {}) {   /* GF-19 · K23.9 : la Frist de la tâche née d'un rapport est SAISIE (3e argument), jamais déduite de la période du rapport — déduire fabriquerait un engagement que personne n'a pris. Sans elle, la Vorlage part sans `deadline` et la porte refuse, avec son mot, à l'écran. */   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
@@ -1377,7 +1377,7 @@ export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod
     refId: x.id,
     baustelle: ort ? ort.baustelle : null,
     sid: ort ? ort.sid : null,
-    quelle: "zugewiesen", ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
+    quelle: "zugewiesen", ...(clean(frist) ? { deadline: clean(frist) } : {}), ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
   };
 }
 
@@ -1699,12 +1699,12 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"), ...((d.nichtGemessen === true && ez.schichten == null) ? { haupt: NICHT_GEMESSEN_KACHEL } : {}),   // GF-07 K23.16 (gf:kachel_nicht_gemessen, AUS = comme avant) : nicht gemessen ≠ 0
     metriken: [
-      { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
+      { label: "nicht bestätigt", wert: (d.nichtGemessen === true && ez.unbestaetigt == null) ? NICHT_GEMESSEN_KACHEL : num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },   // GF-07 K23.16 : un compteur vide n'est pas une levée d'alerte
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
     ],
-    farbe: chip(num(ez.unbestaetigt)),
+    farbe: (d.nichtGemessen === true && ez.unbestaetigt == null) ? "grau" : chip(num(ez.unbestaetigt)),
   });
 
   const kf = d.kraftstoff || {};
@@ -2316,3 +2316,55 @@ function lvKachel(lv) {
   };
 }
 
+// ============================================================
+//  GF-07 · COCKPIT-TEST K23.16 (train 41, C1a ; source fix/cockpit-k23-kachel-luecke @2892a16e9c,
+//  réécrit sur la tête du jour) — « UN COMPTEUR VIDE N'EST PAS UNE LEVÉE D'ALERTE QUAND LA MESURE
+//  MANQUE ». Derrière read_from["gf:kachel_nicht_gemessen"] = "an" (AUS par défaut) : sous AUS,
+//  `abteilungsKacheln` ne reçoit jamais `nichtGemessen: true` et rend exactement ce qu'il rendait.
+//  Sous « an », une Kachel dont le chiffre n'a pas été lu dit « nicht gemessen », en gris, au lieu
+//  d'un 0 vert. Le mot est celui que la Gesamtlage écrit déjà. Déclaré en fin de fichier (lignes
+//  citées par les registres), lu plus haut à l'appel (`const` levée à l'appel, pas à la déclaration).
+// ============================================================
+export const NICHT_GEMESSEN_KACHEL = "nicht gemessen";
+export const KACHEL_NICHT_GEMESSEN_SCHALTER = "gf:kachel_nicht_gemessen";
+// Kacheln dont le chiffre principal est de l'argent : sous « an », elles se taisent quand l'argent
+// n'a pas été mesuré (`geldFehler`), comme la Gesamtlage.
+export const KACHEL_GELD_ROLLEN = Object.freeze(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);
+
+// ============================================================
+//  GF-19 · COCKPIT-TEST K23.9 (train 41, C1b ; source feat/qcm-g1 @d2702ad865, réécrite sur la
+//  tête du jour) — « EIN AUFTRAG ZUR BEARBEITUNG BRAUCHT EINEN VERANTWORTLICHEN UND EINEN TERMIN ».
+//  Derrière read_from["koordination:frist_pflicht_auftrag"] = "an" (AUS par défaut).
+//
+//  CE QUI ÉTAIT MESURÉ : le destinataire était exigé depuis toujours, le TERMIN jamais. Une Aufgabe
+//  assignée SANS Termin passait ; elle s'affichait « ohne Termin » et ne devenait jamais überfällig
+//  (`istUeberfaellig` lit `massgeblicheFrist`, donc null) : l'Überwachung ne la relance pas, et le
+//  service qui l'a reçue n'a aucune date à opposer.
+//
+//  LA LIGNE DE PARTAGE EST CELLE DE L'ENTSCHEID, PAS « toute Aufgabe » : ce qu'on se donne à soi-même
+//  reste libre — une liste de travail n'est pas un engagement envers un tiers. Est « donnée à un autre
+//  service » une Aufgabe DÉLÉGUÉE (`quelle: "zugewiesen"`, posée par les deux écrans d'assignation avec
+//  `zugewiesenVon`) dont le service porteur n'est pas celui qui l'a confiée. Un destinataire NOMMÉ sans
+//  service (`besitzerId` seul) ne permet pas d'affirmer que c'est le même service : la Frist est alors
+//  exigée — le côté prudent de l'entscheid, et l'écran la propose déjà.
+//  Les Vorschläge de la machine (`auto_vorschlag`) ne sont pas visés : ils naissent sans porteur (K26.8)
+//  et ne sont confiés par personne.
+//
+//  UNE SEULE AUTORITÉ : la porte l'exige (todoFehler), l'écran marque le champ d'une étoile
+//  (TeamleiterBereich, BerichtLeser), le banc la lit — tous appellent CETTE fonction, personne ne
+//  recopie la condition. AUS = l'app d'aujourd'hui, octet pour octet.
+//  Déclaré en fin de fichier (lignes citées par les registres), lu plus haut à l'appel.
+//  Fiche : docs/schalter/koordination-frist-pflicht-auftrag.md
+//  Banc : __tests__/gf19-frist-pflicht-auftrag.test.js
+// ============================================================
+export const FRIST_PFLICHT_SCHALTER = "koordination:frist_pflicht_auftrag";
+/** K23.9 — cette Aufgabe est-elle confiée À UN AUTRE SERVICE ? `false` partout tant que
+ *  l'interrupteur est AUS. */
+export function fristPflichtFuerAuftrag(t) {
+  if (!schalterAn(FRIST_PFLICHT_SCHALTER)) return false;
+  const x = t || {};
+  if (x.quelle !== "zugewiesen") return false;
+  const von = clean(x.zugewiesenVon);
+  if (!von) return false;
+  return clean(x.besitzerRolle) !== von;
+}

@@ -1,10 +1,28 @@
-// ROUGE VOULU : Verwaltung & System › Stammdaten › Mitarbeiter, profil Einsatzleiter : le champ « Name » est
-// éditable ; « Bertil Bornemann » → « Bertil Bornemann-Test » : le serveur REFUSE le renommage
-// (rpc mitarbeiter_umbenennen → 403 « Namen ändert, wer die Personalakte pflegt ») mais le nouveau nom reste
-// dans app:stammdaten (et dans les semaines du plan, wocheUmbenennen) — les heures, Bestätigungen, Durchführung
-// gardent l'ancien nom : la personne est coupée en deux. À verdir par la correction dans src/legacy/App.jsx
-// l.18516 (`upd` du Stammdaten : un nom ne s'écrit que sous `darfSchreiben("verwaltung")`, comme le serveur)
-// et l.3050 (`mitarbeiterUmbenennen` : rien n'est écrit avant que le serveur ait tranché).
+// VERT au gel e0744362ca : la règle est posée dans StammdatenSchirm.jsx l.211/323.
+// (14.11.2026, M4.SOCLE-RESEAU, item P029-3 — commentaire seul, aucune assertion touchée.)
+//
+// CE BANC N'EST PLUS « ROUGE VOULU ». Le défaut qu'il décrit — Verwaltung & System ›
+// Stammdaten › Mitarbeiter, profil Einsatzleiter : le champ « Name » éditable,
+// « Bertil Bornemann » → « Bertil Bornemann-Test », le serveur REFUSE le renommage
+// (rpc mitarbeiter_umbenennen → 403 « Namen ändert, wer die Personalakte pflegt ») et le
+// nouveau nom reste pourtant dans app:stammdaten et dans les semaines du plan
+// (wocheUmbenennen), pendant que les heures, Bestätigungen et Durchführung gardent
+// l'ancien : la personne coupée en deux — est CORRIGÉ au gel, et ce banc le prouve
+// (joué en entier le 14.11 sur m4/t41-socle-1114 : 1/1 vert).
+//
+// L'ancien en-tête envoyait à src/legacy/App.jsx l.18516 et l.3050. Ces deux adresses
+// ne valent plus : App.jsx n'a plus de `function Stammdaten`, l'écran a été EXTRAIT dans
+// src/modules/stammdaten/StammdatenSchirm.jsx. La règle y vit maintenant à quatre
+// endroits : `personalaktenDarf` (l.211), la garde de `upd` (l.323 : un nom ne s'écrit
+// que sous `personalaktenDarf`), le champ Name (l.1134) et le bouton « × » (l.1176), tous
+// deux `disabled={!maDarf||!personalaktenDarf}` ; le juge est `darfPersonalakte` =
+// darfSchreiben("verwaltung") (modules/stammdaten/stammSchirm.js l.20), le même que le
+// serveur. Seule la part restée dans App.jsx (`mitarbeiterUmbenennen`, l.3050) y est déjà
+// sous sa forme corrigée : rien n'est écrit avant que le serveur ait tranché.
+//
+// POURQUOI CE COMMENTAIRE COMPTE : un en-tête qui annonce un rouge voulu alors que le
+// banc est vert fait croire à un défaut ouvert (règle des rouges, §2) et invite à
+// « corriger » ce qui marche déjà.
 // PARCOURS 029 (Einsatzleiter), 11.11.2026. Navigateur LOCAL (vite + PGlite), données inventées. ~60 s.
 import { describe, it, expect } from "vitest";
 import { chromium } from "playwright";
