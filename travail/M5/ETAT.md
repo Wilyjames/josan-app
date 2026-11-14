@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
+| M2.a2-durch | C1a : PREPA écrite (8 items, travail/M2.a2-durch/PREPA.md) ; 4 points à trancher (porteur de koordination/logic.js, GF-20 après GF-19, clés AUS de GF-06/07) | EN COURS | — | commit du gel du 39 |
 | M2.s-maplan37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M4.r-paie-39 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
