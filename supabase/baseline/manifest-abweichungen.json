@@ -1693,6 +1693,13 @@
       "funktion:backfill_woche_probe(p_tag text, p_schichten jsonb, p_loeschen boolean)",
       "koerper:backfill_woche_probe(p_tag text, p_schichten jsonb, p_loeschen boolean)",
       "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb, p_loeschen boolean, p_lauf uuid)"
+    ],
+    "20261113433745": [
+      "constraint:team_alle_nachrichten.team_alle_nachrichten_entfernt_von_fkey",
+      "funktion:team_alle_entfernen(p_id text, p_grund text)",
+      "koerper:team_alle_entfernen(p_id text, p_grund text)",
+      "spalte:team_alle_nachrichten.entfernt_am",
+      "spalte:team_alle_nachrichten.entfernt_von"
     ]
   },
   "jamais": {
