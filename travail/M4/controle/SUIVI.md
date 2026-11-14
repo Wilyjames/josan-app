@@ -1078,3 +1078,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - B9 @ff4f1e0f97 : OUI M6.diag + 1 réserve (frontière REL_PARAM_RE : = : [ ` ; refresh token opaque sort entier) → correctif d'une ligne + témoin par M3.plan-b AVANT la pose.
 - P94 client m3/t42c-ln-a-1114 @608dcaaa49 : OUI M6.a2-droits (kein_recht sans profil ; 1312 verts, 0 rouge neuf) → ASM-41-42 au 42.
 - 40 @52899929ec : RENDU-tête ASM-40 (J5 d740a4a03d + ACTE 433000), 49/49, E64 0 : CONFORME.
+
+## 2026-11-14T19:05:18Z — passe 19:04Z (M6.CTRL)
+- Hotfix Dispo : parties 1 (dbf7415f25) et 2 (5da007bdfd) EN PROD (M4, w3oq) ; partie 3 @90179ae500 (base 5da007bdfd, CSS seul, contrôlée M4) : verrou M4 depuis 19:02Z.
+- Contradiction relevée : M4 vir1 (19:00Z) « le verrou reste chez M6.CTRL, fais n°7 » puis M4 64jv (19:02Z) « verrou pris pour partie 3 ». Le plus récent fait foi : n°7 ATTEND le RENDU partie 3.
+- n°7 `fuhrpark:schaden_jedes_fahrzeug` : (1) captures aaade41fde VALENT sur l'arbre déployé (fe28c08b14 + hotfix CSS Dispo seul ; fuhrpark non touché) ; (2) NON FERMÉE : PLAN-4 § 4 rang 6 « contrôle Ereignisse, Lohnabzüge » + fiche l.25-30 « preuve EN STAGING avec un profil MA » (parcours dans l'app du staging) — aucune fenêtre n'ouvre l'app du staging (règle dure) → M4 nomme qui fait la preuve ; (3) verrou occupé. Décision CTRL : STAGING seul permis après la partie 3 ; PROD seulement après la preuve.
+- 40 : ASM-40 local @e4f0a1111d (P12 e895fa3efe + cerises hotfix p1 4d57afa948 et p2 e4f0a1111d, A11Y déjà au 40 par squash 16f79f256e) → FEU de push ; contrôle sur origin après.
+- 41 @a7d49295c2 (recascade 40 @52899929ec + cerise hotfix p1) ; 42 @79373459bd (cascade 41 + F8 complet). 40 ⊂ 41 ⊂ 42 VÉRIFIÉ. E64 0 ; 1016 / 1038. Assertions retirées au 42 : 3 lignes = ⑦ du hotfix p1, remplacée et déclarée. CONFORME. Manque au 41/42 : hotfix p2 (5da007bdfd) et p3 (DECISIONS 18:56Z : cerise 40/41/42).
+- Rouge 42 PAS neuf : ma-schreiben-nur-regel ④ (433720 A20 redéfinit app_state_schreibbar : 4e corps) → A.mig : ACTE du 4e corps.
+- exclus3.txt n'existe ni au dépôt ni au bus (fichier local de M5 r-paie-39). Liste de référence E66 v3 : travail/M3/fermes/NAVIGATEUR-18dd8c5534.txt ; p057 écarté et NOMMÉ dans chaque RENDU de ferme.
