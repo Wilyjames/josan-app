@@ -52,8 +52,10 @@ update public.app_config set value = value || '{"antraege:gespraech_teamleiter":
 ```
 Retour en arrière : retirer la clé (le cache se relit toutes les 5 minutes, sans redéploiement).
 
-## À faire par l'écrivain du fichier
-`docs/schalter/ETAT-CIBLE.json` est écrit par **M2.t-serveur (T12)**, pas par moi. Ligne à y ajouter :
-```json
-{ "quelle": "read_from", "cle": "antraege:gespraech_teamleiter", "prod": null, "staging": null, "valeur_ein": "an", "fiche": "docs/schalter/antraege-gespraech-teamleiter.md", "migration": null }
-```
+## ETAT-CIBLE.json : non — correctif du 14.11 12:4xZ
+J'avais d'abord demandé qu'une ligne y soit posée par M2.t-serveur (T12), son écrivain. **C'était une
+erreur** : `docs/schalter/ETAT-CIBLE.json` n'admet que les gardes lues par une **migration**. Le banc
+`src/__tests__/m2-t12/t12-etat-cible-pglite.test.js` passe au rouge sur une clé d'écran sans migration
+— constat de M2.a2-durch (RENDU …xy32), qui a dû en retirer `gf:kachel_nicht_gemessen` et `gf:profil_v2`.
+Cette clé-ci est du même genre : **elle n'y va pas**, cette fiche en tient lieu.
+À trancher par M4 : faut-il un registre des clés d'écran, à côté d'ETAT-CIBLE.json ?
