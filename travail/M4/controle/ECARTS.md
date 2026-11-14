@@ -217,3 +217,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Citations à recaler : ① l.80→81 et l.83-87→83-86 ; ④ l.478→481 ; ③(b) zweifel « aucune ligne » → nommer la l.455 (kraftstoff) ; ④(b) motif à aligner « {} Monat wieder öffnen ».
 - Hors de cette poussée (dette antérieure, à assigner) : fahrzeugAnfrageStellen l.1205→1223 ; monatsWache de fuhrpark l.149/150→151 ; garde-mois d'unterkunft l.70→74.
 - Question de code pour M4 : qui EFFACE la photo (dateien) ne peut pas la RACCROCHER (ln). Il manque probablement tankbelegDateiWiederherstellen dans le `je` (AB-122).
+
+## 13:41Z — contrôle PERF H7 @6a882dd863 (m4/t42-h7-1114)
+- Suite de 850f0d4ca0 (t41-perf), base e0744362ca OK. 15 fichiers, 0 trailer, 0 modèle, 0 migration.
+- akteNoetig.js est NEUF. Ses imports se résolvent : hatRecht et rechteGeladen (rechte.js l.19), verlaufAkteur (akteurKarte.js). rechte.js est INTACT : l'export rechteProfil a été abandonné après le refus du banc a2-droits-01. C'est un écart à l'ordre M4 13:28Z, avec une justification de fond.
+- ÉCART DE TRAIN : M4 a dit « fusion au 41 : H7 puis C9 », mais la branche s'appelle t42 et la ligne est dans lignes/T42/H7.txt. 850f0d4ca0 n'est pas dans le candidat 41 → M4 tranche 41 ou 42.
+- Point à trancher : scripts/porte-rendu.mjs + couloirs.json, PERF a assoupli SA porte (option --gel + marques de couloir ; 35 cas, 3 témoins de refus). Changer une porte commune exige l'accord de M4.
+- MaSchlank.jsx (04-16, c7cb9b63dd) est aussi dans le lot : ce n'est pas un des « 4 fichiers de code » annoncés, mais il était déjà rendu à 12:34Z.
