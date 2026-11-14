@@ -124,6 +124,7 @@ const BASELINE_AUTRES = {
   "tankbeleg_zuordnung": ["chefin","kraftstoff","lnb","master"],
   "unterkunft": ["chefin","einsatzleiter","master","unterkunft","verwaltung"],
   "fahrgemeinschaft": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","master"],
+  "leitlinien": ["chefin","master"],   // gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570) : domaine NEUF, Unternehmensleitlinien ; le Teamleiter n y est PAS (prouve plus bas)
   "chat_gruppen": ["chefin","einsatzleiter","master"],   // ghbb (A, 07.11, 899831549a) : domaine NEUF, roles.js L1556 ; le Teamleiter y est, les quatorze autres : master, chefin, einsatzleiter
   "dateien": ["chefin","einsatzleiter","fuhrpark","kraftstoff","lnb","lohn","master","verwaltung"],
   "anschlaege": ["chefin","einsatzleiter","master","material","projektmanager","unterkunft","verwaltung"],
@@ -179,6 +180,7 @@ describe("⑴ SIM5 — le Teamleiter n'ecrit plus dans ce qui n'est pas son trav
   it("l'Einsatztabelle, que l'ordre NOMME : il la voit, il n'y ecrit pas", () => {
     // il n'ecrit plus...
     expect(darfSchreiben("plan", "teamleiter")).toBe(false);
+    expect(darfSchreiben("leitlinien", "teamleiter"), "gf38 L5 (13.11, OUI M1 …z2sf) : la vision reste à la GF — le Teamleiter n écrit PAS leitlinien").toBe(false);
     expect(schreibRollen("plan")).not.toContain("teamleiter");
     // ...et il VOIT toujours l'ecran : « il peut voir sans ecrire »
     expect(ansichtenVon("teamleiter")).toContain("plan");
@@ -367,7 +369,7 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(58);   // 58 : + chat_gruppen (ghbb, A, 07.11, 899831549a) ; 57 (Vereinigung K3-TRAIN-2, aus roles.js gezaehlt: Object.keys(SCHREIB_BEREICHE).length === 57) ; 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)  +  30.10.2026 QCM A1 : + erloes_zuordnung ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(59);   // 59 : + leitlinien (gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570)) ; 58 : + chat_gruppen (ghbb, A, 07.11, 899831549a) ; 57 (Vereinigung K3-TRAIN-2, aus roles.js gezaehlt: Object.keys(SCHREIB_BEREICHE).length === 57) ; 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)  +  30.10.2026 QCM A1 : + erloes_zuordnung ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);

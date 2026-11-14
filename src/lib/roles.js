@@ -1692,7 +1692,7 @@ export const SCHREIB_BEREICHE = {
   //  auditMappe.js) et aucun effet : le Nachweis-Paket garde sa porte, le
   //  registre des écarts la sienne. Personne d'autre ne gagne un droit.
   // ------------------------------------------------------------
-  audit_mappe: { label: "Audit-Mappe vorbereiten", standard: ["master", "chefin", "qm"] }, dossier: { label: "Entscheidungs-Dossiers", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"] } /* R3.5.1 · 28.10.2026 : state:dossiers — chaque profil tient ses dossiers (dossierRepository), SAUF qm (Inhaber 27.10, « QM schreibt nirgends ») ; le constat d ouverture est `still` */,
+  audit_mappe: { label: "Audit-Mappe vorbereiten", standard: ["master", "chefin", "qm"] }, dossier: { label: "Entscheidungs-Dossiers", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"] } /* R3.5.1 · 28.10.2026 : state:dossiers — chaque profil tient ses dossiers (dossierRepository), SAUF qm (Inhaber 27.10, « QM schreibt nirgends ») ; le constat d ouverture est `still` */, leitlinien: { label: "Unternehmensleitlinien (Geschäftsführung)", standard: ["master", "chefin"] } /* gf38 L5 · 13.11.2026 (M3.gf38, option B accord M1 …pr6g) : state:gfleitlinien — la vision que la GF règle ; master + chefin, aucun droit retiré */,
   // ------------------------------------------------------------
   //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
   //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
