@@ -872,14 +872,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "verlauf",
-   "prod": "kv",
-   "staging": "kv",
-   "fiche": "docs/schalter/d2.md",
-   "migration": "20261031161200_u1_eventlog_schreib_zeile.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "verlauf:lohnsatz_maske",
    "prod": null,
    "staging": null,
@@ -1469,15 +1461,6 @@
    "valeur_ein": "ein",
    "fiche": null,
    "migration": "20261113433230_g42_kv_spiegel_fehler_alarm.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "lohn.abschluss_journal_nur_anfuegen",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "ein",
-   "fiche": null,
-   "migration": "20261111429943_abschluss_journal_nur_anfuegen.sql"
   },
   {
    "quelle": "read_from",
