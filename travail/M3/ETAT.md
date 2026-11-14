@@ -8,17 +8,17 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 | app37 (LM) | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 | P1 P54, P60 | — |
 | lohnein (LE-a) | P1 P11, P12, P16 | P1 P24, P27–P35, ST-03, ST-04 | — | — ; + découpe R5 |
 | paiea39 (LE-b) | — | P1 P36 | P1 P49 | — |
-| lu (LU) | — | P1 P37–P43, P45, P46 (P44 → plan-b) | P1 P58, P61 | — |
-| t40e5 (LD) | P1 P04–P07 | — | P1 P47, P48 | — |
+| lu (LU) | — | P1 P37, P38, P39 (sans 02-M6), P40, P43, P46 (P41, P42, P45 → ma-a ; P44 → plan-b) | P1 P58, P61 | — |
+| t40e5 (LD) | TRANSMIS → M4 a2-droits (10:00Z, ordre du propriétaire), fenêtre archivée | | | |
 | plan-a (C-PLAN-a) | P3 P21 (P27 → M4 VERLAUF) | P3 P40, P41, P42, P43, P50, P51, P52 (part 1) | F3 | P3 P45, P3 P54 |
 | plan-b (C-PLAN-b) | P3 P18, P22, P23, P25 | P3 P37, P38, P39, P44, P46, P47, P48, P3 P48 (=P1 P44) | — | — |
-| ma-a (C-MA-a) | P3 P29 | P3 P55–P61 | — | P3 P67 |
+| ma-a (C-MA-a) | P3 P29 | P3 P55–P61 (= P1 P42, P41, P45) | — | P3 P67 |
 | ma-b (C-MA-b) | P3 P33, R8 | P3 P62, P63, P64, P66, R4 | — | — |
-| komm (C-KOMM) | P3 P28, P30, P34 | P3 P49, P69–P72 | — | P3 P73 |
+| komm (C-KOMM) | TRANSMIS → M4 RAPPELS (10:00Z, ordre du propriétaire), fenêtre archivée | | | |
 | lnp3 (C-LN-a) | — | P3 P52 (part 2), P74–P79 | — | — |
-| ln-b (C-LN-b) | — | P3 P80, P82 (P81, P83 = M4 DATENCENTER) | — | — |
-| gf38 (C-QM) | P3 P19, P24 | P3 P65, P84–P86 | — | P3 P53 |
-| css37b (C-CSS) | P3 P26, P31, P35, P36, R1 | P3 P87 | — | P3 P88 |
+| ln-b (C-LN-b) | TRANSMIS → M4 DATENCENTER (10:00Z, ordre du propriétaire), fenêtre archivée | | | |
+| gf38 (C-QM) | TRANSMIS → M5 C6b (10:00Z, ordre du propriétaire), fenêtre archivée | | | |
+| css37b (C-CSS) | TRANSMIS → M4 A11Y-TUTO (10:00Z, ordre du propriétaire), fenêtre archivée | | | |
 R5 = DÉJÀ EN PROD (réécrit au 38, marqueurs FAUTE-A2-partiels) : personne ne le réécrit. Déjà en prod/gel (aucun code) : P1 P12, P1 P16, P1 P13, P1 P46, P3 P30, P71, P73, P79, P88.
 Train 42 du plan 3 (P89–P108, P122, P123) : réparti plus tard par M3.
 Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors zone se demande au couloir porteur par le bus (copie M3), un fichier à jeton se demande à M4.
