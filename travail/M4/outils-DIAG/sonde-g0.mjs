@@ -1,0 +1,14 @@
+import { gruendePrueferVon } from "/root/wt-kontroll/scripts/v10/gardes/gate-sweep.mjs";
+import fs from "node:fs";
+const re = gruendePrueferVon();
+console.log("gruendePruefer :", re ? String(re).slice(0, 120) + " …" : "null");
+console.log("kuerzungFehler reconnu comme validateur de motif :", re ? re.test("x = kuerzungFehler({ a })") : false);
+const repo = fs.readFileSync("src/modules/lohn/urlaubKuerzungRepository.js", "utf8");
+console.log("le repository appelle kuerzungFehler( :", /\bkuerzungFehler\s*\(/.test(repo));
+console.log("le repository appelle kuerzungEintragen( :", /\bkuerzungEintragen\s*\(/.test(repo));
+const reg = JSON.parse(fs.readFileSync("src/diagnose/gate-sweep.json", "utf8"));
+const g0 = reg.tore.filter((t) => (t.kontrollen?.["MISSING REASON"]?.grund) === "G0");
+console.log("portes du registre en « ohne G0 » :", g0.length, "sur", reg.tore.length);
+const avecPur = g0.filter((t) => { try { return re && re.test(fs.readFileSync(t.datei, "utf8")); } catch { return false; } });
+console.log("… dont le FICHIER de la porte cite un validateur de motif :", avecPur.length);
+for (const t of avecPur.slice(0, 12)) console.log("   ", t.porte, "·", t.datei + ":" + t.zeile);
