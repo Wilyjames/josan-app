@@ -1,0 +1,12 @@
+390 light df-1-vorher schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+390 light df-2-krank schritte gel AUS true prod true | kpi gel AUS 5/4/0/1 prod 5/4/0/1 EIN 5/4/0/1 | texte gel=prod true AUS=EIN true | mass true
+390 light df-3-zurueck schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+390 dark df-1-vorher schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+390 dark df-2-krank schritte gel AUS true prod true | kpi gel AUS 5/4/0/1 prod 5/4/0/1 EIN 5/4/0/1 | texte gel=prod true AUS=EIN true | mass true
+390 dark df-3-zurueck schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+1440 light df-1-vorher schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+1440 light df-2-krank schritte gel AUS true prod true | kpi gel AUS  prod  EIN  | texte gel=prod true AUS=EIN true | mass true
+1440 light df-3-zurueck schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+1440 dark df-1-vorher schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
+1440 dark df-2-krank schritte gel AUS true prod true | kpi gel AUS  prod  EIN  | texte gel=prod true AUS=EIN true | mass true
+1440 dark df-3-zurueck schritte gel AUS true prod true | kpi gel AUS 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0 | texte gel=prod true AUS=EIN true | mass true
