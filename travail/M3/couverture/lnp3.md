@@ -14,7 +14,7 @@ Méthode :
 | 4 | P1 P50 E4 tableau paie prod / documents | GESTE / rapport (42 rapport, 43 gestes) : pas de code attendu. Script de lecture non trouvé. Porteur : m3/t41-plan-a-1114 |
 | 5 | P1 P51 « P0 » des 2 Main KORIDOR KW47 | GESTE dans l'app (lohn:ohne_pause_schicht déjà AN) : rien dans le code. Porteur : m3/t41-plan-a-1114 |
 | 6 | P1 P52 R5-15 revue des pointages | GESTE (Lohn-Manager) : rien dans le code. Porteur : m3/t41-plan-b-1114 |
-| 7 | P1 P53 Wortlaut règle n°560 | ABSENT : aucune entrée n°560 dans docs/ANFORDERUNGEN-WORTLAUT.md. Porteur : — (aucun) |
+| 7 | P1 P53 Wortlaut règle n°560 | PRÉSENT @docs/ANFORDERUNGEN-WORTLAUT.md:9651 (cand42-v2 @30d8f7acd0 et cand41-v2), bf82ccef5a du 13.11 — CORRIGÉ 18:38Z (signalé par plan-a), l'ancien « ABSENT » était faux |
 | 12 | P1 P58 fn-retours antrag:neu | PRÉSENT @src/modules/abwesenheit/repository.js:260, sous abwesenheit:zurueck_ehrlich (@src/modules/abwesenheit/luSchalter.js:18) (cand42-v2 @62841b3bc4) |
 | 15 | P1 P61 C2Vorschuss jamais testée | À CONTRÔLER, essai réel (pas de code attendu). La feuille est câblée : @src/modules/ma-einreichen/MaC2Antrag.jsx:21 (SICHT.vorschuss) et @ma-c2-verdrahtung.js:33 (pièce jointe). Porteur : LU |
 | 16 | P2 A9 masque du permis côté client | PARTIEL : refus avant écriture sans le droit @src/modules/fuhrpark/components/FuhrparkBereich.jsx:951 (darfFs, FS_PFLEGE_REFUS) ; fuehrerscheinRecht.js de la source absent. Lecture de la base non masquée : à juger. Porteur : — |
@@ -70,7 +70,7 @@ Tous les shas ci-dessous sont des têtes de branche relevées à 17:30Z. Aucune 
 |---|---|---|
 | 1 | P1 P47 | ABSENT du candidat, LIVRÉ @m4/t42-droits-1114@0804b25aff (fc7e71c1b4 : clé de l'écran = lohn:teamleiter_lesen) ; migration a11_teamleiter_lohn_lesen = 20261113433690 @m4/t42-socle-1114@063ff0d2e8 |
 | 2 | P1 P48 (GF droit Urlaub) | ABSENT du candidat, LIVRÉ côté serveur : 20261113433790_gf05_urlaubkuerzung_recht_gf @m4/t42-socle-1114@063ff0d2e8 (même droit que GF-05) ; preuve @m5/t42-gf05-preuve-1114@c950878d9b |
-| 7 | P1 P53 (Wortlaut n°560) | JAMAIS FAIT (aucun commit) |
+| 7 | P1 P53 (Wortlaut n°560) | DÉJÀ FAIT : bf82ccef5a (13.11, Wortlaut n°560), présent dans les deux candidats @ANFORDERUNGEN-WORTLAUT.md:9651 — CORRIGÉ 18:38Z |
 | 16 | P2 A9 | PARTIEL dans le candidat ; LIVRÉ en entier @m5/t42-a9-1114@c7c8fe7fa4 |
 | 17 | P2 A11 | ABSENT du candidat, LIVRÉ : 20261113433690 @m4/t42-socle-1114@063ff0d2e8 + écran @m4/t42-droits-1114@0804b25aff |
 | 18 | P2 A12 | ABSENT du candidat, LIVRÉ @m4/t42-droits-1114@0804b25aff (3112d6eae3 : banc + fiche rollen:qm_ohne_gesundheit, ligne roles.js dans lignes/T42) |
