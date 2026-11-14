@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 21 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 22 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -202,6 +202,21 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M2.chef-37/20261113T071914Z | 030100 OUI (a) ; inscrire tous les lots rendus dans WAGONS | 030100 : exception du propriétaire (laissée) ; fichier présent au dépôt @86cba9abef (0.e) |
 | inbox/M2.chef-37/20261113T080252Z | W2 MonatView : au 38 ou après t28 ? | répondu par M3 (INFO 20261113T080500Z « W2 au 38 ») ; pas recompté |
 | les autres (SIGNAL-UEBERGABE, RELÈVE, TRANSFERT, parts de suite, points d'étape, hotfix déjà en prod 89ccf69722 / 3df81ebcd3 / da87c48200, mesures CSS du chef-preuves) | routine ou déjà traité en 0.d | rien à monter |
+
+### 0.n V2 — travail/M2.* (21 dossiers) : patchs, plans et travaux arrêtés
+
+| source | ce qui était demandé / promis (simple) | état |
+|---|---|---|
+| travail/M2.a2-droits/a2-droits-03-rechteKatalog.patch | FAUTE-A2-droits-03 (droit mort) | DÉJÀ EN PROD : src/lib/rechteKatalog.js:91-93 et :282-283 @86cba9abef (sous interrupteur) |
+| travail/M2.a2-droits/ETAT-D6-HALTE.md, D6-CONCEPT-ECRAN.md | D6 rattachement : reste jeton rechteKatalog l.115/l.174, 4 bis, rendu nav, relecture A.mig, montage | PAS EN PROD : m2/a2-droits-d6app-1114@ede743d3c6 ; 5 étapes « jamais faites » (halte) |
+| travail/M2.a2-droits/RENDU-D4-39.md | D4 : Rückzahlung seulement si genehmigt (432930, clé AUS) | AU 39 : ec626b1503 dans l'historique de @536a7f2678 ; PAS EN PROD (432930 absente de @86cba9abef) |
+| travail/M2.a2-droits/RENDU-A8.md | A8 : 403 en console sous EIN | défaut du BANC seulement, aucun fichier de l'app : rien à monter |
+| travail/M2.s-droits37/RENDU-D3-HALTE-d1daac97e4.md | D3 koord (migration 432920 v2, jamais posée ; 1 ligne rechteKatalog) | PAS EN PROD ni au 39 : m2/s-koord-d3-39-1113@d1daac97e4 ; restent : merge de e62014b12c, suite hors nav 6543, nav 326 |
+| travail/M2.chef-serveur-2/chunk-plan/PLAN-39.md | chunk-plan : libérer 13 places sous la borne MAX_ASSETS 140 (sw.js) ; sans lui, hotfix perf 2 (+2) et D15 fzteam (+1) sont BLOQUÉS | PAS EN PROD ni au 39 : m2/chef-serveur-2-chunkplan-39-1114@26563862fb ; OUI de M4 sur l'épingle r35 ① non trouvé |
+| travail/M2.chef-serveur-2/perf-index/diff-src-lib.patch | perf : clés du tutoriel dans tutorial/schluessel.js | DÉJÀ EN PROD : src/lib/tutorial/schluessel.js @86cba9abef |
+| travail/M2.s-lohn04/PASSATION.md | C6 « bestätigt ein Richter » : 4 bis (1049 bancs) interrompu, à rejouer | code DÉJÀ EN PROD (clé `bestaetigt_ein_richter` dans 5 fichiers src @86cba9abef) ; preuve 4 bis jamais rejouée |
+| travail/M2.s-ki37/PASSATION.md | s-ki37 : code fini, manque la preuve finale | AU 39 : m2/s-ki37-1113@3af1091e43 ; PAS EN PROD |
+| travail/M2.nav37, nav37b, s-*37, a2-*, t34-a | listes de bancs, journaux, rendus navigateur | INTERMÉDIAIRE : aucun code de l'app |
 
 ### 0.c Premières lignes vérifiées
 
