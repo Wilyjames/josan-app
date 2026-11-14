@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -134,7 +134,7 @@ export function statusWirkung(st){const k=statusSchluessel(st);
 //  ohne Zuschläge »). C'est la case qui ouvre, jamais le code qui suppose.
 // ============================================================
 export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false; export const AUSFALL_OHNE_ZUSCHLAEGE_AB="2026-10-01";   // D1, 26.10.2026 — décision de Proprietaire : « jamais de Zuschläge » sur un Ausfall bezahlt. Dernier mois payé : septembre 2026 ; la case ne vaut plus que pour les Schichten AVANT ce jour.
-export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<lohnEinstellungWert("stichtag.ausfallOhneZuschlaegeAb","9999-12",AUSFALL_OHNE_ZUSCHLAEGE_AB);}   /* P1 P49 · A6 : le Stichtag réglé (dernière version) ; AUS = la constante */
 /** LA question, posée une seule fois : cette Wirkung donne-t-elle droit aux
  *  majorations À CE JOUR-LÀ ? `zuschl` vrai = Schicht normale. `lohn` vrai sans
  *  `zuschl` = Ausfall bezahlt — la case ne tranche que AVANT le Stichtag D1 ; un jour absent
@@ -442,7 +442,7 @@ export function vmaRegelAm(sd,datum=null){
   // PARTIR de sa date (les mois d'avant gardent le régime LN), et une version (Satz/Schwelle) ne change pas le régime.
   const lnGilt=lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum);
   if(lnGilt&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb&&(!REVUE_LIB||inKraft))){
-    return {modus:"auszahlung",satz:LN_VMA.satz,schwelle:LN_VMA.schwelle,abStunden:LN_VMA.schwelle,
+    return {modus:"auszahlung",satz:lohnEinstellungWert("vma.ln.satz",datum,LN_VMA.satz),schwelle:lohnEinstellungWert("vma.ln.schwelle",datum,LN_VMA.schwelle),abStunden:lohnEinstellungWert("vma.ln.schwelle",datum,LN_VMA.schwelle),   /* P1 P49 · A15 : LN-VMA « gültig ab » au jour ; sans date ou AUS = LN_VMA */
       gueltigAb:lnAb,modusGewuenscht:"auszahlung",inKraft:true,versionAb:lnAb,lnAbgleich:true,
       lohnart:(+((sd&&sd.vma&&sd.vma.lohnart)??NaN)>0)?Math.trunc(+sd.vma.lohnart):VMA_LOHNART};}
   if(ver){const vs=+ver.satz,vw=+ver.schwelle;

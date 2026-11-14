@@ -25,7 +25,7 @@
 //  und nachweis.js lesen diese Datei, lohn.js liest vertrag.js).
 // ============================================================
 import { clean } from "./format.js";
-import { isoDay, revDate } from "./dates.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 · Entscheide des Inhabers, hinter Schaltern (AUS)
+import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { isoDay, revDate } from "./dates.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 · Entscheide des Inhabers, hinter Schaltern (AUS)
 
 export const LN_ABGLEICH_AB = "2026-09-01";
 export const LN_ABGLEICH_FELDER = Object.freeze(["zuschlagBasisAb", "zuschlagRegelnAb", "pauseZuschlagAb",
@@ -69,7 +69,7 @@ export const LN_FELD_STANDARD = Object.freeze({ azkImKontoAb: "aus" });
 
 /** Der Stichtag einer Regel : eigenes Feld → (Prüfwelten) → Feld-Standard → `sd.lnAbgleichAb` → Standard (01.09.2026). « aus » = nie. */
 export function lnAbgleichAb(sd, feld) {
-  const eigen = lesbar(sd && feld ? sd[feld] : "");
+  const eigen = lesbar((feld && ({ zuschlagBasisAb: "stichtag.zuschlagBasisAb", pauseZuschlagAb: "stichtag.pauseZuschlagAb" })[feld] ? lohnEinstellungWert(({ zuschlagBasisAb: "stichtag.zuschlagBasisAb", pauseZuschlagAb: "stichtag.pauseZuschlagAb" })[feld], "9999-12", null) : null) || (sd && feld ? sd[feld] : ""));   // P1 P49 · A5/A11 : le Stichtag réglé (dernière version) passe avant sd ; AUS = null → la ligne d'avant
   if (eigen) return eigen;
   if (KONFORMITAET_STANDARD && LN_KONFORMITAET_FELDER.includes(feld)) return KONFORMITAET_STANDARD;
   if (feld && LN_FELD_STANDARD[feld]) return lesbar(LN_FELD_STANDARD[feld]);
