@@ -16443,7 +16443,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:1419"
+    "quelle": "src/modules/fuhrpark/repository.js:1436"
    },
    "lesen": [
     {
@@ -16466,7 +16466,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:1419"
+     "quelle": "src/modules/fuhrpark/repository.js:1436"
     }
    ],
    "deckt": [
