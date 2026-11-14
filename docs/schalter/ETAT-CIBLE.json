@@ -1388,6 +1388,42 @@
    "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:ohne_zuweisungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-ohne-zuweisungen.md",
+   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:zuweisungen_zu",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-zuweisungen-zu.md",
+   "migration": "20261113433090_d8_e6_zuweisungen_zu.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:buero_zeilen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-buero-zeilen.md",
+   "migration": "20261113433100_d8_buero_tag_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:arbzg_zeilen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-arbzg-zeilen.md",
+   "migration": "20261113433110_d8_arbzg_schicht_zeilen.sql"
   }
  ]
 }
