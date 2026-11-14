@@ -71,7 +71,7 @@ export function planEintraegeAb(weeks = [], mitarbeiter = [], ab = "") {
         if (niemandVorOrt((b.days && b.days[d] && b.days[d].status) || "")) continue;
         for (const p of b.pers || []) {
           const pd = p.perDay && p.perDay[d];
-          const name = pd && (pd.abgerechnet || pd.gemeldet);
+          const name = pd && pd.abgerechnet;   // hotfix 14.11 : abgerechnet als seul, jamais gemeldet
           if (!name) continue;
           (je[titel] = je[titel] || new Map()).set(name, { name, start: startVon(name) });
         }

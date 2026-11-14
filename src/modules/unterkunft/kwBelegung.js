@@ -48,7 +48,7 @@ export const KW_HAUS_STATUS = Object.freeze({
 const ortVon = (adresse) => clean(adresseZerlegen(adresse).ort);
 
 /** Qui est planifié, où et quels jours DANS la KW — la même lecture du plan
- *  que `planEintraege` (UnterkunftBereich) : nom abgerechnet sinon gemeldet,
+ *  que `planEintraege` (UnterkunftBereich) : nom abgerechnet SEUL (hotfix 14.11),
  *  jour annulé (`niemandVorOrt`) ignoré. */
 export function planImKw(weeks = [], kw) {
   const je = new Map();
@@ -61,7 +61,7 @@ export function planImKw(weeks = [], kw) {
       const tag = berlinTag(dayDate(w.monday, d));
       for (const p of b.pers || []) {
         const pd = p && p.perDay && p.perDay[d];
-        const name = clean(pd && (pd.abgerechnet || pd.gemeldet));
+        const name = clean(pd && pd.abgerechnet);   // hotfix 14.11 : abgerechnet als seul, jamais gemeldet
         if (!name || !tag) continue;
         const k = `${titel.toLowerCase()}\u0000${name.toLowerCase()}`;
         const e = je.get(k) || { baustelle: titel, name, tage: [], kastenAdr: clean(b.addr), zeiten: {} };

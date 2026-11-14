@@ -129,8 +129,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
   const planEintraege = useMemo(() => {
     const je = {};
-    // n°319 — balayage de famille. Le nom vient du PLAN (`pd.abgerechnet ||
-    // pd.gemeldet`), donc d'une saisie humaine ; l'égalité stricte rendait
+    // n°319 — balayage de famille. Le nom vient du PLAN (`pd.abgerechnet`
+    // seul, hotfix 14.11), donc d'une saisie humaine ; l'égalité stricte rendait
     // `start = ""` pour un homme parfaitement connu dont le nom porte un
     // espace en trop, et `maBedarfStufe` répond alors « pruefen » faute
     // d'adresse. Même question, même autorité que partout ailleurs.
@@ -151,7 +151,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           if (niemandVorOrt((b.days && b.days[d] && b.days[d].status) || "")) continue;
           for (const p of b.pers || []) {
             const pd = p.perDay && p.perDay[d];
-            const name = pd && (pd.abgerechnet || pd.gemeldet);
+            const name = pd && pd.abgerechnet;   // hotfix 14.11 (propriétaire) : abgerechnet als seul, jamais gemeldet
             if (!name) continue;
             (je[titel] = je[titel] || new Map()).set(name, { name, start: startVon(name) });
           }
