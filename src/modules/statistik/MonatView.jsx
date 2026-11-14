@@ -11,14 +11,14 @@ import { tt } from "../../i18n.js";
 import { dayDate, isoDay, monthKey, monthLabel } from "../../lib/dates.js";
 import { clean, fmtH, namensSchluessel } from "../../lib/format.js";
 import { isSakraFn } from "../../lib/lohn.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon } from "../../lib/roles.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "./istStunden.js"; import { monatIstAn } from "./monatSchalter.js";   // F2 (train 41, BA-07 F9) : la colonne « Ist h », AUS par défaut
 import { allEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { C } from "../../styles.js";
 import MonatsAbschluss from "../abschluss/components/MonatsAbschluss.jsx";
 import { Empty, I, Kpi, Sec } from "../../legacy/App.jsx";
 const {useEffect,useMemo,useState}=React;
 
-export function MonatView({data,drole,toast,goto,
+export function MonatView({data,drole,toast,goto,ist=null,befund=null,   /* BA-07 F9 : l’Ist à côté du plan (heures seules, aucun montant) */
   // n°5 (27.10.2026) : ni `ist` ni `befund` — aucun montant ne se calcule ici.
   }){
   const sd=data.stammdaten;
@@ -70,7 +70,7 @@ export function MonatView({data,drole,toast,goto,
       if(e.gm){const k=e.gm+"|"+isoDay(e.date);(dk[k]=dk[k]||0),dk[k]++;}});
     const doppel=Object.values(dk).filter(n=>n>1).length;
     return{perMA,perFn,perB,status,net,kritisch,autoN,doppel,count:list.length,
-      maN:Object.keys(perMA).length};},[list,sd]);
+      maN:Object.keys(perMA).length};},[list,sd]); const istAn=monatIstAn(); const istH=useMemo(()=>(istAn?istStundenJeMitarbeiter(list,istVonQuelle(befund,ist)):{perMA:{}}),[istAn,list,ist,befund]);   /* F2 (BA-07 F9) : heures seules, aucun montant */
   const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
   return(<div className="co-monat">
@@ -119,11 +119,11 @@ export function MonatView({data,drole,toast,goto,
     <div className="cock-cols">
       <Sec n="MA" t={`Mitarbeiter (${agg.maN}) — Stunden`}>
         <div className="table-scroll"><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{istAn&&<th className="r">{tt("Ist h")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
+              <td className="r pet">{fmtH(v.net)}</td>{istAn&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst?<small className="muted"> · {istH.perMA[n].ohneIst}× {tt("Plan")}</small>:null}</td>}</tr>))}</tbody></table></div>
+        <div className="hint" style={{marginTop:8}}>{tt(istAn?"Netto h: Stunden aus dem Plan. Ist h: bestätigte Ist-Zeit, sonst Plan (n× Plan). Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).":"Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
