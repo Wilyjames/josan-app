@@ -336,3 +336,15 @@ lauf4/leser-anker-poser ⑬ : DÉJÀ rouge sur le gel nu fe28c08b14. Pas à moi.
 PASSE LARGE : la suite ENTIÈRE ne tient pas sur cette machine — tuée à 60 min, qui est le maximum
 autorisé, donc pas de relance possible. Machine partagée (charge 6 avec une seule de mes passes).
 Je passe en balayage CIBLÉ et je le dis tel quel dans le RENDU.
+
+## 18:18Z · balayage ciblé de t41, première lecture
+Chemins : src/modules/material, src/__tests__/lauf4, src/__tests__/css-glocke-1112,
+src/__tests__/u-app2-1111/miete-stammdaten-prop, src/__tests__/preuves-1111,
+src/__tests__/hotfix-material-1111.
+12 cas rouges au total. Les totaux m'ont échappé : j'avais tuyauté la sortie dans `tail -50`,
+qui coupe la ligne « Test Files ». Je relance avec une capture complète — la leçon est de
+rediriger vers un fichier et de lire ensuite, jamais de tuyauter un `tail` sur une passe.
+Deux familles identifiées dans ce qui restait lisible, toutes DEUX hors de mon couloir :
+  · src/__tests__/lauf4/sceaux-morts-aucun-de-plus (déjà connu, déjà rouge sur la base nue) ;
+  · src/__tests__/preuves-1111/p068-azk-ungueltig — AZK-Korrektur, « 7:30 » devrait griser le
+    bouton ; inconnu de moi. Mesuré sur le GEL NU avant toute annonce (tâche b8l57unbr).
