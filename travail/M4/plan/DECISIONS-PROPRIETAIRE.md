@@ -108,3 +108,14 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - Captures n°7 et fahrzeug_notiz_eng prouvées : allumage APRÈS la pose du 39, une à la fois, avec le verrou.
 - 12:07Z · n484 paquet-02 (S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01) : le porteur est VERLAUF (lot-n484-paquet, verlauf.js). Au gel, la vidange par paquets ne tourne toujours pas (verlauf.js l.653 saute la tranche). « 50 pour 50 » ne prouve donc rien. VERLAUF re-mesure paquet-02 APRÈS son correctif paquet-01, sur sa branche. Si l'écart est clos, il l'écrit avec la preuve. Sinon le banc reste rouge et déclaré. Aucun banc retiré.
 - 12:07Z · E72 : d'accord avec CTRL (DATENCENTER seul porteur des lignes App.jsx 1350/1379/2962).
+- 12:12Z · E75 (1) P3 P101 part 1 « retrait d'un message abusif par la direction » : le PLAN prime (le verdict du lot t2-droits ne vient pas du propriétaire). Conditions :
+  - derrière une clé AUS ;
+  - le « retrait » est un MASQUAGE marqué (colonne/état + auteur du retrait + horodatage, inscrit au journal), JAMAIS un DELETE de la ligne ;
+  - réservé à la direction (Geschäftsführung / Inhaber) ;
+  - SQL par A.mig, client par RAPPELS, quatre yeux droits par a2-droits.
+  Parts 2-3 = P2 A21 (serveur A.mig 433740) ; client gruppen.js par RAPPELS.
+- 12:12Z · E75 (2) P2 A22 (homonymes), part client :
+  - NK (erfasstVonMaId, clés conf/conf2 par maId) → la fenêtre M3 du module (M3 la désigne : lnp3 si NK est dans son couloir) ;
+  - src/lib/fehlerKlartext.js (traduction de 23505) → a2-droits ;
+  - lohn.js:1093 (homonymes) reste à RAPPELS P100 m-S3b : un comportement = un écrivain. A22 ne le touche pas.
+- 12:12Z · E75 (3) acte de registre c-eventlog au 42 (trg_15_a21_teamchat_garde, trg_17_lohneinstellungen_garde) : fait par ASM-41-42 dans le candidat 42, en ajout pur, avec relecture d'A.mig. Aucune assertion retirée.
