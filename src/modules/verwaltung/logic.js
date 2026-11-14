@@ -19,7 +19,7 @@ import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } 
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
 // pur (aucun magasin, aucun réseau).
-import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
+import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js"; import { verwaltungLesefehlerVerdeckt, maPlanbarBeiLesefehler } from "./leseFehlerUrteil.js";   // VW-17   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
 import { einTagEineKategorie, arbeitsTageVon } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-function maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar: maPlanbarRoh, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+function maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (verwaltungLesefehlerVerdeckt() && !(opt && opt.lokal)) return maPlanbarBeiLesefehler();   /* VW-17 (TRAIN-42 l.112) : la lecture de state:verwaltung est TOMBÉE — le dossier est « Prüfung nicht möglich », pas vide (leseFehlerUrteil.js, interrupteur AUS) ; SUR CETTE LIGNE : le fichier est cité par numéro de ligne */ if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar: maPlanbarRoh, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé

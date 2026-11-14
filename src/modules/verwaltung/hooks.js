@@ -9,7 +9,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { verwaltungRepository } from "./repository.js";
+import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden } from "./leseFehlerUrteil.js";   // VW-17
 
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
@@ -24,7 +24,7 @@ export function useVerwaltung() {
     queryKey: ["verwaltung", "uebersicht"],
     queryFn: () => verwaltungRepository.uebersicht(),
   });
-  const daten = q.data || LEER;
+  const daten = q.data || LEER; lesefehlerMelden(q.isError);   // VW-17 : la lecture TOMBÉE ne se confond plus avec « aucune pièce » — `maPlanbar` la lit (leseFehlerUrteil.js, interrupteur AUS)
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
@@ -35,7 +35,7 @@ export function useVerwaltung() {
       finally { refresh(); }
     };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null,   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
       dokumentTypen: daten.dokumentTypen,
       maDokumente: daten.maDokumente,
       schulungen: daten.schulungen,
