@@ -1137,6 +1137,13 @@
       "koerper:kraftstoff_schicht_neu_garde()",
       "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
       "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
+    ],
+    "20261113433070": [
+      "funktion:d8_ohne_zuweisungen()",
+      "koerper:d8_ohne_zuweisungen()",
+      "koerper:presence_genehmigt_pruefen()",
+      "koerper:schicht_storno_benachrichtigen()",
+      "koerper:schicht_version_sync()"
     ]
   },
   "jamais": {
