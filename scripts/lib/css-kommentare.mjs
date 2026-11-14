@@ -141,7 +141,15 @@ export function cssKommentarePlugin() {
       if (!cssKommentareFilter(id)) return null;
       const k = cssKommentareEntfernen(code);
       const l = cssLeerraumFilter(id) ? cssLeerraumKuerzen(k.code) : { code: k.code, entfernt: 0 };
-      return k.entfernt + l.entfernt ? { code: l.code, map: null } : null;
+      // 14.11.2026 · r355 ⑦(b) — « RIEN À FAIRE » SE MESURE SUR LES OCTETS, PAS SUR UN COMPTE.
+      //  Le garde-fou lisait `k.entfernt + l.entfernt`, un nombre de caractères RETIRÉS.
+      //  L'étape des blancs peut changer un octet SANS en retirer aucun : mesuré sur
+      //  src/styles/team-kollision.js, le gabarit commence par « ` \n .teamapp » et le
+      //  raccourcissement rend un ESPACE à la place du retour à la ligne — même
+      //  longueur, donc `entfernt` à 0, donc transform rendait null et le build servait
+      //  le retour à la ligne. Un fichier sur lequel le plugin n'a rien à dire se
+      //  reconnaît à ce que sa sortie EST son entrée ; c'est ce qu'on compare.
+      return l.code === code ? null : { code: l.code, map: null };
     },
   };
 }
