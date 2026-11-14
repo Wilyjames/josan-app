@@ -1,0 +1,8 @@
+# GF-10 (41) · une ligne pour src/modules/statistik/lohnkosten.js — fichier PRÊTÉ à M3.lohnein (P33) : à poser par lui (ou après son rendu), pas par moi.
+# base cad00277cf · REMPLACER, jamais insérer · source d59681812b. Sans effet sous AUS : seul rentabilitaetExportSicht (EIN) lit lohnFehlt par ligne.
+
+src/modules/statistik/lohnkosten.js | 296
+--- ANCIENNE (exacte)
+    if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
++++ NOUVELLE
+    if (!Number.isFinite(lohnCt)) { fehlend++; return { ...z, lohnFehlt: true }; }   // GF-10 (G15) : ce chantier-là n'a pas de Lohn déposé — les exports le disent (sous statistik.lohn_unbekannt_export)
