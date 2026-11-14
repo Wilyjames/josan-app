@@ -10,6 +10,10 @@ Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à
 
 Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = reprise, mig = OUI A.mig, 4b = 4 bis (lecteurs complets), nav = banc navigateur + contrôle visuel, jeton = App.jsx / styles.js / roles.js / src/lib, accord = phrase du propriétaire.
 
+## STOP 05:12Z, puis RELANCE de l'axe 2 seul (05:14Z)
+- Axe 1 (lecture des branches) : ARRÊTÉ.
+- Axe 2 (les ordres de A, M1 et M5) : 14 fenêtres, rendus à 08:30Z, consolidation à 09:00Z. Fichier : travail/M5/AUDIT-ORDRES-A-M1-M5.md.
+
 ## HALTE DU PROPRIÉTAIRE (04:47Z) — AUDIT SEUL (04:59Z)
 - Aucun allumage, aucune pose, aucun gel, aucun déploiement n°10, aucun lot neuf. Les programmes d'allumage et de tri sont annulés.
 - Audit en deux axes, LECTURE SEULE :
