@@ -136,3 +136,19 @@ DÉCIDÉ (M4) :
 - ASM-41-42 : R3 @0d820ea24d, P64 c6a @c7b497c163, P64 c6b @ea2210790e, FZ-02 @2fe11adfe9, ST-10 @a22d01739b, GF-07 @34d4d0e716, KS-10 @f2aafb515d, PN-11 @a7196aa92e ; E69 : prendre P22 @c5fb66783c et P39 @8129ad4fc1 (PAS les têtes d'avant correction) ; P43 v3 lu t41 @d48538813a / t42 @83b397d840 ; P49 et P58.
 - A.mig : 3 numéros du 41 pour FZ-03, GF-11 et UK-09 (sources m5/t41-sql-1114).
 PROCHAINE ÉTAPE : gel figé dès que rollen, kontrollen, liens et e1 sont fusionnés et verts.
+
+## 12:54Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = @cb0202b0ba (rollen fusionné, contrôlé conforme par CTRL). Restent : kontrollen (DIAG, après les FAKTEN ×3 relus par SOCLE), liens (RAPPELS, à refaire sur le gel ; @44ca5a7cb1 refusé), e1 ×2 (M5 : M2.s-maplan37, m5/t39-e1-1114), banc a1-stamm-konten-404 (nav37, m4/t39-a1banc-1114). w2 P04 : rouge déclaré, question au propriétaire. Prod err24 : 3 lignes (1 « permission denied app_config », sous surveillance).
+Reprise M3 → M5 confirmée par M5 à 12:48Z : 8 fenêtres (travail/M5/REPRISE-M3.md).
+DÉCIDÉ (M4, depuis 12:42Z) :
+- FZ-06 sous fuhrpark:bussgeld_abzug AUS ;
+- A11/P47 v2 sans semis ;
+- A14 « kein_recht » au bestand ;
+- P101 avec hat_recht('sonder.vollzugriff') ;
+- luecke-g21 seulement avec une preuve par mutation ;
+- B8 couvert par P25.
+À RÉPARTIR AUX FENÊTRES M4 :
+- A.mig : 4 numéros du 41 (FZ-03, GF-11, UK-09, ST-12 ; sources m5/t41-sql-1114 @b2545316d6) ; et la réponse à plan-b (reprise M5, M1.allumage) sur la forme de la clé conf/conf2 et le contenu de 433730 (A22 client).
+- ASM-40 : P18 D5 verwaltung @6e7170e233 ; banc PN-14 @bf6277502b (rouge voulu avant P3-P22).
+- ASM-41-42 : P57 C9 @388b212188 · GF-04 @38f5802b12 · GF-07+GF-08 @26daeffd9f (remplace m5/t41-c1a-1114) · PN-01..05 @17e5fd7db2 · PN-09+PN-10 @9f5fb85a25 · c6a tête @7f8a535b91 · c6b @7a074629e0 (lignes FZ-08, FZ-09) · ST-11+ST-24 @bcb3f7d829 · MT-08 @43e97fe601 · SM-11 assistent @fcfc1f7cf0 · GF-06+ST-06 @ecfd105bc6. NE PAS prendre KS-10 @f2aafb515d. Retirés : GF-13, SM-04, P65 (déjà au gel).
+PROCHAINE ÉTAPE : gel figé dès que kontrollen, liens, e1 et a1banc sont fusionnés et verts.
