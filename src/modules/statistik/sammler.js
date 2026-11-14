@@ -29,11 +29,11 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
-import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
+import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js"; export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel"; export function leerstandEineRegelAn() { try { return leerSchalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; } }   // ST-14 : même clé que l'Übersicht (docs/schalter/leerstand-eine-regel.md)
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -645,7 +645,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         });
       return;
     }
-    // Sans Zuordnung ni Belegung : le regard historique — une position par mois,
+    const eineRegel = leerstandEineRegelAn();   // ST-14 · EIN : Leerstand, comme l'Übersicht ; AUS : sans Zuordnung ni Belegung, le regard historique — une position par mois,
     // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
     // 04.11.2026 · AUD-D17-009 — L'ÉCART EST DIT, LE MONTANT NE BOUGE PAS.
     // L'Übersicht chiffre cette maison 100 % Leerstand (`aufteilungJeBaustelle`,
@@ -656,11 +656,11 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
-      bezeichnung: `Unterkunft ${name} · ${monat}${zusatz}`,
-      betrag: r2(betrag),
+      bezeichnung: `${eineRegel ? "Leerstand" : "Unterkunft"} ${name} · ${monat}${zusatz}`,
+      betrag: r2(eineRegel ? teilung.leerstand.betrag : betrag),
       datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
-      baustelle: clean(u.baustelle) || null,
-      leerstandLautUebersicht: teilung.leerstand.anteil === 1,
+      baustelle: eineRegel ? null : (clean(u.baustelle) || null), ...(eineRegel ? { leerstand: true, wirkung: "nicht_umlegen", heimatBaustelle: clean(u.baustelle) || null } : {}),   // id inchangée : une Kosten-Zuordnung déjà prise garde son effet
+      ...(eineRegel ? {} : { leerstandLautUebersicht: teilung.leerstand.anteil === 1 }),
       quelle: "unterkunft", quelleId: u.id,
       erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
     });
