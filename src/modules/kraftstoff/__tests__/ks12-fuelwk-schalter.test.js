@@ -1,5 +1,4 @@
-// KS-12 (C5, train 41) : repris de a/l-audit-mix-1111 d34c314986 (src/__tests__/a-l-audit-mix-1111/f-01-f-02-fuelwk-schalter.test.js), chemins ajustés.
-// ROUGE tant que les lignes de travail/M4/lignes/T41/KS-12.txt (geld.js + src/lib/fuelwkTreffpunkt.js) ne sont pas posées. Données inventées.
+// KS-12 (C5, train 41) : repris de a/l-audit-mix-1111 d34c314986 (src/__tests__/a-l-audit-mix-1111/f-01-f-02-fuelwk-schalter.test.js), chemins ajustés. Données inventées.
 // AUDIT-1111 FLOTTE · F-01 et F-02 — LES DEUX POSITIONS DE L'INTERRUPTEUR.
 //
 // Le banc d'audit calcfuelweek-treffpunkt-und-verbrauch.rouge.test.js appelle
