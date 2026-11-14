@@ -1,0 +1,75 @@
+# P1 P49 (Lohn-Einstellungen → calcul) · train 42 · lignes pour le porteur LM (M3.app37), décision M3 fm6w (lnAbgleich.js = LM)
+# Remplacements purs (aucune insertion) ; n° lus sur le gel e0744362ca (app37 : lohn.js, lnAbgleich.js, logic.js, mindestGrund.js non touchés par t41/t42-lm).
+# Feuille : src/lib/lohnEinstellungenWirkung.js (m3/t42-le-b-1114 @9f0641fedc). AUS (read_from["lohn:einstellungen"] ≠ « ein ») : chaque appel rend la constante → rechnung du gel à l'octet.
+# "9999-12" = la DERNIÈRE version d'un Stichtag (un Stichtag est lui-même une date, il ne se « date » pas par mois).
+# lohn.js ① import en TÊTE de ligne (la ligne finit par un commentaire //)
+fichier : src/lib/lohn.js
+ligne : 1
+ancienne ligne EXACTE :
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+nouvelle ligne :
+import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+
+# lohn.js ② A6 Stichtag Ausfall ohne Zuschläge
+fichier : src/lib/lohn.js
+ligne : 137
+ancienne ligne EXACTE :
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
+nouvelle ligne :
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<lohnEinstellungWert("stichtag.ausfallOhneZuschlaegeAb","9999-12",AUSFALL_OHNE_ZUSCHLAEGE_AB);}   /* P1 P49 · A6 : le Stichtag réglé (dernière version) ; AUS = la constante */
+
+# lohn.js ③ A15 LN-VMA Satz/Schwelle
+fichier : src/lib/lohn.js
+ligne : 445
+ancienne ligne EXACTE :
+    return {modus:"auszahlung",satz:LN_VMA.satz,schwelle:LN_VMA.schwelle,abStunden:LN_VMA.schwelle,
+nouvelle ligne :
+    return {modus:"auszahlung",satz:lohnEinstellungWert("vma.ln.satz",datum,LN_VMA.satz),schwelle:lohnEinstellungWert("vma.ln.schwelle",datum,LN_VMA.schwelle),abStunden:lohnEinstellungWert("vma.ln.schwelle",datum,LN_VMA.schwelle),   /* P1 P49 · A15 : LN-VMA « gültig ab » au jour ; sans date ou AUS = LN_VMA */
+
+# lnAbgleich.js ① import en TÊTE de ligne
+fichier : src/lib/lnAbgleich.js
+ligne : 28
+ancienne ligne EXACTE :
+import { isoDay, revDate } from "./dates.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 · Entscheide des Inhabers, hinter Schaltern (AUS)
+nouvelle ligne :
+import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { isoDay, revDate } from "./dates.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 · Entscheide des Inhabers, hinter Schaltern (AUS)
+
+# lnAbgleich.js ② A5 zuschlagBasisAb, A11 pauseZuschlagAb (lnAbgleichAb)
+fichier : src/lib/lnAbgleich.js
+ligne : 72
+ancienne ligne EXACTE :
+  const eigen = lesbar(sd && feld ? sd[feld] : "");
+nouvelle ligne :
+  const eigen = lesbar((feld && ({ zuschlagBasisAb: "stichtag.zuschlagBasisAb", pauseZuschlagAb: "stichtag.pauseZuschlagAb" })[feld] ? lohnEinstellungWert(({ zuschlagBasisAb: "stichtag.zuschlagBasisAb", pauseZuschlagAb: "stichtag.pauseZuschlagAb" })[feld], "9999-12", null) : null) || (sd && feld ? sd[feld] : ""));   // P1 P49 · A5/A11 : le Stichtag réglé (dernière version) passe avant sd ; AUS = null → la ligne d'avant
+
+# logic.js ① import en tête + MINDEST_TAG_MINUTEN
+fichier : src/modules/lohn/logic.js
+ligne : 29
+ancienne ligne EXACTE :
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
+nouvelle ligne :
+import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
+
+# logic.js ② A14 plancher du jour
+fichier : src/modules/lohn/logic.js
+ligne : 1814
+ancienne ligne EXACTE :
+    const a = mindestAufstockung(jeTag[tag]);
+nouvelle ligne :
+    const a = mindestAufstockung(jeTag[tag], { mindestMin: lohnEinstellungWert("mindest.tagMinuten", tag, MINDEST_TAG_MINUTEN) });   // P1 P49 · A14 : le plancher réglé « gültig ab » au jour ; AUS = 480
+
+# mindestGrund.js ① import
+fichier : src/modules/lohn/mindestGrund.js
+ligne : 17
+ancienne ligne EXACTE :
+import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js";
+nouvelle ligne :
+import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js"; import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js";   // P1 P49 · A14
+
+# mindestGrund.js ② A14 même plancher pour la pflicht du Grund
+fichier : src/modules/lohn/mindestGrund.js
+ligne : 40
+ancienne ligne EXACTE :
+  const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN || m + Math.max(0, +andereMinuten || 0) >= MINDEST_TAG_MINUTEN) return false;
+nouvelle ligne :
+  const m = minutenVon(minuten); const boden = lohnEinstellungWert("mindest.tagMinuten", t, MINDEST_TAG_MINUTEN); if (m == null || m <= 0 || m >= boden || m + Math.max(0, +andereMinuten || 0) >= boden) return false;   // P1 P49 · A14 : le même plancher que l'Aufstockung ; AUS = 480
