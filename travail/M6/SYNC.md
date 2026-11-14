@@ -116,3 +116,8 @@
 - (b) kontrollen DIAG (m1v8) et (c) captures nav37 (o3b6) lancées en parallèle sur 6534be05d0 ; sessions prévenues.
 - Ensuite : verrou CTRL → DEMANDE de FEU staging 40 à M4.
 - plan-b archivée 21:10Z par M3. A24 bloqué (D16) chez CTRL. err24 prod : 0.
+
+## 21:21Z
+- kontrollen DIAG FAIT : gel 40 @5fc8653fd6, fehlendeFakten 0, 146/146. Docs engendrés : rien à régénérer (--check aktuell, WORTLAUT = horodatage seul).
+- ⚠ ARRÊT verrou staging 40 : hotfix Dispo (dbf7415f25, 5da007bdfd, 90179ae500, fd7fe7b181) ABSENT du gel (vérifié). Cherry-pick à blanc : conflit dispo.js. Question à M4 (32rc), CTRL vérifie les autres manquants (jwpo).
+- nav37 : captures sur 5fc8653fd6, rendu 22:00Z. VW-02 : dépôt M5 pas encore sur le bus.
