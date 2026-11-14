@@ -99,6 +99,6 @@ LECTURE SEULE : aucun commit de code, aucune fusion. Refs lues le 14.11 05:05Z :
 | ba-19 T38/R16 R2 (purge S2 et chaîne d'audit) | 234 l. SQL | — | oui (corps 432380) | sceau | à reposer |
 | rendu-38 (masque Stundenlohn d'un MA retiré) | 84 l. SQL | — | oui (corps 432360) | verlauf:austritt_satz_maske | à reposer |
 | ba-21 T05 Nachmeldung/Reklamation | ~240 l., dont 8 l. App.jsx remplacées | App.jsx | non | zeit:nachmeldung_reklamation (AUS) | à reposer, bancs mq2 à rejouer |
-| ba-22 D5 (7 fonctions : Plan senden par cellule, Urlaub-Freigaben, renommage wa_ohne, Bestätigung par maId, refus au Verlauf, Erinnerung) + ba-18-d5-mig (432940, 432950) | ~1450 l. + 380 l. SQL | App.jsx, src/lib | oui (2) | mae:client (fiche à écrire) | OUI n462 ⑧ et bancs navigateur attendus |
+| ba-22 D5 (7 fonctions : Plan senden par cellule, Urlaub-Freigaben, renommage wa_ohne, Bestätigung par maId, refus au Verlauf, Erinnerung) + ba-18-d5-mig (432940, 432950) | ~1120 l. client + 380 l. SQL | App.jsx, src/lib | oui (2) | mae:client (fiche à écrire) | OUI n462 ⑧ et bancs navigateur attendus |
 | ba-18-t03 v2 (signalement Unterkunft en cas) | ~370 l. + 148 l. SQL | src/lib | oui (corps 432590) | unterkunft:meldung_status | question au propriétaire ; retiré du 37 |
-| e7-qcm (K26, K27.6b, W1D.1, K1, K3 Meine Dokumente) | ~610 l. SQL + 57 l. client | aucun | 5 migrations, déjà > 432960 | 5 clés | ordre à fixer avec t03 (ProfilMaquette.jsx) |
+| e7-qcm (K26, K27.6b, W1D.1, K1, K3 Meine Dokumente) | ~650 l. SQL + 57 l. client | aucun | 5 migrations, déjà > 432960 | 5 clés | ordre à fixer avec t03 (ProfilMaquette.jsx) |
