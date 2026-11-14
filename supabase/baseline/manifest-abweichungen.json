@@ -1567,6 +1567,10 @@
       "spalte:kv_spiegel_fehler_alarm_stand.letzte_id",
       "spalte:kv_spiegel_fehler_alarm_stand.letzter_lauf",
       "tabelle:kv_spiegel_fehler_alarm_stand"
+    ],
+    "20261113433260": [
+      "funktion:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)",
+      "koerper:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
     ]
   },
   "jamais": {
