@@ -10,9 +10,9 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 - Codes trop courts (V-nn, K-0n, G-0n, R-0n) : une trace ne compte que si le commit nomme aussi le module du sujet.
 
 ## En tête
-- Mis à jour : 14.11 05:31Z (version 2).
+- Mis à jour : 14.11 05:32Z (version 3 : bancs rouges écartés comme preuve).
 - Sources lues : 709 / 709. Les 77 DEMANDE / VERDICT / URGENT / BLOQUE en entier (aucun JETON dans la liste). INFO / RENDU / ACK : tous par sujet ; une ligne pour chaque sujet qui porte un défaut (FAUTE, BLOQUANT, SANS WAGON, HORS DU HASH, rouge neuf…). Les autres sujets (accusés, états de travail, rendus sans défaut) ne portent pas d'ordre.
-- Lignes : 295. EN PROD : 225 (dont 15 « en partie »). PAS EN PROD : 70.
+- Lignes : 295. EN PROD : 222 (dont 14 « en partie »). PAS EN PROD : 73.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
@@ -153,7 +153,7 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 | …1j2u | 11.11 | audit (M1.c-divers2) | V-12 : adresses exactes de démo — les mêmes chaînes des deux côtés | EN PROD : V-12 : trace commit 898c1bb529 |
 | …1pll | 11.11 | audit (M2.p-ma-c) | FAUTE PR-ma-c-03 MAJEUR maDesign2/plan/planGesten.js standortSenden — 3 taps = 3 Notfall + 9 cloches | EN PROD : PR-ma-c-03 : trace commit 2c96b4e88f |
 | …cz65 | 11.11 | audit (M2.p-ma-c) | FAUTE PR-ma-c-04 MAJEUR maDesign2/plan/planGesten.js kannNicht/standortSenden — cloche envoyée pour un message refusé (409) | EN PROD : PR-ma-c-04 : trace commit 5b4334bd08 |
-| …2ej5 | 11.11 | audit (M2.fix-profils-off-ma) | pris par M2.fix-profils-off-ma : PR-ma-f-03 (retour ferme la feuille) et PR-ma-f-05 | EN PROD en partie : PR-ma-f-03 : aucune trace ; PR-ma-f-05 : src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md — le reste PAS EN PROD |
+| …2ej5 | 11.11 | audit (M2.fix-profils-off-ma) | pris par M2.fix-profils-off-ma : PR-ma-f-03 (retour ferme la feuille) et PR-ma-f-05 | PAS EN PROD : PR-ma-f-03 et PR-ma-f-05 sans trace de correctif (seule une note de mesure, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md, nomme PR-ma-f-05) |
 | …ltd6 | 11.11 | audit (M1.r15a) | FAUTE P024-01, 02, 04, 05, 06, 07, 08 material : virgule avalée (5,5 → 55), deux fenêtres qui s'écrasent, bilan de Schicht faux (transfert, storno), Échap | EN PROD : P024-01 : src/modules/material/__tests__/m1c-01-baustellen-ausgabe-wiederholung-und-komma.test.js |
 | …lsy0 | 11.11 | audit (M1.r25) | MATERIAL : P034-02 + migration 307100 s'écrivent sur a/corr-g3-divers-1111 (logic.js, repository.js, MaterialAktionSheet.jsx) | EN PROD : P034-02 : trace commit 5bf245eb88 |
 | …zey6 | 11.11 | audit (M1.r17b) | FAUTE P094-06 material (BaustellenQr.jsx:145, MaterialMaBereich.jsx:259) : « 2,5 » devient 25 sur l'écran du Mitarbeiter | EN PROD : P094-06 : trace commit ce6025ff39 |
@@ -283,7 +283,7 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 | …80d2 | 11.11 | audit (M1.ba-07) | FAUTE BA07-F6 Entscheidungsfeld clé brute dokumente | PAS EN PROD : BA07-F6 : aucune trace (code absent du journal et de l'arbre de la prod) |
 | …s2l6 | 11.11 | audit (M1.r17b) | Parcours 090 : P090-01 (globalSuche.js:209) déjà chez A (20261111T033923Z-M1-A-ajvn), non renvoyée ; rien d'autre de documenté | EN PROD : P090-01 : trace commit 876fe5a90c |
 | …pli9 | 13.11 | audit (M1.ba-17) | ba-17 : W2 rendu @5c62902551, 0 rouge neuf ; attend nav37c (144) avant 08:45Z | EN PROD : 5c62902551 ancêtre de la prod |
-| …oye7 | 11.11 | audit (M2.s-komm) | FAUTE S-KOMM-20 S-KOMM-22 chat/repository.js (fil tables : 300 plus anciens ; non-lus sans auteur) | EN PROD : S-KOMM-20 : trace commit ebe4360111 ; S-KOMM-22 : src/__tests__/m2-s-komm/rouge-client-chat-glocke.test.js |
+| …oye7 | 11.11 | audit (M2.s-komm) | FAUTE S-KOMM-20 S-KOMM-22 chat/repository.js (fil tables : 300 plus anciens ; non-lus sans auteur) | PAS EN PROD : seuls des bancs ROUGES nomment ce code (ebe4360111 « bancs rouges S-KOMM-20/21/22, à router », src/__tests__/m2-s-komm/rouge-client-chat-glocke.test.js) ; aucun correctif |
 | …72dj | 11.11 | audit (M1.r17b) | FAUTE V-01, V-02, V-04, V-09 chat : Alle Funktionen plante, Alle Mitarbeiter vide, en-tête serré, « Erledigt » trop tôt | PAS EN PROD : V-01 : aucune trace ; V-02 : aucune trace ; V-04 : aucune trace ; V-09 : aucune trace (code absent du journal et de l'arbre de la prod) |
 | …vtim | 11.11 | audit (M1.t-mateam) | FAUTE V-03 démo palette : le dépôt de démo du chat ne sert pas les messages des fils Team (seed faeden prêt dans maTeamB1) | EN PROD : V-03 : trace commit 7617bc20aa |
 | …f0fy | 11.11 | audit (M1.t-dispoteam) | FAUTE ancre komm-12-team-zitate.test.js:43 (rouge depuis 0a7da4798d) | EN PROD : 0a7da4798d ancêtre de la prod |
@@ -309,7 +309,7 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 | …h0k3 | 11.11 | audit (M2.chef-profils-b) | VERT au 31g : PR-ma-c-07 (suite tapée pendant l'envoi vidée) ; PR-ma-c-02/-06 encore rouges | EN PROD : PR-ma-c-07 : trace commit 8d26f4e3d2 ; PR-ma-c-02 : trace commit 4c7c3681c5 |
 | …gr6g | 11.11 | audit (A.u-app2) | FAUTE P087-F6 notifications : hinweisMitBaustelle + prop wochen (parts 1-2-3) ; App.jsx:5580 prête chez A.u-app2 | EN PROD : P087-F6 : trace commit 1df56b6f72 |
 | …b6ny | 11.11 | audit (M2.s-index) | FAUTE S-INDEX-05 notifications/repository.js:1269 : lecture de la cloche non bornée | PAS EN PROD : S-INDEX-05 : aucune trace (code absent du journal et de l'arbre de la prod) |
-| …gwuz | 11.11 | audit (M2.s-komm) | FAUTE S-KOMM-21 notifications/repository.js:1310 (_lesen lit la ligne d'une collègue) | EN PROD : S-KOMM-21 : src/__tests__/m2-s-komm/rouge-client-chat-glocke.test.js |
+| …gwuz | 11.11 | audit (M2.s-komm) | FAUTE S-KOMM-21 notifications/repository.js:1310 (_lesen lit la ligne d'une collègue) | PAS EN PROD : seuls des bancs ROUGES nomment ce code (ebe4360111 « bancs rouges S-KOMM-20/21/22, à router », src/__tests__/m2-s-komm/rouge-client-chat-glocke.test.js) ; aucun correctif |
 | …126j, …1yhh | 11.11 | audit (M1.r16a) | FAUTE P047-F4 notifications : info non lue estompée comme close | EN PROD : P047-F4 : trace commit e1faed3fbf |
 | …xa4x | 11.11 | audit (M1.r17b) | FAUTE V-24 notifications : dates ISO dans la cloche | PAS EN PROD : V-24 : aucune trace (code absent du journal et de l'arbre de la prod) |
 
