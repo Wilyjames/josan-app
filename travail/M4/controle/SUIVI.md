@@ -762,3 +762,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 13:50Z
 - PERF H9 @4c3647bf27 : suite de 9d0b04f072, rapport + script de mesure, 0 trailer. Chiffre maSteht : AUS 566 ms / EIN-coque 2043 ms / EIN-App 2189 ms (départ maKatalog) ; tap Heute 693 / 732 / 870 ms. Reco PERF : la coque. → M4.
 - Vérifié par commande : setRechteProfil( n'est appelé nulle part dans src hors tests, à la tête H7 → AKTUELL jamais posé. L'abandon de rechteProfil est fondé.
+
+## 13:51Z
+- a2-droits : H7 ACCEPTÉ (RELECTURE-H7.md, 161/161). Remarque : ajouter un cas avec la vraie matrice (chefin, master, verwaltung, qm → vrai ; mitarbeiter, lohn, teamleiter → faux).
+- M4 demande le contrôle de ba04-8 : déjà fait à 13:45Z (conforme). Le gel local de M4 @48b0970094 n'est pas poussé, je contrôle dès qu'il est poussé.
