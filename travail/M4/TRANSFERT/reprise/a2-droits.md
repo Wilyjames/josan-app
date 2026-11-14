@@ -24,6 +24,7 @@ Pour chaque item, la présence au candidat a été cherchée par marqueur de con
 | P2 A12 · 42 (jeton) | RETIRÉ : bus lignes/T42/A12.txt dit « RETIRÉ — NE PAS POSER » (m4/t42-droits-1114 @fc7e71c1b4) | — | — |
 | P2 A18 · 42 | RENDU : m4/t42-droits-1114 @2eb7146154 (ablage.js, a18SchalterAn("dokumente:korrektur_feld_recht")) | assemblage du 42 | — |
 | P2 A22 · 42 (motif 23505, part client) | RENDU : m4/t42-droits-1114 @0804b25aff (fehlerKlartext.js : VORAB G38 + hint akte_hat_konto) | assemblage du 42 | — |
+| P2 B14 · 42 (client ; part serveur par A.mig) | EN COURS, à blanc (17:25Z) : bus travail/M2.a2-droits/B14-client-a-blanc.patch (medizinSicht.dokumenteMaskiert + 2 lignes VerwaltungBereich, sous la clé AUS personal:medizin_dokument_maske, + fiche + banc 12 cas) | poser sur la tête 42 avec P48 et P94 ; attendre le texte du droit serveur d'A.mig | recouvrement avec VW-04 (41, C9), dont le 3e point est le même masque |
 | P3 P94 · 42 (part catalogue client) | EN COURS, à blanc : bus travail/M2.a2-droits/P94-katalog-a-blanc.patch (entrée ln.sakra_aendern, texte d'A.mig 433490, + SERVER_GEPRUEFT + NACH_W4 ; PAS SERVER_VORHANDEN) | sur la tête 42 qui contient 433490, avec P48 (accord CTRL 17:17Z) | BLOQUÉ sur le 41 : w4-rechte-einheit « Recht ohne Saat » (règle non assouplie) |
 
 ## Branches (git ls-remote origin, 17:19Z)
