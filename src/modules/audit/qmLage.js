@@ -52,7 +52,7 @@ export const QM_RAEUME = Object.freeze([
     wort: "Abweichungen und Maßnahmen",
     satz: "Abweichungen, Maßnahmen, Verantwortliche, Fristen, Nachweise und Annahmen.",
     aufgaben: [4, 5],
-    regeln: ["nk_wirksamkeit_offen", "nk_frist_ueberschritten"],
+    regeln: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten"],   // QCM E4
   },
   {
     code: "qualifikationen",
