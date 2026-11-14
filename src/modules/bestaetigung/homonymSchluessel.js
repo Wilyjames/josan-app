@@ -16,6 +16,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { wKey } from "./logic.js";
+import { gleicherName } from "../../lib/format.js";
 
 export const A22_SCHALTER = "ma:homonym_kein_namensrueckfall";
 
@@ -37,6 +38,45 @@ export function wKeysLesen(tag, name, maId) {
   const alt = wKey(tag, name); const id = maIdText(maId);
   const neu = homonymKeinNamensrueckfallAn() && id ? `${tag}_${id}` : null;
   return neu && neu !== alt ? [neu, alt] : [alt];
+}
+
+/** Le maId d'une liste `faellige` : le PREMIER qui en porte un, jamais le premier tout court —
+ *  une entrée sans maId ne doit pas voler la place (même règle que zuweisungStatusWocheId). */
+export function maIdAusFaellige(faellige) {
+  const mitId = (Array.isArray(faellige) ? faellige : []).find((f) => f && f.maId);
+  return (mitId && mitId.maId) || null;
+}
+
+/** La clé d'une entrée DÉJÀ écrite, ou null. Dans l'ordre : le maId, puis le nom, puis —
+ *  et c'est ce qui permet aux portes qui ne reçoivent PAS de maId (zuruecknehmen, rueck,
+ *  erinnern) de retrouver une entrée écrite sous une clé par maId — le balayage des clés de
+ *  CE jour dont l'entrée porte ce nom. Sous AUS, la clé par le nom existe toujours : aucun
+ *  balayage n'a lieu. */
+export function wKeySuchen(karte, tag, name, maId) {
+  if (!karte || typeof karte !== "object") return null;
+  const hat = (k) => Object.prototype.hasOwnProperty.call(karte, k);
+  for (const k of wKeysLesen(tag, name, maId)) if (hat(k)) return k;
+  if (!homonymKeinNamensrueckfallAn()) return null;
+  const praefix = `${tag}_`;
+  for (const k of Object.keys(karte)) {
+    if (!k.startsWith(praefix)) continue;
+    const e = karte[k];
+    if (e && typeof e === "object" && e.name && gleicherName(e.name, name)) return k;
+  }
+  return null;
+}
+
+/** La clé à employer pour l'entrée d'une semaine dans une carte existante.
+ *  Une entrée déjà écrite garde SA clé — on ne la dédouble jamais ; seule une entrée NEUVE
+ *  prend la clé par maId, et seulement sous AN et si le maId est connu. */
+export function wKeyFuerEintrag(karte, tag, name, maId) {
+  return wKeySuchen(karte, tag, name, maId) || wKeyNeu(tag, name, maId);
+}
+
+/** Le nom à inscrire DANS l'entrée quand sa clé ne le porte plus — c'est lui qui permet à
+ *  `wKeySuchen` de la retrouver sans maId. Sous AUS, ou sous une clé par le nom : rien. */
+export function nameFuerEintrag(schluessel, tag, name) {
+  return homonymKeinNamensrueckfallAn() && schluessel !== wKey(tag, name) ? { name } : {};
 }
 
 /** L'entrée d'une semaine dans une carte (conf ou conf2), maId d'abord. */

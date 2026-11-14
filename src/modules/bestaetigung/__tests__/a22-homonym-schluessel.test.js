@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 const B = await import("../../../data/backendFlag.js");
 const { wKey } = await import("../logic.js");
-const { wKeyNeu, wKeysLesen, eintragLesen, A22_SCHALTER } = await import("../homonymSchluessel.js");
+const { wKeyNeu, wKeysLesen, eintragLesen, wKeySuchen, wKeyFuerEintrag, maIdAusFaellige, nameFuerEintrag, A22_SCHALTER } = await import("../homonymSchluessel.js");
 
 const TAG = "12.10-18.10.26";
 const NOM = "Anna Schmidt";
@@ -65,5 +65,28 @@ describe("A22 · clé de semaine par maId", () => {
   it("carte absente ou vide : undefined, sans jeter", () => {
     expect(eintragLesen(null, TAG, NOM, A)).toBeUndefined();
     expect(eintragLesen({}, TAG, NOM, A)).toBeUndefined();
+  });
+  it("AN : une entrée DÉJÀ écrite garde sa clé — on ne la dédouble jamais", () => {
+    an();
+    const karte = { [wKey(TAG, NOM)]: { etat: "ancien" } };
+    expect(wKeyFuerEintrag(karte, TAG, NOM, A)).toBe(wKey(TAG, NOM));
+    expect(wKeyFuerEintrag({}, TAG, NOM, A)).toBe(`${TAG}_${A}`);
+  });
+  it("AN : une porte SANS maId retrouve l'entrée écrite sous la clé par maId, par le nom inscrit dedans", () => {
+    an();
+    const k = wKeyNeu(TAG, NOM, A);
+    const karte = { [k]: { ...nameFuerEintrag(k, TAG, NOM), etat: "a" } };
+    expect(karte[k].name).toBe(NOM);          // le nom est bien inscrit dans l'entrée
+    expect(wKeySuchen(karte, TAG, NOM, null)).toBe(k);   // zuruecknehmen, rueck, erinnern
+  });
+  it("AUS : aucun nom n'est inscrit, et rien n'est balayé", () => {
+    const k = wKeyNeu(TAG, NOM, A);
+    expect(nameFuerEintrag(k, TAG, NOM)).toEqual({});
+    expect(wKeySuchen({ "autre_jour_x": { name: NOM } }, TAG, NOM, null)).toBeNull();
+  });
+  it("le maId vient du PREMIER fällig qui en porte un, pas du premier tout court", () => {
+    expect(maIdAusFaellige([{ schichtKey: "b0:t0:p0" }, { maId: A }])).toBe(A);
+    expect(maIdAusFaellige([])).toBeNull();
+    expect(maIdAusFaellige(null)).toBeNull();
   });
 });

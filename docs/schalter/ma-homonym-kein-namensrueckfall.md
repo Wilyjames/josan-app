@@ -24,6 +24,22 @@ clé de nom, et le banc le vérifie.
   deux homonymes). Il contient le cas de la faute dans les deux sens : sous AN la réponse d'une
   homonyme n'est plus lue pour l'autre ; sous AUS, elle l'est encore.
 
+## Portée de la greffe (décision M5 du 14.11 13:41Z)
+Seule la **porte** est greffée : `src/modules/bestaetigung/repository.js`, point de passage unique
+des réponses du Mitarbeiter. Les 25 autres appelants de `wKey` (dont `App.jsx` et
+`einsatzsteuerung/planSenden.js`) **ne bougent pas**.
+
+- `antwort` et `wocheBestaetigen` acceptent un `maId` optionnel ; `wocheBestaetigen` le tire
+  aussi de `faellige` (le premier qui en porte un, jamais le premier tout court).
+- Une entrée **déjà écrite garde sa clé** : on ne la dédouble jamais. Seule une entrée NEUVE
+  prend la clé par maId, et seulement sous AN avec un maId connu.
+- Les portes qui ne reçoivent pas de maId (`zuruecknehmen`, les deux chemins `rueck`, la bascule
+  des conflits) retrouvent l'entrée par le **nom inscrit dans l'entrée** quand sa clé ne le porte
+  plus. Sous AUS, la clé par le nom existe toujours : aucun balayage n'a lieu.
+- Tant que les appelants ne passent pas de `maId`, l'écriture reste sur la clé par le nom, même
+  sous AN : l'allumage ne casse donc rien, mais il ne sépare les homonymes que là où le `maId`
+  est fourni. Les lignes à ajouter chez les appelants sont à porter par leurs propres fenêtres.
+
 ## Allumage
 Serveur d'abord (433730 et 433735 posées), puis `ma:homonym_kein_namensrueckfall = an`.
 Les deux parts portent la même clé : allumer le serveur sans le client, ou l'inverse, laisse
