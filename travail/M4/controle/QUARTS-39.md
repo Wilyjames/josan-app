@@ -4,8 +4,8 @@
 |---|---|---|---|---|---|
 | 1/4 | PERF | en cours | | | |
 | 2/4 | DIAG | en cours | | | |
-| 3A | DATENCENTER | en cours | | | |
-| 3B | VERLAUF | en cours (≤ 11:20Z) | | | |
+| 3A | DATENCENTER | partiel 2/9 paquets (fin ≈ 11:35Z) | 1000 | 2 / 5 | 3 tests (1 fichier) |
+| 3B | VERLAUF | partiel 1/4 paquets (fin ≈ 11:35Z) | 1129 | 2 / 3 | 3 tests (2 fichiers) |
 | 4/4 | RAPPELS | RENDU 2026-11-14T10:39Z | 2025 | 8 / 14 | 7 fichiers |
 
 ## Quart 4/4 (RAPPELS) — rouges
@@ -21,3 +21,15 @@
 | 10 | t36/e1-stammdaten-gleicher-text (sha) | non | OUI |
 | 11–14 | t36/e2-stammdaten-gleiches-dom (+2090 octets ; seul : 8 rouges dans le fichier) | non | OUI |
 Rejeu isolé sur le gel : les 8 fichiers restent rouges (déterministes). Logs chez RAPPELS.
+
+## Quart 3A (DATENCENTER) — partiel 2026-11-14T10:44Z
+| fichier > test | rouge en prod ? | à corriger ? |
+|---|---|---|
+| allumage-37-rendu/notiz-rendu-browser > notiz-ma-anfrage, notiz-fuhrpark (erreur console sous EIN) | OUI | non (dette ; = défaut 403 de fahrzeug_notiz_eng, item 40 C6a) |
+| anciens-39/a1-stamm-konten-404 ①②③ (window.__start is not a function) | fichier absent en prod (banc neuf du 39, 5de75eb6a8) | OUI — correctif A1 absent du gel ou banc qui attend un montage absent |
+
+## Quart 3B (VERLAUF) — partiel 2026-11-14T10:44Z
+| fichier > test | rouge en prod ? | à corriger ? / porteur |
+|---|---|---|
+| w2-datenschicht P04 (2) : carte echtzeit-karte engendrée ≠ dépôt ; clé state:gfleitlinien nommée sans lecteur | non | OUI — porteur gfleitlinien (GF-02, gf38 L5) ; echtzeitKarte.js régénérée |
+| w2/m02-manifest-rekonstruktion-pglite (1) : 6 écarts hors manifest-abweichungen.json (d8_ohne_zuweisungen ×2, presence_genehmigt_pruefen, push_nicht_stoeren_lage, schicht_storno_benachrichtigen, schicht_version_sync) | non | OUI — A.mig (registre manifeste ; lié à 433070/433080 remis au dépôt) |
