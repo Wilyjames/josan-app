@@ -45,3 +45,16 @@ Ordre : d'abord les défauts hoch de rech (§1), puis toutes les lignes À VÉRI
 | ORDRES-rech.md:429 · 21-F1 | archiver la dernière version fait revivre l'ancienne | **EN PROD** — geltendeFassung écarte les versions archivées et refusées : src/lib/dokument/objekt.js:1210 @86cba9abef. |
 | ORDRES-rech.md:430 · 21-F2 | « Als gesendet markieren » proposé sur un document refusé | **EN PROD** — bouton seulement si le modèle permet le passage : src/modules/dateien/components/DokumentAnsicht.jsx:1151 (« Audit K4 G18 ») @86cba9abef. |
 | ORDRES-rech.md:443 · 26-F2 | le déclencheur crée des tâches que l'app ne lit jamais | **EN PROD** — supabase/migrations/20261109070100_audit_g28_planbar_ohne_tote_todos.sql:8 @86cba9abef. |
+
+## 3. ORDRES-rech.md — autres lignes NON VÉRIFIÉ (mittel), paie d'abord
+
+| id (ligne d'origine) | défaut / ce qui était demandé | verdict |
+|---|---|---|
+| ORDRES-rech.md:377 · 16-M2 | « DATEV (Büro) » actif même mois Büro ouvert, et sans garde de droit | **EN PROD** (droit) — garde de droit posée sur le bouton : src/modules/lohn/components/BueroTab.jsx:127 @86cba9abef. La garde « mois ouvert » n'est pas retrouvée dans le bouton (BueroTab.jsx:549) : à reprendre si elle est voulue. |
+| ORDRES-rech.md:378 · 16-M3 | Fixgehalt : prorata seulement à l'entrée/sortie, pas pour les jours non payés | **PAS EN PROD** — m3/paie-39-d13-1113@4a470c5e4e (commit c6da15174b, « les jours NON payés se retirent », derrière clé AUS) ; ni en prod ni au 39. |
+| ORDRES-rech.md:379 · 16-M4 | la validation Büro ne vérifie pas que le valideur n'est pas l'auteur | **EN PROD** — principe des quatre yeux : src/modules/lohn/buero.js:1382 (VIER_AUGEN_TEXT) et :1388 @86cba9abef. |
+| ORDRES-rech.md:398 · 18-M1 | temps partiel : 12 jours par défaut, comptés lundi–vendredi | **EN PROD** (derrière interrupteur) — avec EIN, seule la saisie « Urlaub/J. » vaut, jamais le contrat : src/modules/verwaltung/urlaubSaisieFest.js:73 @86cba9abef. |
+| ORDRES-rech.md:399 · 18-M2 | pas de droit au prorata à l'entrée ou à la sortie | **PAS EN PROD** — exception REFUSÉE par le propriétaire (Urlaub au prorata, AD-4) ; le seul code (m3/paie-39-d13-1113, commit bd3a6261a7, clé lohn:urlaub_anteilig) est sorti du wagon (cf67b03fd1). Ne pas reprendre sans son OUI. |
+| ORDRES-rech.md:273 · 01-B8 | textes d'erreur techniques à la confirmation | **EN PROD** — même correctif que K4 G7 : src/legacy/App.jsx:3688 (toastText → fehlerKlartext) @86cba9abef. |
+| ORDRES-rech.md:437 · 21-F9 | l'Audit-Mappe lit les semaines une par une | **EN PROD** — lecture groupée (wochenLesen) : src/modules/audit/mappeQuellen.js:220 (et la note :213) @86cba9abef. |
+| ORDRES-rech.md:448 · 26-F7 | uebersicht() sans drole rend tout | **PAS EN PROD** — limite assumée et écrite dans le code : src/modules/koordination/repository.js:217-221 @86cba9abef (« un drole vide passe ») ; aucune branche ne la ferme. |
