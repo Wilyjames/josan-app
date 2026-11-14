@@ -1603,6 +1603,10 @@
       "koerper:notifications_waechter_schutz()",
       "koerper:waechter_glocke_recht(p_quelle text)",
       "trigger:notifications.trg_10_waechter_recht"
+    ],
+    "20261113433299": [
+      "funktion:lohnkosten_je_baustelle(p_monat text, p_demo boolean)",
+      "koerper:lohnkosten_je_baustelle(p_monat text, p_demo boolean)"
     ]
   },
   "jamais": {
