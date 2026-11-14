@@ -421,3 +421,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:39Z — 66d70d5597 OUI M4 → ASM. P87 aea85968c1 (portail html[data-r311], clé neuve ui:responsive_gesamt) : manque fiche docs/schalter (règle ⑦) + poseur non appelé → reco main.jsx (comme maResponsiv) au 41 ; OUI M4 demandé. E64 = 0 sur 40 et 41.
 
 ## 15:41Z — 41 @64bed1b133 (MT-04 net, conflit J1 résolu en gardant les deux) et 42 @09da85d3c8 (ST-17) CONFORMES.
+
+## 15:45Z — fileindex VERLAUF d1edf3ef73 CONFORME (cause AUDIT3 T6-03, pas de chemin hors porte ; 8 compté là où vivent les chemins + 2 pinces ; 18/18) → ASM. sitzung-tot 982307821e = identique au 40 (rien à poser). c2a après C1a (sha attendu). befunde-01 → DIAG gel 41.
