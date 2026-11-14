@@ -23,6 +23,7 @@
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
+import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 (ZF-m5)
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
@@ -142,6 +143,24 @@ export function krankGeplantWirkung(a, { data = null, sage = stumm } = {}) {
   return { schichten: betroffen.length };
 }
 
+/** T41 · P1 P17 · ZF-m5 (coord/zf-mineurs, audit Zeiterfassung ; sous read_from["zeit:zf_mineurs"]) — le
+ *  pendant de `krankGeplantWirkung` : un Krank accordé qui SORT de « genehmigt » (effacé, storniert, repris)
+ *  rend la personne disponible pour ses Schichten planifiées. L'Einsatzleitung l'apprend sous le MÊME
+ *  identifiant (`antrag:<id>`) : la cloche « kritisch » de la Krankmeldung est remplacée, jamais laissée seule
+ *  à dire le contraire. AUS : rien (aujourd'hui). */
+export function krankZurueckWirkung(a, { data = null, sage = stumm } = {}) {
+  if (!zfMineursAn()) return { schichten: 0, aus: true };
+  const bis = a.bis || a.von;
+  const betroffen = data && a.name ? einsaetzeImZeitraum(data, a.name, a.von, bis) : [];
+  if (!betroffen.length) return { schichten: 0 };
+  notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "antrag_neu", prioritaet: "wichtig",
+    id: "antrag:" + a.id, titel: tt("Krankmeldung zurückgenommen — wieder verfügbar"),
+    text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
+    ziel: { view: "antr" } }).catch(() => {});
+  sage(`${betroffen.length} ${tt("geplante Schicht(en) betroffen")}`, "warn");
+  return { schichten: betroffen.length };
+}
+
 /** Un Urlaub qui SORT de « genehmigt » (storniert, abgelehnt, wieder offen,
  *  repris par la Zeiterfassung) : les jours reviennent au compte, la
  *  libération en attente devient « hinfällig ». Rend la phrase à dire —
@@ -256,6 +275,8 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     out.krank = krankImUrlaubWirkung(a, { antraege, sage });
     out.krankSchichten = krankGeplantWirkung(a, { data, sage });
   }
+  if (ue === "ab" && a.typ === "krank")
+    out.krankZurueck = krankZurueckWirkung(a, { data, sage });   // T41 P1 P17 ZF-m5 (AUS : { schichten: 0, aus: true }, aucune cloche)
   if (ue === "ab" && a.typ === "urlaub") {
     out.storno = await urlaubStornoWirkung(a, { data, akteur, grund, korrektur });
     if (!out.storno.ok) sage(out.storno.fehler

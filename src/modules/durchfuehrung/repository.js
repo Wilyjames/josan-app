@@ -31,7 +31,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
-import { korrekturPruefen } from "./abschluss.js";
+import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -349,7 +349,7 @@ const _durchfuehrungRepositoryRoh = {
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-    let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
+    await krankZurueckMelden({ vorherEintrag, status, grund, name, schichtDatum, baustelle, akteur }).catch(() => {}); let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") {   /* m1/ba-04 (revue H3) : un « Krank gemeldet » repris le dit à la Verwaltung */ try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
