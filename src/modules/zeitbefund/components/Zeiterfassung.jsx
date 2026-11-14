@@ -1416,7 +1416,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const [kategorie, setKategorie] = useState("");
   const [text, setText] = useState("");
   const [nachtragGrund, setNachtragGrund] = useState(""); const [mindestGrund, setMindestGrund] = useState("");   // ⑨
-  const [belegId, setBelegId] = useState("");
+  const [belegId, setBelegId] = useState(""); const imFlug = useRef(false);   // BUGS-947 S206-1 : verrou d'envoi — hook REMONTÉ ici (il était après le retour anticipé `if (!d)` : React refuse un hook conditionnel)
   const dokQ = useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen }); const sdQ = useQuery({ queryKey: MINDEST_SD_QK, queryFn: mindestStammdatenLesen, enabled: !!offen });   // ⑨ : Minijob (Vertrag) wie die Porte
   // (K4-GPT-PERF-D2 : vorher eigener Schlüssel und der ganze Katalog, unter tables die ganze Zeile state:dokumente)
   const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
@@ -1466,7 +1466,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // clos, droit d'ecriture, reseau) laissait la personne devant un formulaire
   // vide, avec ses minutes, sa categorie, son texte et son motif a retaper.
   // Rien n'etait ecrit de faux — mais une saisie se perdait.
-  const imFlug = useRef(false); const speichernGesperrt = async () => { if (formFehler || imFlug.current) return; imFlug.current = true; try { await speichern(); } finally { imFlug.current = false; } };   // AB-ZB2 (M1.ba-03b) : un double tap = UNE écriture, sans faux « inzwischen anders abgerechnet »
+  const speichernGesperrt = async () => { if (formFehler || imFlug.current) return; imFlug.current = true; try { await speichern(); } finally { imFlug.current = false; } };   // AB-ZB2 (M1.ba-03b) : un double tap = UNE écriture, sans faux « inzwischen anders abgerechnet »
   const speichern = async () => {
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
     // fichier ; facultative — sans choix, `null`.
