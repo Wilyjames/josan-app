@@ -819,3 +819,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - m3/* inchangées ; verrou tenu.
 - Bus M5 : GF-06 MonatView (C2a) DOUBLON du GF-06 C1a au 41 (clés différentes) → reco C1a porteur ; ST-12 9ad5fbd74d (contient merge c2b 9006b68583) ; ST-14 4e90a159c1 ; UK-08 ba-18 → décisions M4.
 - Prochaine passe 14:56Z (trig_01XP7kAvpobvZx1g3GiEEa7b).
+
+## 15:03Z — passe
+- Liens v3 @78075226e0 : 1 commit, 2 fichiers, gate-sweep non touché, 0 trailer ; rejeu CTRL en fond (b5zdyy0by).
+- ETAT client cf02b466ae CONFORME (177/verlauf 1/0 doublon) → ASM.
+- t42-sql c81c2ed75c : P49 v3 433315 + KS-02 433800, DELETE 0, NUMEROS ok, 0 trailer ; quatre yeux a2-droits saisi, paiea39-r via M4.
+- m3/* inchangées ; verrou tenu.
