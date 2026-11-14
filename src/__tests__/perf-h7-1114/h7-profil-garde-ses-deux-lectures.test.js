@@ -55,12 +55,27 @@ describe("H7 · les deux lectures du Profil", () => {
     vi.resetModules();
     ABLAGE.lectures = 0; TABELLE.ok = true; RPC.appels = 0; RPC.data = []; RPC.error = null;
     an = false;
-    schalter = await import("../../lib/imLeerlauf.js");
-    schalter.perfStartLeserSetzen(() => an);
     geteilt = await import("../../data/leseGeteilt.js");
     geteilt.geteiltVergessen();
     uw = await import("../../lib/eigene-unterweisungen.js");
     lohn = await import("../../modules/lohn/meineAbrechnungen.js");
+    // LE LECTEUR SE POSE EN DERNIER, et c'est une leçon payée : sur le train 42, la
+    // ligne du bus T41/H4 est POSÉE, donc data/backendFlag.js appelle lui aussi
+    // `perfStartLeserSetzen` au chargement — avec le VRAI lecteur, qui lit read_from.
+    // Si le banc pose le sien AVANT d'importer les modules (qui tirent backendFlag
+    // par la chaîne du magasin), le vrai lecteur écrase celui du banc et la clé reste
+    // AUS : c'est exactement ce qui a fait rougir ce banc chez ASM-41-42, sur une
+    // base où la ligne existait. Le code n'y était pour rien.
+    schalter = await import("../../lib/imLeerlauf.js");
+    schalter.perfStartLeserSetzen(() => an);
+  });
+
+  it("⓪ le lecteur du banc est bien celui qui parle (sinon tout ce fichier ne prouve rien)", () => {
+    an = true;
+    expect(schalter.perfSchalterAn("perf:profil_merken_5min"),
+      "un autre lecteur a été posé après le nôtre : voir le commentaire du beforeEach").toBe(true);
+    an = false;
+    expect(schalter.perfSchalterAn("perf:profil_merken_5min")).toBe(false);
   });
 
   it("① AUS : les Unterweisungen se relisent à chaque passage, comme aujourd'hui", async () => {

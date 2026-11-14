@@ -40,15 +40,23 @@ const LIT = ["master", "chefin", "verwaltung", "qm"];
 const LIT_PAS = ["mitarbeiter", "lohn", "teamleiter"];
 
 describe("H7 · la Personalakte et la VRAIE matrice de prod", () => {
-  let akteNoetig, speicher, an;
+  let akteNoetig, speicher, leser, an;
   beforeEach(async () => {
     vi.resetModules();
     an = true;
-    const leer = await import("../../lib/imLeerlauf.js");
-    leer.perfStartLeserSetzen(() => an);
     speicher = await import("../../lib/rechteSpeicher.js");
     speicher.setRechteZeilen(PROD.zeilen.map(([rolle, permission]) => ({ rolle, permission })));
     ({ akteNoetig } = await import("../../modules/verwaltung/akteNoetig.js"));
+    // EN DERNIER : sur le train 42 la ligne du bus est posée, donc backendFlag.js
+    // pose le VRAI lecteur au chargement et écraserait le nôtre (voir le banc
+    // h7-profil-garde-ses-deux-lectures, même leçon).
+    leser = await import("../../lib/imLeerlauf.js");
+    leser.perfStartLeserSetzen(() => an);
+  });
+
+  it("⓪ le lecteur du banc est bien celui qui parle", () => {
+    expect(leser.perfSchalterAn("perf:akte_nur_mit_recht"),
+      "un autre lecteur a été posé après le nôtre : ce fichier ne prouverait rien").toBe(true);
   });
 
   it("① la matrice de prod est bien celle du dépôt, et elle est CHARGÉE", () => {

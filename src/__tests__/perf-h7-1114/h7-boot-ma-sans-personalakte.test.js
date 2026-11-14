@@ -49,9 +49,11 @@ describe("H7 · le boot du salarié et la Personalakte", () => {
     vi.resetModules();
     ETAT.demo = false; ETAT.akteur = { name: "Banc", drole: "mitarbeiter", droles: [] }; ETAT.geladen = true; ETAT.rechte = {}; ETAT.wirft = false;
     an = false;
+    ({ akteNoetig } = await import("../../modules/verwaltung/akteNoetig.js"));
+    // EN DERNIER : voir la leçon dans h7-profil-garde-ses-deux-lectures — sur le
+    // train 42, backendFlag.js pose le VRAI lecteur au chargement.
     schalter = await import("../../lib/imLeerlauf.js");
     schalter.perfStartLeserSetzen(() => an);
-    ({ akteNoetig } = await import("../../modules/verwaltung/akteNoetig.js"));
   });
 
   it("① AUS : on lit la Personalakte, exactement comme aujourd'hui", () => {
@@ -119,23 +121,31 @@ describe("H7 · le boot du salarié et la Personalakte", () => {
     expect(S).toMatch(/personal\.select/);
   });
 
-  it("⑨ le crochet dans repository.js n'est PAS écrit ici : il est déposé au bus (E54)", () => {
-    // modules/verwaltung/repository.js a déjà un écrivain au train 41 (P43, repris
-    // par M5). Condition (3) du OUI de M4 (14.11 12:39Z) : je ne touche pas ce
-    // fichier ; ma ligne est déposée dans travail/M4/lignes/T42/H7.txt et
-    // l'assembleuse l'applique. Ce banc tient donc les deux choses qu'il PEUT tenir
-    // sur cette branche : que je n'y ai pas touché, et que le crochet se résoudra.
+  it("⑨ le crochet dans repository.js : DEUX états valides, jamais un entre-deux", () => {
+    // Ce fichier a un écrivain au train 41 (P43) : je ne l'écris pas, ma ligne est
+    // déposée au bus (travail/M4/lignes/T42/H7.txt) et l'assembleuse l'applique (E54,
+    // condition 3 du OUI de M4 du 14.11 12:39Z). Le témoin doit donc tenir AVANT et
+    // APRÈS son passage — c'est ce qu'ASM-41-42 a fait basculer, à juste titre.
+    // Ce qu'il interdit dans les deux cas : une ligne à moitié posée.
     const S = lire("src/modules/verwaltung/repository.js");
-    expect(S, "pas de crochet écrit en douce : il appartient au bus").not.toMatch(/akteNoetig/);
-    expect(S, "et la ligne ANCIENNE que l'assembleuse remplacera est bien celle-là").toMatch(
-      /sGet\(VERWALTUNG_KEY, null\), akteLesen\(\)\]\)/,
-    );
+    const ancienne = /sGet\(VERWALTUNG_KEY, null\), akteLesen\(\)\]\)/;
+    const posee = /sGet\(VERWALTUNG_KEY, null\), akteNoetig\(\) \? akteLesen\(\) : null\]\)/;
+    if (S.includes("akteNoetig")) {
+      // État APRÈS l'assembleuse : le crochet est là, entier, et il est importé.
+      expect(S, "la ligne de uebersicht() porte le crochet, au Wortlaut de la fiche").toMatch(posee);
+      expect(S, "et le module est importé par son chemin voisin").toMatch(
+        /import \{ akteNoetig \} from "\.\/akteNoetig\.js"/);
+      expect(S, "l'ANCIENNE forme ne doit plus traîner à côté").not.toMatch(ancienne);
+    } else {
+      // État AVANT : rien n'est écrit, et la ligne ANCIENNE est intacte pour que
+      // l'assembleuse puisse la remplacer.
+      expect(S, "la ligne ANCIENNE que l'assembleuse remplacera doit être intacte").toMatch(ancienne);
+    }
     expect(fs.existsSync(path.resolve(process.cwd(), "src/modules/verwaltung/akteNoetig.js")),
       "le module vit à côté : « ./akteNoetig.js » depuis repository.js").toBe(true);
     const fiche = lire("docs/schalter/perf-akte-nur-mit-recht.md");
     expect(fiche, "la ligne à poser est écrite au Wortlaut dans la fiche, pour les quatre yeux").toMatch(
-      /akteNoetig\(\) \? akteLesen\(\) : null/,
-    );
+      /akteNoetig\(\) \? akteLesen\(\) : null/);
   });
 
   it("⑩ la clé est une clé CLIENT, AUS, avec sa fiche", () => {
