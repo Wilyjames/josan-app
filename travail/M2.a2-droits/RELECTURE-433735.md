@@ -1,0 +1,7 @@
+# Quatre yeux · 20261113433735_a22_wkarte_maid_schluessel.sql + banc t42-sql/a22-wkarte-maid (m4/t42-sql-v2-1114 @55ab8a5c30) — M2.a2-droits, 14.11
+## Verdict : ACCEPTÉ
+- Greffe seule dans public.app_state_ma_wkarte_sicht(text,jsonb,text,text,boolean) : aucune fonction neuve, aucun droit, REVOKE public/anon/authenticated après remplacement (create or replace garde security definer). DELETE : 0 (hors commentaires). Rejouable (marque « 433735 A22 ») ; ancre unique, sinon P0001.
+- **AUS, octet pour octet** : v_neu FINIT par v_alt (vérifié par script : True). Le bloc ajouté ne s'exécute que si read_from["ma:homonym_kein_namensrueckfall"] = "an" ; sinon on retombe sur la ligne d'avant, à la même place (après les gardes p_wert null / type).
+- **AN** : la personne reçoit les entrées « <tag>_<maId> » dont le suffixe = SON p_id, puis le reste suit l'ancien chemin. Pour un nom partagé, 433730 a mis p_name à null : le reste rend {}, donc l'entrée au nom partagé reste fermée aux deux. Un nom unique garde ses entrées au nom. Récursion d'un seul niveau (le reste n'a plus de clé à son maId).
+- **Aucun droit élargi** : seule une clé au suffixe exact = p_id est rendue ; la fonction reste fermée à anon et authenticated (banc ④).
+- Commande : `PIEGE_LOG=… lanceur-sur.sh node vitest run <5 bancs : a22-wkarte-maid + lecteurs wkarte_sicht / homonym_kein_namensrueckfall / 433730 / 251000>` → **5 fichiers, 21/21**, tentatives sortantes : 0. Le banc ① est rouge sans 433735 (part vide), par construction.
