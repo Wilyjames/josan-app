@@ -494,3 +494,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T21:39:25Z — identité des commits du bus : « Claude » (décision M4 j56x 21:35Z)
 - Mesure (git log -300 du bus) : des commits d'auteur « Claude » chez M6 (messages et acks, ex. 5f47942c0a, 10d4e07f7f, 56323cd1b1), M4 (777ea95746, e052a20154), M3 (ec08356718, c994a415ae lnp3), M1.* (acks). DÉCIDÉ : sans réécriture. Remède : git config --worktree user.name/user.email dans chaque worktree du bus (fen/commun.txt). Fait chez M6.CTRL à 2026-11-14T21:39:25Z (vérifié : git config user.name = M6.CTRL). Diffusé à toutes les fenêtres M6.
+
+## 2026-11-14T23:03:29Z — M6.CTRL : lecture FAUSSE de la clé planung:woche_archivieren (80vx §1, 22:55Z)
+- J'ai écrit « jamais allumée » parce qu'elle était absente de MES journaux (ALLUMAGES-38, VERROU). M6 a lu la prod : « an » (allumée avant le 40). Conséquence : j'ai écarté à tort la piste de M4 pendant ~5 min ; PERF l'a mesurée et confirmée (f820bc97a4).
+- Leçon : l'état d'une clé en prod ne se conclut JAMAIS de l'absence dans nos journaux ; je ne lis pas la prod → j'écris « non vérifié, à lire par M6 » au lieu d'une conclusion.
