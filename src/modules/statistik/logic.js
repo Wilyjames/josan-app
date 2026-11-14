@@ -1796,11 +1796,11 @@ export function seauExportZeilen(res) {
       pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
   });
 }
-/** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
-export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
+export const LOHN_UNBEKANNT_EXPORT_SCHALTER = "statistik.lohn_unbekannt_export"; export function lohnUnbekanntExportAn() { try { return statSchalterAn(LOHN_UNBEKANNT_EXPORT_SCHALTER); } catch { return false; } } export function rentabilitaetExportSicht(res, { lohnUnbekannt = false, ohneSatz = 0 } = {}) { if (!res || !lohnUnbekanntExportAn()) return { res, hinweis: null, lohnUnbekannt: false }; const leer = { lohn: null, kosten: null, gewinn: null, marge: null, lohnUnbekannt: true }; const betroffen = (res.zeilen || []).filter((z) => z && (lohnUnbekannt || z.lohnFehlt)); const zeilen = (res.zeilen || []).map((z) => (z && (lohnUnbekannt || z.lohnFehlt) ? { ...z, ...leer } : z)); const summe = betroffen.length && res.summe ? { ...res.summe, ...leer } : res.summe; const teile = []; if (lohnUnbekannt) teile.push("Lohn unbekannt: Für diesen Zeitraum liegen keine Lohnkosten vor. Lohn, Kosten, Gewinn und Marge bleiben leer — ohne Lohn wären Gewinn und Marge zu hoch."); else if (betroffen.length) teile.push(`Lohn unbekannt für ${betroffen.length} Baustelle(n): ${betroffen.map((z) => z.baustelle).join(", ")}. Dort und in der Summe bleiben Lohn, Kosten, Gewinn und Marge leer.`); if (!lohnUnbekannt && +ohneSatz > 0) teile.push(`${+ohneSatz} Mitarbeiter ohne Lohnsatz: Ihre Stunden zählen mit 0 € — Lohn und Kosten sind zu niedrig, Gewinn und Marge zu hoch.`); return { res: { ...res, zeilen, summe }, hinweis: teile.length ? teile.join(" ") : null, lohnUnbekannt: betroffen.length > 0 }; }   /* GF-10 (G15, source d59681812b) : UN LOHN INCONNU N'EST PAS ZÉRO dans les fichiers — sous statistik.lohn_unbekannt_export, la vue d'export laisse vides Lohn, Kosten, Gewinn et Marge là où le Lohn manque, et dit pourquoi ; AUS : le fichier d'avant, à l'octet. Le CSV de la Rentabilité — mêmes colonnes que l'écran, total compris. */
+export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false, hinweis = null } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
   const o = ohneLohn ? " " + OHNE_LOHN_WORT : ""; const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
     "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn" + o, "Marge%" + o];
-  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, r.kraftstoff,   // GF-10 : lohnUnbekannt ne vient que de la vue d'export (EIN)
     r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
@@ -1811,7 +1811,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).join("\r\n") + "\r\n";
+  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).concat(hinweis ? [["Hinweis", hinweis].map(csvFeld).join(";")] : []).join("\r\n") + "\r\n";   // GF-10 : sans hinweis (AUS), le fichier d'avant
 }
 
 export function defizitAnalyse(row, alle = []) {
