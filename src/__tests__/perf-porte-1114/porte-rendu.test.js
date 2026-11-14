@@ -351,10 +351,48 @@ describe("la porte : les deux soupapes (exception accordée, borne E64)", () => 
     expect(mit.aus, "et la borne est écrite").toMatch(new RegExp(`seuls les commits après ${borne.slice(0, 10)}`));
   });
 
+  it("㉑bis --e64-depuis accepte une DATE, et c'est ce qu'il faut entre deux branches parallèles", () => {
+    // Trouvé le 14.11 sur ma propre t41 : une borne-COMMIT posée sur la t40 ne
+    // couvre pas la t41 (branches parallèles), et ses commits d'avant E64 restaient
+    // refusés. E64 est une règle d'HEURE : la date la dit mieux.
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, "src"), { recursive: true });
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n");
+    git(wo, "init", "-q", "-b", "haupt"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", `socle ${Math.random()}`, "--no-verify");
+    const base = git(wo, "rev-parse", "HEAD").trim();
+    const alt = { ...process.env, GIT_COMMITTER_DATE: "2026-11-14T10:00:00Z", GIT_AUTHOR_DATE: "2026-11-14T10:00:00Z" };
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n");
+    execFileSync("git", ["add", "-A"], { cwd: wo });
+    execFileSync("git", ["-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H4 avant\n\nCo-Authored-By: X <x@y>", "--no-verify"], { cwd: wo, env: alt });
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n// deux\n");
+    execFileSync("git", ["add", "-A"], { cwd: wo });
+    execFileSync("git", ["-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H6 apres : propre", "--no-verify"],
+      { cwd: wo, env: { ...process.env, GIT_COMMITTER_DATE: "2026-11-14T12:00:00Z", GIT_AUTHOR_DATE: "2026-11-14T12:00:00Z" } });
+
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", "2026-11-14T11:30:00Z"]);
+    expect(r.aus, "le commit d'avant 11:30Z est laissé de côté").toMatch(/PASSE\s+9\. messages de commit/);
+    expect(r.aus).toMatch(/1 d'avant la borne laissé\(s\) de côté/);
+    expect(r.aus, "et la borne est écrite").toMatch(/après 2026-11-14T11:30:00\.000Z/);
+  });
+
   it("㉒ une borne qui n'est pas sur la branche ne cache rien : la porte le dit et lit tout", () => {
     const { wo, base } = neu0({ "src/main.jsx": "// x\n" });
-    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", "0000000000000000000000000000000000000000"]);
-    expect(r.aus).toMatch(/contrôle fait depuis la base/);
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", "pas-un-commit-ni-une-date"]);
+    expect(r.aus).toMatch(/ni un commit ni une date/);
+  });
+});
+
+describe("la porte : le dist qu'un banc exige (SONDES_DIST)", () => {
+  it("㉕ sans build joué, la porte ne désigne AUCUN dist — un dist d'hier ne vaut pas mieux que rien", () => {
+    const { wo, base } = neu0({
+      "src/lib/imLeerlauf.js": "export const a = 1;\nexport const b = 2;\n",
+      "src/__tests__/perf-neuf-1114/b.test.js": 'import { it, expect } from "vitest";\nit("x", () => expect(1).toBe(1));\n',
+    });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(r.aus, "jamais « préparé » quand rien n'a été construit").not.toMatch(/dist préparé par la porte/);
   });
 });
 

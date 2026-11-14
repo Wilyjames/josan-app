@@ -168,12 +168,21 @@ if (COUL.prose) {
 // ---------------------------------------------------------------------------
 // ④ le build
 // ---------------------------------------------------------------------------
+let gebaut = false;
 if (OHNE_BUILD) {
   sagen(4, "le build passe", UNKLAR, "--ohne-build : le build N'A PAS été joué. Ce rendu n'est pas jugé vert.");
 } else {
   const b = stumm("npm", ["run", "build"]);
+  gebaut = b.ok;
   sagen(4, "le build passe", b.ok ? PASSE : REFUS, b.ok ? "npm run build : 0" : `npm run build a échoué :\n${b.aus.split("\n").slice(-25).join("\n")}`);
 }
+// Certains bancs EXIGENT un dist construit avant vitest et refusent de partir sans
+// (src/__tests__/profils-1111/verw-c-sondes.rouge.test.js : « SONDES_DIST »). Le ④
+// vient justement d'en construire un : la porte le DÉSIGNE, elle ne touche pas la
+// garde du banc. Si le build n'a pas été joué, elle ne désigne rien — un dist
+// d'hier ne vaut pas mieux que pas de dist. (Accordé par la coordination, 14.11.)
+const DIST = path.join(RACINE, "dist");
+const distDa = gebaut && existsSync(path.join(DIST, "index.html"));
 
 // ---------------------------------------------------------------------------
 // ⑤ les bancs de l'item ET de leurs importeurs, SOUS LE PIÈGE
@@ -215,10 +224,12 @@ if (!zuSpielen.length) {
 } else {
   process.stderr.write(`  … ⑤ ${zuSpielen.length} banc(s) sous le piège, cela peut prendre plusieurs minutes\n`);
   const r = stumm("env", ["-u", "CHROME_PATH", "-u", "VITE_SUPABASE_URL", "-u", "VITE_SUPABASE_ANON_KEY",
-    PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"]);
+    PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"],
+    distDa ? { env: { ...process.env, SONDES_DIST: DIST } } : {});
   const zeile = (r.aus.match(/^\s*Tests\s+.*$/m) || [""])[0].trim();
+  const distText = distDa ? " · dist préparé par la porte (SONDES_DIST)" : (OHNE_BUILD ? " · aucun dist désigné (--ohne-build)" : "");
   sagen(5, "les bancs de l'item et de leurs importeurs sont verts, sous le piège", r.ok ? PASSE : REFUS,
-    `${zuSpielen.length} fichier(s) sous le piège — ${zeile || "aucun compte lu"}${r.ok ? "" : `\n${r.aus.split("\n").filter((l) => /FAIL|AssertionError|Error:/.test(l)).slice(0, 20).join("\n")}`}`,
+    `${zuSpielen.length} fichier(s) sous le piège${distText} — ${zeile || "aucun compte lu"}${r.ok ? "" : `\n${r.aus.split("\n").filter((l) => /FAIL|AssertionError|Error:/.test(l)).slice(0, 20).join("\n")}`}`,
     { bancs: zuSpielen });
 }
 
@@ -357,14 +368,23 @@ sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", a
 // --e64-depuis <commit> : E64 (interdiction des lignes d'attribution) est tombée le
 // 14.11 à 11:30Z. Les commits poussés AVANT ne se réécrivent pas (pas de force-push) :
 // sans cette borne, ⑨ refuserait toute branche d'avant. La borne est écrite au rapport.
-let e64Von = BASE_SHA, e64Text = "";
+// La borne peut être une DATE (« 2026-11-14T11:30:00Z ») ou un commit.
+// La date est la bonne forme, et c'est la leçon du 14.11 : E64 est une règle
+// D'HEURE, pas de topologie. Une borne-commit posée sur la t40 ne couvrait pas la
+// t41, branche parallèle — les commits de la t41 d'avant E64 restaient refusés,
+// alors qu'ils sont exactement ceux que la borne devait laisser tranquilles.
+let e64Von = BASE_SHA, e64Text = "", e64Datum = null;
 if (E64_SEIT) {
-  const s = stumm("git", ["rev-parse", E64_SEIT]);
-  if (!s.ok) { e64Text = ` · --e64-depuis « ${E64_SEIT} » introuvable : contrôle fait depuis la base`; }
-  else if (!stumm("git", ["merge-base", "--is-ancestor", s.aus.trim(), kopf]).ok) { e64Text = ` · --e64-depuis ${s.aus.trim().slice(0, 10)} n'est pas sur cette branche : contrôle fait depuis la base`; }
-  else { e64Von = s.aus.trim(); e64Text = ` · seuls les commits après ${e64Von.slice(0, 10)} sont lus (E64, 14.11 11:30Z)`; }
+  const alsDatum = new Date(E64_SEIT);
+  const s = stumm("git", ["rev-parse", "--verify", `${E64_SEIT}^{commit}`]);
+  if (s.ok) {
+    if (stumm("git", ["merge-base", "--is-ancestor", s.aus.trim(), kopf]).ok) { e64Von = s.aus.trim(); e64Text = ` · seuls les commits après ${e64Von.slice(0, 10)} sont lus (E64)`; }
+    else e64Text = ` · --e64-depuis ${s.aus.trim().slice(0, 10)} n'est pas sur cette branche : contrôle fait depuis la base`;
+  } else if (!Number.isNaN(alsDatum.getTime())) {
+    e64Datum = alsDatum; e64Text = ` · seuls les commits faits après ${alsDatum.toISOString()} sont lus (E64)`;
+  } else e64Text = ` · --e64-depuis « ${E64_SEIT} » n'est ni un commit ni une date : contrôle fait depuis la base`;
 }
-const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${e64Von}..${kopf}`]).split("\u0000\n").filter(Boolean);
+const botschaften = sh("git", ["log", "--format=%H%x00%cI%x00%B%x00", `${e64Von}..${kopf}`]).split("\u0000\n").filter(Boolean);
 const VERBOTEN_IM_COMMIT = [
   { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
   { nom: "ligne « Claude-Session »", re: /claude-session/i },
@@ -373,15 +393,17 @@ const VERBOTEN_IM_COMMIT = [
   { nom: "mention « Generated with »", re: /generated with/i },
 ];
 const schlechteCommits = [];
+let uebersprungen = 0;
 for (const b of botschaften) {
-  const [sha, text = ""] = b.split("\u0000");
+  const [sha, wann = "", text = ""] = b.split("\u0000");
+  if (e64Datum && new Date(wann) < e64Datum) { uebersprungen++; continue; }
   for (const v of VERBOTEN_IM_COMMIT) {
     const m = text.match(v.re);
     if (m) schlechteCommits.push(`${sha.slice(0, 10)} : ${v.nom} (« ${m[0]} »)`);
   }
 }
 sagen(9, "messages de commit : ni attribution, ni nom de modèle", schlechteCommits.length ? REFUS : PASSE,
-  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") + e64Text : `${botschaften.length} message(s) de commit, rien d'interdit${e64Text}`);
+  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") + e64Text : `${botschaften.length - uebersprungen} message(s) de commit lu(s)${uebersprungen ? `, ${uebersprungen} d'avant la borne laissé(s) de côté` : ""}, rien d'interdit${e64Text}`);
 
 // ---------------------------------------------------------------------------
 // ⑩ rien hors du train (E59) : une migration ou l'item doivent être AU REGISTRE.
