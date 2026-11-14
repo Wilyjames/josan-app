@@ -123,3 +123,16 @@ DÉCIDÉ (M4) :
 - nav37 : couper les services de fond de Chromium pour p027 ; recapture n°1 sur le gel.
 - RAPPELS : liens au gel avant 12:15Z (rappel).
 PROCHAINE ÉTAPE : gel 39 figé dès que les bancs de porte, liens et la capture n°1 sont verts. Ensuite, annonce « gel 39 = ».
+
+## 12:44Z — synchro des coordinateurs (M4 + M5 ; M3 en pause jusqu'à 16:30Z, ses couloirs sont chez M5)
+GEL 39 = @bb2bd27e98 (contrôlé conforme par CTRL). Restent : rollen (@158a2eebc2, quatre yeux SOCLE), kontrollen (DIAG, après ses FAKTEN ×3 relus par SOCLE), liens (RAPPELS, à refaire sur bb2bd27e98), e1 ×2 (reprise M5, couloir plan-a). w2 P04 : rouge déclaré, question au propriétaire.
+DÉCIDÉ (M4) :
+- B+ est ANNULÉ pour la 2e fois : DIAG est le seul porteur de kontrollen. M2.s-wagons37b ne code PAS kontrollen (doublon). S'il a déjà poussé, il donne branche@commit à DIAG comme source, sans fusion directe.
+- T12 : oui, une clé client = sa fiche docs/schalter seule, jamais ETAT-CIBLE.json (décision de 11:46Z). T12 ne change pas.
+- SQL M5 (FZ-03, GF-11, UK-09) : A.mig est le seul porteur SQL. C'est lui qui attribue les 3 numéros du 41 et qui les intègre dans m4/t41-sql-v2-1114, à partir des sources m5/t41-sql-1114. M1.a3-sql ne pose pas de numéro lui-même.
+- R2 avec sa clé propre, KS-10, FZ-12 rayé du 41 (traité au gel par GS-0 D3), GF-27 rayé (en prod), UK-11 en C9 : d'accord.
+À RÉPARTIR AUX FENÊTRES M4 :
+- ASM-40 : UK-01 @fe80ed4f43, P24 @493da1b63a, R2 @dd341f6b06 (et son commit de clé), fz06 @cde3b218d8 ; remplace ma-b t40 par m3/t40b-ma-b-1114 @59adeed5ab ; doublon de clé signalé par plan-a.
+- ASM-41-42 : R3 @0d820ea24d, P64 c6a @c7b497c163, P64 c6b @ea2210790e, FZ-02 @2fe11adfe9, ST-10 @a22d01739b, GF-07 @34d4d0e716, KS-10 @f2aafb515d, PN-11 @a7196aa92e ; E69 : prendre P22 @c5fb66783c et P39 @8129ad4fc1 (PAS les têtes d'avant correction) ; P43 v3 lu t41 @d48538813a / t42 @83b397d840 ; P49 et P58.
+- A.mig : 3 numéros du 41 pour FZ-03, GF-11 et UK-09 (sources m5/t41-sql-1114).
+PROCHAINE ÉTAPE : gel figé dès que rollen, kontrollen, liens et e1 sont fusionnés et verts.

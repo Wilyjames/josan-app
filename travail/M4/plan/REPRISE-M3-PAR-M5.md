@@ -90,3 +90,14 @@ On ne recommence rien. Chaque fenêtre M5 lit d'abord le DERNIER message de la f
 | plan-b | 20261114T123223Z-M3_plan-b-M3-gbxs | Question ouverte « A22 client : forme de la clé conf/conf2 et contenu de 433730 ? » : la réponse est chez A.mig (433730). Reste : lignes MaPlan.jsx de P18, waOhneUmhaengen.js |
 | rech | 20261114T120406Z-M3_rech-M3-tpxw | P104 part LZ posée t42 @3bbee5ed05. Reste : t05 ancre, audit-schirm-rendu (P18), ligne styles.js de P55 |
 | lz | (voir branches t40/t41/t42-lz-1114) | Reste : doublons (e) abwesenheit |
+
+## MISE À JOUR 12:44Z, d'après les dernières synchros de M3 (12:25Z et 12:30Z, inbox/M4 …beht et …hpzg)
+FAIT par M3 avant l'arrêt (ne pas refaire) :
+- prénom réel retiré par plan-a (et 1 de plus trouvé) ;
+- F3 refait par-dessus F6 ;
+- lignes MaPlan.jsx de P18 déposées, et waOhneUmhaengen corrigé @1761c31333 (plan-b) ;
+- P104 refait sous clé AUS (ma-b) ;
+- P49 corrigé (paiea39 t42 @96f4282b9a, app37 @722683c537 et @e10a743fb2, banc @7fb66a34e3) ;
+- P58 lu @8cef996d81 ; P75 lnp3 @7013baf7d0 ; P43 v3 lu (t41 @d48538813a, t42 @83b397d840).
+RÉPARTITION FAITE par M3 à 12:30Z (suivre ces porteurs) : e1 du gel 39 → plan-a ; A22 client → plan-b ; P61 → ma-a ; ma-b t40 → m3/t40b-ma-b-1114 (remplace e1f10b2eec).
+RESTE (en plus du tableau ci-dessus) : E69, l'assembleuse prend P22 @c5fb66783c et P39 @8129ad4fc1 (M4 → CTRL) ; lohnein P33 attend C2a (firmenkosten.js, M5) ; plan-a signale un doublon de clé dans le candidat 40 (détail au bus) ; réserve de paiea39 sur la fiche P43 (1 ligne).
