@@ -1114,10 +1114,21 @@ const HOMONYME = [
     "beweis.grund de la cellule de suite ; FOLGE_ZELLE_WEG retire c.grund, jamais b.grund", ["abd:zeilen.[].folgen.*.*.beweis"]],
   ["grund", "sammler.js#aktionenFuerDiagnose", "audit.grund", "const audit = (t.kontrollen || {}).AUDIT || null",
     "kontrollen.AUDIT.grund : aucune liste n'agit à ce niveau", ["gate:tore.[].kontrollen.AUDIT"]],
-  ["n", "GateSweepTafel.jsx#Sec", "{n}", "Sec({ n, t, sub, children, kopf })",
-    "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé", ["props"]],
+  ["n", "GateSweepTafel.jsx#Sec", "{n}", "Sec({ n, t, sub, children, kopf, anker })",
+    "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé ; la signature a gagné `anker` avec les ancres posées dans le code (64cd0067c1), d'où ce recalage", ["props"]],
   ["n", "GateSweepTafel.jsx#Laedt", "{n}", "Laedt({ n, t })",
     "une prop (le numéro de la section), lue sur l'objet des props, jamais étalé", ["props"]],
+  // 14.11.2026 (K12 · le registre dit POURQUOI un contrôle n'est pas joué) — DEUX
+  //  HOMONYMES DE PLUS, ET CE SONT DES HOMONYMES AU SENS STRICT : `warumText(w)` ne
+  //  reçoit QUE `c.warum` (un seul appelant, GateSweepTafel.jsx:136), et ses champs
+  //  vivent DANS cet objet. Les clés de même nom que la projection retire sont
+  //  ailleurs : `gesten` à zeilen[] (ZEILE_WEG) et `grund` aux cellules de suite
+  //  (FOLGE_ZELLE_WEG). Mesuré sur les registres réels : zeilen[].banc.warum.gesten
+  //  188 → 188 et zeilen[].ecran.warum.grund 417 → 417 — rien ne tombe.
+  ["gesten", "GateSweepTafel.jsx#warumText", "w.gesten", "warumText(w)",
+    "warum.gesten (le nombre de gestes sans ligne de preuve) ; seul zeilen[].gesten est retiré, un autre niveau", ["abd:zeilen.[].*.warum"]],
+  ["grund", "GateSweepTafel.jsx#warumText", "w.grund", "warumText(w)",
+    "warum.grund (la phrase du « nicht spielbar ») ; seul folgen[f].banc|ecran.grund est retiré, un autre niveau", ["abd:zeilen.[].*.warum"]],
   ["ausgelassen", "GateSweepTafel.jsx#SeitenAbdeckungInhalt", "s.ausgelassen", "const s = abdeckung.summe",
     "summe.ausgelassen, le compteur de l'en-tête ; seul zeilen[].ausgelassen est retiré", ["abd:summe"]],
   ["brauchtStaging", "GateSweepTafel.jsx#SeitenAbdeckungInhalt", "s.brauchtStaging", "const s = abdeckung.summe",
@@ -1238,6 +1249,11 @@ const BERECHNET = [
  *  (▪ preuve, ▪ contrôle). Les sites d'appel y sont : une prop étalée y laisserait « {…} ». Une réaffectation
  *  du receveur (x = … après sa déclaration) n'y est pas : « NON COUVERT, À DESSEIN », H03. */
 const HERKUNFT = [
+  // 14.11.2026 (K12) — les sept provenances de `warumText` et de `gespieltText` :
+  //  warumText ne reçoit que c.warum (un seul site d'appel), et gespieltText reçoit
+  //  la cellule jouée de la colonne lue. Elles sont ajoutées parce que le
+  //  « pourquoi » d'un non-joué est NEUF dans la Tafel, pas parce qu'une
+  //  provenance aurait bougé.
   "= codeZustand(…)",
   "= folgeZustand(…)",
   "= gespieltZustand(…)",
@@ -1258,14 +1274,16 @@ const HERKUNFT = [
   "GateSweepTafel.jsx#GateSweepInhalt : const code = codeZustand(c, k)",
   "GateSweepTafel.jsx#GateSweepInhalt : const quellen = gate.quellenLauf4",
   "GateSweepTafel.jsx#GateSweepInhalt : const r = zellZustand(c, spalte, k)",
+  "GateSweepTafel.jsx#GateSweepInhalt : gespieltText(c[sp])",
   "GateSweepTafel.jsx#GateSweepInhalt : zustandZusatz(code)",
   "GateSweepTafel.jsx#GateSweepInhalt : zustandZusatz(r)",
   "GateSweepTafel.jsx#KontrollZellen : KontrollZellen({ c, k, gruende })",
   "GateSweepTafel.jsx#KontrollZellen : const code = codeZustand(c, k)",
+  "GateSweepTafel.jsx#KontrollZellen : gespieltText(c[sp])",
   "GateSweepTafel.jsx#KontrollZellen : zustandZusatz(code)",
   "GateSweepTafel.jsx#Laedt : <Sec n={n}>",
   "GateSweepTafel.jsx#Laedt : Laedt({ n, t })",
-  "GateSweepTafel.jsx#Sec : Sec({ n, t, sub, children, kopf })",
+  "GateSweepTafel.jsx#Sec : Sec({ n, t, sub, children, kopf, anker })",
   "GateSweepTafel.jsx#SeitenAbdeckung : <Laedt n=\"📘\">",
   "GateSweepTafel.jsx#SeitenAbdeckung : <SeitenAbdeckungInhalt abdeckung={abdeckung}>",
   "GateSweepTafel.jsx#SeitenAbdeckung : SeitenAbdeckung({ abdeckung = registerJetzt().abdeckung, start = {} })",
@@ -1283,6 +1301,8 @@ const HERKUNFT = [
   "GateSweepTafel.jsx#SeitenAbdeckungInhalt : const s = abdeckung.summe",
   "GateSweepTafel.jsx#SeitenAbdeckungInhalt : const zeilen = abdeckung.zeilen",
   "GateSweepTafel.jsx#SeitenAbdeckungInhalt : gefiltert.slice(0, MAX_ZEILEN).map(z)",
+  "GateSweepTafel.jsx#SeitenAbdeckungInhalt : gespieltText(offen[sp])",
+  "GateSweepTafel.jsx#SeitenAbdeckungInhalt : gespieltText(z[sp])",
   "GateSweepTafel.jsx#SeitenAbdeckungInhalt : zustandZusatz(r)",
   "GateSweepTafel.jsx#SpaltenZaehler : SpaltenZaehler({ spalte, z, quelle })",
   "GateSweepTafel.jsx#TafelInhalt : <GateSweep gate={gate}>",
@@ -1290,7 +1310,10 @@ const HERKUNFT = [
   "GateSweepTafel.jsx#TafelInhalt : const { gate, abdeckung } = useRegister()",
   "GateSweepTafel.jsx#gespieltText : const b = (c && c.beweis) || {} ▪ preuve",
   "GateSweepTafel.jsx#gespieltText : const r = gespieltZustand(c)",
+  "GateSweepTafel.jsx#gespieltText : gespieltText(c)",
+  "GateSweepTafel.jsx#gespieltText : warumText(c.warum)",
   "GateSweepTafel.jsx#gespieltText : zustandZusatz(r)",
+  "GateSweepTafel.jsx#warumText : warumText(w)",
   "GateSweepTafel.jsx#zustandZusatz : zustandZusatz(r)",
   "registerSpalten.js#folgeZustand : const b = c.beweis || {} ▪ preuve",
   "registerSpalten.js#gespieltZustand : const b = c.beweis || {} ▪ preuve",
@@ -1332,7 +1355,9 @@ const ERWAEHNUNG = [
   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : String(s.quote)", 1, "summe.quote, un nombre, écrit avec une virgule"],
   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : new Set(zeilen.map((z) => z.profil))", 1, "un Set des profils des fonctions : des chaînes"],
   ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : new Set(zeilen.map((z) => z.result))", 1, "un Set des résultats de la campagne : des chaînes"],
-  ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : ….filter(Boolean)", 2, "les textes d'un titre (colonne, état, motif, attente) : des chaînes"],
+  // 14.11.2026 (K12) : 2 → 3. Le titre d'une cellule de fonction assemble
+  //  maintenant aussi le « pourquoi » d'un non-joué (gespieltText → warumText).
+  ["GateSweepTafel.jsx#SeitenAbdeckungInhalt : ….filter(Boolean)", 3, "les textes d'un titre (colonne, état, motif, attente, pourquoi) : des chaînes"],
   ["GateSweepTafel.jsx#SpaltenZaehler : Array.isArray(quelle.dateien)", 1, "dit si quellenLauf4.<colonne>.dateien est une liste, sans lire ses éléments"],
   ["GateSweepTafel.jsx#gespieltText : ….filter(Boolean)", 2, "les morceaux d'une preuve (statut, motif, fichier) : des chaînes"],
   ["registerLaden.js#registerLaden : Promise.all([ import(\"../../diagnose/gate-sweep.json\"), import(\"../../diagnose/seiten-abdeckung.json\"), ])", 1,
@@ -1346,6 +1371,16 @@ const ERWAEHNUNG = [
   ["registerSpalten.js#folgeZustand : Number.isInteger(b.zeile)", 1, "la ligne d'une preuve de suite, un nombre"],
   ["registerSpalten.js#gespieltZustand : Number.isInteger(b.zeile)", 1, "la ligne d'une preuve, un nombre"],
   ["registerSpalten.js#ohneGift : String(text == null ? \"\" : text)", 1, "le motif d'une preuve (une chaîne), rendu sans poison"],
+  // 14.11.2026 — `anker`, arrivé avec les ancres posées dans le code (64cd0067c1) :
+  //  Sec choisit l'attribut data-anker de la section, ou rien. La mention de
+  //  `undefined` est ce repli, pas un objet du registre.
+  ["GateSweepTafel.jsx#Sec : undefined ⟶ (LogicalExpression) anker || undefined", 1, "le repli de l'attribut data-anker de la section : une prop, jamais un objet du registre"],
+  // 14.11.2026 (K12) — les trois mentions de warumText. `w` est c.warum, et ces
+  //  deux Array.isArray ne font que dire la FORME de deux de ses champs, sans
+  //  lire leurs éléments autrement que par join (des chaînes et des nombres).
+  ["GateSweepTafel.jsx#warumText : Array.isArray(w.beispiele)", 1, "dit si warum.beispiele est une liste, avant de joindre ses chaînes ; aucune énumération de clés"],
+  ["GateSweepTafel.jsx#warumText : Array.isArray(w.tage)", 1, "dit si warum.tage est une liste de jours, avant de joindre ses chaînes"],
+  ["GateSweepTafel.jsx#warumText : ….filter(Boolean)", 2, "les morceaux de la phrase du « pourquoi » (motif, preuve) : des chaînes"],
   ["sammler.js#aktionenFuerDiagnose : Array.isArray(registre.tore)", 1, "dit si le registre porte une liste de portes, sans lire ses éléments"],
 ];
 /** Le vocabulaire de chaque lecteur : chaque nom de propriété qu'il lit (membre, clé littérale, déstructuration)
@@ -1353,7 +1388,7 @@ const ERWAEHNUNG = [
  *  eux un lecteur atteindrait Object sans le nommer. Un champ neuf lu s'ajoute ici, après avoir vérifié WEG. */
 const VOKABULAR = {
   "registerLaden.js": "abdeckung all default gate then warn",
-  "GateSweepTafel.jsx": "abdeckung anker ausDokument ausZweiterQuelle ausgelassen banc beide beleg beweis blockiert brauchtStaging c children className data-blockiert data-fehler data-folge data-funktion data-kontrolle data-spalte data-stand data-tor datei dateien detail downstream ecran ergebnis erzeugtAm fehlt filter find folgen funktion funktionen gate gruen gruende grund includes input isArray join k key kontrolle kontrollen kopf length map modul motif n nichtGespielt nichtZuordenbar offen ohne ohneBeleg onChange onClick orakel pass pdf porte portes profil quelle quellenLauf4 quote quoteSpielbar regel replace result rot schirmeNachAbbildung seiten slice sort spalte stand start statut style sub summe szenario t target title tore unbekannt unlesbar upstream value wrongRole z zeile zeilen",
+  "GateSweepTafel.jsx": "abdeckung anker art ausDokument ausZweiterQuelle ausgelassen banc beide beispiele beleg beweis blockiert brauchtStaging c children className data-anker data-blockiert data-fehler data-folge data-funktion data-kontrolle data-spalte data-stand data-tor datei dateien detail downstream ecran ergebnis erzeugtAm fehlt filter find folgen funktion funktionen gate gesten gruen gruende grund includes input isArray join k key kontrolle kontrollen kopf length map modul motif n nichtGespielt nichtZuordenbar offen ohne ohneBeleg onChange onClick orakel pass pdf phase porte portes profil quelle quellenLauf4 quote quoteSpielbar regel replace result rot schirmeNachAbbildung seiten slice sort spalte stand start statut style sub summe szenario t tage target title tore unbekannt unlesbar upstream value warum wrongRole z zeile zeilen",
   "registerSpalten.js": "beleg beweis datei ergebnis every filter folgen freeze geste grund includes isInteger kontrolle kontrollen length map modul profil replace result spalte stand tor z zeile",
   "sammler.js": "AUDIT erzeugtAm filter grund isArray kontrollen length map modul porte quelle schreibend slice stand tore",
 };
@@ -1427,17 +1462,141 @@ const ZIELE = {
 // ------------------------------------------------------------
 /** Les import() à source calculée : chacun avec sa raison. */
 const IMPORT_BERECHNET = {
+  // 14.11.2026 — TROIS SOURCES CALCULÉES DU HARNAIS B1, arrivées par le socle.
+  //  Elles vivent sous src/ (donc le recensement les lit) mais AUCUNE source de
+  //  l'app ne les charge : mesuré, 0 import de monteIn hors __vorschau__ et des
+  //  outils, et les deux .cjs sont des outils Playwright lancés par node. Le
+  //  build n'en fait aucun module, et ce que leur import() atteint est une vue
+  //  de prévisualisation ou le compteur de session d'un module DÉJÀ servi par
+  //  le serveur de dev — jamais un registre, jamais un lecteur.
+  "src/modules/maTeamB1/__vorschau__/monteIn.jsx : import(/* @vite-ignore */ chemin)":
+    "le harnais de prévisualisation B1 monte une vue dont le chemin vient de l'outil appelant (werkzeug/coque-team.cjs) : @vite-ignore, le build n'en fait aucun module, et ce chemin désigne un composant de __vorschau__, pas un registre",
+  "src/modules/maTeamB1/werkzeug/palette-kein-rpc.cjs : import(u)":
+    "outil Playwright (node) : l'import() s'exécute DANS LE NAVIGATEUR par p.evaluate, sur l'URL du module de garde déjà servi par le serveur de dev (le même module que l'app, ?t=… compris), pour lire ohneSitzungZaehler — jamais un registre, jamais un lecteur, et jamais dans le build",
+  "src/modules/maTeamB1/werkzeug/tap-team.cjs : import(B + \"/src/modules/maTeamB1/__vorschau__/monteIn.jsx\")":
+    "le même outil, l'autre bout : il charge le harnais de prévisualisation par son chemin littéral, dans le navigateur, contre le serveur de dev — une source littérale préfixée de la base, aucun registre",
   "src/components/FaulerBildschirm.jsx : import(/* @vite-ignore */ u)":
     "recharge un morceau DÉJÀ construit, par son URL (cache-bust après un 404 de déploiement) : @vite-ignore, le build n'en fait aucun module, et ce qu'il recharge est ce que le build a servi",
 };
 /** import.meta hors import.meta.env (Vite remplace import.meta.env.X par sa valeur) : chacun avec sa raison. */
-const IMPORT_META = {};
+const IMPORT_META = {
+  // 14.11.2026 — CINQ MENTIONS, ARRIVÉES PAR LE SOCLE, ET AUCUNE NE CHARGE DE MODULE.
+  //  Les quatre premières sont l'ADRESSE d'un gabarit PDF : `new URL(…,
+  //  import.meta.url).href` rend une URL d'ASSET que le build copie et hache
+  //  (audit2 perf P1, 10.11) — jamais un module, donc jamais un registre.
+  //  La cinquième est le crochet du serveur de dev : absent du build.
+  "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/baustellen-checkliste.pdf\", import.meta.url)":
+    "l'adresse du gabarit PDF, rendue en .href : un asset copié par le build, pas un module",
+  "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/interne-baustellenkontrolle.pdf\", import.meta.url)":
+    "la même adresse d'asset, pour le gabarit de la contrôle interne de chantier",
+  "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/lnw-fwd.pdf\", import.meta.url)":
+    "la même adresse d'asset, pour le gabarit LNW-FWD",
+  "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/lnw-infrago.pdf\", import.meta.url)":
+    "la même adresse d'asset, pour le gabarit LNW-Infrago",
+  "src/modules/ma-design/seedPalette.js : import.meta.glob(\"../**/seedPalette.*.js\")":
+    "le SEUL glob de src/, et il charge des modules : l'assembleur des fragments de palette de démonstration. Son motif les nomme par leur fichier (seedPalette.<écran>.js) — mesuré : 11 fragments sous src/modules/, aucun registre (.json) et aucun lecteur ne peut y correspondre. Il est NON eager et sous `import.meta.env.DEV && paletteAktiv()` : en production la condition vaut false dès la compilation, le build n'en garde aucun morceau (le pavé de la l.90-93 dit pourquoi un glob eager, lui, partait dans dist/)",
+  "src/main.jsx : import.meta.hot":
+    "le crochet de rechargement du serveur de dev (il recharge la page) : undefined dans le build, et il ne nomme aucun module",
+};
 /** require : chacun avec sa raison. */
-const REQUIRE_NUTZUNG = {};
+const REQUIRE_NUTZUNG = {
+  // 14.11.2026 — LES 33 `require` SONT TOUS DANS LES OUTILS B1, arrivés par le socle.
+  //  src/modules/maTeamB1/werkzeug/ porte 26 outils .cjs (CommonJS) que NODE lance
+  //  — des sondes Playwright de la fenêtre B1. Mesuré : aucune source de l'app ne
+  //  les charge (seules trois mentions en commentaire), et le build n'en fait aucun
+  //  module. Ce qu'ils requièrent est le pilote du navigateur ou un module de node :
+  //  jamais un registre, jamais un lecteur. Ils sont sous src/, donc le recensement
+  //  les lit — et c'est bien ainsi : le jour où l'un d'eux nommerait un registre, la
+  //  clause le dirait.
+  "src/modules/maTeamB1/werkzeug/coque-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/dispo-aendern.cjs : require('playwright')":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/entwurf-reiter.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/fab-pastille.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/fil-ikonen-44.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/fil-premium.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/fil-verankert.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/gesendet-blatt.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/gruppe-schreiben.cjs : require('playwright')":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/hinweis-tippen.cjs : require('playwright')":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/jw-toucher.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/klick-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/komponist-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/kontrast-dunkel.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/ma-jetons-werte.cjs : require(\"fs\")":
+    "le module « fs » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/ma-jetons-werte.cjs : require(\"path\")":
+    "le module « path » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/ma-jetons-werte.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/palette-kein-rpc.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/pillen-44.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/privat-schreiben.cjs : require('playwright')":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/scroll-bureau.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/sous-ecrans-recouvrement-app.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/sprache-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/tap-team.cjs : require(\"node:fs\")":
+    "le module « node:fs » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/tap-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/team-bureau-geometrie.cjs : require(\"node:child_process\")":
+    "le module « node:child_process » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/team-bureau-geometrie.cjs : require(\"node:fs\")":
+    "le module « node:fs » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/team-bureau-geometrie.cjs : require(\"node:os\")":
+    "le module « node:os » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/team-bureau-geometrie.cjs : require(\"node:path\")":
+    "le module « node:path » de node, chargé par l'outil quand node le lance : hors du graphe de l'app",
+  "src/modules/maTeamB1/werkzeug/team-bureau-geometrie.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/team-suche.cjs : require('playwright')":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+  "src/modules/maTeamB1/werkzeug/vollbild-team.cjs : require(\"playwright\")":
+    "le pilote du navigateur, chargé par node quand l'outil tourne",
+};
 /** eval, Function : du code construit à l'exécution, que ni le build ni ce recensement ne lisent. Chacun avec sa raison. */
 const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
 const PFADE = {
+  // 14.11.2026 — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille que les deux
+  //  premiers : ce sont les noms que le navigateur donne au fichier qu'il
+  //  enregistre, assemblés à l'exécution. Aucun n'est un chemin de module, et
+  //  aucun ne nomme un registre.
+  // 14.11.2026 — TROIS MENTIONS DE PLUS, arrivées par le socle : deux sont du
+  //  TEXTE de commentaire DANS un gabarit de CSS (les feuilles de style de l'app
+  //  sont des gabarits : leur en-tête voyage avec elles), la troisième est le nom
+  //  du fichier de sortie d'un outil .cjs. Aucune ne nomme un chemin de module.
+  "src/modules/ma-profil/profilStil.js : `…t tailles en jetons (table ma-app-tokens.json : --muted → --tx-muted, --line…`":
+    "du TEXTE dans un gabarit de CSS : le commentaire d'en-tête de la feuille nomme la table de jetons du prototype (profilStil.js:11). Aucun chemin, aucun module — et ce fichier n'est pas un lecteur",
+  "src/modules/maTeamB1/werkzeug/tap-team.cjs : \"tap-team.json\"":
+    "le nom du fichier de SORTIE de l'outil B1, par défaut, que node écrit (tap-team.cjs:28) : un nom de fichier produit, jamais un chemin de module ni un registre",
+  "src/styles/ma-app-tokens.js : `…s de l'IMAGE ---------- ma-app-tokens.json « farben » donne, pour chaque coul…`":
+    "du TEXTE dans un gabarit de CSS, même famille : le commentaire explique ce que « farben » de la table de jetons donne (ma-app-tokens.js:49). Aucun chemin de module",
+  "src/lib/storage.js : \".json\"":
+    "la fin du nom du fichier « meine-version-<…>.json » que le navigateur télécharge (storage.js:3354) : un nom de fichier, pas un chemin",
+  "src/modules/diagnose/warteschlange.js : `warteschlange-${…}.json`":
+    "le nom du fichier d'export de la file d'attente, horodaté (warteschlangeExport) : un nom de fichier que le navigateur enregistre, pas un chemin de module",
   "src/lib/backup.js : `josan-backup_${…}-${…}-${…}_${…}${…}.json`": "le nom du fichier de sauvegarde que le navigateur télécharge : jamais un chemin de module",
   "src/lib/dokument/nachweisPaket.js : `Nachweis-Paket_${…}-${…}_${…}_${…}.json`": "le nom du paquet de preuves que le navigateur télécharge : jamais un chemin de module",
   "src/modules/diagnose/components/DiagnoseView.jsx : \"application/json,.json\"": "l'attribut accept du champ de fichier de la restauration : un type de fichier, pas un chemin",
@@ -2056,7 +2215,19 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     // (copié tel quel, jamais lié) ; vite.config.js ne nomme ni autre entrée ni alias.
     expect(eintritte(), "index.html : un script de plus (en ligne ou par src) échapperait au recensement ; s'il ne charge ni un registre ni un lecteur, ajoute-le ici avec sa raison").toEqual(["classique /boot-wache.js", "module /src/main.jsx"]);
     const konfig = lies("vite.config.js");
-    expect([/\binput\s*:/.test(konfig), /\balias\b/.test(konfig)], "vite.config.js : une entrée de plus, ou un alias, échapperaient au recensement").toEqual([false, false]);
+    // 14.11.2026 (LOT H, 11.11) — UN ALIAS EST ARRIVÉ, MAIS PAS DANS LE BUILD.
+    //  Le pin testait le mot « alias » sur TOUT le fichier. Celui qui est
+    //  apparu est `test.alias` : il remplace @electric-sql/pglite par la base
+    //  modèle des BANCS (src/__tests__/_pglite-modell.js). Vitest le lit, le
+    //  build de l'app jamais — il ne peut donc soustraire aucun module de l'app
+    //  au recensement, qui suit les sources littérales depuis src/main.jsx.
+    //  Ce que la clause doit garder, et garde : AUCUN alias du build, aucune
+    //  entrée de plus. Un alias d'app porterait le compte à 2, ou vivrait hors
+    //  du bloc `test:`, et ces trois lignes rougiraient.
+    expect(/\binput\s*:/.test(konfig), "vite.config.js : une entrée de plus échapperait au recensement").toBe(false);
+    expect((konfig.match(/\balias\b/g) || []).length, "un alias de plus dans vite.config.js : s'il est au build, il soustrait des modules au recensement").toBe(1);
+    expect([konfig.includes("alias: [{ find: /^@electric-sql"), konfig.indexOf("alias:") > konfig.indexOf("test: {")],
+      "le seul alias du fichier est celui des bancs (test.alias, base modèle PGlite), dans le bloc test:").toEqual([true, true]);
     const alle = srcQuellen();
     const [erste, zweite] = haelften(alle);
     expect([erste.length, zweite.length].every((n) => n > 200), "deux moitiés").toBe(true);
