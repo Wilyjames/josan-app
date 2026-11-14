@@ -319,3 +319,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Prod 39 faite (17:49Z), err24 0,6 h = 0. Allumages 38 → M6 après REPRIS CTRL.
 - Modèles : répartition M6 + SOCLE-RESEAU en 5.5. Porteurs JAMAIS FAITS : 6 fenêtres M3, OUI. M5 : NAMEN.lnb OK ; drehbuch = DIAG au gel 41 ; r-paie-39 reste chez M5.
 - Passation : protocole GEL/FINAL + ligne PROPRE à M6.ctrl. Aucun REPRIS encore.
+
+## 18:09Z · M4
+- FINAL reçus et vérifiés (section sur le bus, commit ancêtre d'origin) : CTRL @bc4e3d621 (+ addendum @fd0e1bc24, tranché), HORS-LIGNE @1eb79e14de, A11Y-TUTO @ea53d1fc1e, PERF @08caae23a, DATENCENTER @af39783cd. Attendus : A.mig, a2-droits, SOCLE-RESEAU, VERLAUF, RAPPELS. Différés : nav37 (hotfix), ASM×2 (après REPRIS CTRL), DIAG (recréation 5.5).
+- Aucun REPRIS de M6 encore → aucun archivage.
+- err24 prod 0,6 h : 0 erreur. Hotfix Dispo fein : en cours chez nav37.
