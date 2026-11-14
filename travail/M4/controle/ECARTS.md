@@ -337,3 +337,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - ÉCART : RAPPELS a relancé sa suite entière sans feu CTRL (règle VERLAUF) ; accordé après coup, rappel fait.
 - porte-escalier v2 @1667b3d8b4 ACCEPTÉE par a2-droits (40/40, contre-épreuve 4 rouges) → train à fixer par M4.
 - DIAG banc projektion-lecteurs VERT seul (13/1 skip/0) ; ec6d92d53f (E66 145→144) → décision M4.
+
+## 14:24Z — décisions M4 14:23Z appliquées
+- porte v2 → TRAIN 40 (ASM-40). RISQUE ÉVITÉ : la branche @1667b3d8b4 porte H4/KS-15, H6 (train 41), E52, C2 → consigne : apport net des 3 fichiers porte seuls (164+/4-), rien d'autre ne change de train.
+- DIAG ec6d92d53f → 41 en cherry-pick seul (2 fichiers, 0 trailer, 0 conflit sur 2b204b130e), après SQL t41.
+- Gel 39 : M4 a fusionné kontrollen en local @db9e585574, rejeu en cours ; sha final attendu.
