@@ -209,3 +209,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - A.mig doublons ETAT : t40 @1a730ccaf1 (contient 38e8cb5c0d), t41 @67d79fded8 (contient 8e204b3cb8), t42 @2de60b0783 (contient 55ab8a5c30). Delta = ETAT-CIBLE.json seul, 0 trailer.
 - La fiche et l'ETAT de lohn.abschluss_journal_nur_anfuegen sont déjà au candidat 40 : A.mig n'écrit rien (consigne levée).
 - La ligne kvEigen UK-01 existe déjà : travail/M4/lignes/T40/UK-01.txt (l.22-28, src/lib/kvEigen.js).
+
+## 13:39Z — verdict SOCLE sur les FAKTEN de kontrollen @88723899cf, recontrôlé par commande
+- SOCLE : ① et ② CONFORMES ; ③ et ④ conformes sur le fond, avec des corrections. Les 18 citations recalées sont exactes.
+- ③(a) CONFIRMÉ par commande : dans le gel 1d36fd43c5, managementRepository.js l.1294, le `je` de torWache("ln") contient tankbelegDateiLoeschen:"dateien" mais PAS tankbelegDateiWiederherstellen. La porte est donc jugée sur « ln ». La fiche dit recht.bereich "dateien" : c'est FAUX, il faut "ln".
+- ÉCART QUE SOCLE N'A PAS VU : la fiche ③ dit audit.domaene "app", et son zweifel (1) déclare la fiche voisine fausse. C'est FAUX : managementRepository.js l.69-70 déclare son propre logEreignis avec domaene "ln" (ECARTS 13:28Z). Le banc témoin VERLAUF, déjà au gel, prouve "ln" pour les deux portes. La fiche contredit un banc du gel → à corriger en "ln", et le zweifel (1) et (5) est à réécrire.
+- Citations à recaler : ① l.80→81 et l.83-87→83-86 ; ④ l.478→481 ; ③(b) zweifel « aucune ligne » → nommer la l.455 (kraftstoff) ; ④(b) motif à aligner « {} Monat wieder öffnen ».
+- Hors de cette poussée (dette antérieure, à assigner) : fahrzeugAnfrageStellen l.1205→1223 ; monatsWache de fuhrpark l.149/150→151 ; garde-mois d'unterkunft l.70→74.
+- Question de code pour M4 : qui EFFACE la photo (dateien) ne peut pas la RACCROCHER (ln). Il manque probablement tankbelegDateiWiederherstellen dans le `je` (AB-122).
