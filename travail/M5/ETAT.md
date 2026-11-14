@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | GF-04, GF-07, GF-08, GF-06 RENDUS ; F1 | EN COURS | m5/t41-c1a-2-1114@eff7888bc8 | GF-20 attend GF-19 |
+| M2.a2-durch | GF-04, GF-07, GF-08, GF-06, F1 RENDUS ; GF-20 | EN COURS | m5/t41-c1a-2-1114@686211f3b7 | GF-19 rendu, GF-20 parti |
 | M2.s-maplan37 | C1b + REPRISE M3 plan-a (vu 13:01Z) : URGENT 1 FINI (e1 du gel 39, m5/t39-e1-1114 @192241bef1, RENDU …xnyl). plan-a VÉRIFIÉ (RENDU …bg7l) : RÈGLE DURE faite — nom de personne retiré de wocheErsetzenPlan.js l.331 sur m5/t42-f3-plan-a-1114-r @d8d4e464c1 ; P122, P97+clé AUS, kv-nicht-planbar et d2-veraltete sont DÉJÀ faits (preuves, le cadre §4 est périmé depuis c2d2a90da3) ; le banc d2 attend veraltet.js d'un autre couloir (prouvé 22/22 en l'empruntant sans committer) ; le doublon du candidat 40 est une question à trancher. Mon 41/42 : GF-19 et GF-25 finis, GF-21 prêt derrière GF-20 | EN COURS | m5/t39-e1-1114@192241bef1 · m5/t42-f3-plan-a-1114-r@d8d4e464c1 · m5/t41-c1b-1114@ad69ed90f6 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35, GF-06, ST-06, GF-10 RENDU ; ST-02 EN COURS ; puis 5C-R2, F2 | 4 RENDU, ST-02 EN COURS | m5/t41-c2a-1114@d89e517654 | gel 39 = commit à fusionner ; ligne lohnkosten.js pour lohnein ; part smart GF-06 sans porteur |
 | M2.s-wagons37b | (13:06Z) 42 C2b : ST-20, ST-18 faits (lignes T42/ST-18.txt) ; en cours ST-19 puis 23 | EN COURS | m5/t42-c2b-statistik-1114@a8a6971cf9 | — |

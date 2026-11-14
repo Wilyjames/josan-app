@@ -1,0 +1,28 @@
+# T41 · F1 (Zahlen-Cockpit → Stammdaten sur la personne ; sous stammdaten:start_suche) — lignes de src/legacy/App.jsx
+# Déposé par M2.a2-durch (couloir C1a). Source : a/u-app1-ba02-26-1111 @9b305af964 (M1.ba-02), réécrite sur le gel ; reste de l'item sur m5/t41-c1a-2-1114.
+# Base des numéros : tête du gel 39 2e374e8ba3. On REMPLACE la ligne entière, on n'insère jamais.
+# 4 lignes.
+
+## ligne 14 — F1
+FICHIER: src/legacy/App.jsx
+LIGNE: 14
+ANCIENNE: import React from "react"; import { createPortal } from "react-dom"; import { Stammdaten } from "../modules/stammdaten/StammdatenSchirm.jsx";   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
+NOUVELLE: import React from "react"; import { createPortal } from "react-dom"; import { Stammdaten } from "../modules/stammdaten/StammdatenSchirm.jsx"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
+
+## ligne 3983 — F1
+FICHIER: src/legacy/App.jsx
+LIGNE: 3983
+ANCIENNE: function Dispo(props){
+NOUVELLE: function Dispo(props){const [stammSuche,setStammSuche]=useState("");   /* F1 VT2609 #26 (stammdaten:start_suche) : la ligne du Zahlen-Cockpit ouvre les Stammdaten sur CETTE personne */
+
+## ligne 6019 — F1
+FICHIER: src/legacy/App.jsx
+LIGNE: 6019
+ANCIENNE:         {view==="stamm"&&arbzgRegelungRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel} sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre."><ArbzgRegelungSchalter toast={props.toast}/></Sec>}{view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
+NOUVELLE:         {view==="stamm"&&arbzgRegelungRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel} sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre."><ArbzgRegelungSchalter toast={props.toast}/></Sec>}{view==="stamm"&&<Stammdaten key={"stamm|"+stammSuche} startSuche={stammSuche} {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
+
+## ligne 6105 — F1
+FICHIER: src/legacy/App.jsx
+LIGNE: 6105
+ANCIENNE:             week={week} lnState={props.lnState} waState={props.waState} goto={go}
+NOUVELLE:             week={week} lnState={props.lnState} waState={props.waState} goto={(v,z)=>{if(v==="stamm"&&stammdatenStartSucheAn())setStammSuche(stammStartSuche(z));return go(v,z);}}
