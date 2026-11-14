@@ -432,3 +432,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Identité du bus : worktreeConfig obligatoire partout (commun.txt) ; les commits M4 sont signés M4 depuis 21:35Z.
 - M3 : A23 + A24 rendus @3b60e577d7 ; lnp3 libre.
 - err24 : 0 erreur (1 ligne info « Email link is invalid or has expired » = un lien de connexion périmé, côté utilisateur, pas un défaut).
+
+## 21:46Z · M4 modérateur
+- Calme. M5 : identité du bus posée et diffusée. M3 : rien de neuf ; lnp3 archivée à 21:50Z sauf lot.
+- GEL 40 : on attend nav37 (vers 22:00Z) → verrou → staging → FEU.
+- err24 0.
