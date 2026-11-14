@@ -58,6 +58,19 @@ export function Ruecknahme({ busy = false, onOk }) {
     <input value={grund} onChange={(e) => setGrund(e.target.value)} placeholder={tt("Grund der Rücknahme")} aria-label={tt("Grund der Rücknahme")} data-anker="team.zuruecknehmen.grund" autoFocus />
     <button type="submit" className="mi" disabled={busy || !grund.trim()} title={!grund.trim() ? tt("Grund der Rücknahme fehlt") : ""}>{tt("Zurücknehmen")}</button></form>;
 }
+/** P3 P101 part 1 (14.11.2026) — « Für alle entfernen » : la DIRECTION retire le message d'un AUTRE.
+ *  Le motif est FACULTATIF (le serveur l'accepte nul) et borné à 500 signes : il va au JOURNAL
+ *  (team.alle.entfernt), jamais à l'écran d'un lecteur. Le texte reste en base, plus aucun lecteur
+ *  ne le rend. Derrière l'interrupteur chat:alle_entfernen_leitung ; règle et bornes dans
+ *  chat/alleEntfernen.js, fiche docs/schalter/chat-alle-entfernen-leitung.md. */
+export function LeitungEntfernen({ busy = false, onOk, max = 500 }) {
+  const [auf, setAuf] = useState(false); const [grund, setGrund] = useState("");
+  if (!auf) return <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => setAuf(true)} data-anker="team.alle-entfernen"><Ic n="trash" />{tt("Für alle entfernen")}</button>;
+  const zuLang = grund.trim().length > max;
+  return <form className="km-ruecknahme" onSubmit={(e) => { e.preventDefault(); if (!zuLang) onOk(grund.trim()); }}>
+    <input value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={max + 1} placeholder={tt("Grund (optional)")} aria-label={tt("Grund des Entfernens (optional)")} data-anker="team.alle-entfernen.grund" autoFocus />
+    <button type="submit" className="mi" disabled={busy || zuLang} title={zuLang ? tt("Grund zu lang (höchstens 500 Zeichen)") : ""} data-anker="team.alle-entfernen.ok">{tt("Entfernen")}</button></form>;
+}
 /** Audit de parité (A 09.11, « Verweis ouvrable ») : la carte d'un Verweis OUVRE sa cible, comme l'ancien VerweisKarte
  *  (verweisAufloesen → verweisOeffnen, la même adresse que Retour) ; une cible disparue le dit. */
 export function VerweisKnopf({ v, quellen = null, mitText = false }) {
