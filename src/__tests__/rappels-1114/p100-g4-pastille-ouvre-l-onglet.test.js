@@ -167,6 +167,52 @@ describe("P100 G4 ③ la pastille montre la SOMME des n — et la forme d'avant 
   });
 });
 
+describe("P100 G4 ③b un onglet CACHÉ ne compte pas dans la pastille (M4, 14:20Z)", () => {
+  // LA DÉCISION. Au premier jet de la forme (b) la somme ne filtrait PAS par
+  // `da` : je tenais que la pastille montre ce que l'appelant a compté. M4 a
+  // tranché l'inverse, et c'est plus juste : un chiffre qu'on ne peut pas
+  // atteindre est un chiffre qui MENT. Si le seul porteur est caché, la
+  // pastille ne paraît pas du tout (l'écran ne l'affiche qu'à n > 0) et le
+  // clic ouvre le premier onglet disponible — les deux disent la même chose.
+  const da = (s) => s !== "vorschlaege";
+
+  it("le compte d'un onglet caché est retiré de la somme", () => {
+    expect(bereichZahl(BEREICHE, "pruefen", {}, liste(["pruefung", 2], ["vorschlaege", 3]), da)).toBe(2);
+  });
+
+  it("tous les porteurs cachés : la pastille ne paraît pas, et le clic ne mène pas chez eux", () => {
+    const zr = liste(["vorschlaege", 3]);
+    expect(bereichZahl(BEREICHE, "pruefen", {}, zr, da)).toBe(0);
+    expect(bereichZiel(BEREICHE, "pruefen", da, zr, { an: true }))
+      .toBe(ersterReiterIn(BEREICHE, "pruefen", da));
+  });
+
+  it("sans `da`, rien n'est caché : la somme est entière, comme avant", () => {
+    const zr = liste(["pruefung", 2], ["vorschlaege", 3]);
+    expect(bereichZahl(BEREICHE, "pruefen", {}, zr)).toBe(5);
+    expect(bereichZahl(BEREICHE, "pruefen", {}, zr, TOUS)).toBe(5);
+  });
+
+  it("la pastille et le clic ne se contredisent JAMAIS : zéro ⇔ aucun porteur visible", () => {
+    // L'invariant, éprouvé sur les quatre combinaisons de visibilité.
+    for (const cache of [[], ["pruefung"], ["vorschlaege"], ["pruefung", "vorschlaege"]]) {
+      const d = (s) => !cache.includes(s);
+      const zr = liste(["pruefung", 2], ["vorschlaege", 3]);
+      const n = bereichZahl(BEREICHE, "pruefen", {}, zr, d);
+      const ziel = bereichZiel(BEREICHE, "pruefen", d, zr, { an: true });
+      const porteurVisible = ["pruefung", "vorschlaege"].some((s) => d(s));
+      expect(n > 0, JSON.stringify(cache)).toBe(porteurVisible);
+      if (n > 0) expect(d(ziel), JSON.stringify(cache)).toBe(true);
+    }
+  });
+
+  it("un nombre par Bereich ne nomme aucun onglet : `da` ne peut rien y retirer", () => {
+    // La forme d'aujourd'hui ne dit pas DE QUEL onglet vient son compte :
+    // le filtre n'a pas de prise, et on ne devine pas. Rien ne change.
+    expect(bereichZahl(BEREICHE, "pruefen", { pruefen: 3 }, null, da)).toBe(3);
+  });
+});
+
 describe("P100 G4 ④ SANS DANGER : avec les appelants d'aujourd'hui, EIN ne change RIEN", () => {
   it("sans `zahlReiter`, aucun onglet n'est nommé : la règle retombe sur le premier", () => {
     // C'est exactement la forme de MaterialVerfolgung.jsx:830 et de
@@ -206,6 +252,8 @@ describe("P100 G4 ⑤ l'interrupteur : une clé, une fiche, et l'écran s'en ser
     expect(code(ECRAN)).toMatch(/bereichZiel\(/);
     expect(code(ECRAN)).toMatch(/bereichZahl\(/);
     expect(code(ECRAN), "l'écran prend la liste de l'appelant").toMatch(/zahlReiter/);
+    expect(code(ECRAN), "et il passe `da` à la pastille, pour qu'elle ne compte pas un onglet caché")
+      .toMatch(/bereichZahl\(bereiche,\s*b\.id,\s*zahlen,\s*zahlReiter,\s*da\)/);
     expect(code(ECRAN), "l'écran ne lit pas l'interrupteur lui-même").not.toMatch(/schalterAn/);
     expect(code(ECRAN), "et il ne refait pas le choix de l'onglet à la main").not.toMatch(/ersterReiterIn\(/);
   });
@@ -215,5 +263,6 @@ describe("P100 G4 ⑤ l'interrupteur : une clé, une fiche, et l'écran s'en ser
     expect(f).toMatch(/ui:bereich_pastille_ziel/);
     expect(f).toMatch(/ersterReiterIn/);
     expect(f).toMatch(/zahlReiter/);
+    expect(f, "la fiche dit que la somme filtre par `da`").toMatch(/da\(seg\)/);
   });
 });

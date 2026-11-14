@@ -62,9 +62,13 @@ export function bereicheLuecken(bereiche, segs) {
 //   · un seg ÉTRANGER au Bereich n'est ni compté ni ouvert — une liste mal
 //     remplie ne fait pas sortir le clic de son Bereich ;
 //   · un onglet CACHÉ (`da`) n'est jamais ouvert : on prend le porteur
-//     suivant, et à défaut `ersterReiterIn`. La SOMME, elle, ne filtre pas
-//     par `da` : la pastille montre ce que l'appelant a compté, c'est sa
-//     décision, pas la nôtre ;
+//     suivant, et à défaut `ersterReiterIn`. La SOMME non plus ne le compte
+//     pas (M4, 14:20Z) : un chiffre qu'on ne peut pas atteindre est un
+//     chiffre qui MENT. Mon premier jet laissait la somme entière ; la
+//     décision est l'inverse, et elle est plus juste. Du coup la pastille et
+//     le clic ne se contredisent jamais — zéro si et seulement si aucun
+//     porteur n'est visible (clause ③b du banc). Un compte donné par Bereich
+//     ne nomme aucun onglet : là, `da` n'a pas de prise, et rien ne change ;
 //   · `n` n'est un compte que s'il est un VRAI nombre > 0 ("3", NaN, −4 : non).
 //
 //  SANS DANGER AVANT LES APPELANTS. Sans `zahlReiter`, aucun onglet n'est
@@ -88,16 +92,17 @@ const reiterListe = (zahlReiter, id) => {
 /** Un compte n'est un compte que s'il est un vrai nombre > 0. */
 const zahlVon = (n) => (typeof n === "number" && Number.isFinite(n) && n > 0 ? n : 0);
 
-/** Le nombre que la pastille montre : la somme de la liste, sinon le compte par Bereich. */
-export function bereichZahl(bereiche, id, zahlen = {}, zahlReiter = null) {
+/** Le nombre que la pastille montre : la somme de la liste — SANS les onglets
+ *  cachés (`da`) —, sinon le compte par Bereich. */
+export function bereichZahl(bereiche, id, zahlen = {}, zahlReiter = null, da = () => true) {
   const l = reiterListe(zahlReiter, id);
   if (l) {
     const b = (bereiche || []).find((x) => x.id === id);
     if (!b) return 0;
-    return l.reduce((s, e) => s + (e && b.segs.includes(e.seg) ? zahlVon(e.n) : 0), 0);
+    return l.reduce((s, e) => s + (e && b.segs.includes(e.seg) && da(e.seg) ? zahlVon(e.n) : 0), 0);
   }
   const v = zahlen && zahlen[id];
-  return typeof v === "number" ? v || 0 : 0;
+  return typeof v === "number" ? v || 0 : 0;   // un compte par Bereich ne nomme aucun onglet : `da` n'a pas de prise
 }
 
 /** L'onglet qu'ouvre la pastille : le premier de la LISTE qui porte un compte, sinon le premier disponible. */

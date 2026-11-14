@@ -38,8 +38,10 @@ welcher seiner Reiter zuerst drängt. Trägt kein Eintrag eine Zahl, oder ist je
 Drei Grenzen, jede mit ihrer Klausel in der Bank :
 * ein Reiter, der NICHT zu diesem Bereich gehört, wird weder gezählt noch geöffnet — eine schlecht gefüllte
   Liste führt den Klick nicht aus seinem Bereich hinaus ;
-* ein verborgener Reiter wird nie geöffnet ; die SUMME der Pastille filtert dagegen NICHT nach `da` : sie
-  zeigt, was der Aufrufer gezählt hat — das ist seine Entscheidung ;
+* ein verborgener Reiter wird nie geöffnet — und seine Zahl geht AUCH NICHT in die Summe ein
+  (Entscheid M4, 14:20Z) : eine Zahl, die man nicht erreichen kann, ist eine Zahl, die LÜGT. Pastille und
+  Klick widersprechen sich damit nie : die Pastille ist null genau dann, wenn kein Träger sichtbar ist.
+  Eine Zahl PRO BEREICH nennt keinen Reiter — dort greift `da(seg)` nicht, und es ändert sich nichts ;
 * `n` zählt nur als echte Zahl > 0 (`"3"`, `NaN`, `−4` zählen nicht).
 
 ## Ohne Gefahr, auch vor den Aufrufern
@@ -59,7 +61,8 @@ zahlReiter={{ pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: 
 
 Das Beispiel von M4, Wort für Wort : `planung = [ { seg: "woche", n: knapp }, { seg: "ar", n: pruef } ]`.
 `bereichZahl` liest weiter die heutige Form (eine Zahl pro Bereich) und rendet dieselbe angezeigte Zahl ;
-ist eine Liste da, hat sie Vorrang.
+ist eine Liste da, hat sie Vorrang. Der Schirm gibt `da` mit, damit die Summe keinen verborgenen Reiter
+zählt : `bereichZahl(bereiche, b.id, zahlen, zahlReiter, da)`.
 
 Betroffene Zeilen, Modul für Modul (Träger je Modul, M5, NICHT RAPPELS — selber Schlüssel) :
 `src/modules/material/components/MaterialVerfolgung.jsx:830`,

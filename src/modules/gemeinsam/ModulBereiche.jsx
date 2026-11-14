@@ -42,7 +42,7 @@ export default function ModulBereiche({ bereiche = [], aktiv, zahlen = {}, zahlR
     <nav ref={leisteRef} className="mod-bereiche no-print" aria-label={tt("Bereiche")} data-anker={`${anker}.bereiche`}>
       {bereiche.map((b) => {
         const an = b.id === aktiv;
-        const n = bereichZahl(bereiche, b.id, zahlen, zahlReiter);   // P100 G4 forme (b) : la somme de la liste, ou le compte par Bereich comme hier
+        const n = bereichZahl(bereiche, b.id, zahlen, zahlReiter, da);   // P100 G4 forme (b) : la somme de la liste SANS les onglets cachés, ou le compte par Bereich comme hier
         const reiter = b.segs.filter((s) => da(s)).map((s) => tt(reiterLabel[s] || s)).join(" · ");
         return (
           <button key={b.id} type="button" className={"ln-card mod-bereich" + (an ? " an" : "")} aria-pressed={an}
