@@ -24,3 +24,8 @@ Train 39 : gel en cours par M4, branche m4/train39-gel-1114. Recalé : KS-05 →
 
 ## 14.11 ~10:00Z — rééquilibrage (ordre du propriétaire : M3 a ~1,5× moins d'usage)
 M3 : 15 → 10 fenêtres. Repris par M4 : C-KOMM → RAPPELS ; C-LN-b (P80, P82) → DATENCENTER ; C-CSS (P26, P31, P35, P36, R1, P87) → A11Y-TUTO ; LD (P1 P47, P48) → a2-droits. Repris par M5 : C-QM → C6b.
+
+## 14.11 10:56Z — assemblage parallèle (ordre du propriétaire)
+| ASM-40 | session_016ocQJaBFZn4fdYWuTiL7c5 | Opus 5.5 | candidat origin/m4/train40-cand-1114 |
+| ASM-41-42 | session_016ocQJcTAqz4R6akzFvy64g | Opus 5.5 | candidats train41-cand-1114 et train42-cand-1114 |
+M4 = 15 sessions (plafond).
