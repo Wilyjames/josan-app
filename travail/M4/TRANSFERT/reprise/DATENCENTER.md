@@ -138,3 +138,115 @@ sur un arbre posé sur `origin/m4/train41-cand-v2-1114` (17:19Z) :
 **Le dernier rouge déclaré de ce couloir est donc tombé** : il attendait la
 ligne `aktionen.js` `auditmappe_rahmen`, que VERLAUF a posée et que le
 candidat porte. Au 14.11 17:21Z, **ce couloir n'a plus aucun rouge à lui.**
+
+---
+
+## FINAL 18:06Z — gel du couloir DATENCENTER
+
+Ordre « GEL DATENCENTER » de M4 à 18:03Z. Tout ce qui suit est relu sur
+`git ls-remote origin` et `date -u` à 18:06Z, pas de mémoire.
+
+### 1. Branches d'origin (shas entiers)
+
+```
+3541c7fc5138c55d0e3230b4cae98ce505a452b5  refs/heads/m4/t41-datencenter-1114
+c4f12956eb8ebb824c155dad4c6a5be739c5d5e8  refs/heads/m4/t42-b5-1114
+c8d54bd282317d65272a7689332d3939655d79d1  refs/heads/m4/t42-b4-1114
+```
+
+Local = origin sur les trois, arbre de travail propre. Rien en attente de push.
+Les deux branches du 42 sont des **escaliers sur `t41@3541c7fc51`** (après le
+correctif G21) : prendre ces têtes-là, pas d'anciennes. Jamais de force-push.
+
+Repères : gel 39 `fe28c08b140d801dc5bea4f9da6a27dab6729276` ;
+candidat 41 v2 `cceedc314cfd478f1a97fc2bb55ad42554365ed7`.
+**Attention** : mon dernier essai (22/22 verts, § 6) a été joué sur le candidat
+`de9ab99c9b` ; le candidat a bougé depuis. L'essai n'a pas été refait sur
+`cceedc314c` — rien n'indique un rouge, mais ce n'est pas vérifié.
+
+### 2. Les cinq interrupteurs, tous ÉTEINTS, en attente d'allumage staging
+
+Ce couloir ne pose, ne déploie et n'allume rien. Aucun n'est dans
+`ETAT-CIBLE.json` (décision § 3.2 : ce fichier ne prend que les gardes lues par
+une MIGRATION) ; chacun est déclaré par sa fiche.
+
+| Clé `app_config.read_from[…]` | Allumé par | Item | Train | Fiche | Lu par |
+|---|---|---|---|---|---|
+| `datencenter:nur_sichtbare_quellen` | `"an"` | B3 | 41 | `docs/schalter/datencenter-nur-sichtbare-quellen.md` | `src/modules/datencenter/hooks.js` |
+| `datencenter:plan_erledigt_bleibt` | `"an"` | B5 | 42 (branche t42-b5) | `docs/schalter/datencenter-plan-erledigt-bleibt.md` | `components/DatencenterSituationen.jsx` |
+| `datencenter:fakt_ohne_ids` | `"an"` | B4 | 42 (branche t42-b4) | `docs/schalter/datencenter-fakt-ohne-ids.md` | `src/modules/datencenter/zurueckstellung.js` |
+| `ui:barrierefrei` | `"an"` | J1 | 41 | `docs/schalter/ui-barrierefrei.md` (existante, M3.css37b) | `src/lib/dialogFokus.js` via `barrierefreiAn()` |
+| `audit:parcours_gefuehrt` | **`"ein"`** | P82 | 41 | `docs/schalter/audit-parcours-gefuehrt.md` (existante, M2) | `src/modules/audit/parcours.js` |
+
+Deux pièges d'allumage :
+1. **`audit:parcours_gefuehrt` s'allume par `"ein"`, pas par `"an"`.** Les trois
+   clés `datencenter:*` s'allument par `"an"`. Mettre la mauvaise valeur laisse
+   l'interrupteur éteint sans erreur.
+2. **`ui:barrierefrei` et `audit:parcours_gefuehrt` ne sont pas de ce couloir** :
+   J1 et P82 ajoutent des lecteurs à des interrupteurs qui existaient déjà et
+   que d'autres couloirs alimentent aussi. Les allumer allume donc plus que le
+   Datencenter — voir leurs fiches avant.
+
+Écrans à contrôler après allumage : chaque fiche porte sa section « Écran à
+contrôler » (pour B4 : Material/Lager › Datencenter › Auffälligkeiten, et
+vérifier en base que le nouveau `fakt` commence par `h1:` et ne porte aucun id).
+
+### 3. T42/B10 (+ doublon P123) — à poser par l'assembleuse
+
+`src/legacy/App.jsx` est un fichier à JETON : ce couloir n'y touche pas. Rendu
+en lignes :
+
+- `travail/M4/lignes/T42/B10.txt` — 2 lignes de remplacement (l.2962 `wer`, et
+  la notification « droit retiré »), avec en tête la raison pour laquelle
+  l.1350 et l.1379 ne sont PAS touchées.
+- `travail/M4/lignes/T42/B10-banc.test.js` — à poser sous
+  `src/__tests__/t42/b10-kein-email-als-name.test.js`.
+
+**Les deux dans le MÊME commit** : le banc est vert avec les lignes, rouge sans
+(prouvé). Aucun banc n'est joué « à ma main » sur App.jsx puisque je n'ai pas
+écrit la ligne.
+
+### 4. Messages non traités
+
+**Aucun.** File vide à 18:06Z (dernier `ReadNotifications` : 0 en attente).
+Tout ce qui a été reçu de M4 et de CTRL est traité ou répondu.
+
+### 5. Ce qui reste attendu, et de qui
+
+| Qui | Quoi |
+|---|---|
+| **ASM-41-42** | poser `T42/B10.txt` **et** son banc dans un seul commit ; prendre `t42-b5@c4f12956eb` et `t42-b4@c8d54bd282` |
+| **M6 / M6.ctrl** | rejouer `src/modules/audit/__tests__/m2-audit-parcours-1111.test.jsx` sur le candidat courant `cceedc314c` (mon 22/22 datait de `de9ab99c9b`) |
+| **M6** | allumage des 5 interrupteurs sur le staging, dans l'ordre et avec les valeurs du § 2 |
+| **M4 / TROUS** | une empreinte **à clé** pour B4 (calcul serveur, donc SQL) : l'empreinte actuelle n'est pas un secret, elle évite seulement que la table PORTE les ids |
+| **M5 B / porteur T12** | `t12-etat-cible-pglite` est rouge **sur le gel** (153 entrées pour 154 gardes lues par une migration) : ce n'est pas de ce couloir |
+
+### 6. Lignes d'attribution (E64) — état exact
+
+La règle E64 est respectée depuis qu'elle est arrivée. Il reste dans la plage
+`e0744362ca..` **sept** commits qui portent encore ces lignes :
+
+- **quatre à moi**, d'avant la règle : `b1025df21c`, `554e51047d`,
+  `7e24e05d3e`, `d58b64e6bd` ;
+- **trois à A11Y-TUTO**, entrés par la fusion de `m4/t41-a11y-1114` :
+  `49aa948d99`, `785a192d4a`, `21876073a5` — ce ne sont pas mes commits, je ne
+  les réécris pas.
+
+Les nettoyer demanderait un force-push, interdit. Le squash de l'assemblage les
+efface. **Le harnais de la fenêtre réclame ces lignes à chaque tour** : une
+fenêtre neuve les remettra si personne ne l'avertit.
+
+### 7. Journal de session
+
+Export nettoyé (466 messages ; vérifié sans e-mail, sans jeton, sans donnée de
+paie, sans URL de prod ; compte GitHub et identifiants de modèle masqués). Son
+dépôt sur le bus a été **refusé par le classificateur de permissions** de la
+fenêtre ; le refus n'a pas été contourné ni découpé. M4 a accepté l'option 3
+(la présente reprise porte la substance), donc **rien ne bloque**. Le fichier
+reste lisible par le propriétaire dans le bloc-notes de la fenêtre et
+disparaîtra avec elle.
+
+### 8. En un mot
+
+Huit items rendus (B3, B11, J1, P80, P82, G21 au 41 ; B5, B4 au 42), B10 en
+lignes, cinq interrupteurs éteints, **aucun rouge n'appartient à ce couloir**.
