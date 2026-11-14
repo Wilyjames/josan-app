@@ -201,3 +201,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Rouge zurueck-auf-27-10-entscheide ③ : rejoué sur 28aed5a3d5 SANS 432590 (worktree jetable) → 1 échec sur 10, ③. C'est un ROUGE DE BASE, il ne vient pas de 432590. Porteur à désigner par M4.
 - Rouge w4-kv-eigen-adapter ⑥ : il attend la ligne client kvEigen UK-01 (EIGEN_SCHLUESSEL + state:unterkunft_probleme), qui entre avec 432590.
 - Quatre yeux a2-droits demandés.
+
+## 13:38Z — contrôle GEL 39 @1d36fd43c5 (accord du propriétaire 13:35Z, point 2) : CONFORME, par commande
+- Il contient 8c2971bf27. Delta = src/lib/echtzeitKarte.js seul (+38/−8). 0 trailer sur e0744362ca..gel, 0 modèle, anteilig 0, cov hors DANS 13.
+- Reproductible : `node scripts/echtzeit-karte.mjs` relancé dans un worktree jetable du gel → exit 0, arbre propre (la carte écrite = celle du commit).
+- Propriétaire, point 1 : teamleiter → sonder.verdienst_je_person est VOULU. ALLUMAGES-43 l.62 (n°54) ne le cite pas, donc il n'y a rien à corriger. Aucune note d'A.mig ne le cite (grep).
+- A.mig doublons ETAT : t40 @1a730ccaf1 (contient 38e8cb5c0d), t41 @67d79fded8 (contient 8e204b3cb8), t42 @2de60b0783 (contient 55ab8a5c30). Delta = ETAT-CIBLE.json seul, 0 trailer.
+- La fiche et l'ETAT de lohn.abschluss_journal_nur_anfuegen sont déjà au candidat 40 : A.mig n'écrit rien (consigne levée).
+- La ligne kvEigen UK-01 existe déjà : travail/M4/lignes/T40/UK-01.txt (l.22-28, src/lib/kvEigen.js).
