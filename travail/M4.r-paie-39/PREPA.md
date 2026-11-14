@@ -35,3 +35,7 @@ Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on 
 - GfCockpit → C1a : lignes remises dans GFCOCKPIT-POUR-C1A.md.
 - ST-03/ST-04 : je les prépare comme si je les portais (sans code) ; porteur, D1/D3–D6, GF-14 : M4 tranche.
 - Pas de recalage : je règle les conflits ici, en reprenant le commit utile sur le gel définitif.
+
+## Ajouts train 41 (M5 …z39n, 09:24Z) — sur le candidat de gel @e80fdb44ef
+- 5C-R2 · m3/t36-w2-38-1113-wip@13a47f4fc1 (23 commits propres, base prod 37 @3bba51ba4b) · commit utile 064d7a3db0 (« MonatView sort d'App.jsx ») + 5d7529b854 (6 lecteurs suivent MonatView) · App.jsx 151/151 (remplacement, 22520 lignes gardées), statistik/MonatView.jsx +171 (neuf) · conflits du commit seul : App.jsx, src/__tests__/_quelle.js · M · JETON App.jsx ; APRÈS 5C-R1 (M4) ; relecture d'abord. ATTENTION : la branche contient aussi W1 (SpeicherView.jsx +163, speicherAlle.js +27, absents du gel) et LIENS/WORTLAUT (docs) : je ne reprends que la part MonatView.
+- F2 · a/u-app1-ba07-f9-1111@3634b62af1 · bcd5b4a6d1 (+ banc 3634b62af1) · App.jsx 6/6 dans MonatView (colonne « Ist h », ancre monat.ist-h, heures seules, aucun montant) · istStunden.js déjà sur le gel · conflit App.jsx sur le gel · P · APRÈS 5C-R2 : les 6 lignes vont alors dans statistik/MonatView.jsx, sans jeton. AUS à ajouter (la source n'en a pas).
