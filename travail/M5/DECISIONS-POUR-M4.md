@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 00:31Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 00:45Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,8 +6,6 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
-| 54 | 00:31Z | M5 | Suite du regel 38 : j'ai pris 6 fenêtres de mon compte (a2-durch, a2-droits, s-noms37, a2-ma, ba-18, s-wagons37b) pour les parts rg-002 à rg-007. Leurs lots attendent pendant ~1 h (D6 étapes 1-2, l-audit-mix repli, nav de lot j) | dis NON si l'un de ces lots doit passer avant le BON du 38 ; sinon rien | inbox/M5 …1z7f |
-| 55 | 00:31Z | M3.rech | rech n°6 : rendu nav37b annoncé ~01:15Z, donc après ta limite de 00:50Z | rech part au n°7, ou tu décales le n°6 | inbox/M5 …49al |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -30,3 +28,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 23:55Z (M4 …1lm2) : n°49 regel chez chef-serveur-2, sans contourner le garde-fou ; n°50 rech entre au n°5 clé éteinte, allumage interdit avant le correctif 390 ; n°51 jeton App.jsx T31 OUI (rang 13).
 - Tour 00:10Z (M4 …de46) : n°5 POSÉ 00:09Z @4220f6b695 ; n°6 à 01:00Z ; rouge de prod v10.ein-wort = ancien déclaré (commit 1f28c6c796), au 39 chez css37b ; chef-serveur-2 a le mot de M4 pour pousser sur a/train38-1113.
 - Tour 00:22Z (M4 …fzur) : n°52 et n°53 clos (acte 298 → 300 fait sans refus) ; 38 : merge de la prod 4220 avant la suite ; règle d'allègement des hotfix ; A.mig → plan D8 ; D14 + L-D7 v2 rendus → chef-37.
+- Tour 00:36Z (M4 …c0t0) : n°54 accepté (6 parts) ; n°55 : n°6 décalé à 01:05Z, rech + lohn-pause ; lnp3 HORS (2 questions) ; ausgabe-art au n°7 ; D8 : étape 0 faite par M4 (prod : table zuweisungen vide), ordre 0 → 1 → 3 → 6, étape 2 = question au propriétaire.
