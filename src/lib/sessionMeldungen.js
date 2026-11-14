@@ -11,6 +11,7 @@
 //  Preuve : src/__tests__/agenten-axe-r23-a7-die-panne-beschuldigt-niemanden.test.js
 // ------------------------------------------------------------
 import { tt } from "../i18n.js";
+import { istSpeicherVoll } from "./sitzungsmagazin.js";
 
 // ============================================================
 //  02.09.2026, agents — « La connexion accuse la personne dès qu'elle
@@ -47,6 +48,14 @@ import { tt } from "../i18n.js";
 export const anmeldeFehlerText = (error) => {
   const st = Number(error && error.status) || 0;
   const wortlaut = `${(error && error.name) || ""} ${(error && error.code) || ""} ${(error && error.message) || ""}`;
+  //  23.10.2026 — URGENCE PRODUCTION (voir lib/sitzungsmagazin.js) : le
+  //  `QuotaExceededError` du NAVIGATEUR (« … exceeded the quota ») tombait
+  //  dans la branche du 402 par le seul mot « quota », et l'écran annonçait un
+  //  service coupé pendant que Supabase répondait normalement. Le magasin
+  //  plein de CET appareil n'est ni une panne du service ni un mot de passe
+  //  faux : il a sa propre phrase, lue AVANT toutes les autres.
+  if (istSpeicherVoll(error))
+    return tt("Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.");
   // S081-3 — « PAS DE CONNEXION » REPONDAIT A TOUT CE QUI N'AVAIT PAS DE
   // STATUT. Le `st === 0` passait AVANT les trois autres causes, et `status`
   // manque sur beaucoup d'erreurs de `@supabase/auth-js` : une limite de
