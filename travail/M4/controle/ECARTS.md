@@ -384,3 +384,7 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 41 @73186c5b3d conforme ; p72 3bb7a3ff68 conforme → 41 ; bisection 4 rouges feu ASM.
 - Rouges à M4 : GfReiter (C1a, 41), e2-stammdaten (4), nav37 (a) 233dc702bc import statique, (b) 845d5629fa CSS sans clé, (c) 16f79f256e 44px sans clé (40).
 - DIAG feu (a) au 41 + l1b:138.
+
+## 15:18Z — staging posé par M4 (fe28c08b14, 10/10 rc=0, front B38gCppZ, err24 0) ; nav37 saisi en priorité (condition 1 du verrou). Verrou prod non donné.
+- P49 v3 REFUSÉE (a2-droits : renommage key contourne trg_17 depuis v1) → A.mig v4 ; pas de feu SQL 42 avant.
+- 41 @202fb77b83 (ETAT client, t12+k26 16/16) ; 42 @1141384e4c t12 rouge d attente (3 gardes lohn:* du SQL 42).
