@@ -364,7 +364,7 @@ export function mitLohnkosten(res, agregat) {
 
 // ============================================================
 //  ST-12 (train 41, C2b Statistik) — LE LOHN PAR CHANTIER, CALCULÉ PAR LE SERVEUR.
-//  Interrupteur `statistik.lohnkosten_server` (fiche docs/schalter/statistik-lohnkosten-server.md).
+//  Interrupteur `statistik:lohnkosten_server` (fiche docs/schalter/statistik-lohnkosten-server.md).
 //  Code neuf en FIN de fichier : ce fichier est cité par numéro de ligne (gate-sweep).
 //
 //  La fonction serveur `lohnkosten_je_baustelle(p_monat text, p_demo boolean)` (SQL rédigé par M1.a3-sql,
@@ -377,7 +377,7 @@ export function mitLohnkosten(res, agregat) {
 //  EIN (« an »), en mode équipe : pour chaque MOIS regardé, l'agrégat du serveur remplace celui de la clé ;
 //  les autres périodes (semaines, année) gardent la clé. Hors mode équipe : rien ne change.
 // ============================================================
-export const LOHNKOSTEN_SERVER_SCHALTER = "statistik.lohnkosten_server";
+export const LOHNKOSTEN_SERVER_SCHALTER = "statistik:lohnkosten_server";
 export function lohnkostenServerAn() { try { return schalterAn(LOHNKOSTEN_SERVER_SCHALTER) && istTeamModus(); } catch { return false; } }
 
 /** Les mois (YYYY-MM) des périodes « monat » regardées, sans doublon, triés. */
