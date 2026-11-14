@@ -21,3 +21,10 @@ Lire travail/M4/plan/ORGANISATION-PARALLELE.md. Départ MAINTENANT sur e0744362c
 - nav37 → captures en continu sur les candidats, dès qu'un item à écran est fusionné.
 - ASM-40 / ASM-41-42 (nouvelles) → accusé, puis fusion au fil de l'eau. Les RENDUS des fenêtres vont à elles par CTRL.
 - Fenêtres de bancs (quarts 1, 2, 3A, 3B) → finir les quarts du gel 39 d'abord, puis leurs items.
+
+## 10:58Z
+DÉCISIONS M4 : P59 → ma:offline_verfall (AUS), sauf si G5 (SOCLE, offline:ausstand_verfall) a le même comportement dans le même fichier src/lib/storage.js → alors une seule clé et un seul écrivain (SOCLE). P18 → plan-b porte ses 11 lignes de src/lib (befehle.js, bugs947/umbenennen.js, sitzung-tot.js), relecture tierce par a2-droits.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- CTRL lui-même → vérifier P59 contre G5 (storage.js : même comportement ?) et que personne d'autre n'écrit les 3 fichiers de P18 aux trains 40–42 ; verdict dans ton rapport de 11:06Z.
+- SOCLE → dire s'il écrit src/lib/storage.js et ce que fait exactement G5 → PROCHAINE ÉTAPE : réponse à CTRL à la passe.
+- a2-droits → relecture tierce de P18 (src/lib) à la fusion → PROCHAINE ÉTAPE : quand ASM-40 fusionne m3/t40-p18-1114.
