@@ -4,7 +4,7 @@ Preuves : travail/M2.nav37/visuel-38/RENDU.md et prod46b5/ ; inbox/M4 …1d43, �
 | n° | défaut ancien | porteur | état |
 |---|---|---|---|
 | A1 | Stammdaten (master) : toast « HTTP 404 » sous AUS | M2.a2-durch | PRIS ; plan : StammdatenSchirm.jsx l.557 + l.1193 (2 lignes remplacées) ; banc poussé m2/a2-durch-a1-1114 @5de75eb6a8 ; OUI de M4 01:34Z ; correctif @22a0066b5c (2 lignes), lecteurs 44/44 ; attend nav37 ; donné 01:15Z |
-| A2 | Stammdaten (master) : 20 textes collés à 390 | M2.s-noms37 | PRIS, plan envoyé ; donné 01:15Z |
+| A2 | Stammdaten (master) : 20 textes collés à 390 | M2.s-noms37 | RENDU @a485d738d5 (propres 1449, 0 rouge neuf) ; écran chez nav37 ; donné 01:15Z |
 | A3 | Unterkunft à 390 : onglet actif caché, badge coupé | M1.a2-ma | RENDU @31ba7fbe59 ; nav37 après la nav du 38 ; donné 01:15Z |
 | A4 | .jg-root qui déborde à la connexion | M1.a2-ma (après A3) | diagnostic demandé à nav37 ; donné 01:15Z |
 | A5 | Finanzen : fin-bst-liste qui défile à 390 | M2.s-wagons37b | CLOS par M4 01:34Z : pas un défaut (règle K3 fin-telefon gardée) ; donné 01:15Z |
