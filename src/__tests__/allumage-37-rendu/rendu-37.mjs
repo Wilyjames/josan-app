@@ -333,6 +333,10 @@ const SCHIRME_CLES = [
   // (App.jsx view "abweichungen" → NkRegister). Effets surtout serveur : on juge l'écran avec la clé EIN (zeichen null, comme 307/310).
   { nr: "L17-chat", drole: "mitarbeiter", tab: "chat", wurzel: '.macontent[data-ma-tab="chat"]', zeichen: null },
   { nr: "L20-nk-qm", drole: "qm", view: "abweichungen", wurzel: '[data-anker="abweichungen.tor"]', zeichen: null },
+  // L38-A (clone M5, 14.11, prod d1566 = train 38) : 12 gardes client. Écrans : Durchführung (App.jsx view "durchfuehrung", volet df-volet)
+  // et Lohn › Monat (lohnauto) ; + 315-ma-heute (Für dich), 315-ma-profil (Meine Unterschriften), 302 (Lage : Ketten-Kompass). zeichen null.
+  { nr: "L38-df", drole: "chefin", view: "durchfuehrung", wurzel: DISPO_WURZEL, zeichen: null },
+  { nr: "L38-lohn", drole: "lohn", view: "lohnauto", wurzel: '[data-anker="lohnauto"]', zeichen: null },
   { nr: "D5-dokument", drole: "verwaltung", view: "dokumente", vorher: [{ text: "Fabian Nack" }], wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="dokument"]', zeichenEin: true },
 ];
 const ALLE = [...SCHIRME_CLES, ...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
