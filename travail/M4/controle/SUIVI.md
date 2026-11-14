@@ -708,3 +708,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:16Z — passe 13:14Z
 - Gel 2e374e8ba3 ; kontrollen @88723899cf en relecture SOCLE ; liens à refaire. 40 @e90755a8e5 contient le gel ; 41 @c75ff7fa67 et 42 @28dce0b061 = gel en squash, 24/31 fichiers identiques (manquent cb0202, e5aa, 2e37 et la tête du 40) → cascade ordonnée. m3/* : aucun push. Passe suivante 13:29Z (prompt corrigé : date -u seul, lire la sortie, puis écrire).
+
+## 13:17Z
+- M4 13:15Z : recalages 300→303 et 562→565 OUI (DIAG, sa branche) ; ba04-8 = item du 39 à finir au 39 (M5 m5/t39-ba048-1114) ; domaene Tankbeleg → VERLAUF m4/t39-verlauf-1114 depuis 2e374e8ba3. Gel restant : kontrollen, liens, ba048, domaene.
+- A.mig : t42 @47e640c5c3 (E3, P101 v2, A14, A16 ①–④, ETAT), t41 @8e204b3cb8 (ST-12 433299), t40 @28aed5a3d5 (ETAT). 432590 PAS encore posée → relancé. DELETE de kv_blob_aus_zurueck (433660 l.338) → M4. Quatre yeux A14/P101 v2/A16 → a2-droits.
+- PERF : t40 ⑦ (aucun comportement d'app) → M4, reco OUI ; OUI H7 renvoyé ; question maSteht (coque ou App).
