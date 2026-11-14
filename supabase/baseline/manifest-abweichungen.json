@@ -23,7 +23,7 @@
     "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)": "corps de 030100, jamais posée, règle du propriétaire (REGLES.md) ; décision M1 13.11 05:58Z"
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432720 (Q6, m2/q6-je-konto-1112) : 28 écarts — table rechte_je_konto (RLS, lecture : le compte et rechte.write ; aucune écriture directe), 5 fonctions rechte_je_konto_* ; authorize et hat_recht_fuer GREFFÉS (corps de la Production + « or rechte_je_konto_gilt_fuer », retour exact par le ROLLBACK écrit) ; interrupteur AUS (read_from « rechte.je_konto ») ; posée APRÈS 420600. · 20261113433070 + 20261113433080 (D8 étapes 1 et 3, A.mig, sous AUS d8:ohne_zuweisungen) : POSÉES en Production (n°9 du 14.11), mais la photo manifest-produktion.json est antérieure : 1 fonction neuve (d8_ohne_zuweisungen) + 4 corps greffés (presence_genehmigt_pruefen, schicht_storno_benachrichtigen, schicht_version_sync, push_nicht_stoeren_lage) ; mesurés par m02 sur le candidat gel 39 e0744362ca le 14.11 ; retirer ces 2 lignes quand la photo de la Production sera refaite. · 20261113432910 (A3-a3-sql-01, m1/a3-sql-fix-1113) : 5 écarts — les 2 fonctions et le déclencheur de l'interrupteur fuhrpark:fahrzeug_notiz_eng (AUS), mesurés par rekonstruktionPruefen le 13.11.",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432720 (Q6, m2/q6-je-konto-1112) : 28 écarts — table rechte_je_konto (RLS, lecture : le compte et rechte.write ; aucune écriture directe), 5 fonctions rechte_je_konto_* ; authorize et hat_recht_fuer GREFFÉS (corps de la Production + « or rechte_je_konto_gilt_fuer », retour exact par le ROLLBACK écrit) ; interrupteur AUS (read_from « rechte.je_konto ») ; posée APRÈS 420600. · 20261113433070 + 20261113433080 (D8 étapes 1 et 3, A.mig, sous AUS d8:ohne_zuweisungen) : POSÉES en Production (n°9 du 14.11), mais la photo manifest-produktion.json est antérieure : 1 fonction neuve (d8_ohne_zuweisungen) + 4 corps greffés (presence_genehmigt_pruefen, schicht_storno_benachrichtigen, schicht_version_sync, push_nicht_stoeren_lage) ; mesurés par m02 sur le candidat gel 39 e0744362ca le 14.11 ; retirer ces 2 lignes quand la photo de la Production sera refaite. · 20261113432910 (A3-a3-sql-01, m1/a3-sql-fix-1113) : 5 écarts — les 2 fonctions et le déclencheur de l'interrupteur fuhrpark:fahrzeug_notiz_eng (AUS), mesurés par rekonstruktionPruefen le 13.11. · 20261113432980 (E7 K27.6b, m1/e7-qcm-1113) : 3 écarts — app_state_notation_korrektur_recht() et son déclencheur trg_19 sur app_state (state:notation), sous read_from[notation:note_korrigieren_server] AUS. · 20261113432990 (E7 W1D.1, m1/e7-qcm-1113) : 5 écarts — buero_minuten(text), app_state_buero_ueberlappung() et son déclencheur trg_19b (state:buero), sous read_from[lohn:buero_ueberlappung_server] AUS. · 20261113432970 (E7 K26.7d + K26.7c, m1/e7-qcm-1113) : 13 écarts — table fermée e7_432970_zusatz (ACL postgres + service_role seulement), e7_notation_dispo_schalten(boolean), e7_notation_dispo_schalter_folgen() et trg_95 sur app_config ; sous read_from[notation:dispo_zusammenfassung] AUS, la spec de state:notation est inchangée. · 20261113433010 (E7 K1-MA-SCHUTZ, m1/e7-qcm-1113) : 2 écarts — corps de app_state_ma_sitzung() (règle de prod 20261103120000 d'abord, puis type de compte) et de rechte_setzen(jsonb) (corps 20261028030000 + verrou de la colonne Mitarbeiter), sous read_from[ma:schutz_kontoart] AUS : même résultat que la prod. · 432980 et 432990 réalignent aussi la sonde dokumente_wache_probe (dokumente_probe_wachen_angleichen, comme 432270) : +1 écart chacune (probe_trg_19 / probe_trg_19b). · 20261113432360 (m2/a2-droits-verlauf-1113, numéro A.mig …jwbt) : 6 écarts — verlauf_austritt_satz_zeile et verlauf_austritt_satz_maske_an neuves (fonction + corps), verlauf_details_maske et verlauf_direkt_verdeckt redéfinies (corps) ; interrupteur À LUI verlauf:austritt_satz_maske (M1 …2x7a), AUS : sorties d'aujourd'hui ; mesurés M2.a2-droits 13.11 par db-manifest vergleich.",
     "20261113432920": [
       "funktion:koord_t1_urteil(p_op text, p_key text, p_alt text, p_neu text)",
       "koerper:c15_e18_garde()",
@@ -1453,6 +1453,74 @@
     "20261113432680": [
       "funktion:arbzg_regelung_setzen(p_an boolean)",
       "koerper:arbzg_regelung_setzen(p_an boolean)"
+    ],
+    "20261113432990": [
+      "funktion:app_state_buero_ueberlappung()",
+      "funktion:buero_minuten(p text)",
+      "koerper:app_state_buero_ueberlappung()",
+      "koerper:buero_minuten(p text)",
+      "trigger:app_state.trg_19b_app_state_buero_ueberlappung",
+      "trigger:dokumente_wache_probe.probe_trg_19b_app_state_buero_ueberlappung"
+    ],
+    "20261113433050": [
+      "funktion:meine_dokumente()",
+      "koerper:meine_dokumente()"
+    ],
+    "20261113433090": [
+      "funktion:d8_zuweisungen_zu()",
+      "funktion:d8_zuweisungen_zu_garde()",
+      "koerper:d8_zuweisungen_zu()",
+      "koerper:d8_zuweisungen_zu_garde()",
+      "trigger:zuweisungen.trg_000_d8_zu"
+    ],
+    "20261113433100": [
+      "funktion:d8_buero_zeilen()",
+      "koerper:buero_tag_nicht_doppelt()",
+      "koerper:d8_buero_zeilen()"
+    ],
+    "20261113433110": [
+      "funktion:arbzg_zeile_tor()",
+      "funktion:d8_arbzg_zeilen()",
+      "koerper:arbzg_schicht_tor()",
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)",
+      "koerper:arbzg_zeile_tor()",
+      "constraint:schicht_zeilen.arbzg_zeile_tor",
+      "koerper:d8_arbzg_zeilen()",
+      "trigger:schicht_zeilen.arbzg_zeile_tor"
+    ],
+    "20261113433130": [
+      "constraint:audit_kette.audit_kette_art_check",
+      "funktion:audit_kette_purge_kopf(p_grenze timestamp with time zone)",
+      "funktion:audit_kette_siegel_inhalt(p_kopf text, p_bis_id bigint, p_nach_seq bigint)",
+      "koerper:audit_kette_pruefen()",
+      "koerper:audit_kette_purge_kopf(p_grenze timestamp with time zone)",
+      "koerper:audit_kette_reprise_inhalt(p_sicherung_id uuid, p_bis_id bigint)",
+      "koerper:audit_kette_siegel_inhalt(p_kopf text, p_bis_id bigint, p_nach_seq bigint)",
+      "koerper:s2_aufbewahrung_purgen(p_anwenden boolean, p_stichtag timestamp with time zone)"
+    ],
+    "20261113432360": [
+      "funktion:verlauf_austritt_satz_maske_an()",
+      "funktion:verlauf_austritt_satz_zeile(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_austritt_satz_maske_an()",
+      "koerper:verlauf_austritt_satz_zeile(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_details_maske(p_aktion text, p_payload jsonb, p_euro boolean)",
+      "koerper:verlauf_direkt_verdeckt(p_aktion text, p_payload jsonb)"
+    ],
+    "20261113433300": [
+      "funktion:app_state_stunden_fiche_eigen(p_key text)",
+      "koerper:app_state_ma_eigene_garde()",
+      "koerper:app_state_schreibbar(p_key text)",
+      "koerper:app_state_stunden_fiche_eigen(p_key text)"
+    ],
+    "20261113432950": [
+      "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
+      "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
+    ],
+    "20261111429943": [
+      "funktion:abschluss_journal_nur_anfuegen_an()",
+      "koerper:abschluss_journal_nur_anfuegen_an()",
+      "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
+      "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
     ]
   },
   "jamais": {
