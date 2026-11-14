@@ -18,3 +18,9 @@ Hors couloir, non pris : PN-06 (Lohnbuch, abschluss, durchfuehrung) est sur la m
 - PN-15 : ses 3 fichiers src/lib y sont déjà, à l'octet → PN-15 est dans le 39. Plus rien à faire ; la question du porteur de src/lib tombe.
 - PN-14 : toujours absent (0 référence dans App.jsx), merge-tree propre.
 - PN-01..05 : les mêmes 3 conflits (LvLosePanel, LvWaechter, ProjekteBereich). Je les règle moi-même, sans recaler (ordre du propriétaire).
+
+## Ajouts M5 (…77a3, 09:24Z), relus sur le gel candidat @e80fdb44ef
+| item | train | source @tête | conflit avec le gel | fichiers | taille | note |
+|---|---|---|---|---|---|---|
+| R3 (ba04-7) | 41 (allumage 43) | a/l-refus-9-1111 @4ed5efa71b (1 commit) | src/supabase.js (fin de fichier, +33 lignes) : je le règle | src/supabase.js, docs/schalter/ecrire-direkt-part.md, 1 banc pglite | P | Clé `ecrire:direkt_part` AUS ; valeur d'allumage « ein » (pas « an »). Absente du gel. l-refus-7 ne se pose pas. |
+| GF-26 (PJ-02 réserve) | 42 | jamais écrit ; défaut dans coord/audit-gfcockpit @8a1dfd3055 AUDIT.md:26/:45 | — | src/modules/projekte/logic.js (≈ l. 427-429, pas koordination/logic.js comme dit le PLAN-4) + 1 banc | P | Prouver d'abord par un banc rouge : l'alias « af:<id> » masque le candidat d'une autre personne au même rang. Aucun jeton, migration ni interrupteur. Prépa reçue de M2.s-maplan37 (…5jem). |
