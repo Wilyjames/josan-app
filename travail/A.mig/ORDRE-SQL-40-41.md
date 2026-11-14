@@ -102,3 +102,16 @@ Manifeste : l'exception et sa raison entrent dans supabase/baseline/manifest-abw
 - 40-3 432990 v2 (P08) : inchangée, avant 433100 ; interrupteur lohn:buero_ueberlappung_server AUS ; 20261031142900 NON reprise.
 - 40-9 432940 et 40-10 432950 (D5, hors ordre déclaré, md5 67660d7a / bd558c84) : posées après elles, 432960, 433070 et 433080 ; 0 objet commun. Bancs (côté M1/M3) : d4-bestaetigung-erinnerung, d5-39-432950, tour9-wa-ohne-kv-spiegel, tour10-t9-majeurs.
 - 41 : P26 = 433305 (miroir seul : dernier insert kv_zeilen_domaenen retiré, ligne de rollback correspondante retirée de l'en-tête) ; corps md5 432bd79d ; dry-run f39 : 2 passes OK, kv_spiegel_quellen OUI, kv_zeilen_domaenen 0 ligne.
+
+## TRAIN 40 : ORDRE FINAL (M4 10:21Z) ; E7 entier avancé ; A5, A7 et B15 sortent du 41
+1. E7 = P19 : 433010 → 432970 → 432980 → 432990 (= P08) → 433050 (433050 après 433010, 432990 avant 433100)
+2. E1 : 433090 v2 → 433100 → 433110
+3. F2 : 433130
+4. paie : P04 433000 → P05 432360 → P06 429943 → P07 433300
+5. D5 : 432940 → 432950
+Dry-run local : base f39 = prod + 433070/433080/432680 + les 8 du train 39, AUCUN fichier du 41 ; les 15 passent dans cet ordre (passe 1). Passe 2 : tout rejoue, sauf 433000 (refus voulu). Donc aucune dépendance vers le train 41 (condition ① de M4).
+Interrupteurs (condition ②), tous AUS :
+- 433010 : ma:schutz_kontoart. Le verrou « colonne Mitarbeiter » de rechte_setzen exige v_k1. rechte_setzen n'est redéfinie par aucune posée depuis 20261028030000 : la reprise mot pour mot reste juste.
+- 432970 : notation:dispo_zusammenfassung ; 432980 : notation:note_korrigieren_server ; 432990 : lohn:buero_ueberlappung_server ; 433050 : ma:meine_dokumente.
+- E1 : d8:* ; P04 à P07 et D5 : voir leurs fiches.
+Train 41 restant : A8 433210, C2 433220, D5 433230, A14 433270 (sur le corps de 433010), D8 433280, B16 433290 + 433295, H1 433260, P26 433305.
