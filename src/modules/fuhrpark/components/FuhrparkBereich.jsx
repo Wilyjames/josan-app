@@ -59,7 +59,7 @@ import {
   fahrzeugAuswahlLabel,
   // 05.09.2026, S46 — l'emport CHIFFRÉ de la suppression (boîte + trace).
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText,
-} from "../logic.js"; import { tuevNeuEintragen } from "../tuevNeu.js"; import { FS_PFLEGE_REFUS } from "../logic.js"; import { hatRecht } from "../../../lib/rechte.js";
+} from "../logic.js"; import { tuevNeuEintragen } from "../tuevNeu.js"; import { FS_PFLEGE_REFUS } from "../logic.js"; import { hatRecht } from "../../../lib/rechte.js"; import { schalterAn } from "../../../data/backendFlag.js";   // A9 (T42)
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
 import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
@@ -948,7 +948,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 //      chaque Mitarbeiter avant toute remise de véhicule. ----
 function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-FUHRPARK 12 (P069-02) : `drole` — sans le droit « Führerscheine pflegen », ✎ le dit dès le tap
   const lf = useFuhrparkFilter(mitarbeiter, fuehrerscheinFelder, fp, null);   // 09.11 (LAUF 4, FUHRPARK-SUCHE) : la recherche « Mitarbeiter suchen » parle la grammaire du module
-  const [edit, setEditRoh] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); const setEdit = (x) => (x && !edit && !darfFs ? toast && toast(tt(FS_PFLEGE_REFUS), "err") : setEditRoh(x)); const fsRef = useFormularSichtbar(!!edit); // {maId,nummer,klasse,gueltigBis} — REV-FUHRPARK 17 (P099-02) : le formulaire vient à l'écran
+  const [edit, setEditRoh] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); const fsNurLesenAn = (() => { try { return schalterAn("fuhrpark:fuehrerschein_nur_lesen"); } catch { return false; } })();   /* A9 (T42) : l'avis « Nur lesen » seulement sous Schalter EIN */ const setEdit = (x) => (x && !edit && !darfFs ? toast && toast(tt(FS_PFLEGE_REFUS), "err") : setEditRoh(x)); const fsRef = useFormularSichtbar(!!edit); // {maId,nummer,klasse,gueltigBis} — REV-FUHRPARK 17 (P099-02) : le formulaire vient à l'écran
   const liste = lf.liste;
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
@@ -961,7 +961,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
       <div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span>
         <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
+        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>{fsNurLesenAn && !darfFs && <div className="hint" data-anker="fuhrpark-fuehrerschein-nur-lesen">👁 {tt("Nur lesen: Führerscheine pflegt, wer das Recht „Führerscheine pflegen“ hat.")}</div>}{/* A9 (T42) : sans le droit, la base des permis se LIT, et l'écran le dit d'emblée */}
         {/* n°333 : les quatre états, comptés sur le MÊME ensemble que le
             tableau — et les entrées qui n'appartiennent à personne se disent
             au lieu d'être silencieusement retirées du compte. */}
