@@ -16,15 +16,15 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 RÉSERVE rech : l'onglet « 2025 » n'est lu par AUCUN des deux lecteurs (en-têtes non reconnus, sauté en silence) : pas une régression, mais un MANQUE → lot au 39 (M3.rech ; il lui faut les en-têtes seuls de cet onglet, donnés par M4).
 ## DÉPLOIEMENT n°9 (03:15Z, après la pose du 38) — 02:19Z
 Base : 41551759f5. bande Zentrale m4/hotfix-zentrale-390-1114 @8816cb7849 ; lnp3 m3/ln-papier-mehrfach-37-1113 @da84c5d783 ; ArbZG m4/hotfix-arbzg-schalter-1113 @9790e0352a. Aucun n'a BON + rendu nav.
-## TRAIN 38 (pose par UN commit de M4) — 02:33Z
+## TRAIN 38 (pose par UN commit de M4) — 02:46Z
 TÊTE : a/train38-1113 @945914d17c = f5698 + 1 commit (acte déclaré présumés 558 → 562, voie (a), OUI M4 ; 1 fichier de test, 3 lignes remplacées). Vérifié par M5 : 0 auteur « Claude », 0 signature sur la part du 38, 22520/21440/1901.
 PIÈCES :
 - suite node 8/8 verte (sur 772a ; depuis : 2 commits de registre / test, aucun écran) ;
-- nav37 (1-264) : 2486/2494 ; notiz-rendu = connu, sous EIN ; présumés = acté, REJEU SEUL du banc demandé à nav37 : PAS ENCORE RENDU ;
+- nav37 (1-264) : 2486/2494 ; notiz-rendu = connu, sous EIN ; présumés = acté, REJEU SEUL par nav37 sur 945914d17c à 02:35Z : 18/18 VERT (sa moitié : sans rouge neuf) ;
 - nav37b (265-527) : 261/263, 2 rouges en rejeu seul : register-v5 AUS 390 (ancien attendu), team-chat-geste timeout (charge à prouver) : CLASSEMENT ~02:45Z ;
 - visuel : clos, rien ne bloque la pose ;
 - migrations : FILE-38 v2, 24 fichiers, md5 24/24 vérifiés par M4 sur 945914d17c ; sondes v2 (9 requêtes).
-MANQUE pour le BON : (i) rejeu nav37 du banc présumés vert ; (ii) classement nav37b sans rouge neuf. Puis chef-serveur-2 écrit « BON 38 » à M4 et à M5 ; M4 pose (staging puis prod, commit unique), rejoue konto_gueltig_sperre_setzen(true).
+MANQUE pour le BON à 02:46Z : SEULEMENT le classement nav37b des 2 rouges (relancé par M5 à 02:46Z). Puis chef-serveur-2 écrit « BON 38 » à M4 et à M5 ; M4 pose (staging puis prod, commit unique), rejoue konto_gueltig_sperre_setzen(true).
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (tombe après un rendu nav vert du banc corrigé A8), josan.vorwarnen, planung:arbzg_streng.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
