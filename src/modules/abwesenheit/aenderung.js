@@ -90,3 +90,10 @@ export function freieTage(antrag, { art, von = null, bis = null } = {}) {
   const neu = new Set(urlaubstageListe(von, bis));
   return alt.filter((t) => !neu.has(t));
 }
+
+//  T40 (ajout M4) : la MÊME condition sert au composant du geste et à l'hôte qui le pose
+//  (Team › Gesendet), pour que l'hôte n'entoure rien quand rien ne se peint — sous AUS,
+//  son écran reste celui d'aujourd'hui, à l'octet.
+export function aenderungMoeglich(antrag, { nurLesen = false, schalter = null } = {}) {
+  return !(!aenderungAn(schalter) || nurLesen || !antrag || antrag.typ !== "urlaub" || antrag.status !== "genehmigt");
+}

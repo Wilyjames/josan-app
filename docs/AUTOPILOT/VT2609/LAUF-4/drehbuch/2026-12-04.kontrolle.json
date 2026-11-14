@@ -21,7 +21,7 @@
     "pflicht": false,
     "voraussetzungFuerFunktionen": [],
     "warnungTage": "60, 30, 7",
-    "akteur": "Verwaltung"
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38,7 +38,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Verwaltung legt den Dokumenttyp « LAUF 4 Essai-Typ E » an : le type que la purge définitive vise",
+   "text": "Petra Sommer legt den Dokumenttyp « LAUF 4 Essai-Typ E » an : le type que la purge définitive vise",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -61,7 +61,7 @@
    "torOrt": null,
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ E}",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "grund": "LAUF 4, amont : Dokumenttyp für die endgültige Löschung in den Papierkorb"
    },
    "erwartet": {
@@ -79,7 +79,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Verwaltung legt « LAUF 4 Essai-Typ E » in den Papierkorb : l'objet que la purge définitive achève",
+   "text": "Petra Sommer legt « LAUF 4 Essai-Typ E » in den Papierkorb : l'objet que la purge définitive achève",
    "rezept": {
     "schirm": "dokumente",
     "anker": [
@@ -105,7 +105,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -239,7 +239,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste",
+   "text": "Wilfrid Nya : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -265,7 +265,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Statistik",
+    "von": "Jonas Reuter",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -316,7 +316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente dokumentregisterZeigerRepository.vorschlagBestaetigen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente dokumentregisterZeigerRepository.vorschlagBestaetigen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -352,7 +352,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B02>betrifft",
-    "von": "Geschäftsführung",
+    "von": "Bettina Rau",
     "jetzt": "2026-12-04T09:00:05.000Z",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle"
@@ -417,7 +417,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.vorschlagBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.vorschlagBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -446,7 +446,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": ""
    },
@@ -502,7 +502,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -625,7 +625,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste",
+   "text": "Wilfrid Nya : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSchliessen : ansicht « aucune », chemin « Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren) »"
@@ -648,7 +648,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Statistik",
+    "von": "Jonas Reuter",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -693,7 +693,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente dokumentregisterZeigerRepository.zeigerSchliessen : refus, l'action est absente de son écran",
+   "text": "Jonas Reuter (sans le droit) tente dokumentregisterZeigerRepository.zeigerSchliessen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSchliessen : ansicht « aucune », chemin « Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren) »"
@@ -723,7 +723,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Geschäftsführung",
+    "von": "Bettina Rau",
     "jetzt": "2026-12-04T09:20:05.000Z",
     "grund": "second onglet, même clôture",
     "_zweitesOnglet": {
@@ -780,7 +780,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSchliessen : ansicht « aucune », chemin « Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren) »"
@@ -811,7 +811,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -946,7 +946,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste",
+   "text": "Wilfrid Nya : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -980,7 +980,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Statistik",
+    "von": "Jonas Reuter",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -1032,7 +1032,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente dokumentregisterZeigerRepository.zeigerSetzen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente dokumentregisterZeigerRepository.zeigerSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -1076,7 +1076,7 @@
      "rolle": "betrifft",
      "herkunft": "vorschlag"
     },
-    "von": "Geschäftsführung",
+    "von": "Bettina Rau",
     "jetzt": "2026-12-04T08:55:05.000Z",
     "grund": "",
     "_zweitesOnglet": {
@@ -1142,7 +1142,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -1439,7 +1439,7 @@
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
     "antwort": "second onglet, autre réponse",
-    "von": "Mitarbeiter 3",
+    "von": "Camille Perrin",
     "drole": "mitarbeiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
@@ -1536,7 +1536,7 @@
     "id": "NK-20261202-0001",
     "art": "korrektur",
     "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
-    "verantwortlich": "Materialwirtschaft",
+    "verantwortlich": "Tim Reuter",
     "frist": "2026-12-10",
     "aufgabeId": null,
     "von": null,
@@ -1684,7 +1684,7 @@
     "id": "NK-20261202-0001",
     "art": "korrektur",
     "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
-    "verantwortlich": "Materialwirtschaft",
+    "verantwortlich": "Tim Reuter",
     "frist": "2026-12-10",
     "aufgabeId": null,
     "von": null,
@@ -1740,7 +1740,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1775,11 +1775,11 @@
     "id": "NK-20261202-0001",
     "art": "vorbeugung",
     "text": "second onglet : mesure préventive",
-    "verantwortlich": "Materialwirtschaft",
+    "verantwortlich": "Tim Reuter",
     "frist": "2026-12-12",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
     }
@@ -1843,7 +1843,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.massnahmeHinzufuegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.massnahmeHinzufuegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1871,7 +1871,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -1888,7 +1888,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "rolle": "chefin",
     "basis": {
      "art": "rest",
@@ -1937,7 +1937,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung tente zeitbefundRepository.abrechnungNachtragen sans motif : refus (le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos)",
+   "text": "Bettina Rau tente zeitbefundRepository.abrechnungNachtragen sans motif : refus (le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos)",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -1962,7 +1962,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -1979,7 +1979,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "rolle": "chefin",
     "basis": {
      "art": "rest",
@@ -2109,7 +2109,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung : le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos (zeitbefundRepository.abrechnungNachtragen), passage du geste",
+   "text": "Bettina Rau : le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos (zeitbefundRepository.abrechnungNachtragen), passage du geste",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -2137,7 +2137,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -2240,7 +2240,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -2256,7 +2256,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2321,7 +2321,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, second onglet ouvert avant le passage, écrit zeitbefundRepository.abrechnungNachtragen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit zeitbefundRepository.abrechnungNachtragen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -2349,7 +2349,7 @@
     "id": "t:2026-11-26|p:jonas weber",
     "korrekturId": "<id du décompte posé par abrechnungSetzen>",
     "rolle": "teamleiter",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "kommentar": "Gesehen, passt zum Baustellenbericht",
     "basis": {
      "art": "rest",
@@ -2485,7 +2485,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Teamleitung : la marque de lecture (« gesehen » et gesehenVon[rolle]) d'une correction ou d'un décompte, par chefin, teamleiter ou master (zeitbefundRepository.korrekturAlsGelesen), passage du geste",
+   "text": "Marco Lenz : la marque de lecture (« gesehen » et gesehenVon[rolle]) d'une correction ou d'un décompte, par chefin, teamleiter ou master (zeitbefundRepository.korrekturAlsGelesen), passage du geste",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -2600,7 +2600,7 @@
     "id": "t:2026-11-26|p:jonas weber",
     "korrekturId": "<même id>",
     "rolle": "chefin",
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "kommentar": "Deuxième onglet, lecture périmée",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle"
@@ -2665,7 +2665,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.korrekturAlsGelesen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.korrekturAlsGelesen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -2718,7 +2718,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Dateien & Postfach » à LN-Management pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Dateien & Postfach » à Carla Ihde pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -2748,7 +2748,7 @@
       "kategorie": "foto",
       "bezug": "VT2609-B03 Karlsruhe",
       "datum": "2026-11-27T08:30:00.000Z",
-      "wer": "Einsatzleitung",
+      "wer": "Marek Wolf",
       "herkunft": {
        "view": "postfach",
        "key": "23.11-29.11.26|2"
@@ -2757,7 +2757,7 @@
       "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
      }
     ],
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "grund": "LAUF 4, essai : Baustelle entière supprimée, pièces archivées",
     "drole": "lnb",
     "am": "2026-11-28T16:00:00.000Z"
@@ -2802,7 +2802,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.baustelleArchivieren : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.baustelleArchivieren : refus",
    "rezept": {
     "schirm": "Wochenplan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
@@ -2837,7 +2837,7 @@
      "fileId": "{fileId du fichier téléversé}",
      "name": "Absperrung_montiert.jpg",
      "note": "Sicherung Ostseite",
-     "von": "Einsatzleitung"
+     "von": "Marek Wolf"
     },
     "drole": "lnb",
     "basis": {
@@ -2889,7 +2889,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.fotoHinzufuegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.fotoHinzufuegen : refus",
    "rezept": {
     "schirm": "postfach",
     "anker": [
@@ -2925,7 +2925,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb",
     "basis": {
@@ -2978,7 +2978,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.fotoLoeschen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.fotoLoeschen : refus",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › 🗑 Foto entfernen »"
@@ -3009,7 +3009,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -3061,7 +3061,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.fotoVerschieben : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.fotoVerschieben : refus",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoVerschieben : ansicht « postfach », chemin « Baustellen-Postfach › Foto in ein anderes Postfach verschieben »"
@@ -3091,7 +3091,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -3135,7 +3135,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.fotoWiederherstellen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.fotoWiederherstellen : refus",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoWiederherstellen : ansicht « postfach », chemin « Baustellen-Postfach › Papierkorb › Foto wiederherstellen »"
@@ -3166,7 +3166,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "lnb",
     "basis": {
@@ -3218,7 +3218,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.statusEntfernen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.statusEntfernen : refus",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.statusEntfernen : ansicht « datencenter », chemin « Datencenter › ✕ Stand entfernen »"
@@ -3247,7 +3247,7 @@
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
-    "bearbeiter": "LN-Management",
+    "bearbeiter": "Carla Ihde",
     "drole": "lnb",
     "notiz": "Beleg wird geprüft",
     "basis": {
@@ -3299,7 +3299,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.statusSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -3333,7 +3333,7 @@
    "torOrt": "src/modules/dateien/repository.js:173",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
-    "bearbeiter": "LN-Management",
+    "bearbeiter": "Carla Ihde",
     "drole": "lnb",
     "basis": {
      "art": "rest",
@@ -3384,7 +3384,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dateienRepository.wiederherstellen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.wiederherstellen : refus",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.wiederherstellen : ansicht « datencenter », chemin « Datencenter › une pièce › ↩ Wieder auf „Neu“ setzen »"
@@ -3416,7 +3416,7 @@
    "eingabe": {
     "dokId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "drole": "lnb",
     "notiz": "Beleg wird geprüft",
     "basis": {
@@ -3468,7 +3468,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente datencenterRepository.bearbStatusSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente datencenterRepository.bearbStatusSetzen : refus",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.bearbStatusSetzen : ansicht « datencenter », chemin « Datencenter › 🔍 Dokument prüfen (Bearbeitungsstand & Notiz) »"
@@ -3500,7 +3500,7 @@
      "name": "Führerschein M06 (Kopie geprüft)",
      "kategorie": "ma_dokument"
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "drole": "lnb",
     "basis": {
      "art": "rest",
@@ -3551,7 +3551,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente datencenterRepository.dokumentSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente datencenterRepository.dokumentSetzen : refus",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.dokumentSetzen : ansicht « datencenter », chemin « Datencenter › tableau des pièces (renommer/reclasser, 🗑 supprimer, ↩ restaurer) »"
@@ -3586,7 +3586,7 @@
       }
      }
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3636,7 +3636,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente datencenterRepository.einstellungenSpeichern : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente datencenterRepository.einstellungenSpeichern : refus",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.einstellungenSpeichern : ansicht « datencenter », chemin « Datencenter › tableau des pièces (tri, renommer, corbeille) »"
@@ -3672,7 +3672,7 @@
       "id": "m06"
      }
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "drole": "lnb",
     "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
    },
@@ -3716,7 +3716,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente datencenterRepository.unterlageAnfordern : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente datencenterRepository.unterlageAnfordern : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -3754,7 +3754,7 @@
      "anforderungen": [],
      "fehlendeQuellen": []
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-11-30T10:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -3805,7 +3805,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentkatalogRepository.katalogBeobachten : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentkatalogRepository.katalogBeobachten : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -3854,7 +3854,7 @@
       "bearbeitung": "neu"
      }
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-11-28T09:00:00.000Z",
     "grund": "",
     "basis": {
@@ -3899,7 +3899,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterRepository.ablegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterRepository.ablegen : refus",
    "rezept": {
     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterRepository.ablegen : ansicht « aucune », chemin « Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele) »"
@@ -3944,7 +3944,7 @@
       }
      }
     ],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-11-28T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -3989,7 +3989,7 @@
     "spielbar": false,
     "motif": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterRepository.ablegenViele : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterRepository.ablegenViele : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ],
@@ -4013,7 +4013,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-11-28T09:30:00.000Z",
     "grund": "LAUF 4, essai : fiche déposée par erreur",
     "basis": {
@@ -4058,7 +4058,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterRepository.ficheZuruecknehmen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterRepository.ficheZuruecknehmen : refus",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterRepository.ficheZuruecknehmen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -4086,7 +4086,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -4137,7 +4137,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.vorschlagBestaetigen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.vorschlagBestaetigen : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -4171,7 +4171,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -4223,7 +4223,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.vorschlagVerwerfen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.vorschlagVerwerfen : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -4257,7 +4257,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -4302,7 +4302,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSchliessen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSchliessen : refus",
    "rezept": {
     "schirm": "Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSchliessen : ansicht « aucune », chemin « Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren) »"
@@ -4338,7 +4338,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -4390,7 +4390,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSetzen : refus",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -4434,7 +4434,7 @@
       "herkunft": "hand"
      }
     ],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-11-28T09:00:10.000Z",
     "basis": {
      "art": "rest",
@@ -4479,7 +4479,7 @@
     "spielbar": false,
     "motif": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSetzenViele : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSetzenViele : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ],
@@ -4503,7 +4503,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -4548,7 +4548,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerWiederOeffnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerWiederOeffnen : refus",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -4578,7 +4578,7 @@
     "dateiId": "{dateiId}",
     "belegBetrag": 12.34,
     "note": "LAUF 4, essai : plein d'appoint VT2609-B01 Frankfurt",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "von": "2026-11-30",
     "bis": "2026-11-30",
     "basis": {
@@ -4630,7 +4630,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente kraftstoffRepository.tankbelegDirektAnlegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente kraftstoffRepository.tankbelegDirektAnlegen : refus",
    "rezept": {
     "schirm": "postfach",
     "anker": [
@@ -4664,7 +4664,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2741",
    "eingabe": {
     "belegId": "{belegId}",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "grund": "LAUF 4, essai : déposé sur le mauvais chantier",
     "basis": {
      "art": "rest",
@@ -4715,7 +4715,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente kraftstoffRepository.tankbelegDirektLoeschen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente kraftstoffRepository.tankbelegDirektLoeschen : refus",
    "rezept": {
     "schirm": "postfach",
     "anker": [
@@ -4749,7 +4749,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1659",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Stunden der Zeile M03 doch nicht geprüft",
     "basis": {
      "art": "rest",
@@ -4800,7 +4800,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.akzeptanzZuruecknehmen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.akzeptanzZuruecknehmen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -4834,7 +4834,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1601",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Unterschriften der Sakra geprüft, Fassung stimmt mit dem Plan überein",
     "basis": {
      "art": "rest",
@@ -4885,7 +4885,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.akzeptieren : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.akzeptieren : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -4931,7 +4931,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "kennung": "vt2609-ln-b01-kw48",
     "basis": {
      "art": "rest",
@@ -4976,7 +4976,7 @@
     "spielbar": false,
     "motif": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren"
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.entwurfAnlegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.entwurfAnlegen : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ],
@@ -5001,7 +5001,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5052,7 +5052,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.exportieren : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.exportieren : refus",
    "rezept": {
     "schirm": "Dokument-Ansicht",
     "anker": [
@@ -5083,7 +5083,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1003",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Fassung geprüft, zur Unterschrift der Sakra freigegeben",
     "basis": {
      "art": "rest",
@@ -5135,7 +5135,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.freigeben : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.freigeben : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -5172,7 +5172,7 @@
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "manager",
     "grund": "LAUF 4, essai : die Stunden der Zeile M03 stimmen nicht",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
     "basis": {
      "art": "rest",
@@ -5223,7 +5223,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.korrekturAnfordern : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.korrekturAnfordern : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -5271,7 +5271,7 @@
       "wert": "DB InfraGO RB Mitte"
      }
     ],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Baustellenname und Auftraggeber an die Wirklichkeit angepasst",
     "basis": {
      "art": "rest",
@@ -5322,7 +5322,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.korrigieren : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.korrigieren : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -5374,7 +5374,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Leistungsnachweis aus dem aktuellen Plan erzeugt",
     "basis": {
      "art": "rest",
@@ -5425,7 +5425,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.nachfuehren : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.nachfuehren : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -5469,7 +5469,7 @@
     "zuordnung": {
      "baustelle": "23.11-29.11.26|0"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5520,7 +5520,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.papierLnAnlegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.papierLnAnlegen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -5561,7 +5561,7 @@
     },
     "woche": "23.11-29.11.26",
     "version": 1,
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5612,7 +5612,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.rueckgabe : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.rueckgabe : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -5643,7 +5643,7 @@
    "torOrt": "src/lib/dokument/ablage.js:720",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5687,7 +5687,7 @@
     "spielbar": false,
     "motif": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)"
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.speichern : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.speichern : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ],
@@ -5712,7 +5712,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5762,7 +5762,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.versionAnlegen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.versionAnlegen : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -5805,7 +5805,7 @@
     "modell": "infrago",
     "grund": "LAUF 4, essai : Zuordnung des LN zur Baustelle B01 Frankfurt",
     "revision": "<geaendertAm de la fiche, lu par l'écran avant le geste>",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "schirm": "ln-postfach",
     "basis": {
      "art": "rest",
@@ -5856,7 +5856,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.zuordnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.zuordnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -5894,7 +5894,7 @@
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
     "grund": "LAUF 4, essai : per E-Mail an den Auftraggeber verschickt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5944,7 +5944,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente dokumentAblage.zustand : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.zustand : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -5989,7 +5989,7 @@
      5
     ],
     "baustelle": "VT2609-B02 Mannheim",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "lnId": null,
     "basis": {
      "art": "rpc",
@@ -6036,7 +6036,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.boxManuellZuordnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.boxManuellZuordnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6076,9 +6076,9 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager",
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "LN-Management"
+     "wer": "Carla Ihde"
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
     "art": "ln",
     "grund": "LAUF 4, essai : fichier déposé en double",
@@ -6131,7 +6131,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.dateiLoeschen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.dateiLoeschen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6167,7 +6167,7 @@
     "key": "23.11-29.11.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager",
     "fname": "LN_VT2609-B05_KW48.pdf",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
     "von": "2026-11-26",
     "bis": "2026-11-29",
@@ -6226,7 +6226,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.lnHochladen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.lnHochladen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6261,7 +6261,7 @@
    "torOrt": "src/modules/ln/managementRepository.js:1252",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B01 Frankfurt",
     "grund": "LAUF 4, essai : le Beleg appartient au trajet de B02",
     "basis": {
@@ -6313,7 +6313,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.tankbelegAufheben : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.tankbelegAufheben : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -6349,7 +6349,7 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "grund": "LAUF 4, essai : photo déposée en double",
     "basis": {
      "art": "rest",
@@ -6400,7 +6400,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.tankbelegDateiLoeschen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.tankbelegDateiLoeschen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -6449,7 +6449,7 @@
     "anr": null,
     "zrVon": "2026-11-26",
     "zrBis": "2026-11-29",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6499,7 +6499,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnManagementRepository.tankbelegMehrfachZuordnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnManagementRepository.tankbelegMehrfachZuordnen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -6535,7 +6535,7 @@
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
      "art": "rest",
@@ -6586,7 +6586,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeSetzen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6619,7 +6619,7 @@
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
      "art": "rest",
@@ -6670,7 +6670,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeZuruecknehmen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeZuruecknehmen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6703,7 +6703,7 @@
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Leistung vom Manager bestätigt : für die Frankfurter Schicht wird ein Leistungsnachweis erwartet",
     "basis": {
      "art": "rest",
@@ -6754,7 +6754,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.erwartungBestaetigen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.erwartungBestaetigen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -6790,7 +6790,7 @@
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen",
     "basis": {
      "art": "rest",
@@ -6841,7 +6841,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.erwartungZuruecknehmen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.erwartungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -6876,7 +6876,7 @@
    "eingabe": {
     "kw": "2026-KW48",
     "grund": "LAUF 4, essai : Leistungsnachweis nachgereicht, Woche neu prüfen",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6926,7 +6926,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.kwOeffnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.kwOeffnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6959,7 +6959,7 @@
     "kw": "2026-KW48",
     "offen": 0,
     "ausnahmen": [],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Dokumentarischer Wochenabschluss",
     "basis": {
      "art": "rest",
@@ -7010,7 +7010,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.kwSchliessen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.kwSchliessen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -7045,7 +7045,7 @@
    "eingabe": {
     "aufgabeId": "{id de la tâche de la file, forme <règle>:<clé>}",
     "stufe": "niedrig",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Der Kunde hat den Nachweis für nächste Woche angekündigt",
     "basis": {
      "art": "rest",
@@ -7096,7 +7096,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente lnPostfachRepository.prioritaetSetzen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.prioritaetSetzen : refus",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -7130,7 +7130,7 @@
    "torOrt": "src/modules/ln/rechnungRepository.js:357",
    "eingabe": {
     "key": "23.11-29.11.26|0",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B01 Frankfurt",
     "grund": "Falsche Rechnung zugeordnet : Zuordnung aufgehoben",
     "basis": {
@@ -7182,7 +7182,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente rechnungRepository.aufheben : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente rechnungRepository.aufheben : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -7224,7 +7224,7 @@
     "betrag": 34400,
     "von": "2026-11-26",
     "bis": "2026-12-09",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustellen": [
      "VT2609-B01 Frankfurt"
     ],
@@ -7278,7 +7278,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LN-Management, droit retiré dans la même session, tente rechnungRepository.zeitraumZuordnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente rechnungRepository.zeitraumZuordnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -7339,7 +7339,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Dateien & Postfach » à LN-Management",
+   "text": "Le Master rend le droit « Dateien & Postfach » à Carla Ihde",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7444,7 +7444,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Kraftstoff » à Kraftstoff pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Kraftstoff » à Hakan Öz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7467,7 +7467,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -7511,7 +7511,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Kraftstoff, droit retiré dans la même session, tente kraftstoffRepository.tuevAbweisen : refus",
+   "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.tuevAbweisen : refus",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -7572,7 +7572,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Kraftstoff » à Kraftstoff",
+   "text": "Le Master rend le droit « Kraftstoff » à Hakan Öz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7625,7 +7625,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nichtkonformität melden » à Einsatzleitung pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Nichtkonformität melden » à Marek Wolf pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7658,7 +7658,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "einsatzleiter",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -7709,7 +7709,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente nichtkonformitaetenRepository.erfassen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente nichtkonformitaetenRepository.erfassen : refus",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -7794,7 +7794,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungAbgeben : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungAbgeben : refus",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -7852,7 +7852,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Nichtkonformität melden » à Einsatzleitung",
+   "text": "Le Master rend le droit « Nichtkonformität melden » à Marek Wolf",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7906,7 +7906,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Zeiterfassung » à Einsatzleitung pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Zeiterfassung » à Marek Wolf pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -7928,8 +7928,8 @@
    "tor": "zeitbefundNamenRepository.umhaengen",
    "torOrt": "src/modules/zeitbefund/namenUmhaengen.js:52",
    "eingabe": {
-    "alt": "Mitarbeiter 3",
-    "neu": "Mitarbeiter 3-Roth",
+    "alt": "Camille Perrin",
+    "neu": "Camille Perrin-Roth",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7973,7 +7973,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundNamenRepository.umhaengen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundNamenRepository.umhaengen : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ],
@@ -7999,7 +7999,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -8016,7 +8016,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -8067,7 +8067,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.abrechnungNachtragen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungNachtragen : refus",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -8100,7 +8100,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -8116,7 +8116,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -8167,7 +8167,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.abrechnungSetzen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungSetzen : refus",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -8199,7 +8199,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "grund": "Beleg nachträglich widersprüchlich, Minuten werden neu geprüft",
     "basis": {
@@ -8251,7 +8251,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.abrechnungZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -8283,13 +8283,13 @@
    "torOrt": "src/modules/zeitbefund/repository.js:550",
    "eingabe": {
     "person": {
-     "name": "Mitarbeiter 2"
+     "name": "Emre Kaya"
     },
     "von": "2026-12-01",
     "bis": "2026-12-03",
     "art": "krank",
     "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "kanal": "einsatzleiter",
     "maId": "m02",
@@ -8343,7 +8343,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitEintragen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitEintragen : refus",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -8374,7 +8374,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique",
     "basis": {
@@ -8427,7 +8427,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitZuruecknehmen : refus",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -8461,7 +8461,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -8474,7 +8474,7 @@
     "status": "durchgefuehrt",
     "grundId": null,
     "notiz": null,
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "baustelle": "VT2609-B05 Darmstadt",
     "datumLabel": "26.11",
@@ -8521,7 +8521,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.durchfuehrungSetzen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.durchfuehrungSetzen : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -8554,7 +8554,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -8568,7 +8568,7 @@
     "pause": 30,
     "abgleich": null,
     "planNetto": 330,
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "kanal": "einsatzleiter"
    },
@@ -8612,7 +8612,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.istSetzen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.istSetzen : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -8648,7 +8648,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Mitarbeiter 1",
+       "name": "Jonas Weber",
        "maId": "m01"
       },
       "ort": {
@@ -8666,7 +8666,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Mitarbeiter 2",
+       "name": "Emre Kaya",
        "maId": "m02"
       },
       "ort": {
@@ -8681,7 +8681,7 @@
       "planNetto": 690
      }
     ],
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter"
    },
    "erwartet": {
@@ -8724,7 +8724,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlan : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlan : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -8759,7 +8759,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Mitarbeiter 1",
+       "name": "Jonas Weber",
        "maId": "m01"
       },
       "ort": {
@@ -8770,7 +8770,7 @@
       }
      }
     ],
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "grund": "Reprise erronée, l'Ist réel diffère du plan"
    },
@@ -8814,7 +8814,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlanZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlanZuruecknehmen : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -8847,7 +8847,7 @@
     "id": "t:2026-11-26|p:jonas weber",
     "korrekturId": "<id du décompte posé par abrechnungSetzen>",
     "rolle": "einsatzleiter",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "kommentar": "Gesehen, passt zum Baustellenbericht",
     "basis": {
      "art": "rest",
@@ -8898,7 +8898,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.korrekturAlsGelesen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.korrekturAlsGelesen : refus",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -8932,7 +8932,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -8943,7 +8943,7 @@
     },
     "kategorie": "zeit_falsch",
     "text": "Uhrzeit war falsch erfasst, nach Rücksprache mit dem Team korrigiert",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -8994,7 +8994,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.korrigieren : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.korrigieren : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -9027,7 +9027,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -9041,7 +9041,7 @@
     "melderTeam": "VT2609-B05 Darmstadt",
     "schichtTeam": "VT2609-B05 Darmstadt",
     "heute": "2026-11-26",
-    "melder": "Mitarbeiter 1",
+    "melder": "Jonas Weber",
     "rolle": "einsatzleiter"
    },
    "erwartet": {
@@ -9084,7 +9084,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.melden : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.melden : refus",
    "rezept": {
     "schirm": "Zeiterfassung",
     "anker": [
@@ -9117,7 +9117,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -9128,7 +9128,7 @@
     },
     "status": "abwesend",
     "grund": "Krank gemeldet, ohne AU-Beleg bislang",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "kanal": "einsatzleiter"
    },
@@ -9172,7 +9172,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.qualifizieren : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.qualifizieren : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -9205,7 +9205,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -9214,7 +9214,7 @@
      "d": "26.11",
      "pi": 0
     },
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "grund": "Qualification erronée, reprise pour nouvel examen"
    },
@@ -9258,7 +9258,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung, droit retiré dans la même session, tente zeitbefundRepository.qualifizierungZuruecknehmen : refus",
+   "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.qualifizierungZuruecknehmen : refus",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -9316,7 +9316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Zeiterfassung » à Einsatzleitung",
+   "text": "Le Master rend le droit « Zeiterfassung » à Marek Wolf",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -9358,7 +9358,7 @@
     "neu": {
      "id": "krank-df-lauf4-m10-2711",
      "typ": "krank",
-     "name": "Mitarbeiter 10",
+     "name": "Tobias Reim",
      "maId": "m10",
      "von": "2026-11-27",
      "bis": "2026-11-27",
@@ -9367,7 +9367,7 @@
      "detail": "Durchführung: Krank gemeldet — zu klären (Baustelle VT2609-B01 Frankfurt)"
     },
     "schreibe": "direkt",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9424,7 +9424,7 @@
     "id": "<id de l'Aushang rendu par erstellen>",
     "gueltigBis": "2026-12-11",
     "grund": "LAUF 4, essai M2 : Frist verlängert",
-    "von": "Projektmanagement",
+    "von": "Ruben Alt",
     "vonRolle": "projektmanager"
    },
    "erwartet": {
@@ -9564,7 +9564,7 @@
     "gueltigBis": "2026-12-11",
     "dateiName": null,
     "dateiId": null,
-    "von": "Projektmanagement",
+    "von": "Ruben Alt",
     "vonRolle": "projektmanager"
    },
    "erwartet": {
@@ -9749,7 +9749,7 @@
     "dateiId": null,
     "fname": null,
     "mitarbeiterId": "m08",
-    "name": "Mitarbeiter 8",
+    "name": "Léa Martin",
     "schichtRef": null
    },
    "erwartet": {
@@ -9885,7 +9885,7 @@
      "block": "<bloc de la Schicht>",
      "tag": "<jour de la Schicht>"
     },
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "grund": "LAUF 4, essai : Schicht entfällt",
     "basis": {
      "art": "rest",
@@ -10126,8 +10126,8 @@
    "tor": "bestaetigungNamenRepository.umhaengen",
    "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:54",
    "eingabe": {
-    "alt": "Mitarbeiter 3-Roth",
-    "neu": "Mitarbeiter 3"
+    "alt": "Camille Perrin-Roth",
+    "neu": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -10144,7 +10144,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes confirmations sous le nom neuf"
+     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes confirmations sous le nom neuf"
     }
    ],
    "deckt": [
@@ -10158,7 +10158,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "CLOSED MONTH (M2) de bestaetigungNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes confirmations sous le nom neuf"
+   "text": "CLOSED MONTH (M2) de bestaetigungNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes confirmations sous le nom neuf"
   },
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|bestaetigungRepository.antwort#kontrolle",
@@ -10174,7 +10174,7 @@
    "torOrt": "src/modules/bestaetigung/repository.js:355",
    "eingabe": {
     "tag": "30.11-06.12.26",
-    "name": "Mitarbeiter 3",
+    "name": "Camille Perrin",
     "monday": "2026-11-30",
     "schichtKey": "b2:t5:p0",
     "status": "bestaetigt",
@@ -10233,7 +10233,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, Mitarbeiter 3 répond pour sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la réponse passe encore ; l'onglet Plan relit la réponse"
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, Camille Perrin répond pour sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la réponse passe encore ; l'onglet Plan relit la réponse"
     }
    ],
    "deckt": [
@@ -10246,7 +10246,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de bestaetigungRepository.antwort : M2 : le 04.12, novembre étant clos depuis le 03.12, Mitarbeiter 3 répond pour sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la réponse passe encore ; l'onglet Plan relit la réponse",
+   "text": "CLOSED MONTH (M2) de bestaetigungRepository.antwort : M2 : le 04.12, novembre étant clos depuis le 03.12, Camille Perrin répond pour sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la réponse passe encore ; l'onglet Plan relit la réponse",
    "rezept": {
     "schirm": "ma:plan",
     "ankerVorschlag": [
@@ -10337,7 +10337,7 @@
    "torOrt": "src/modules/bestaetigung/repository.js:393",
    "eingabe": {
     "tag": "30.11-06.12.26",
-    "name": "Mitarbeiter 5",
+    "name": "Lukas Brandt",
     "monday": "2026-11-30",
     "faellige": [
      {
@@ -10387,7 +10387,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, Mitarbeiter 5 confirme sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la confirmation passe encore ; l'onglet Plan relit « bestätigt »"
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, Lukas Brandt confirme sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la confirmation passe encore ; l'onglet Plan relit « bestätigt »"
     }
    ],
    "deckt": [
@@ -10400,7 +10400,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de bestaetigungRepository.wocheBestaetigen : M2 : le 04.12, novembre étant clos depuis le 03.12, Mitarbeiter 5 confirme sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la confirmation passe encore ; l'onglet Plan relit « bestätigt »",
+   "text": "CLOSED MONTH (M2) de bestaetigungRepository.wocheBestaetigen : M2 : le 04.12, novembre étant clos depuis le 03.12, Lukas Brandt confirme sa Schicht du 05.12 : la porte n'écrit ni date, ni mois, ni montant, la confirmation passe encore ; l'onglet Plan relit « bestätigt »",
    "rezept": {
     "schirm": "ma:plan",
     "anker": [
@@ -10430,10 +10430,10 @@
      "monday": "2026-11-30"
     },
     "istAbwesend": {
-     "Mitarbeiter 2|2026-12-04": "Krank (genehmigt)"
+     "Emre Kaya|2026-12-04": "Krank (genehmigt)"
     },
     "maId": {
-     "Mitarbeiter 2": "m02"
+     "Emre Kaya": "m02"
     },
     "jetzt": "2026-12-04T08:00:00.000Z"
    },
@@ -10452,7 +10452,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : après la clôture de novembre (03.12), le 04.12, l'ouverture du plan de la semaine du 30.11 bascule encore une Zuweisung verte en conflit (Mitarbeiter 2, Krank le 04.12) : la porte n'écrit ni date de coût, ni mois, ni montant"
+     "erwartung": "M2 : après la clôture de novembre (03.12), le 04.12, l'ouverture du plan de la semaine du 30.11 bascule encore une Zuweisung verte en conflit (Emre Kaya, Krank le 04.12) : la porte n'écrit ni date de coût, ni mois, ni montant"
     }
    ],
    "deckt": [
@@ -10466,7 +10466,7 @@
     "spielbar": false,
     "motif": "aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)"
    },
-   "text": "CLOSED MONTH (M2) de rueckRepository.abwesenheitAbgleichen : M2 : après la clôture de novembre (03.12), le 04.12, l'ouverture du plan de la semaine du 30.11 bascule encore une Zuweisung verte en conflit (Mitarbeiter 2, Krank le 04.12) : la porte n'écrit ni date de coût, ni mois, ni montant"
+   "text": "CLOSED MONTH (M2) de rueckRepository.abwesenheitAbgleichen : M2 : après la clôture de novembre (03.12), le 04.12, l'ouverture du plan de la semaine du 30.11 bascule encore une Zuweisung verte en conflit (Emre Kaya, Krank le 04.12) : la porte n'écrit ni date de coût, ni mois, ni montant"
   },
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.erfassen#kontrolle",
@@ -10484,14 +10484,14 @@
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-3",
      "tag": "30.11-06.12.26",
-     "name": "Mitarbeiter 2",
+     "name": "Emre Kaya",
      "umfang": "woche",
      "schichtKey": null,
      "antwort": "bestaetigt",
      "grund": null,
      "quelle": "whatsapp",
      "empfangen_am": "2026-12-04T09:10:00.000Z",
-     "erfasst_von": "Einsatzleitung",
+     "erfasst_von": "Marek Wolf",
      "erfasst_am": "2026-12-04T09:15:00.000Z",
      "st": "offen"
     },
@@ -10565,7 +10565,7 @@
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
-     "Mitarbeiter 2"
+     "Emre Kaya"
     ],
     "jetzt": "2026-12-04T09:00:00.000Z"
    },
@@ -10631,7 +10631,7 @@
    "torOrt": "src/modules/bestaetigung/repository.js:892",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
-    "entschiedenVon": "Einsatzleitung",
+    "entschiedenVon": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -10896,7 +10896,7 @@
    "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
-    "michName": "Mitarbeiter 7",
+    "michName": "Kamil Nowak",
     "partnerName": "<nom de M14>",
     "partnerProfilId": "<id de profil de M14>"
    },
@@ -10964,7 +10964,7 @@
     "msg": {
      "text": "LAUF 4, essai : Material fuer B01 ist unterwegs, Ankunft 14:00.",
      "vonId": "marek-wolf",
-     "vonName": "Einsatzleitung",
+     "vonName": "Marek Wolf",
      "baustelle": "VT2609-B01 Frankfurt",
      "sendeSchluessel": "lauf4-dispo-01"
     },
@@ -11108,7 +11108,7 @@
     "konvId": "b_30-11-06-12-26_b18",
     "msg": {
      "vonId": "m07",
-     "vonName": "Mitarbeiter 7",
+     "vonName": "Kamil Nowak",
      "text": "Treffpunkt Kaiserslautern 07:00 am Bahnhof",
      "baustelle": "VT2609-B06 Nürnberg",
      "sendeSchluessel": "lauf4-k4-m07-10",
@@ -11614,7 +11614,7 @@
       "kategorie": "foto",
       "bezug": "VT2609-B03 Karlsruhe",
       "datum": "2026-11-27T08:30:00.000Z",
-      "wer": "Einsatzleitung",
+      "wer": "Marek Wolf",
       "herkunft": {
        "view": "postfach",
        "key": "23.11-29.11.26|2"
@@ -11623,7 +11623,7 @@
       "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
      }
     ],
-    "wer": "Einsatzleitung",
+    "wer": "Marek Wolf",
     "grund": "LAUF 4, essai M2 : archivage après la clôture de novembre",
     "drole": "einsatzleiter",
     "am": "2026-12-04T09:00:00.000Z"
@@ -11690,7 +11690,7 @@
      "fileId": "{fileId du fichier téléversé le 04.12}",
      "name": "Nachtrag_Foto.jpg",
      "note": "LAUF 4, essai M2",
-     "von": "Einsatzleitung",
+     "von": "Marek Wolf",
      "ts": "2026-12-04T09:00:00.000Z"
     },
     "drole": "einsatzleiter"
@@ -11759,7 +11759,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Einsatzleitung",
+    "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -11827,7 +11827,7 @@
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
-    "bearbeiter": "Verwaltung",
+    "bearbeiter": "Petra Sommer",
     "drole": "verwaltung",
     "notiz": "Beleg wird geprüft",
     "basis": {
@@ -11913,7 +11913,7 @@
      "pruefsumme": "{somme FNV du CSV}-{longueur}",
      "summeQuelle": "inhalt"
     },
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "drole": "lohn"
    },
    "erwartet": {
@@ -11982,7 +11982,7 @@
    "eingabe": {
     "dokId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung",
     "notiz": "Beleg wird geprüft",
     "basis": {
@@ -12053,7 +12053,7 @@
      "name": "Führerschein M06 (Kopie geprüft)",
      "kategorie": "ma_dokument"
     },
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "drole": "master",
     "basis": {
      "art": "rest",
@@ -12126,7 +12126,7 @@
       }
      }
     },
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -12199,7 +12199,7 @@
       "id": "m06"
      }
     },
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung",
     "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
    },
@@ -12268,7 +12268,7 @@
      "anforderungen": [],
      "fehlendeQuellen": []
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z"
    },
    "erwartet": {
@@ -12347,7 +12347,7 @@
       "bearbeitung": "neu"
      }
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": ""
    },
@@ -12416,7 +12416,7 @@
       }
      }
     ],
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z"
    },
    "erwartet": {
@@ -12464,7 +12464,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -12539,7 +12539,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -12610,7 +12610,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -12696,7 +12696,7 @@
       "herkunft": "hand"
      }
     ],
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-11-28T09:00:10.000Z",
     "basis": {
      "art": "rest",
@@ -12751,7 +12751,7 @@
    "tor": "global.globalDemoAktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "rolle": "master"
    },
    "erwartet": {
@@ -12814,7 +12814,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -12887,7 +12887,7 @@
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "id": "g-lauf4-01",
     "emoji": "👍",
@@ -12956,7 +12956,7 @@
     "wert": "Ja",
     "wer": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "basis": {
      "art": "rpc",
@@ -13088,7 +13088,7 @@
     "id": "dm-aufg-lauf4-01",
     "wer": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "basis": {
      "art": "rpc",
@@ -13292,7 +13292,7 @@
     "emoji": "👍",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "basis": {
      "art": "rpc",
@@ -13359,7 +13359,7 @@
    "eingabe": {
     "id": "dm-lauf4-01",
     "von": "marek.wolf@josan.app",
-    "vonName": "Einsatzleitung",
+    "vonName": "Marek Wolf",
     "an": [
      "annie@josan.app"
     ],
@@ -13512,7 +13512,7 @@
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "basis": {
      "art": "rpc",
@@ -13583,8 +13583,8 @@
     "pi": 1,
     "schichtDatum": "2026-12-03",
     "baustelle": "VT2609-B01 Frankfurt",
-    "name": "Mitarbeiter 5",
-    "melder": "Mitarbeiter 4",
+    "name": "Lukas Brandt",
+    "melder": "Oliver Grant",
     "status": "abwesend",
     "vorher": null
    },
@@ -13983,8 +13983,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1609",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
-    "akteur": "Fahrgemeinschaft",
-    "grund": "Treffpunkt corrigé, Mitarbeiter 15 a été prévenu",
+    "akteur": "Nils Broder",
+    "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14059,8 +14059,8 @@
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
-    "text": "Mitarbeiter 15 (VT2609-B06 Nürnberg 2026-11-26): Treffpunkt introuvable, je serai en retard",
-    "akteur": "Mitarbeiter 15",
+    "text": "Burak Şahin (VT2609-B06 Nürnberg 2026-11-26): Treffpunkt introuvable, je serai en retard",
+    "akteur": "Burak Şahin",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14142,7 +14142,7 @@
      "privatAutosErlaubt": true,
      "minMitfahrer": 1
     },
-    "akteur": "Fahrgemeinschaft",
+    "akteur": "Nils Broder",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14208,9 +14208,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1705)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1724)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1705",
+   "torOrt": "src/modules/fuhrpark/repository.js:1724",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -14271,9 +14271,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1728)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1747)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1728",
+   "torOrt": "src/modules/fuhrpark/repository.js:1747",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai M2 : Ersatzfahrzeug vt2609-fz-02 ab Montag"
@@ -14337,12 +14337,12 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1727)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1727",
+   "torOrt": "src/modules/fuhrpark/repository.js:1746",
    "eingabe": {
     "maId": "m04",
-    "maName": "Mitarbeiter 4",
+    "maName": "Oliver Grant",
     "grund": "LAUF 4, essai M2 : Fahrzeug für die Fahrt nach Frankfurt",
     "fahrzeugId": null
    },
@@ -14403,9 +14403,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1726)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1745)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1726",
+   "torOrt": "src/modules/fuhrpark/repository.js:1745",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "adac",
@@ -14471,15 +14471,15 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1725)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1744)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1725",
+   "torOrt": "src/modules/fuhrpark/repository.js:1744",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
     "klasse": "B",
     "gueltigBis": "2032-03-31",
-    "geprueftVon": "Fuhrpark",
+    "geprueftVon": "Dennis Baum",
     "privatAuto": false
    },
    "erwartet": {
@@ -14538,13 +14538,13 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1730)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1749)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1730",
+   "torOrt": "src/modules/fuhrpark/repository.js:1749",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m02",
-    "maName": "Mitarbeiter 2",
+    "maName": "Emre Kaya",
     "art": "uebernahme",
     "km": 31000,
     "tank": "1/2",
@@ -14555,7 +14555,7 @@
     "schaedenUebernahme": true,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz05-uebernahme",
-    "wer": "Fuhrpark",
+    "wer": "Dennis Baum",
     "rolle": "fuhrpark"
    },
    "erwartet": {
@@ -14615,9 +14615,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1690)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1690",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -14685,14 +14685,14 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1710)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1691",
+   "torOrt": "src/modules/fuhrpark/repository.js:1710",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m09",
-    "mitarbeiterName": "Mitarbeiter 9",
-    "akteur": "Fuhrpark",
+    "mitarbeiterName": "Mehmet Yıldız",
+    "akteur": "Dennis Baum",
     "erwartetMaId": "m10"
    },
    "erwartet": {
@@ -14751,9 +14751,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1702)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1721)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1702",
+   "torOrt": "src/modules/fuhrpark/repository.js:1721",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-03"
@@ -14814,16 +14814,16 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1701)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1720)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1701",
+   "torOrt": "src/modules/fuhrpark/repository.js:1720",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
-    "mitarbeiterName": "Mitarbeiter 8",
+    "mitarbeiterName": "Léa Martin",
     "von": "2026-12-04",
     "bis": "2026-12-05",
-    "akteur": "Fuhrpark",
+    "akteur": "Dennis Baum",
     "grund": "LAUF 4, essai M2 : Ersatzfahrer"
    },
    "erwartet": {
@@ -14874,9 +14874,84 @@
    ]
   },
   {
-   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "id": "2026-12-04|gf|ohne-m2|gfLeitlinienRepository.speichern#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T19:31",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#gfLeitlinienRepository.speichern (src/modules/koordination/gfLeitlinien.js:78)",
+   "tor": "gfLeitlinienRepository.speichern",
+   "torOrt": "src/modules/koordination/gfLeitlinien.js:78",
+   "eingabe": {
+    "leitlinien": [
+     {
+      "id": "ll-vt2609-01",
+      "titel": "Keine Baustelle ohne Leistungsnachweis",
+      "text": "Jede Woche je Baustellenbox ein LN, bis Montag 12:00.",
+      "prioritaet": 1
+     }
+    ],
+    "schwerpunkte": [
+     "material",
+     "fuhrpark"
+    ],
+    "schwellen": {
+     "material": 3,
+     "fuhrpark": 4
+    },
+    "wer": "Bettina Rau"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "gf38.leitlinien",
+     "ort": "Zahlen-Cockpit › GF-Kontrolle › STEUERUNG & LEITLINIEN › « Änderung speichern (wird im Verlauf protokolliert) »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "gfLeitlinienRepository.speichern",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : la porte n'écrit ni date, ni mois, ni montant, une vision, des Abteilungen en tête, des seuils d'alarme. Le 04.12, après la clôture de novembre du 03.12, la GF relève encore le seuil du Fuhrpark et l'écran relit la valeur posée"
+    }
+   ],
+   "deckt": [
+    "kontrolle:gfLeitlinienRepository.speichern|CLOSED MONTH",
+    "tor:gfLeitlinienRepository.speichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de gfLeitlinienRepository.speichern : M2 : la porte n'écrit ni date, ni mois, ni montant, une vision, des Abteilungen en tête, des seuils d'alarme. Le 04.12, après la clôture de novembre du 03.12, la GF relève encore le seuil du Fuhrpark et l'écran relit la valeur posée",
+   "rezept": {
+    "schirm": "gfcockpit",
+    "anker": [
+     "gf38.leitlinien"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/GfLeitlinien.jsx:34 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche gfLeitlinienRepository.speichern : ansicht « gfcockpit », chemin « Zahlen-Cockpit › GF-Kontrolle › STEUERUNG & LEITLINIEN › « Änderung speichern (wird im Verlauf protokolliert) » »"
+   }
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T19:32",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -14888,7 +14963,7 @@
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
     "titel": "Tageslage 26.11. Einsatzleitung",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -14967,7 +15042,7 @@
      "size": 248000,
      "type": "application/pdf"
     },
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -15028,7 +15103,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:32",
+   "uhr": "2026-12-04T19:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -15111,7 +15186,7 @@
    "torOrt": "src/modules/koordination/repository.js:2018",
    "eingabe": {
     "id": "<id du Bericht « Tagesbericht 26.11. »>",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -15173,7 +15248,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.berichtSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:33",
+   "uhr": "2026-12-04T19:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -15188,7 +15263,7 @@
     "text": "Die Schichten der Woche sind geplant.",
     "periode": "tag",
     "datum": "2026-12-04",
-    "autor": "Einsatzleitung",
+    "autor": "Marek Wolf",
     "clientRequestId": "r-vt2609-bericht-einsatzleiter-m2",
     "baustelle": "VT2609-B05",
     "sid": "",
@@ -15257,7 +15332,7 @@
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Lohn »>",
     "status": "in_bearbeitung",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -15319,7 +15394,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:34",
+   "uhr": "2026-12-04T19:35",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -15336,7 +15411,7 @@
     "besitzer": "kraftstoff",
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "ziel": "fuel",
     "basis": {
      "art": "rest",
@@ -15407,7 +15482,7 @@
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-04",
     "grund": "Der Lieferschein wird erst am Freitag erwartet",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "regel": "ln_fehlt",
     "sid": null,
     "baustelle": "VT2609-B02",
@@ -15462,7 +15537,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:35",
+   "uhr": "2026-12-04T19:36",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15600,7 +15675,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:36",
+   "uhr": "2026-12-04T19:37",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15746,7 +15821,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:37",
+   "uhr": "2026-12-04T19:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -15893,7 +15968,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.zielSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:38",
+   "uhr": "2026-12-04T19:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -15972,7 +16047,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Teamleitung",
+    "wer": "Marco Lenz",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -16035,7 +16110,7 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:39",
+   "uhr": "2026-12-04T19:40",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -16047,7 +16122,7 @@
    "eingabe": {
     "maId": "m03",
     "an": true,
-    "bearbeiter": "Kraftstoff"
+    "bearbeiter": "Hakan Öz"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -16168,7 +16243,7 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.belegverlustErfassen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:40",
+   "uhr": "2026-12-04T19:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -16180,7 +16255,7 @@
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
-    "akteur": "Kraftstoff",
+    "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
     "basis": {
      "art": "rest",
@@ -16251,9 +16326,9 @@
    "tor": "kraftstoffRepository.chatSenden",
    "torOrt": "src/modules/kraftstoff/repository.js:2930",
    "eingabe": {
-    "transaktionId": "{transaction de l'Anfrage nr 1 de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
+    "transaktionId": "{transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "von": "kraftstoff",
-    "name": "Kraftstoff",
+    "name": "Hakan Öz",
     "text": "Der Beleg über 250,00 € liegt unter den gesendeten 300,00 € - bitte kurz erklären.",
     "basis": {
      "art": "rest",
@@ -16308,7 +16383,7 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:41",
+   "uhr": "2026-12-04T19:42",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -16320,7 +16395,7 @@
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : deux pleins le même jour, deux vrais tickets",
-    "bearbeiter": "Kraftstoff",
+    "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
     "schreibRechte": null
    },
@@ -16381,8 +16456,8 @@
    "tor": "kraftstoffRepository.erinnern",
    "torOrt": "src/modules/kraftstoff/repository.js:2929",
    "eingabe": {
-    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 16 de Mitarbeiter 12 (m12), VT2609-B04 Saarbrücken, 300 € libérés le 04.12}",
-    "bearbeiter": "Kraftstoff"
+    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 16 de Ioana Dumitru (m12), VT2609-B04 Saarbrücken, 300 € libérés le 04.12}",
+    "bearbeiter": "Hakan Öz"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -16434,7 +16509,7 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:42",
+   "uhr": "2026-12-04T19:43",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -16445,7 +16520,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2957",
    "eingabe": {
     "schwelleProzent": 10,
-    "akteur": "Kraftstoff",
+    "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
     "schreibRechte": null,
     "basis": {
@@ -16519,7 +16594,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2960",
    "eingabe": {
     "wegToleranzProzent": 7,
-    "akteur": "Kraftstoff",
+    "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
     "schreibRechte": null,
     "basis": {
@@ -16575,7 +16650,7 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wocheArchivieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:43",
+   "uhr": "2026-12-04T19:44",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -16716,7 +16791,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|maNachtraeglichRepository.belegVerlustMelden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:44",
+   "uhr": "2026-12-04T19:45",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -16729,7 +16804,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "Quittung an der Tankstelle nicht mitgenommen",
-    "akteur": "Mitarbeiter 13",
+    "akteur": "Piotr Zieliński",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -16799,7 +16874,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1327",
    "eingabe": {
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
    },
    "erwartet": {
@@ -16852,7 +16927,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|backup.backupWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:45",
+   "uhr": "2026-12-04T19:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16864,7 +16939,7 @@
    "eingabe": {
     "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
     "optionen": {
-     "wer": "Inhaber",
+     "wer": "Wilfrid Nya",
      "schnappschuss": true
     }
    },
@@ -16928,7 +17003,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1047",
    "eingabe": {
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
    },
    "erwartet": {
@@ -16981,7 +17056,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:46",
+   "uhr": "2026-12-04T19:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16992,7 +17067,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Inhaber"
+    "wer": "Wilfrid Nya"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17055,7 +17130,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1601",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Unterschriften der Sakra geprüft, Fassung stimmt mit dem Plan überein",
     "basis": {
      "art": "rest",
@@ -17116,7 +17191,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentAblage.archivieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:47",
+   "uhr": "2026-12-04T19:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -17128,7 +17203,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17208,7 +17283,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "kennung": "vt2609-ln-b01-kw49"
    },
    "erwartet": {
@@ -17245,7 +17320,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.exportieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:48",
+   "uhr": "2026-12-04T19:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17257,7 +17332,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
-    "von": "Einsatzleitung"
+    "von": "Marek Wolf"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17317,7 +17392,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1003",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Fassung geprüft, zur Unterschrift der Sakra freigegeben"
    },
    "erwartet": {
@@ -17371,7 +17446,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.geoeffnet#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:49",
+   "uhr": "2026-12-04T19:50",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -17382,7 +17457,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1222",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Mitarbeiter 1",
+    "von": "Jonas Weber",
     "maId": "m01"
    },
    "erwartet": {
@@ -17447,7 +17522,7 @@
    "torOrt": "src/lib/dokument/ablage.js:2053",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17508,7 +17583,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.heruntergeladen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:50",
+   "uhr": "2026-12-04T19:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17519,7 +17594,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1273",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Einsatzleitung"
+    "von": "Marek Wolf"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17584,7 +17659,7 @@
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "manager",
     "grund": "LAUF 4, essai : die Stunden der Zeile M03 stimmen nicht",
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
     "basis": {
      "art": "rest",
@@ -17646,7 +17721,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.nachfuehren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:51",
+   "uhr": "2026-12-04T19:52",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17671,7 +17746,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Leistungsnachweis aus dem aktuellen Plan erzeugt"
    },
    "erwartet": {
@@ -17749,7 +17824,7 @@
       "bis": "2026-12-04"
      }
     },
-    "von": "LN-Management"
+    "von": "Carla Ihde"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17802,7 +17877,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.rueckgabe#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:52",
+   "uhr": "2026-12-04T19:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17819,7 +17894,7 @@
     },
     "woche": "23.11-29.11.26",
     "version": 1,
-    "von": "Einsatzleitung"
+    "von": "Marek Wolf"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17879,7 +17954,7 @@
    "torOrt": "src/lib/dokument/ablage.js:720",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17923,7 +17998,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.unterschreiben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:53",
+   "uhr": "2026-12-04T19:54",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -17938,12 +18013,12 @@
     "zone": "sakra",
     "bild": "data:image/png;base64,iVBORw0KGgo=",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01",
      "drole": "mitarbeiter"
     },
     "kundenName": "",
-    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Mitarbeiter 1 en 150 SA>",
+    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Jonas Weber en 150 SA>",
     "ereignisId": "ev-vt2609-m01-sakra-1",
     "zeit": "2026-11-27T14:05:00.000Z"
    },
@@ -18014,13 +18089,13 @@
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
     "empfaenger": [
      {
-      "name": "Mitarbeiter 1",
+      "name": "Jonas Weber",
       "maId": "m01",
       "an": "ma:m01",
       "grund": "sakra"
      }
     ],
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "sammelverantwortlicher": null
    },
    "erwartet": {
@@ -18073,7 +18148,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versionAnlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:54",
+   "uhr": "2026-12-04T19:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18085,7 +18160,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -18164,7 +18239,7 @@
     "kunde": "DB InfraGO · RB Mitte",
     "modell": "infrago",
     "grund": "LAUF 4, essai M2 : Zuordnung am 04.12",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "schirm": "ln-postfach"
    },
    "erwartet": {
@@ -18219,7 +18294,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.zustand#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:55",
+   "uhr": "2026-12-04T19:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18232,7 +18307,7 @@
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
     "grund": "LAUF 4, essai : per E-Mail an den Auftraggeber verschickt",
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -18308,11 +18383,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Mitarbeiter 1",
+     "abwesender": "Jonas Weber",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-04",
      "funktion": "100 SI",
-     "ersatz": "Mitarbeiter 2"
+     "ersatz": "Emre Kaya"
     },
     "von": null,
     "drole": "einsatzleiter"
@@ -18364,7 +18439,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:56",
+   "uhr": "2026-12-04T19:57",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18385,7 +18460,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "einsatzleiter",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -18518,7 +18593,7 @@
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:57",
+   "uhr": "2026-12-04T19:58",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18530,7 +18605,7 @@
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
-    "name": "Mitarbeiter 3",
+    "name": "Camille Perrin",
     "frage": "Warum wurde die PSA nicht angelegt?",
     "von": null,
     "drole": "qm",
@@ -18605,7 +18680,7 @@
     "id": "NK-20261202-0001",
     "art": "korrektur",
     "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
-    "verantwortlich": "Materialwirtschaft",
+    "verantwortlich": "Tim Reuter",
     "frist": "2026-12-10",
     "aufgabeId": null,
     "von": null,
@@ -18671,7 +18746,7 @@
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:58",
+   "uhr": "2026-12-04T19:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18822,7 +18897,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:59",
+   "uhr": "2026-12-04T20:00",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -18836,7 +18911,7 @@
      "21.09-27.09.26|0|1"
     ],
     "nr": "RE-VT2609-9003",
-    "akteur": "Statistik"
+    "akteur": "Jonas Reuter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -18955,7 +19030,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.pinnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:00",
+   "uhr": "2026-12-04T20:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -19041,7 +19116,7 @@
    "torOrt": "src/modules/ln/kanalRepository.js:67",
    "eingabe": {
     "text": "Wochenhinweis vom 04.12. : Nachweise der KW 49 bitte rechtzeitig.",
-    "vonName": "Teamleitung",
+    "vonName": "Marco Lenz",
     "vonRolle": "teamleiter",
     "vonId": "drole:teamleiter",
     "an": null,
@@ -19100,7 +19175,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:01",
+   "uhr": "2026-12-04T20:02",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19112,7 +19187,7 @@
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -19187,7 +19262,7 @@
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "antwort": "Der vierte Mann war ein Springer der Einsatzleitung, der Nachweis stimmt.",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -19250,7 +19325,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.fragen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:02",
+   "uhr": "2026-12-04T20:03",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19268,7 +19343,7 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "frage": "Der LN der Nachtschicht vom 03.12. fehlt noch. Wer reicht ihn nach?",
     "dateien": [],
-    "akteur": "LN-Management"
+    "akteur": "Carla Ihde"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19335,7 +19410,7 @@
     "anr": "A9001006",
     "mitarbeiter": "M07",
     "schicht": "06:00-18:00",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "text": "Bitte den Leistungsnachweis für Nürnberg vom 29.11 heute noch hochladen."
    },
    "erwartet": {
@@ -19388,7 +19463,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnAnfrageRepository.anfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:03",
+   "uhr": "2026-12-04T20:04",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19408,10 +19483,10 @@
     "empfaenger": [
      {
       "id": "m09",
-      "name": "Mitarbeiter 9"
+      "name": "Mehmet Yıldız"
      }
     ],
-    "wer": "LN-Management",
+    "wer": "Carla Ihde",
     "ganzesTeam": false
    },
    "erwartet": {
@@ -19525,7 +19600,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:04",
+   "uhr": "2026-12-04T20:05",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19538,7 +19613,7 @@
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Nachtschicht : Nachweis folgt"
    },
    "erwartet": {
@@ -19601,7 +19676,7 @@
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Leistung vom Manager bestätigt : Nachtschicht vom 03.12."
    },
    "erwartet": {
@@ -19654,7 +19729,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:05",
+   "uhr": "2026-12-04T20:06",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19667,7 +19742,7 @@
     "kw": "2026-KW49",
     "offen": 0,
     "ausnahmen": [],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Dokumentarischer Wochenabschluss"
    },
    "erwartet": {
@@ -19732,7 +19807,7 @@
    "eingabe": {
     "aufgabeId": "{id d'une tâche de la file}",
     "stufe": "hoch",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Nachweis der KW 49 ist dringend"
    },
    "erwartet": {
@@ -19783,73 +19858,6 @@
    ]
   },
   {
-   "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle",
-   "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:06",
-   "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
-   "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:478",
-   "eingabe": {
-    "name": "Mitarbeiter 2",
-    "monat": "2026-11",
-    "schicht": "VT2609-B05 Darmstadt · 02.12.",
-    "grund": "LAUF 4, essai M2 : cas ouvert sur novembre après sa clôture",
-    "frist": "2026-12-07",
-    "akteur": "Lohnbuchhaltung"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "lohnauto",
-     "anker": "lohn-klaerung-anlegen",
-     "ort": "Lohn (automatisch) › Klärung"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "lohnKlaerungRepository.anlegen",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : après la clôture de novembre du 03.12, le cas s'ouvre encore sur novembre (la porte ne lit pas le mois clos) ; joué le 04.12"
-    }
-   ],
-   "deckt": [
-    "kontrolle:lohnKlaerungRepository.anlegen|CLOSED MONTH",
-    "tor:lohnKlaerungRepository.anlegen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de lohnKlaerungRepository.anlegen : M2 : après la clôture de novembre du 03.12, le cas s'ouvre encore sur novembre (la porte ne lit pas le mois clos) ; joué le 04.12",
-   "rezept": {
-    "schirm": "lohnauto",
-    "anker": [
-     "lohn-klaerung-anlegen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
-   },
-   "funktion": [
-    "BE|lohn|lohn-klaerung-anlegen"
-   ]
-  },
-  {
    "id": "2026-12-04|einsatzleiter|ohne-m2|lohnKlaerungRepository.antworten#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T20:07",
@@ -19858,13 +19866,13 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:573",
+   "torOrt": "src/modules/lohn/klaerung.js:574",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -19930,13 +19938,13 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:519)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:519",
+   "torOrt": "src/modules/lohn/klaerung.js:520",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20005,12 +20013,12 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:623",
+   "torOrt": "src/modules/lohn/klaerung.js:625",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20076,13 +20084,13 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:593)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:593",
+   "torOrt": "src/modules/lohn/klaerung.js:595",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20158,7 +20166,7 @@
     "vorher": {
      "ausfallBezahltZuschlaege": false
     },
-    "akteur": "Lohnbuchhaltung"
+    "akteur": "Sabine Krug"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20222,10 +20230,10 @@
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
-    "name": "Mitarbeiter 1",
+    "name": "Jonas Weber",
     "bereich": "baustelle",
     "datei": "Stundenzettel-2026-11-Weber.pdf",
-    "akteur": "Lohnbuchhaltung"
+    "akteur": "Sabine Krug"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20288,8 +20296,8 @@
    "tor": "sonderfallNamenRepository.umhaengen",
    "torOrt": "src/modules/lohn/sonderfallNamen.js:71",
    "eingabe": {
-    "alt": "Mitarbeiter 3-Roth",
-    "neu": "Mitarbeiter 3"
+    "alt": "Camille Perrin-Roth",
+    "neu": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20306,7 +20314,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Sonderfälle sous le nom neuf"
+     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Sonderfälle sous le nom neuf"
     }
    ],
    "deckt": [
@@ -20320,7 +20328,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "CLOSED MONTH (M2) de sonderfallNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Sonderfälle sous le nom neuf"
+   "text": "CLOSED MONTH (M2) de sonderfallNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Sonderfälle sous le nom neuf"
   },
   {
    "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
@@ -20337,7 +20345,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "<le jeton posé>",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -20407,7 +20415,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -20479,8 +20487,8 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Materialwirtschaft",
-    "empfaenger": "Mitarbeiter 3",
+    "wer": "Tim Reuter",
+    "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
     "uebergabeArt": "direkt",
@@ -20559,7 +20567,7 @@
    "torOrt": "src/modules/material/repository.js:2860",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -20781,10 +20789,10 @@
     "artikel": "VT2609 Absperrmaterial",
     "artikelId": "vt2609-art-absperr",
     "menge": 3,
-    "person": "Mitarbeiter 3",
+    "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Mitarbeiter 3",
+    "wer": "Camille Perrin",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20853,7 +20861,7 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Geschäftsführung",
+    "wer": "Bettina Rau",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20927,7 +20935,7 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
     "maId": "m03",
-    "maName": "Mitarbeiter 3",
+    "maName": "Camille Perrin",
     "fotoId": "{fileId de la photo du retour}",
     "fotoName": "Material-Rückgabe.jpg",
     "notiz": "Alles zurück",
@@ -21006,9 +21014,9 @@
     "vonBaustelle": "VT2609-B03 Karlsruhe",
     "nachBaustelle": "VT2609-B05 Darmstadt",
     "menge": 3,
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : B05 manque d'Absperrmaterial, B03 en a trop",
-    "empfaenger": "Mitarbeiter 2",
+    "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
     "empfaengerGeplant": true,
     "zustand": "einsatzbereit",
@@ -21082,7 +21090,7 @@
    "torOrt": "src/modules/material/repository.js:2850",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
-    "maName": "Mitarbeiter 3",
+    "maName": "Camille Perrin",
     "annahme": "voll",
     "zustand": "einsatzbereit",
     "basis": {
@@ -21157,7 +21165,7 @@
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : les cartons de Verbrauchsmaterial sont consommés sur la voie",
     "rolle": "material",
     "schreibRechte": null,
@@ -21229,8 +21237,8 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Materialwirtschaft",
-    "empfaenger": "Mitarbeiter 13",
+    "wer": "Tim Reuter",
+    "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "material",
     "schreibRechte": null,
@@ -21313,7 +21321,7 @@
      }
     },
     "status": "akzeptiert",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "notiz": "Nachbestellung ausgelöst",
     "basis": {
      "art": "rest",
@@ -22060,7 +22068,7 @@
     "jetzt": "2026-12-04T09:00:00.000Z",
     "optionen": {
      "drole": "lnb",
-     "akteur": "LN-Management",
+     "akteur": "Carla Ihde",
      "grund": ""
     }
    },
@@ -22130,7 +22138,7 @@
     "geprueft": true,
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Projektmanagement",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -22209,7 +22217,7 @@
     },
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Projektmanagement",
+     "akteur": "Ruben Alt",
      "grund": "LAUF 4, essai : registre réécrit"
     }
    },
@@ -22263,7 +22271,7 @@
       "gesamt": 36000
      }
     },
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -22347,7 +22355,7 @@
      "bis": "2026-12-09",
      "budget": 5000
     },
-    "akteur": "Projektmanagement"
+    "akteur": "Ruben Alt"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22412,7 +22420,7 @@
     "kunde": "AVG Karlsruhe",
     "code": "250",
     "preis": 62.5,
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -22491,7 +22499,7 @@
     "betrag": 2600,
     "begruendung": "LAUF 4, essai : Mehrstunden und Zusatzfahrzeug auf VT2609-B03",
     "dateien": [],
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -22567,7 +22575,7 @@
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "notiz": "LAUF 4, essai : zur Freigabe an die GF",
     "optionen": {
      "istGf": false
@@ -22657,7 +22665,7 @@
      ],
      "grund": "LAUF 4, essai : Kunde akzeptiert den Plan unter Bedingungen"
     },
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "optionen": {
      "drole": "chefin"
     },
@@ -22768,7 +22776,7 @@
       "baustelle": "VT2609-B03 Karlsruhe"
      }
     },
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -22851,7 +22859,7 @@
      }
     ],
     "jetzt": "2026-12-04T09:00:00.000Z",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master"
    },
    "erwartet": {
@@ -22985,7 +22993,7 @@
      "anzahl": 1
     },
     "profil": "master",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "woche": "2026-11-30",
     "jetzt": "2026-12-04T09:00:00.000Z"
@@ -23048,7 +23056,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:148",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "bis": "2026-12-08",
@@ -23113,7 +23121,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "text": "LAUF 4, essai M2 : décision après la clôture",
@@ -23178,7 +23186,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "ketteId": "<id de la chaîne du fait beleg_fehlt:VT2609-B04>"
@@ -23241,7 +23249,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "text": "LAUF 4, essai M2 : résolution confirmée après la clôture",
@@ -23305,7 +23313,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "an": "kraftstoff",
@@ -23371,7 +23379,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
    },
@@ -23437,7 +23445,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
    },
@@ -23487,7 +23495,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Umsetzung",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai M2 : statut posé après la clôture de novembre"
    },
    "erwartet": {
@@ -23557,7 +23565,7 @@
      "baustelle": "VT2609-B04 Saarbrücken",
      "problem": "Verpflegung B04 über dem Plan",
      "massnahme": "Verpflegung bündeln",
-     "verantwortlich": "Kraftstoff",
+     "verantwortlich": "Hakan Öz",
      "bereich": "kraftstoff",
      "kostenAktuell": 1300,
      "potenzialKosten": 300,
@@ -23565,7 +23573,7 @@
      "frist": "2026-12-14",
      "vertrauen": "mittel"
     },
-    "akteur": "Statistik"
+    "akteur": "Jonas Reuter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23629,7 +23637,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 420,
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai M2 : mesure posée après la clôture de novembre",
     "optionen": {
      "erreichtKosten": 400,
@@ -23757,7 +23765,7 @@
      "margeGruen": 16,
      "margeOrange": 6
     },
-    "akteur": "Statistik"
+    "akteur": "Jonas Reuter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23820,7 +23828,7 @@
    "torOrt": "src/modules/todo/repository.js:70",
    "eingabe": {
     "id": "<id de la tâche « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
-    "von": "Einsatzleitung",
+    "von": "Marek Wolf",
     "text": "LAUF 4, essai : Frist hält, zwei Schichten noch offen",
     "basis": {
      "art": "rest",
@@ -24115,13 +24123,13 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2446)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2471)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2446",
+   "torOrt": "src/modules/unterkunft/repository.js:2471",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Mitarbeiter 3",
+    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Camille Perrin",
     "mitarbeiter": "M03",
     "monat": "2026-11"
    },
@@ -24186,7 +24194,7 @@
    "torOrt": "src/modules/unterkunft/elMarke.js:77",
    "eingabe": {
     "maId": "m01-jonas-weber",
-    "name": "Mitarbeiter 1",
+    "name": "Jonas Weber",
     "baustelle": "VT2609-B05 Darmstadt",
     "gesetzt": true,
     "akteur": "Einsatzleitung",
@@ -24252,16 +24260,16 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2334)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2334",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
-     "bestaetigtVon": "Unterkunft",
+     "bestaetigtVon": "Rita Falk",
      "bestaetigtAm": "2026-11-30"
     },
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24324,20 +24332,20 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:2004)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:2029)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:2004",
+   "torOrt": "src/modules/unterkunft/repository.js:2029",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
-     "mitarbeiterName": "Mitarbeiter 4",
+     "mitarbeiterName": "Oliver Grant",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-04",
      "bis": "2026-12-09",
      "grund": "",
      "quelle": "hand"
     },
-    "akteur": "Unterkunft"
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24392,14 +24400,14 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1908)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1933)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1908",
+   "torOrt": "src/modules/unterkunft/repository.js:1933",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
     },
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24465,9 +24473,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:98)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:100)",
    "tor": "unterkunftRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:98",
+   "torOrt": "src/modules/unterkunft/repository.js:100",
    "eingabe": {
     "daten": {
      "name": "VT2609-U07 Kaiserslautern",
@@ -24477,7 +24485,7 @@
      "vertragsBeginn": "2026-12-04",
      "vertragsEnde": "2026-12-09"
     },
-    "akteur": "Unterkunft"
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24537,13 +24545,13 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:800)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:816)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:800",
+   "torOrt": "src/modules/unterkunft/repository.js:816",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "rolle": "unterkunft",
     "basis": {
      "art": "rest",
@@ -24610,13 +24618,13 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1793)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1818)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1793",
+   "torOrt": "src/modules/unterkunft/repository.js:1818",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "an": true,
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "grund": "Nachfrage nach Abschluss"
    },
    "erwartet": {
@@ -24685,7 +24693,7 @@
      "350 HBÜP",
      "400 ATWS BED"
     ],
-    "von": "Verwaltung",
+    "von": "Petra Sommer",
     "grund": "LAUF 4, essai M2 : après la clôture de novembre"
    },
    "erwartet": {
@@ -24747,9 +24755,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "l'Inhaber Jamesson",
+    "akteur": "Wilfrid Jamesson",
     "mitarbeiter": "M03",
-    "name": "Mitarbeiter 3",
+    "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -24939,7 +24947,7 @@
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "notiz": "LAUF 4, essai : scan illisible, pièce à renvoyer"
    },
    "erwartet": {
@@ -25009,7 +25017,7 @@
     "fname": "P-VT2609-M15-Aufenthaltstitel-Erneuerung-Dez.pdf",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Verwaltung"
+     "wer": "Petra Sommer"
     }
    },
    "erwartet": {
@@ -25074,7 +25082,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3471",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "pflicht": false,
     "basis": {
      "art": "rest",
@@ -25214,7 +25222,7 @@
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-04}",
     "maId": "m01",
-    "maName": "Mitarbeiter 1",
+    "maName": "Jonas Weber",
     "von": "2026-12-04",
     "bis": "2026-12-04",
     "schichten": [
@@ -25364,7 +25372,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3515",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -25503,23 +25511,23 @@
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
-     "Mitarbeiter 1 (1)",
-     "Mitarbeiter 2 (1)",
-     "Mitarbeiter 3 (1)",
-     "Mitarbeiter 4 (1)",
-     "Mitarbeiter 5 (1)",
-     "Mitarbeiter 6 (1)",
-     "Mitarbeiter 7 (1)",
-     "Mitarbeiter 8 (1)",
-     "Mitarbeiter 9 (1)",
-     "Mitarbeiter 10 (1)",
-     "Mitarbeiter 11 (1)",
-     "Mitarbeiter 12 (1)",
-     "Mitarbeiter 13 (1)",
-     "Mitarbeiter 14 (1)",
-     "Mitarbeiter 15 (1)"
+     "Jonas Weber (1)",
+     "Emre Kaya (1)",
+     "Camille Perrin (1)",
+     "Oliver Grant (1)",
+     "Lukas Brandt (1)",
+     "Andrei Popescu (1)",
+     "Kamil Nowak (1)",
+     "Léa Martin (1)",
+     "Mehmet Yıldız (1)",
+     "Tobias Reim (1)",
+     "Sarah Collins (1)",
+     "Ioana Dumitru (1)",
+     "Piotr Zieliński (1)",
+     "Stefan Huber (1)",
+     "Burak Şahin (1)"
     ],
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -25585,7 +25593,7 @@
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -25661,7 +25669,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Verwaltung"
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25727,7 +25735,7 @@
     "antragId": "vt2609-urlaub-m14-2026-12-07",
     "von": "2026-12-07",
     "bis": "2026-12-07",
-    "akteur": "Geschäftsführung"
+    "akteur": "Bettina Rau"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25791,7 +25799,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-03",
     "fname": "Urlaubsantrag-Vorlage-2026-v3.pdf",
-    "akteur": "Verwaltung"
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25853,8 +25861,8 @@
    "tor": "zeitbefundNamenRepository.umhaengen",
    "torOrt": "src/modules/zeitbefund/namenUmhaengen.js:52",
    "eingabe": {
-    "alt": "Mitarbeiter 3-Roth",
-    "neu": "Mitarbeiter 3"
+    "alt": "Camille Perrin-Roth",
+    "neu": "Camille Perrin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25871,7 +25879,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Zeitbefunde sous le nom neuf"
+     "erwartung": "M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Zeitbefunde sous le nom neuf"
     }
    ],
    "deckt": [
@@ -25885,7 +25893,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "CLOSED MONTH (M2) de zeitbefundNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Mitarbeiter 3 passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Zeitbefunde sous le nom neuf"
+   "text": "CLOSED MONTH (M2) de zeitbefundNamenRepository.umhaengen : M2 : après la clôture de novembre (03.12), renommer Camille Perrin passe encore : la porte n'écrit ni date, ni mois, ni montant, elle recopie des clés ; le Lohn de novembre relit les mêmes Zeitbefunde sous le nom neuf"
   },
   {
    "id": "2026-12-04|gf|monat-zu|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -25903,7 +25911,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -25920,7 +25928,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "rolle": "chefin"
    },
    "erwartet": {
@@ -25959,7 +25967,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung écrit zeitbefundRepository.abrechnungNachtragen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
+   "text": "Bettina Rau écrit zeitbefundRepository.abrechnungNachtragen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -25987,7 +25995,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Mitarbeiter 1",
+     "name": "Jonas Weber",
      "maId": "m01"
     },
     "ort": {
@@ -25998,7 +26006,7 @@
     },
     "schichtDatum": "2026-11-26",
     "status": "durchgefuehrt",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "baustelle": "VT2609-B05 Darmstadt",
     "maId": "m01",
@@ -26064,7 +26072,7 @@
     "id": "t:2026-11-26|p:jonas weber",
     "korrekturId": "<id du décompte posé par abrechnungSetzen>",
     "rolle": "teamleiter",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "kommentar": "Gesehen, passt zum Baustellenbericht",
     "basis": {
      "art": "rest",
@@ -26132,12 +26140,12 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.aenderungBeantragen (src/modules/abwesenheit/repository.js:364)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.aenderungBeantragen (src/modules/abwesenheit/repository.js:397)",
    "tor": "abwesenheitAenderungTor.aenderungBeantragen",
-   "torOrt": "src/modules/abwesenheit/repository.js:364",
+   "torOrt": "src/modules/abwesenheit/repository.js:397",
    "eingabe": {
     "id": "{antrag:Urlaub m15 du 2026-11-30}",
-    "wer": "Mitarbeiter 15",
+    "wer": "Burak Şahin",
     "art": "storno",
     "grund": "LAUF 4, essai M : annuler un congé de novembre après la clôture",
     "heute": "2026-12-04",
@@ -26207,7 +26215,7 @@
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m05",
     "grund": "LAUF 4, essai M2 : par erreur bestätigt",
-    "von": "Mitarbeiter 5",
+    "von": "Lukas Brandt",
     "vonRolle": "mitarbeiter"
    },
    "erwartet": {
@@ -26277,7 +26285,7 @@
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai M2 : Weihnachtsfeier am 11.12.",
     "grund": "LAUF 4, essai M2 : Aushang abgelaufen",
-    "von": "Projektmanagement",
+    "von": "Ruben Alt",
     "vonRolle": "projektmanager"
    },
    "erwartet": {
@@ -26641,7 +26649,7 @@
    "torOrt": "src/modules/bestaetigung/repository.js:434",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "name": "Mitarbeiter 3",
+    "name": "Camille Perrin",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre"
    },
    "erwartet": {
@@ -26705,7 +26713,7 @@
    "torOrt": "src/modules/bestaetigung/repository.js:864",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-2",
-    "entschiedenVon": "Einsatzleitung",
+    "entschiedenVon": "Marek Wolf",
     "grund": "LAUF 4, essai M2 : retour écarté après la clôture de novembre"
    },
    "erwartet": {
@@ -26900,7 +26908,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Einsatzleitung",
+    "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
    },
@@ -26962,7 +26970,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Verwaltung",
+    "wer": "Petra Sommer",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "verwaltung",
     "basis": {
@@ -27029,7 +27037,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": "LAUF 4, essai M2 : fiche retirée après la clôture de novembre"
    },
@@ -27081,7 +27089,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -27154,7 +27162,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -27216,7 +27224,7 @@
     "id": "dm-erin-lauf4-01",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "basis": {
      "art": "rpc",
@@ -27284,7 +27292,7 @@
     "id": "dm-lauf4-01",
     "ich": {
      "email": "marek.wolf@josan.app",
-     "name": "Einsatzleitung"
+     "name": "Marek Wolf"
     },
     "grund": "LAUF 4, essai : au mauvais collègue",
     "basis": {
@@ -27545,8 +27553,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1638",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
-    "grund": "Le problème est revenu : Mitarbeiter 15 attend toujours au Treffpunkt",
-    "akteur": "Fahrgemeinschaft",
+    "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
+    "akteur": "Nils Broder",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -27617,7 +27625,7 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:743",
    "eingabe": {
     "id": "fgv:2026-11-27:vt2609-b04-saarbrücken:m13",
-    "akteur": "Fahrgemeinschaft",
+    "akteur": "Nils Broder",
     "grund": "LAUF 4, essai M2 : proposition de novembre retirée après la clôture"
    },
    "erwartet": {
@@ -27670,7 +27678,7 @@
    "eingabe": {
     "ereignisId": "vt2609-erg-lauf4-bg3",
     "grund": "LAUF 4, essai : Bescheid an den Halter adressiert, Fahrer nicht belegt",
-    "bearbeiter": "Fuhrpark",
+    "bearbeiter": "Dennis Baum",
     "rolle": "fuhrpark",
     "schreibRechte": null
    },
@@ -27727,9 +27735,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1748)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1729",
+   "torOrt": "src/modules/fuhrpark/repository.js:1748",
    "eingabe": {
     "id": "<id d'une pièce du Postfach>",
     "grund": "LAUF 4, essai M2 : mauvais document déposé"
@@ -27790,12 +27798,12 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1685)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1704)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1685",
+   "torOrt": "src/modules/fuhrpark/repository.js:1704",
    "eingabe": {
     "id": "vt2609-fz-09",
-    "akteur": "Fuhrpark",
+    "akteur": "Dennis Baum",
     "grund": "LAUF 4, essai M2 : véhicule d'essai retiré"
    },
    "erwartet": {
@@ -27854,9 +27862,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1703)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1722)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1703",
+   "torOrt": "src/modules/fuhrpark/repository.js:1722",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai M2 : période saisie par erreur"
@@ -27923,7 +27931,7 @@
    "eingabe": {
     "id": "<id du Bericht « Tageslage 26.11. Einsatzleitung »>",
     "anlageId": "file-vt2609-tankbelege-kw48",
-    "akteur": "Einsatzleitung",
+    "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -28141,7 +28149,7 @@
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "regel": "material_nicht_bereit",
     "sid": null,
     "baustelle": "VT2609-B04",
@@ -28212,7 +28220,7 @@
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -28281,7 +28289,7 @@
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -28639,7 +28647,7 @@
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : même photo envoyée deux fois",
-    "bearbeiter": "Kraftstoff",
+    "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
     "schreibRechte": null
    },
@@ -28701,7 +28709,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -28769,7 +28777,7 @@
     "maId": "m03",
     "betragVorschlag": 280,
     "grund": "Betrag nach Tankquittung korrigiert",
-    "akteur": "Mitarbeiter 3",
+    "akteur": "Camille Perrin",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -28842,7 +28850,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m03",
     "grund": "Doch nicht getankt",
-    "akteur": "Mitarbeiter 3",
+    "akteur": "Camille Perrin",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -28914,7 +28922,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
-    "von": "Mitarbeiter 1"
+    "von": "Jonas Weber"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -28991,7 +28999,7 @@
       "wert": "DB InfraGO RB Mitte"
      }
     ],
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Baustellenname und Auftraggeber an die Wirklichkeit angepasst",
     "basis": {
      "art": "rest",
@@ -29359,7 +29367,7 @@
      "21.09-27.09.26|0|1"
     ],
     "grund": "LAUF 4, essai : nach Abschluss korrigiert",
-    "akteur": "Statistik"
+    "akteur": "Jonas Reuter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -29418,9 +29426,9 @@
    "tor": "kanalRepository.zuruecknehmen",
    "torOrt": "src/modules/ln/kanalRepository.js:134",
    "eingabe": {
-    "id": "{id du message de Teamleitung du 30.11 (kanalRepository.senden)}",
+    "id": "{id du message de Marco Lenz du 30.11 (kanalRepository.senden)}",
     "vonId": "drole:teamleiter",
-    "vonName": "Teamleitung",
+    "vonName": "Marco Lenz",
     "grund": "Falscher Termin genannt",
     "basis": {
      "art": "rest",
@@ -29491,9 +29499,9 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager-dez",
      "fname": "LN_VT2609-B05_KW49.pdf",
-     "wer": "LN-Management"
+     "wer": "Carla Ihde"
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
     "art": "ln",
     "grund": "LAUF 4, essai : retrait après la clôture de novembre"
@@ -29560,7 +29568,7 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "dateiId": "datei-tankbeleg-anfrage-nr-22",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "grund": "LAUF 4, essai : photo détachée après la clôture de novembre"
    },
    "erwartet": {
@@ -29624,7 +29632,7 @@
    "torOrt": "src/modules/ln/managementRepository.js:1156",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "grund": "LAUF 4, essai : proposition écartée après la clôture de novembre"
    },
    "erwartet": {
@@ -29690,7 +29698,7 @@
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Nachweis ist eingegangen"
    },
    "erwartet": {
@@ -29753,7 +29761,7 @@
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
     "baustelleKey": "VT2609-B01 Frankfurt",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "Die Nachtschicht hat nicht stattgefunden"
    },
    "erwartet": {
@@ -29818,7 +29826,7 @@
    "eingabe": {
     "kw": "2026-KW49",
     "grund": "LAUF 4, essai M2 : Nachreichung",
-    "von": "LN-Management"
+    "von": "Carla Ihde"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -29942,7 +29950,7 @@
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
-    "wer": "Materialwirtschaft",
+    "wer": "Tim Reuter",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -30446,7 +30454,7 @@
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "grund": "LAUF 4, essai : projet d'essai supprimé"
    },
    "erwartet": {
@@ -30515,7 +30523,7 @@
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
-    "akteur": "Projektmanagement",
+    "akteur": "Ruben Alt",
     "optionen": {
      "drole": "projektmanager"
     },
@@ -30593,7 +30601,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": "LAUF 4, essai M2 : réouverture après la clôture",
@@ -30657,7 +30665,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Inhaber",
+    "wer": "Wilfrid Nya",
     "grund": "LAUF 4, essai M2 : rejet après la clôture",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
@@ -30724,7 +30732,7 @@
      "massnahme": "Tankbelege je Fahrt prüfen (Tippfehler korrigiert)"
     },
     "grund": "Tippfehler in der Maßnahme",
-    "akteur": "Statistik",
+    "akteur": "Jonas Reuter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -30797,7 +30805,7 @@
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:411",
    "eingabe": {
-    "akteur": "Statistik",
+    "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai M2 : retour au standard après la clôture de novembre"
    },
    "erwartet": {
@@ -30938,7 +30946,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
     "grund": "LAUF 4, essai : Einsatz verschoben, Aufenthalt entfällt",
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -31004,13 +31012,13 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:2051)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:2076)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:2051",
+   "torOrt": "src/modules/unterkunft/repository.js:2076",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
-    "akteur": "Unterkunft",
+    "akteur": "Rita Falk",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -31081,14 +31089,14 @@
      "id": "{id de la ligne durchfuehrung_durchgefuehrt écrite le 29.11. par alleDurchgefuehrt}",
      "domaene": "durchfuehrung",
      "aktion": "durchfuehrung_durchgefuehrt",
-     "akteur": "Einsatzleitung",
+     "akteur": "Marek Wolf",
      "rolle": "einsatzleiter",
      "nachher": "durchgefuehrt",
      "ts": "2026-11-29T09:00:00.000Z"
     },
-    "grund": "Falscher Name in der Zeile : bestätigt hat Teamleitung",
-    "richtig": "Teamleitung",
-    "akteur": "Teamleitung",
+    "grund": "Falscher Name in der Zeile : bestätigt hat Marco Lenz",
+    "richtig": "Marco Lenz",
+    "akteur": "Marco Lenz",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -31155,7 +31163,7 @@
     "codes": [
      "325 BÜP"
     ],
-    "von": "Verwaltung",
+    "von": "Petra Sommer",
     "grund": "LAUF 4, essai M2 : après la clôture de novembre"
    },
    "erwartet": {
@@ -31216,7 +31224,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "grund": "LAUF 4, essai : pièce saisie par erreur",
     "basis": {
      "art": "rest",
@@ -31290,7 +31298,7 @@
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {
      "art": "rest",
@@ -31363,7 +31371,7 @@
    "eingabe": {
     "id": "vt2609-psa-art-handschuh",
     "grund": "LAUF 4, essai M2 : après la clôture de novembre",
-    "akteur": "Verwaltung"
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31426,7 +31434,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -31491,7 +31499,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "rolle": "master",
     "grund": "Nachprüfung nach Abschluss versucht"
    },
@@ -31533,7 +31541,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung écrit zeitbefundRepository.abrechnungZuruecknehmen daté de novembre après la clôture : refus",
+   "text": "Sabine Krug écrit zeitbefundRepository.abrechnungZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -31554,14 +31562,14 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.aenderungEntscheiden (src/modules/abwesenheit/repository.js:397)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.aenderungEntscheiden (src/modules/abwesenheit/repository.js:430)",
    "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
-   "torOrt": "src/modules/abwesenheit/repository.js:397",
+   "torOrt": "src/modules/abwesenheit/repository.js:430",
    "eingabe": {
     "id": "{antrag:Urlaub m15 du 2026-11-30}",
     "annehmen": true,
     "grund": "",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "heute": "2026-12-04",
     "schalter": true
    },
@@ -31688,7 +31696,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Einsatzleitung",
+    "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -31747,7 +31755,7 @@
    "torOrt": "src/modules/dateien/repository.js:173",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
-    "bearbeiter": "Verwaltung",
+    "bearbeiter": "Petra Sommer",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -31816,7 +31824,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1659",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "LN-Management",
+    "von": "Carla Ihde",
     "grund": "LAUF 4, essai : Stunden der Zeile M03 doch nicht geprüft",
     "basis": {
      "art": "rest",
@@ -31965,17 +31973,17 @@
      "quelle": "ln_manager",
      "fileId": null,
      "fname": "LN_VT2609-B05_KW49.pdf",
-     "wer": "LN-Management",
+     "wer": "Carla Ihde",
      "freigegeben": true,
      "dateiPapierkorb": {
       "fileId": "ln-vt2609-b05-ln-manager-dez",
       "fname": "LN_VT2609-B05_KW49.pdf",
-      "von": "LN-Management",
+      "von": "Carla Ihde",
       "ts": "2026-12-04T09:00:00.000Z",
       "grund": "LAUF 4, essai : retrait après la clôture de novembre"
      }
     },
-    "akteur": "LN-Management",
+    "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
     "art": "ln"
    },
@@ -32027,9 +32035,80 @@
    ]
   },
   {
-   "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markUngelesen#kontrolle",
+   "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegDateiWiederherstellen#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T21:35",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1109)",
+   "tor": "lnManagementRepository.tankbelegDateiWiederherstellen",
+   "torOrt": "src/modules/ln/managementRepository.js:1109",
+   "eingabe": {
+    "belegId": "tankbeleg-anfrage-nr-6",
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-tankbeleg",
+     "ort": "Leistungsnachweise › Tankbelege › la pièce à la corbeille › ↩ Tankbeleg-Datei wiederherstellen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : la porte n'écrit ni date, ni mois, ni montant, elle raccroche un fichier et vide un billet. Le 04.12, après la clôture de novembre du 03.12, la pièce du Tankbeleg de l'Anfrage nr 6 (novembre) se raccroche encore et l'écran relit un Beleg avec son fichier ouvrable"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lnManagementRepository.tankbelegDateiWiederherstellen|CLOSED MONTH",
+    "tor:lnManagementRepository.tankbelegDateiWiederherstellen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lnManagementRepository.tankbelegDateiWiederherstellen : M2 : la porte n'écrit ni date, ni mois, ni montant, elle raccroche un fichier et vide un billet. Le 04.12, après la clôture de novembre du 03.12, la pièce du Tankbeleg de l'Anfrage nr 6 (novembre) se raccroche encore et l'écran relit un Beleg avec son fichier ouvrable",
+   "rezept": {
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-tankbeleg"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.tankbelegDateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Tankbelege › la pièce à la corbeille › ↩ Tankbeleg-Datei wiederherstellen » ; ancre non trouvée dans le code : « lnb-tankbeleg » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "funktion": [
+    "BE|lnb|lnb-tankbeleg"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markUngelesen#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T21:36",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -32117,7 +32196,7 @@
     "id": "{typ:LAUF 4 Essai-Typ E, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ E",
     "grund": "LAUF 4, essai M2 : purge après la clôture de novembre",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -32170,7 +32249,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:36",
+   "uhr": "2026-12-04T21:37",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -32183,7 +32262,7 @@
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : type remis au registre",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -32256,7 +32335,7 @@
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
-    "akteur": "Verwaltung",
+    "akteur": "Petra Sommer",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -32317,7 +32396,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittAusfuehren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:37",
+   "uhr": "2026-12-04T21:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32467,7 +32546,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittWiederholen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:38",
+   "uhr": "2026-12-04T21:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32600,7 +32679,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.abbrechen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:39",
+   "uhr": "2026-12-04T21:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32668,7 +32747,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "",
     "basis": {
@@ -32718,7 +32797,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber tente dokumentregisterZeigerRepository.vorschlagVerwerfen sans motif : refus (écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas)",
+   "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.vorschlagVerwerfen sans motif : refus (écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas)",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -32733,7 +32812,7 @@
   {
    "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:40",
+   "uhr": "2026-12-04T21:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32744,7 +32823,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -32885,7 +32964,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber : écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas (dokumentregisterZeigerRepository.vorschlagVerwerfen), passage du geste",
+   "text": "Wilfrid Nya : écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas (dokumentregisterZeigerRepository.vorschlagVerwerfen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -32920,7 +32999,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Statistik",
+    "von": "Jonas Reuter",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -32972,7 +33051,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente dokumentregisterZeigerRepository.vorschlagVerwerfen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente dokumentregisterZeigerRepository.vorschlagVerwerfen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -32997,7 +33076,7 @@
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:41",
+   "uhr": "2026-12-04T21:42",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33008,7 +33087,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Geschäftsführung",
+    "von": "Bettina Rau",
     "jetzt": "2026-12-04T09:05:05.000Z",
     "grund": "second onglet, même rejet",
     "_zweitesOnglet": {
@@ -33078,7 +33157,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.vorschlagVerwerfen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.vorschlagVerwerfen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -33107,7 +33186,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "",
     "basis": {
@@ -33150,7 +33229,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber tente dokumentregisterZeigerRepository.zeigerWiederOeffnen sans motif : refus (rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus)",
+   "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.zeigerWiederOeffnen sans motif : refus (rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus)",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -33159,7 +33238,7 @@
   {
    "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:42",
+   "uhr": "2026-12-04T21:43",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -33170,7 +33249,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -33309,7 +33388,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Inhaber : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste",
+   "text": "Wilfrid Nya : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -33338,7 +33417,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Statistik",
+    "von": "Jonas Reuter",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -33383,7 +33462,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente dokumentregisterZeigerRepository.zeigerWiederOeffnen : refus, l'action est absente de son écran",
+   "text": "Jonas Reuter (sans le droit) tente dokumentregisterZeigerRepository.zeigerWiederOeffnen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -33402,7 +33481,7 @@
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:43",
+   "uhr": "2026-12-04T21:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33413,7 +33492,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Geschäftsführung",
+    "von": "Bettina Rau",
     "jetzt": "2026-12-04T09:30:05.000Z",
     "grund": "second onglet, même réouverture",
     "_zweitesOnglet": {
@@ -33466,7 +33545,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerWiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentregisterZeigerRepository.zeigerWiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -33489,7 +33568,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -33633,7 +33712,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:44",
+   "uhr": "2026-12-04T21:45",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -33644,7 +33723,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -33688,7 +33767,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente kraftstoffRepository.tuevAbweisen : refus, l'action est absente de son écran",
+   "text": "Jonas Reuter (sans le droit) tente kraftstoffRepository.tuevAbweisen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -33724,7 +33803,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -33782,7 +33861,7 @@
   {
    "id": "2026-12-04|qm|ohne-grund|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:45",
+   "uhr": "2026-12-04T21:46",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -33924,7 +34003,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.erklaerungZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.erklaerungZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -33946,7 +34025,7 @@
   {
    "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:46",
+   "uhr": "2026-12-04T21:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33961,7 +34040,7 @@
     "grund": "second onglet, même retrait",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Teamleitung",
+    "akteur": "Marco Lenz",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle"
     }
@@ -34029,7 +34108,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erklaerungZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erklaerungZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -34212,7 +34291,7 @@
   {
    "id": "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:47",
+   "uhr": "2026-12-04T21:48",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34224,7 +34303,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "rolle": "lohn",
     "grund": "",
     "basis": {
@@ -34274,7 +34353,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung tente zeitbefundRepository.abrechnungZuruecknehmen sans motif : refus (la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif)",
+   "text": "Sabine Krug tente zeitbefundRepository.abrechnungZuruecknehmen sans motif : refus (la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif)",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -34301,7 +34380,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "rolle": "lohn",
     "grund": "Beleg nachträglich widersprüchlich, Minuten werden neu geprüft",
     "basis": {
@@ -34442,7 +34521,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung : la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif (zeitbefundRepository.abrechnungZuruecknehmen), passage du geste",
+   "text": "Sabine Krug : la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif (zeitbefundRepository.abrechnungZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -34464,7 +34543,7 @@
   {
    "id": "2026-12-04|qm|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:48",
+   "uhr": "2026-12-04T21:49",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34563,7 +34642,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Geschäftsführung",
+    "akteur": "Bettina Rau",
     "rolle": "chefin",
     "grund": "Deuxième onglet, lecture périmée",
     "_zweitesOnglet": {
@@ -34633,7 +34712,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.abrechnungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abrechnungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -34649,7 +34728,7 @@
   {
    "id": "2026-12-04|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:49",
+   "uhr": "2026-12-04T21:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34668,7 +34747,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Inhaber",
+    "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -34735,7 +34814,7 @@
      "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "eingabe": {
       "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-      "von": "Inhaber",
+      "von": "Wilfrid Nya",
       "jetzt": "2026-12-04T09:40:00.000Z",
       "grund": "LAUF 4, essai R2 : proposition retirée"
      }
@@ -34829,7 +34908,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:50",
+   "uhr": "2026-12-04T21:51",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -34840,7 +34919,7 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2713",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
-    "name": "Mitarbeiter 13",
+    "name": "Piotr Zieliński",
     "betragVorschlag": 300,
     "maId": "m13"
    },
@@ -34915,7 +34994,7 @@
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai M0 : le verrou se lève par sa propre porte",
-    "akteur": "Inhaber",
+    "akteur": "Wilfrid Nya",
     "rolle": "master"
    },
    "erwartet": {
@@ -34970,7 +35049,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m0|abschlussRepository.schliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:51",
+   "uhr": "2026-12-04T21:52",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34981,7 +35060,7 @@
    "torOrt": "src/modules/abschluss/repository.js:197",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Lohnbuchhaltung",
+    "akteur": "Sabine Krug",
     "rolle": "lohn",
     "erzwungen": false,
     "schnappschuss": {
