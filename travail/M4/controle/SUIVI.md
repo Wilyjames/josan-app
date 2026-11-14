@@ -779,3 +779,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 41 @3854cb20b2 / 42 @9625170254 : cascade du 40 d'avant la SQL faite ; recascade avec 89e4a4286a à faire ; GF-04 l.223 à remettre.
 - PERF H7 @4d9f4e130c : porte-rendu retirée (3 fichiers remis), 0 trailer. Branche séparée m4/t42-porte-escalier-1114 @a9b6a0ce72 → a2-droits.
 - A.mig : read_from/verlauf à remettre sur t40/t41/t42.
+
+## 14:05Z
+- M4 : « Kraftstoff-Buchung storniert » OK ; AB-98 et PN-07 au 41 OK.
+- M4 : P101 part 1 @008cd24a8b NON en l'état (liste littérale STANDARD de rôles). RAPPELS corrige au 42 : source existante, banc rouge d'abord, rollen-inventar-wache vert. Transmis.
