@@ -95,7 +95,7 @@ import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTa
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
-import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js";
+import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { lnAnnehmenNachZuordnungAn, dokFreigabeJeFassungAn } from "./lnL2Schalter.js";   // P76 (T41)
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -691,7 +691,7 @@ const _ablageRoh = {
     zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
     if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte }; if (nurGeburt) return { art: "unveraendert", gehalten: true, dokument: letzte };   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
-    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen,
+    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn(),
       nurBeiAenderung: { akte: nummer, zeitraum } });   // DOK-SCHLANK B : la seconde serrure (objekt.js#neueVersion) — le contenu doit AVOIR changé
     // La seconde serrure dit la MÊME chose que la première, et de la même
     // façon : « unveraendert », pas un refus. Deux serrures qui donneraient
@@ -884,7 +884,7 @@ const _ablageRoh = {
       if (nachfolger) {
         return { refus: refus("schon_nachfolger", { id: dok.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
       }
-      const r = neueVersion(dok, {
+      const r = neueVersion(dok, { freigabeMitnehmen: !dokFreigabeJeFassungAn(),   // P76 · QCM K10.16b
         id: "dok-" + uid(), jetzt, von: person,
         grund: grund || "Korrektur nach dem Versand",
         felder: arbeit.felder, tabellen: arbeit.tabellen, zuErgaenzen: arbeit.zuErgaenzen,
@@ -1606,7 +1606,7 @@ const _ablageRoh = {
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!istLeistungsnachweisVorlage(dok.vorlage)) {
       return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
-    }
+    } if (lnAnnehmenNachZuordnungAn() && (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim() && String(dok.zeitraum.bis || "").trim()))) return { refus: refus("ohne_zuordnung") };   // P76 · QCM K10.3b (AN ln:annehmen_nach_zuordnung) : erst zuordnen, dann annehmen — dieselbe Regel wie postfach.js#naechsteAktion (ZUORDNEN)
     const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
     if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
     // 04.11.2026 · AUD-D08-402 (Business-Audit) — UN LN SANS BAUSTELLE NI
@@ -1687,7 +1687,7 @@ const _ablageRoh = {
       return { refus: refus("schon_nachfolger", { id: alt.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
     }
     const jetzt = new Date().toISOString();
-    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() });   // P76 · QCM K10.16b (AUS : la reprise d'hier)
     if (r.refus) return r;
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
