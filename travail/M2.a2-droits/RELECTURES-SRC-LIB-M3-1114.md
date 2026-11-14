@@ -21,4 +21,17 @@ Méthode : diff de la branche contre la base, contexte lu dans la branche, impor
 | src/lib/lohnEinstellungenWirkung.js (neuf) | OK | Feuille (schalterKarte, einsatzWelt sans import, pas de cycle). AUS rend le standard, à l'octet. Choix de version correct (gueltigAb ≤ mois, puis ts). |
 | src/lib/lnOptimierung.js | **À REVOIR** | ① F1 sans effet : le seul appelant de minijobGrenze (modules/lohn/nachweis.js:671) l'appelle sans `monat`, donc monatVonDatum(undefined)=null → le standard, même EIN. Il faut passer le mois à nachweis.js:671, ou déclarer F1 « non branché ». ② Bord : EIN avec une version illisible (ou 0) rend MINIJOB_GRENZE_EUR au lieu de sd.minijobGrenze, car `e ?? sd…` ne retombe pas sur sd quand e est non nul mais invalide. ③ La ligne FZ (fz.ganzeSchicht, standard booléen) est OK. |
 
-## plan-a (M3.plan-a) — m3/t42-plan-a-1114 @7f06b7d6b0 : relecture en cours, verdict à suivre dans ce fichier.
+## plan-a (M3.plan-a) — m3/t42-plan-a-1114 @7f06b7d6b0 (contient t40 et t41-plan-a)
+| fichier | verdict | raison |
+|---|---|---|
+| src/data/repositories/planung.js | **À REVOIR** | P122, interrupteur plan:schreiben_eine_lesung ALLUMÉ : readWeek(tag, {ohneKv:true}) saute la lecture KV. Si la semaine n'est pas encore dans les tables (w null), raus = archivKvSperre(tag, null), donc la fonction rend null au lieu de la copie KV, alors que le commentaire l.897-899 dit « se lit au KV ». La sauvegarde fusionne sur null et peut écraser la semaine KV. Correction : ne sauter le KV que si les tables ont rendu la semaine (w présent, et sans GERAETE_KOPIE). AUS : comportement inchangé. |
+| src/lib/duplikationSchreiben.js | **À REVOIR (règle)** | P97 (f338973893) : si une seule lecture n'est pas fraîche ou porte un leseFehler, toutes les paires sont refusées. Une paire inchangée n'est plus réécrite. C'est un durcissement d'écriture SANS interrupteur AUS. Le but est sain (H3), mais la règle demande un interrupteur, ou une exception écrite par M4. |
+| src/lib/dispo/wocheErsetzenPlan.js | À REVOIR (mineur) | l.331 : le commentaire cite un prénom réel (« ordre de W… »). La logique est OK (anlegen=true par défaut garde l'ancien comportement). |
+| src/lib/arbzg.js | OK | La règle de nuit est derrière nacht===true (false par défaut) ; arbzgMessung et arbzgPruefung sont inchangés sans l'interrupteur. |
+| src/lib/arbzgSchreiben.js | OK | nacht=false par défaut ; elle lit planung:arbzg_nacht ; sans historique, pas de refus (nicht_bewertet). |
+| src/lib/duplikatNeuZuordnen.js | OK | Module neuf, non branché (aucun appelant). L'en-tête l.20 le dit déjà branché via dupB : commentaire en avance. |
+| src/lib/duplikationFrisch.js | OK | kopieStelle correct ; la constante DUPLIKAT_NEU_ZUORDNEN n'est lue nulle part. |
+| src/lib/planung/notizenWochenwechsel.js | OK | Pur. Mineur : une cible existante sans note est classée « ziel_traegt_andere_notiz », un libellé trompeur. |
+| src/lib/planung/personenIdentitaet.js | OK | Pur ; il n'écrit jamais dans un champ déjà rempli. |
+| src/lib/planungsAssistent.js | OK | nacht=false par défaut ; les appelants (machbarkeit, arbzgRegelung) sont inchangés. |
+Aucun export retiré, aucun import d'echtzeitKarte, aucune paie par SQL.
