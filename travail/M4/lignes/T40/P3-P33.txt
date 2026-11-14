@@ -1,0 +1,43 @@
+# T40 · P3 P33 (u-app3-e) · déposé par M3.ma-b · base origin/m4/train39-gel-1114 @e0744362ca
+# App.jsx = 22520 lignes ; 8 lignes REMPLACÉES, aucune insertion ; numéros vérifiés sur la base (ancienne ligne retrouvée à l'identique, 1 seule occurrence).
+# Ordre : commit 62464913ed (①), 18425699c2 (③), 90d3e9485d (④).
+
+fichier: src/legacy/App.jsx
+ligne: 7530   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:   const tbZuordnung=tbZuordnungQ.data||{};
+nouvelle:   const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
+
+fichier: src/legacy/App.jsx
+ligne: 12201   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:   return(<div className="dispo-plan" data-anker="plan">
+nouvelle:   return(<div className="dispo-plan" data-anker="plan">{planLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="plan.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {planLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("die Anzeige ist unvollständig.")}</div>}
+
+fichier: src/legacy/App.jsx
+ligne: 15039   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:   return(<div data-anker="fuel" className="rf-kraft">
+nouvelle:   const kfLeseFehler=[["Fahrgemeinschaften",fgKfQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);return(<div data-anker="fuel" className="rf-kraft">{kfLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="fuel.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {kfLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("Konflikte und Zuordnungen sind unvollständig.")}</div>}
+
+fichier: src/legacy/App.jsx
+ligne: 19521   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:   if(!lnFehlt.length&&!belege.length)return null;if(kompakt)return <MaLnZeile lnFehlt={lnFehlt} belege={belege} onLn={onLn} onBeleg={onBeleg}/>;
+nouvelle:   const fqFehler=!!fq.isError;if(!lnFehlt.length&&!belege.length&&!fqFehler)return null;if(kompakt&&!fqFehler)return <MaLnZeile lnFehlt={lnFehlt} belege={belege} onLn={onLn} onBeleg={onBeleg}/>;
+
+fichier: src/legacy/App.jsx
+ligne: 19526   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:       <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}
+nouvelle:       <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}{fqFehler&&<div data-anker="ma-warnung.lesefehler">⚠ <b>{tt("Tankbelege konnten nicht gelesen werden")}</b> — {tt("ob ein Beleg fehlt, ist gerade unbekannt.")}</div>}
+
+fichier: src/legacy/App.jsx
+ligne: 9307   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:     const altStatus=clean(D&&D.status)||"geplant";
+nouvelle:     const altStatus=clean(D&&D.status)||"geplant";const altRoh=(D&&D.status)||"";   // RETEST l.223 : la valeur brute, pour un retour sans motif
+
+fichier: src/legacy/App.jsx
+ligne: 9357   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:         grund=(a&&a.ok&&a.text.trim())||null;
+nouvelle:         grund=(a&&a.ok&&a.text.trim())||null;if(!grund&&(kastenKarte()||{})["plan:storno_grund_pflicht"]==="an"){mut(w=>{const X=w.blocks[bi]&&w.blocks[bi].days[d];if(X&&X.status===v)X.status=altRoh;});toast(tt("Ohne Grund bleibt der Status unverändert."),"warn");return;}   /* RETEST l.223 : derrière read_from["plan:storno_grund_pflicht"] (AUS = comme avant) */
+
+fichier: src/legacy/App.jsx
+ligne: 17664   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:         {!q.ausDokument&&<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})
+nouvelle:         {!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt",ref:{id:q.id,maId},vorher:{name:q.name||"",ablauf:q.ablauf||""},nachher:null}).catch(()=>{});}}>{tt("×")}</button>}</div>);})   /* Wagon e ④ : une question, puis une trace (domaine stammdaten) */
