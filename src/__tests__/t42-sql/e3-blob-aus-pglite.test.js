@@ -78,12 +78,40 @@ describe("E3/E4 · 433660/433670/433680 · Blob aus (inerte)", () => {
         [K, JSON.stringify([{ id: "k1", minuten: 50 }])]));
       expect(c).toBe("PT409");
     } finally {
-      await db.query("delete from public.kv_blob_aus where domaene = $1", [D]);   // banc : remise à zéro
+      await db.query("update public.kv_blob_aus set aufgehoben_am = now() where domaene = $1 and aufgehoben_am is null", [D]);   // banc : marque LEVÉE (v2, jamais de DELETE)
     }
     expect(await eins("select public.schreib_zeile_an($1) s, public.lies_zeile_an($1) l", [D])).toEqual({ s: false, l: false });
     const b = JSON.stringify([{ id: "k9" }]);
     await schreiben(b);
     expect(await wert()).toBe(b);   // sans marque : de nouveau comme avant
+  });
+
+  it("④bis v2 SANS DELETE (M4 13:18Z) : kv_blob_aus_zurueck LÈVE la marque (aufgehoben_am, journal), ne supprime rien ; une marque levée est ignorée ; aucune table ne perd de ligne", async () => {
+    const tabellen = async () => {
+      const t = (await q(`select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+         where n.nspname = 'public' and c.relkind = 'r' order by 1`)).map((r) => r.relname);
+      const o = {};
+      for (const x of t) o[x] = (await eins(`select count(*)::int n from public."${x}"`)).n;
+      return o;
+    };
+    await db.query("insert into public.kv_blob_aus (domaene) values ($1)", [D]);   // geste du propriétaire (banc)
+    expect((await eins("select public.kv_blob_aus_an($1) a", [D])).a).toBe(true);
+    const vor = await tabellen();
+    const j0 = (await eins("select count(*)::int n from public.event_log where typ = 'kv.blob_aus.aufgehoben'")).n;
+    const r = (await eins("select public.kv_blob_aus_zurueck($1) r", [D])).r;
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    const nach = await tabellen();
+    for (const [t, n] of Object.entries(vor)) expect([t, nach[t] >= n]).toEqual([t, true]);   // aucune ligne supprimée nulle part
+    expect(nach.kv_blob_aus).toBe(vor.kv_blob_aus);                                          // la marque reste, levée
+    expect((await eins("select count(*)::int n from public.kv_blob_aus where domaene = $1 and aufgehoben_am is null", [D])).n).toBe(0);
+    expect((await eins("select count(*)::int n from public.event_log where typ = 'kv.blob_aus.aufgehoben'")).n).toBe(j0 + 1);
+    expect((await eins("select public.kv_blob_aus_an($1) a", [D])).a).toBe(false);          // levée = ignorée
+    expect(await eins("select public.schreib_zeile_an($1) s, public.lies_zeile_an($1) l", [D])).toEqual({ s: false, l: false });
+    await db.query("insert into public.kv_blob_aus (domaene) values ($1)", [D]);              // une nouvelle marque reste possible (index des marques ouvertes)
+    expect((await eins("select public.kv_blob_aus_an($1) a", [D])).a).toBe(true);
+    await db.query("update public.kv_blob_aus set aufgehoben_am = now() where domaene = $1 and aufgehoben_am is null", [D]);
+    const txt = M660().replace(/--[^\n]*/g, "");
+    expect(txt).not.toMatch(/\bdelete\s+from\b/i);
   });
 
   it("⑤ rejeu : une greffe par fonction ; droits", async () => {

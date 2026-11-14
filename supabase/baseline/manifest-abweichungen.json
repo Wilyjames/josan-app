@@ -1750,7 +1750,11 @@
       "spalte:kv_blob_aus.paritaet",
       "tabelle:kv_blob_aus",
       "trigger:app_state.trg_zz_kv_blob_aus",
-      "trigger:dokumente_wache_probe.probe_trg_zz_kv_blob_aus"
+      "trigger:dokumente_wache_probe.probe_trg_zz_kv_blob_aus",
+      "index:kv_blob_aus_offen",
+      "spalte:kv_blob_aus.aufgehoben_am",
+      "spalte:kv_blob_aus.aufgehoben_von",
+      "spalte:kv_blob_aus.id"
     ],
     "20261113433670": [
       "koerper:kv_blob_aus_hindernis(p_domaene text)"

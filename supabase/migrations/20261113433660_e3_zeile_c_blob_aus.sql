@@ -18,14 +18,16 @@
 --   ÉCART À LA SOURCE (voulu) : la collision du déclencheur porte PT409 et non 40001 (règle ZUG5-KOLLISION,
 --   20261103171100 : 40001 fait rejouer PostgREST sans fin).
 -- CE QUE CE FICHIER POSE (rejouable ; aucune donnée ; aucun droit retiré ; aucun GRANT client neuf) :
---   ① table public.kv_blob_aus (domaene, gesetzt_am, paritaet), VIDE, RLS sans policy, revoke public/anon/
+--   ① table public.kv_blob_aus (id, domaene, gesetzt_am, paritaet, aufgehoben_am, aufgehoben_von ; index unique des marques
+--     OUVERTES par domaine — v2 SANS DELETE, M4 13:18Z), VIDE, RLS sans policy, revoke public/anon/
 --     authenticated ; tabellen_klassen (system). public.kv_blob_aus_an(d) = la marque existe.
 --   ② GREFFES : schreib_zeile_an(d) et lies_zeile_an(d) sont vrais aussi quand la marque existe (retirer un
 --     interrupteur ne retombe jamais sur le blob gelé).
 --   ③ fonctions NEUVES, PROPRIÉTAIRE SEUL (revoke public, anon, authenticated, service_role) :
 --     kv_blob_aus_setzen(d) (la garde : read_from["<d>:blob"]="aus", schreib_zeile.<d>="ein", lies_zeile.<d>="ein",
 --     aucun Hindernis, parités 0 — sinon {ok:false, grund} et AUCUNE marque), kv_blob_aus_zurueck(d) (répare,
---     rend le blob depuis les lignes, ôte la marque), kv_blob_aus_reparieren(d), kv_zeilen_wert_intern(key),
+--     rend le blob depuis les lignes, LÈVE la marque par UPDATE aufgehoben_am + auteur + log_event, jamais de DELETE),
+--     kv_blob_aus_reparieren(d), kv_zeilen_wert_intern(key),
 --     kv_blob_aus_form_aus_zeilen(...). kv_blob_aus_hindernis(d) : version N2 (570150), posée SEULEMENT si absente
 --     (un rejeu après 433670 ne la remet pas) ; 433670 la remplace.
 --     kv_zeilen_wert(key) : Stand depuis les lignes + forme, sous app_state_lesbar (revoke public, anon ;
@@ -54,16 +56,22 @@
 --     public.kv_blob_aus_setzen(text), public.kv_blob_aus_hindernis(text), public.kv_blob_aus_trg(),
 --     public.kv_blob_aus_form_aus_zeilen(text, text, public.kv_zeilen_domaenen, jsonb),
 --     public.kv_zeilen_wert_intern(text), public.kv_zeilen_wert(text), public.kv_blob_aus_an(text) ;
---   (la table kv_blob_aus vide peut rester.)
+--   (la table kv_blob_aus reste : elle garde la trace des marques posées et levées.)
 -- BANC : src/__tests__/t42-sql/e3-blob-aus-pglite.test.js.
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------
 create table if not exists public.kv_blob_aus (
-  domaene    text primary key,
-  gesetzt_am timestamptz not null default now(),
-  paritaet   jsonb
+  id             bigint generated always as identity primary key,
+  domaene        text not null,
+  gesetzt_am     timestamptz not null default now(),
+  paritaet       jsonb,
+  aufgehoben_am  timestamptz,
+  aufgehoben_von uuid
 );
+-- v2 SANS DELETE (décision M4 13:18Z) : une marque n'est jamais supprimée ; le retour la LÈVE (aufgehoben_am).
+-- Une seule marque OUVERTE par domaine ; seules les marques « aufgehoben_am is null » comptent.
+create unique index if not exists kv_blob_aus_offen on public.kv_blob_aus (domaene) where aufgehoben_am is null;
 comment on table public.kv_blob_aus is
   'E3 433660 (ZEILE-C, 01.11.2026) : Marke Blob aus je KERN-Domaene (nur ueber kv_blob_aus_setzen / kv_blob_aus_zurueck, Eigentuemer).';
 alter table public.kv_blob_aus enable row level security;
@@ -81,7 +89,7 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene);
+  select exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene and b.aufgehoben_am is null);
 $$;
 revoke all on function public.kv_blob_aus_an(text) from public, anon;
 grant execute on function public.kv_blob_aus_an(text) to authenticated, service_role;
@@ -93,7 +101,7 @@ declare
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
   v_alt text := $a$from public.app_config c where c.key = 'read_from'), false);$a$;
   v_neu text := $n$from public.app_config c where c.key = 'read_from'), false)
-      or exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene /* 433660 E3 */);$n$;
+      or exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene and b.aufgehoben_am is null /* 433660 E3 */);$n$;
   v_n int;
 begin
   if v_def is null then raise notice '433660 : schreib_zeile_an absente — rien greffé'; return; end if;
@@ -111,7 +119,7 @@ declare
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
   v_alt text := $a$and public.schreib_zeile_an(p_domaene);$a$;
   v_neu text := $n$and public.schreib_zeile_an(p_domaene)
-     or exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene /* 433660 E3 */);$n$;
+     or exists (select 1 from public.kv_blob_aus b where b.domaene = p_domaene and b.aufgehoben_am is null /* 433660 E3 */);$n$;
   v_n int;
 begin
   if v_def is null then raise notice '433660 : lies_zeile_an absente — rien greffé'; return; end if;
@@ -273,7 +281,7 @@ begin
     return jsonb_build_object('ok', false, 'domaene', p_domaene, 'grund', 'paritaet', 'lese_paritaet', v_lp);
   end if;
   insert into public.kv_blob_aus (domaene, gesetzt_am, paritaet)
-  values (p_domaene, now(), jsonb_build_object('zeilen', v_p, 'lesen', v_lp)) on conflict (domaene) do nothing;
+  values (p_domaene, now(), jsonb_build_object('zeilen', v_p, 'lesen', v_lp)) on conflict (domaene) where aufgehoben_am is null do nothing;
   return jsonb_build_object('ok', true, 'domaene', p_domaene, 'paritaet', v_p, 'lese_paritaet', v_lp);
 end;
 $$;
@@ -334,8 +342,11 @@ begin
     if v_w is null then v_l := v_l + 1; else v_werte := v_werte || jsonb_build_object(z.key, v_w); end if;
   end loop;
   if v_l > 0 then return jsonb_build_object('ok', false, 'domaene', p_domaene, 'grund', 'luecke', 'schluessel_mit_luecke', v_l); end if;
-  -- la marque seule est ôtée (geste de retour, propriétaire) ; le blob reprend le Stand des lignes
-  delete from public.kv_blob_aus where domaene = p_domaene;
+  -- la marque est LEVÉE, jamais supprimée (v2, M4 13:18Z) : auteur, heure, journal ; le blob reprend le Stand des lignes
+  update public.kv_blob_aus set aufgehoben_am = now(), aufgehoben_von = auth.uid()
+   where domaene = p_domaene and aufgehoben_am is null;
+  perform public.log_event('kv.blob_aus.aufgehoben', 'kv_blob_aus', null,
+    jsonb_build_object('domaene', p_domaene, 'von', auth.uid()));
   for z in select e.key, e.value from jsonb_each_text(v_werte) e loop
     update public.app_state set value = z.value, version = version + 1, updated_at = now() where key = z.key;
     v_n := v_n + 1;
@@ -364,7 +375,7 @@ declare
   k       text;
 begin
   -- 433660 E3 : sans marque (aujourd'hui), rien
-  if new.key like 'demo:%' or not exists (select 1 from public.kv_blob_aus) then return new; end if;
+  if new.key like 'demo:%' or not exists (select 1 from public.kv_blob_aus where aufgehoben_am is null) then return new; end if;
   v_dom := public.kv_zeilen_domaene(new.key);
   if v_dom.domaene is null or not public.kv_blob_aus_an(v_dom.domaene) then return new; end if;
   v_alt := case when tg_op = 'UPDATE' then old.value end;
