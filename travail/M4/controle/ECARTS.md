@@ -170,3 +170,7 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - KS-10 retiré (f5b465eafb) OK. P57-C9 retiré (2166dacb81) : rechteProfil absent de rechte.js → renvoi M5 via M4.
 - RAPPELS @a443058930 : 0 migration. ÉCART E64 : 5 commits avec trailer APRÈS 11:30Z (97a68341a2, 98af411c07, d65e7e69f7, 7526797737, 5191692cc4 ; 11:31–11:54Z). Les 3 commits P100 sont propres. L'assembleur écrase à la prise.
 - RAPPELS mn8 : question de sens (a) porte neuve + migration ou (b) déjà couvert par K3-FIX-BEISEITE → M4.
+
+## 13:25Z
+- M4 13:23Z : 433010 et 433130 ACCEPTÉES. La règle porte sur les DELETE : DELETE identiques à la prod, 0 ligne prod retirée, aucun DELETE dans les ajouts, chaque ajout tenu par son banc. La note de refus de 13:22Z est levée.
+- RAPPELS @7cfe050a34 (+1 banc ajout41b) annonce « E64 = 0 sur toute la branche ». FAUX par commande : 9 commits de e0744362ca..7cfe050a34 portent un trailer, dont 5 après 11:30Z. Corrigé auprès de RAPPELS.
