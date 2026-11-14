@@ -43,7 +43,7 @@ import { verlaufRepository, richtigstellenErlaubt } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk, verlaufCsvDatei } from "../csv.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht } from "../sicht.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk, verlaufCsvDatei } from "../csv.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht, ohneVerdeckteInEngerSicht } from "../sicht.js";
 // 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
 // la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
 import { eintraegeZahl, nullVermerk, fensterVoll } from "../zaehler.js";
@@ -277,7 +277,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // Le filtre est posé À LA SOURCE : ni le compteur, ni le CSV, ni la
       // recherche ne peuvent laisser fuir un domaine qu'on ne montre pas.
       const nurSet = nurKey ? new Set(nurKey.split(",")) : null;
-      const nur = (l) => (nurSet ? (l || []).filter((e) => nurSet.has(String(e.domaene || ""))) : (l || []));
+      const nur = (l) => (nurSet ? ohneVerdeckteInEngerSicht((l || []).filter((e) => nurSet.has(String(e.domaene || "")))) : (l || []));   // VW-03 : une vue BORNÉE se tait aussi sur `stammdaten/mitarbeiter_entfernt`, qui recopie le Stundenlohn (sicht.js ⑤) — le filtre de domaine et ce silence vont ensemble, À LA SOURCE
       // n°484 : le drapeau dit « il y en a davantage derrière », donc il lit
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
