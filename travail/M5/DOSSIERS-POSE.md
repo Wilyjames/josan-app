@@ -10,17 +10,20 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
 ## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
-## DÉPLOIEMENT n°6 (01:00Z ; dossier complet 00:50Z) — contrôle M5 de 00:16Z
-Base : 4220f6b695. Re-merge demandé à lnp3 et lohn-pause (App.jsx).
-| hotfix | branche @tête (00:16Z) | manque |
-|---|---|---|
-| rech correctif 390 | @045f25cc3c (annoncée ; la branche distante est encore @2217856c8b) | pousser ; rendu EIN 390 « défauts vus : 0 » ; BON |
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | re-rendu nav « défauts vus : 0 » |
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | merge 4220 ; passe 4239 + nav |
-| lohn-pause écran (b) | m4/hotfix-lohn-pause-1113 @851268db2a | merge 4220 ; 4 bis ; visuel nav37 |
-| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas prêt |
-## TRAIN 38 (pose par UN commit de M4) — 00:16Z
-Regel chez M2.chef-serveur-2 : m2/chef-serveur-2-regel38-1113 @786aec1b61 (sur 4d2b, 2 commits d'auteur neutre, 0 signature, 22520/21440/1901) : (1/3) ancres T07, (2/3) acte déclaré 298 → 300 : FAIT, sa session ne l'a pas refusé. Reste (3/3) WORTLAUT-ABDECKUNG + torWache, puis push sur a/train38-1113 (mot de M4 donné 00:10Z), suite, BON (~02:30Z).
+## DÉPLOIEMENT n°6 (01:00Z ; dossier complet 00:50Z) — contrôle M5 de 00:31Z
+Base : 4220f6b695. Règle d'allègement de M4 (00:22Z) : pas de rejeu complet si le merge de la prod ne touche aucun fichier du lot.
+| hotfix | branche @tête (00:31Z) | état | manque |
+|---|---|---|---|
+| rech correctif 390 | @89205b1387 annoncée (merge 4220) ; la branche distante m3/rechnung-register-v5-1113 est toujours @2217856c8b | BON 00:17Z sur 045f (1361/1364, 0 neuf) | pousser la tête ; rendu nav37b EIN 390 (annoncé ~01:15Z : TROP TARD pour 00:50Z) |
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @1dc0eabc37 (sur 4220, 0 auteur « Claude », 0 signature, 22520/21440/1901) | passe 4239 sur 4a23 | bancs du lot + nav sur 1dc0 ; « défauts vus : 0 » |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @ad1a6cbbe0 (tête neuve ; sur 4220, propre) | nav 00:10Z sur 17a2 : 2 mineurs 390 TOUJOURS là | dire EIN seul ou aussi AUS ; banc de rendu ; re-rendu nav sur ad1a |
+| lohn-pause écran (b) | m4/hotfix-lohn-pause-1113 @851268db2a | pas sur 4220 | merge ; 4 bis ; visuel nav37 + 242 nav |
+n°7 : bande Zentrale 390 (ln-css), ArbZG @dc868511ab.
+## TRAIN 38 (pose par UN commit de M4) — 00:31Z
+a/train38-1113 = regel @4f6290473c (chef-serveur-2 : ancres T07, acte 298 → 300, WORTLAUT, torWache @c2d87c0e97 ; 0 auteur « Claude », 0 signature sur 4d2b..4f62 ; 22520/21440/1901). Wagon 16 R2 : NON entré → 39.
+ORDRE M4 00:22Z : merger la prod @4220f6b695 AVANT la suite. À 00:31Z : PAS ENCORE fait (4f62 ne contient pas 4220).
+SUITE en 8 parts (7341 fichiers) : rg-000, rg-001 : chef-serveur-2 ; distribuées par M5 à 00:30Z : rg-002 → M2.a2-durch ; rg-003 → M2.a2-droits ; rg-004 → M2.s-noms37 ; rg-005 → M1.a2-ma ; rg-006 → M1.ba-18 ; rg-007 → M2.s-wagons37b. nav-regel (522) : nav37 / nav37b (demandé à M4). 432530 : relecture A.mig demandée.
+MANQUE : tête mergée ; 8 parts ; nav ; BON (~02:30Z).
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
