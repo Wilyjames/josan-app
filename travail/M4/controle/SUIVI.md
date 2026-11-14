@@ -674,3 +674,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 13:07Z
 - ASM-41-42 41 @c75ff7fa67, 42 @28dce0b061 : KS-10 PRIS malgré le « ne pas prendre » → revert demandé. Rouges : e2-stammdaten (GF-04 roles.js) et aud-d16 (P54a l.11198) → M4/M5 ; e1-maplan fermé par le gel 2e374e8ba3 ; kvs:dispomsgs sans fiche → RAPPELS.
 - nav37 : coque 390 avec la clé EIN, aucun saut, mais l'effet de la clé n'est pas démontré (départ sur Heute) → refaire avec un départ sur Plan. Question à PERF.
+
+## 13:09Z
+- ASM-40 : FEU EXPLICITE pour P04/P05/P06v2/P07 (refus de porte tous tranchés, 303/303, t12 6/6). R2 voie b @81ec20181b.
+- P85 : décision 20 écrite dans notation/logic.js l.33-53 (pas dans DECISIONS-PROPRIETAIRE.md) ; la nouvelle assertion colle à AUTO_QUELLEN → ACCEPTÉ. Reco : recopier la décision 20 dans DECISIONS-PROPRIETAIRE.
+- Synchro 13:06Z → ASM-41-42 (GF-19, GF-06, PN-07, C2b, UK-11, P84+P85, MT-05 après sa clé, GF-26).
+- VERLAUF : P82-aktionen (l.407, l.814) + témoin ⑦ @26548cf9c1 → 3 rouges aktionen du 41 fermés.
+- Gel : rueckweg-im-passage ×3 → DIAG (M4).
