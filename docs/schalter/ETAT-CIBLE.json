@@ -1140,6 +1140,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "kraftstoff:anfrage_korrektur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-anfrage-korrektur.md",
+   "migration": "20261113432670_hotfix_tank_anfrage_korrektur.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "komm:zuruecknehmen",
    "prod": null,
    "staging": null,
