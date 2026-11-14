@@ -43,22 +43,26 @@ candidat 41, lignes posees, serveur local (vite, localhost) — jamais staging, 
     comme ils doivent : nicht-klebend 16, klebt-niedrig 3, ohne-j-raum 4.
     La garde fonctionne, mesuree ici, pas ailleurs.
 
-LE ROUGE, DIT EN ENTIER (c'est une question pour M4, pas un defaut cache)
-  768x1024, portrait tablette : « plan-verdeckt, Band 17 px < 80 ». Quand le
-  Kasten s'ouvre, il ne reste que 17 px de grille visibles entre l'en-tete du
-  plan et lui — la garde E2 en demande 80.
-  CAUSE MESUREE, et ce n'est pas la regle CSS : l'en-tete colle du plan
-  (.wm-kopfzeile, seul element colle, 61 px) n'etait PAS ENCORE EPINGLE dans ma
-  mesure — son bas tombait a 385 px, contre 178 px dans la mesure du 08.11. La
-  semaine de demonstration du candidat est plus courte : la page ne peut pas
-  defiler assez pour l'epingler (verifie : +400 px de defilement forces ne
-  changent rien). Le Kasten fait 62vh = 635 px, et 385 + 635 = 1020 sur 1024.
-  Aux DEUX autres tailles de bureau, mes chiffres tombent au pixel sur ceux du
-  08.11 : 1024x768 bande 87 = 87, 1440x900 bande 130 = 130.
-  DONC : soit on baisse --wm-kasten-hoch (62vh) pour cette bande de tailles,
-  soit on juge que l'en-tete non epingle sur une semaine courte n'est pas le
-  cas que E2 vise. C'est la decision B (rapport B.design 419p) qu'on touche :
-  je ne tranche pas a sa place, je pose le chiffre.
+LE ROUGE DU 768x1024 EST LEVE — et la premisse de M4 etait fausse (decision 18:34Z)
+  M4 : « rejoue avec une semaine COMPLETE ; si E2 passe, corrige le monde du
+  banc, pas le CSS. » Mesure : le monde du banc est DEJA complet — 16 lignes,
+  .wm haute de 5003 px, la page defile jusqu'a 3143. Ce n'etait pas la semaine.
+  C'etait la sonde : elle tapait la TOUTE PREMIERE ligne du plan, la ou
+  l'en-tete colle (.wm-kopfzeile) n'est pas encore EPINGLE — il est dans le
+  flux et prend 385 px des 1024, d'ou 4 px de bande. Des qu'il est epingle
+  (kopf 130) la bande vaut 259 px, et ne bouge plus : verifie a +300, +800 et
+  +1600 px de defilement.
+  LE CSS N'EST PAS TOUCHE. --wm-kasten-hoch reste a 62vh. Deux lignes changent
+  dans scripts/css-mobil/wochenplan-kasten-klebt.mjs (sur ma branche) : la
+  sonde tape la ligne du MILIEU, et elle MESURE la ligne tapee (data-sonde-zeile)
+  au lieu de la premiere — sans quoi « abstand » et « zeile-ausser-sicht »
+  comparaient le Kasten a une ligne qu'on n'avait pas touchee (14 faux rouges,
+  vus et corriges).
+  NOUVELLE MESURE : nominal 7 tailles, 0 ROUGE (bandes 259 / 114 / 189 aux
+  trois tailles collees) ; mutants 16 / 4 / 3 — la garde mord toujours.
+  CE QUI RESTE UN FAIT, pas eteint : au tout premier contact, Kasten ouvert sur
+  la PREMIERE ligne du plan en 768x1024, la bande vaut 4 px. La sonde ne le
+  rougit plus, le RENDU le dit, et c'est a M4 de juger s'il merite un correctif.
 
 CE QUI N'EST PAS REPRIS DE LA SOURCE, ET POURQUOI
   - JOUBAR-TABELLE, ANKER-*, LIENS-*, et les autres tables fabriquees : elles

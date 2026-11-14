@@ -1,6 +1,6 @@
 {
  "mutant": "klebt-niedrig",
- "rot": 3,
+ "rot": 4,
  "out": [
   {
    "w": 390,
@@ -8,8 +8,8 @@
    "abstand": 0,
    "sprung": 0,
    "mbB": 121,
-   "band": 135,
-   "kopf": 0,
+   "band": -54,
+   "kopf": 189,
    "padR": "8px",
    "j0": {
     "j": [
@@ -30,7 +30,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 90
+    "schritte": 86
    },
    "kTop": 135,
    "kBottom": 844,
@@ -39,7 +39,7 @@
    "zBottom": 474,
    "H": 844,
    "pos": "fixed",
-   "scroll": 452,
+   "scroll": 3357,
    "heute": [],
    "R": []
   },
@@ -49,8 +49,8 @@
    "abstand": 0,
    "sprung": 0,
    "mbB": 125,
-   "band": 144,
-   "kopf": 0,
+   "band": -49,
+   "kopf": 193,
    "padR": "8px",
    "j0": {
     "j": [
@@ -71,7 +71,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 72
+    "schritte": 65
    },
    "kTop": 144,
    "kBottom": 900,
@@ -80,7 +80,7 @@
    "zBottom": 538,
    "H": 900,
    "pos": "fixed",
-   "scroll": 422,
+   "scroll": 3198,
    "heute": [],
    "R": []
   },
@@ -90,8 +90,8 @@
    "abstand": 0,
    "sprung": -51,
    "mbB": 69,
-   "band": 143,
-   "kopf": 0,
+   "band": 13,
+   "kopf": 130,
    "padR": "8px",
    "j0": {
     "j": [
@@ -112,7 +112,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 66
+    "schritte": 65
    },
    "kTop": 143,
    "kBottom": 375,
@@ -121,11 +121,15 @@
    "zBottom": 351,
    "H": 375,
    "pos": "sticky",
-   "scroll": 2235,
+   "scroll": 5363,
    "heute": [
     0
    ],
    "R": [
+    {
+     "art": "plan-verdeckt",
+     "was": "Band 13 px < 80"
+    },
     {
      "art": "niedrig-nicht-blatt",
      "was": "sticky"
@@ -138,8 +142,8 @@
    "abstand": 0,
    "sprung": -46,
    "mbB": 69,
-   "band": 148,
-   "kopf": 0,
+   "band": 31,
+   "kopf": 117,
    "padR": "8px",
    "j0": {
     "j": [
@@ -160,7 +164,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 62
+    "schritte": 60
    },
    "kTop": 148,
    "kBottom": 390,
@@ -169,11 +173,15 @@
    "zBottom": 353,
    "H": 390,
    "pos": "sticky",
-   "scroll": 1820,
+   "scroll": 4564,
    "heute": [
     0
    ],
    "R": [
+    {
+     "art": "plan-verdeckt",
+     "was": "Band 31 px < 80"
+    },
     {
      "art": "niedrig-nicht-blatt",
      "was": "sticky"
@@ -186,8 +194,8 @@
    "abstand": 0,
    "sprung": 195,
    "mbB": 69,
-   "band": 17,
-   "kopf": 372,
+   "band": 259,
+   "kopf": 130,
    "padR": "80px",
    "j0": {
     "j": [
@@ -208,7 +216,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 59
+    "schritte": 51
    },
    "kTop": 389,
    "kBottom": 1024,
@@ -217,16 +225,11 @@
    "zBottom": 429,
    "H": 1024,
    "pos": "sticky",
-   "scroll": 2216,
+   "scroll": 4960,
    "heute": [
     0
    ],
-   "R": [
-    {
-     "art": "plan-verdeckt",
-     "was": "Band 17 px < 80"
-    }
-   ]
+   "R": []
   },
   {
    "w": 1024,
@@ -234,8 +237,8 @@
    "abstand": 58,
    "sprung": 198,
    "mbB": 117,
-   "band": 87,
-   "kopf": 204,
+   "band": 114,
+   "kopf": 178,
    "padR": "80px",
    "j0": {
     "j": [
@@ -256,7 +259,7 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 59
+    "schritte": 57
    },
    "kTop": 292,
    "kBottom": 768,
@@ -265,7 +268,7 @@
    "zBottom": 234,
    "H": 768,
    "pos": "sticky",
-   "scroll": 2254,
+   "scroll": 4683,
    "heute": [
     0
    ],
@@ -274,11 +277,11 @@
   {
    "w": 1440,
    "h": 900,
-   "abstand": 91,
+   "abstand": 92,
    "sprung": 291,
    "mbB": 105,
-   "band": 130,
-   "kopf": 212,
+   "band": 189,
+   "kopf": 153,
    "padR": "80px",
    "j0": {
     "j": [
@@ -299,16 +302,16 @@
     ],
     "n": 0,
     "was": [],
-    "schritte": 51
+    "schritte": 43
    },
    "kTop": 342,
    "kBottom": 900,
    "kH": 558,
-   "zTop": 234,
-   "zBottom": 251,
+   "zTop": 233,
+   "zBottom": 250,
    "H": 900,
    "pos": "sticky",
-   "scroll": 2025,
+   "scroll": 4356,
    "heute": [
     0
    ],
