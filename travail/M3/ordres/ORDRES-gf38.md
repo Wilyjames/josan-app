@@ -1,4 +1,4 @@
-# ORDRES-gf38 — audit axe 2 par les ordres (2e rendu, 05:32Z)
+# ORDRES-gf38 — audit axe 2 par les ordres (rendu en cours, 05:33Z)
 
 Prod de référence : 86cba9abef. Sources : travail/M3/ordres/SOURCES-gf38.txt (63 branches). Identité M3, lecture seule.
 
@@ -439,6 +439,31 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | l3-audit-5:06d92da63e | Audit LAUF 3, lot 9 : les helpers partagés des recettes | DÉJÀ : scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs:147 @86cba9abef (même ligne, portée par un autre commit) |
 | l3-audit-9:06d92da63e | Audit LAUF 3, lot 9 : les helpers partagés des recettes | DÉJÀ : scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs:147 @86cba9abef (même ligne, portée par un autre commit) |
 | t10-gs-audit:90b2935986 | GS④ · AUDIT : 3 défauts d'app (la personne au Verlauf), le feld sous son droit, 5 faux positifs rendus au générateur | DÉJÀ : src/modules/fuhrpark/repository.js:1164 @86cba9abef (même ligne, portée par un autre commit) |
+<!-- RAPPORTS -->
+| coord/audit-dokumente:AUDIT-dokumente.md:22 | D-1 (bloquant) : la libération de stockage par semaine détruit la pièce d'un LN voisin | DÉJÀ : src/legacy/App.jsx:14891 (lnFreigabeDateien) @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:20 | D-2 (bloquant, paie) : PDF archivés avec montants de paie lisibles hors paie | DÉJÀ : supabase/migrations/20261107115000_doku_d2_datei_urteil_betraege.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:21 | D-3 (mineur) : métadonnées d'archive des entrées avec montants lisibles hors paie | DÉJÀ : supabase/migrations/20261107115200_doku_d3_archiv_ohne_betraege.sql:1 @86cba9abef (doku-mineurs 8d964243f ancêtre) |
+| coord/audit-dokumente:AUDIT-dokumente.md:9 | D-4 (bloquant) : un non-auteur vide puis réécrit la ligne KV d'un scan contrôlé d'autrui | DÉJÀ : supabase/migrations/20261107115100_doku_d4_datei_fremd_unveraenderlich.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:10 | L-1 (bloquant, droits) : règle MA de state:ln trop large | DÉJÀ : supabase/migrations/20261107192500_ln_l1_ma_inhalt_garde.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:11 | L-2 (bloquant, fuite) : canaux de clarification LN lisibles par le MA | DÉJÀ : supabase/migrations/20261107192600_ln_l2_ma_kanal_klaerung_anfragen_projektion.sql:1 + supabase/migrations/20261108209900_doku_l2_kanal_homonym.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:12 | L-3 (majeur) : cloches LN à id fixe et texte identique, notifications perdues | À VÉRIFIER : migrations 192500/192600 en prod, mais le lot ln-l123 (2de44f552) n'est pas ancêtre de la prod ; la correction côté src/modules/ln/repository.js reste à pointer |
+| coord/audit-dokumente:AUDIT-dokumente.md:13 | N-1 (bloquant, droits) : le MA écrit des propositions de notation hors de sa part | DÉJÀ : supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:1 @86cba9abef (notation-brett dbe607a4f ancêtre) |
+| coord/audit-dokumente:AUDIT-dokumente.md:14 | N-2 (bloquant, droits) : le MA dépose lui-même une proposition acceptable | DÉJÀ : supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:16 | N-3 (majeur) : projection MA de state:notation sans eigen_felder | DÉJÀ : supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:17 | N-4 (majeur) : réponse à une Stellungnahme depuis le téléphone, destinataire perdu | DÉJÀ : correctif notation-brett dbe607a4f ancêtre de la prod (ligne de src/modules/notation/repository.js à pointer : À VÉRIFIER) |
+| coord/audit-dokumente:AUDIT-dokumente.md:15 | Z-1 (bloquant, droits) : state:anschlaege ouvert en écriture au MA | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:19 | Z-2 (mineur) : le MA lit toutes les signatures du Brett, clés du bureau comprises | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef |
+| coord/audit-dokumente:AUDIT-dokumente.md:18 | B-1 (majeur) : Aushang retiré / Zielgruppe resserrée, les cloches restent | DÉJÀ : correctif notation-brett dbe607a4f ancêtre de la prod (ligne de src/modules/anschlaege/hooks.js à pointer : À VÉRIFIER) |
+| coord/audit-droits:AUDIT-droits.md:11 | A1 (bloquant) : la GF réinitialise / désactive / supprime un compte administrateur (garde master limitée à invite/setRole) | DÉJÀ : supabase/functions/admin-accounts/index.ts:468 (garde AUDIT-DROITS A1) @86cba9abef |
+| coord/audit-droits:AUDIT-droits.md:12 | A5 (majeur) : invite d'un 2e compte sur une fiche déjà occupée | DÉJÀ : supabase/migrations/20261107135000_a5_eigene_ids_belegte_akte.sql:1 @86cba9abef |
+| coord/audit-droits:AUDIT-droits.md:13 | A6 (majeur conditionnel) : désactivation via la fiche d'un compte Dispo relié | DÉJÀ : supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:1 @86cba9abef |
+| coord/audit-droits:AUDIT-droits.md:14 | A3 (mineur) : compte supprimé, son jeton garde un rôle par repli jwt_rolle() | DÉJÀ : supabase/migrations/20261107135200_a3_geloeschtes_konto_ohne_jwt_repli.sql:1 @86cba9abef (admin-a3 dc4879168 ancêtre) |
+| coord/audit-droits:AUDIT-droits.md:15 | A10 (mineur) : garde client sonder.josan_bilanz ≠ matrice d'écriture serveur state:smart-bilanz | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne à pointer : À VÉRIFIER) |
+| coord/audit-droits:AUDIT-droits.md:16 | A11 (mineur+) : 26 clés écrivables par ≥ 12 profils Dispo, contenu non vérifié côté serveur | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne à pointer : À VÉRIFIER) |
+| coord/audit-droits:AUDIT-droits.md:17 | m-1 (mineur) : la MA lit entières les marques de lecture des collègues (anschlag_lesungen, brettack) | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef (notation-brett dbe607a4f ancêtre) |
+| coord/audit-droits:AUDIT-droits.md:18 | m-2 (mineur) : notify zurueckziehen jugé par le rôle « disposition » au lieu de la session | À VÉRIFIER : supabase/functions/notify/index.ts:308 et :349 jugent encore absender.role === "disposition" @86cba9abef ; le rapport dit m-2 traité par admin-a3 (ancêtre), sans ligne qui le montre |
+| coord/audit-droits:AUDIT-droits.md:19 | m-3 (mineur, latent) : une MA ajoute au Verlauf KV une entrée qui prime sur la table | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne de src/lib/verlaufTabelle.js à pointer : À VÉRIFIER) |
+<!-- RAPPORTS --> FIN
 
 ## Bilans
 <!-- coord/audit-gfcockpit : 13 défauts, 10 en prod, 3 pas en prod, 0 à vérifier -->
@@ -505,6 +530,10 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- l3-audit-5 : 1 commits correctifs, 1 en prod, 0 pas en prod, 0 à vérifier -->
 <!-- l3-audit-9 : 1 commits correctifs, 1 en prod, 0 pas en prod, 0 à vérifier -->
 <!-- t10-gs-audit : 1 commits correctifs, 1 en prod, 0 pas en prod, 0 à vérifier -->
+<!-- BILANS-RAPPORTS -->
+<!-- coord/audit-dokumente (rapport) : 14 défauts, 11 en prod, 0 pas en prod, 3 à vérifier (ligne à pointer) -->
+<!-- coord/audit-droits (rapport, tableau des constats) : 9 défauts, 5 en prod avec ligne, 0 pas en prod, 4 à vérifier (ligne à pointer ou m-2 encore visible) -->
+<!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
 - audit/rechte-matrix
