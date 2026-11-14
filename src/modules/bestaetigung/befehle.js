@@ -23,7 +23,7 @@ import {
   wochenStatus, legacyProjektion, wochenBilanz,
   rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
 } from "./logic.js";
-import { istRueckwirkend } from "./rueck.js";
+import { istRueckwirkend } from "./rueck.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../einsatzsteuerung/nachVersandStreng.js";
 import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 // ============================================================
 //  05.09.2026 — S99 · LE REFUS ÉTAIT TRADUIT, ET IL SORTAIT EN ALLEMAND.
@@ -164,7 +164,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
     // chemin « stellvertretend », qui exige motif et source.
     if (!stellvertretend && !selbstAntwortErlaubt(einsatz, week.monday))
       return tt("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.");
-    return null;
+    return !stellvertretend && status === "bestaetigt" && nachVersandNurLesen(week, einsatz) ? tt(NACH_VERSAND_TEXT) : null;   // 12.11 : à "an", le refus du serveur (42501, 20261111430000) dit ici, avant l'appel
   },
 
   schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
