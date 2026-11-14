@@ -1,0 +1,124 @@
+// ============================================================
+//  P50 · E4 (train 42 = le RAPPORT ; les gestes sont au 43) — « paie prod contre documents
+//  (Lohnnachweise) », par personne. Ordre du propriétaire, via M4 → M5 (…7md2, 14.11).
+//  Outil : scripts/paie/e4/e4-bloecke.sql (32 SELECT, une requête par bloc) +
+//          scripts/paie/e4/e4-rapport.mjs (met les résultats en rapport, HORS du dépôt).
+//  Le script est lancé par M4 SEUL ; personne d'autre ne lit la prod.
+//  Ce banc : PGlite + toutes les migrations du dépôt + un monde INVENTÉ (5 personnes, aucune donnée réelle).
+//  Il prouve :
+//   ① chaque bloc est UNE requête SELECT (WITH … SELECT), sans mot d'écriture ;
+//   ② chaque bloc tourne en transaction READ ONLY, et chaque table public a le même nombre de lignes avant et après ;
+//   ③ chaque contrôle compte juste sur son cas posé ;
+//   ④ le rapport LISIBLE ne porte que des clés (maId) et des codes : aucun nom, aucun montant ;
+//   ⑤ il finit par la liste des PARAMÈTRES qui diffèrent, avec l'écran où les réaligner (au 43, par l'app) ;
+//   ⑥ le rapport ne s'écrit jamais dans le dépôt.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+import { bloeckeLesen, rapport, LEGENDE, ausserhalbDesRepos, schreiben } from "../../../scripts/paie/e4/e4-rapport.mjs";
+
+const SQL = fs.readFileSync(path.join(process.cwd(), "scripts/paie/e4/e4-bloecke.sql"), "utf8");
+const NAMEN = ["Probe Eins", "Probe Zwei", "Probe Drei", "Probe Vier", "Probe Fünf"];
+const blob = { mitarbeiter: [
+  { id: "m1", name: NAMEN[0], vertrag: "vollzeit_168", urlaubTage: 26 },
+  { id: "m2", name: NAMEN[1], vertrag: "teilzeit_80_oz" },
+  { id: "m3", name: NAMEN[2], vertrag: "" },
+  { id: "m4", name: NAMEN[3], vertrag: "minijob_x" },
+  { id: "m5", name: NAMEN[4], vertrag: "vollzeit_168", archiviert: true },
+], absenzRegeln: { teilzeit_80_oz: { urlaub: true } }, pausenregelAb: "2026-09-01", minijobGrenze: 603 };
+const lohn = { loehne: { m1: { std: "15,50", zusaetze: { VA: 1 } }, m2: { std: 14 } }, funktionsZusaetze: { VA: 1.5, SAKRA: 2 },
+  zuschlaege: { regeln: [{ id: "z-nacht", name: "Nacht", proz: 25, aktiv: true }, { id: "z-fei", name: "Feiertag", proz: 125, aktiv: true }] } };
+
+let db, bloecke, resultate, vorher, nachher, schreibVersuch;
+const zaehlen = async () => {
+  const t = (await db.query("select tablename from pg_tables where schemaname='public' order by 1")).rows.map((r) => r.tablename);
+  const out = {};
+  for (const n of t) out[n] = Number((await db.query(`select count(*)::int as n from public."${n}"`)).rows[0].n);
+  return out;
+};
+
+beforeAll(async () => {
+  bloecke = bloeckeLesen(SQL);
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.query("insert into public.app_state(key,value) values ('app:stammdaten',$1),('state:lohnsaetze',$2) on conflict (key) do update set value=excluded.value", [JSON.stringify(blob), JSON.stringify(lohn)]);
+  await db.exec(`set session_replication_role = replica;
+insert into public.lohn_stundensaetze(mitarbeiter_ref,art,satz,gueltig_ab) values ('m1','grundlohn',15.5,'2026-01-01'),('m2','grundlohn',13,'2026-01-01'),('m4','grundlohn',12,'2026-01-01');
+insert into public.lohn_funktionszusaetze(funktion,zusatz,gueltig_ab) values ('VA',1.5,'2026-01-01'),('SAKRA',2.5,'2026-01-01');
+insert into public.lohn_zuschlagsregeln(regel_ref,name,proz,typ,aktiv) values ('z-nacht','Nacht',25,'nacht',true),('z-fei','Feiertag',100,'feiertag',true);
+insert into public.lohn_abrechnungen(mitarbeiter_ref,monat) values ('m1',to_char(current_date,'YYYY-MM')),('m2',to_char(current_date,'YYYY-MM'));
+insert into public.lohn_freigaben(mitarbeiter_ref,monat,status) values ('m1',to_char(current_date,'YYYY-MM'),'freigegeben'),('m3',to_char(current_date,'YYYY-MM'),'freigegeben');
+insert into public.lohn_abrechnungsstand(mitarbeiter_ref,monat,abgerechnet) values ('m2',to_char(current_date,'YYYY-MM'),true);
+set session_replication_role = origin;`);
+  vorher = await zaehlen();
+  resultate = {};
+  for (const b of bloecke) {
+    await db.exec("begin transaction read only");
+    try { resultate[b.id] = (await db.query(b.sql)).rows; } finally { await db.exec("rollback"); }
+  }
+  await db.exec("begin transaction read only");
+  try { await db.exec("insert into public.lohn_konfig default values"); schreibVersuch = "accepté"; } catch { schreibVersuch = "refusé"; }
+  await db.exec("rollback");
+  nachher = await zaehlen();
+}, 240000);
+
+describe("P50 · E4 — le rapport de lecture seule", () => {
+  it("① 32 blocs, chacun UNE requête SELECT sans mot d'écriture", () => {
+    expect(bloecke.length).toBe(32);
+    for (const b of bloecke) {
+      expect(b.sql, b.titel).toMatch(/^(with|select)\b/i);
+      const nu = b.sql.replace(/--[^\n]*/g, "").replace(/'[^']*'/g, "''");
+      expect(nu, b.titel).not.toMatch(/\b(insert|update|delete|merge|create|alter|drop|truncate|grant|revoke|copy|call|do|lock|vacuum|set)\b/i);
+      expect(nu.includes(";"), b.titel).toBe(false);
+    }
+  });
+  it("② lecture seule : la transaction refuse une écriture, et aucune table ne change", () => {
+    expect(schreibVersuch).toBe("refusé");
+    expect(Object.keys(vorher).length).toBeGreaterThan(20);
+    expect(nachher).toEqual(vorher);
+  });
+  it("③ chaque contrôle compte juste sur son cas posé", () => {
+    const r = rapport(resultate);
+    const erwartet = { "E4-06": 3, "E4-07": 3 };
+    for (const code of Object.keys(LEGENDE)) expect(r.zaehler[code], code).toBe(erwartet[code] ?? 1);
+    expect(r.aktive).toBe(4);
+    expect(resultate.TABLEAU.length).toBe(4);
+  });
+  it("④ le rapport LISIBLE : des clés et des codes, jamais un nom ni un montant", () => {
+    const { lisible } = rapport(resultate);
+    for (const n of NAMEN) expect(lisible).not.toContain(n);
+    for (const m of ["15,50", "15.5", "15,5", "13", "14", "12", "1.5", "2.5", "125", "€"]) expect(lisible, m).not.toMatch(new RegExp(`(^|[^\\w-])${m.replace(".", "\\.")}([^\\w]|$)`));
+    expect(lisible).toMatch(/^\| m1 \| /m);
+    for (const ligne of lisible.split("\n").filter((l) => /^\| m\d /.test(l))) expect(ligne).toMatch(/^\| m\d \| (E4-\d\d)( · E4-\d\d)* \|$/);
+  });
+  it("⑤ il finit par les PARAMÈTRES qui diffèrent, chacun avec son écran", () => {
+    const { lisible, parameter } = rapport(resultate);
+    expect(parameter.map((p) => p.code)).toEqual(Object.keys(LEGENDE).sort());
+    const fin = lisible.slice(lisible.lastIndexOf("## PARAMÈTRES"));
+    for (const p of parameter) expect(fin).toContain(`| ${p.code} | ${LEGENDE[p.code].parameter} | ${p.personen} | ${LEGENDE[p.code].schirm} |`);
+  });
+  it("⑤bis un monde sans écart : aucun paramètre à réaligner", () => {
+    const leer = Object.fromEntries(Object.keys(resultate).map((k) => [k, /COMPTE|DETAIL/.test(k) ? [] : resultate[k]]));
+    const r = rapport(leer);
+    expect(r.parameter).toEqual([]);
+    expect(r.lisible).toContain("Aucun paramètre ne diffère.");
+  });
+  it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
+    expect(ausserhalbDesRepos(path.join(process.cwd(), "tmp-e4"))).toBe(false);
+    expect(ausserhalbDesRepos(process.cwd())).toBe(false);
+    expect(() => schreiben(rapport(resultate), path.join(process.cwd(), "tmp-e4"))).toThrow(/dépôt/);
+    const aus = fs.mkdtempSync(path.join(os.tmpdir(), "e4-banc-"));
+    expect(ausserhalbDesRepos(aus)).toBe(true);
+    const f = schreiben(rapport(resultate), aus);
+    expect(f.map((x) => path.basename(x)).sort()).toEqual(["E4-LISIBLE.md", "E4-PRIVE.md"]);
+    expect(fs.readFileSync(path.join(aus, "E4-PRIVE.md"), "utf8")).toContain(NAMEN[0]);   // le privé garde le détail, chez M4
+    fs.rmSync(aus, { recursive: true, force: true });
+    expect(fs.existsSync(path.join(process.cwd(), "tmp-e4"))).toBe(false);
+  });
+});
