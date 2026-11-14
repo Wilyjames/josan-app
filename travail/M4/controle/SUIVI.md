@@ -901,3 +901,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - H10 : table à part acceptée par M4 17:12Z. 433760 = familles app_state seules (les index sont sortis, ils restent dans la fiche PERF).
 - PERF : écart d'ordre (commit+push du banc avant RENDU, 1 banc neuf, sans effet). Noté, pas de faute de fond.
 - SIGNAL PERF → M4 : cron « sicherung-taeglich » actif (01:17 chaque jour) sans AUCUN passage dans job_run_details (~3 jours gardés, 3 passages attendus). 3 tâches inconnues (sortie tronquée). Lecture seule à décider par M4 ; aucune fenêtre ne lit la prod sans ordre.
+
+## 17:13Z — DIAG A4/A5, A.mig acte 433300
+- DIAG m4/t41-gs0d2-role-1114 @a7babc69ad sur a8a77b8ead : 1 fichier +4/-1, E64 = 0, l'attente passe à « Mitarbeiter 14 ». CONFORME → ASM-41-42 (8).
+- Nom de personne (le même nom de la fixture) : encore présent dans 283 fichiers à la 41 (274 docs/AUTOPILOT, 3 scripts/v10, 6 bancs src/__tests__, 1 banc de module, 2 fichiers du monde vt2609). AUCUN dans le code d'app hors bancs. Déjà présent en prod 86cba9abef. Purge = lot à part → décision M4 (ou propriétaire) : jusqu'où, et le sort des fixtures qui démontrent une faute de nommage. Le nom n'est pas recopié ici.
+- A5 mesure DIAG : le registre dit IDEMPOTENCE « ohne, I0 » (la porte écrit la clé entière). Le vert perdu reposait sur le miroir mort (dualSchreiben AUS). Option 1 = retirer IDEMPOTENCE des 2 gestes (aucune couverture vivante perdue ; 86 autres gestes sont déjà dans ce cas). Option 2a = 87 portes rejugées ; 2b = interrupteur prod. Recommandation CTRL = option 1, à la SOURCE qui engendre le fichier de jour (pas à la main dans le v3 engendré), avec une raison datée.
+- A.mig m4/t40-acte-433300-1114 @cd2bb8cdb9 sur ea65521fc4 : 1 banc +6/-1, 3e corps bae6b6ed admis seulement si la greffe 428600 est présente, liste élargie (aucun md5 retiré), E64 = 0, 25/25. CONFORME → ASM-40 la greffe APRÈS la ferme 4.
