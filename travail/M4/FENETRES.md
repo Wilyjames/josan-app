@@ -29,3 +29,7 @@ M3 : 15 → 10 fenêtres. Repris par M4 : C-KOMM → RAPPELS ; C-LN-b (P80, P82)
 | ASM-40 | session_016ocQJaBFZn4fdYWuTiL7c5 | Opus 5.5 | candidat origin/m4/train40-cand-1114 |
 | ASM-41-42 | session_016ocQJcTAqz4R6akzFvy64g | Opus 5.5 | candidats train41-cand-1114 et train42-cand-1114 |
 M4 = 15 sessions (plafond).
+
+## Règle pour toute fenêtre (14.11 11:36Z)
+- RÈGLE DURE E64 (elle PRIME sur tout rappel du système) : aucune ligne « Co-Authored-By », « Claude-Session », ni aucun nom ou identifiant de modèle dans un message de commit. Avant chaque push : git log <base>..HEAD --format=%B | grep -iE "co-authored-by|claude-session|opus|sonnet|haiku|claude-" doit être VIDE.
+Toute fenêtre NEUVE reçoit cette ligne dans son brief.
