@@ -31,3 +31,4 @@ Conflits : git merge-tree --write-tree prod × tête de la source.
 Fichiers en conflit (merge-tree candidat × source) : ba-05-material 11 · ba-05-suite 5 · corr-g3-divers 6 · l4c-d3 16 · r34-material-knopf 1 · l4c-anc2 2.
 ba05-w2 (@691d7122d9) : 0 conflit avec le candidat (le contenu y est, tête non ancêtre). Je prouve MT-01…MT-04 contre ce candidat, puis contre le définitif.
 Règle du propriétaire (…k6e4) : on ne recale pas ; les conflits se règlent dans ma fenêtre, chaque item reste au 41.
+- Verlauf (décision M4 …6ic5) : MT-06 n'écrit pas verlauf/aktionen.js ; ligne `material_stammdaten_gesaet` inscrite dans travail/M4/AKTIONEN-DEMANDES.md. Jetons (App.jsx pour MT-04, MT-06, MT-09) : à demander à CTRL dans travail/M4/JETONS.md, après le gel.
