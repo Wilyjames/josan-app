@@ -447,6 +447,12 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | coord/audit-droits:AUDIT-droits.md:17 | m-1 (mineur) : la MA lit entières les marques de lecture des collègues (anschlag_lesungen, brettack) | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef (notation-brett dbe607a4f ancêtre) |
 | coord/audit-droits:AUDIT-droits.md:18 | m-2 (mineur) : notify zurueckziehen jugé par le rôle « disposition » au lieu de la session | À VÉRIFIER : supabase/functions/notify/index.ts:308 et :349 jugent encore absender.role === "disposition" @86cba9abef ; le rapport dit m-2 traité par admin-a3 (ancêtre), sans ligne qui le montre |
 | coord/audit-droits:AUDIT-droits.md:19 | m-3 (mineur, latent) : une MA ajoute au Verlauf KV une entrée qui prime sur la table | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne de src/lib/verlaufTabelle.js à pointer : À VÉRIFIER) |
+| coord/audit-einsatzsteuerung:AUDIT.md:12 | T1 (majeur, droits) : un tiers modifie / annule la tâche koordination d'autrui (seule garde serveur : la part ziele) | PAS EN PROD : migrations 20261107135300 / 135400 retirées de la prod par cbe1cb245d (train 25, « part en train 26 ») et absentes de 86cba9abef ; correctif coord/koord-garde-r3@51afdf8d3 |
+| coord/audit-einsatzsteuerung:AUDIT.md:58 | R3 (majeur) : le porteur efface une tâche qui a un donneur | PAS EN PROD : même retrait (cbe1cb245d) ; coord/koord-garde-r3@51afdf8d3 |
+| coord/audit-einsatzsteuerung:AUDIT.md:13 | V1 (majeur, Wortlaut 157) : l'assistant ne transmet aucune note de fiabilité au score | DÉJÀ : vorschlag-note-t24 15d7b1bf7 ancêtre de la prod |
+| coord/audit-einsatzsteuerung:AUDIT.md:14 | V2 (mineur) : proximité calculée de deux façons (code postal vs naeheStufe) | DÉJÀ : vorschlag-note-t24 15d7b1bf7 ancêtre de la prod |
+| coord/audit-einsatzsteuerung:AUDIT.md:93 | mineur : un tiers modifie titre / deadline / description de la tâche d'autrui | PAS EN PROD : jamais écrit |
+| coord/audit-fonctions:AUDIT-FONCTIONS-DISPARUES.md:55 | Perte n°1 (MA) : libellé « Wochenplan bestätigen » devenu « Alle N bestätigen » | DÉJÀ : src/legacy/App.jsx:22471 et src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:305 portent « Wochenplan bestätigen » @86cba9abef (À VÉRIFIER : bouton principal du MA non pointé) |
 | coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B1 (bloquant, paie) : heures Krank comptées dans l'AZK-Ist d'un Werkstudent | DÉJÀ : lohn-buero f624d86e3 ancêtre de la prod (ligne de nachweis.js à pointer : À VÉRIFIER) |
 | coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B2 (bloquant, paie, tranché) : Krank Büro payé selon le contrat | DÉJÀ : lohn-buero f624d86e3 ancêtre de la prod |
 | coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M1 (majeur) : Büro sorti, férié après la sortie payé (entrée/sortie non lues) | DÉJÀ : lohn-buero f624d86e3 ancêtre |
@@ -610,6 +616,8 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- coord/audit-plan-schicht (rapport) : 9 lignes, 7 en prod, 2 pas en prod (mineurs jamais écrits) -->
 <!-- coord/audit-statistik (rapport) : 8 défauts, 7 en prod (ancêtres ; lignes à pointer), 0 pas en prod, 1 à vérifier -->
 <!-- coord/audit-zeiterfassung (rapport) : 12 lignes, 6 en prod, 2 pas en prod, 4 à vérifier (zf-mineurs non posée) -->
+<!-- coord/audit-einsatzsteuerung (rapport) : 5 défauts, 2 en prod, 3 pas en prod (T1 et R3 RETIRÉS de la prod au train 25) -->
+<!-- coord/audit-fonctions (rapport) : 1 perte non voulue (n°2 et n°3 confirmées par décision), 1 en prod (bouton à pointer) -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
