@@ -1750,6 +1750,10 @@
     ],
     "20261113433670": [
       "koerper:kv_blob_aus_hindernis(p_domaene text)"
+    ],
+    "20261113433299": [
+      "funktion:lohnkosten_je_baustelle(p_monat text, p_demo boolean)",
+      "koerper:lohnkosten_je_baustelle(p_monat text, p_demo boolean)"
     ]
   },
   "jamais": {
