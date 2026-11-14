@@ -814,3 +814,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Prochaine passe 14:42Z (trig_012Jd1bc9LTZqWxMLqautn9a).
 
 ## 14:37Z — M4 : p72-d1-20 ④ → RAPPELS (premier train rouge, corrigé dans ce train ; si gel 39 → signal immédiat) ; sim5-t6u ⑨ → ba-18 (M5) au 41 via M4 ; gel 39 : rejeu M4 149 fichiers en cours.
+
+## 14:43Z — passe
+- m3/* inchangées ; verrou tenu.
+- Bus M5 : GF-06 MonatView (C2a) DOUBLON du GF-06 C1a au 41 (clés différentes) → reco C1a porteur ; ST-12 9ad5fbd74d (contient merge c2b 9006b68583) ; ST-14 4e90a159c1 ; UK-08 ba-18 → décisions M4.
+- Prochaine passe 14:56Z (trig_01XP7kAvpobvZx1g3GiEEa7b).
