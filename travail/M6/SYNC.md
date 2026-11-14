@@ -29,3 +29,11 @@
 - FAIT : err24 production 0,6 h = 0 erreur.
 - CTRL (17:53Z) : 40 @8d89d9d126, 41 @3807f82b82, 42 @c807054c9b. Recascade 40 → 41 → 42 en retard. ASM-41-42 ancienne pas propre (outils-ferme). Passe 6 de couverture : résultat avant 18:40Z.
 - À TRANCHER (M4) : fenêtres libres de M3 (échéance 18:05Z) ; FEHLER I1/I2/I4 → DIAG (reco).
+
+## 2026-11-14 18:10Z
+- VU : DECISIONS 17:57Z → 18:04Z. Modèles : SOCLE-RESEAU en 5.5 (déjà fait 17:44Z), DIAG en 5.5 → DIAG recréée 18:08Z en opus-5-5 (session_01H8rk3FNEdUjjpvkpgTo5Pk), reprise qui fait foi = reprise/DIAG-ancienne-fenetre-M4.md. Annuaire à jour.
+- VU : M3 garde ses 6 fenêtres, porteuses des JAMAIS FAITS (M4 17:57Z). FEHLER → DIAG.
+- FAIT : ACCUSÉ FINAL demandé à M6.CTRL (FINAL @bc4e3d621, urgent), HORS-LIGNE (@1eb79e14de), A.mig, A11Y-TUTO, DATENCENTER, PERF, a2-droits (FINAL présents dans reprise/).
+- GEL différés par M4 : nav37 (hotfix Dispo fein du propriétaire), ASM-41-42, ASM-40 (après REPRIS CTRL), DIAG (PRÊT à renvoyer).
+- err24 production : 0 erreur.
+- PROCHAIN : ACCUSÉ FINAL CTRL → REPRIS CTRL → allumages 38 (verrou M6.CTRL).
