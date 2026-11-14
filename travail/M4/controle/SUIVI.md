@@ -954,3 +954,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - audit-schirm-rendu sur 41 @de9ab99c9b : 3 rouges attendus, GfReiter vert (SOCLE).
 - m3 : t42b-plan-b 1dffe8317f → 54c57c417a, par M3.plan-b (P92, P98), avance rapide, E64 = 0. Conforme.
 - Décisions M4 17:25Z transmises : ⑥ pas de bouton sans ziel (RAPPELS) ; J5 à A11Y en priorité ; H9 inscrite au 43 ; P100 entier.
+
+## 17:28Z — RENDU 42 local, B14, H10 grant, HORS-LIGNE
+- ASM 42 local 6f933fefe8 sur f4202bd99b : cascade 41 @a3d3320c5f (A18 résolu) + SQL v2 (20 migrations) + acte c-eventlog 109 + 433490 + 433760 + A9. 1038 migrations, 0 DELETE, ETAT 191, E64 = 0 (293 commits), build vert. t12 rouge : 2 entrées client (lohn:einstellungen, lohn:urlaub_kuerzung_ausblenden), aucune lecture par une migration (vérifié : 433315 l.21 est un commentaire) → DÉCIDÉ : elles sortent de l'ETAT (règle M4 16:49Z), 189 attendu. Push autorisé quand t12 est vert ; a18 ② = seul rouge connu.
+- B14 (M4 17:27Z) : complet au 42. Feu à A.mig (projection serveur, clé AUS, NUMEROS d'abord) et à a2-droits (client, clé personal:medizin_dokument_maske proposée) ; même clé ; relecture tierce SOCLE-RESEAU. VW-04 (41, C9) porte le même masque → M4.
+- H10 433760 : sans le grant, exécutable par postgres seul (ACL mesurée par PERF) ; les 3 sœurs accordent execute à service_role → M4 (a) aligner / (b) postgres seul. Reco (a).
+- HORS-LIGNE : fini (t40/t41 @a2c34dfba4, t42 @286c97045d). Règle du squash pour sw.js, _headers, vite.config.js (version HORS-LIGNE + ligne H8 DIAG).
+- VERLAUF : F8 (TRAIN-42 l.44) pas commencé → feu après la clause kunde et ⑦.
