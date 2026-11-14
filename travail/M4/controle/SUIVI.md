@@ -723,3 +723,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 433010 / 433130 : diff ≠ prod (ajouts seuls, 9 et 13 lignes) → REFUS selon la règle M4, rapporté.
 - A.mig : 432970 à refaire sans DELETE.
 - ASM-40 @a4a90bc902 (FZ-06 sous clé, 390/390, t12 6/6) : accusé ; attend VERLAUF F6, puis A.mig 432590 / a2-droits.
+
+## 13:24Z
+- ASM-41-42 : 41/42 propres, mais la cascade 40 manque → PAS de feu SQL t41-sql-v2 (433010/433130 en décision M4, 432970/433660 encore avec DELETE).
+- RAPPELS P100 G4/b3-2/m-S3b reçus ; lignes T42/P100-mS3b.txt présentes ; 5 trailers après 11:30Z (E64) ; mn8 → M4.

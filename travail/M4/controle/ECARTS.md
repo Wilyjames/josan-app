@@ -162,3 +162,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 433130 `s2_aufbewahrung_purgen` vs prod `20261103180320_s2_aufbewahrung_sechs_monate.sql` : signature identique, corps DIFFÉRENT — 13 lignes ajoutées (maillon « purge » audit_kette, INSERT, aucun DELETE ajouté), 0 ligne prod retirée.
 - Règle M4 « une seule différence = refus » → les deux REFUSÉES en l'état. Rapporté à M4 ; décision M4.
 - 432970 : refaite sans DELETE (même traitement qu'433660), n'entre pas avant → donnée à A.mig.
+
+## 13:24Z — contrôle RENDU ASM-41-42 (41 @f62eaafd35, 42 @45f75e7dc4) et RAPPELS (@a443058930)
+- 41/42 : base e0744362ca OK ; 0 trailer, 0 modèle ; 0 migration ajoutée ; 0 urlaubAnteilig. 42 contient 41.
+- Gel 2e374e8ba3 en squash : ses fichiers sont au 41, sauf 3 qui y sont en sur-ensemble (fuhrpark/repository.js, Zeiterfassung.jsx : lignes du gel étendues par P17/P18/FZ ; ETAT-CIBLE 0 ligne perdue). OK.
+- ÉCART : la tête 40 @a4a90bc902 n'est PAS dans le 41 (77 fichiers de son delta diffèrent). Cascade 40→41→42 toujours à faire.
+- KS-10 retiré (f5b465eafb) OK. P57-C9 retiré (2166dacb81) : rechteProfil absent de rechte.js → renvoi M5 via M4.
+- RAPPELS @a443058930 : 0 migration. ÉCART E64 : 5 commits avec trailer APRÈS 11:30Z (97a68341a2, 98af411c07, d65e7e69f7, 7526797737, 5191692cc4 ; 11:31–11:54Z). Les 3 commits P100 sont propres. L'assembleur écrase à la prise.
+- RAPPELS mn8 : question de sens (a) porte neuve + migration ou (b) déjà couvert par K3-FIX-BEISEITE → M4.
