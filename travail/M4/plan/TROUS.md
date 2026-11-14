@@ -59,8 +59,20 @@ La feuille P87 src/styles/responsiveGesamtSchalter.js importe ../data/backendFla
 ## PURGE-NOMS (17:19Z, M4, HAUTE)
 Un nom de personne figure dans environ 283 fichiers déjà en prod : 274 dans docs/AUTOPILOT, 3 dans scripts/v10, 7 bancs, 2 dans le monde vt2609. Aucun dans le code de l'app hors bancs. Ce lot est à part : il faut décider jusqu'où purger, et ce que deviennent les fixtures qui prouvent une faute de nommage. En attendant : aucune copie neuve.
 
-## I0-86-GESTES (17:19Z, M4)
+## I0-94-GESTES (17:19Z, M4 ; agrandi à 94 à 17:42Z : + 5 « ohne I3 » + 3 « rot I1 »)
 86 gestes du drehbuch nomment « I0 » comme les 2 de A5, mais ils ne sont pas dans la clause ⑦. Revue après 43.
 
 ## ABSCHLUSS-LAUFENDER-MONAT-ALLUMAGE (17:25Z, M4)
 La clé abschluss.laufender_monat_zu (38) ferme aussi la porte du dépôt (autres chemins, fond) sous EIN. Elle n'est dans aucun ALLUMAGES ni registre. L'écran couvre déjà ST-04. Pour l'allumer, il faut une phrase du propriétaire.
+
+## UK-05-ALLUMAGE (17:42Z, M4)
+Allumage d'UK-05 après le 43, avec son geste (DECISIONS l.221). Hors train.
+
+## VW-15-PURGE-BLOB (17:42Z, M4)
+Purge du vieux blob de VW-15 (DECISIONS l.287). Jamais de DELETE en prod sans décision écrite ; hors train.
+
+## PORTE-RENDU-7-CORRECTION-2 (17:42Z, M4)
+⑦ de scripts/porte-rendu.mjs : motif « membre de carte » + résolution des constantes (la correction 1 est au 41, PERF).
+
+## FICHE-AUDIT-MAPPE-PDF (17:42Z, M4)
+audit:mappe_pdf n'a aucune fiche docs/schalter (dette d'avant le gel 41). Écrire la fiche.

@@ -156,15 +156,15 @@ Variables : `S=<scratchpad>` ; worktrees git séparés, un par usage (bus, gel, 
   - H10 433760 (inventaire seul, table archiv.kv_familien_befunde, 0 DELETE/DROP/GRANT ; pas de pg_stat_reset) ;
   - GF-05 433790 ;
   - 433740 (client P101 entré par recomposition).
-- ⚠ COLLISION : le plan donne 433310 à A16, mais le candidat l'emploie pour b5_urlaubkuerzung_entscheidung → A.mig / CTRL tranchent (un numéro = une migration).
+- COLLISION 433310 RÉGLÉE (DECISIONS 17:25Z) : A16 = 433610 ; 433310 reste à b5_urlaubkuerzung_entscheidung (B5). Plus rien à trancher.
 - Client 42 :
   - P90 (m3/t42b-plan-b-1114, 91cbddfd2c..b69b707d67 + ligne l.7237 ; m-a = ré-ancrage explicite de tour10 puis ligne 3050) ;
-  - P94 client (m3/t42c-ln-a-1114 @a13287cd65, NON d'a2-droits : sans profil = kein_recht) ;
+  - P94 client : corrigé @608dcaaa49 (kein_recht) ; la part CATALOGUE passe à a2-droits (inbox 172816Z-w96b). L'ancien @a13287cd65 est périmé ;
   - P91 déjà tenu ; P93 couvert par W6 ;
   - A9 @c7c8fe7fa4 ; VW-15 @339dcf53d7 (quatre yeux en cours) ; VW-16 déjà en prod ;
   - ETAT-CIBLE 42 @3ac217a3ca ; P54 b (M5) ;
   - A18 = P52(2) chez VERLAUF (ef40cd176c, (A) dateien OU destinataire) ;
-  - B14 (ABSENT → a2-droits + A.mig, source 9642d99804) ;
+  - B14 : voir §11 (masque client au 41 sous VW-04 par a2-droits ; serveur = preuve « couvert par 20261106120500 », banc A.mig @68a748a8e6, pas de migration) ;
   - H10 C-1..C-5 (PERF).
 - Couverture passe 3 (lnp3) : 19 ABSENTS dans la 1re moitié, surtout des migrations 4333xx/4334xx ; la 2e moitié est en cours.
 
@@ -180,13 +180,13 @@ Variables : `S=<scratchpad>` ; worktrees git séparés, un par usage (bus, gel, 
 ---------------------------------------------------------------------------------------------------
 ## 6. POINTS OUVERTS (à la minute du transfert)
 
-1. nav37 : le rejeu SOMBRE sur fe28c08b14, qui tient la prod 39.
+1. nav37 : le SOMBRE est à 0 défaut depuis 17:26Z. Restent les 60 captures du gel à 1440 et 2 captures de la cloche à 390 ; puis « VERROU prêt » de CTRL, feu M4, pose prod 39.
 2. M5 : la fiche zuruecksetzen sans noms, qui tient le gel 41.
 3. VW-15 (M5) : DÉCIDÉ par M4 à 17:25Z. L'interrupteur reste tel quel (AUS = aujourd'hui). Sous EIN, la sauvegarde de la Verwaltung NE purge PLUS les taux : c'est le but de VW-15. La clause du banc agenten-rollen-lohnsaetze-am-netz reçoit une branche EIN qui l'affirme ; à AUS, elle reste telle quelle. On ne refuse pas le geste. La purge du vieux blob côté données → TROUS (décision du propriétaire, lecture de la prod d'abord).
-4. Collision 433310 (A16 / b5_urlaubkuerzung).
+4. (réglé) Collision 433310 : A16 = 433610, voir DECISIONS 17:25Z.
 5. Couverture : chaque ABSENT reçoit un porteur dans le même train (passes 3 de M3, A11Y). Chaque « LIVRÉ non posé » va dans le plan de pose de l'ASM.
 6. 15.11 après 01:30Z : premier passage du cron sicherung-taeglich (posé le 14.11 vers 04:03Z) + une photo « taeglich » dans public.sicherungen.
-7. P1 P51 (= P107) : « P0 » sur les 2 Kästen Main KORIDOR de la KW47. C'est un geste humain dans l'app (Einsatzleitung, GF ou Admin), demandé au propriétaire. M6 vérifie en lecture après.
+7. P1 P51 (= P107) : « P0 » sur les 2 Kästen Main KORIDOR de la KW47. C'est un geste humain dans l'app (Einsatzleitung, GF ou Admin), demandé au propriétaire. M4 vérifie en lecture après (DECISIONS l.271).
 8. Les 172 bancs navigateur écartés de la ferme 40 → nav37, sous borne, par module ; CTRL compte.
 9. TROUS ajoutés aujourd'hui : PURGE-NOMS (haute), I0-86-GESTES, SWEEP-WRITER-PUR, STYLES-PURES, A11Y-P87-SYNCHRONE, R1-KRANK-DIREKT, KRAFTSTOFF-SANS-SOURCE-OUTIL, A11Y-TABBAR, H9-CORRECTIFS, AB-122-TANKBELEG, CITATIONS-ANCIENNES, MN8-RÉSIDU.
 10. Couloirs du 42 sans fenêtre : LIGNES (E3, E4, E5), FEHLER (I1, I2, I4), BANCS (A23, A24). M6 peut ouvrir des fenêtres pour eux (le plafond est levé).
@@ -195,7 +195,7 @@ Variables : `S=<scratchpad>` ; worktrees git séparés, un par usage (bus, gel, 
 ## 7. ORDRE DE REPRISE DES FENÊTRES
 CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → nav37 → A11Y-TUTO → SOCLE-RESEAU → PERF → RAPPELS → DATENCENTER → HORS-LIGNE.
 - Prompt de chaque fenêtre neuve = son brief (fen/<COULOIR>.txt ou FENETRES.md) + fen/commun.txt + sa reprise (TRANSFERT/reprise/<FENÊTRE>.md) + le dossier : ce LISEZMOI, sections 4 à 6.
-- La fenêtre neuve répond « ACCUSÉ <FENÊTRE> », avec ses branches@sha identiques à sa reprise. M6 écrit alors à M4 « REPRIS <FENÊTRE> », et M4 archive l'ancienne. Jusque-là, l'ancienne continue.
+- La fenêtre neuve répond « ACCUSÉ <FENÊTRE> », avec ses branches@sha comparées aux têtes d'ORIGIN au moment de l'ACCUSÉ (les anciennes fenêtres continuent, leurs têtes bougent ; la reprise donne l'état d'avant). M6 écrit alors à M4 « REPRIS <FENÊTRE> », et M4 archive l'ancienne. Jusque-là, l'ancienne continue.
 - Si une reprise manque : la fenêtre neuve la reconstruit depuis le registre, ses branches (BRANCHES.txt) et le bus (inbox de son nom, SUIVI de CTRL), AVANT d'écrire du code.
 - Dans l'heure qui suit, CTRL refait une passe COMPLÈTE de couverture (par contenu et par branches livrées).
 
@@ -249,3 +249,50 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 - Ce qui en est retiré : les sorties brutes des outils (données de prod possibles), les rappels système, les e-mails, les jetons et les noms de personnes repérés à la relecture (règles dures). Pour le détail d'une sortie, refais la commande.
 - Outil : outils/m4/verlauf-export.py (python3 -I). Les noms à masquer se passent sur la ligne de commande, jamais dans un fichier.
 - M6 et chaque fenêtre neuve LISENT l'historique de la fenêtre qu'ils remplacent AVANT de travailler. Commence par la fin : la dernière heure dit où l'on en était.
+
+## 11. CORRECTIONS DE L'AUDIT INDÉPENDANT (17:42Z) — ce bloc PRIME sur les lignes plus haut
+Un audit en lecture seule a relu tout le dossier contre DECISIONS et les boîtes. Voici ce qui manquait ou avait vieilli.
+
+### 11.1 Têtes au 17:38Z (toujours relire origin : elles bougent)
+- 40 @21fd57d120 CONFORME (ACTE 433300, ma-schreiben 25/25). Ferme 4 : le groupe C était un effet de l'arbre figé ; sur la tête, fehlendeFakten = 0, 0 rouge neuf. 433000/t17 = artefact du monde du banc (_welt.js) : A.mig corrige le monde du banc (90 fichiers, mesure longue ≤ 2 h autorisée), ACTE refusé.
+- 41 @b581e09414 (A5 posé ; kunde + retrait a18 @9602fc82b9 avant).
+- 42 @4ed0c1aed5 (poussé et CONFORME depuis @9982329b92 : 1038 migrations, ETAT 189, t12 vert, bancs 140/140, 0 rouge ; 2eb7146154 n'est PAS ancêtre).
+- Passe 3 de M3, résultat FINAL : 42 = 36 livrés hors candidat + 27 jamais faits ; 41 = 5 + 16 absents. CTRL donne un porteur à chacun (COUVERTURE passe 6, à faire par M6.CTRL dans l'heure de la reprise).
+
+### 11.2 Items qui n'avaient pas de ligne dans le dossier
+- P89 (42) : SQL prêt dans travail/M4/lignes/T42/P89.sql.txt ; A.mig lui donne un numéro APRÈS 20261107138000 et 432940 (NUMEROS d'abord). Source : inbox/M4 172716Z-M3_plan-b.
+- P92 (clé AUS neuve) et P98 : livrés sur m3/t42b-plan-b (7913b7eb0d, 54c57c417a), PAS posés → ASM-41-42 les pose au 42. P90 : l'ASM pose la seule ligne 7237 ; les 3 tests m-a en it.skip deviennent « it » (règle siPose).
+- P76 (41) : les 3 clés de retrait de geste restent AUS ; avant leur allumage, compter et libérer les LN « gesendet » sans Freigabe (inbox 170220Z-M3_lnp3 ②).
+- P71 (41, couloir RAPPELS) : ABSENT du candidat → RAPPELS. B13 (42) jamais fait → porteur à nommer par CTRL.
+- UK-05 : allumage APRÈS le 43 avec son geste (DECISIONS l.221) → inscrit dans TROUS.
+- H9 : contrôle nav37 sous EIN (maKatalog-*.js doit partir APRÈS la barre d'onglets), DECISIONS l.206 → nav37.
+- VW-15 : purge du vieux blob → inscrite dans TROUS (elle ne l'était pas).
+- L6 (40) : déploiement de la fonction Edge push-dispatch = geste prod en attente (RAPPELS.md l.20-25). Procédure en 11.4.
+- DATENCENTER : 5 interrupteurs à allumer en STAGING (quand M6 le décide, avec CTRL) ; l'ASM prend T42/B10.txt et les têtes t42-b5 @c4f12956eb et t42-b4 @c8d54bd282 (DATENCENTER.md l.123-125).
+- H10 à la pose prod du 42 : speicher_befund_markieren, eventlog_kv_tage_archivieren, pose-hygiene.mjs (PERF.md). 433760 : grant service_role seul (DECISIONS 17:32Z).
+- ⑦ de porte-rendu.mjs (faux vert muet, 99 sites sur 109 invisibles) : correction 1 par PERF au 41 puis cascade ; correction 2 et la fiche audit:mappe_pdf → TROUS.
+- I0-86-GESTES devient I0-94-GESTES (les 8 dehors entrent dans le même trou).
+- nav37 : C11 et m4/t42-auth-1114 @86092c80b7 doivent être POUSSÉS avant le « REPRIS nav37 ». Règle générale : aucune fenêtre n'est archivée tant que `git status` n'est pas propre et tout poussé.
+- TROUS §6.9 : ajouter ABSCHLUSS-LAUFENDER-MONAT-ALLUMAGE (TROUS.md l.65).
+
+### 11.3 Contradictions réglées (DECISIONS 17:42Z)
+- Documents engendrés (echtzeitKarte.js, v10.loi WORTLAUT, JOUBAR au 42) et pose-hygiene.mjs : TRANSFÉRÉS de M4 à M6 (il fait les gels et les poses). ASM-40.md « M4 seul » est périmé.
+- P107 (geste humain KW47) : M4 vérifie en lecture après.
+- Collision 433310 : réglée (A16 = 433610).
+- Masque médical : client au 41 sous VW-04 par a2-droits ; a2-droits.md l.27 (« patch client B14 sur la tête du 42 ») est périmé. B14 serveur = (b') : pas de migration, pas de clé serveur ; ligne NUMEROS « B14 serveur : couvert par 20261106120500 » + banc A.mig @68a748a8e6 (relecture SOCLE-RESEAU). personal.gesundheit_lesen entre au catalogue client (standard = serveur 030000 : master, chefin, verwaltung, teamleiter, einsatzleiter), sous la clé personal:medizin_dokument_maske. Repli client GESUNDHEIT_REPLI reste STRICT (master, chefin, verwaltung).
+
+### 11.4 Procédures qui manquaient
+- ALLUMAGE (UPDATE app_config) : même outil que la lecture, `node scripts/v10/balayage/sql-mondes.mjs <staging|production> "<sql>"` (il exécute aussi les UPDATE : c'est la discipline, pas l'outil, qui le borne). La forme exacte est celle des allumages n°2, 3, 4 du 14.11 (travail/M4/controle/ALLUMAGES-38.md l.13-15) : on AJOUTE la clé à la valeur (opérateur `||`), retour arrière = `value - '<clé>'`. Avant ET après : relire la ligne (photos dans travail/M4/pose/logs : avant-38-*.txt, apres-38-production.txt). Staging, err24 staging, puis prod, err24 prod. Jamais de DELETE.
+- FONCTION EDGE (L6 push-dispatch) : `npx supabase functions deploy push-dispatch --project-ref <ref du monde>` (refs dans scripts/v10/balayage/sql-mondes.mjs), staging d'abord, feu M4, verrou CTRL, err24 après.
+- DOCUMENTS ENGENDRÉS : `node scripts/echtzeit-karte.mjs` (echtzeitKarte.js), `node scripts/wortlaut-registre.mjs` et scripts/v10/loi/ (v10.loi WORTLAUT), `node scripts/v10/lauf4/joubar.mjs` (JOUBAR-TABELLE.json, au 42). Une fois au gel, derniers commits ; le banc du gel doit rester vert après.
+- Outils qui ne sont PAS sur le bus et que leur fenêtre doit pousser (sinon reconstruire) : ~/ferme d'ASM-41-42 (envbanc.sh, build.sh, etat_merge.py, appliquer.py, lignes.py) → à pousser sous travail/M4/outils-ferme/ AVANT le REPRIS ; couv.py de CTRL → controle/ ; résultats de la ferme 4 d'ASM-40 → poussés ou remesurés ; captures nav37 → remesurées sur le bon arbre (elles ne se transportent pas). lanceur-sur.sh : passation/M2-vers-M1/outils/.
+
+### 11.5 Nouveau compte : avant la première fenêtre
+- GitHub : le compte doit avoir l'accès au dépôt Wilyjames/josan-app avec le droit de pousser (branches m4/*, coord/bus-1111). Sinon : réglages claude.ai → Connecteurs → GitHub, et l'app GitHub Claude sur le dépôt.
+- create_session de chaque fenêtre : source = le dépôt josan-app, branche = la tête de son couloir (dans sa reprise), modèle = la table du PROMPT-M6 (§ Modèles). M6 vérifie le modèle de chaque fenêtre ; une fenêtre lancée avec le mauvais modèle est ARCHIVÉE et RECRÉÉE avec le bon (ordre du propriétaire du 14.11, après 17:38Z).
+- M5 et M3 écrivent désormais « --a M6 » pour ce qui était aux fenêtres de M4 : M4 le leur dit par le bus (M3 l'a déjà fait).
+
+### 11.6 Historiques (Verlauf) au 17:42Z
+- Sur le bus (TRANSFERT/verlauf/) : M4, CTRL, A.mig, a2-droits, SOCLE-RESEAU, HORS-LIGNE, PERF, A11Y-TUTO, nav37, RAPPELS, ASM-41-42.
+- REFUSÉS par la garde de permission de LEUR session (publier un historique dans un dépôt), et ils ne l'ont pas contournée : ASM-40 (export local fait, 837 messages, relu) et DATENCENTER (export local fait, 466 messages, relu). Leur REPRISE est écrite et porte la substance. Pour qu'ils entrent au dépôt, il faut la permission du propriétaire DANS ces sessions. Sinon, la fenêtre neuve s'appuie sur la reprise.
+- En attente : VERLAUF, DIAG.

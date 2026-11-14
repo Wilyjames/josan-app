@@ -39,10 +39,20 @@ Branche git `coord/bus-1111`. Clone-la à part :
    - sa reprise travail/M4/TRANSFERT/reprise/<FENÊTRE>.md ;
    - la phrase : « Ton chef est M6. Tu lui parles par le bus sous le nom M6.<FENÊTRE>. CTRL s'appelle M6.CTRL. Les numéros de session écrits dans les vieux textes ne valent plus. Ne recommence rien : reprends depuis tes branches et ta reprise. »
    Plus de plafond de 15 sessions (le propriétaire l'a levé le 14.11 à 17:20Z). Tu peux ouvrir d'autres fenêtres si un couloir est trop chargé : pour LIGNES (E3, E4, E5), FEHLER (I1, I2, I4) et BANCS (A23, A24) du 42, qui n'ont pas de fenêtre, et pour une 2e ferme. Chaque fenêtre neuve a un rôle écrit, sinon elle est archivée. Tu le dis à M4.
-2. Chaque fenêtre neuve doit répondre « ACCUSÉ <FENÊTRE> » avec ses branches@sha. Ces shas doivent être les mêmes que dans sa reprise.
+2. Chaque fenêtre neuve doit répondre « ACCUSÉ <FENÊTRE> » avec ses branches@sha ET son modèle. Compare les shas aux têtes d'ORIGIN au moment de l'ACCUSÉ (les anciennes fenêtres continuent : leurs têtes ont pu avancer depuis la reprise). Avant le « REPRIS », l'ancienne fenêtre doit avoir tout poussé (git status propre), outils locaux compris (LISEZMOI §11.4).
 3. Dès qu'un ACCUSÉ est conforme, écris à M4 : « REPRIS <FENÊTRE> ». M4 archive alors l'ancienne fenêtre. Avant ce message, l'ancienne continue : il n'y a jamais de trou.
 4. CTRL d'abord, puis ASM-41-42 et ASM-40 (chemin critique du gel 41), puis les autres.
 5. Toute reprise se vérifie contre les LIGNES DU REGISTRE, pas contre les têtes de branches. C'est la leçon de l'oubli de 8 items du 42. CTRL refait la COUVERTURE (passe complète) dans l'heure qui suit la reprise.
+
+## Modèles (ordre du propriétaire du 14.11, après 17:38Z)
+Au create_session, donne le modèle explicitement (paramètre model) ; ne laisse jamais le défaut.
+- Opus 5.5 : toi (M6), CTRL, ASM-40, ASM-41-42, A.mig, a2-droits, SOCLE-RESEAU, PERF (gels, SQL, droits, relectures, prod).
+- Opus 5 : nav37, A11Y-TUTO, HORS-LIGNE, VERLAUF, DATENCENTER, DIAG, RAPPELS, et les fenêtres neuves sans SQL ni droits.
+Vérifie le modèle de chaque fenêtre (get_session : session_context.model). Une fenêtre lancée avec le mauvais modèle est ARCHIVÉE et RECRÉÉE avec le bon, puis elle reprend depuis sa reprise. Si le propriétaire te dit « tout en Opus 5.5 », c'est sa phrase qui vaut.
+
+## Avant la première fenêtre
+- Vérifie que ce compte peut lire ET pousser sur Wilyjames/josan-app (branches m4/*, coord/bus-1111). Sinon, dis-le au propriétaire (claude.ai → Connecteurs → GitHub).
+- Lis LISEZMOI §11 : il PRIME sur les lignes plus anciennes du LISEZMOI.
 
 ## Ta routine (toutes les 10 minutes, par un scheduled task send_later)
 - Bus : lire, trancher ce qui est dans ton rôle, accuser.
@@ -56,7 +66,8 @@ Il te faut dans l'environnement de ce compte : SUPABASE_ACCESS_TOKEN, CLOUDFLARE
 - Front : `npm run deploy:staging`, puis `npm run deploy`.
 - AVANT tout geste en prod : le FEU ÉCRIT de M4 sur le bus, le verrou de CTRL (travail/M4/controle/VERROU-ALLUMAGE.md), et le contrôle visuel CSS (nav37) fait sur le BON arbre. Après le geste : erreurs prod, rendre le verrou, RENDU à M4.
 - Un UPDATE app_config en prod exige une phrase claire du propriétaire. Pour les allumages PRÉVUS du 38 et du 43, elle existe déjà (DECISIONS-PROPRIETAIRE l.68). Tout autre UPDATE : M4 la demande au propriétaire.
-- Documents engendrés : une fois au gel de chaque train, en derniers commits. Toi : echtzeitKarte.js, v10.loi WORTLAUT, JOUBAR-TABELLE.json (au 42). DIAG : kontrollen.
+- Documents engendrés : une fois au gel de chaque train, en derniers commits. Toi (transféré de M4 le 14.11 17:42Z, DECISIONS) : echtzeitKarte.js, v10.loi WORTLAUT, JOUBAR-TABELLE.json (au 42), et pose-hygiene.mjs à la pose du 42. Commandes : LISEZMOI §11.4. DIAG : kontrollen.
+- Allumage (UPDATE app_config), fonction Edge (push-dispatch, L6) : commandes dans LISEZMOI §11.4.
 
 ## RÈGLE DES TRAINS (mot pour mot, propriétaire)
 « Rien ne part dans un autre train. S'il y a un conflit, le conflit doit être solutionné immédiatement par une fenêtre. Rien n'a le droit d'aller dans un autre train ou d'être déplacé dans un autre train parce qu'il fait conflit. Le déplacement hors programme d'un train pour l'autre doit être fait en cas de force extrêmement majeure. Mais sinon, le plan doit être scrupuleusement respecté, quelles qu'en soient les conditions. »
