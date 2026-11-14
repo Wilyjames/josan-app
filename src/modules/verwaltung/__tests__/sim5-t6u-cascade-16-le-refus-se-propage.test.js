@@ -255,7 +255,43 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
     // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
+    // ============================================================
+    //  14.11.2026 · M1.ba-18 (couloir C8), sur ORDRE de M4 (…ec3r) relayé par
+    //  M5 (…l9c3). ÉPINGLE RECALÉE : 2532 → 2701. ROUGE AVANT : 2701.
+    //
+    //  POURQUOI C'EST MOI QUI LA BOUGE : les 169 lignes viennent toutes du
+    //  train 41 du couloir Unterkunft, posées sur la branche
+    //  m5/t41-c8-unterkunft-1114, base gel @cad00277cf (2532). s-noms37 a
+    //  retiré son recalage de C9 pour qu'un seul écrivain touche cette ligne.
+    //
+    //  LA PREUVE, ITEM PAR ITEM (git show <commit> --numstat sur le fichier) :
+    //    UK-01 @fe80ed4f43  +72 −5  = +67 → 2598   le signalement du MA devient
+    //        un CAS : un seul bloc en FIN de fichier (l.2529→2598), rien ailleurs
+    //        que deux lignes de ré-export (l.2468, l.2478).
+    //    UK-11 @5673765ace  +36 −2  = +34 → 2632   l'Austritt dans un mois clos :
+    //        l'interrupteur et la cloche (l.56→83), la boucle par séjour dans
+    //        `mitarbeiterEntfernt` (l.871→893), 1 ligne d'import (l.34).
+    //    UK-06 @15f62f9ebb   ±0            → 2632   (écran seul)
+    //    UK-08 @d5258e1c2b  +11 −1  = +10 → 2642   `beides()` dans
+    //        `_entscheidungen` (l.2053) et la clé ajoutée à `ukQks` (l.105).
+    //    UK-07 @dfab240fb9   ±0            → 2642   (écrans seuls)
+    //    UK-10 @b39bda1057  +64 −6  = +58 → 2700   deux blocs et quatre lignes :
+    //        `zahlungMonat()` après `monatSperrePruefen` (l.97, +24), la garde
+    //        de cloche `ukProblemGlockeSchonDa` (l.2536, +32), et un appel
+    //        remplacé dans chacune des trois portes de `_zahlungenNeu`
+    //        (l.1814, 1918, 1959) plus la boucle `melde` (l.2581, +5 −3).
+    //    UK-05 @45d5fd5735   ±0            → 2700   (la règle vit dans logic.js ;
+    //        ici une seule ligne REMPLACÉE : `betragSoll` du plan)
+    //    correctif UK-08 @917e34d34b ±0    → 2700   (écrans seuls)
+    //  Somme : 67 + 34 + 10 + 58 = 169. 2532 + 169 = 2701 (`split("\n").length`,
+    //  soit 2700 lignes au `wc -l`). AUCUN autre écrivain dans ce fichier.
+    //
+    //  CE QUE L'ÉPINGLE PROTÈGE EST INTACT : les deux ancres citées plus bas
+    //  (V[1097], V[3487]) sont dans verwaltung/repository.js, que le train 41
+    //  ne touche pas — elles n'ont pas bougé d'un caractère. Aucune assertion
+    //  n'est retirée, aucune n'est affaiblie ; seul le nombre suit le fichier.
+    // ============================================================
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2701);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
