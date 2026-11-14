@@ -253,13 +253,13 @@ export function wochenZusammenfuehren(alte,neue){
   return{weeks,ersetzt:[...impTags].filter(t=>alteTags.has(t)),neu:[...impTags].filter(t=>!alteTags.has(t))};}
 
 // ---------- Excel Export (mit A/R-Zeilen, roundtrip-fähig) ----------
-export function exportWorkbook(data,{notfallkontakt=false}={}){   // VW-04 · K26.7e : les deux colonnes du contact d'urgence sont VERROUILLÉES tant que personne ne prouve le droit — explication en fin de fichier
+export function exportWorkbook(data){
   const wb=XLSX.utils.book_new();
   const sd={};const set=(a,v)=>{sd[a]={v,t:typeof v==="number"?"n":"s"};};
   set("H3","MITARBEITER");set("I3","STARTPUNKT");set("J3","TELEFON");set("S7",data.stammdaten.verbrauch);set("S8",data.stammdaten.preis);
-  set("T3","GEBURTSTAG");set("U3","SPRACHE");if(notfallkontakt){set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");}   // VW-04 · K26.7e : sans le droit, PAS de colonne — ni en-tête, ni cellule
+  set("T3","GEBURTSTAG");set("U3","SPRACHE");set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");
   data.stammdaten.mitarbeiter.forEach((m,i)=>{set(`H${4+i}`,m.name);set(`I${4+i}`,m.start||"");set(`J${4+i}`,m.tel||"");
-    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");if(notfallkontakt){set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");}});   // VW-04 · K26.7e : la cellule reste VIDE (pas de garniture) — `ohneLeere` (l.225) n'écrase alors rien au retour
+    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");});
   sd["!ref"]=`A1:W${Math.max(10,4+data.stammdaten.mitarbeiter.length)}`;
   XLSX.utils.book_append_sheet(wb,sd,"Stammdaten");
   data.weeks.forEach(w=>{const ws={};const S=(a,v)=>{if(v!==""&&v!=null)ws[a]={v,t:typeof v==="number"?"n":"s"};};
@@ -614,36 +614,3 @@ export function importEmailBehalten(alt, neu, darfEmail) {
   });
   return { sd: { ...neu, mitarbeiter }, behalten };
 }
-// ============================================================
-//  VW-04 · K26.7e (QCM du propriétaire, 30.10.2026) — « Contact d'urgence lu
-//  par les 15 profils bureau → a) Non : le limiter à la liste retenue en
-//  K09.19 (⚠ retrait) ».  Source : feat/qcm-pa1 @9642d99804.
-//
-//  CE QUI ÉTAIT MESURÉ. Les colonnes V et W de la feuille « Stammdaten »
-//  portaient NOTFALLKONTAKT NAME et NOTFALLKONTAKT TEL de chaque salarié —
-//  pour QUICONQUE appuyait sur « Excel exportieren ». Le serveur retient ces
-//  deux champs des fiches des AUTRES depuis le 27.10 (`app_state_eigen_spec`,
-//  en vigueur depuis 20261027040760) : la mappe sortait donc de la maison ce
-//  que l'écran, juste à côté, cachait. Un fichier qui quitte la machine est
-//  la seule sortie qu'on ne rattrape pas.
-//
-//  `notfallkontakt` est donc VERROUILLÉ tant que personne ne prouve le droit
-//  (`darfNotfallkontaktLesen`, modules/verwaltung/notfallkontakt.js — la MÊME
-//  règle que celle qui écrit la phrase sous le champ). Un appelant qui ne
-//  passe rien n'a PAS les deux colonnes : se tromper ici coûte le numéro de
-//  téléphone d'un proche, pas une colonne.
-//
-//  RETOUR INTACT : sans le droit, l'en-tête ET les cellules restent VIDES —
-//  elles ne sont pas garnies d'un marque-place. `stammdatenZusammenfuehren`
-//  fusionne par `ohneLeere` (l.225) : un champ vide n'écrase rien. Une mappe
-//  exportée sans le droit puis réimportée n'efface donc AUCUN contact
-//  d'urgence. C'est pourquoi la constante `NOTFALL_EXPORT_GESPERRT` de la
-//  source a été retirée chez elle et n'est pas portée ici : un marque-place
-//  dans ces deux colonnes détruirait exactement ce retour.
-//
-//  LE SEUL APPELANT est `src/legacy/App.jsx:3289`, un fichier que cette
-//  fenêtre ne pose pas : la ligne qui passe le droit est déposée dans
-//  `travail/M4/lignes/T42/VW-04-excel.txt`. Jusqu'à sa pose, l'export part
-//  SANS les deux colonnes pour tout le monde — c'est le côté fermé, voulu par
-//  la réponse a) (« ⚠ retrait »), et non un oubli.
-// ============================================================
