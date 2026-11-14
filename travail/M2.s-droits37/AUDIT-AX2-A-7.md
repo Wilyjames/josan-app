@@ -258,7 +258,7 @@ Compte : A = 137 lignes, B = 90 lignes, C = 16 lignes de conduite. Lignes A+B qu
 | krdu (1) | 13.11 18:23Z | propriétaire (relayé par M4) | ARRÊT IMMÉDIAT de toute lecture répétée de la PROD (lenteur de l'app) | ORDRE DE CONDUITE, pas de livrable en prod |
 | 2r59, 91kj (2) | 14.11 04:48Z | propriétaire (relayé par M4) | HALTE puis STOP TOTAL : aucun allumage, aucune pose, seul l'audit | ORDRE DE CONDUITE, pas de livrable en prod |
 | huhv, mwmb, 5dl7, v518, tlmx, fozi (6) | 12.11–13.11 | propriétaire (relayé par M2, M4) | PASSATION : M2 puis M4 coordinateur en chef ; A = M4 | ORDRE DE CONDUITE, pas de livrable en prod |
-| y58n, cy6j, suf6, mfkd, 4qwc (5) | 12.11–13.11 | coordinateur (M2, M4) | annonces de prod (ed7fbec01e, train 36 @ee18deeb2c, train 37 @3bba51ba4b, 46b5f01613) | information, pas un ordre ; ces têtes sont des ancêtres de @86cba9abef (non vérifié ici un par un) |
+| y58n, cy6j, suf6, mfkd, 4qwc (5) | 12.11–13.11 | coordinateur (M2, M4) | annonces de prod (ed7fbec01e, train 36 @ee18deeb2c, train 37 @3bba51ba4b, 46b5f01613) | EN PROD : les 4 têtes (et d1566eb86a du 38) sont des ancêtres de @86cba9abef (git merge-base --is-ancestor, vérifié) |
 | wiag, f3rk (2) | 13.11–14.11 | coordinateur (M4) | erratum lenteur ; TOUR HALTE : jetons gelés, lots d'audit | information |
 | i77n (1) | 13.11 | lot (M2.s-droits37) | copie : D3 option A demandée à M4 | voir ligne h48f (PAS EN PROD) |
 | 0xk4, 0gxg (2) | 12.11 | audit (M1.ba-04) | plan it.fails C v2 et périmètre | voir les lignes A des migrations 418570/418580/418590/418620 |
