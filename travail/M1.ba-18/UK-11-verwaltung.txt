@@ -1,0 +1,47 @@
+UK-11 — cascade Verwaltung : Austritt avec un lit dans un mois clos
+Redige par M1.ba-18 (couloir C8 Unterkunft) pour C9, a la demande de M5 (…w9sx)
+Base : origin/m4/train39-gel-1114 @aaade41fde · source l4c-d3 @013b50b65a
+Decision du proprietaire : le retrait est ACCEPTE, le lit du mois clos reste
+occupe avec une cloche, les autres lits se liberent.
+Interrupteur : unterkunft:austritt_monat_zu (AUS, cle neuve ; AUS = rien ne change)
+Ecran : Datencenter › retirer un MA
+
+CE QUE JE FAIS DE MON COTE (couloir C8, ma branche, ~25 lignes) :
+src/modules/unterkunft/repository.js, mitarbeiterEntfernt (gel l.874) : aujourd hui
+la boucle appelle monatSperrePruefen pour CHAQUE mois et la premiere erreur
+remonte, donc TOUT le retrait echoue. Je la passe en essai par sejour : un sejour
+dont le mois est clos part dans `gesperrt` et son lit reste occupe, les autres se
+liberent comme avant ; une 2e cloche `uk-austritt-monat-zu:<maId>` part a cote de
+celle de la l.890 ; le retour gagne `gesperrt` (nombre).
+=> mitarbeiterEntfernt NE LEVE PLUS pour un mois clos. Elle rend
+   { belegungen, haeuser, gesperrt }.
+
+CE QU IL FAUT DANS VERWALTUNG (2 remplacements, aucune insertion) :
+Sans eux la cascade marche toujours (le catch existant avale l erreur), mais le
+nombre de lits GARDES est perdu : l ecran ne peut pas le dire.
+
+fichier : src/modules/verwaltung/repository.js
+ligne   : 1220
+ancienne:
+        betten = (r && r.belegungen) || 0;
+nouvelle:
+        betten = (r && r.belegungen) || 0; bettenGesperrt = (r && r.gesperrt) || 0;   // UK-11 : lits gardes (mois clos)
+
+fichier : src/modules/verwaltung/repository.js
+ligne   : 1215
+ancienne:
+    let betten = 0;
+nouvelle:
+    let betten = 0, bettenGesperrt = 0;   // UK-11 : lits gardes (mois clos)
+
+SI C9 VEUT AUSSI LE REMONTER AU RAPPORT (facultatif, meme format, 2 lignes) :
+  l.1268  `        fahrzeuge, fahrgemeinschaften, betten, material, glocken } });`
+     ->   `        fahrzeuge, fahrgemeinschaften, betten, bettenGesperrt, material, glocken } });`
+  l.1270  `      fahrgemeinschaften, betten, material, glocken };`
+     ->   `      fahrgemeinschaften, betten, bettenGesperrt, material, glocken };`
+  (l.1093, l initialisation du rapport, prendrait alors `bettenGesperrt: 0,`
+   apres `betten: 0,` — a C9 de juger : c est son fichier.)
+
+ORDRE : ma part d abord (sinon `r.gesperrt` est toujours undefined, donc 0 :
+les lignes ci-dessus sont sans effet, jamais fausses). Aucune des deux parts ne
+casse l autre si elle arrive seule.
