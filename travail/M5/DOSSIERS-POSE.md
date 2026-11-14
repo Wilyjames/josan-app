@@ -9,20 +9,19 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
-## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 00:01Z
-Base : 718cd806cf. Têtes vues par ls-remote à 00:00Z.
-| hotfix | branche @tête | état | verdict M5 |
-|---|---|---|---|
-| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | ENTRE (M4 23:55Z), clé rechnung.register_v5 ÉTEINTE ; allumage interdit avant le correctif 390 | COMPLET pour la pose |
-| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c | BON reçu par M4 ; rendu nav37b 23:59Z : 390 clair + sombre, défauts vus : 0 | COMPLET |
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | lecteurs 0 neuf ; propre | MANQUE : re-rendu nav « défauts vus : 0 » |
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | MANQUE : passe 4239 + nav verts |
-| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas prêt | n°6 |
-n°6 : lohn-pause écran (b) @851268db2a (4 bis + visuel nav37), correctif 390 de rech, ArbZG.
-## TRAIN 38 (pose par UN commit de M4) — 23:50Z
-a/train38-1113 toujours @4d2b6100ca. Visuel : CLOS, rien ne bloque la pose. M1.ba-24 a répondu à 23:42Z : BLOQUÉE par les permissions de sa session (l'acte 298 → 300 et le push des ancres T07 lui sont refusés) ; elle propose de passer le regel. Ordre de M4 (23:41Z, point 1) appliqué par M5 à 23:50Z : REGEL DU 38 → M2.chef-serveur-2 (recette de ba-24 : inbox/M4 …umwq). PRIS à 23:57Z, branche m2/chef-serveur-2-regel38-1113.
-MANQUE : tête de regel, suite (parts), BON. RÉSERVE : si la session de chef-serveur-2 refuse aussi l'acte 298 → 300, personne ne contourne : c'est le propriétaire qui ouvre la permission.
-INTERDITS D'ALLUMAGE après la pose (M4 23:41Z) : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
+## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
+## DÉPLOIEMENT n°6 (01:00Z ; dossier complet 00:50Z) — contrôle M5 de 00:16Z
+Base : 4220f6b695. Re-merge demandé à lnp3 et lohn-pause (App.jsx).
+| hotfix | branche @tête (00:16Z) | manque |
+|---|---|---|
+| rech correctif 390 | @045f25cc3c (annoncée ; la branche distante est encore @2217856c8b) | pousser ; rendu EIN 390 « défauts vus : 0 » ; BON |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | re-rendu nav « défauts vus : 0 » |
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | merge 4220 ; passe 4239 + nav |
+| lohn-pause écran (b) | m4/hotfix-lohn-pause-1113 @851268db2a | merge 4220 ; 4 bis ; visuel nav37 |
+| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas prêt |
+## TRAIN 38 (pose par UN commit de M4) — 00:16Z
+Regel chez M2.chef-serveur-2 : m2/chef-serveur-2-regel38-1113 @786aec1b61 (sur 4d2b, 2 commits d'auteur neutre, 0 signature, 22520/21440/1901) : (1/3) ancres T07, (2/3) acte déclaré 298 → 300 : FAIT, sa session ne l'a pas refusé. Reste (3/3) WORTLAUT-ABDECKUNG + torWache, puis push sur a/train38-1113 (mot de M4 donné 00:10Z), suite, BON (~02:30Z).
+INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |
