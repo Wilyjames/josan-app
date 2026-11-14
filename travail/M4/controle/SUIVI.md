@@ -894,3 +894,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - A.mig m4/t42-sql-p94-1114 @e8a19d20de sur 89d92b94da : 433490 inscrit dans NUMEROS l.239 avant le commit ; 5 fichiers +357/-0 ; 0 DELETE/DROP/TRUNCATE ; fonctions neuves revoke public/anon/authenticated ; aucun semis role_permissions ; interrupteur serveur read_from["ln:sakra_aendern"] (ETAT +1, clé lue par une migration : conforme t12). CONFORME → entre au SQL 42 (M4 OUI) à la recomposition par ASM-41-42.
 - PERF m4/t42-h10-1114 @9489bf2f14 sur 3288c4f57e : 1 banc neuf, 177 l., E64 = 0. Contrat 433760 = table archiv.kv_familien_befunde + kv_familien_befund_markieren(p_anwenden default false), à blanc par défaut. Écart avec la formule M4 « lignes dans aufbewahrung_register » : prouvé nécessaire (aufbewahrung_inventar() marquerait vorhanden=false). C-3 retiré. 433760 réservé dans NUMEROS l.212. FEU CTRL à A.mig.
 - ASM-40 bisection : ma-schreiben ④ et t17-preuve → 6dec298e86 (SQL v2 du 40, A.mig) ; ma-schreiben = 3e corps légitime de 433300 (P07) → A.mig ajoute le corps connu par ACTE au 40. t17 : isolation de la migration (worktree jetable) → feu ASM-40. lot4-dispo = FLAKY (chrono, 2 rouges / 1 vert sur 40, vert en prod) : non bloquant, noté.
+
+## 17:12Z — suivis
+- ASM-40 : 3 bancs P18 du n°3 VERTS sur 40 @ea65521fc4 (5/5, 2/2, 3/3) → trou ② de l'inventaire P18 fermé. Ferme n°4 LANCÉE (arbre figé 18dd8c5534, 498 fichiers, E66 v3, env -u VITE_SUPABASE_* ×6, seul vitest). L'isolation t17 attend la fin de la ferme (un seul vitest).
+- lot4-dispo (FLAKY) : gardé à la liste. Il doit être vert à la ferme n°4, sinon c'est un trou à inscrire (M4 17:12Z).
+- H10 : table à part acceptée par M4 17:12Z. 433760 = familles app_state seules (les index sont sortis, ils restent dans la fiche PERF).
+- PERF : écart d'ordre (commit+push du banc avant RENDU, 1 banc neuf, sans effet). Noté, pas de faute de fond.
+- SIGNAL PERF → M4 : cron « sicherung-taeglich » actif (01:17 chaque jour) sans AUCUN passage dans job_run_details (~3 jours gardés, 3 passages attendus). 3 tâches inconnues (sortie tronquée). Lecture seule à décider par M4 ; aucune fenêtre ne lit la prod sans ordre.
