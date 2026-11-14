@@ -56,7 +56,7 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
         const ae = a.aenderung;
         return (
           <div key={a.id} className="kf-item" data-anker={"abw-urlaub-aenderung." + a.id}>
-            <b>{a.name}</b> · {tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}
+            <b>{a.name}</b><div className="fns">{tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}</div>{/* T40 : plus de « · » orphelin en tête de ligne */}
             <div className="fns">{ae.art === "storno" ? tt("Ganz stornieren") : `${tt("Verkürzen auf")} ${berlinDatum(ae.von)}→${berlinDatum(ae.bis)}`} · {tt("Grund")}: {ae.grund}</div>
             {!nurLesen && <div className="kf-item-z no-print">
               <button type="button" className="btn sm" disabled={laeuft} data-anker={"abw-urlaub-aenderung-annehmen." + a.id} onClick={() => tun(a, true)}>✓ {tt("Annehmen")}</button>{" "}

@@ -1415,6 +1415,15 @@
    "staging": null,
    "fiche": "docs/schalter/ln-rechnung-rueckweg.md",
    "migration": null
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:ohne_zuweisungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
   }
  ]
 }
