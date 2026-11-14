@@ -450,3 +450,31 @@ VerwaltungBereich.jsx 3114, notifications/ereignisse.js 2082 (compte par split("
 DONC : tout ce qui est neuf va dans un fichier NEUF, et dans logic.js comme dans VerwaltungBereich.jsx
 je REMPLACE des lignes, je n'en insère JAMAIS. Même règle que pour App.jsx et styles.js, imposée ici
 par un banc. ⑧⑧ ajoute des invariants d'écran à ne pas casser (AVIS_WEG_TEXT, « warn » jamais « err »).
+
+## 20:46Z · VW-06 LIVRÉ — m5/t41-vw06-1114 @bcf7430a3a (RENDU …dp2r)
+Branche neuve partie EXACTEMENT du gel fe28c08b14. Aucun rebase.
+① ordre des mots : sous EIN, le succès du retour de corbeille est dit AVANT l'avertissement
+  « avis non envoyé » — comme schulungLoeschen le fait déjà (VerwaltungBereich l.1557, 23.10 lot C ①).
+② date : sous EIN, exigée dès qu'un champ AUTRE QUE `bezahlt` change sur un enregistrement sans
+  date. « Als bezahlt markieren » reste permis — le cas que la relâche du 23.10 (lot C ⑤) protégeait.
+LE POINT DE FORME : RueckwegKnopf N'EST PAS TOUCHÉ. J'avais d'abord modifié ce bouton ; en relisant
+le code j'ai trouvé la décision du 23.10 écrite dans l'écran (« il est cité 18 fois par ligne et son
+contrat reste le sien ») et DEUX bancs posés qui verrouillent ses 77 lignes
+(sim5-schulung-trois-portes:176, t6p-papierkorb-rueckholung:168) ; docs le cite 40 fois par ligne.
+Ma première forme l'aurait porté à 79 lignes. J'ai tout annulé sur ce fichier et décoré le `toast`
+qu'on lui passe : rueckwegToast(toast) laisse passer chaque mot et dit juste après celui qu'on lui a
+confié par spaeter(). Un seul mandataire par toast (WeakMap), pour l'obtenir aux deux endroits sans
+variable nouvelle. LEÇON : la contrainte était dans le commentaire du code, pas dans le registre.
+AUTRE VERROU, trouvé avant d'écrire : le ⑫ « 1:1 » de sim5-schulung-avis-ort-und-datum fixe le nombre
+EXACT de lignes de repository.js 3947, logic.js 1473, VerwaltungBereich.jsx 3114, ereignisse.js 2082.
+Donc fichier NEUF pour le neuf, et REMPLACEMENTS seulement ailleurs, imports compris (posés en bout
+de ligne d'import existante). Mon banc re-mesure ces quatre nombres.
+PIÈGE RENCONTRÉ : mon premier import dans logic.js avait atterri DERRIÈRE un commentaire de fin de
+ligne, donc inerte — eslint l'a dit. Toujours vérifier que la ligne d'import choisie ne finit pas en //.
+Fichiers : NEUFS schulungDatumUndAvis.js, le banc (22 cas), docs/schalter/verwaltung-schulung-datum-und-avisfolge.md ;
+REMPLACÉS logic.js (import + ligne 696) et VerwaltungBereich.jsx (import + toast={rueckwegToast(toast)} + ligne du retour).
+PAS TOUCHÉ : RueckwegKnopf.jsx, repository.js, ereignisse.js. Aucun jeton, aucune migration.
+Interrupteur AUS : verwaltung:schulung_datum_und_avisfolge.
+Bancs : 22/22 ; tout src/modules/verwaltung 121 fichiers 1400 verts, aucun rouge. eslint propre.
+Écrans à contrôler par nav37/nav37b : Verwaltung › Schulungen › corbeille « ↩ Wiederherstellen »
+(l'ordre des deux toasts) et Verwaltung › Schulungen (modifier le thème d'une ancienne sans date).
