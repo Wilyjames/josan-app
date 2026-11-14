@@ -1,0 +1,25 @@
+EPINGLE sim5-t6u ⑨ — nombre de lignes de unterkunft/repository.js
+Redige par M1.ba-18 (C8) pour M2.s-noms37 (C9), a la demande de M5 (…lmm2)
+Base : m5/t41-c8-unterkunft-1114 @15f62f9ebb · se fusionne avec UK-11
+UN SEUL REMPLACEMENT (la ligne de l attendu). Les 6 lignes de commentaire au-dessus
+sont facultatives mais suivent l usage du banc : chaque fenetre qui a grossi ce
+fichier a date son delta (2420, 2480, 2507, 2523, 2532).
+Les DEUX autres ancres du meme essai (V[1097], V[3487]) sont dans verwaltung/repository.js,
+que je ne touche pas : elles ne bougent pas.
+
+fichier : src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js
+ligne   : 258
+ancienne:
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
+nouvelle:
+    // 14.11.2026 (M1.ba-18, couloir C8, trains 40-41) : +101 lignes en deux fois, toutes dans unterkunft/repository.js.
+    //   UK-01 (T03 v2, interrupteur unterkunft:meldung_status AUS) : +67 — le cas « Unterkunft-Problem » (uebernehmen,
+    //   erledigen, les trois statuts) et ses deux re-exports depuis problemFall.js. Mesure 2599.
+    //   UK-11 (decision du proprietaire, interrupteur unterkunft:austritt_monat_zu AUS) : +34 — dans `mitarbeiterEntfernt`,
+    //   le mois clos ne refuse plus que SON sejour (`gesperrt`), plus la cloche des lits gardes et son lecteur. Mesure 2633.
+    // Les deux ancres de ce banc sont dans verwaltung/repository.js, NON touche : elles ne bougent pas.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2633);
+
+VERIFICATION : `wc -l` du fichier donne 2632 ; le banc compte 2633 (il lit une ligne de plus,
+comme pour toutes ses mesures precedentes). Le chiffre a ecrire est 2633.
+UK-06, pose depuis, ne touche pas ce fichier : la mesure ne bouge plus.
