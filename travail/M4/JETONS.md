@@ -3,11 +3,11 @@ Règle : une fenêtre à la fois par fichier ; on remplace des lignes, on n'en i
 
 ## Train 40 (dès le gel 39)
 - App.jsx + roles.js : 1 GF-04 (M5 C1a, menu GF, priorité du propriétaire, source m3/gf-profil-38-l6-1113-wip @97460a1211)
-- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P1 P12 / P1 P15 / P1 P16 parts App.jsx (M3, ordre donné par M3)
-- backup.js : 1 UK-01 (M5 C8) → 2 P1 P16 part backup.js (M3)
+- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P3 P18 (M3 plan-b) → 6 P3 P22 (M3 plan-b) → 7 P3 P33 (M3 ma-b, 8 lignes) → 8 P1 P15 part App.jsx (M3 rech) — P1 P12 et P1 P16 : déjà en prod/gel selon M3, pas de tour
+- backup.js : 1 UK-01 (M5 C8) → 2 P3 P18 part backup.js (M3 plan-b, state:wa_ohne dans BACKUP_KEYS)
 
 ## Train 41 (après les couloirs)
-- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6+F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » (P45, P54, P67, P68, P73, P53, P88 — ordre donné par M3) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
+- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6+F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » : P68 (rech, après P20) → P45 (plan-a) → P54 (plan-a) → P67 (ma-a) → P53 (gf38) ; P73 et P88 déjà en prod (pas de tour) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
 - backup.js : 1 F9 (M4) → 2 E5 part backup.js (M4 SOCLE)
 - roles.js : rien au 41 hors GF-04
 - styles.js : P88 (M3 css37b) et tout item CSS demandé, un à la fois
@@ -20,3 +20,13 @@ Règle : une fenêtre à la fois par fichier ; on remplace des lignes, on n'en i
 - src/lib/befehle.metier.js : R5-26 (M3 C-QM) d'abord, puis PN-07 (M5 C3b) se repose dessus.
 - src/modules/einsatzsteuerung/components/MaPlan.jsx : P18 (M3 plan-b, 40) puis les 5 lignes de J1 (M3 plan-b, 41 ; jamais la l.77).
 - src/lib/geld.js : KS-12 (M5 C5) seul pendant le 41.
+
+## Fichiers partagés à écrivain unique (hors jeton)
+- src/modules/verlauf/aktionen.js (libellés du Verlauf) : écrivain unique = M4 VERLAUF. Chaque porteur (M3, M5, M4) écrit sa ligne demandée dans travail/M4/AKTIONEN-DEMANDES.md (item · clé · libellé allemand) ; VERLAUF les pose en un commit par train, sur la tête du train, et répond « posé @commit ».
+- src/data/repositories/auditMappe.js : B11 (M4 DATENCENTER, 1 ligne) d'abord, puis P82 (M3 ln-b, 42 lignes).
+- src/modules/datencenter/components/DatencenterNachweisPaket.jsx : P80 (M3 ln-b) écrit ses 2 lignes lui-même (DATENCENTER n'y touche pas).
+- src/supabase.js : écrivain unique M4 SOCLE-RESEAU ; les autres envoient leurs lignes.
+- Fuhrpark (src/lib/fuhrpark*, src/modules/fuhrpark/repository.js) et src/modules/fahrgemeinschaft/repository.js : M5 C6a/C6b ; les autres envoient leurs lignes.
+- Verwaltung (verwaltung/repository.js, plansperreFunktion.js, PlansperreJeFunktion.jsx) : M5 C9 ; les autres envoient leurs lignes.
+## Tenue de la file
+Depuis 14.11 10:0xZ, CTRL tient cette file par délégation de M4 : il donne le tour dans l'ordre ci-dessus, une fenêtre à la fois par fichier, note qui a le jeton et le reprend au RENDU. M4 tranche seulement les cas hors ordre.
