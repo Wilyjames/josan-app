@@ -10,8 +10,13 @@
 //  là), et la COPIE KV `plan:week:<tag>` restait lisible. Une semaine
 //  archivée reparaissait donc dans le Wochenplan au prochain `persistAll`.
 //
-//  CE BANC. Les quatre portes du client, sous l'interrupteur
-//  `plan.woche_archivieren` (read_from, AUS par défaut) :
+//  CE BANC. Les quatre portes du client, sous l'interrupteur CANONIQUE
+//  `planung:woche_archivieren` = "an" (read_from, AUS par défaut) — celui de la
+//  fiche docs/schalter/planung-woche-archivieren.md, d'ETAT-CIBLE et de la
+//  migration posée 20261112402100, lu par `wocheArchivSchalterAn`
+//  (lib/planWocheArchiv.js) ; le 14.11, cette part déclarait encore SA propre
+//  clef `plan.woche_archivieren` allumée par "ein" (doublon relevé par
+//  M3.plan-a, 12:27Z) — un essai de ce banc tient maintenant l'unicité :
 //    · listWeeks    — l'archivée ne revient pas dans la liste ;
 //    · writeIndex   — l'archivée n'est pas remise dans `plan:index` ;
 //    · readWeek     — la copie KV d'une archivée rend `null` ;
@@ -29,7 +34,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { packWeek, emptyBlock } from "../../lib/woche.js";
 
-const H = vi.hoisted(() => ({ karte: {}, team: true, speicher: new Map(), reihen: [], anfragen: 0 }));
+const H = vi.hoisted(() => ({ team: true, speicher: new Map(), reihen: [], anfragen: 0 }));
 
 // Le client de banc : seule la requête d'archive (`select("tag,deleted_at")`)
 // rend des lignes et est COMPTÉE ; toute autre lecture de `plan_wochen`
@@ -56,7 +61,7 @@ vi.mock("../../supabase.js", () => {
 });
 vi.mock("../../data/sitzungsPoll.js", async (orig) => ({ ...(await orig()), sitzungDa: async () => true }));
 vi.mock("../../data/backendFlag.js", async (orig) => ({
-  ...(await orig()), readFromKarte: () => H.karte, appConfigZeilen: async () => [{ key: "read_from", value: { planung: "kv" } }],
+  ...(await orig()), appConfigZeilen: async () => [{ key: "read_from", value: { planung: "kv" } }],   // le BACKEND du plan (planung.js:127) ; l'interrupteur d'archivage, lui, se pose par _readFromFuerBank : il est lu par `schalterAn` (lib/planWocheArchiv.js)
 }));
 vi.mock("../../lib/torwache.js", async (orig) => ({ ...(await orig()), mitWache: (o) => o, torWache: () => ({}) }));
 vi.mock("../../lib/storage.js", async (orig) => ({
@@ -71,6 +76,8 @@ vi.mock("../../lib/storage.js", async (orig) => ({
 
 const { planungRepository, wochenLesen, _wocheArchivFuerBank, wocheArchivAn, WOCHE_ARCHIV_SCHALTER } =
   await import("../../data/repositories/planung.js");
+const flag = await import("../../data/backendFlag.js");
+const kanon = await import("../../lib/planWocheArchiv.js");
 
 const ALT = "05.01-11.01.99";   // la semaine archivée
 const NEU = "12.01-18.01.99";   // la semaine vivante
@@ -79,7 +86,9 @@ const woche = (tag) => ({ tag, monday: null, blocks: [emptyBlock()] });
 // Les bancs comptent les requêtes `plan_wochen` : on laisse d'abord retomber
 // le travail encore en vol du banc précédent, PUIS on remet le compteur à zéro.
 async function welt({ ein }) {
-  H.karte = ein ? { [WOCHE_ARCHIV_SCHALTER]: "ein" } : {};
+  // La clef CANONIQUE, allumée par "an" : `planung:woche_archivieren`, celle de
+  // la fiche, d'ETAT-CIBLE et de la migration posée — lue par `schalterAn`.
+  flag._readFromFuerBank(ein ? { [WOCHE_ARCHIV_SCHALTER]: "an" } : null);
   H.team = true;
   H.anfragen = 0;
   H.reihen = [{ tag: ALT, deleted_at: "2026-11-12T10:00:00Z" }];
@@ -98,6 +107,24 @@ describe("F6 · une semaine archivée ne revient ni par plan:index ni par la cop
 
   it("EIN : l'interrupteur est lu sur read_from", () => {
     expect(wocheArchivAn()).toBe(true);
+  });
+
+  // 14.11.2026 — LE DOUBLON DE CLEF, FERMÉ (relevé par M3.plan-a à 12:27Z). Cette
+  // part de F6 déclarait SA propre clef `plan.woche_archivieren`, allumée par
+  // "ein" : qui allumait l'archivage avec la clef DOCUMENTÉE n'allumait pas cette
+  // part, et l'archivage était à moitié allumé sans que rien ne le dise.
+  it("UNE SEULE CLEF, celle qui est documentée : la canonique allume, l'ancienne n'allume plus", () => {
+    expect(WOCHE_ARCHIV_SCHALTER, "la clef de la fiche, d'ETAT-CIBLE et de la migration").toBe("planung:woche_archivieren");
+    expect(WOCHE_ARCHIV_SCHALTER, "une seule déclaration : planung.js ré-exporte celle de lib/planWocheArchiv.js").toBe(kanon.WOCHE_ARCHIV_SCHALTER);
+
+    flag._readFromFuerBank({ "planung:woche_archivieren": "an" });
+    expect(wocheArchivAn(), "la clef canonique allume").toBe(true);
+
+    flag._readFromFuerBank({ "plan.woche_archivieren": "ein" });
+    expect(wocheArchivAn(), "l'ancienne clef du candidat 40 n'allume plus rien").toBe(false);
+
+    flag._readFromFuerBank({ "planung:woche_archivieren": "ein" });
+    expect(wocheArchivAn(), "la bonne clef avec l'ancienne valeur : AUS").toBe(false);
   });
 
   it("EIN : listWeeks ne rend plus la semaine archivée", async () => {
@@ -134,7 +161,7 @@ describe("F6 · une semaine archivée ne revient ni par plan:index ni par la cop
 
   it("AUS (autre valeur) : rien ne change", async () => {
     await welt({ ein: false });
-    H.karte = { [WOCHE_ARCHIV_SCHALTER]: "aus" };
+    flag._readFromFuerBank({ [WOCHE_ARCHIV_SCHALTER]: "aus" });
     expect(wocheArchivAn()).toBe(false);
     expect(await planungRepository.listWeeks()).toEqual([ALT, NEU]);
     expect(H.anfragen).toBe(0);
