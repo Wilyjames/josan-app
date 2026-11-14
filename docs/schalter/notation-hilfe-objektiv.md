@@ -8,7 +8,10 @@ Bänke: `src/__tests__/qcm/k4-qcm-nb1.test.js` (EIN), `src/__tests__/m5-t41-p85/
 - AUS (Standard, kein Eintrag): wie bisher in Prod: „Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.“
 - EIN: „Objektive Note = Bestätigungs-Quote, laufend aus den Antworten gerechnet. LN-Termintreue, Tankbelege und
   Dokumente zählen nur, wenn sie hier per Knopf gebucht werden.“ Die Knöpfe bleiben. Nur Anzeige.
-  (Der Satz der Quelle zur Pünktlichkeit ist nicht übernommen: sie zählt seit Entscheid 20 nicht mehr zur Note.)
+  Der Satz der Quelle zur Pünktlichkeit ist NICHT übernommen. Grund: Entscheid n°20 des Inhabers (05.09.2026, S65):
+  der Check-in SCHLÄGT VOR, ein Mensch nimmt an, und eine angenommene Verspätung zählt zur GESAMTnote, nie zur objektiven
+  (`AUTO_QUELLEN` ohne `puenktlichkeit`, `objektiveNote`). Belege: `src/modules/notation/__tests__/regeln.test.js` l.94,
+  mod-notation 11 @402eab2dc4 ; Bank `src/__tests__/qcm/k4-qcm-nb1.test.js` K27.3b ③ prüft diese Regel am Rechenweg.
 
 ## Einschalten
 ```sql

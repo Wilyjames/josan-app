@@ -7,6 +7,7 @@
 //  KEIN Reiter fällt weg, keiner wird umbenannt (n°60) : jeder `seg`/`tab`
 //  gehört genau einem Bereich (Banc : material-bereiche.test.js).
 // ============================================================
+import { lagerInventar } from "./logic.js";   // BA-05 · C4 : le badge compte comme le tableau
 
 export const MAT_BEREICHE = Object.freeze([
   { id: "planung", icon: "plan", titel: "Planung & Ausgabe", unter: "Material je Baustelle und Tag planen, ausgeben und zurücknehmen.", segs: ["woche", "ar"] },
@@ -37,6 +38,13 @@ export const MATQR_REITER_LABEL = Object.freeze({
 /** Rückgaben, die auf Prüfung warten. */
 export const rueckgabenInPruefung = (rueckgaben) => (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.status === "pruefung").length;
 
-/** Artikel unter ihrem Mindestbestand (nur wo ein Mindestbestand gesetzt ist). */
-export const artikelUnterMindest = (inventar) => (Array.isArray(inventar) ? inventar : [])
-  .filter((a) => a && Number(a.mindest) > 0 && Number(a.bestand) < Number(a.mindest)).length;
+/** Artikel unter ihrem Mindestbestand (nur wo ein Mindestbestand gesetzt ist).
+ *  BA-05 · C4 : mit `bewegungen` zählt das Abzeichen das VERFÜGBARE, genau wie die
+ *  Tabelle (`lagerInventar(…, { bewegungen }).unterMindest`). Bestand 12, Mindest 6 und
+ *  8 draußen : die Tabelle sagt 1, das Abzeichen sagte 0. Ohne `bewegungen` bleibt der
+ *  alte, rohe Bestand — kein Aufrufer verliert seinen Wert. */
+export const artikelUnterMindest = (inventar, bewegungen = null) => {
+  const liste = (Array.isArray(inventar) ? inventar : []).filter((a) => a && Number(a.mindest) > 0);
+  if (!Array.isArray(bewegungen)) return liste.filter((a) => Number(a.bestand) < Number(a.mindest)).length;
+  return lagerInventar(liste, [], { bewegungen }).filter((z) => z.unterMindest).length;
+};

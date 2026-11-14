@@ -88,10 +88,11 @@ export function materialWochenRueckblick({ bewegungen = [], miete = [], inventar
     const p = paar.get(k);
     if (art === "aus") { z.ausgegeben += m; p.aus += m; }
     else if (art === "rueck") { z.zurueck += m; p.rueck += m; }
-    else { z.verlust += m; }
+    else { z.verlust += m; p.verlust = (p.verlust || 0) + m; }
   }
   for (const p of paar.values()) {
-    const offen = rund(p.aus - p.rueck);
+    // BA-05 · D4 : le Verlust solde la paire (il est rajouté UNE fois, plus bas, par `z.verlust`) — sinon 10 sortis, 2 perdus, 8 rendus manquaient 4
+    const offen = rund(p.aus - p.rueck - (p.verlust || 0));
     if (offen > 0) { p.z.fehlend += offen; p.z.offenArtikel.push({ titel: p.titel, menge: offen }); }
   }
   for (const z of jeBaustelle.values()) z.fehlend = rund(z.fehlend + z.verlust);
