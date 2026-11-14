@@ -1,0 +1,22 @@
+# GF-06 (41) · part SMART, pour C4 (M1.allumage) via M5 — PAS posé par C2a (hors couloir). Source fix/luecken-statistik e897795485.
+# base cad00277cf · REMPLACER, jamais insérer (src/lib : 2 lignes ; smart : 1 ligne). Les 12 lignes de wochenOhneBild sont repliées au bout de la l.135.
+# Ce que c'est : la Wochenbilanz nomme les semaines SANS photo (« Keine Momentaufnahme: KW 07, KW 08 ») au lieu de les absorber en silence.
+# À AJOUTER PAR C4 : un interrupteur AUS (la source n'en a pas) ; proposé : smart.bilanz_luecken, lu dans BilanzWoche.jsx seulement (luecken reste calculé, invisible sous AUS).
+
+src/lib/smart/bilanzWoche.js | 135
+--- ANCIENNE (exacte)
+}
++++ NOUVELLE
+} function wochenOhneBild(von, bis) { const out = []; if (!txt(von) || !txt(bis)) return out; for (let m = berlinTagPlus(von, 7); m && m < bis && out.length < 53; m = berlinTagPlus(m, 7)) { const x = wocheVon(`${m}T12:00:00.000Z`); if (x) out.push({ woche: x.woche, kw: x.kw }); } return out; }   /* K4 · Audit 27-9 — les semaines strictement entre deux lundis (jours ISO de Berlin), [{ woche, kw }] ; borné à un an. */
+
+src/lib/smart/bilanzWoche.js | 159
+--- ANCIENNE (exacte)
+      nachher: danach ? danach.file : "jetzt",
++++ NOUVELLE
+      nachher: danach ? danach.file : "jetzt", luecken: wochenOhneBild(w.montag, danach ? danach.montag : montagVon(jetzt)),   // K4 · Audit 27-9 : les semaines SANS photo entre celle-ci et la suivante sont nommées
+
+src/modules/smart/components/BilanzWoche.jsx | 55
+--- ANCIENNE (exacte)
+      <BilanzSchirm bilanz={bilanz} />
++++ NOUVELLE
+      {z && Array.isArray(z.luecken) && z.luecken.length > 0 && <p className="bz-leer" data-anker="bilanz.luecke">{`${tt("Keine Momentaufnahme")}: ${z.luecken.map((l) => `${tt("KW")} ${String(l.kw).padStart(2, "0")}`).join(", ")}`}</p>}<BilanzSchirm bilanz={bilanz} />   {/* K4 · Audit 27-9 : la semaine sans photo est nommée — le Zeitraum ci-dessous la couvre en silence sinon */}
