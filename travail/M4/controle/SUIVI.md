@@ -110,7 +110,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 J5 | 40 | M4 | M4.nav37b | AU TRAIN (39, en avance) | m3/tutorial-13-39-1113 @58fdd91534 ; candidat e4e81dda84 | 2026-11-14T09:39Z | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont |
 | P2 L6 | 40 (déployer l'Edge) | M4 | M4.plan-update | PRÉVU | — | — | Push serveur : le lien profond encode l'id (+ & #) |
 | P3 P18 | 40 | M3 | M3.rech | PRÉVU | — | — | D5 ma-erreichbarkeit + hotfix Schicht mi-5 : « Plan senden » exact par |
-| P3 P19 | 40 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Mei |
+| P3 P19 | 40 | M4 (SQL A.mig) + M5 (client C6b) | M4.A.mig / M5 C6b | PRÉVU | — | — | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Mei |
 | P3 P20 | 40 | M3 | M3.rech | PRÉVU | — | — | T05 Heures du MA : « Tag nachmelden », « Reklamieren », « Zeiten bestr |
 | P3 P21 | 40 | M3 | M3.app37 | PRÉVU | — | — | A2-plan-14 « Kästen neu zuordnen » : après un « Kasten duplizieren » f |
 | P3 P22 | 40 | M3 | M3.app37 | PRÉVU | — | — | T51 W1 : pastille Projekt·Los sur le Kasten et facette « Projekt » du  |
@@ -162,9 +162,9 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P1 P44 | 41 | M3 | M3.lu | PRÉVU | — | — | Absence sur un jour futur confirmé : la mission passe « abgelehnt » (a |
 | P1 P45 | 41 | M3 | ? | PRÉVU | — | — | Le MA voit ses jours de bureau confirmés (date seule) |
 | P1 P46 | 41 | M3 | M3.lu | PRÉVU | — | — | T06 reste : MaUrlaubAenderung (motif du bouton désactivé) ; vérifier d |
-| P2 A5 | 41 | M4 | M4.A.mig | PRÉVU | — | — | K1-MA-Schutz : une session est MA selon le type de compte ; le serveur |
+| P2 A5 | 40 (avancé du 41, lot E7 A.mig) | M4 | M4.A.mig | PRÉVU | — | — | K1-MA-Schutz : une session est MA selon le type de compte ; le serveur |
 | P2 A6 | 41 | M4 | M4.a2-droits | PRÉVU | — | — | Colonne « Mitarbeiter » verrouillée dans l'écran des droits (sauf droi |
-| P2 A7 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Note : corriger/retirer un Notenpunkt exige `sonder.note_korrigieren`  |
+| P2 A7 | 40 (avancé du 41, lot E7 A.mig) | M4 | M4.A.mig | PRÉVU | — | — | Note : corriger/retirer un Notenpunkt exige `sonder.note_korrigieren`  |
 | P2 A8 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Führerschein GF : « Standard wiederherstellen » ne reprend plus le dro |
 | P2 A14 | 41 | M4 | M4.A.mig | PRÉVU | — | — | rechte_setzen : le nom de rôle (303000) et le mot « chefin » corrigé d |
 | P2 A15 | 41 | M4 | M4.a2-droits | EN PROD (retiré du 41) | RENDU 20261114T091207Z-M2_a2-droits-M4-lha9 | 2026-11-14T09:16Z | rechte_rt seulement avec une session (aucun abonnement Realtime anonym |
@@ -172,7 +172,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 B3 | 41 | M4 | M4.ausgabe-art | PRÉVU | — | — | Datencenter ne charge que les sources des catégories visibles (Lohn, A |
 | P2 B11 | 41 | M4 | M4.ausgabe-art | PRÉVU | — | — | E-mail gardé : une version d'Audit-Mappe nomme la personne, jamais son |
 | P2 B12 | 41 | M4 | M4.sakra-team | PRÉVU | — | — | Purge des noms en clair des champs « wer » (FAKTEN, Drehbuch) et des s |
-| P2 B15 | 41 (432970) / 42 (433320) | M4 | M4.A.mig | PRÉVU | — | — | Notation : vue Dispo sans texte de Stellungnahme ni justification de f |
+| P2 B15 | 40 (avancé du 41, lot E7 A.mig) (432970) / 42 (433320) | M4 | M4.A.mig | PRÉVU | — | — | Notation : vue Dispo sans texte de Stellungnahme ni justification de f |
 | P2 B16 | 41 | M4 | M4.A.mig | PRÉVU | — | — | s-flotte : montants Miete/Kaution lisibles par les seuls profils argen |
 | P2 C2 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Une fiche, un compte (trigger trg_08 sur profiles + garde paie au comp |
 | P2 C5 | 41 | M4 | M4.s-lib37 | PRÉVU | — | — | Connexion : « mémoire du navigateur pleine » au lieu de « service bloq |
