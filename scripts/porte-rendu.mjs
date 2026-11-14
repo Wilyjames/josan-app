@@ -243,11 +243,21 @@ if (lintJetzt.n == null || lintBasis.n == null) {
 // ---------------------------------------------------------------------------
 const diffText = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", "src", "scripts", "public"]);
 const zugefuegt = diffText.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).join("\n");
+// Première version (14.11, corrigée le jour même) : elle prenait TOUTE chaîne en
+// « a.b » ou « a:b » — donc node:fs, 127.0.0.1, state:msgs, registry.npmjs.org:443,
+// cron.job_run_details… et réclamait une fiche d'interrupteur pour chacun. Une clé
+// d'interrupteur ne se reconnaît pas à sa forme : elle se reconnaît à sa PLACE.
+// Ne comptent donc que les chaînes posées sur un `*_SCHALTER = "…"` ou passées à
+// schalterAn / perfSchalterAn / readFromKarte[…].
 const schluessel = new Set();
-for (const m of zugefuegt.matchAll(/["'`]([a-z0-9_]+[.:][a-z0-9_.:]+)["'`]/gi)) {
-  const k = m[1];
-  if (/^[a-z0-9_]+[.:][a-z0-9_.:]+$/i.test(k) && !/\.(js|jsx|mjs|json|sql|md|css|svg|png|html|txt)$/i.test(k) && k.length > 6) schluessel.add(k);
-}
+const ORTE = [
+  /_SCHALTER\s*=\s*["'`]([^"'`]+)["'`]/g,
+  /\bschalterAn(?:Gemerkt)?\s*\(\s*["'`]([^"'`]+)["'`]/g,
+  /\bperfSchalterAn\s*\(\s*["'`]([^"'`]+)["'`]/g,
+  /\breadFromKarte\(\)\s*\[\s*["'`]([^"'`]+)["'`]/g,
+  /read_from\[\s*["'`]([^"'`]+)["'`]/g,
+];
+for (const re of ORTE) for (const m of zugefuegt.matchAll(re)) schluessel.add(m[1]);
 const schalterWort = /_SCHALTER\b|schalterAn\(|SchalterSetzen\(|read_from\[/.test(zugefuegt);
 const ETAT = path.join(RACINE, "docs/schalter/ETAT-CIBLE.json");
 const etatText = existsSync(ETAT) ? readFileSync(ETAT, "utf8") : "";
@@ -257,7 +267,7 @@ if (!schalterWort) {
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", UNKLAR,
     "aucun mot d'interrupteur dans le diff (_SCHALTER, schalterAn, read_from[…]). Soit ce rendu n'apporte aucun comportement neuf, soit il en apporte un SANS interrupteur : la porte ne sait pas lequel — à quatre yeux.");
 } else {
-  const kandidaten = [...schluessel].filter((k) => new RegExp(`_SCHALTER\\s*=\\s*["'\`]${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|["'\`]${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'\`]`).test(zugefuegt));
+  const kandidaten = [...schluessel];
   const fehlt = kandidaten.filter((k) => !(etatText.includes(k) && fichenText.includes(k)))
     .map((k) => `${k} → ${etatText.includes(k) ? "" : "absent d'ETAT-CIBLE.json "}${fichenText.includes(k) ? "" : "absent de docs/schalter/"}`.trim());
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", fehlt.length ? REFUS : PASSE,
@@ -290,7 +300,15 @@ const woerter = WOERTER && existsSync(WOERTER)
   ? readFileSync(WOERTER, "utf8").split("\n").map((w) => w.trim()).filter((w) => w.length > 2)
   : [];
 const fundeRefus = [], fundeSecret = [];
-const zeilen = zugefuegt.split("\n");
+// La porte et son banc PORTENT les motifs qu'elle cherche (« 030100 », « T45 »,
+// un faux JWT…) : lus avec le reste, ils se dénonçaient eux-mêmes. Ces deux
+// fichiers-là sont donc écartés de ce contrôle, et la porte le DIT dans son
+// rapport, pour que personne ne croie que tout a été lu.
+const SELBST = ["scripts/porte-rendu.mjs", "src/__tests__/perf-porte-1114/porte-rendu.test.js"];
+const selbstTeile = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", ...SELBST])
+  .split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+const selbstSet = new Set(selbstTeile);
+const zeilen = zugefuegt.split("\n").filter((l) => !selbstSet.has(l));
 for (const z of zeilen) {
   const t = z.slice(1);
   for (const r of REFUS_PROP) if (r.re.test(t)) fundeRefus.push(`${r.nom} : ${t.trim().slice(0, 110)}`);
@@ -299,7 +317,7 @@ for (const z of zeilen) {
 }
 const alles = [...new Set([...fundeRefus, ...fundeSecret])];
 sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", alles.length ? REFUS : PASSE,
-  alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
+  alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${selbstTeile.length ? ` — ${selbstTeile.length} ligne(s) de la porte elle-même écartée(s) (elle porte les motifs qu'elle cherche)` : ""}${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
 
 // ---------------------------------------------------------------------------
 // ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64)

@@ -49,6 +49,7 @@ function depot(dateien) {
 beforeAll(() => { welt = []; });
 afterAll(() => { for (const w of welt) rmSync(w, { recursive: true, force: true }); });
 const neu = (d) => { const r = depot(d); welt.push(r.wo); return r; };
+const neu0 = neu;
 
 describe("la porte : ce qu'elle doit REFUSER", () => {
   it("① un fichier à JETON dans la branche", () => {
@@ -97,7 +98,8 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
 
   it("⑥ un secret, un identifiant de modèle, un refus du propriétaire", () => {
     for (const [inhalt, muster] of [
-      ['export const k = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9";\n', /jeton JWT/],
+      // le faux jeton est COMPOSÉ : aucune chaîne en forme de JWT ne vit dans le dépôt
+      [`export const k = "${"eyJ" + "hbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"}";\n`, /jeton JWT/],
       // le littéral est COMPOSÉ : un nom de modèle ne doit pas vivre dans le dépôt, même en appât de banc
       [`// écrit par ${["claude", "opus", "5-5"].join("-")}\n`, /identifiant de modèle/],
       ['export const m = "kvs:lohnsaetze";\n', /kvs:lohnsaetze/],
@@ -116,6 +118,20 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     expect(r.code).toBe(1);
     expect(r.aus).toMatch(/perf:tout_neuf/);
     expect(r.aus).toMatch(/absent d'ETAT-CIBLE\.json|absent de docs\/schalter/);
+  });
+
+  it("⑦bis une chaîne en « a:b » qui n'est PAS un interrupteur ne réclame aucune fiche", () => {
+    // Trouvé le 14.11 sur la t41 de PERF : la porte réclamait une fiche pour node:fs,
+    // 127.0.0.1, state:msgs, registry.npmjs.org:443… Une clé se reconnaît à sa PLACE.
+    const { wo, base } = neu0({ "src/lib/imLeerlauf.js": [
+      'import fs from "node:fs";', 'const h = "127.0.0.1";', 'const k = "state:msgs";',
+      'const r = "registry.npmjs.org:443";', 'export const x = () => schalterAn("perf:start_nach_laden");', "",
+    ].join("\n") });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    for (const faux of ["node:fs", "127.0.0.1", "state:msgs", "registry.npmjs.org"]) {
+      expect(r.aus, faux).not.toMatch(new RegExp(`${faux.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} → absent`));
+    }
+    expect(r.aus, "la VRAIE clé, elle, est réclamée").toMatch(/perf:start_nach_laden → absent/);
   });
 
   it("⑧ un banc qui EXISTE et qu'on modifie : la porte ne tranche pas seule", () => {
