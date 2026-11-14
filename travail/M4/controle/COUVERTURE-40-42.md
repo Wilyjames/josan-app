@@ -751,3 +751,5 @@ Lignes retenues : non prouvées « dans le candidat » par message de commit, ni
 | 42 | 75 | P3 P107 KW47 P0 | donnée prod → M4 |
 
 - Lecture en contenu confiée à A11Y-TUTO (libre, lecture seule) : PRÉSENT @fichier:ligne (candidat v2 de son train) ou ABSENT. Alerte envoyée à M4.
+
+- Mise à jour M4 17:11Z : 42 A9 = M5 s-droits37, FAIT @c7c8fe7fa4 (m5/t42-a9-1114) ; 42 P107 = CLOS (= P1 P51, geste de données dans l'app, propriétaire). Restent 10 à lire par A11Y-TUTO.
