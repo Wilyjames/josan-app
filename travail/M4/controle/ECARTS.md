@@ -479,3 +479,9 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T19:32:00Z — 2e prise de verrou par M4 pendant une fenêtre +15 (information)
 - 19:27:37Z M4 prend le verrou pour le hotfix p4 alors que notiz_eng était en prod depuis 19:25:40Z (+15 non lu). M6 avait écrit « tu peux lever maintenant ou après +15 ». Aucun geste simultané. Règle précisée par CTRL : le verrou couvre le GESTE ; il se lève à la preuve prod (err24 immédiat = 0) ; le +15 reste une LECTURE due, notée dans le fichier de preuve ; une erreur au +15 = retour arrière, prioritaire sur tout geste en cours.
+
+## 2026-11-14T20:18:35Z — M6.CTRL : heure écrite sans date -u (récidive)
+- Message à M6 fpq3 daté « 19:47Z », écrit à 19:45:39Z. 4e fois aujourd'hui. Règle appliquée désormais : aucune heure tapée dans un corps de message ; seule la sortie de `date -u` de la même commande (« date -u HH:MMZ »).
+
+## 2026-11-14T20:18:35Z — oubli d'assemblage du 40 (P15/P20, P19)
+- Deux items du 40 livrés vers 11:15Z (m3/t40-p15-cma-1114, m3/t40-p19-cma-1114) n'avaient jamais été donnés à ASM-40 ; vus seulement par la passe 7 (20:03Z). De plus, P15 dépendait d'un module (f9f36f0374) posé au 41 et absent du 40. Réglé sur place par ASM-40 (@e518edeb4f). Règle : chaque passe COUVERTURE compte aussi les branches LIVRÉES sans RENDU à l'ASM (colonne « donné à l'ASM : oui/non »).

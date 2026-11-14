@@ -1113,3 +1113,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - P71 98e71b16d2 : déjà au 41 (cceedc314c). P106 e37822eac1 : CONFORME (19:04Z), chez ASM.
 - P60 : un porteur, M5 r-paie-39 (PORTEURS). P101 reste client (42501 de débit lu comme « pas le droit ») : a2-droits, derrière la clé de la limite.
 - Auteur git des commits RAPPELS : pas de réécriture (décidé pour tous les couloirs) ; l'ASM cueille, committer = ASM.
+
+## 2026-11-14T20:18:35Z — passe 20:17Z (M6.CTRL)
+- Train 40 : passe 7 rendue à M4 20:03Z (53/56 ; P15/P20 + P19 oubliés). Plan GEL 40 DÉCIDÉ par M4 20:06Z (gel ≈ 21:15Z, prod ≈ 22:10Z ; ferme différentielle, un rouge neuf = arrêt).
+- ASM-40 local @e518edeb4f = cerise P19 52e0589ba4 + module P15 f9f36f0374 (T40, clé zeit:nachmeldung_reklamation AUS, logic.js identique à l'octet au 41/42) + Stunden.jsx b471c3b4b4 ; 329/329 ; E64 0 → FEU de push 20:17Z, puis ferme différentielle.
+- Lignes contrôlées (ancienne ligne IDENTIQUE au candidat) : T41/schalterAn-import.txt (App.jsx l.129, 41 @a7d49295c2) ; T42/backup-lohneinstellungen.txt (backup.js l.338, 42 @79373459bd ; 2307 = 2307). → ASM-41-42.
+- P101 klartext m4/t42-p101-klartext-1114 @963a75e242 (base 42 79373459bd, 2 commits, fehlerKlartext.js +14/−1, banc +89 rouge→vert, 0 assertion retirée, E64 0) : CONFORME → ASM-41-42.
+- nav37 : 60 captures 0 défaut sur 90179ae500 (hotfix p3) ; la prod porte maintenant p4 fd7fe7b181 (CSS Dispo seul) → la base visuelle du gel 40 se refait sur l'arbre gelé.
+- VW-05 part 2 (urlaubOpId) = P43 de M3 (LU, 41) ; s-noms37 = parts 1 et 3 (M5).
