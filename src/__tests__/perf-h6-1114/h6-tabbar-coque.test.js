@@ -84,7 +84,7 @@ describe("H6 · la barre de la coque a la même place que celle de l'App", () =>
 
   it("④ chaque onglet tient 48 px au moins, se partage la largeur, et son mot ne déborde pas", () => {
     expect(stil("knopf"), "48 px : la cible tactile").toMatch(/minHeight:\s*48/);
-    expect(stil("knopf"), "les sept onglets se partagent la largeur").toMatch(/flex:\s*"1 1 0"/);
+    expect(stil("knopf"), "les six onglets se partagent la largeur").toMatch(/flex:\s*"1 1 0"/);
     expect(stil("knopf"), "un onglet peut rétrécir sous son mot").toMatch(/minWidth:\s*0/);
     expect(stil("wort"), "le mot se coupe par des points de suspension").toMatch(/textOverflow:\s*"ellipsis"/);
     expect(stil("wort"), "sur une seule ligne").toMatch(/whiteSpace:\s*"nowrap"/);
