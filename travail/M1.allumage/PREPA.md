@@ -32,7 +32,14 @@ Branches à venir : `m5/t40-r2-1114`, `m5/t41-c4-1114`, `m5/t42-<item>-1114`.
 **SM-15, deux points pour M5.** 1) La référence fait +63/−24 sur styles.js, c'est-à-dire des insertions, alors que la règle dure est « on remplace, on n'insère jamais » : il faut donc réécrire ces lignes en remplacements, dans le bloc consolidé, et non reprendre la branche. 2) Son seul hunk vise la ligne 17178 de l'ancien styles.js, qui n'est plus l'adresse du bloc consolidé : l'ancien endroit est explicitement écarté par le PLAN-4. Je fournirai donc des lignes neuves au format demandé (fichier · n° · ancienne ligne exacte · nouvelle ligne), établies sur le gel définitif, jamais sur la référence.
 
 ## Train 42
-- **SM-09** — 3 clés `smart:*` de fiches sans code en prod (AUDIT-TRAIN1-37 §F, noms non listés) : les noms restent **à identifier**. Je les relèverai sur le gel définitif (fiches `docs/schalter/smart-*` sans code en face).
+- **GF-15** (ajouté par M5 à 11:12Z) — ba-07 F3 : le bouton flottant Josan couvre « Fragen » de l'Assistent.
+  - Source : banc `.rouge` sur `m1/ba-07-gf-1111` (`src/modules/assistent/__tests__/ba07-03-josan-knopf-deckt-fragen.rouge.mjs`, 41 l.) ; **le correctif n'a jamais été écrit** : c'est moi qui l'écris.
+  - Mesure du banc : `.jd-knopf` (fixed, 56 px) recouvre le bouton « Fragen » de la barre collante `.ja-gross .ja-eingabe` à 1440×900 et 820×1180 ; sous 430 px le Knopf passe dans la barre du bas, donc pas de recouvrement.
+  - Ancres sur le gel candidat @365f49b72a : `.jd-knopf` à `src/styles.js:17961` (et sa variante téléphone `:17979`) ; `.ja-gross .ja-eingabe` à `:16629` et `:19229`.
+  - Correction proposée par le banc : sous `@media (min-width:431px)`, donner à `.ja-gross .ja-eingabe` un `padding-right:calc(56px + var(--sp-4))`. **Je l'écrirai en remplacement de la ligne 19229** (ancienne ligne exacte → ligne enrichie), jamais en insertion, et je la déposerai dans `travail/M4/lignes/T42/GF-15.txt`. Je ne touche pas `styles.js`.
+- **SM-09** — 3 clés `smart:*` de fiches sans code en prod (AUDIT-TRAIN1-37 §F, noms non listés) : les noms ne sont listés nulle part. La source exacte est `travail/M4/AUDIT-TRAIN1-37.md`, ligne « 26 clés de fiches sans migration en prod … `smart:*` ×3 … le code n'est pas en prod (lots D13–D26) ».
+  - **Mon relevé sur la prod @86cba9abef, aujourd'hui : une seule clé, pas trois.** Méthode : pour chacune des 17 fiches `docs/schalter/smart-*.md` de la prod, la clé citée est-elle employée par du code hors bancs ? Seule `smart:bilanz_lesen_recht` ne l'est pas.
+  - L'écart s'explique par la pose du train 38 depuis cet audit, mais je ne tranche pas à la place de M4 : **je demande à M5 les 3 noms**, ou l'accord pour ne traiter que `smart:bilanz_lesen_recht`.
 - **SM-14** — « Für dich » affiché deux fois dans Heute sans Schicht (`smart/components/LageMitarbeiter.jsx:165` et `:215`) : jamais corrigé, pas de branche source. Dépend d'une décision technique de la maquette qui fait foi (ORDRES-LOT-16) — **à trancher avant que je code**.
 
 ## Recalés (+39+) : déjà réglés
