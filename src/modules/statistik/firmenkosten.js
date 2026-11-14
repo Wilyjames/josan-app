@@ -27,7 +27,7 @@ import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
-import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
+import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell, lohnUnbekanntExportAn } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 import { buildGeld, margeRechnungAnwenden } from "../../lib/geld.js"; import { margeRechnungAn } from "../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet } from "./logic.js"; import { mitLohnkosten } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
 
@@ -214,7 +214,7 @@ export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, an
 export function lohnDatenFehlenIn(geld, res) {
   const lohnWerte = Object.values(geld && geld.lohnBy ? geld.lohnBy : {});
   return lohnWerte.length > 0 && lohnWerte.every((v) => !(+v > 0)) && (res && res.zeilen ? res.zeilen.length : 0) > 0;
-}
+} export function lohnOhneSatz(geld, { periode = "jahr", anker = new Date() } = {}) { const net = (geld && geld.netBy) || {}, rate = (geld && geld.rateBy) || {}; const personen = new Set(); for (const e of (geld && geld.all) || []) { if (!e || !(+net[e.id] > 0) || +rate[e.id] > 0) continue; if (!inPeriode(e.date || e.datum, periode, anker)) continue; personen.add(namensSchluessel(e.name)); } return personen.size; }   /* GF-10 (G15, source d59681812b) : lohnDatenFehlenIn ne voit que le cas où TOUS les taux manquent ; ici on compte les PERSONNES (jamais leurs noms à l'écran) qui ont des heures payées dans la période et aucun taux ce jour-là. */
 
 /** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
  *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
@@ -290,7 +290,7 @@ export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, 
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
   const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
-  return { geld, res: margeRechnungAnwenden(res, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => sortiereRentabilitaet(z, sortBy) }), lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };   // M2 hotfix marge : interrupteur `wirtschaft:marge_rechnung` (AUS : le même `res`)
+  return { geld, res: margeRechnungAnwenden(res, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => sortiereRentabilitaet(z, sortBy) }), lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat, ...(lohnUnbekanntExportAn() ? { ohneSatz: lohnDatenFehlen ? 0 : lohnOhneSatz(geld, { periode, anker }) } : {}) };   // M2 hotfix marge : interrupteur `wirtschaft:marge_rechnung` (AUS : le même `res`)
 }
 
 /** R3.3 — POUR LES ÉCRANS QUI N'AFFICHENT QUE LE GEWINN (Cockpit « Gewinn /
