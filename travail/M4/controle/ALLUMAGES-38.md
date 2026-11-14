@@ -12,9 +12,9 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | **BLOQUÉ — correctif M5 au 40** : côté MA, « Änderung beantragen » atteignable par aucun écran actuel (TeamMaB1) ; « · » orphelin UrlaubAenderungen.jsx:59 (RENDU-p1 nav37) |
 | 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | captures OK (16, 0 défaut, AUS=EIN) ; STAGING an 2026-11-14T10:18Z (nachfuellen 20 sem., err24 0) ; **ALLUMÉ EN PROD 10:20:59Z** (nachfuellen 19 sem., 861 cellules ; err24 prod 0 erreur ; rollback : value - 'ma_wochen_index') — conditions confirmées CTRL 2026-11-14T10:20Z** |
 | 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | aucun écran (2 fonctions jamais appelées par le client) ; STAGING an 10:18Z ; **ALLUMÉ EN PROD 10:19:47Z** (garde A2-sql-07 a=b=true ; err24 prod 0 ; rollback : value - 'uebernahme:rueckgabe_gesperrt') — conditions confirmées CTRL 2026-11-14T10:19Z** |
-| 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | attend : captures nav37 |
-| 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
-| 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | captures OK (p2, 48, 0 défaut ; écart « Neu in Team » = effet d'ordre, prouvé par rejeu inverse) ; PRÊT pour staging → prod (un par un, à confirmer par CTRL) |
+| 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | aucun écran (p2) ; PRÊT pour staging → prod (un par un, à confirmer par CTRL) |
+| 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 → captures seules | aucun écran (p2) ; PRÊT pour staging → prod (un par un, à confirmer par CTRL) |
 | 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | attend : captures nav37 (Ereignisse, Lohnabzüge) |
 | 8 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | idem rang 6 ; après schaden_jedes_fahrzeug | attend : captures nav37 + n°7 allumé |
 | 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + F6 en prod (VERLAUF, train 40) — TRANCHÉ M4 09:51Z (P41 complète ensuite, pas requis) |
@@ -32,3 +32,4 @@ Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis F
 | 2026-11-14T10:20Z | 2 | CTRL confirme les 3 conditions pour la PROD | captures 16/0 défaut, § 4 sans prérequis, n°3 terminé |
 | 10:20:59Z | 2 | PROD an | preuve M4 : nachfuellen 19 sem./8 avec cellules (861), err24 prod 0 erreur |
 | — | 4–6 | attente | paquet de captures 4–6 de nav37 |
+| 2026-11-14T10:31Z | 4–6 | captures p2 reçues (RENDU-p2 @b8264a22a) | défaut ancien hors clé : « 1 ungelesen » + « Noch keine Nachrichten » (chat MA) → couloir C-KOMM (RAPPELS) |
