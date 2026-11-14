@@ -11,6 +11,7 @@ import path from "node:path";
 import process from "node:process"; import { designStamm5Html } from "./_design-stamm-5.js"; import { a2StammHtml } from "./_a2-stamm.js";   // a2-stamm (39) : 3 tableaux en cartes, ramenés à leur forme d'avant (t36/_a2-stamm.js)
 
 const FIX = new URL("./fixtures/stammdaten-e2.json", import.meta.url);
+const A8_FUEHRERSCHEIN = 'Klassen und Ablaufdaten.</div><div class="muted" style="font-size:0.8em;overflow-wrap:anywhere">Auch: Administrator, Fuhrpark, Geschäftsführung</div>';
 const sha = (t) => createHash("sha256").update(t).digest("hex");
 const neu = {};
 const noop = () => {};
@@ -75,6 +76,8 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
       const html = a2StammHtml(designStamm5Html(await rendern(props)));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
+      // A8 (train 41, L-REFUS-10 H3, décision M4 14.11) : « Führerscheine pflegen » a pour standard master + fuhrpark + chefin (rechteKatalog.js:105) ; la vue master le dit.
+      if (props.drole === "master") expect(html, "A8 : le standard de « Führerscheine pflegen » inclut la Geschäftsführung").toContain(A8_FUEHRERSCHEIN);
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
