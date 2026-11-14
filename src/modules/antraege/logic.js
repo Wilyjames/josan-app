@@ -18,7 +18,7 @@ import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.j
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
-import { abwesenheitUnentschieden } from "../abwesenheit/logic.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // GF-25 (train 42) : lecteur PUR de la carte des interrupteurs — aucun import lourd, les bancs de ce fichier restent purs   // P055-F1 (11.11.2026) : « personne n'a tranché » pour state:antraege — la liste du module des absences, pas une copie
+import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";   // P055-F1 (11.11.2026) : « personne n'a tranché » pour state:antraege — la liste du module des absences, pas une copie
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -330,7 +330,7 @@ export function zustaendigFuer(typ) {
 export function siehtAltAntrag(drole, typ) { return typ !== "tausch" && typ !== "vorschuss" && (!nurUrlaubKrank(drole) || typ === "urlaub" || typ === "krank"); }   // Liste = Zähler = Abzeichen (App.jsx seesAntrag/sees)
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
-  const er = entscheidRecht(typ); if (er) return rechtOderStandard(er[0], drole, er[1]);   // GF-25 : la table se lit par entscheidRecht (interrupteur AUS `antraege:gespraech_teamleiter`) — droit nommé et Standard du serveur inchangés   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
+  if (ENTSCHEID_RECHT[typ]) return rechtOderStandard(ENTSCHEID_RECHT[typ][0], drole, ENTSCHEID_RECHT[typ][1]);   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
   if (rechtOderStandard("sonder.antrag_sonstige", drole, ["chefin", "teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : ein unbekannter Typ fragt sonder.antrag_sonstige (Standard = die alte feste Liste). Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
   return zustaendigFuer(typ).includes(drole);
 }
@@ -945,7 +945,7 @@ export function checkinTagFehler(schichtTag, heute = new Date(), zeit = null) { 
 const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
 export function antragZiel(typ) {
   const t = String(typ || "");
-  const r = entscheidRecht(t); const kandidaten = [...new Set([...(r ? r[1] : []), ...ALLE_PROFILE])];   // audit 10.11 : qui décide VRAIMENT — le droit (kannBearbeiten, role_permissions) ET, pour Urlaub/Krank, la porte d'écriture `abwesenheit` (le Teamleiter l'a perdue le 24.10) ; Teamleiter compris là où il décide
+  const r = ENTSCHEID_RECHT[t]; const kandidaten = [...new Set([...(r ? r[1] : []), ...ALLE_PROFILE])];   // audit 10.11 : qui décide VRAIMENT — le droit (kannBearbeiten, role_permissions) ET, pour Urlaub/Krank, la porte d'écriture `abwesenheit` (le Teamleiter l'a perdue le 24.10) ; Teamleiter compris là où il décide
   return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: t === "abwesend" ? antragZiel("urlaub").entscheiden.filter((d) => antragEntscheidetWirklich(d, "krank")) : r ? kandidaten.filter((d) => antragEntscheidetWirklich(d, t)) : [] };   // 075-2 (11.11.2026) : « abwesend » = motif masqué par le serveur — ceux qui décident Urlaub ET Krank, pour ne pas le trahir
 } /** Ce profil décide-t-il vraiment ce type ? Le droit, et pour Urlaub/Krank l'écriture des absences (la même règle que le bouton, App.jsx darfEntscheiden). */ export function antragEntscheidetWirklich(drole, typ) { return kannBearbeiten(drole, typ) && ((typ === "tausch" || typ === "vorschuss") || darfSchreiben("abwesenheit", drole, schreibRechteAktuell())); } /** « Geschäftsführung, Teamleiter oder Administrator » — les décideurs réels, dans les mots des profils. */ export function antragEntscheiderWort(typ) { const n = antragZiel(typ).entscheiden.map((d) => DROLE_LABEL[d] || d); return n.length <= 1 ? (n[0] || "") : n.slice(0, -1).join(", ") + " oder " + n[n.length - 1]; }
 const isoTag = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
@@ -1076,35 +1076,3 @@ export function vorschussAbzugText(antrag, heute = new Date(), t = (w) => w) {  
   if (st.rest > 0) teile.push(`${euro(st.rest)} ${t("offen")}${st.faellig ? ` — ${t("fällig")} ${tagDe(st.faellig)}` : ""}`);
   return teile.join(" · ");
 }
-
-// ============================================================
-//  GF-25 (train 42) · « LE TEAMLEITER NE DÉCIDE AUCUN ANTRAG »
-//  — INTERRUPTEUR AUS `read_from["antraege:gespraech_teamleiter"] = "an"`.
-//
-//  EN FIN DE FICHIER À DESSEIN : les numéros de lignes de ce fichier sont cités
-//  dans des docs et des bancs (logic.js:325, :386, :565, :949 …) ; rien n'est
-//  inséré plus haut, l'import de schalterAn tient sur une ligne existante.
-//
-//   · AUS (défaut — carte vide, aucune entrée) : ENTSCHEID_RECHT tel quel. Le
-//     Teamleiter décide encore Gespräch et Sonstiges, comme la prod aujourd'hui.
-//     RIEN NE BOUGE tant que la clé n'est pas posée.
-//   · EIN : le STANDARD de `gespraech` et de `sonstige` perd "teamleiter"
-//     (maquette kommunikation/p/team-app.html:1864 : « Urlaub, Mitarbeiter-
-//     gespräch et Sonstiges → Geschäftsführung ou Administrator » ; DECISIONS-
-//     1111.md:13 : l'ordre du 24.10, le plus récent, prime sur S30).
-//
-//  Le DROIT NOMMÉ ne change JAMAIS : `sonder.antrag_sonstige` des deux côtés.
-//  Un Teamleiter à qui la Matrix donne ce droit garde la main sous EIN comme
-//  sous AUS (règle de la maison : aucun droit retiré sans interrupteur AUS ;
-//  le serveur reste juge, c15-e21).
-//
-//  SOURCE UNIQUE : cette table. `antragZiel` / `antragEntscheiderWort` / le
-//  modal / App.jsx la lisent ici. `chat/einreichenZiel.js` ne dit QUE le fil
-//  d'arrivée d'une demande (« recevoir n'est pas décider », décision du 09.11)
-//  et ne bouge pas. Banc : __tests__/gf25-gespraech-teamleiter-schalter.test.js
-// ============================================================
-export const GESPRAECH_TEAMLEITER_SCHALTER = "antraege:gespraech_teamleiter";
-const OHNE_TEAMLEITER = (eintrag) => [eintrag[0], eintrag[1].filter((d) => d !== "teamleiter")];
-const ENTSCHEID_RECHT_EIN = { ...ENTSCHEID_RECHT, sonstige: OHNE_TEAMLEITER(ENTSCHEID_RECHT.sonstige), gespraech: OHNE_TEAMLEITER(ENTSCHEID_RECHT.gespraech) };
-/** [droit nommé, profils par défaut] de ce type, selon l'interrupteur ; undefined si le type est inconnu. */
-export function entscheidRecht(typ) { return (schalterAn(GESPRAECH_TEAMLEITER_SCHALTER) ? ENTSCHEID_RECHT_EIN : ENTSCHEID_RECHT)[typ]; }
