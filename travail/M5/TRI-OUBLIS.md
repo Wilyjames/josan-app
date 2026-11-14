@@ -6,6 +6,22 @@
 Mis à jour : 14.11 04:56Z. LECTURE SEULE (HALTE du propriétaire 04:47Z). Aucun commit de code, aucune fusion.
 Source : travail/M4/OUBLIS-PAR-CONTENU.md, sections 1 et 2, préfixes m1/ m2/ a/ m4/ = 183 branches (m2 70, a 66, m1 43, m4 4) + 1 illisible.
 
+## AVANCEMENT (brut, avant dédoublonnage ; M5 05:46Z)
+### Axe 1 (branches), compte brut à 05:46Z
+| fichier | lignes | DÉJÀ | À REPRENDRE | REFUSÉ |
+|---|---|---|---|---|
+| travail/M1.a2-ma/TRI-AX1-m1-1.md | 90 | 43 | 32 | 0 |
+| travail/M1.a3-sql/TRI-AX1-m1-2.md | 220 | 75 | 124 | 0 |
+| travail/M1.ba-18/TRI-AX1-a-3a.md | 69 | 51 | 12 | 0 |
+| travail/M2.a2-durch/TRI-AX1-a-1.md | 77 | 7 | 70 | 0 |
+| travail/M2.chef-37/TRI-AX1-m2-1.md | 84 | 20 | 37 | 0 |
+| travail/M2.chef-serveur-2/TRI-AX1-m2-2.md | 93 | 47 | 39 | 0 |
+| travail/M2.s-maplan37/TRI-AX1-a-2.md | 98 | 57 | 41 | 0 |
+| travail/M2.s-noms37/TRI-AX1-a-3b.md | 45 | 41 | 1 | 0 |
+| travail/M2.s-noms37/TRI-AX1-m2-3.md | 135 | 90 | 42 | 1 |
+| travail/M4.r-paie-39/TRI-AX1-m4-et-AX2-M5.md | 12 | 0 | 12 | 0 |
+| **TOTAL brut** | 923 | 431 | 410 | 1 |
+
 ## Règle de chaque ligne (une ligne par FONCTION, pas par branche)
 | branche | fonction (ce que ça fait) | verdict | preuve ou travail |
 - DÉJÀ : la fonction est en prod (coord/train-ecrans-5) ou dans le 39 (a/train39b-1113). Preuve = fichier:ligne sur la prod/39, par fichier touché.

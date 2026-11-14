@@ -1,6 +1,27 @@
 # AUDIT-ORDRES-A-M1-M5 — axe 2 (par les ordres), part de M5
 Mis à jour : 14.11 05:13Z. LECTURE SEULE. Seul travail en cours (ordre du propriétaire, 05:14Z).
 
+## AVANCEMENT (brut, avant dédoublonnage ; M5 05:46Z)
+### Axe 2 (ordres), compte brut à 05:46Z
+| fichier | lignes | EN PROD | PAS EN PROD |
+|---|---|---|---|
+| travail/M1.a2-ma/AUDIT-AX2-M1-1.md | 190 | 155 | 35 |
+| travail/M1.a3-sql/AUDIT-AX2-M1-2.md | 214 | 119 | 95 |
+| travail/M1.allumage/AUDIT-AX2-M1-3.md | 242 | 143 | 67 |
+| travail/M1.ba-18/AUDIT-AX2-A-pass.md | 187 | 135 | 44 |
+| travail/M1.ba-22/AUDIT-AX2-M1-4.md | 295 | 223 | 89 |
+| travail/M1.liaison-m3/AUDIT-AX2-M1-pass.md | 427 | 221 | 206 |
+| travail/M2.a2-durch/AUDIT-AX2-A-4.md | 519 | 385 | 108 |
+| travail/M2.chef-37/AUDIT-AX2-A-3.md | 267 | 235 | 21 |
+| travail/M2.chef-serveur-2/AUDIT-AX2-A-2.md | 499 | 341 | 165 |
+| travail/M2.s-droits37/AUDIT-AX2-A-7.md | 366 | 224 | 146 |
+| travail/M2.s-maplan37/AUDIT-AX2-A-5.md | 574 | 474 | 157 |
+| travail/M2.s-noms37/AUDIT-AX2-A-3.md | 267 | 235 | 21 |
+| travail/M2.s-wagons37b/AUDIT-AX2-A-6.md | 542 | 386 | 70 |
+| travail/M4.r-paie-39/AUDIT-AX2-M5.md | 151 | 44 | 89 |
+| **TOTAL brut** | 4740 | 3320 | 1313 |
+
+
 ## En tête (tenue par M5 au fil des rendus)
 - Sources à lire : 4130 messages A + 2836 messages M1 + 508 messages M5, plus passation/A (64 fichiers), passation/M1-SUITE et M1-M3 (43 fichiers), et les branches a/releve-* et m1/releve-*.
 - Sources lues : 0 (début à 05:13Z).
