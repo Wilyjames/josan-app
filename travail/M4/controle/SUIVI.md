@@ -1121,3 +1121,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - P101 klartext m4/t42-p101-klartext-1114 @963a75e242 (base 42 79373459bd, 2 commits, fehlerKlartext.js +14/−1, banc +89 rouge→vert, 0 assertion retirée, E64 0) : CONFORME → ASM-41-42.
 - nav37 : 60 captures 0 défaut sur 90179ae500 (hotfix p3) ; la prod porte maintenant p4 fd7fe7b181 (CSS Dispo seul) → la base visuelle du gel 40 se refait sur l'arbre gelé.
 - VW-05 part 2 (urlaubOpId) = P43 de M3 (LU, 41) ; s-noms37 = parts 1 et 3 (M5).
+
+## 2026-11-14T20:31:40Z — passe 20:30Z (M6.CTRL)
+- Tête 40 m4/train40-cand-v2-1114 @e518edeb4f sur origin : avance rapide depuis 5e49d6b5d4 ; 3 cerises -x (committer M6.ASM-40) ; E64 0 ; migrations inchangées ; 2 assertions retirées = remplacées 1↔1 (signature Stunden + onMeldung) ; src/modules/zeitMeldung identique au 41 @a7d49295c2 et au 42 @79373459bd → CONFORME. Ferme différentielle en cours chez ASM-40 depuis 20:07:48Z (1108 fichiers).
+- I2/I4 repris à plan-b → M6.diag (écart noté).
+- P50 : rapport 42 FAIT par M4 20:19Z (hors dépôt, aucun nom). VW-03 lignes T42/VW-03.txt reçues (M5) → à contrôler.

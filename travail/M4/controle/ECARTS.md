@@ -485,3 +485,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T20:18:35Z — oubli d'assemblage du 40 (P15/P20, P19)
 - Deux items du 40 livrés vers 11:15Z (m3/t40-p15-cma-1114, m3/t40-p19-cma-1114) n'avaient jamais été donnés à ASM-40 ; vus seulement par la passe 7 (20:03Z). De plus, P15 dépendait d'un module (f9f36f0374) posé au 41 et absent du 40. Réglé sur place par ASM-40 (@e518edeb4f). Règle : chaque passe COUVERTURE compte aussi les branches LIVRÉES sans RENDU à l'ASM (colonne « donné à l'ASM : oui/non »).
+
+## 2026-11-14T20:31:40Z — M6.CTRL : I2/I4 donnés à M3.plan-b contre DECISIONS 18:03Z (vu par M6, tf9y)
+- DECISIONS l.316 (17:57Z) excluait I2 des lots M3 ; l.324 (18:03Z) donne I1/I2/I4 à DIAG (errorLog, un fichier = un écrivain). Mon lot 20:04Z les donnait à plan-b, qui fait déjà B9 (errorLog.js) → deux écrivains (E54). Aucune décision plus récente. Repris : I1/I2/I4 → M6.diag, sur le 42 après la pose de B9 (ff4f1e0f97). plan-b : rien commencé. Règle : avant tout lot, grep de la ligne dans DECISIONS-PROPRIETAIRE.
