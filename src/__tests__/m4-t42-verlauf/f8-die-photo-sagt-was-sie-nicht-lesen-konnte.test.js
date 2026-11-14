@@ -137,6 +137,40 @@ describe("F8 · la photo d'avant cascade dit ce qu'elle n'a pas pu lire", () => 
     expect(await ligne(), "pas de ligne quand rien n'est illisible").toBe(null);
   });
 
+  // ----- (A) : ce qui est DÉPOSÉ (backup.js l.2266/2267 au jeton M4) -----
+
+  async function gesteBisZurAblage() {
+    // Le geste va plus loin que la photo et tombe ensuite faute de dos de plan
+    // dans ce banc ; la photo, elle, est DÉJÀ déposée (baustelleCascade.js:3078).
+    try { await verwaisteBaustellendatenBereinigen(semaines(), { wer: PERSONNE.name, drole: "master" }); } catch { /* attendu */ }
+    return await sGet(AUTO_RESET_BACKUP_KEY, null);
+  }
+
+  it("⑤ AUS : le stand déposé est identique à celui d'avant F8 — aucun champ en plus", async () => {
+    const foto = await gesteBisZurAblage();
+    expect(foto, "la photo est bien déposée").toBeTruthy();
+    expect(Object.prototype.hasOwnProperty.call(foto, "h3"), "AUS : pas de champ h3 dans le stand déposé").toBe(false);
+    expect(foto.keys && typeof foto.keys, "le stand garde sa forme").toBe("object");
+    expect(foto.version, "BACKUP_VERSION n'est pas touché par F8").toBeDefined();
+  });
+
+  it("⑥ ALLUMÉ : le stand déposé dit qu'il a été JUGÉ (h3.geprueft), et rien n'est incertain", async () => {
+    _readFromFuerBank({ [KASKADE_FOTO_H3_SCHALTER]: "an" });
+    const foto = await gesteBisZurAblage();
+    expect(foto && foto.h3, "ALLUMÉ : le stand porte ses notes").toBeTruthy();
+    expect(foto.h3.geprueft, "des clés ont été jugées à la lecture").toBeGreaterThan(0);
+    expect(foto.h3.unsicher, "rien d'incertain : sinon le geste aurait refusé").toEqual([]);
+    expect(foto.keys && typeof foto.keys, "le stand garde sa forme").toBe("object");
+  });
+
+  it("⑦ ALLUMÉ + refus : la ligne NOMME la clé illisible dans details.unsicher", async () => {
+    _readFromFuerBank({ [KASKADE_FOTO_H3_SCHALTER]: "an" });
+    await cascadeQuiTombe();
+    const e = await ligne();
+    expect(e, "la ligne existe").toBeTruthy();
+    expect((e.details || {}).unsicher, "les clés non sûres sont nommées, pas recopiées d'un texte").toContain("state:material");
+  });
+
   it("④ la clé de l'interrupteur est celle de la fiche", () => {
     expect(KASKADE_FOTO_H3_SCHALTER).toBe("planung:kaskade_foto_h3");
   });

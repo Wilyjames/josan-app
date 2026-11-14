@@ -45,6 +45,18 @@ export function unsichereSchluessel(fehler) {
   return Array.isArray(l) ? l.slice().map(String) : [];
 }
 
+/** (A) · Ce qui est DÉPOSÉ. La photo rendue par le juge porte ses notes
+ *  (`h3`, posé par backup.js l.2267 au jeton M4). AUS : on les retire, et le
+ *  stand déposé est identique à celui d'avant F8, champ pour champ. ALLUMÉ :
+ *  il les garde. C'est ICI que l'interrupteur se lit — backup.js reste bête. */
+export async function fotoOhneNotizWennAus(foto, { schalter = null } = {}) {
+  if (!foto || typeof foto !== "object" || Array.isArray(foto)) return foto;
+  if (await kaskadeFotoH3Aktiv({ schalter })) return foto;
+  if (!("h3" in foto)) return foto;
+  const { h3, ...ohne } = foto;                     // eslint-disable-line no-unused-vars
+  return ohne;
+}
+
 /** Prend la photo. Si elle REFUSE, écrit la ligne de Verlauf (interrupteur
  *  ALLUMÉ seulement), puis laisse le refus repartir intact. Rien d'autre :
  *  aucune écriture de magasin, aucune photo creuse, aucun geste poursuivi. */
