@@ -1,4 +1,4 @@
-# SQL des trains 40 + 41 + 42 : ordre, numéros, état — v2 (A.mig, 12:27Z)
+# SQL des trains 40 + 41 + 42 : ordre, numéros, état — v2 (A.mig, 12:24Z)
 Porteur unique : A.mig. Branches v2 en escalier (les branches sans « -v2 » sont PÉRIMÉES) :
 - m4/t39-m02-1114@1665db853b : candidat + correctif m02 (433070/433080 au manifeste)
 - m4/t40-sql-v2-1114@652e6a0e97
@@ -47,5 +47,5 @@ D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier
 | A12 | — (433700 libérée : mesure seule) | — | 239eccccb4 (banc) |
 | P101 partie 1 | 433745 | chat:alle_entfernen_leitung | 86de7e9d34 |
 Non écrits dans ce lot : A13 433640, E3 433660/670, 433680, E2 433750, H10 433760, 433770, L3 (voir NUMEROS).
-Déclencheurs sur app_state ajoutés au 42 (A21 trg_15, P49 trg_17) : l'acte c-eventlog est écrit par ASM-41-42, relu par A.mig.
+Déclencheurs ajoutés au 42 et comptés par c-eventlog (A21 trg_15 sur team_gruppen_nachrichten, P49 trg_17) : l'acte c-eventlog est écrit par ASM-41-42, relu par A.mig.
 Ordre de pose : 40 → 41 → 42, dans l'ordre des numéros, hors-ordre déclarés seulement là où le tableau le dit.
