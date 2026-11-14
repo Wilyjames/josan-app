@@ -459,3 +459,78 @@ describe("la porte : un cas propre", () => {
     expect(r.aus, "et le verdict n'est pas PASSE").not.toMatch(/VERDICT : PASSE/);
   });
 });
+
+describe("la porte en ESCALIER : le banc et la fiche que CE couloir a écrits", () => {
+  // Défaut trouvé le 14.11 sur le t42 de PERF : un train se bâtit sur le précédent
+  // du MÊME couloir, donc le banc que ce couloir a créé au train d'avant existe
+  // DÉJÀ dans la base — et la porte refusait à son auteur de le corriger
+  // (« modifié, pas créé »). Avec --gel et les `marques` du couloir, elle le
+  // reconnaît. Les témoins ci-dessous prouvent qu'elle ne reconnaît QUE celui-là.
+
+  /** gel → (t41 : crée les fichiers) → (t42 : les modifie). Rend les trois refs. */
+  function escalier(neufs, aenderung) {
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, "src/lib"), { recursive: true });
+    writeFileSync(path.join(wo, "src/lib/imLeerlauf.js"), "export const a = 1;\n");
+    writeFileSync(path.join(wo, "package.json"), JSON.stringify({ name: "x", scripts: { build: "true" } }));
+    const c = (m) => { git(wo, "add", "-A"); git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", m, "--no-verify"); return git(wo, "rev-parse", "HEAD").trim(); };
+    git(wo, "init", "-q", "-b", "haupt");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "--allow-empty", "-m", `gel ${Math.random()}`, "--no-verify");
+    const gel = c("gel");
+    for (const [f, txt] of Object.entries(neufs)) { mkdirSync(path.join(wo, path.dirname(f)), { recursive: true }); writeFileSync(path.join(wo, f), txt); }
+    const base = c("t41 : le couloir crée son banc");
+    for (const [f, txt] of Object.entries(aenderung)) { mkdirSync(path.join(wo, path.dirname(f)), { recursive: true }); writeFileSync(path.join(wo, f), txt); }
+    c("t42 : son auteur le corrige");
+    return { wo, gel, base };
+  }
+
+  it("⑳ né après le gel, marqué par le couloir, modifié par son auteur : PASSE, et la porte le DIT", () => {
+    const f = "src/__tests__/perf-h6-1114/h6-tabbar.test.js";
+    const { wo, gel, base } = escalier({ [f]: "// t41\n" }, { [f]: "// t41\n// six onglets, pas sept\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.aus, "le point ② doit passer").toMatch(/PASSE\s+2\. les fichiers touchés/);
+    expect(r.aus, "et elle nomme le fichier et le gel, elle ne le tait pas").toMatch(/nés après le gel/);
+    expect(r.aus).toContain(f);
+  });
+
+  it("㉑ le même, SANS --gel : REFUS — la porte reste stricte par défaut", () => {
+    const f = "docs/schalter/perf-ma-heute-wartet.md";
+    const { wo, base } = escalier({ [f]: "# t41\n" }, { [f]: "# t41\n\n## une section de plus\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(r.code).toBe(1);
+    expect(r.aus).toMatch(/modifié, pas créé/);
+    expect(r.aus, "et elle dit comment lever le doute").toMatch(/donne --gel/);
+  });
+
+  it("㉒ né après le gel mais SANS la marque du couloir : REFUS — c'est le banc d'une autre fenêtre", () => {
+    const f = "src/__tests__/a11y-1114/contraste.test.js";
+    const { wo, gel, base } = escalier({ [f]: "// t41 d'une autre fenêtre\n" }, { [f]: "// retouché par PERF\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.code, "un banc sans la marque de PERF n'est pas à PERF").toBe(1);
+    expect(r.aus).toMatch(/pas né après le gel sous une marque de PERF/);
+  });
+
+  it("㉔ un banc marqué PERF qui existait DÉJÀ au gel et que le t42 modifie : REFUS", () => {
+    const f = "src/__tests__/perf-ancien/perf-vieux-banc.test.js";
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, path.dirname(f)), { recursive: true });
+    mkdirSync(path.join(wo, "src/lib"), { recursive: true });
+    writeFileSync(path.join(wo, "src/lib/imLeerlauf.js"), "export const a = 1;\n");
+    writeFileSync(path.join(wo, "package.json"), JSON.stringify({ name: "x", scripts: { build: "true" } }));
+    writeFileSync(path.join(wo, f), "// un banc d'avant le programme\n");
+    const c = (m) => { git(wo, "add", "-A"); git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", m, "--no-verify"); return git(wo, "rev-parse", "HEAD").trim(); };
+    git(wo, "init", "-q", "-b", "haupt");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "--allow-empty", "-m", `gel ${Math.random()}`, "--no-verify");
+    const gel = c("gel, avec le vieux banc");
+    const base = gel;
+    writeFileSync(path.join(wo, f), "// un banc d'avant le programme\n// retouché par PERF\n");
+    c("t42 : PERF y touche");
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.code, "un banc qui existait au gel appartient à son auteur").toBe(1);
+    expect(r.aus).toMatch(/modifié, pas créé/);
+  });
+});
