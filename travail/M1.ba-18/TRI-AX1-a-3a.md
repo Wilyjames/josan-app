@@ -42,3 +42,27 @@ Aucune des 11 têtes n'est ancêtre de PROD, du 38 (@945914d17c) ni du 39.
 | a/corr-g3-divers-1111 @28c8e4967b | P064-02 : un brouillon Miete ouvert avant la modif d'un autre onglet ne l'écrase plus | À REPRENDRE | absent PROD et 39. src/modules/material/miete.js:69 MIETE_FEHLER + `veraltet` (+1) ; mieteGesten.js:35 entwurfAus garde `stand` (+1) ; repository.js:3306 refuse si stand ≠ geaendertAm/createdAt (+1). ~3 lignes + 1 test. Refus neuf : interrupteur AUS (PROTOCOLE §5). Jeton src/modules/material (M4). Écran Material › Miete |
 | a/corr-g3-divers-1111 @28c8e4967b | P064-06 : le geste Freigabe/Ablehnung zurücknehmen NOMME l'article | À REPRENDRE | PROD et 39 MaterialVerfolgung.jsx:668 montrent maName · menge+einheit · baustelle, sans le nom de l'article. Mettre `a.name` en tête (1 ligne). Jeton material (M4). Écran Material › Verfolgung |
 | a/corr-g3-divers-1111 @28c8e4967b | Radar : « 1 offener Vorschlag » au singulier | À REPRENDRE | PROD MaterialVerfolgung.jsx:895 garde le pluriel seul. 1 ligne + entrée i18n. Jeton material (M4). Écran Material › Verfolgung |
+| a/rev-lib-1111 @1af4f418fd | (contient mod-lib 1–12) | voir lignes mod-lib | même historique que a/mod-lib-1111, déjà trié plus haut |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 1 : Wecker .ics réimporté, UID stable par Schicht, annulée en CANCELLED | DÉJÀ | PROD src/lib/woche.js:1337 (uidVon) et :1351 |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 3 : « Yildiz » trouve « Yıldız », « Lukasz » trouve « Łukasz » | DÉJÀ | PROD src/lib/maSuche.js:19 |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 4 (P006-F1) : « Noch keine Unterweisung » au lieu de « nicht lesbar » | DÉJÀ | PROD src/legacy/App.jsx:21778 |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 5 : « 7:00-15:00 » se lit « 07:00 » | DÉJÀ | PROD src/lib/format.js:237 (splitUhrzeit, padStart) |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 7 : initiales d'un nom qui commence par un émoji | DÉJÀ (forme neuve) | PROD src/lib/format.js:243 (`[...w][0]`, mod-lib K1) |
+| a/rev-lib-1111 @1af4f418fd | P010-1 / P020-F4 / P100-07 : PWA hors ligne, la garde de démarrage ne déconnecte plus | DÉJÀ | PROD src/lib/startWache.js:42 |
+| a/rev-lib-1111 @1af4f418fd | P020-F5 : hors ligne, lecture servie tout de suite par le miroir | DÉJÀ | PROD src/lib/storage.js:461 et :464 (ohneNetzJetzt) |
+| a/rev-lib-1111 @1af4f418fd | P016-F1 : Pflicht-Dokument échu au radar Teamleiter et Einsatzleiter | DÉJÀ | PROD src/lib/entscheidungen.js:243 (SPERRE_ZIEL) |
+| a/rev-lib-1111 @1af4f418fd | P031-F2 : minute impossible non payée (interrupteur lohn_minute_streng) | DÉJÀ | PROD src/lib/lohn.js:678 (echteUhrzeit + minOk) |
+| a/rev-lib-1111 @1af4f418fd | P061-2 : banc parcours 061 | sans effet d'app | banc seul ; correction déjà en PROD (lohn.js:678) |
+| a/rev-lib-1111 @1af4f418fd | P027-7/8 : cloche, paquet par titre, « heute fällig / morgen » | DÉJÀ | PROD src/lib/aktionen.js:54 et :185 |
+| a/rev-lib-1111 @1af4f418fd | P001-5 : confirmation hors ligne sans « keine Berechtigung » au retour | DÉJÀ | PROD src/lib/verlauf.js:525 (kvJournalOffenSicher) |
+| a/rev-lib-1111 @1af4f418fd | P072-2 : refus d'écriture du plan nomme « Qualitätsmanagement » | DÉJÀ | PROD src/data/repositories/planung.js:723 (DROLE_LABEL) |
+| a/rev-lib-1111 @1af4f418fd | F28 : règle « rangée effacée » exportée | DÉJÀ | PROD src/lib/schichtSpeicher.js:65 (zeileNachLoeschung) |
+| a/rev-lib-1111 @1af4f418fd | Ketten : « Ersatz vorbereiten » sur chaîne interrompue refusé | DÉJÀ | PROD src/lib/ketten/repository.js:212 (schon_abgebrochen) |
+| a/rev-lib-1111 @1af4f418fd | Ketten H-5 : Antrag refusé/retiré/effacé ne compte plus comme absence | DÉJÀ | PROD src/lib/ketten/repository.js:262 |
+| a/rev-lib-1111 @1af4f418fd | F12f : export DATEV, nom en « = + - @ » pas lu comme formule | DÉJÀ | PROD src/lib/export/datev.js:155-156 (csvFeld, formelSchutz) |
+| a/rev-lib-1111 @1af4f418fd | P081-2 : « Wer arbeitet am 31.02.? » rejeté | DÉJÀ | PROD src/lib/assistent/lesehilfe.js:119 |
+| a/rev-lib-1111 @1af4f418fd | P083-F5 : « Das Wichtigste für heute » sans Ausfallschicht | DÉJÀ | PROD src/lib/assistent/faktenraum.js:912 |
+| a/rev-lib-1111 @1af4f418fd | P084-05 : hors ligne, plus de message « journal KV fermé (S1) » | DÉJÀ | PROD src/lib/verlauf.js:440 (netzFehler) |
+| a/rev-lib-1111 @1af4f418fd | F34 : « 05.10.2026 » s'affiche tel quel | DÉJÀ (forme neuve) | PROD src/lib/dates.js:487 (deDatumText dans berlinDatum) |
+| a/rev-lib-1111 @1af4f418fd | F16 : une version d'Audit-Mappe nomme la personne, jamais son e-mail | À REPRENDRE | absent PROD et 39 : src/data/repositories/auditMappe.js:90 garde `akteurPerson(von) \|\| akteurPerson(sitzung)`, et akteurPerson (src/lib/verlauf.js:272-290) laisse passer une adresse. Changer la ligne 90 : prendre la première valeur sans « @ », puis `sitzung.name` (1 ligne) + test auditmappe-von-ohne-email (27 l., sur la branche). Données déjà écrites inchangées. Jeton src/data/repositories (M4). Écran Audit-Mappe › Versionen |
+| a/rev-lib-1111 @1af4f418fd | rev-lib 2, 6, 8, 26, 29 : lint, banc, rapports | sans effet d'app | aucune ligne d'app à reprendre |
