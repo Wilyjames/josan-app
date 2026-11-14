@@ -73,6 +73,7 @@
 - 14.11 04:35Z : 433120 à M2.a2-droits (D6). E1 + E3 v2 (staging) rendus à M4 @578bc2c631 (défaut des originaux E3 : sauvegardes sans classe).
 - 14.11 04:41Z : ordre ALLUMAGE (…bmqo) lu ; E1 v2 @a7ca972ac1 (OUI a3-sql) ; FILE-39 en préparation : a/train39b-1113 @536a7f2678 = 8 migrations (md5 = OUI), pose ×2 OK sur copie prod post-n°9 ; FILE-39 v1 au GEL 08:00Z.
 - 14.11 04:49Z : HALTE propriétaire (…2r59) : aucune pose, aucun gel. Fait : 433130 OUI cond. (M3.rech), E1 v3 @5893dce5b7, 433080 posée (conforme). Je passe à l'audit des migrations (lecture seule).
+- 14.11 05:02Z : audit oublis rendu (…59ar) ; 433130 OUI FINAL ; DÉFAUT DE VEILLE corrigé (curseur horodaté $S/last-ts, script $S/veille.sh) : 7 messages rattrapés (433070 posée, 433080 OUI final tiers, 433090/100/110 relus juste) ; 433140 (B5 é2) et 433150 (LE T1) RÉSERVÉS, HALTE.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
