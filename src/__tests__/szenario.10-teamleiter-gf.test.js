@@ -24,7 +24,7 @@ import { notationRepository } from "../modules/notation/repository.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import { nichtPlanbar } from "../modules/verwaltung/logic.js";
 import { materialRepository } from "../modules/material/repository.js";
-import { schreibRollen, darfSchreiben, DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
+import { schreibRollen, darfSchreiben, DARF_RECHTE_AENDERN } from "../lib/roles.js";
 import { stellungnahmenFuerBaustelle } from "../modules/notation/logic.js";
 
 const TL = "teamleiter";
