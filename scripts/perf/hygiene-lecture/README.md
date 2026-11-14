@@ -16,4 +16,25 @@ statistiques, texte normalisé de pg_stat_statements).
 | 05-pgss-cron-plan.sql | pg_stat_statements, relevés cron, le plan relit la semaine |
 
 Jouer : `psql "$URL" -X -v ON_ERROR_STOP=1 -f <fichier>` (URL jamais écrite ici).
-Les corrections (train 42) naîtront de ces mesures ; le SQL qui écrit passe par A.mig.
+**Ordre** : 01 → 02 → 03 → **05** → 04. `05 · 5.0` dit où vit `pg_stat_statements` (mesuré le 14.11 : schéma
+`extensions`, 1.11), que `04 · 4.3` et `05 · 5.1/5.2` écrivent en dur ; si la réponse diffère, remplacer le
+préfixe dans 04 et 05 avant de les jouer (avec `ON_ERROR_STOP=1` le fichier s'arrêterait — sans rien écrire,
+la transaction est en lecture seule).
+
+## Les gestes qui ÉCRIVENT (jamais un lot)
+Les fonctions d'inventaire et de marquage ne sont pas dans ce kit : elles écrivent. Elles sont réservées à
+**`service_role` ou `postgres`**, et c'est le coordinateur qui les appelle, staging d'abord :
+
+| fonction | migration | ce qu'elle fait |
+|---|---|---|
+| `public.aufbewahrung_inventar()` | 150300 | relève les sauvegardes et les buckets (cron le 3 du mois) |
+| `public.eventlog_kv_tage_archivieren(true)` | 150310 | copie les 121+ clés `state:eventlog_archiv_tag_*` hors d'app_state |
+| `public.speicher_befund_markieren(true)` | 150320 | marque doublons, orphelins, `kv_auch_im_bucket` |
+| `public.kv_familien_befund_markieren(true)` | 433760 | relève les familles de clés `app_state` |
+
+Mesuré le 14.11 : sans le `grant execute … to service_role`, l'ACL d'une telle fonction vaut
+`{postgres=X/postgres}` et **`service_role` est refusé** — les droits par défaut ne l'accordent pas. Les
+quatre l'accordent donc explicitement, dans la même forme gardée. `public`, `anon` et `authenticated` :
+jamais. **0 DELETE** : on marque, on ne purge pas ; une purge est une décision du propriétaire.
+
+Les corrections (train 42) naissent de ces mesures ; le SQL qui écrit passe par A.mig.

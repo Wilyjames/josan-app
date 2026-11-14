@@ -168,6 +168,24 @@ describe("H10 · familles de clés app_state : relevées, jamais supprimées (43
     expect(/alter\s+table[\s\S]{0,120}?drop\s+/.test(nu), "la migration retire une colonne ou une contrainte").toBe(false);
   });
 
+  it("⑪ service_role est le SEUL rôle autorisé à exécuter (décision M4 17:32Z, comme 150300/150310/150320)", async () => {
+    // Mesuré avant d'être écrit : sans « grant execute … to service_role », l'ACL vaut
+    // {postgres=X/postgres} et service_role reçoit « permission denied for function ». Les droits
+    // par défaut ne la rattrapent pas : dans tout le dépôt, les « alter default privileges » sur les
+    // fonctions ne font que RÉVOQUER. ① garde la porte fermée (anon, authenticated) ; ⑪ garde l'ouverte.
+    const d = await eins(`select coalesce(proacl::text, '(défaut)') as acl
+                            from pg_proc where oid = 'public.kv_familien_befund_markieren(boolean)'::regprocedure`);
+    expect(d, "la fonction n'existe pas").toBeTruthy();
+    expect(/\bservice_role=X/.test(d.acl),
+      `service_role n'a pas EXECUTE (ACL ${d.acl}) : les droits par défaut ne le donnent pas, il faut le grant gardé`).toBe(true);
+    for (const r of ["anon", "authenticated"]) {
+      expect(new RegExp("\\b" + r + "=").test(d.acl), `${r} figure dans l'ACL : ${d.acl}`).toBe(false);
+    }
+    expect(/(^|[,{])=[a-zA-Z]/.test(d.acl), `PUBLIC figure dans l'ACL : ${d.acl}`).toBe(false);
+    expect(await alsRolle("service_role", "select public.kv_familien_befund_markieren(false)"),
+      "service_role ne peut pas exécuter la fonction").toBeNull();
+  });
+
   it("⑩ la migration n'ouvre rien à anon ni authenticated", () => {
     expect(DA, `supabase/migrations/${DATEI} manquante`).toBe(true);
     const s = fs.readFileSync(PFAD, "utf8");
