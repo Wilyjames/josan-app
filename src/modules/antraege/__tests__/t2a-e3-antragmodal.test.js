@@ -96,8 +96,17 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     // LOT C 11.11 (P005-01) : la ligne 21911 — la signature — reçoit `sd=null` (les fériés de la maison pour le
     // compteur de jours), remplacée, pas insérée ; rien sur les contrôles ni l'envoi. L'ancienne empreinte était de87e90f11d7d449.
     expect(ligne(21911)).toBe('function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005-01 : `sd` = les Stammdaten, pour les fériés de la maison dans le compteur de jours');
-    expect(hash(21912, 21935)).toBe("cbafba75a16a6b7e");   // les lignes 21912–21935 : à l'octet celles d'avant
-    expect(hash(21911, 21935)).toBe("3781478ee724589d");
+    // TRAIN 41, 14.11.2026 (P3 P57 A, posé par d9c0e7cda9 depuis le fichier de lignes T41/P57-A.txt) :
+    // UNE SEULE ligne de l'intervalle a changé, la 21920 — repère « 04-9 : Änderung melden ouvre le
+    // sonstiger Antrag déjà rempli » : `const[detail,setDetail]=useState("")` devient
+    // `useState(()=>typ==="sonstige"?antragVorlageNehmen():"")`. C'est l'état d'ouverture du formulaire,
+    // remplacée et non insérée ; rien sur les contrôles ni sur l'envoi, qui restent ceux de fa50f0de3
+    // (l'empreinte de ok(), 21936–21983, est intacte ci-dessus). Les deux empreintes suivent cette ligne.
+    // Anciennes empreintes, avant le 41 : cbafba75a16a6b7e et 3781478ee724589d.
+    expect(hash(21912, 21935)).toBe("aeb592c9e23040a6");   // les lignes 21912–21935 : à l'octet celles du 41
+    expect(hash(21911, 21935)).toBe("a78134ee8250d420");
+    // la 21920 est bien la SEULE qui bouge : les deux bornes de l'intervalle sont épinglées en clair.
+    expect(ligne(21912)).toBe("  const M=ANTRAG_META[typ];");
   });
 
   it("⑥ testids, JosanWahl et liste des Arten : gardés", () => {
