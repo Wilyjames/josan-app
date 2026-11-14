@@ -37,8 +37,6 @@ const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.me
 // lisent App.jsx jugent donc un fichier qui ne l'a pas encore : elles s'allument toutes seules à
 // la pose et deviennent alors le contrôle d'assemblage de M4. La logique elle-même
 // (eigeneBueroTage, modules/verwaltung/bueroTageEigene.js) est jugée en entier au-dessus, sans App.jsx.
-const POSE_W1I3 = APP.includes("BESTÄTIGTE BÜROTAGE");
-const siPose = (b) => (b ? it : it.skip);
 
 
 // Zwei Mitarbeiter, damit « ses propres jours » etwas zu trennen hat.
@@ -104,11 +102,11 @@ describe("W1I.3 ③ « date seulement » — nichts als das Datum verlässt die 
 });
 
 describe("W1I.3 ④ der Schirm des Mitarbeiters zeigt sie wirklich", () => {
-  siPose(POSE_W1I3)("App.jsx führt `eigeneBueroTage` ein (s'allume quand M4 a posé la ligne)", () => {
+  it("App.jsx führt `eigeneBueroTage` ein (s'allume quand M4 a posé la ligne)", () => {
     expect(APP).toMatch(/eigeneBueroTage[^;]*from "\.\.\/modules\/verwaltung\/bueroTageEigene\.js"/);
   });
 
-  siPose(POSE_W1I3)("MaStunden hat den Abschnitt, mit `data-testid` und ohne neuen `data-anker` (s'allume quand M4 a posé la ligne)", () => {
+  it("MaStunden hat den Abschnitt, mit `data-testid` und ohne neuen `data-anker` (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("BESTÄTIGTE BÜROTAGE"));
     expect(zeile, "die Zeile des Abschnitts").toBeTruthy();
     expect(zeile).toContain('data-testid="ma-buerotage"');
@@ -116,13 +114,13 @@ describe("W1I.3 ④ der Schirm des Mitarbeiters zeigt sie wirklich", () => {
     expect(zeile).not.toContain("data-anker");
   });
 
-  siPose(POSE_W1I3)("der Abschnitt sagt dem Mitarbeiter auf Deutsch, was er sieht (s'allume quand M4 a posé la ligne)", () => {
+  it("der Abschnitt sagt dem Mitarbeiter auf Deutsch, was er sieht (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("BESTÄTIGTE BÜROTAGE"));
     expect(zeile).toContain("nur deine eigenen, nur das Datum");
     expect(zeile).toContain("Noch keine bestätigten Bürotage.");
   });
 
-  siPose(POSE_W1I3)("er bekommt SEINE Kennung mitgegeben, nicht die ganze Liste (s'allume quand M4 a posé la ligne)", () => {
+  it("er bekommt SEINE Kennung mitgegeben, nicht die ganze Liste (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("BESTÄTIGTE BÜROTAGE"));
     expect(zeile).toMatch(/maId:\(maByName\(sd,name\)\|\|\{\}\)\.id/);
   });
