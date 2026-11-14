@@ -355,6 +355,24 @@ const fichenText = fichen.map((f) => readFileSync(path.join(RACINE, "docs/schalt
 if (!schalterWort) {
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", UNKLAR,
     "aucun mot d'interrupteur dans le diff (_SCHALTER, schalterAn, read_from[…]). Soit ce rendu n'apporte aucun comportement neuf, soit il en apporte un SANS interrupteur : la porte ne sait pas lequel — à quatre yeux.");
+} else if (schluessel.size === 0) {
+  // Diagnostic ⑦ (décision M4 du 14.11 17:42Z) : schalterWort est vrai dès qu'un MOT
+  // d'interrupteur paraît, mais une clé ne se reconnaît qu'à sa PLACE (ORTE, plus haut).
+  // Quand l'ensemble des clés est VIDE, il n'y a rien à reprocher : la porte rendait donc
+  // PASSE — un vert muet, alors qu'elle n'avait rien lu. Mesure VERLAUF au 41 : 99 lectures
+  // neuves sur 109 invisibles. Un vert muet est pire que pas de porte.
+  const motsLignes = zugefuegt.split("\n")
+    .filter((l) => /_SCHALTER\b|schalterAn\(|SchalterSetzen\(|read_from\[/.test(l))
+    .map((l) => l.replace(/^\+/, "").trim())
+    .slice(0, 3)
+    .map((l) => (l.length > 120 ? `${l.slice(0, 117)}…` : l));
+  sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", UNKLAR,
+    "un mot d'interrupteur paraît dans le diff, mais aucune clé n'a pu être lue. La porte ne "
+    + "reconnaît une clé qu'à sa PLACE : posée sur un *_SCHALTER, ou passée en clair à "
+    + "schalterAn / perfSchalterAn / readFromKarte() / read_from. Le cas courant est une clé "
+    + "passée par une VARIABLE ou construite — la porte ne peut alors pas dire si elle est "
+    + "déclarée, ni laquelle c'est. À quatre yeux : citer la clé en clair (dans la fiche, ou "
+    + `dans le rendu). Ligne(s) en cause : ${motsLignes.join(" | ") || "(aucune ligne isolée)"}`);
 } else {
   const kandidaten = [...schluessel];
   const fehlt = [], gut = [];
