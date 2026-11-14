@@ -1,0 +1,65 @@
+# P3-P37 · src/styles.js · base candidat 41 @ef7531a740 · M1.allumage, 14.11.2026
+# REMPLACEMENT seul, 0 insertion (styles.js reste a 21440 lignes — verifie).
+#
+# Les 8 lignes sont les 8 regles .wm-resize du candidat. Cinq prennent le
+# contenu neuf, trois se vident :
+#  - 559, 560, 561 : E1 + E2 + E3 — des 600 px de large ET 600 px de haut, le
+#    Kasten ouvert reste COLLE en bas de la fenetre, la ou la ligne a ete tapee
+#    (il ne s'ouvre plus 4300 px plus bas) ; en fenetre BASSE (< 600 px de haut)
+#    il devient une feuille fixe sous la .mainbar ; et son `padding-right`
+#    (--wm-j-raum) laisse le coin du J libre, a chaque position de defilement.
+#  - 7061, 7062 : m1 — « HEUTE » depassait l'en-tete de son jour de 6 a 20 px a
+#    667/768/1024 ; l'en-tete passe a la ligne au lieu de deborder.
+#  - 7063, 7122, 14989 : les trois dernieres regles de la poignee, videes.
+#
+# SOURCE : @e6e1fb3e61 puis @8f9092633f puis @b6410db075 (forme finale).
+# Le candidat et la source sont ALIGNES sur ces numeros de ligne : verifie
+# ligne a ligne avant la pose.
+
+--- LIGNE 559
+ANCIEN:
+.wm-resize{max-width:980px;margin:8px auto 2px;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}
+NOUVEAU:
+/* 08.11.2026 · E1 (A 6e73, verdict C.rel-css d3du) : dès 600 px, le Kasten ouvert reste COLLÉ en bas de la fenêtre, là où la ligne a été tapée (il ne s'ouvre plus 4300 px plus bas) ; il défile dedans. Sous 600 px de large, rien ne change. E2 (6ics) : fenêtre basse (< 600 px de haut, paysage) : la tête collée prend 178 px, il ne reste pas de quoi partager plan et Kasten → la feuille fixe du téléphone. E3 (6ics) : le coin du J (.jd-knopf, 56 px à 16 px du bord) reste vide dans le Kasten collé, aucun bouton dessous. */
+
+--- LIGNE 560
+ANCIEN:
+.wm-resize-grip{width:56px;height:5px;border-radius:3px;background:${C.line};transition:background .12s}
+NOUVEAU:
+:root{--wm-kasten-hoch:62vh;--wm-j-raum:calc(56px + var(--sp-4) + var(--sp-2))}
+
+--- LIGNE 561
+ANCIEN:
+.wm-resize:hover .wm-resize-grip{background:${C.prim}}
+NOUVEAU:
+@media (min-width:600px) and (min-height:600px){.k2-detail{position:sticky;bottom:0;z-index:30;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;background:var(--flaeche);box-shadow:var(--sh-2);padding-right:var(--wm-j-raum)}}@media (min-width:600px) and (max-height:599px){.k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:var(--wm-kasten-hoch);overflow:auto;overscroll-behavior:contain;z-index:70;background:var(--flaeche);border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:var(--sh-2);padding:10px 8px calc(18px + env(safe-area-inset-bottom))}}
+
+--- LIGNE 7061
+ANCIEN:
+.wm-resize-grip{transition:background var(--tr)}
+NOUVEAU:
+/* 08.11.2026 · m1 (A 6e73) : « HEUTE » (.wm-today) dépassait l'en-tête de son jour, donc .wm, de 6 à 20 px à 667/768/1024 ; l'en-tête du jour passe à la ligne au lieu de déborder, le mot reste entier. */
+
+--- LIGNE 7062
+ANCIEN:
+[data-theme=dark] .wm-resize-grip{background:#3A4656}
+NOUVEAU:
+.wm .wm-linien .wm-kopf.today{flex-wrap:wrap;row-gap:2px;min-width:0}
+
+--- LIGNE 7063
+ANCIEN:
+[data-theme=dark] .wm-resize:hover .wm-resize-grip{background:#D8B978}
+NOUVEAU:
+
+
+--- LIGNE 7122
+ANCIEN:
+ .wm-resize{height:var(--tap)}
+NOUVEAU:
+
+
+--- LIGNE 14989
+ANCIEN:
+ .wm-resize{display:none}
+NOUVEAU:
+

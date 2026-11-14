@@ -1,0 +1,61 @@
+P3-P37 — Wochenplan dispo-saldo. M1.allumage, 14.11.2026, base candidat 41 @ef7531a740.
+
+CE QUI EST DANS CE DOSSIER, ET OU CA VA
+  agenten-design-blanc-addb.test.js      ->  src/__tests__/            (fichier ENTIER, reecrit)
+  mesures/wochenplan-kasten-klebt*.json  ->  scripts/css-mobil/        (mes mesures, voir plus bas)
+  mesures/dispo-saldo-wochenplan-mess.json -> scripts/css-mobil/
+
+A COTE, DANS T41/ :
+  P37.txt         App.jsx,   28 lignes remplacees, 0 insertion (22520 tenues)
+  P37-styles.txt  styles.js,  8 lignes remplacees, 0 insertion (21440 tenues)
+  P37-bancs.txt   6 lignes dans 5 fichiers (4 bancs + docs/DESIGN-PREMIUM.md)
+
+LES DEUX OUTILS DE MESURE sont deja sur ma branche m5/t41-plan-b-1114-r :
+  scripts/css-mobil/wochenplan-kasten-klebt.mjs
+  scripts/css-mobil/dispo-saldo-wochenplan-mess.mjs
+Ils ne mesurent rien tant que les lignes ne sont pas posees — c'est voulu : un
+outil se lit et se rejoue, une mesure se date.
+
+CES MESURES SONT LES MIENNES, pas celles de la source.
+Je ne recopie pas les .json de coord/dispo-saldo-wochenplan : ils ont ete releves
+le 08.11 sur un AUTRE ecran. Je les ai rejoues le 14.11 sur un arbre detache du
+candidat 41, lignes posees, serveur local (vite, localhost) — jamais staging, jamais prod.
+
+  dispo-saldo-wochenplan-mess : 14 tailles, 0 rouge.
+    Saldo, contrastes mesures : clair >=0 5,98:1 · clair <0 7,81:1 ·
+    sombre >=0 8,97:1 · sombre <0 7,10:1. (L'ancien #A5DBAA valait 1,6:1.)
+    Focus clavier : plus aucun arret « separator » — la poignee ne traine plus
+    dans l'ordre de tabulation ; le Kasten reste atteignable.
+  wochenplan-kasten-klebt : 7 tailles, 1 rouge. Les 3 mutants rougissent
+    comme ils doivent : nicht-klebend 16, klebt-niedrig 3, ohne-j-raum 4.
+    La garde fonctionne, mesuree ici, pas ailleurs.
+
+LE ROUGE, DIT EN ENTIER (c'est une question pour M4, pas un defaut cache)
+  768x1024, portrait tablette : « plan-verdeckt, Band 17 px < 80 ». Quand le
+  Kasten s'ouvre, il ne reste que 17 px de grille visibles entre l'en-tete du
+  plan et lui — la garde E2 en demande 80.
+  CAUSE MESUREE, et ce n'est pas la regle CSS : l'en-tete colle du plan
+  (.wm-kopfzeile, seul element colle, 61 px) n'etait PAS ENCORE EPINGLE dans ma
+  mesure — son bas tombait a 385 px, contre 178 px dans la mesure du 08.11. La
+  semaine de demonstration du candidat est plus courte : la page ne peut pas
+  defiler assez pour l'epingler (verifie : +400 px de defilement forces ne
+  changent rien). Le Kasten fait 62vh = 635 px, et 385 + 635 = 1020 sur 1024.
+  Aux DEUX autres tailles de bureau, mes chiffres tombent au pixel sur ceux du
+  08.11 : 1024x768 bande 87 = 87, 1440x900 bande 130 = 130.
+  DONC : soit on baisse --wm-kasten-hoch (62vh) pour cette bande de tailles,
+  soit on juge que l'en-tete non epingle sur une semaine courte n'est pas le
+  cas que E2 vise. C'est la decision B (rapport B.design 419p) qu'on touche :
+  je ne tranche pas a sa place, je pose le chiffre.
+
+CE QUI N'EST PAS REPRIS DE LA SOURCE, ET POURQUOI
+  - JOUBAR-TABELLE, ANKER-*, LIENS-*, et les autres tables fabriquees : elles
+    naissent a la pose, et JOUBAR m'est interdit.
+  - wochenplan-kasten-klebt-gegenprobe-981d07a678.json : une contre-epreuve
+    datee d'un autre arbre. Mes trois mutants la remplacent, releves ici.
+
+LA 29e LIGNE DE LA FICHE M3 N'EXISTE PLUS : le Saldo (App.jsx l.11209) porte
+deja var(--st-ok)/var(--st-gefahr) au candidat. 28 lignes, pas 29.
+
+PAS D'INTERRUPTEUR, et ce n'est pas un oubli : l'item RETIRE des lignes de
+App.jsx et de styles.js. Les conditionner demanderait d'en INSERER, ce que la
+regle des trois fichiers interdit. La fiche M3 ne prevoyait pas de cle non plus.

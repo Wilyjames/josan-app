@@ -1,0 +1,198 @@
+# P3-P37 · src/legacy/App.jsx · base candidat 41 @ef7531a740 · M1.allumage, 14.11.2026
+# REMPLACEMENT seul, 0 insertion (App.jsx reste a 22520 lignes — verifie).
+#
+# CE QUE CES 28 LIGNES FONT. La poignee .wm-resize ne reglait QU'UNE chose : la
+# borne `max-height` posee EN LIGNE sur .wm-scroll (300 px au depart) quand un
+# Kasten est ouvert. Decision B (rapport B.design 419p, 08.11.2026) : la borne
+# s'en va, la grille garde sa hauteur pleine — et la poignee part avec elle,
+# code compris, parce qu'une poignee qui ne regle plus rien trompe (S38).
+#  - 6484  : la signature de WochenboardGrid perd `maxH`
+#  - 6778  : .wm-scroll perd son style= en ligne
+#  - 7082  : l'etat mosaicH s'en va
+#  - 8356..8373 : le glisser, le clavier (RESIZE_SCHRITT, resizeTaste) et leur
+#                 commentaire — 18 lignes VIDEES, non commentees
+#  - 11950 : l'appel perd maxH={openBi!=null?mosaicH:null}
+#  - 12165..12170 : la poignee elle-meme (JSX + son commentaire), 6 lignes videes
+#
+# LA 29e LIGNE DE LA FICHE M3 EST DEJA AU CANDIDAT : le Saldo de la ligne Kosten
+# (l.11209) porte deja var(--st-ok)/var(--st-gefahr) ; il n'y a rien a y faire.
+#
+# SOURCE : coord/dispo-saldo-wochenplan @e6e1fb3e61. Les lignes ne sont PAS
+# recopiees de la source : chaque ancienne ligne est celle du CANDIDAT (qui
+# porte entre autres ngVon= de mae:client), et la transformation y est appliquee.
+#
+# POSE ET VERIFIE sur un arbre detache du candidat : 22520 lignes conservees,
+# eslint sans aucune faute neuve (les 6 fautes restantes sont celles du candidat,
+# l.127, 10203, 10231, 20188 x2, 20340), et plus une seule occurrence de
+# mosaicH / wm-resize / startResize / resizeTaste / maxH dans le fichier.
+#
+# LES BANCS VONT AVEC : voir P37/ dans ce meme dossier. Poser les lignes SANS
+# eux laisse 13 cas rouges.
+
+--- LIGNE 6484
+ANCIEN:
+function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
+NOUVEAU:
+function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
+
+--- LIGNE 6778
+ANCIEN:
+    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+NOUVEAU:
+    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+
+--- LIGNE 7082
+ANCIEN:
+  const[mosaicH,setMosaicH]=useState(300);
+NOUVEAU:
+
+
+--- LIGNE 8356
+ANCIEN:
+  const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
+NOUVEAU:
+
+
+--- LIGNE 8357
+ANCIEN:
+    const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
+NOUVEAU:
+
+
+--- LIGNE 8358
+ANCIEN:
+    const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
+NOUVEAU:
+
+
+--- LIGNE 8359
+ANCIEN:
+    window.addEventListener("mousemove",move);window.addEventListener("mouseup",up);window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",up);};
+NOUVEAU:
+
+
+--- LIGNE 8360
+ANCIEN:
+  // ============================================================
+NOUVEAU:
+
+
+--- LIGNE 8361
+ANCIEN:
+  //  05.09.2026 — LA POIGNÉE QUI NE S'ATTRAPAIT QU'À LA SOURIS.
+NOUVEAU:
+
+
+--- LIGNE 8362
+ANCIEN:
+  //
+NOUVEAU:
+
+
+--- LIGNE 8363
+ANCIEN:
+  //  `.wm-resize` ne portait QUE `onMouseDown`/`onTouchStart` : sans souris
+NOUVEAU:
+
+
+--- LIGNE 8364
+ANCIEN:
+  //  ni doigt, la mosaïque restait clouée à sa hauteur. Ce n'est pas un
+NOUVEAU:
+
+
+--- LIGNE 8365
+ANCIEN:
+  //  détail de confort — c'est la barre qui décide de la place laissée au
+NOUVEAU:
+
+
+--- LIGNE 8366
+ANCIEN:
+  //  Kasten ouvert au-dessus d'elle. La poignée devient un `separator`
+NOUVEAU:
+
+
+--- LIGNE 8367
+ANCIEN:
+  //  atteignable au clavier, et les flèches la déplacent par crans de 24 px
+NOUVEAU:
+
+
+--- LIGNE 8368
+ANCIEN:
+  //  DANS LES MÊMES BORNES que le glissé (160..760, `startResize` ci-dessus) :
+NOUVEAU:
+
+
+--- LIGNE 8369
+ANCIEN:
+  //  un seul domaine de hauteurs, quel que soit le geste.
+NOUVEAU:
+
+
+--- LIGNE 8370
+ANCIEN:
+  // ============================================================
+NOUVEAU:
+
+
+--- LIGNE 8371
+ANCIEN:
+  const RESIZE_SCHRITT=24;
+NOUVEAU:
+
+
+--- LIGNE 8372
+ANCIEN:
+  const resizeTaste=(e)=>{const d=e.key==="ArrowUp"?-RESIZE_SCHRITT:e.key==="ArrowDown"?RESIZE_SCHRITT:0;
+NOUVEAU:
+
+
+--- LIGNE 8373
+ANCIEN:
+    if(!d)return;e.preventDefault();setMosaicH(h=>Math.max(160,Math.min(760,h+d)));};
+NOUVEAU:
+
+
+--- LIGNE 11950
+ANCIEN:
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} ngVon={mae?(bi,d,pi)=>nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null:null} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+NOUVEAU:
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} ngVon={mae?(bi,d,pi)=>nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null:null} search={search} filters={filters} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+
+--- LIGNE 12165
+ANCIEN:
+    {/* La poignée se dit (`separator` horizontal), s'atteint au clavier et
+NOUVEAU:
+
+
+--- LIGNE 12166
+ANCIEN:
+        se déplace aux flèches — `resizeTaste`, l. ~4030. L'étiquette est le
+NOUVEAU:
+
+
+--- LIGNE 12167
+ANCIEN:
+        mot du `title`, déjà traduit : un lecteur d'écran ne lit pas « div ». */}
+NOUVEAU:
+
+
+--- LIGNE 12168
+ANCIEN:
+    {openBi!=null&&<div className="wm-resize no-print" role="separator" aria-orientation="horizontal" tabIndex={0}
+NOUVEAU:
+
+
+--- LIGNE 12169
+ANCIEN:
+      aria-label={tt("Ziehen, um die Grösse anzupassen")} onKeyDown={resizeTaste}
+NOUVEAU:
+
+
+--- LIGNE 12170
+ANCIEN:
+      onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
+NOUVEAU:
+
