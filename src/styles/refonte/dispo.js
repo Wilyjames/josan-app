@@ -305,6 +305,12 @@ ${alle(".kf-item", "padding:12px 14px")}
    + .grow{flex:1 1 0}. Il prend la base de son champ (24ch, comme .inp.w-text) : la barre passe à la ligne. */
 .ln-mgmt.rf-dispo-postfach>.plan-toolbar>.lbl.grow{flex:1 1 24ch;min-width:min(100%,24ch)}
 /* 14.11.2026 · RETOUR VOULU PAR LE PROPRIÉTAIRE (deux captures de la Dispo du bureau) : tout le bloc du hotfix du 13.11 (Planungsassistent « respire » : marges, barre, colonnes, bouton, lignes .geld-banner.reihe) est retiré ; le Planungsassistent et les lignes de la Dispo reprennent le CSS d'avant. Le hotfix 2 ci-dessous reste (dégagement de la bulle « J »). */
+/* 14.11.2026 · PASTILLES DE LA DISPO DU BUREAU (capture du propriétaire : « Karlsruhe West · 2026-11-09 (2) Antworten », ~2,2× plus hautes que « 26× überfällig »).
+   Cause mesurée : le bouton « Antworten » est un .linkbtn DANS la pastille ; la loi du pouce de styles.js (button / .linkbtn : min-height 44 px) le fait
+   monter à 44 px, donc la pastille à 50 px au lieu de 22,8 px (même chose avant le 13.11). À la souris seulement : au doigt la cible de 44 px reste. */
+@media (pointer:fine){
+ .dispo-plan .wchip>.linkbtn{min-height:0;min-width:0;display:inline;padding:0 2px;font-size:inherit;line-height:inherit;vertical-align:baseline}
+}
 /* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Deux règles, bornées à .dispo-plan :
    ① la bulle flottante de l'app (« J ») couvrait le coin bas-droit du corps et les « … h » des dernières lignes :
       le corps défilant garde 72 px libres en bas (≥ 621 px), la dernière ligne remonte au-dessus de la bulle ;
