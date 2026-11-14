@@ -11,21 +11,21 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
 ## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
 ## DÉPLOIEMENT n°6 : POSÉ EN PROD 01:04Z (14.11) @9af8019d5b (rech cartes 390 @89205b1387, clé éteinte + lohn-pause écran @62ecc34f0e). Vérifié par M5 : 4220..9af8 = 0 signature, 0 auteur « Claude », 22520/21440/1901.
-## DÉPLOIEMENT n°7 (02:00Z) — contrôle M5 de 01:47Z
-Base : 9af8019d5b. Têtes inchangées par ls-remote ; sur 9af8, 0 auteur « Claude », 0 signature, 22520/21440/1901.
-| hotfix | branche @tête | pièces | verdict M5 |
+## DÉPLOIEMENT n°7 : POSÉ EN PROD 01:49Z (14.11) @1c3b16b892 (ausgabe-art @68692a6372, 0 migration). Vérifié par M5 : 9af8..1c3b = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 01:50Z : material:ausgabe_ablage_foto (staging puis prod).
+## DÉPLOIEMENT n°8 (02:45Z) — contrôle M5 de 02:04Z
+Base : 1c3b16b892 (delta = src/modules/material/ + styles/refonte/material.js : allègement pour les autres).
+| hotfix | branche @tête (02:04Z) | pièces | manque |
 |---|---|---|---|
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @68692a6372 | ACCEPTÉ par M4 01:34Z (= bb71 rendu « défauts vus : 0 » + merge 9af8, vérifié par diff) | COMPLET |
-| rech Storno | m3/rech-v5-storno-39-1113 @e1f61f145c | aucun écran ; BON attendu avant 01:55Z | voir le bus : BON vu ou non à 01:47Z (ligne ci-dessous) |
-n°8 : bande Zentrale m4/hotfix-zentrale-390-1114 @090e5722f5 ; lnp3 @da84c5d783 ; ArbZG @9790e0352a : après la nav du 38.
-ALLUMÉ par M4 à 01:33Z (staging puis prod) : lohn:ohne_pause_schicht. Aucun poste n'est marqué « P0 » : rien ne change encore. Le marquage KW47 = QUESTION AU PROPRIÉTAIRE (il l'écrit dans l'app, ou M4 le fait).
-APRÈS le n°7 : allumage rechnung.register_v5.
-## TRAIN 38 (pose par UN commit de M4) — 01:32Z
-a/train38-1113 @f5698fe663 = 772a + 1 commit (acte de registre c-eventlog 101 → 102, OUI M4 01:18Z ; WORTLAUT recompilé ; 2 fichiers, aucun écran). Vérifié par M5 : 0 auteur « Claude », 0 signature, 22520/21440/1901.
-SUITE node : 8/8 FINIE (01:28Z). t03 v2 de ba-18 complet (node 7270/7270, nav 515/515). 
-NAV-REGEL 527 sur f5698 : nav37 lignes 1-264 (en tête) ; nav37b lignes 265-527 EN COURS SEULE depuis 01:37Z (le 38 prime, M4 01:34Z), rendu ~02:20Z.
-MANQUE : 2 rendus nav ; BON de chef-serveur-2 (~02:30Z). Puis M4 : file v2 (24 migrations) staging puis prod, commit unique, déploiement.
-INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (A8 : le 403 venait du banc, à confirmer par nav37), josan.vorwarnen, planung:arbzg_streng.
+| rech Storno | m3/rech-v5-storno-39-1113 @e1f61f145c | BON 01:56Z (3514/3517, 0 neuf) ; aucun écran | COMPLET (puis allumage rechnung.register_v5 par M4) |
+| bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @84176e9b03 (tête neuve) | — | BON ; rendu nav (après la nav du 38) |
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @da84c5d783 | — | 4 bis ; bancs ; rendu nav « défauts vus : 0 » |
+| ArbZG | m4/hotfix-arbzg-schalter-1113 @9790e0352a | — | si prêt ; 432680 |
+## TRAIN 38 (pose par UN commit de M4) — 02:04Z
+a/train38-1113 @f5698fe663 (vérifiée propre à 01:31Z, inchangée). Suite node 8/8 verte.
+NAV-REGEL : nav37 (lignes 1-264) RENDUE 02:00Z : 2486/2494, 0 sortante, 2 fichiers rouges : (1) notiz-rendu : connu, sous EIN seulement, défaut du banc (A8) : ne bloque pas la pose ; (2) lauf4/m4-rejeu-des-presumes : 558 au lieu de 562, ROUGE au 38, VERT en prod : NEUF, un compte, pas un écran : À TRANCHER par chef-serveur-2 / M4 avant le BON. nav37b (265-527) : en cours, rendu ~02:20Z.
+t03 v2 : PAS dans le 38 → 39.
+MANQUE : verdict sur le rouge « présumés 558 ≠ 562 » ; rendu de nav37b ; BON. Puis M4 : file v2 (24 migrations), commit unique, déploiement. M5 envoie « BON 38 » à M4 dès qu'il tombe.
+INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (tombe après un rendu nav vert du banc corrigé), josan.vorwarnen, planung:arbzg_streng.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |

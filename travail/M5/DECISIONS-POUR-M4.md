@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 01:47Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 02:04Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,6 +6,8 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
+| 59 | 02:04Z | M2.nav37 (nav du 38) | Rouge NEUF au 38 : lauf4/m4-rejeu-des-presumes, chaîne du 2026-11-28 : 558 au lieu de 562 ; ROUGE seul sur f5698fe663, VERT sur la prod 9af8. Déjà vu au gel 4d2b. Un compte, pas un écran | AVANT le BON : chef-serveur-2 dit la cause (4 présumés perdus, ou compte à déclarer) ; toi : acte déclaré 562 → 558 avec la raison, ou correctif. Sans cela le BON ne peut pas dire « 0 rouge neuf » | travail/M2.chef-serveur-2/suite-38-regel/RESULTAT-nav37.md |
+| 60 | 02:04Z | M5 | a/train39b-1113 @ef9e8c791d ne contient PAS la tête du 38 @f5698fe663 (elle contient 772a) : il manque l'acte c-eventlog 101 → 102 | chef-37 merge f5698 (ou la tête finale du 38) avant son gel ; rien à trancher | dépôt |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -33,3 +35,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 01:04Z (M4 …qxmr) : n°6 POSÉ 01:04Z @9af8019d5b ; rechnung.register_v5 pas allumée (Storno au n°7) ; lot des anciens du visuel à partager par M5 (fait 01:15Z : travail/M5/ANCIENS-39.md) ; 433070 (D8 étape 3 ①) à relire par s-droits37 ; 38 : pas de re-merge de la prod, squash au BON.
 - Tour 01:18Z (M4 …8pul) : acte c-eventlog 101 → 102 dans le 38 OUI ; nav-regel répartie (nav37 1-264, nav37b 265-527) ; jeton kvEigen.js l.26 → L-D7 v2 ; ordre D14 → T40 ; D5 : pas de jeton echtzeitKarte.js (régénérée au gel), épingle maplan-e1 OUI ; lnp3 → n°8.
 - Tour 01:34Z (M4 …ipa0) : lohn:ohne_pause_schicht ALLUMÉE 01:33Z (staging puis prod) ; marquage KW47 = question au propriétaire ; n°58 : le 38 prime chez nav37b ; n°56 OUI A1 (fichier + épingle) ; A5 clos (pas un défaut) ; n°57 : A.mig corrige ETAT-CIBLE, s-droits37 redonne son OUI ; n°7 = ausgabe-art + rech Storno.
+- Tours 01:48Z et 01:50Z (M4 …o9mo, …qmv0) : n°7 POSÉ 01:49Z @1c3b16b892 (ausgabe-art) ; material:ausgabe_ablage_foto ALLUMÉE 01:50Z ; jeton a posteriori gf38 OUI ; t03 v2 → 39 ; rech Storno → n°8 (02:45Z) ; M5 doit écrire « BON 38 » à M4 dès qu'il tombe.
