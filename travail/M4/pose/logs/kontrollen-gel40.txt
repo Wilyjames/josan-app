@@ -1,0 +1,99 @@
+# kontrollen · gel 40 · DIAG (M6.DIAG) · 14.11.2026 21:11Z → 21:17Z
+base : m4/train40-gel-1114 @6534be05d0 → @5fc8653fd6 (2 commits, poussés)
+commande : env -u VITE_SUPABASE_* (6) TZ=Europe/Berlin, worktree détaché
+
+## 1. bericht AVANT (node scripts/v10/lauf4/kontrollen.mjs --bericht)
+gesten 3878 jours 16
+  fehlendeFakten 0
+  schreibtOhneGarde 0
+  kontrollFaktenFehlen 1
+  ankerNichtImCode 495
+  ohneBasis 130
+  ohneFalschen 61
+  rechtNichtEntziehbar 22
+  refusOhneMotif 79
+  codeWiderspruch 29
+  sweepIrrtum 9
+  rueckwegAbweichung 25
+  zweifel 496
+  verschmolzen 95
+  nachErgaenzt 395
+  uhrNachProduzent 40
+  ohneSchirmLesen 289
+  glockeManquante 3
+  ruckwegSansInverse 50
+  lesenRemapVerfehlt 0
+
+## 2. --pruefen AVANT
+LAUF 4 · kontrollen : 3878 gestes sur 16 jours ; 0 faute(s) de schéma ; 6 fichier(s) à régénérer.
+  kontrollFaktenFehlen : 1
+  ankerNichtImCode : 495
+  ohneBasis : 130
+  ohneFalschen : 61
+  rechtNichtEntziehbar : 22
+  refusOhneMotif : 79
+  codeWiderspruch : 29
+  sweepIrrtum : 9
+  rueckwegAbweichung : 25
+  zweifel : 496
+  verschmolzen : 95
+  nachErgaenzt : 395
+  uhrNachProduzent : 40
+  ohneSchirmLesen : 289
+  glockeManquante : 3
+  ruckwegSansInverse : 50
+
+## 3. écriture des jours (passage 1)
+LAUF 4 · kontrollen : 3878 gestes sur 16 jours ; 0 faute(s) de schéma ; 6 fichier(s) réécrit(s).
+  kontrollFaktenFehlen : 1
+  ankerNichtImCode : 495
+  ohneBasis : 130
+  ohneFalschen : 61
+  rechtNichtEntziehbar : 22
+  refusOhneMotif : 79
+  codeWiderspruch : 29
+  sweepIrrtum : 9
+  rueckwegAbweichung : 25
+  zweifel : 496
+  verschmolzen : 95
+  nachErgaenzt : 395
+  uhrNachProduzent : 40
+  ohneSchirmLesen : 289
+  glockeManquante : 3
+  ruckwegSansInverse : 50
+
+## 4. LESEPLAN-P5 (ecran/leseplan.mjs)
+2026-11-26 : 287 passage(s), 304 lecture(s)
+2026-11-27 : 151 passage(s), 174 lecture(s)
+2026-11-28 : 244 passage(s), 278 lecture(s)
+2026-11-29 : 205 passage(s), 259 lecture(s)
+2026-11-30 : 171 passage(s), 195 lecture(s)
+2026-12-01 : 35 passage(s), 44 lecture(s)
+2026-12-02 : 21 passage(s), 22 lecture(s)
+2026-12-03 : 20 passage(s), 20 lecture(s)
+2026-12-04 : 41 passage(s), 41 lecture(s)
+2026-12-05 : 10 passage(s), 10 lecture(s)
+2026-12-06 : 20 passage(s), 20 lecture(s)
+2026-12-07 : 9 passage(s), 9 lecture(s)
+2026-12-08 : 9 passage(s), 9 lecture(s)
+2026-12-09 : 14 passage(s), 23 lecture(s)
+2026-12-10 : 14 passage(s), 15 lecture(s)
+2026-12-11 : 32 passage(s), 43 lecture(s)
+2026-12-12 : 12 passage(s), 16 lecture(s)
+2026-12-13 : 8 passage(s), 11 lecture(s)
+2026-12-14 : 36 passage(s), 43 lecture(s)
+2026-12-15 : 7 passage(s), 9 lecture(s)
+2026-12-16 : 38 passage(s), 44 lecture(s)
+2027-01-07 : 18 passage(s), 19 lecture(s)
+LAUF 4 · écran · leseplan : 1608 lecture(s) d'écran P5 en 1402 passage(s) sur 22 jour(s) — 451 par une vue hôte, 951 sans arrivée, 0 sans porte, 0 sans compte (213 écartée(s) de l'écran par le Drehbuch, dont 0 sans porte et 10 sans compte) → /tmp/claude-0/-home-user-josan-app/a00e3458-fd2c-53f8-a2ea-8f168069cfd4/scratchpad/wt-g40/docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json
+
+## 5. gate-sweep.json (ERZEUGEN=1 gate-sweep.test.js)
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+les jours dépendent du registre : passage 2 des jours (4 fichiers réécrits, 3877 gestes), passage 3 du registre = identique au passage 2 (hors erzeugtAm) → point fixe
+PROFIL-TAGE : profil-tage.mjs, 8001 gestes, 97 trous sur 16 profils x 28 jours
+
+## 6. APRÈS : --pruefen = 0 fichier à régénérer, fehlendeFakten = 0
+## 7. bancs (9 fichiers : kontrollen, ecran-leseplan, invariant-refus-motif-plein, kontrollen-motif, konversion-1-7, leser-anker, profil-tage, seiten-abdeckung, gate-sweep)
+ Test Files  9 passed (9)
+      Tests  146 passed (146)
