@@ -1615,6 +1615,13 @@
       "trigger:app_state.trg_17_lohneinstellungen_garde_neu",
       "trigger:dokumente_wache_probe.probe_trg_17_lohneinstellungen_garde"
     ],
+    "20261113433490": [
+      "funktion:app_state_ma_dokumente_basis(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "funktion:ln_sakra_fassung_grund(p_alt jsonb, p_dok jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_dokumente_basis(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "koerper:ln_sakra_fassung_grund(p_alt jsonb, p_dok jsonb, p_id text, p_name text)"
+    ],
     "20261113433710": [
       "funktion:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)",
       "koerper:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)"
