@@ -9,14 +9,14 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js";   // M2 hotfix marge : la part d'une facture, une seule règle
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js";   // M2 hotfix marge : la part d'une facture, une seule règle import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // ST-17 (train 42)
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // ST-17 (train 42) : statistik:eingang_gedeckelt
+import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
