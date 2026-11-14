@@ -235,3 +235,11 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 - M4 garde son tour de 10 min (scheduled task) : bus, décisions, feu prod. M6 crée le sien.
 - Les messages pour M4 restent dans inbox/M4. M6 lit inbox/M6, et il lit aussi une fois inbox/M4 depuis 15:00Z pour le contexte (sans acquitter à la place de M4).
 - Le témoin kontrollen de M4 (corrections locales, jamais poussées) est remplacé par b036af68fc de DIAG (fichiers de jour identiques, vérifié au gel 39). Rien n'est perdu.
+
+---------------------------------------------------------------------------------------------------
+## 10. HISTORIQUES (Verlauf) — ordre du propriétaire, 17:30Z
+- travail/M4/TRANSFERT/verlauf/<FENÊTRE>.md : l'historique NETTOYÉ de chaque session (M4 déjà fait : 2 790 messages, de la 1re seconde jusqu'au transfert, avec les résumés de compaction). Les autres fenêtres le déposent maintenant. CTRL le dépose dans controle/VERLAUF-CTRL.md, et M4 le recopie.
+- Il contient : chaque message de l'humain, chaque texte de l'assistant, chaque ENVOI à une autre fenêtre (en entier), et une ligne par appel d'outil.
+- Ce qui en est retiré : les sorties brutes des outils (données de prod possibles), les rappels système, les e-mails, les jetons et les noms de personnes repérés à la relecture (règles dures). Pour le détail d'une sortie, refais la commande.
+- Outil : outils/m4/verlauf-export.py (python3 -I). Les noms à masquer se passent sur la ligne de commande, jamais dans un fichier.
+- M6 et chaque fenêtre neuve LISENT l'historique de la fenêtre qu'ils remplacent AVANT de travailler. Commence par la fin : la dernière heure dit où l'on en était.
