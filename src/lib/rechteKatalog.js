@@ -163,6 +163,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
     ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
     ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
+    ["lohn.urlaubkuerzung_entscheiden", "Lohn", "Kürzung des Urlaubsanspruchs entscheiden", "Sieht im Lohn-Monat den Vorschlag „Urlaubsanspruch kürzen wegen unbezahlter Abwesenheit“ und entscheidet: Kürzung anwenden (Tage änderbar, Grund) oder nicht kürzen. Ohne dieses Recht: kein Vorschlag, keine Kürzung.", ["master", "lohn"]],   // P48 (train 42) : texte et standard = 20261113433310 (B5) ; la GF s'y ajoute sous l'interrupteur de B5 (433790), voir urlaubKuerzungGfAn en fin de fichier
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 
@@ -173,6 +174,7 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
+  "lohn.urlaubkuerzung_entscheiden",   // P48 : jugé par la garde de B5 (20261113433310)
   "ln.sakra_aendern",   // P94 : jugé par ln_sakra_fassung_grund (20261113433490)
   "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
@@ -288,4 +290,14 @@ import { schalterAn } from "./schalterKarte.js";   // T40 B : lecteur pur, posé
 export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
 export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
 function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
-function sonderStandard(s) { return s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn() ? [] : [...s.standard]; }
+// P48 · 14.11.2026 (train 42, M2.a2-droits) : lohn.urlaubkuerzung_entscheiden est AUSSI à la Geschäftsführung
+//  (433790, GF-05) — mais seulement interrupteur de B5 AN (read_from["lohn:urlaub_kuerzung_entscheidung"] = "an"),
+//  comme le serveur. AUS : standard [master, lohn] = 433310, octet pour octet. Rien n'est retiré à personne.
+export const URLAUB_KUERZUNG_RECHT = "lohn.urlaubkuerzung_entscheiden";
+export const URLAUB_KUERZUNG_SCHALTER = "lohn:urlaub_kuerzung_entscheidung";
+function urlaubKuerzungGfAn() { try { return schalterAn(URLAUB_KUERZUNG_SCHALTER) === true; } catch { return false; } }
+function sonderStandard(s) {
+  if (s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn()) return [];
+  if (s.recht === URLAUB_KUERZUNG_RECHT && urlaubKuerzungGfAn()) return [...new Set([...s.standard, "chefin"])];
+  return [...s.standard];
+}
