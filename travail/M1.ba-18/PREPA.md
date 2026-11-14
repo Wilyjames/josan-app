@@ -20,3 +20,15 @@ Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunf
 Prêt à partir dès le gel : UK-01 (jeton backup.js à demander à M5 au gel ; SQL 432590 à remettre à M1.a3-sql).
 
 09:13Z — contrôle contre le candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (M5 …rla9, lecture seule) : mêmes résultats que contre le 39. UK-01 0 conflit (22 fichiers, +877) ; UK-06, UK-12, UK-13 : 1 conflit chacun dans le couloir ; UK-05, UK-07/08, UK-10 : conflits surtout hors couloir (je ne reprends que la part Unterkunft) ; UK-04 et ST-14 : 0. Pas de recalage : je règle les conflits moi-même, sur le gel définitif.
+
+## UK-12 — preuve pour le retrait (M5 …pxuu), 10:00Z
+Source coord/unterkunft-f2 @4a3414d098 ; ses gestes d'app, un par un, contre PROD @86cba9abef :
+| geste | commit source | PROD |
+|---|---|---|
+| K17 : « Storniert » compte au verrou du mois comme « Beendet » | 4a3414d098 | src/modules/unterkunft/monatsTore.js:202 (même ligne) |
+| K17 : « Storniert » refusé par le crayon (« Stornieren nur über „Stornieren“ … ») | 4a3414d098 | src/modules/unterkunft/repository.js:1475 (même ligne) |
+| F2-3 : l'échéance payée d'avance suit la hausse de loyer (Soll), l'Ist reste ; échéance en mois clos gardée | 4bf27fdf1b | src/modules/unterkunft/repository.js:1673-1680 (forme plus neuve : `imTerm` exclut aussi un contrat storniert) |
+| K14 : Austritt, séjour futur retiré (tracé « entfernt (künftig) »), séjour daté qui dépasse borné | ba36efba55 | src/modules/unterkunft/repository.js:857 et :869 (mêmes lignes) |
+Les 2 lignes que la fusion à blanc montre encore côté branche (imTerm, écriture zahlungen) sont l'ANCIENNE forme des lignes 1673-1680 de PROD : rien à reprendre.
+Verdict code : UK-12 DÉJÀ EN PROD.
+Contrôle visuel 390 et 1280 EN LOCAL : demandé à M2.nav37 (ma règle : navigateur seulement par M2.nav37 / M2.nav37b) — en attente. Écrans : Unterkunft › Verträge (crayon d'un contrat, statut « Storniert » refusé ; bouton « Stornieren ») et Unterkunft › Zahlungen (échéance d'un contrat dont le loyer monte).
