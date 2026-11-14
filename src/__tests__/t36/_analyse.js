@@ -25,7 +25,7 @@ export function wo(name, modul) {
  *  `ersatz` : des lignes RESTÉES dans App.jsx par décision (T36 : rechtUmschalten/rechteStandard, le drehbuch les
  *  cite). Le module les reçoit par UNE ligne d'appel ; l'analyse remet les lignes d'App.jsx (lues par leur NUMÉRO)
  *  à la place de cette ligne : le texte remonté doit être celui d'avant, octet pour octet. */
-export function analyse(name, modul, ersatz = []) {
+export function analyse(name, modul, ersatz = [], rueck = []) {   // design-stamm-5 : `rueck` = corrections déclarées APRÈS le déplacement, ramenées au texte d'avant (nombre exact exigé)
   const datei = wo(name, modul);
   let src = readFileSync(datei, "utf8");
   if (datei !== APP_DATEI) {
@@ -36,6 +36,11 @@ export function analyse(name, modul, ersatz = []) {
       if (i < 0) throw new Error(`ersatz : ligne d'appel « ${e.aufruf} » absente de ${rel(datei)}`);
       zeilen.splice(i, e.bis - e.von + 1, ...app.slice(e.von - 1, e.bis));   // la ligne d’appel et ses lignes vides : même numérotation que le texte d’avant
       src = zeilen.join("\n");
+    }
+    for (const r of rueck) {
+      const n = src.split(r.neu).length - 1;
+      if (n !== r.anzahl) throw new Error(`rueck : « ${r.neu} » trouvé ${n} fois dans ${rel(datei)}, ${r.anzahl} attendu(s)`);
+      src = src.split(r.neu).join(r.alt);
     }
   }
   const ast = parse(src, { sourceType: "module", plugins: ["jsx"] });
