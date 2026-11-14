@@ -817,12 +817,12 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         ============================================================ */}
     {darfRegelnAendern&&funktionenDarf&&<Sec n="🧩" t="FUNKTIONEN — EIGENE ERGÄNZEN"
       sub="Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.">
-      <div className="table-scroll"><table className="tbl">
+      <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Herkunft")}</th><th/></tr></thead>
         <tbody>
           {FUNKTIONS_KATALOG.filter(f=>EINGEBAUTE_CODES.includes(f.code)).map(f=>(
-            <tr key={f.code}><td><b>{f.code}</b></td><td>{f.kuerzel}</td><td>{f.name}</td>
-              <td><span className="fns">{tt("Nachweis (fest)")}</span></td><td/></tr>))}
+            <tr key={f.code}><td data-lbl={tt("Code")}><b>{f.code}</b></td><td data-lbl={tt("Kürzel")}>{f.kuerzel}</td><td data-lbl={tt("Bezeichnung")}>{f.name}</td>
+              <td data-lbl={tt("Herkunft")}><span className="fns">{tt("Nachweis (fest)")}</span></td><td data-lbl=""/></tr>))}
           {((sd.funktionen)||[]).map((f,i,arr)=>{
             const gueltig=!!eigeneFunktionPruefen(f);
             const kollision=EINGEBAUTE_CODES.includes(String(f.code||"").trim())||arr.findIndex(x=>String(x.code||"").trim()===String(f.code||"").trim())<i;   /* P099-04 : un code déjà pris par une ligne d avant se dit aussi */
@@ -835,14 +835,14 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               if(!vorher&&nachher)logEreignis({domaene:"stammdaten",aktion:"funktion_angelegt",
                 ref:nachher.code,vorher:"—",nachher:`${nachher.code} ${nachher.kuerzel}`}).catch(()=>{});};
             return(<tr key={"eigen"+i}>
-              <td><input className="inp cell w-menge" value={f.code||""} placeholder="450"
+              <td data-lbl={tt("Code")}><input className="inp cell w-menge" value={f.code||""} placeholder="450"
                 onChange={e=>schreib({...f,code:e.target.value.replace(/\D/g,"").slice(0,3)})}/></td>
-              <td><input className="inp cell w-kurz" value={f.kuerzel||""} placeholder="FLAPO"
+              <td data-lbl={tt("Kürzel")}><input className="inp cell w-kurz" value={f.kuerzel||""} placeholder="FLAPO"
                 onChange={e=>schreib({...f,kuerzel:e.target.value})}/></td>
-              <td><input className="inp cell" value={f.name||""} placeholder={tt("Bezeichnung")}
+              <td data-lbl={tt("Bezeichnung")}><input className="inp cell" value={f.name||""} placeholder={tt("Bezeichnung")}
                 onChange={e=>schreib({...f,name:e.target.value})}/></td>
-              <td><span className="fns">{kollision?tt("Code ist schon vergeben"):gueltig?tt("aktiv"):tt("unvollständig — wirkt noch nicht")}</span></td>
-              <td><button className="edp-del" title={tt("Funktion entfernen")} onClick={()=>{
+              <td data-lbl={tt("Herkunft")}><span className="fns">{kollision?tt("Code ist schon vergeben"):gueltig?tt("aktiv"):tt("unvollständig — wirkt noch nicht")}</span></td>
+              <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Funktion entfernen")} onClick={()=>{
                 const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
                 logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),
                   vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
@@ -864,7 +864,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         const bekannt=(c)=>!!c&&funktionsLabel(c)!==String(c);
         const paarText=(p)=>(p&&bekannt(p.erste)&&bekannt(p.zweite)&&p.erste!==p.zweite)?`${funktionsKuerzel(p.erste)}/${funktionsKuerzel(p.zweite)}`:"";
         return(<>
-      <div className="table-scroll"><table className="tbl">
+      <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Erste Funktion (zählt für den Lohn)")}</th><th>{tt("Zweite Funktion")}</th><th>{tt("Im Menü")}</th><th/></tr></thead>
         <tbody>{zeilen.map((p,i)=>{
           const schreib=(np)=>{schreibListe(zeilen.map((x,j)=>j===i?np:x));
@@ -875,9 +875,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           const wahl=(feld)=>(<JosanWahl className="inp cell" value={bekannt(p[feld])?funktionsLabel(p[feld]):""}
             onChange={e=>schreib({...p,[feld]:funktionsCode(e.target.value)||""})}>
             <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>);
-          return(<tr key={"paar"+i}><td>{wahl("erste")}</td><td>{wahl("zweite")}</td>
-            <td><span className="fns">{paarText(p)?<b>{paarText(p)}</b>:tt("unvollständig — erscheint noch nicht im Menü")}</span></td>
-            <td><button className="edp-del" title={tt("Paar entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
+          return(<tr key={"paar"+i}><td data-lbl={tt("Erste Funktion (zählt für den Lohn)")}>{wahl("erste")}</td><td data-lbl={tt("Zweite Funktion")}>{wahl("zweite")}</td>
+            <td data-lbl={tt("Im Menü")}><span className="fns">{paarText(p)?<b>{paarText(p)}</b>:tt("unvollständig — erscheint noch nicht im Menü")}</span></td>
+            <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Paar entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
               if(paarText(p))logEreignis({domaene:"stammdaten",aktion:"doppelfunktion_entfernt",ref:`${p.erste}/${p.zweite}`,
                 vorher:paarText(p),nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
         </tbody></table></div>
@@ -920,7 +920,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           donc la règle normée de P0 (`.tbl th.num`, `.tbl td.num`) l'atteint :
           il suffisait de nommer la colonne. Le code s'aligne à droite, en
           chiffres tabulaires, comme tout nombre de la maison. */}
-      <div className="table-scroll" data-anker="stammdaten.kombinationen"><table className="tbl">
+      <div className="table-scroll ts-karten" data-anker="stammdaten.kombinationen"><table className="tbl tbl-karten">
         <thead><tr><th className="num">{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Erste Funktion (zählt für den Lohn)")}</th>
           <th>{tt("Zweite Funktion")}</th><th>{tt("Aktiv")}</th><th>{tt("Gültig ab")}</th><th>{tt("Im Menü")}</th><th/></tr></thead>
         <tbody>{zeilen.map((k,i)=>{
@@ -941,29 +941,29 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             onChange={e=>schreib({...k,[feld]:funktionsCode(e.target.value)||""})}>
             <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>);
           return(<tr key={"kombi"+i} data-anker="stammdaten.kombinationen.zeile">
-            <td className="num"><input className="inp cell mat-mg" data-anker="stammdaten.kombinationen.code" inputMode="numeric" value={k.code||""} placeholder="302"
+            <td className="num" data-lbl={tt("Code")}><input className="inp cell mat-mg" data-anker="stammdaten.kombinationen.code" inputMode="numeric" value={k.code||""} placeholder="302"
               onChange={e=>schreib({...k,code:e.target.value})}/></td>
-            <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BAE"
+            <td data-lbl={tt("Kürzel")}><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BAE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
-            <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
+            <td data-lbl={tt("Erste Funktion (zählt für den Lohn)")} data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-lbl={tt("Zweite Funktion")} data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
             {/* 01.10.2026 · Wortlaut 331 (mesure de la fenetre 4) : la SEULE case de la
                 maison sans etiquette. La cible d une case est son etiquette, que la
                 feuille porte a 44 px ; nue dans sa cellule, celle-ci restait a 24 px. */}
-            <td className="c"><label aria-label={tt("Aktiv")}><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
+            <td className="c" data-lbl={tt("Aktiv")}><label aria-label={tt("Aktiv")}><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
               onChange={e=>schreib({...k,aktiv:e.target.checked})}/></label></td>
-            <td><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
+            <td data-lbl={tt("Gültig ab")}><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
               onChange={e=>schreib({...k,gueltigAb:e.target.value})}/></td>
             {/* LE VERDICT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un
                 bouton — et un champ encore incomplet n'est pas une erreur : il
                 est EN COURS DE SAISIE, et il le dit. */}
-            <td><span className="fns" data-anker="stammdaten.kombinationen.verdikt">{g.ok
+            <td data-lbl={tt("Im Menü")}><span className="fns" data-anker="stammdaten.kombinationen.verdikt">{g.ok
               ?(aktiveCodes.has(g.wert.code)
                 ?<b>{g.wert.code} {g.wert.kuerzel}</b>
                 :<span className="wchip slate">{tt("nicht in Kraft")}</span>)
               :(g.grund==="unbekannt"||!clean(k.code)
                 ?tt("unvollständig — erscheint noch nicht im Menü")
                 :<span className="wchip red" title={tt(g.text)}>⚠ {tt(g.text)}</span>)}</span></td>
-            <td><button className="edp-del" data-anker="stammdaten.kombinationen.entfernen" title={tt("Kombination entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
+            <td data-lbl={tt("Entfernen")}><button className="edp-del" data-anker="stammdaten.kombinationen.entfernen" title={tt("Kombination entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
               if(g.ok){const e=kombinationEntferntEreignis(g.wert);
                 logEreignis({domaene:"stammdaten",aktion:e.aktion,ref:g.wert.code,
                   vorher:e.detail,nachher:"—",details:{erste:e.erste,zweite:e.zweite}}).catch(()=>{});}}}>{tt("×")}</button></td></tr>);})}
