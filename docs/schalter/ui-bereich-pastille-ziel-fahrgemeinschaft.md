@@ -7,8 +7,10 @@ Keine Migration. Bank: `src/__tests__/m5-t42-g4/g4-fg-pastille-ziel.test.js` (AU
 ## Was der Schalter hier tut
 - AUS (Standard, kein Eintrag): wie bisher in Prod. Die Tür bekommt dieselben Angaben wie heute ; ein Klick auf den
   Bereich öffnet seinen ersten Reiter.
-- AN: der Aufrufer gibt der Tür zusätzlich `zahlReiter` mit — für jede gezählte Pastille den Reiter, der die Zahl trägt:
-  „Vorschläge & Optimierung“ → „Vorschläge“, „Probleme“ → „Probleme“. Was die Tür damit tut, regelt RAPPELS.
+- AN: der Aufrufer gibt der Tür zusätzlich `zahlReiter` mit, Form (b) (Entscheid M4, 14.11.):
+  `{ [bereichId]: [ { seg, n }, … ] }`, geordnet. Die Pastille zeigt die Summe der n, der Klick öffnet den ersten Reiter mit n > 0.
+  FG: „Vorschläge & Optimierung“ → `[{ seg: "vorschlaege", n: Vorschläge des Tages }]`, „Probleme“ → `[{ seg: "probleme",
+  n: offene Probleme }]`. Die Zahlen sind dieselben wie heute. Was die Tür damit tut, regelt RAPPELS.
 
 ## Einschalten
 ```sql
