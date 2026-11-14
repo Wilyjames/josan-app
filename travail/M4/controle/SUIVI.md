@@ -551,3 +551,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - RAPPELS 42 : B17 DÉCIDÉ (a) (masque seulement pour qui ne décide pas ce type ; AUS) ; P106 part 1 @7467e061d5, part 2 → TROUS P106-KARTEN ; P100 m-R1 COUVERT ; G4 au 42 sous AUS ; P101 parts 2-3 = A21 (client gruppen.js à RAPPELS), part 1 → M4.
 - Allumages 38 : n°1, n°7, notiz = captures OK sur cad00277cf → après pose du 39.
 - 12:18:49Z : E3 / E4 RESTENT au 42 (M4 12:15Z) ; E3 inerte ; allumages blob=aus dans le bloc APRÈS 43 (ALLUMAGES-43). A16 validé sous condition (banc LN/Material + quatre yeux a2-droits). Gel 39 restants : liens (RAPPELS), rollen (a2-droits m4/t39-rollen-1114), t36 e1 ×2 (M3), v10.loi (DIAG m4/t39-loi-1114).
+
+## 12:32Z — rendus vérifiés par commande
+- A12 m4/t42-droits-1114@3112d6eae3 : A12.ANCIENNE = P47.NOUVELLE (octet pour octet) → ASM-41-42, ordre P47 puis A12.
+- E3 m4/t42-socle-1114@e81bba008e : backendFlag.js garde 403 lignes, 1 ligne remplacée (bloc 400–403). Aucune ligne T4x ne vise l.403 (H4 vise l.20 seul) → ASM-41-42 (42).
+- cand40 v2 @88afc33dc0 (ASM-40) : H10 jusqu'à @4b1a51db68, porte avec --e64-depuis = 0 refus. P04–P07 restent dehors.
+- RAPPELS liens ⑧ et a2-droits rollen : relancés à 12:34Z (toujours absents d'origin).

@@ -38,3 +38,5 @@
 - SOCLE (12:25Z) : tout wagon qui ajoute un motif, un attrapeur ou une clé gardée sur l'appareil doit s'attendre à un banc-garde à liste EXACTE (n404, n339, GEMERKTE_SCHALTER) : mettre le compte à jour avec la raison de chaque entrée, et PROUVER la garde dans les deux sens (une entrée fausse de plus → rouge). Jamais assouplir la garde.
 
 - E78 (12:29Z) : aucun prénom, même fictif ou de la graine, dans le bus ni dans un relevé. Avant de déposer un relevé de capture : grep sur le texte capturé, et remplacer le prénom par « compte MA de la graine ».
+
+- SOCLE E3 (12:32Z) : pour prouver un rouge, ne jamais SUPPRIMER un fichier neuf non commis. Le copier de côté (cp), puis le remettre. Même famille que le piège n°3.
