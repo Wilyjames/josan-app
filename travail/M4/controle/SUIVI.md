@@ -1015,3 +1015,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 17:40Z — 42 @c3ee45843a, P48 + P94 catalogue
 - 42 = @c3ee45843a (+ banc B14 serveur 68a748a8e6), 10/10, E64 = 0.
 - a2-droits m4/t42-droits-p48-1114 @c69231f4d5 (base 9982329b92) : P94 catalogue (ln.sakra_aendern), P48 (lohn.urlaubkuerzung_entscheiden, chefin seulement sous lohn:urlaub_kuerzung_entscheidung AN), recapture e2 +1433 avec 2 clauses nommées. 5 fichiers +73/-10, E64 = 0, 0 assertion retirée. CONFORME pour CTRL ; relecture tierce SOCLE avant la pose.
+
+## Passe 17:39Z (écrite 17:44Z, date -u)
+- PERF H10 (a) m4/t42-h10-grant-1114@d417f384d7 : CONFORME par commande (base 039db1b066 ⊂ 42, 1 commit, E64 0, +52/−5, 0 DELETE, 0 assertion retirée, grant dans le do $do$ gardé, public/anon/authenticated révoqués). → ASM-41-42 cherry-pick au 42 @c3ee45843a. A.mig informé.
+- VERLAUF : historique @f864e32fc9 (997 msg) répondu en direct à M4 sur son ordre nommé ; F8 lecture seule, plan avant code.
+- m3/* : t42b-plan-b 54c57c417a→9fa439735b et t42c-ln-a a13287cd65→608dcaaa49, avance rapide, auteurs M3.plan-b / M3.lnp3 (les commits ASM-41-42 viennent d'une fusion du 42 DANS la branche m3, faite côté M3), E64 0. Aucune fenêtre M4 n'a poussé sur m3/*. Base m3-n2 mise à jour (191).
+- 608dcaaa49 = correctif kein_recht P94 (sakraAendern.js 3/3) → débloque P94 client.
+- Refus : 0 planifié.
+- Verrou 39 : attend nav37 (60 captures 1440 + 2 cloche 390).
