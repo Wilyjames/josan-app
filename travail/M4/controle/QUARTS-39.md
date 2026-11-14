@@ -5,7 +5,7 @@
 | 1/4 | PERF | en cours | | | |
 | 2/4 | DIAG | en cours | | | |
 | 3A | DATENCENTER | partiel 2/9 paquets (fin ≈ 11:35Z) | 1000 | 2 / 5 | 3 tests (1 fichier) |
-| 3B | VERLAUF | partiel 1/4 paquets (fin ≈ 11:35Z) | 1129 | 2 / 3 | 3 tests (2 fichiers) |
+| 3B | VERLAUF | RENDU (4/4 paquets) | 4050 fichiers ; 38701 tests : 38587 V / 4 R / 110 S | 4 rouges (3 fichiers) | 3 neufs (w2-datenschicht ×2, m02) + 1 déjà en prod (stamm-oeffnen-browser) |
 | 4/4 | RAPPELS | RENDU 2026-11-14T10:39Z | 2025 | 8 / 14 | 7 fichiers |
 
 ## Quart 4/4 (RAPPELS) — rouges
@@ -42,3 +42,12 @@ Rejeu isolé sur le gel : les 8 fichiers restent rouges (déterministes). Logs c
 | lauf4/sceaux-morts-aucun-de-plus ② (12 sceaux) | OUI, mêmes 12 | dette, pas au gel |
 | q6-app-1112/kraftstoff-adressen-freigegeben (2 imports rechte.js dans App.jsx l.227/289) | fichier absent, défaut présent en prod | App.jsx = lignes ; porteur à nommer par M4 |
 | parcours-015-1111/tl-abwesenheiten-schirm, tl-antraege-schirm : REFUS de garde (lanceur-sur.sh absent du gel, vit sur m2/piege-proxys-1112 @497c453ffc) | — | ÉCART E52 : à inscrire au train (rien ne se perd) |
+
+## Quart 3B — RENDU complet 2026-11-14T11:14Z
+- paquet 4 : src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser « EIN · requêtes Büro ≤ 4, GF ≤ 3 » : ROUGE AUSSI EN PROD (même message, 4e requête rpc/app_state_eigen_viele_lesen[state:buerokonfig]) → dette, pas au gel.
+
+## Rouges signalés hors quarts (2026-11-14T11:14Z)
+| fichier > test | source | sur le candidat | prod | suite |
+|---|---|---|---|---|
+| preuves-1111/p068-azk-ungueltig | SOCLE (balayage voisin) | rouge, en-tête « ROUGE VOULU » (P068 AZK-Korrektur, zone Lohn) | à vérifier | M4 : banc rouge voulu dans la base = porte du gel ? porteur Lohn (M3) |
+| m2-t12/t12-etat-cible ③ | a2-droits | rouge sur la base nue (ETAT-CIBLE porte read_from d8:ohne_zuweisungen, aucune migration du candidat ne la lit) | à vérifier | A.mig (lié à m02 / 433070) |

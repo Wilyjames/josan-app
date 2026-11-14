@@ -93,7 +93,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 B8 | 40 | M4 | ? | PRÉVU | — | — | Client « Schicht nach dem Versand » juge comme le serveur |
 | P2 C1 | 40 | M4 | M4.nav37 | PRÉVU | — | — | AuthGate ne lit plus `profiles` sans session (refus 42501 anonyme) |
 | P2 C3 | 40 | M4 | ? | PRÉVU | — | — | Stammdaten : un échec de lecture des comptes (admin-accounts 404) ne l |
-| P2 C7 | 40 (P100-11) / 42 (04-6) | M4 | M4.nav37 | PRÉVU | — | — | Mot de passe : erreur en allemand (passwortFehlerText) ; une seule sou |
+| P2 C7 | 40 (P100-11) / 42 (04-6) | M4 | M4.nav37 | CONTRÔLE au 40 : couvert par la base, sans code | travail/M2.nav37/c7-40/RENDU-C7.md @7e8884710 (16 captures, 0 défaut) ; reste de 04-6 à relire au 42 | 2026-11-14T11:14Z | Mot de passe : erreur en allemand (passwortFehlerText) ; une seule sou |
 | P2 E1 | 40 | M4 | M4.A.mig | PRÉVU | — | — | D8 ⑥ : zuweisungen à l'arrêt pour les clients (garde trg_000_d8_zu) ;  |
 | P2 F2 | 40 | M4 | M4.A.mig | PRÉVU | — | — | R2 : la purge de rétention S2 n'est plus vue comme une cassure de la c |
 | P2 F6 | 40 | M4 | M4.hotfix-tank | PRÉVU | — | — | Plan : une semaine archivée ne revient plus par plan:index ni par la c |
