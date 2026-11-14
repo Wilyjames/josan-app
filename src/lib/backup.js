@@ -2264,7 +2264,7 @@ async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   
   for (const k of Object.keys((filet && filet.keys) || {})) if (!notiz.versucht.has(k) && !parPraefixe(k) && !frischGelesen(k)) unsicher.add(k);
   const l = [...unsicher];
   if (l.length) throw Object.assign(new Error(`${was} nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""})`), { h3Unsicher: l.slice() });   // F8 (14.11.2026, jeton M4) · REMPLACEE, JAMAIS INSEREE. Le refus de R24-01 est INCHANGE : meme classe, meme message, mot pour mot. Il porte en plus le NOM des cles non sures, pour que la ligne de Verlauf du refus puisse les nommer au lieu de recopier un texte (lib/kaskadeFotoH3.js#unsichereSchluessel).
-  return (filet && typeof filet === "object" && !Array.isArray(filet)) ? { ...filet, h3: { geprueft: notiz.versucht.size, unsicher: [] } } : filet;   // F8 (14.11.2026, jeton M4) · REMPLACEE, JAMAIS INSEREE. `unsicher` est vide PAR CONSTRUCTION ici : si une cle etait non sure, on a jete au-dessus. backupPruefen (l.1511-1525) ne juge que app/typ/keys/version/welt + la forme de `keys` : un champ frere passe, et BACKUP_VERSION n'est PAS touche. Aucun interrupteur n'est lu ici : c'est baustelleCascade.js:3078 qui garde ou retire le champ selon planung:kaskade_foto_h3.
+  return filet;
 }
 // L'issue d'une lecture, notée sur-le-champ : `frischGelesen` dit si CETTE
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute

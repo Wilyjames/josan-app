@@ -38,23 +38,40 @@ export async function kaskadeFotoH3Aktiv({ schalter = null } = {}) {
 }
 
 /** Les clés que la photo n'a pas pu lire, telles que le juge les porte sur son
- *  erreur. Vide tant que (A) n'est pas posé (backup.js l.2266 au jeton) : le
- *  nom des clés est alors seulement dans le texte du refus, qui part en `grund`. */
+ *  erreur : backup.js l.2266 (jeton M4) les pose sur l'erreur de R24-01 sans
+ *  rien changer d'autre — même classe, même message, mot pour mot. Si un jour
+ *  cette ligne repartait en arrière, la liste serait vide et le nom des clés ne
+ *  vivrait plus que dans le texte du refus, qui part en `grund`. */
 export function unsichereSchluessel(fehler) {
   const l = fehler && fehler.h3Unsicher;
   return Array.isArray(l) ? l.slice().map(String) : [];
 }
 
-/** (A) · Ce qui est DÉPOSÉ. La photo rendue par le juge porte ses notes
- *  (`h3`, posé par backup.js l.2267 au jeton M4). AUS : on les retire, et le
- *  stand déposé est identique à celui d'avant F8, champ pour champ. ALLUMÉ :
- *  il les garde. C'est ICI que l'interrupteur se lit — backup.js reste bête. */
-export async function fotoOhneNotizWennAus(foto, { schalter = null } = {}) {
+/** (A) v2 · CE QUI EST DÉPOSÉ, et où l'interrupteur se lit.
+ *
+ *  POURQUOI v2 (relecture tierce DIAG, décidée le 14.11.2026 à 18:16Z) : la
+ *  première forme faisait poser le champ `h3` par `h3FotoSicher` (backup.js)
+ *  pour TOUT LE MONDE, puis le retirait ici. Cinq des six consommateurs de
+ *  cette photo ne passent pas par la cascade — le fichier .json téléchargé,
+ *  Zurücksetzen, Sicherung, le filet de restauration, `AUTO_RESET_BACKUP_KEY`
+ *  des autres gestes — et le champ leur arrivait MÊME SOUS AUS : l'interrupteur
+ *  ne tenait plus sa promesse. Donc backup.js l.2267 reste `return filet;`
+ *  (inchangée), et c'est la CASCADE qui construit `h3`, à son niveau, sous sa
+ *  propre clé. Personne d'autre ne voit quoi que ce soit de neuf, allumé ou non.
+ *
+ *  CE QUE `h3` DIT, et rien de plus : ce stand a été JUGÉ par R24-01, et rien
+ *  n'y était incertain. `unsicher` est vide PAR CONSTRUCTION : si une clé
+ *  l'avait été, backup.js l.2266 aurait jeté avant ce dépôt (c'est ce que
+ *  prouve la clause ① du banc). `fotografiert` se compte sur la photo
+ *  elle-même. Le compte de clés que le JUGE a essayées (`notiz.versucht`) vit
+ *  dans backup.js et n'est pas lisible d'ici : le jeton M4 ne couvre plus que
+ *  la l.2266, et aucune signature de ce fichier à jeton ne doit bouger.
+ */
+export async function standMitNotizWennAn(foto, { schalter = null } = {}) {
   if (!foto || typeof foto !== "object" || Array.isArray(foto)) return foto;
-  if (await kaskadeFotoH3Aktiv({ schalter })) return foto;
-  if (!("h3" in foto)) return foto;
-  const { h3, ...ohne } = foto;                     // eslint-disable-line no-unused-vars
-  return ohne;
+  if (!(await kaskadeFotoH3Aktiv({ schalter }))) return foto;   // AUS : le stand d'avant F8, champ pour champ
+  if ("h3" in foto) return foto;                                // jamais deux fois, et jamais par-dessus
+  return { ...foto, h3: { gejudged: true, unsicher: [], fotografiert: Object.keys((foto && foto.keys) || {}).length } };
 }
 
 /** Prend la photo. Si elle REFUSE, écrit la ligne de Verlauf (interrupteur

@@ -99,6 +99,10 @@ describe("F8 · la photo d'avant cascade dit ce qu'elle n'a pas pu lire", () => 
     expect(await kaskadeFotoH3Aktiv(), "l'interrupteur est AUS par défaut").toBe(false);
     const jete = await cascadeQuiTombe();
     expect(jete, "la photo illisible refuse le geste").toBeTruthy();
+    // Le refus REPART INTACT et porte le nom des cles non sures (backup.js l.2266,
+    // jeton M4). C est vrai AUSSI sous AUS : (A) ne pose rien dans la photo, il
+    // n ajoute qu un champ sur l ERREUR, que seul l appelant du geste voit.
+    expect(jete.h3Unsicher, "le refus nomme la cle illisible, AUS comme ALLUME").toContain("state:material");
     expect(String(jete.message)).toMatch(/nicht vollständig lesbar/);
     expect(GESCHRIEBEN, "rien n'est écrit : le refus part avant la première écriture").toEqual([]);
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null), "aucune photo creuse posée").toBe(null);
@@ -154,12 +158,14 @@ describe("F8 · la photo d'avant cascade dit ce qu'elle n'a pas pu lire", () => 
     expect(foto.version, "BACKUP_VERSION n'est pas touché par F8").toBeDefined();
   });
 
-  it("⑥ ALLUMÉ : le stand déposé dit qu'il a été JUGÉ (h3.geprueft), et rien n'est incertain", async () => {
+  it("⑥ ALLUMÉ : le stand déposé dit qu'il a été JUGÉ, et rien n'est incertain", async () => {
     _readFromFuerBank({ [KASKADE_FOTO_H3_SCHALTER]: "an" });
     const foto = await gesteBisZurAblage();
     expect(foto && foto.h3, "ALLUMÉ : le stand porte ses notes").toBeTruthy();
-    expect(foto.h3.geprueft, "des clés ont été jugées à la lecture").toBeGreaterThan(0);
-    expect(foto.h3.unsicher, "rien d'incertain : sinon le geste aurait refusé").toEqual([]);
+    expect(foto.h3.gejudged, "ce stand est passé par le juge de R24-01").toBe(true);
+    expect(foto.h3.unsicher, "rien d'incertain : sinon le geste aurait refusé avant ce dépôt").toEqual([]);
+    expect(foto.h3.fotografiert, "le compte se lit sur la photo elle-même").toBeGreaterThan(0);
+    expect(Object.keys(foto.h3).sort(), "le champ ne dit QUE cela").toEqual(["fotografiert", "gejudged", "unsicher"]);
     expect(foto.keys && typeof foto.keys, "le stand garde sa forme").toBe("object");
   });
 
@@ -169,6 +175,23 @@ describe("F8 · la photo d'avant cascade dit ce qu'elle n'a pas pu lire", () => 
     const e = await ligne();
     expect(e, "la ligne existe").toBeTruthy();
     expect((e.details || {}).unsicher, "les clés non sûres sont nommées, pas recopiées d'un texte").toContain("state:material");
+  });
+
+  it("⑧ le refus est LE MÊME, AUS et ALLUMÉ : même classe, même message, et rien de plus que h3Unsicher", async () => {
+    // Condition de la relecture tierce (DIAG, 14.11.2026) : sans elle, remplacer
+    // l'`Object.assign` de backup.js l.2266 par une erreur neuve laisserait ce
+    // banc vert alors que l'écran, le hotfix de cascade et les bancs r26 — qui
+    // lisent ce refus — verraient passer autre chose. Mutant qui doit la tuer :
+    // `throw new Error("Stand nicht lesbar")` à la place de la l.2266.
+    const nehmen = async () => { const j = await cascadeQuiTombe(); return { nom: j.constructor.name, msg: String(j.message), eigene: Object.keys(j) }; };
+    _readFromFuerBank(null);
+    const aus = await nehmen();
+    _readFromFuerBank({ [KASKADE_FOTO_H3_SCHALTER]: "an" });
+    const an = await nehmen();
+    expect(an, "la ligne de Verlauf est la SEULE différence entre AUS et ALLUMÉ").toEqual(aus);
+    expect(aus.nom, "le refus de R24-01 reste une Error nue").toBe("Error");
+    expect(aus.msg, "le texte de R24-01, mot pour mot").toBe("Löschen abgebrochen: Stand nicht vollständig lesbar (state:material)");
+    expect(aus.eigene, "(A) n'ajoute QUE h3Unsicher sur l'erreur : pas de verweigert, rien d'autre").toEqual(["h3Unsicher"]);
   });
 
   it("④ la clé de l'interrupteur est celle de la fiche", () => {

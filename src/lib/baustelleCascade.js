@@ -13,7 +13,7 @@ import { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER } from "./schichtS
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
 import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
-import { BACKUP_KEYS, sammleBackupSicher, AUTO_RESET_BACKUP_KEY } from "./backup.js"; import { fotoMitNotiz, fotoOhneNotizWennAus } from "./kaskadeFotoH3.js";   // F8 (14.11.2026) : collé ici exprès, pour ne pas décaler les numéros de ligne que src/diagnose/gate-sweep.json cite (:3033, :3077, :3078)
+import { BACKUP_KEYS, sammleBackupSicher, AUTO_RESET_BACKUP_KEY } from "./backup.js"; import { fotoMitNotiz, standMitNotizWennAn } from "./kaskadeFotoH3.js";   // F8 (14.11.2026) : collé ici exprès, pour ne pas décaler les numéros de ligne que src/diagnose/gate-sweep.json cite (:3033, :3077, :3078)
 import { planungRepository, wochenLesen } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
@@ -3075,7 +3075,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   if (zuMonate.length) { const e = new Error(lohnmonatSatz(zuMonate)); e.verweigert = true; e.lohnmonate = zuMonate; throw e; }
   await kaskadeVorpruefung(plan);
   const backup = await fotoMitNotiz(() => sammleBackupSicher({}, "Löschen abgebrochen: Stand"), { wer, drole, ziel: namen });   // R24-01 (11.11.2026) : la photo d'avant suppression est JUGÉE — une lecture tombée y entrait comme `null` et la restauration vidait ce magasin ; elle refuse avant la première écriture. Une seule ligne, remplacée : les lignes de ce fichier sont citées par numéro (baustelleCascade.js:3077)  F8 (14.11.2026) : si la photo REFUSE, la ligne part au Verlauf (interrupteur planung:kaskade_foto_h3, AUS) et le refus repart INTACT — meme message, meme type. Une seule ligne, remplacee : les lignes de ce fichier sont citees par numero (baustelleCascade.js:3077)
-  await sSet(AUTO_RESET_BACKUP_KEY, await fotoOhneNotizWennAus(backup));   // F8 (A) · 14.11.2026 : AUS, le stand depose est identique a celui d'avant F8 (les notes H3 sont retirees ici) ; ALLUME, il porte `h3`. Une seule ligne, remplacee : les lignes de ce fichier sont citees par numero (baustelleCascade.js:3078)
+  await sSet(AUTO_RESET_BACKUP_KEY, await standMitNotizWennAn(backup));   // F8 (A) v2 · 14.11.2026 — AUS, le stand depose est celui d avant F8, champ pour champ (backup.js ne pose plus rien) ; ALLUME, la cascade AJOUTE `h3` ici, a son niveau. Une seule ligne, remplacee : les lignes de ce fichier sont citees par numero (baustelleCascade.js:3078)
   // S042-5 — LE PLAN RESTAIT SALE QUAND LE MENAGE TOMBAIT. `writeWeek` ne
   // partait qu'APRES `baustelleSidecarsLoeschen` : si celui-ci jetait, les
   // Kaesten vides restaient dans le plan, et le geste n'avait servi a rien
