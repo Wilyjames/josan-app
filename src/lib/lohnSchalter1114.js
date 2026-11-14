@@ -14,6 +14,7 @@ import { lohnEntscheidAn } from "./lohnEntscheide1111.js";
 export const LOHN_SCHALTER_1114 = Object.freeze({
   algoOkt: "lohn:algo_okt_1114",
   nachweisEigeneZeilen: "lohn:nachweis_eigene_zeilen_1114",
+  zfMineurs: "zeit:zf_mineurs",   // P1 P17 (couloir LZ, rech) : sa part de nachweis.js, écrite ici par LM ; clé de rech (nom à confirmer par M4)
 });
 
 /** P1 P21 : la règle d'octobre est-elle allumée ? AUS par défaut. */
@@ -21,3 +22,6 @@ export function algoOktAn() { return lohnEntscheidAn(LOHN_SCHALTER_1114.algoOkt)
 
 /** P1 P22 : les lignes propres du Nachweis sont-elles allumées ? AUS par défaut. */
 export function nachweisEigeneZeilenAn() { return lohnEntscheidAn(LOHN_SCHALTER_1114.nachweisEigeneZeilen); }
+
+/** P1 P17 (LZ, écrit par LM) : un Krank sur un samedi/dimanche PLANIFIÉ se paie (ZF-m2). AUS par défaut. */
+export function zfMineursAn() { return lohnEntscheidAn(LOHN_SCHALTER_1114.zfMineurs); }
