@@ -32,3 +32,12 @@ Fichiers en conflit (merge-tree candidat × source) : ba-05-material 11 · ba-05
 ba05-w2 (@691d7122d9) : 0 conflit avec le candidat (le contenu y est, tête non ancêtre). Je prouve MT-01…MT-04 contre ce candidat, puis contre le définitif.
 Règle du propriétaire (…k6e4) : on ne recale pas ; les conflits se règlent dans ma fenêtre, chaque item reste au 41.
 - Verlauf (décision M4 …6ic5) : MT-06 n'écrit pas verlauf/aktionen.js ; ligne `material_stammdaten_gesaet` inscrite dans travail/M4/AKTIONEN-DEMANDES.md. Jetons (App.jsx pour MT-04, MT-06, MT-09) : à demander à CTRL dans travail/M4/JETONS.md, après le gel.
+
+## Preuve fichier par fichier contre le candidat gel 39 @e0744362ca (10:49Z) — MT-01…MT-04
+Méthode : diff source (base = merge-base avec la prod) appliqué au candidat : « déjà » = le patch inverse s'applique ; « absent » = le patch s'applique propre ; « mêlé » = ni l'un ni l'autre (à refaire à la main).
+- ba-05-material, ZONE MATERIAL (mes items MT-01…MT-03) :
+  - déjà au 39 : components/MaterialPostfach.jsx (ba05-w2).
+  - absent, s'applique propre : ausgabeRueckgabe.js, baustellenSicht.js, matBereiche.js, nichterhalten.js, wochenRueckblick.js, components/MaterialVerfolgung.jsx.
+  - mêlé (à refaire à la main) : logic.js (10 blocs), repository.js (19), MaterialAktionSheet.jsx (2), MaterialMaBereich.jsx (3), MaterialModulKopf.jsx (3), materialPostfach.js (1).
+- ba-05-material, HORS de mon couloir (je n'y touche pas, à signaler aux porteurs par M5) : fuhrpark (bedarfGlocke, FuhrparkWaechter, tagesTakt, tuevNeu absents ; effizienz, logic, planBedarf, repository déjà) → C6a ; kraftstoff (11 fichiers absents ou mêlés : bestaetigungsZiel, KraftstoffAnfrage, KraftstoffLeitstand, LeitstandBelege, MeineAnfragen, hooks, kraftstoffPostfach, logic, kmOffen, offlineWartend, repository) → C5 (KS-10) ; verlauf/aktionen.js « bewegung_storniert » → libellé Kraftstoff (AB-98, KS-10), pas Material.
+- ba-05-suite (MT-04) : material/* tout absent et propre, sauf repository.js (12 blocs) et MaterialVerfolgung.jsx (5 blocs) mêlés ; echtzeitKarte.js mêlé (régénéré, jamais à la main) ; fahrgemeinschaft/* et fuhrpark/meineMeldungen.js → hors couloir (C6b, C6a : FZ-08).
