@@ -43,5 +43,33 @@ describe("AUDIT2-1113 · A2-ma-06 · lien profond Material", () => {
   }, 60000);
 });
 
-// A2-ma-07 (Foto des Ablageorts) : ses 2 it sont retirés du 37 avec le revert d'A2-ma-07 (51da46b404, verdict M1 09:36Z et 13:53Z).
-// Ils reviennent avec A2-ma-07 dans un train futur. La partie 06 ci-dessus est inchangée.
+describe("AUDIT2-1113 · A2-ma-07 · Foto des Ablageorts", () => {
+  const annehmen = (p) => p.locator('[data-a="mtUeb"][data-v="ueb-banc-1|all"]');
+  it("la feuille montre la photo chargée ; « Alles annehmen » n'est actif qu'après", async () => {
+    if (!c.browser) { console.warn("A2-ma-07 : sans Chromium —", grund); return; }
+    const p = await seite("07", { inventar: [ARTIKEL], bewegungen: [UEB("foto-banc-1")], rueckgaben: [] }, true);
+    await annehmen(p).waitFor({ timeout: 15000 });
+    expect(await annehmen(p).isDisabled()).toBe(true);
+    await p.locator('[data-a="mtFoto"][data-v="ueb-banc-1"]').first().click();
+    const bild = p.locator('[data-foto="ablageort"] img');
+    await bild.waitFor({ timeout: 5000 }).catch(() => {});
+    expect(await bild.count()).toBe(1);   // ee18 : aucune feuille photo (l'ancien écran s'ouvre)
+    expect(await bild.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await p.locator('[data-foto="ablageort"] .mx-x').click();
+    await annehmen(p).waitFor({ timeout: 5000 });
+    expect(await annehmen(p).isDisabled()).toBe(false);
+    expect(p.fehler).toEqual([]);
+    await p.context().close();
+  }, 60000);
+  it("témoin : photo introuvable → la feuille le dit et débloque", async () => {
+    if (!c.browser) { console.warn("A2-ma-07 témoin : sans Chromium —", grund); return; }
+    const p = await seite("07", { inventar: [ARTIKEL], bewegungen: [UEB("foto-banc-1")], rueckgaben: [] }, false);
+    await annehmen(p).waitFor({ timeout: 15000 });
+    await p.locator('[data-a="mtFoto"][data-v="ueb-banc-1"]').first().click();
+    await p.waitForFunction(() => document.body.innerText.includes("Foto nicht verfügbar"), null, { timeout: 5000 }).catch(() => {});
+    expect(await p.evaluate(() => document.body.innerText)).toContain("Foto nicht verfügbar");
+    await p.locator('[data-foto="ablageort"] .mx-x').click();
+    expect(await annehmen(p).isDisabled()).toBe(false);
+    await p.context().close();
+  }, 60000);
+});

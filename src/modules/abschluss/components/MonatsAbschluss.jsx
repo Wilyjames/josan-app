@@ -19,7 +19,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
@@ -76,7 +76,7 @@ const ZIEL = {
 // sinon. Depuis que la matrice est reglable, d autres profils franchissent la
 // porte — et le journal les rangeait tous sous un nom qui n etait pas le leur.
 // La table des libelles en connait quatorze : on ecrit celui qui a agi.
-const akteurName = (drole) => tt(DROLE_LABEL[drole] || "Geschäftsführung");
+const akteurName = (drole) => akteurPerson(verlaufAkteur()) || tt(DROLE_LABEL[drole] || "Geschäftsführung");   // FAUTE-A2-partiels-28 (13.11) : geschlossenVon / wiedergeoeffnetVon portent la PERSONNE de la session (« mit deinem Namen ») ; le libellé du rôle seulement à défaut
 
 export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
   // 02.09.2026 — decision de Proprietaire, les 245 : la surcharge de la matrice

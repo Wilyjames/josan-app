@@ -1,0 +1,126 @@
+// ============================================================
+//  T07 (12.11.2026) — LA DÉCISION DU LOHN SUR UNE RETENUE PROPOSÉE PAR LE
+//  FUHRPARK (Bußgeld, Selbstbeteiligung Unfall ; « Verlorenes Material » par
+//  la même porte quand le module Material la proposera).
+//
+//  Doctrine (Wortlaut 25.07 (24), reprise par T07) : le Fuhrpark PROPOSE, la
+//  Lohnbuchhaltung DÉCIDE. Rien n'est automatique : seul `bestaetigen` fait
+//  entrer un montant dans la paie (lohn/logic.js#abzuegeJeMitarbeiter, source
+//  `fuhrpark`), et seulement quand l'interrupteur est allumé.
+//
+//  OÙ C'EST ÉCRIT. La proposition vit sur l'Ereignis (state:fuhrpark, écrit
+//  par le Fuhrpark, lu par toute la Dispo). La décision vit ICI, dans une clé
+//  de paie : `state:lohnabzug_fuhrpark` tombe sous `app_state_ist_lohn`
+//  (« state:lohn% », migration 20260912130000) — seul `lohn.write` l'écrit.
+//  Aucune migration : le Fuhrpark n'obtient aucun droit sur la paie, la paie
+//  n'en obtient aucun sur le Fuhrpark. La décision RECOPIE le montant, le
+//  motif et l'homme : la paie ne dépend plus de l'Ereignis une fois tranché.
+//
+//  Interrupteur : read_from["fuhrpark:bussgeld_abzug"] = "an"
+//  (docs/schalter/fuhrpark-bussgeld-abzug.md). AUS : ce module ne lit rien et
+//  rend des listes vides.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { torWache } from "../../lib/torwache.js";   // T07 (13.11) : la porte du Lohn, comme azkEinstellungen — la clé entre dans la matrice (r31 ⑤, migration state:lohnabzug_fuhrpark → lohn)
+import { clean, euro } from "../../lib/format.js";
+import { heuteIso } from "../../lib/dates.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { lohnabzugZielMonat } from "../kraftstoff/repository.js";
+import { darfLohn } from "./rechte.js";
+import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js";
+
+export const LOHNABZUG_FUHRPARK_KEY = "state:lohnabzug_fuhrpark";
+const FUHRPARK_KEY_LESEN = "state:fuhrpark";   // = fuhrpark/repository.js#FUHRPARK_KEY (lecture seule ici)
+
+const norm = (x) => ({ entscheidungen: Array.isArray(x && x.entscheidungen) ? x.entscheidungen : [] });
+async function melde(n) { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohn] fuhrpark-abzug notification", e); } }
+async function zurueckziehen(id) { try { await notificationsRepository.zurueckziehen(id); } catch (e) { console.warn("[lohn] fuhrpark-abzug zurückziehen", e); } }
+
+function rechtFehler(rolle, schreibRechte) {
+  if (rolle == null || String(rolle).trim() === "") return null;   // même règle que le Fuhrpark (K035) : sans rôle nommé, le serveur juge
+  return darfLohn("lohn_abzuege", clean(rolle), schreibRechte) ? null
+    : "Kein Recht „Lohnabzüge“ — nur die Lohnbuchhaltung entscheidet";
+}
+
+async function monatOffen(monat, maId) {
+  const ziel = await lohnabzugZielMonat(monat, maId);   // décision du propriétaire 10.11 : une paie « freigegeben » ne change jamais → mois suivant
+  let zu;
+  try { zu = !!(await abschlussRepository.istGeschlossen(ziel)); } catch { zu = false; }
+  if (zu) throw new Error(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
+  return ziel;
+}
+
+async function ladeVorschlag(id) {
+  const fp = (await sGet(FUHRPARK_KEY_LESEN, null)) || {};
+  const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null));
+  return { S, v: offeneFuhrparkAbzuege(fp.ereignisse || [], S.entscheidungen).find((x) => x.id === id) || null };
+}
+
+const _roh = {
+  /** Ce que le Lohn a devant lui : propositions ouvertes + décisions. */
+  async uebersicht() {
+    if (!bussgeldAbzugAn()) return { offen: [], entscheidungen: [] };
+    const fp = (await sGet(FUHRPARK_KEY_LESEN, null)) || {};
+    const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null));
+    return { offen: offeneFuhrparkAbzuege(fp.ereignisse || [], S.entscheidungen), entscheidungen: S.entscheidungen };
+  },
+
+  /** Les retenues confirmées (pour le calcul de paie). AUS : []. */
+  async bestaetigte() {
+    if (!bussgeldAbzugAn()) return [];
+    return bestaetigteFuhrparkAbzuege(norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null)).entscheidungen);
+  },
+
+  /** LE LOHN CONFIRME : le montant entre dans la paie du mois (reporté au
+   *  premier mois non libéré pour cet homme). Le seul geste qui retient. */
+  async bestaetigen({ id, monat, bearbeiter, rolle, schreibRechte } = {}) {
+    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
+    const rf = rechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
+    const { S, v } = await ladeVorschlag(id);
+    if (!v) throw new Error("Vorschlag nicht gefunden oder bereits entschieden");
+    const gewuenscht = String(monat || v.monat || heuteIso()).slice(0, 7);
+    const ziel = await monatOffen(gewuenscht, v.maId);
+    const jetzt = new Date().toISOString();
+    const d = { id: v.id, quelle: "fuhrpark", art: v.art, ereignisId: v.ereignisId, fahrzeugId: v.fahrzeugId || null,
+      maId: v.maId, maName: v.maName || null, betrag: v.betrag, grund: v.grund, dateiId: v.dateiId || null,
+      monat: ziel, ...(ziel !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
+      status: "bestaetigt", entschiedenVon: bearbeiter || null, entschiedenAm: jetzt,
+      vorgeschlagenVon: v.vorgeschlagenVon || null, vorgeschlagenAm: v.vorgeschlagenAm || null };
+    await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: [...S.entscheidungen, d] });
+    await zurueckziehen("fp-lohnabzug:" + v.id);
+    await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + v.id,
+      titel: `${ABZUG_ARTEN[v.art] || "Abzug"}: vom Lohn abgezogen`,
+      text: `${euro(d.betrag)} — ${d.grund}, Lohn ${d.monat}.`, dateiId: d.dateiId, ziel: { tab: "antr" } });
+    await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+      titel: "Lohnabzug bestätigt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — Lohn ${d.monat}.`, ziel: { view: "fzereignis" } });
+    await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_bestaetigt", ref: v.id, vorher: "vorgeschlagen", nachher: "bestaetigt",
+      details: { art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), monat: d.monat, verschobenVon: d.verschobenVon || null, grund: d.grund, wer: bearbeiter || null } });
+    return d;
+  },
+
+  /** LE LOHN REFUSE : rien n'est retenu ; le motif est exigé, le salarié et le
+   *  Fuhrpark l'apprennent. */
+  async ablehnen({ id, grund, bearbeiter, rolle, schreibRechte } = {}) {
+    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
+    const rf = rechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const { S, v } = await ladeVorschlag(id);
+    if (!v) throw new Error("Vorschlag nicht gefunden oder bereits entschieden");
+    const jetzt = new Date().toISOString();
+    const d = { id: v.id, quelle: "fuhrpark", art: v.art, ereignisId: v.ereignisId, maId: v.maId, maName: v.maName || null,
+      betrag: v.betrag, grund: v.grund, monat: v.monat, status: "abgelehnt", abgelehntGrund: clean(grund),
+      entschiedenVon: bearbeiter || null, entschiedenAm: jetzt };
+    await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: [...S.entscheidungen, d] });
+    await zurueckziehen("fp-lohnabzug:" + v.id);
+    await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + v.id,
+      titel: "Kein Abzug vom Lohn", text: `${euro(d.betrag)} — ${d.grund}: wird nicht abgezogen (${d.abgelehntGrund}).`, ziel: { tab: "antr" } });
+    await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+      titel: "Lohnabzug abgelehnt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — ${d.abgelehntGrund}.`, ziel: { view: "fzereignis" } });
+    await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_abgelehnt", ref: v.id, vorher: "vorgeschlagen", nachher: "abgelehnt", grund: d.abgelehntGrund,
+      details: { art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), wer: bearbeiter || null } });
+    return d;
+  },
+};
+
+export const fuhrparkAbzugRepository = seriellesRepository(LOHNABZUG_FUHRPARK_KEY, _roh, { nurLesen: ["uebersicht", "bestaetigte"], wache: torWache("lohn") });

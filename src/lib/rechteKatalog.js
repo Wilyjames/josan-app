@@ -88,9 +88,9 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
     standard: LOHN_JE_PERSON },
-  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
-    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
-    standard: ["mitarbeiter"] },
+  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
+    erklaerung: "Ohne Wirkung : kein Bildschirm liest dieses Recht. Der Mitarbeiter sieht keine eigenen €-Beträge.",
+    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung : texte neuf porté par la migration nommée dans TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs), bloc W4 byte-égal
   { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
     erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
     standard: MITARBEITER_WRITE_SERVER },
@@ -225,7 +225,7 @@ const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
-  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });
+  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: sonderStandard(s), unentziehbar: ["master"] });   // sonderStandard : fin de fichier (FAUTE-A2-droits-03)
   for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
     k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
       erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
@@ -264,3 +264,22 @@ export function standardMatrix() {
   for (const e of rechteKatalog()) for (const d of e.standard) if (m[d]) m[d].add(e.recht);
   return m;
 }
+
+// ============================================================
+//  FAUTE-A2-droits-03 · 13.11.2026 (M2.a2-droits, porté par M2.s-droits37, ordre M1)
+//  `sonder.verdienst_eigen` n'a AUCUN lecteur (aucun écran, aucune garde serveur) :
+//  son Haken ne fait rien. Le label et l'erklaerung le disent (partie 2, train 38) : texte neuf dans la table
+//  rechte_katalog par la migration de TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs) ; bloc W4 de 030000 byte-égal.
+//  Son STANDARD reste ["mitarbeiter"] (= la saat 20261028030000, parité Alt = Neu
+//  des bancs w4) tant que l'interrupteur est AUS. AN (read_from
+//  ["rechte:verdienst_eigen_leer"] = "an") : standard [] (= la décision ② de
+//  20261028030100, hors prod). Seul effet : le repli du code (rechte.js
+//  hatRecht/rollenMitRecht, droits pas encore lus) et la marque « Standard » de
+//  l'éditeur ne donnent plus ce droit au Mitarbeiter. Personne ne perd un écran.
+//  Fiche : docs/schalter/rechte-verdienst-eigen-leer.md.
+// ============================================================
+import { schalterAn } from "../data/backendFlag.js";
+export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
+export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
+function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
+function sonderStandard(s) { return s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn() ? [] : [...s.standard]; }

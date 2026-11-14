@@ -40,7 +40,7 @@ update public.app_config set value = value || '{"smart.vorschau_kette": "an"}'::
 update public.app_config set value = value - 'smart.vorschau_kette' where key = 'read_from';
 ```
 
-Les dossiers déjà ouverts restent (ils sont des chaînes ordinaires, interruptibles par « Kette abbrechen »).
+Les dossiers déjà ouverts restent (ils sont des chaînes ordinaires, interruptibles par « Kette abbrechen » dès qu'un oui est donné ; un dossier SANS oui ne part pas et ne s'interrompt pas — sous `ketten.vorbereitet_nicht_laeuft`, il ne compte plus comme « läuft »). <!-- FAUTE-A2-partiels-14, 13.11 -->
 
 ## Compter (LECTURE SEULE, pour A)
 

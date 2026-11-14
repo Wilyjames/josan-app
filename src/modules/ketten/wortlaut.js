@@ -302,3 +302,15 @@ export const ZURUECK_WORT = Object.freeze({
 // identifiant est celui de sa Schicht ou de son Akte) ; l'écran le DIT, et
 // dit où finir le travail, au lieu de laisser croire à un oubli de bouton.
 export const ABGEBROCHEN_WEITER = "Eine abgebrochene Kette wird nicht wieder geöffnet. Was noch fehlt, bitte direkt im zuständigen Bereich erledigen, zum Beispiel im Wochenplan.";
+
+// 13.11.2026 · FAUTE-A2-partiels-18 — les états de la CHAÎNE (kette.js:87,
+// `ketteStand`) n'avaient pas de mot : la pastille de l'en-tête montrait
+// « vorbereitet », « teilweise » ou « abgebrochen » en code brut. Ce sont
+// d'autres états que ceux d'une étape (STAND_WORT) : un dictionnaire à part.
+export const KETTE_STAND_WORT = Object.freeze({
+  vorbereitet: "vorbereitet, noch nicht gestartet",
+  teilweise: "teilweise ausgeführt",
+  erledigt: "erledigt",
+  abgebrochen: "abgebrochen",
+});
+

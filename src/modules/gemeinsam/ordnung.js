@@ -113,7 +113,7 @@ export function ausgabeRueckgabe({ ausgabe = [], rueckgabe = [] } = {}, zustand 
   return {
     kw: kwAus(zustand && zustand.kw),
     kwLabel: kwLabel(zustand && zustand.kw),
-    ausgabe: { anzahl: a.length, offen: a.filter((e) => e.offen === true).length, gruppen: nachBaustelle(a) },
+    ausgabe: { anzahl: a.length, offen: a.filter((e) => e.offen === true).length, gruppen: nachBaustelle(a), offenAndereKw: (zustand && zustand.kw) ? ordnungFiltern(ausgabe, { ...zustand, kw: null }).filter((e) => e.offen === true).length - a.filter((e) => e.offen === true).length : 0 },   // FAUTE-A2-partiels-17 (13.11) : une sortie non rendue d'une AUTRE KW ne disparaît plus du compteur — elle se compte à part (mêmes filtres, sans la KW)
     rueckgabe: { anzahl: r.length, gruppen: nachBaustelle(r) },
     baustellen: baustellenOptionen([ausgabe, rueckgabe], zustand && zustand.kw),
   };

@@ -30,7 +30,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
   const feld = useRef(null);
   const [text, setText] = useState("");
   const [offen, setOffen] = useState(false);
-  const [aktiv, setAktiv] = useState(0);
+  const [aktiv, setAktiv] = useState(0); const [oeffnenFehler, setOeffnenFehler] = useState("");   // FAUTE-A2-partiels-16 (13.11) : un clic qui casse le dit
   const basis = `msuche-${modulId}-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const listId = `${basis}-liste`;
 
@@ -71,9 +71,9 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
     if (!t) return;
     setOffen(false);
     if (feld.current && feld.current.blur) feld.current.blur();
-    try { t.quelle.oeffnen(t.objekt); } catch (err) { console.warn("[ModulSuche] öffnen", err); }
+    try { setOeffnenFehler(""); t.quelle.oeffnen(t.objekt); } catch (err) { console.warn("[ModulSuche] öffnen", err); setOeffnenFehler(`${tt("Konnte nicht geöffnet werden")}: ${t.titel || ""}`); }   // FAUTE-A2-partiels-16
   };
-  const leeren = () => { setText(""); setAktiv(0); setOffen(false); };
+  const leeren = () => { setText(""); setAktiv(0); setOffen(false); setOeffnenFehler(""); };
 
   const taste = (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -112,12 +112,12 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
           : <kbd className="msuche-kbd" aria-hidden="true">/</kbd>}
       </div>
       <span className="msuche-sr" role="status" aria-live="polite">
-        {sucht ? (gesamt ? `${gesamt} ${tt("Treffer")}` : tt("Keine Treffer")) : ""}
-      </span>
+        {sucht ? (gesamt ? `${gesamt} ${tt("Treffer")}` : tt("Keine Treffer")) : ""}{sucht && gruppen.stumm && gruppen.stumm.length ? ` · ${tt("nicht durchsucht")}: ${gruppen.stumm.map((s) => s.titel).join(", ")}` : ""}{oeffnenFehler ? ` · ${oeffnenFehler}` : ""}
+      </span>{oeffnenFehler && <div className="msuche-leer" role="alert" data-anker="msuche-oeffnen-fehler">⚠ {oeffnenFehler}</div>}
       {sichtbar && (
         <div className="msuche-pop">
           {flach.length === 0
-            ? <div className="msuche-leer">{tt("Keine Treffer für")} „{text.trim()}“</div>
+            ? <div className="msuche-leer">{tt("Keine Treffer für")} „{text.trim()}“{gruppen.stumm && gruppen.stumm.length ? <> · ⚠ {tt("nicht durchsucht")}: {gruppen.stumm.map((s) => s.titel).join(", ")}</> : null}</div>
             : (
               <div id={listId} role="listbox" aria-label={label || lang}>
                 {gruppen.map((g, gi) => {
