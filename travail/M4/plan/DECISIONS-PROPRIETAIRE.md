@@ -48,3 +48,4 @@ Règle appliquée :
 - Entre comptes : seulement de coordinateur à coordinateur (M3 ↔ M4 ↔ M5). Le coordinateur qui reçoit redistribue aux fenêtres de son compte concernées.
 - Un message bus adressé directement à une fenêtre d'un autre compte n'est plus envoyé ; s'il arrive, la fenêtre ne le traite pas et le renvoie à son coordinateur.
 - Les messages restent courts : un seul message regroupé par sujet, pas d'accusé de réception séparé quand une réponse suit dans les 20 min.
+Précision du propriétaire (10:27Z) : « tout passe par le coordinateur du compte qui recois l info et repartage a ses fenetre tout en disant le nexte schritee ». Donc chaque message qu'un coordinateur redistribue à une fenêtre se termine par « PROCHAINE ÉTAPE : … » (ce que la fenêtre fait ensuite, et pour quand).
