@@ -71,3 +71,26 @@ Pour chaque item, la présence au candidat a été cherchée par marqueur de con
 - **Fichiers à jeton** (App.jsx, styles.js, roles.js, backup.js) : seulement des lignes REMPLACÉES, dans bus lignes/T4x/.
 - **Bancs :** toujours sous le piège v2, avec une liste filtrée par filtre-transitif --propres. Jamais vitest avec une liste vide.
 - **Fusions d'essai :** une fusion normale, jamais -X theirs (cela a déjà écrasé des lignes d'A.mig).
+
+## FINAL 18:06Z (GEL a2-droits, M4 18:03Z)
+**Branches d'origin (git ls-remote, 18:05Z)** — toutes égales au local, git status propre partout (dépôt et worktrees) :
+- m2/a2-droits-a8-1114@332ede1036 · m2/a2-droits-d4-39-1113@c7f7bbaece · m2/a2-droits-d6-1113@891df8c8d3 · m2/a2-droits-d6app-1114@ede743d3c6 · a/d8-1114@0c43792ded
+- m4/t39-rollen-1114@158a2eebc2
+- m4/t40-ld-P04-1114@07f078f1b2 · m4/t40-ld-P05-1114@0519ec8548 · m4/t40-ld-P06v2-1114@48a561f659 · m4/t40-ld-P07-1114@03422e8e51 · m4/t40-droits-1114@8c50aedc34 · m4/t40-vollzugriff-1114@12f56a1883
+- m4/t41-droits-1114@638b68a7ad · m4/t41-e2-a8-recapture-1114@2ce86650c2 · m4/t41-reparatur-katalog-1114@d9ab1b3156 · **m4/t41-vw04-maske-1114@21791cbf0d (= la livraison VW-04)**
+- m4/t42-droits-1114@0804b25aff · m4/t42-droits-p48-1114@c69231f4d5 (POSÉE au 42 @30d8f7acd0, OUI SOCLE 18:04Z)
+- REMPLACÉES, à ne pas prendre ni réécrire : m4/t40-ld-P06-1114@683d82f4e5 (→ P06v2) ; m4/t41-vw04-maske-v2-1114@4c353e2e69 (contient l'entrée catalogue personal.gesundheit_lesen refusée par la décision (b) 17:52Z, DECISIONS @577ea7a15).
+- Aucune branche v3 : demandée puis annulée par CTRL 17:57Z, jamais poussée.
+
+**Geste en cours et point d'arrêt** : aucun geste ouvert. Dernier geste fini : r33-qm-sieht-keine-untersuchungsart sur VW-04 v1 @21791cbf0d = 6/6 (avec vw04 18/18), tentatives sortantes : 0.
+
+**Prochaine étape** :
+1. VW-04 v1 @21791cbf0d : verdict SOCLE puis ASM au 41. Rappel : personal.gesundheit_lesen N'ENTRE PAS au catalogue client (aucune clé) ; le repli liestGesundheit est master/chefin/verwaltung. Au 42, B14 côté client se ferme par la preuve « couvert par VW-04 ».
+2. P94 client (lecteur sakraAendern.js) : après le passage « sans drole → kein_recht » de M3 @608dcaaa49 ; le catalogue P94 est déjà posé au 42. Relire @a13287cd65 rebasé : le rouge catalogue doit se lever.
+3. KS-12 : relecture quatre yeux de la part de M5 chef-serveur-2, quand elle arrive.
+
+**Messages reçus non traités** : aucun.
+
+**Attentes** : SOCLE (verdict VW-04 v1) ; M3 (kein_recht @608dcaaa49 → P94 client) ; M5 chef-serveur-2 (part KS-12).
+
+**Outils locaux** : copiés sous travail/M4/outils-a2-droits/ (bancs à blanc, patches, piege/ avec lanceur-sur.sh, filtre-transitif.mjs, proxy-piege.mjs).

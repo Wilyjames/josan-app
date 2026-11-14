@@ -1,0 +1,57 @@
+diff --git a/scripts/w4/rechte-saat.mjs b/scripts/w4/rechte-saat.mjs
+index 477d335074..86dde8aac9 100644
+--- a/scripts/w4/rechte-saat.mjs
++++ b/scripts/w4/rechte-saat.mjs
+@@ -16,7 +16,7 @@ export const ENDE = "-- <<< W4-SAAT";
+ /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
+  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
+  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
+-export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "ansicht.fzteam", "sonder.arbzg_regelung", "schreiben.leitlinien"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)
++export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "ansicht.fzteam", "sonder.arbzg_regelung", "schreiben.leitlinien", "lohn.urlaubkuerzung_entscheiden"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)
+ /** 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide B7, C5) : ein Recht der W4 bekommt NACH ihr einen Profil-Standard
+  *  mehr. Der W4-Block bleibt byte-gleich (er schreibt den Standard OHNE diese Profile) ; die Gewährung und die
+  *  neue Katalogzeile trägt die genannte Migration — `standardNachW4Fehlt` hält das rot, wenn sie fehlt. */
+@@ -81,6 +81,7 @@ export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "s
+   "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki",   // 07.11.2026 : semé par 20261108210000 (Proprietaire 8ost, 2) ; sonder.smart_radar : semé par 20261112420200 (SMART CH6, 12.11.2026) ; sonder.josan_ki : semé par la migration smart_ki_schalter (bouton Assistent KI)
+   "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",   // 12.11.2026 · T37b : semé par 20261112402180 (standard chefin) ; HOTFIX 13.11 : sonder.arbzg_regelung semé par 20261113432680 (chefin, master)
+   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
++  "lohn.urlaubkuerzung_entscheiden",   // P48 14.11.2026 : semé par 20261113433310 (B5 étape 1) ; + chefin sous l'interrupteur de B5 par 20261113433790 (GF-05)
+   "sonder.doku_schwellen", "sonder.papierkorb_lesen", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010 · 30.10.2026 K1 : baustellen.adresse_bearbeiten semé par 20261031146100  +  30.10.2026 QCM A1 (K1-ERLOES) : schreiben.erloes_zuordnung semé par 20261031099910 ;   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010  +  QCM LOS-R2 (30.10.2026) : semés par 20261031137000   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
+ 
+ const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+diff --git a/src/lib/rechteKatalog.js b/src/lib/rechteKatalog.js
+index a11b9469d4..8bb5538808 100644
+--- a/src/lib/rechteKatalog.js
++++ b/src/lib/rechteKatalog.js
+@@ -158,6 +158,7 @@ export const SONDERRECHTE = Object.freeze([
+     ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
+     ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
+     ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
++    ["lohn.urlaubkuerzung_entscheiden", "Lohn", "Kürzung des Urlaubsanspruchs entscheiden", "Sieht im Lohn-Monat den Vorschlag „Urlaubsanspruch kürzen wegen unbezahlter Abwesenheit“ und entscheidet: Kürzung anwenden (Tage änderbar, Grund) oder nicht kürzen. Ohne dieses Recht: kein Vorschlag, keine Kürzung.", ["master", "lohn"]],   // P48 (train 42) : texte et standard = 20261113433310 (B5) ; la GF s'y ajoute sous l'interrupteur de B5 (433790), voir urlaubKuerzungGfAn en fin de fichier
+   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
+ ]);
+ 
+@@ -168,6 +169,7 @@ export const SONDERRECHTE = Object.freeze([
+ // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
+ // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
+ export const SERVER_GEPRUEFT = Object.freeze([
++  "lohn.urlaubkuerzung_entscheiden",   // P48 : jugé par la garde de B5 (20261113433310)
+   "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
+   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
+   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
+@@ -282,4 +284,14 @@ import { schalterAn } from "./schalterKarte.js";   // T40 B : lecteur pur, posé
+ export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
+ export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
+ function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
+-function sonderStandard(s) { return s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn() ? [] : [...s.standard]; }
++// P48 · 14.11.2026 (train 42, M2.a2-droits) : lohn.urlaubkuerzung_entscheiden est AUSSI à la Geschäftsführung
++//  (433790, GF-05) — mais seulement interrupteur de B5 AN (read_from["lohn:urlaub_kuerzung_entscheidung"] = "an"),
++//  comme le serveur. AUS : standard [master, lohn] = 433310, octet pour octet. Rien n'est retiré à personne.
++export const URLAUB_KUERZUNG_RECHT = "lohn.urlaubkuerzung_entscheiden";
++export const URLAUB_KUERZUNG_SCHALTER = "lohn:urlaub_kuerzung_entscheidung";
++function urlaubKuerzungGfAn() { try { return schalterAn(URLAUB_KUERZUNG_SCHALTER) === true; } catch { return false; } }
++function sonderStandard(s) {
++  if (s.recht === VERDIENST_EIGEN_RECHT && verdienstEigenLeerAn()) return [];
++  if (s.recht === URLAUB_KUERZUNG_RECHT && urlaubKuerzungGfAn()) return [...new Set([...s.standard, "chefin"])];
++  return [...s.standard];
++}
