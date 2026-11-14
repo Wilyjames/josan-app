@@ -228,3 +228,6 @@
 | — | A.mig | 12:25Z : 433690 = A11 ÉCRITE (lecture seule, read_from[lohn:teamleiter_lesen]) ; 433700 (A12) LIBÉRÉE : mesure, aucune migration ; t42 v2 = m4/t42-sql-v2-1114@86de7e9d34 |
 | 20261113433615 | A.mig (couloir SQL) | TRAIN 42 · A16 bis : garde REST des colonnes non jugées de schichten (belegt, roh, sid…) pour LN / Material, sous la clé de 433610 ; après 433610 ; 12:32Z |
 | 20261113433665 | A.mig (couloir SQL) | TRAIN 42 · E3 delta (ex-570150), RÉSERVÉ si un fichier à part est nécessaire ; 433660 / 433670 / 433680 = E3 / E3 hindernis / E4 lignes (en cours) ; 12:32Z |
+| 20261113433297 | A.mig (couloir SQL) | TRAIN 41 · GF-11 droit neuf sonder.reparatur_freigeben (m5/t41-sql-1114 b178ec1857, corps tel quel a0416ed9) ; SYNC M4 12:42Z ; 12:55Z |
+| 20261113433298 | A.mig (couloir SQL) | TRAIN 41 · UK-09 cloches des gardiens écrites avec le droit, sous read_from[waechter:glocke_nur_mit_recht] (m5/t41-sql-1114 c02f3faa81, corps tel quel 80feca43) ; 12:55Z |
+| — | A.mig | 12:55Z : FZ-03 (m5/t41-sql-1114 22a41b2c2f) SANS NUMÉRO = DOUBLON de A8 20261113433210 (même update de rechte_katalog, un retour à la ligne près) ; 433296 non attribué |

@@ -2,8 +2,8 @@
 Porteur unique : A.mig. Branches v2 en escalier (les branches sans « -v2 » sont PÉRIMÉES) :
 - m4/t39-m02-1114@1665db853b : candidat + correctif m02 (433070/433080 au manifeste)
 - m4/t40-sql-v2-1114@652e6a0e97
-- m4/t41-sql-v2-1114@9eb103f5c1 (sur t40 v2)
-- m4/t42-sql-v2-1114@86de7e9d34 (sur t41 v2)
+- m4/t41-sql-v2-1114@d6f81e1702 (sur t40 v2)
+- m4/t42-sql-v2-1114@467710f794 (sur t41 v2)
 À chaque commit : db-manifest vergleich = 0 écart, m02 et w4-reihenfolge verts.
 433160 (cron des orphelins) : FUSIONNÉ au gel 39, hors de ces branches.
 
@@ -32,6 +32,9 @@ Dry-run 39 → 40 : passe 1 OK ; passe 2 OK sauf 433000 (refus voulu).
 | 7 | A14 | 433270 | 492d52e934 |
 | 8 | B5 étape 1 | 433310 (ex-433060) | 3f1cde6d4b |
 | 9 | D6 | 433120 | 9eb103f5c1 |
+| 10 | GF-11 | 433297 | d6f81e1702 |
+| 11 | UK-09 (même famille que A17 433630 au 42 : A17 filtre les DESTINATAIRES des veilleurs serveur, UK-09 l'ÉCRIVAIN JWT ; deux clés, bancs verts ensemble) | 433298 | d6f81e1702 |
+FZ-03 : doublon de A8 433210, non reprise.
 D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier.
 
 ## Train 42 : m4/t42-sql-v2-1114 (tout derrière un interrupteur AUS)
