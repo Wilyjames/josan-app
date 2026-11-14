@@ -48,6 +48,6 @@ P4 MT-10 | `material:stueck_familien` : fiche en prod ; code porté par verw-c (
 P4 KS-13 | Archive hebdomadaire Kraftstoff | 43 | — | `kraftstoff:wochen_archiv` AUS
 P4 KS-14 | Saisie Kraftstoff après coup par le MA | 43 | — | `kraftstoff:ma_nachtraeglich` AUS
 P4 FZ-16 | Livrés AUS au 38 : T02 Schaden sur tout véhicule (432330), T07 retenue Fuhrpark (432370), permis TL/EL v4 (432600) ; Fahrzeug-Notiz (432910, en prod) | 43 | — | `fuhrpark:schaden_jedes_fahrzeug`, `fuhr
-P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) | 43 → 41 | C8 | —
+P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) | 43 → 41 (DÉPLACÉ : voir TRAIN-41) | C8 | —
 P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | 43 (abandon de 422000/422200 : couvert) | — | `geld_sicht.material` (état à relire)
 P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 43 | — | —

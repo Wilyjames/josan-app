@@ -195,3 +195,4 @@ P4 VW-04 | qcm-pa1 : phrase « qui voit le contact d'urgence » alignée sur le 
 P4 VW-05 | Verwaltung : clef d'envoi des documents déterministe ; Urlaubskonto rejoué pas deux fois (urlaubOpId, sur la DIFFÉRENCE de prod) ; retrait d'un MA écrit au journal des cascades | 41 | C9 | —
 P4 VW-06 | Schulung : l'avertissement « avis non envoyé » vient APRÈS le succès ; date obligatoire dès qu'un champ autre que « payé » change | 41 | C9 | —
 P4 VW-18 | Urlaub au changement d'année : report = reste au 31.12, compte sans poche bascule (18-H1/H4) ; bandeau « Jahreswechsel für alle buchen » ; report déchu seulement après avertissement (QCM U1/ | 41 | C9 (+J) | —
+P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) — avancé du 43 (décision du propriétaire, DECISIONS l.24) | 41 | C8 | —
