@@ -32,7 +32,7 @@ Aucun mois clos n'est recalculé. KW47 (16.11-22.11.26) est dans un mois ouvert.
 ## Bascule et retour arrière
 `app_config.read_from["lohn:ohne_pause_schicht"] = "an"`, lu à chaque calcul (carte relue toutes les 5 min).
 Absent, autre valeur, carte illisible : AUS. Retour : retirer la valeur. Banc : `ohnePauseSchichtSetzen(true|false|null)`.
-Marquage d'une semaine : `scripts/hotfix-1113/ohne-pause-markieren.mjs` (à blanc, sans réseau) → arguments de
+Marquage d'une semaine : `scripts/hotfix-1113/ohne-pause-markieren.mjs` (pose « P0 » : « ohne Pause » est coupé dans le champ Uhrzeit, défaut ancien de largeur vu par nav37) (à blanc, sans réseau) → arguments de
 `plan_woche_schreiben_zeile`, envoyés par le coordinateur, staging puis prod.
 Bancs : src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js, src/__tests__/hotfix-lohn-ohne-pause-markieren-1113.test.js.
 

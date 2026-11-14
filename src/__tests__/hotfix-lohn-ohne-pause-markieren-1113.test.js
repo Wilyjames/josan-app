@@ -1,4 +1,4 @@
-// HOTFIX 13.11 — l'outil de marquage (à blanc, sans réseau) pose « ohne Pause » sur les seuls postes 12 h du Kasten choisi,
+// HOTFIX 13.11 — l'outil de marquage (à blanc, sans réseau) pose « P0 » (= ohne Pause) sur les seuls postes 12 h du Kasten choisi,
 // et la semaine relue par l'app paie alors 12 h (interrupteur AN) — 11 h (AUS).
 import { describe, it, expect, afterEach } from "vitest";
 import { ohnePauseMarkieren } from "../../scripts/hotfix-1113/ohne-pause-markieren.mjs";
@@ -22,7 +22,7 @@ describe("hotfix 13.11 · outil ohne-pause-markieren", () => {
     const w = woche(); const vor = JSON.stringify(w);
     const { woche: neu, aenderungen } = ohnePauseMarkieren(w);
     expect(JSON.stringify(w)).toBe(vor);
-    expect(aenderungen.map((x) => [x.block, x.tag, x.nachher])).toEqual([[0, 0, "06:00-18:00 ohne Pause"], [0, 1, "18:00-06:00 ohne Pause"]]);
+    expect(aenderungen.map((x) => [x.block, x.tag, x.nachher])).toEqual([[0, 0, "06:00-18:00 P0"], [0, 1, "18:00-06:00 P0"]]);
     expect(JSON.stringify(neu.blocks[1])).toBe(JSON.stringify(w.blocks[1]));
     expect(ohnePauseMarkieren(neu).aenderungen).toEqual([]);
   });
