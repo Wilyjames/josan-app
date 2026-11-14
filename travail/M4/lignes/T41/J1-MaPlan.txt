@@ -1,0 +1,67 @@
+# J1 (A11Y-TUTO), part src/modules/ma/MaPlan.jsx · base candidat 41 @ef7531a740
+# Ecrit par M1.allumage le 14.11.2026 — A POSER PAR M1.a2-ma (zone C-MA-b, un
+# seul ecrivain par fichier). Source : m3/t31-39-1113 @07c4e581ac.
+# REMPLACEMENT seul, 0 insertion : MaPlan.jsx reste a 789 lignes (verifie).
+#
+# CE QUE CES 5 LIGNES FONT. Deux fenetres du salarie — « Leistungsnachweis
+# hochladen » et « Problem melden » — ne se disaient pas fenetres : ni role, ni
+# nom. Leurs « × » etaient des signes muets. Au clavier et au lecteur d'ecran,
+# on y entrait sans savoir ou on etait et on en sortait sans savoir comment.
+#  60   l'import de dialogA11y, pose sur la ligne de l'import de C (pas d'insertion)
+#  762  la fenetre « Leistungsnachweis hochladen » prend role et nom
+#  763  son « × » prend aria-label={tt("Schließen")}
+#  778  la fenetre « Problem melden » prend role et nom
+#  780  son « × » prend aria-label={tt("Schließen")}
+#
+# INTERRUPTEUR : celui de J1, `ui:barrierefrei`. `dialogA11y` rend {} quand il
+# est eteint (src/lib/dialogFokus.js) : AUS, ces lignes ne changent RIEN a
+# l'ecran. L'aria-label du « × », lui, est un nom, pas un comportement.
+#
+# AUCUN CROISEMENT, verifie le 14.11 sur travail/M4/lignes :
+#  - P18 (T40/P18.txt) est le seul autre depot qui pose des lignes de MaPlan.jsx :
+#    36, 206, 233, 242 — et il est DEJA au candidat (istMeineSchicht, maeClientAn
+#    s'y lisent). Aucune de mes 5 lignes ne le touche.
+#  - CONFLIT-MT-04-contre-J1.txt et T41/J1.txt ne citent aucune ligne de
+#    MaPlan.jsx (J1.txt est la part App.jsx du meme item).
+#
+# LE BANC VA AVEC : J1-MaPlan/src/modules/ma/__tests__/j1-maplan-fenster-sagen-fenster.test.js
+# (neuf). Mesure : 6 verts avec les lignes posees, 4 ROUGES sans — contre-epreuve
+# faite sur un second arbre, candidat nu. Voisinage src/modules/ma +
+# src/__tests__/t31 + t31-dialog-fokus + datencenter : 3793 verts, 3 rouges qui
+# lisent des lignes d'App.jsx que ni J1 ni P44 ni P37 ne touchent (memes 3 rouges
+# sans rien poser).
+#
+# POURQUOI UN BANC A PART : t31-app-dialoge.test.js ne lit QUE App.jsx et ecarte
+# MaPlan en toutes lettres — « hors lot, le wagon MaPlan du 37 reecrit ce bloc ;
+# a refaire apres sa pose ». C'est cette pose. Le banc du Datencenter (J1 aussi)
+# a exactement la meme forme.
+
+--- LIGNE 60
+ANCIEN:
+import { C } from "../../styles.js";
+NOUVEAU:
+import { C } from "../../styles.js"; import { dialogA11y } from "../../lib/dialogFokus.js";
+
+--- LIGNE 762
+ANCIEN:
+      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
+NOUVEAU:
+      <div className="modal" {...dialogA11y(tt("Leistungsnachweis hochladen"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
+
+--- LIGNE 763
+ANCIEN:
+        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
+NOUVEAU:
+        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" aria-label={tt("Schließen")} onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
+
+--- LIGNE 778
+ANCIEN:
+      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
+NOUVEAU:
+      <div className="modal" {...dialogA11y(tt("Problem melden"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
+
+--- LIGNE 780
+ANCIEN:
+        <button className="m-x" onClick={()=>setProb(null)}>{tt("×")}</button></div>
+NOUVEAU:
+        <button className="m-x" aria-label={tt("Schließen")} onClick={()=>setProb(null)}>{tt("×")}</button></div>
