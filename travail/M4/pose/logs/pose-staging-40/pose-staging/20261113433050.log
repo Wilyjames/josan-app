@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113433050_e7_k3_meine_dokumente.sql
+Contenu  : 105 lignes, dont 58 qui agissent
+Fonctions: meine_dokumente
+Registre : 20261113433050 · e7_k3_meine_dokumente (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : meine_dokumente existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113433050 inscrit dans supabase_migrations.schema_migrations, et relu.

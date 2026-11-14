@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432951_d5_wa_ohne_leer_nichts_schreiben.sql
+Contenu  : 74 lignes, dont 51 qui agissent
+Fonctions: wa_ohne_umbenennen_karte
+Registre : 20261113432951 · d5_wa_ohne_leer_nichts_schreiben (inscrit APRES une application reussie)
+État     : wa_ohne_umbenennen_karte existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : wa_ohne_umbenennen_karte existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432951 inscrit dans supabase_migrations.schema_migrations, et relu.

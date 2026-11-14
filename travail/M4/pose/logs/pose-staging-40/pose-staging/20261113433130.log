@@ -1,0 +1,17 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql
+Contenu  : 235 lignes, dont 190 qui agissent
+Fonctions: audit_kette_siegel_inhalt, audit_kette_purge_kopf, audit_kette_reprise_inhalt, audit_kette_pruefen, s2_aufbewahrung_purgen
+Registre : 20261113433130 · t38r16_s2_purge_siegel (inscrit APRES une application reussie)
+État     : s2_aufbewahrung_purgen existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : audit_kette_pruefen existe · security definer oui · search_path=public, pg_temp TimeZone=UTC · execute: postgres, service_role, authenticated
+État     : audit_kette_reprise_inhalt existe · security definer NON · search_path=public, pg_temp TimeZone=UTC · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : s2_aufbewahrung_purgen existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : audit_kette_siegel_inhalt existe · security definer NON · search_path=public, pg_temp TimeZone=UTC · execute: postgres, service_role
+État     : audit_kette_purge_kopf existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : audit_kette_pruefen existe · security definer oui · search_path=public, pg_temp TimeZone=UTC · execute: postgres, service_role, authenticated
+État     : audit_kette_reprise_inhalt existe · security definer NON · search_path=public, pg_temp TimeZone=UTC · execute: postgres, service_role
+Registre : 20261113433130 inscrit dans supabase_migrations.schema_migrations, et relu.

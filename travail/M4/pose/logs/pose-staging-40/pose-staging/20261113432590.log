@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql
+Contenu  : 149 lignes, dont 93 qui agissent
+Fonctions: app_state_ma_uk_probleme_sicht
+Registre : 20261113432590 · m1_unterkunft_probleme_fall (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : app_state_ma_uk_probleme_sicht existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432590 inscrit dans supabase_migrations.schema_migrations, et relu.

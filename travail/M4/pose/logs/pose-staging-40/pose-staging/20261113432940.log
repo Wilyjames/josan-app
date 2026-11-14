@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432940_lauf4_wa_ohne_schluessel.sql
+Contenu  : 51 lignes, dont 14 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432940 · lauf4_wa_ohne_schluessel (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432940 inscrit dans supabase_migrations.schema_migrations, et relu.
