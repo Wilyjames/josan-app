@@ -146,7 +146,7 @@ describe("④ PlanEdit (le seul hôte visible) et le chargement ne posent rien p
     // la garde nurLesen reste la PREMIÈRE instruction de la ligne suivante (App.jsx:9449).
     expect(app).toMatch(/const delPersonenZeile=async\(bi,pi\)=>\{if\(sim&&!simAus\.current\)\{[^\n]*\n\s*if\(nurLesen\)return;/);
     // dupB (bloeckeVerschieben conf2 + duplikationSchreiben ist/anwesen/durchfuehrung)
-    expect(app).toMatch(/const dupB=async\(bi\)=>\{[\s\S]{0,3000}?\n    if\(nurLesen\)return;/);
+    expect(app).toMatch(/const dupB=async\(bi\)=>\{[\s\S]{0,3000}?\n {4}if\(nurLesen\)return;/);
     expect(app).toMatch(/const zeileVerschiebenTun=\(bi,richtung\)=>\{if\(nurLesen\)return;/);
     // l'effet automatique abwesenheitAbgleichen (conf2) se tait en lecture
     expect(app).toMatch(/useEffect\(\(\)=>\{\s*if\(nurLesen\|\|!week\|\|!week\.tag\|\|best\.laedt\)return;[\s\S]{0,700}rueckRepository\.abwesenheitAbgleichen/);

@@ -206,7 +206,7 @@ beforeAll(async () => {
   const kopf = lies(path.join("supabase/migrations", MIGRATION)).split("\n");
   const ab = kopf.findIndex((l) => l.startsWith("--   do $r$"));
   const bis = kopf.findIndex((l) => l.startsWith("--   drop function if exists public.app_state_stunden_fiche_eigen"));
-  await db.exec(kopf.slice(ab, bis + 1).map((l) => l.replace(/^--   /, "")).join("\n"));
+  await db.exec(kopf.slice(ab, bis + 1).map((l) => l.replace(/^-- {3}/, "")).join("\n"));
   await schalter(false); await runde("AUS sans 428600");
   await schalter(true); await runde("EIN sans 428600");
   await schalter(false);

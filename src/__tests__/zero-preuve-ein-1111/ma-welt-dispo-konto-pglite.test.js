@@ -117,7 +117,7 @@ const FREMD = {
   "state:durchfuehrung": (k, v) => ({ ...v, [`${T}_3_1`]: { st: "nicht_durchgefuehrt" } }),
 };
 // Ganz-Ersetzen : la carte entière vidée.
-const LEER = (k, v) => ({});
+const LEER = () => ({});
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -311,7 +311,7 @@ describe("⑥ le ROLLBACK de l'en-tête se joue tel qu'écrit, et rend le refus 
     const bis = kopf.findIndex((l) => l.startsWith("--   drop function if exists public.app_state_stunden_fiche_eigen"));
     expect(ab).toBeGreaterThan(0);
     expect(bis).toBeGreaterThan(ab);
-    await db.exec(kopf.slice(ab, bis + 1).map((l) => l.replace(/^--   /, "")).join("\n"));
+    await db.exec(kopf.slice(ab, bis + 1).map((l) => l.replace(/^-- {3}/, "")).join("\n"));
     for (const f of ["app_state_schreibbar", "app_state_ma_eigene_garde"]) {
       const d = (await q("select pg_get_functiondef(p.oid) d from pg_proc p where p.proname = $1", [f]))[0].d;
       expect(d, f).not.toContain("428600");
