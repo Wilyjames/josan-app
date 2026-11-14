@@ -338,3 +338,28 @@ export function projektForecast({ projekt = null, stand = null, nachtraege = [],
   });
   return ohneErloes ? { ...f, erloesFehlt: true } : f;
 }
+
+// ============================================================
+//  PN-07 (train 41, couloir C3b, 14.11.2026) — QCM K21.17(b), source feat/qcm-g1 @48a53638f6.
+//  « Numéro de facture obligatoire, encaissement facultatif » : le numéro est déjà exigé au pas
+//  « abgerechnet » (audit 10.11, ln M4). L'ENCAISSEMENT est un autre fait : il s'écrit après coup,
+//  autant de fois qu'il le faut, ne change ni le statut ni l'Erlös, et son absence ne bloque rien.
+//  Derrière read_from["projekte:nachtrag_zahlung"] = "an" (AUS : ni bloc, ni porte).
+//  En fin de fichier : nachtrag.js est cité par numéro de ligne.
+// ============================================================
+export const NACHTRAG_ZAHLUNG_SCHALTER = "projekte:nachtrag_zahlung";
+/** K21.17 — ce qui est ÉCRIT doit être vrai : un montant qui n'est pas un nombre et une date illisible ne s'écrivent pas. */
+export function nachtragZahlungFehler({ betrag = null, datum = "" } = {}) {
+  const b = betrag === "" || betrag == null ? null : Number(String(betrag).replace(",", "."));
+  if (b == null || !Number.isFinite(b)) return "Zahlungsbetrag angeben";
+  if (b <= 0) return "Ein Zahlungseingang ist größer als 0";
+  const d = String(datum == null ? "" : datum).trim();
+  if (!d) return "Datum des Zahlungseingangs angeben";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(new Date(d + "T00:00:00Z").getTime())) return "Bitte Datum wählen (JJJJ-MM-TT)";
+  return null;
+}
+/** K21.17 — la somme ENCAISSÉE d'un Nachtrag, en centimes ; le reste à encaisser se lit à côté du montant facturé. */
+export function nachtragZahlungSummeCt(nachtrag) {
+  const liste = (nachtrag && Array.isArray(nachtrag.zahlungen)) ? nachtrag.zahlungen : [];
+  return liste.reduce((s, z) => s + Math.round((+(z && z.betrag) || 0) * 100), 0);
+}
