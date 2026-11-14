@@ -344,3 +344,11 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 18:51Z · M4
 - ARCHIVÉES 12/14 (+ DIAG, RAPPELS, ASM-41-42). ASM-40 : en attente du choix du propriétaire sur son historique. nav37 : hotfix partie 2.
+
+## 19:01Z · M4 modérateur
+- Bus : M6 e74j (un seul système appliqué ; reco fenêtres M3), M5 8o65 (lnL1Schalter, J1, FZ-05, VW-04 faits ; P37 E2 en cours), M3 zt3a (B9 rendu, 6 fenêtres libres).
+- DÉCIDÉ : M3 garde ma-a et ma-b pour les fermes 41/42 ; plan-a, plan-b, lnp3, app37 archivées à 19:10Z. Verdicts à M3 (fre9) et M6 (vir1).
+- Hotfix partie 3 : nav37 attendait encore ① et la classe des pastilles ; renvoyés précis à 19:01Z. Verrou chez M6.CTRL ; allumage n°7 possible avant.
+- nav37 tourne en sonnet-5-5 (devrait être opus-5) : pas recréé, elle est archivée juste après la partie 3 (la nouvelle nav37 de M6 est déjà en opus-5).
+- err24 production 0.6 h : 0 erreur (7 « Hook ran successfully »).
+- Passation : 12/14 archivées ; ASM-40 gardée (historique, propriétaire « Garde ») ; nav37 après la partie 3.
