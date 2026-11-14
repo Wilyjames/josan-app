@@ -1101,3 +1101,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Routage restes plan-b (M4 19:23Z) : a) B9 réserve DIAG → correctif 1 ligne par M3.plan-b (désarchivage M3) ; b) P90 → 3 lignes T42/P3-P90.txt posées par ASM-41-42 à l'assemblage du 42 (banc p90-mi2 rouge voulu jusque-là, puis « it » simple, siPose) ; c) P89 → A.mig (feu 18:33Z) ; d) 91cbddfd2c → ECARTS, squash seul ; e) w2-datenschicht ×2 → M5 ; f) B13 → notfallkontakt.js arrive avec m5/t42-c9-1114 (VW-04 volet 1) : B13 suit cette branche.
 - M5 : ln-a m5/t41-ln-a-1114-r@26985207cd posable (lnL1Schalter) ; P37 rouge E2 levé (sonde) ; P44 déposé T41/P44.txt ; J1 MaPlan : référence = m5/t41-j1-maplan-1114@060b02ade1 (a2-ma), T41/J1-MaPlan.txt NE se pose PAS (doublon). schalterAn non importé au 41 (App.jsx l.20188 ×2, l.20340) : clés fahrgemeinschaft:* et ma:meine_meldungen MORTES → correctif T41 par M5 allumage (M4 19:20Z) ; aucun allumage de ces clés avant.
 - ladewache ⑦ ne connaît pas src/modules/todo/erinnerungsWaechter.js (rouge déjà sur le 41 nu) → porteur : ancien écrivain de ladewache = A11Y-TUTO (071fc8d675) ; à confirmer.
+
+## 2026-11-14T19:44:26Z — passe 19:43Z (M6.CTRL)
+- notiz_eng FINI (+17 min = 0). n°7 STAGING fait (19:43:01Z, err24 0) ; prod = après la preuve du propriétaire. Verrou AUCUN. Plus aucun allumage 38 prêt avant : la preuve n°7, ou le 40 en prod (n°5/6, n°9).
+- Hotfix Dispo fini (p1-p4 en prod). 40 @5e49d6b5d4 (cerise p4) : E64 0, dispo.js = p4 + bloc ⑥ P36 du 40 (13 l.) : CONFORME.
+- schalterAn (41) : M4 a vérifié en lecture : aucune clé fahrgemeinschaft:* ni ma:meine_meldungen dans read_from (staging, prod) → ligne d'import posable au 41 après mon contrôle de T41/schalterAn-import.txt.
+- Registre TRAIN-41 l.194 (VW-04) annoté : volets 1-2 (c9 @86ccf9155c), masque (a2-droits @21791cbf0d), volet 3 K09.8b CLOS (M4 19:34Z).

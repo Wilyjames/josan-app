@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = app_config n°7 `fuhrpark:schaden_jedes_fahrzeug` — STAGING SEUL (prod interdite avant la preuve du propriétaire en staging, M4 19:12Z) — geste M6 — verrou posé par M6.CTRL 2026-11-14T19:32:00Z**
+**allumage en cours = AUCUN** (levé par M6.CTRL 2026-11-14T19:44:26Z ; n°7 staging fait 19:43Z, prod en attente de la preuve du propriétaire ; n°8 attend n°7 en prod)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
@@ -11,6 +11,6 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-14T18:13:25Z | abwesenheit:aenderung_nach_genehmigung (n°1 ALLUMAGES-38) | staging 18:15:30Z, prod 18:26:42Z, err24 prod 0 (+25 s et +16 min 18:43:21Z) | LEVÉ M6.CTRL 2026-11-14T18:46:47Z |
 | 2026-11-14T18:38:33Z | hotfix Dispo fein partie 1 @dbf7415f25 | front staging puis prod, geste M4 | PRIS PAR M4 (constaté 2026-11-14T18:46:47Z) |
 | 2026-11-14T19:02Z | hotfix Dispo fein partie 3 @90179ae500 | staging 19:10:34Z, prod 19:10:55Z (index-gprMkVOo.js), err24 0 | RENDU par M4 19:12Z (1y5s) |
-| 2026-11-14T19:15:29Z | fuhrpark:fahrzeug_notiz_eng (ALLUMAGES-38 « après ») | staging 19:17Z, prod 19:25:40Z (relacl conforme, err24 +8 s = 0) ; err24 +15 (19:41Z) dû, lecture seule | LEVÉ M6.CTRL 2026-11-14T19:32:00Z (geste fini ; +15 à contrôler) |
+| 2026-11-14T19:15:29Z | fuhrpark:fahrzeug_notiz_eng (ALLUMAGES-38 « après ») | staging 19:17Z, prod 19:25:40Z (relacl conforme, err24 +8 s = 0 ; +17 min 19:42:48Z = 0) | LEVÉ M6.CTRL 2026-11-14T19:32:00Z (geste fini ; +15 à contrôler) |
 | 2026-11-14T19:27:37Z | hotfix Dispo partie 4 @fd7fe7b181 | staging 19:28:07Z, prod 19:28:34Z (index-BQm51HOR.js), err24 0 | PRIS et RENDU par M4 (p6ah/j7ta) — pris pendant la fenêtre +15 de notiz_eng (2e fois, voir ECARTS) |
-| 2026-11-14T19:32:00Z | fuhrpark:schaden_jedes_fahrzeug (n°7) | STAGING SEUL, geste M6 | POSÉ M6.CTRL |
+| 2026-11-14T19:32:00Z | fuhrpark:schaden_jedes_fahrzeug (n°7) | STAGING SEUL 19:43:01Z an, err24 staging 0 | LEVÉ M6.CTRL 2026-11-14T19:44:26Z (prod : nouveau verrou après la preuve) |
