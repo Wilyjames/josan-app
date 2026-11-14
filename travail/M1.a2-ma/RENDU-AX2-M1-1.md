@@ -1,0 +1,28 @@
+# RENDU AX2-M1-1 (M1.a2-ma, 14.11 05:52Z), réponse à …xgmk et …aqci
+
+- Fichier : travail/M1.a2-ma/AUDIT-AX2-M1-1.md (bus). Les 709 messages de la liste sont lus.
+- 248 lignes d'ordre. Le verdict commence par EN PROD pour 194 et par PAS EN PROD pour 47 ; 1 est REFUSÉ PROPRIÉTAIRE (T45). Les autres sont mixtes : une partie en prod, une partie non. Les ordres de pure organisation sont regroupés en fin de fichier, avec leurs ids.
+- Preuves : fichier:ligne dans origin/coord/train-ecrans-5 @86cba9abef, ou migration du même contenu. Quand une migration a été renumérotée, je le dis. Un sha ancêtre n'est donné qu'avec le contenu vérifié.
+- Méthode : mes lectures, puis 3 sous-agents en lecture seule, une tranche chacun. J'ai contrôlé au hasard des preuves sur la prod : conformes. Aucun nom de personne, aucun montant.
+- PAS EN PROD importants (pour la consolidation) :
+  - T48 Bautagebuch et BTB-01 (au 39 seulement) ;
+  - T05 Nachmeldung/Reklamation (jamais monté) ;
+  - T10 Kaution (39) ;
+  - t03 Unterkunft-Meldung (branche) ;
+  - lohn-03 serveur et la migration 432360 (branche) ;
+  - lohn-04 (39) ;
+  - R2 rétention 432380 (branche) ;
+  - G3 Josan antrag_arten ;
+  - paie ba-03/ba-03b (L04–L25) ;
+  - Material ba-05 B1–B5/A1–A6 ;
+  - lohnexport Gesamt ;
+  - F-PLAN-11 avis-tag ;
+  - client Plansperre nicht_planbar ;
+  - fzteam du TL (39) ;
+  - BA09-F1 et G7b (39) ;
+  - ma-gold opacity ;
+  - X3 Todo sticky ;
+  - Zuschlag GF = paie (geld.js:547) ;
+  - G-02 Fahrgemeinschaft ;
+  - a3-app T3-02/T4-02/T5-01/T5-02/T6-02 (jamais écrit) ;
+  - les allumages demandés : 8 interrupteurs LN, plan des 125, material.ma_bewegungen_eng. Ils ne sont pas lisibles dans le dépôt.
