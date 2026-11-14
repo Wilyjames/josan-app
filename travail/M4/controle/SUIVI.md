@@ -978,3 +978,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - t17 einfuegen-nur-lesbar : migration fautive 433000 (LD7, au 40), seule (isolation ASM-40). → A.mig : ACTE (si voulu) ou plan.
 - a2-droits : feu ln.sakra_aendern + P48 sur 42 @9982329b92 (branche m4/t42-droits-p48-1114). B14 attend M4 (VW-04, catalogue gesundheit_lesen, repli strict, b').
 - SOCLE : lecture du patch B14, l'inertie sous AUS est démontrée ; 3 points à vérifier sur la branche.
+
+## 17:33Z — kunde + retrait a18, décisions M4 17:32Z
+- 41 @9602fc82b9 (+ a58cdfcf43) ; 42 @039db1b066 (cascade sans conflit + retrait déclaré de src/__tests__/a18-1114/, clauses mises en correspondance). 1038, ETAT 189, E64 = 0 ; 2eb7146154 n'est PAS ancêtre du 42 ; a18SchalterAn = 0 dans src ; seuls des bancs touchés. Bancs 42 : 140/140, AUCUN rouge. CONFORME.
+- M4 17:32Z : H10 433760 = (a), grant execute à service_role seul, forme gardée, PERF corrige + fiche du kit. Masque médical : a2-droits au 41 sous VW-04 ; B14 serveur au 42 (A.mig) ; B14 client se ferme par « couvert par VW-04 ». Message pour M5 dans controle/POUR-M5.md (M4 relaie).
+- Historiques reçus pour M4 : a2-droits @088ac2cd7, SOCLE-RESEAU @a8522bb87.
