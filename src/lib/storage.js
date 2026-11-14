@@ -609,17 +609,8 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
     if(typeof window.storage.getPraefix!=="function"){
       throw new Error("sGetPraefix : ce backend ne sait pas lire par préfixe");
     }
-    // I3 (14.11.2026) — UNE LECTURE DE FAMILLE TOMBÉE SE DIT, comme dans
-    // `sGet` : `leseFehler.js` la garde sous la clef « <prefixe>* », l'écran
-    // peut donc dire « Konnte nicht geladen werden » au lieu de montrer une
-    // liste vide. Elle LÈVE ENSUITE comme avant — rien ne change pour
-    // l'appelant : c'est lui qui décide quoi faire de son ignorance, et
-    // l'archive tronquée reste interdite. Une lecture réussie efface le
-    // Lesefehler de la famille, toujours comme `sGet`.
-    let r;
-    try{r=await window.storage.getPraefix(praefix);}
-    catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}
-    sitzungWiederDa();leseFehlerFrei(praefix+"*");
+    const r=await window.storage.getPraefix(praefix);
+    sitzungWiederDa();
     const zeilen=[];
     for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
       if(!z||typeof z.key!=="string"||z.value==null)continue;
@@ -2706,7 +2697,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 // PR-off-l-01 (complément, 11.11.2026, M2.p-off-l : « rejeu séquentiel, 2 requêtes par entrée », 500 entrées ≈ 100 s
 // à 100 ms d'aller-retour) — la quittance (« cette saisie est-elle déjà arrivée ? ») ne change pas : c'est la garantie
 // qu'une saisie arrivée ne repart pas. Elle est seulement DEMANDÉE D'AVANCE, QUITTUNG_PARALLEL à la fois, pendant que
