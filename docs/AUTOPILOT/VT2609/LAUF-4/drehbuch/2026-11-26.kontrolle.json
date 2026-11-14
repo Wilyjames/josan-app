@@ -8931,7 +8931,7 @@
      "porte": "kontrolleRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/kontrolle.js:197",
+     "zeile": "src/modules/durchfuehrung/kontrolle.js:193",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11488,9 +11488,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1705)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1725)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1705",
+   "torOrt": "src/modules/fuhrpark/repository.js:1725",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -11553,7 +11553,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11561,7 +11561,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1087",
+     "zeile": "src/modules/fuhrpark/repository.js:1107",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11571,21 +11571,21 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1094",
+     "zeile": "src/modules/fuhrpark/repository.js:1114",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:1044"
+     "quelle": "src/modules/fuhrpark/repository.js:1064"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1100",
+     "zeile": "src/modules/fuhrpark/repository.js:1120",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fuehrerschein_gesetzt",
-     "quelle": "src/modules/fuhrpark/repository.js:1057"
+     "quelle": "src/modules/fuhrpark/repository.js:1077"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
@@ -11642,9 +11642,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1705)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1725)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1705",
+   "torOrt": "src/modules/fuhrpark/repository.js:1725",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -11682,7 +11682,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -11732,9 +11732,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1705)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1725)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1705",
+   "torOrt": "src/modules/fuhrpark/repository.js:1725",
    "eingabe": {
     "maId": "m12",
     "nummer": "F-2609-4412",
@@ -11753,7 +11753,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1094"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1114"
      },
      {
       "was": "état final",
@@ -11783,14 +11783,14 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1094",
+     "zeile": "src/modules/fuhrpark/repository.js:1114",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1094"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1114"
      },
      "endzustand": "les permis de m10 et de m12 sont tous deux dans state:fuhrpark (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes fuehrerschein_gesetzt"
     }
@@ -11829,9 +11829,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1730)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1710",
+   "torOrt": "src/modules/fuhrpark/repository.js:1730",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -11913,7 +11913,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11921,7 +11921,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1277",
+     "zeile": "src/modules/fuhrpark/repository.js:1297",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11931,27 +11931,27 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1280",
+     "zeile": "src/modules/fuhrpark/repository.js:1300",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même procès-verbal en écrit un second (id neuf, nouvelle ligne de Verlauf, nouvel avis) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1244"
+     "quelle": "src/modules/fuhrpark/repository.js:1264"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1336",
+     "zeile": "src/modules/fuhrpark/repository.js:1356",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_uebernommen",
-     "quelle": "src/modules/fuhrpark/repository.js:1288"
+     "quelle": "src/modules/fuhrpark/repository.js:1308"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1350",
+     "zeile": "src/modules/fuhrpark/repository.js:1370",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12006,9 +12006,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1730)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1710",
+   "torOrt": "src/modules/fuhrpark/repository.js:1730",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -12055,7 +12055,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -12106,9 +12106,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1730)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1710",
+   "torOrt": "src/modules/fuhrpark/repository.js:1730",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -12136,7 +12136,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1329"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1349"
      },
      {
       "was": "état final",
@@ -12166,14 +12166,14 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1329",
+     "zeile": "src/modules/fuhrpark/repository.js:1349",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1329"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1349"
      },
      "endzustand": "deux procès-verbaux au dossier du véhicule (Übernahme puis Rückgabe), kilométrage croissant (52000 puis 52010), véhicule libre (mitarbeiterId vide) ; la Rückgabe, rejouée sur l'état frais, voit m04 comme conducteur courant et passe"
     }
@@ -12213,9 +12213,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m03",
@@ -12245,7 +12245,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:329",
+     "zeile": "src/modules/fuhrpark/repository.js:330",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "{wer} fährt bereits {kennzeichen} — dort zuerst freigeben oder Grund angeben",
@@ -12283,9 +12283,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -12346,7 +12346,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12354,7 +12354,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:303",
+     "zeile": "src/modules/fuhrpark/repository.js:304",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12364,21 +12364,21 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:300",
+     "zeile": "src/modules/fuhrpark/repository.js:301",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même conducteur, la porte rend le résultat sans écrire (« rien à faire, comme le trigger ») : une seule période ouverte, ni seconde ligne de Verlauf, ni second avis",
-     "quelle": "src/modules/fuhrpark/repository.js:298"
+     "quelle": "src/modules/fuhrpark/repository.js:299"
     },
     {
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:367",
+     "zeile": "src/modules/fuhrpark/repository.js:368",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:362"
+     "quelle": "src/modules/fuhrpark/repository.js:363"
     },
     {
      "porte": "fuhrparkRepository.zuordnen",
@@ -12428,9 +12428,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -12467,7 +12467,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -12517,9 +12517,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m06",
@@ -12533,13 +12533,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Fahrzeug wurde inzwischen {wer} zugeordnet — bitte neu laden und erneut wählen",
-    "quelle": "src/modules/fuhrpark/repository.js:313",
+    "quelle": "src/modules/fuhrpark/repository.js:314",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:334"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:335"
      },
      {
       "was": "état final",
@@ -12569,16 +12569,16 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:334",
+     "zeile": "src/modules/fuhrpark/repository.js:335",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Fahrzeug wurde inzwischen {wer} zugeordnet — bitte neu laden und erneut wählen",
-     "quelle": "src/modules/fuhrpark/repository.js:313",
+     "quelle": "src/modules/fuhrpark/repository.js:314",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:334"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:335"
      },
      "endzustand": "le véhicule est chez m10 (Tobias Reim) avec une seule période ouverte ; la seconde écriture, rejouée sur l'état frais, voit que le conducteur n'est plus m09 (erwartetMaId) et nomme m10 dans son refus"
     }
@@ -45793,9 +45793,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1669)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1689)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1669",
+   "torOrt": "src/modules/fuhrpark/repository.js:1689",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -45842,7 +45842,7 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1669",
+     "zeile": "src/modules/fuhrpark/repository.js:1689",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45850,7 +45850,7 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1020",
+     "zeile": "src/modules/fuhrpark/repository.js:1040",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -45860,11 +45860,11 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1029",
+     "zeile": "src/modules/fuhrpark/repository.js:1049",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
-     "quelle": "src/modules/fuhrpark/repository.js:994"
+     "quelle": "src/modules/fuhrpark/repository.js:1014"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -45936,9 +45936,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1712)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1732)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1712",
+   "torOrt": "src/modules/fuhrpark/repository.js:1732",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
@@ -46009,7 +46009,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1726",
+     "zeile": "src/modules/fuhrpark/repository.js:1746",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -46017,7 +46017,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1394",
+     "zeile": "src/modules/fuhrpark/repository.js:1414",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -46027,27 +46027,27 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1392",
+     "zeile": "src/modules/fuhrpark/repository.js:1412",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un PV déjà révoqué, la porte le rend tel quel (« idempotent, pas de trace pour un non-geste ») : aucune seconde ligne de Verlauf, aucun second avis",
-     "quelle": "src/modules/fuhrpark/repository.js:1346"
+     "quelle": "src/modules/fuhrpark/repository.js:1366"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1428",
+     "zeile": "src/modules/fuhrpark/repository.js:1448",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_protokoll_widerrufen",
-     "quelle": "src/modules/fuhrpark/repository.js:1380"
+     "quelle": "src/modules/fuhrpark/repository.js:1400"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1435",
+     "zeile": "src/modules/fuhrpark/repository.js:1455",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -68135,9 +68135,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1705)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1725)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1705",
+   "torOrt": "src/modules/fuhrpark/repository.js:1725",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -68226,9 +68226,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1730)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1710",
+   "torOrt": "src/modules/fuhrpark/repository.js:1730",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -68326,9 +68326,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1691)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1691",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",

@@ -46,6 +46,11 @@ export const KAPITEL_MATERIAL = Object.freeze([
     titel: "Bestand und Radar lesen",
     wozu: "Der Bestand sagt, was im Lager liegt. Die beiden Radare sagen, was fehlen wird und was draußen ist.",
     schritte: [
+      // 11.11.2026 (audit, mesuré à l'écran) : « Bestand & Radar » n'est visible que dans le Bereich
+      // « Lager & Bestand » ; sans ce toucher, les quatre étapes ne montraient rien.
+      { id: "bereich", anker: "material.bereich-lager", geste: "tippen",
+        satz: "Der Bestand liegt im Bereich „Lager & Bestand“. Ein Tipp öffnet ihn.",
+        beweis: { art: "anker_da", anker: "mat-volet-bestand" } },
       { id: "volet", anker: "mat-volet-bestand", geste: "tippen",
         satz: "„Bestand & Radar“ zeigt das Lager und seine zwei Warnungen.",
         beweis: { art: "anker_da", anker: "mat.inventar" } },
@@ -68,20 +73,24 @@ export const KAPITEL_MATERIAL = Object.freeze([
     titel: "Die Lage mit dem Verbrauch buchen",
     wozu: "Für eine Schicht siehst du, was reserviert, was ausgegeben und was verbraucht wurde, und du buchst den Verbrauch.",
     schritte: [
+      // 11.11.2026 (audit, mesuré à l'écran) : le volet vit dans le Bereich « Lage & Verbrauch », et les
+      // tableaux n'apparaissent qu'une fois la Schicht choisie (le Tutorial ne choisit pas à ta place) :
+      // la suite se DIT, sans halo sur du vide.
+      { id: "bereich", anker: "material.bereich-analyse", geste: "tippen",
+        satz: "Der Verbrauch liegt im Bereich „Lage & Verbrauch“. Ein Tipp öffnet ihn.",
+        beweis: { art: "anker_da", anker: "mat-volet-verbrauch" } },
       { id: "volet", anker: "mat-volet-verbrauch", geste: "tippen",
         satz: "„Material-Lage mit Verbrauch“ zeigt das Material einer Schicht.",
         beweis: { art: "anker_da", anker: "mlv-schicht-wahl" } },
       { id: "schicht", anker: "mlv-schicht-wahl", geste: "lesen",
-        satz: "Wähle zuerst die Schicht." },
-      { id: "kopf", anker: "mlv-kopf", geste: "lesen",
-        satz: "Der Kopf nennt die Schicht, die Scans und ob sie storniert ist." },
-      { id: "tabelle", anker: "mlv-tbl", geste: "lesen",
-        satz: "Die Tabelle stellt für jeden Artikel Reservierung, Ausgabe und Rückgabe nebeneinander." },
-      { id: "verbrauch", anker: "mlv-verbrauch-tbl", geste: "lesen",
+        satz: "Wähle zuerst die Schicht. Erst dann erscheinen ihr Kopf und ihre Tabellen." },
+      { id: "tabelle", anker: null, geste: "lesen",
+        satz: "Der Kopf nennt die Schicht, die Scans und ob sie storniert ist. Die Tabelle stellt für jeden Artikel Reservierung, Ausgabe und Rückgabe nebeneinander." },
+      { id: "verbrauch", anker: null, geste: "lesen",
         satz: "Der bestätigte Verbrauch steht in seiner eigenen Tabelle. Er wird nicht aus der Differenz geraten." },
-      { id: "neu", anker: "mlv-neu", geste: "lesen",
-        satz: "Hier buchst du einen Verbrauch: Artikel und Menge. Ohne Menge ist nichts erfasst." },
-      { id: "storno", anker: "mlv-storno-vorschau", geste: "lesen",
+      { id: "neu", anker: null, geste: "lesen",
+        satz: "Darunter buchst du einen Verbrauch: Artikel und Menge. Ohne Menge ist nichts erfasst." },
+      { id: "storno", anker: null, geste: "lesen",
         satz: "Wird die Schicht storniert, fällt die Reservierung. Die erfassten Bewegungen bleiben bestehen." },
     ],
     merke: [

@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
+import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -1684,7 +1684,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // suivants. Un vrai changement distant est rattrapé au tick suivant.
       // 05.09.2026 · S10 — la file sait dire elle-même ce qui attend
       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
-      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
+      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))||!!(saveT.current&&saveT.current.schreibtGerade&&saveT.current.schreibtGerade(tag))   // HOTFIX 13.11 plan : l'écriture EN VOL aussi (RPC, aucune marque avant la réponse)
         ||kuerzlichGeschrieben("plan:week:"+tag);
       const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
       for(const tag of wochenTags){
@@ -2361,7 +2361,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //      est une saisie perdue avec l'air d'avoir été enregistrée.
   // ============================================================
   const[planKonflikte,setPlanKonflikte]=useState(null);
-  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
+  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({belegen:(k)=>eingabeBeginnt("plan:schreiben:"+k),   // HOTFIX 13.11 plan : une mise à jour ne recharge pas la page tant qu une semaine attend ou vole
     schreiben:async(tag,w)=>{
       const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);
       // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
@@ -5584,7 +5584,7 @@ function Dispo(props){
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?<LinienIcon name="sonne" size={18}/>:<LinienIcon name="mond" size={18}/>}</button>
           <button className="mbt m-dup" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}><LinienIcon name="schloss" size={18}/></button>
-          <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
+          <button className="mbt" data-anker="schale-abmelden" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
@@ -5807,7 +5807,7 @@ function Dispo(props){
             `dispoIch` (modules/chat/logic.js) rend l'identité de l'accès
             connecté — clé `dpAvatarId`, nom du profil, jamais un libellé de
             rôle. ============================================================ */}
-        {view==="showroom"&&anfrZiel&&createPortal(<div className="mz-mod" data-anker="mitteilungen">{week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}<MitteilungenZentrale imTeam data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{<DispoChatFaeden data={data} week={week} drole={drole}
+        {view==="showroom"&&anfrZiel&&createPortal(<div className="mz-mod" data-anker="mitteilungen">{week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}<MitteilungenZentrale imTeam nurLesen={false/* lot j (A.chef-uniques, choix a) : le droit d’écrire dans le Team n’est pas tranché — aucun domaine chat dans SCHREIB_BEREICHE ; la garde viendra derrière AUS après la décision du propriétaire */} data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)} imZentrum/>}   {/* AUD-D05-G2-006 (04.11.2026) : sous la Zentrale, les badges se lisent à l ouverture des Nachrichten */}
@@ -6133,7 +6133,7 @@ function Dispo(props){
           ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           droleList={props.droleList} onProfilwahl={props.onProfilwahl} eigeneAkte={props.eigeneAkte||null}/>}
-        {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast} showroom={props.showroom}
+        {view==="showroom"&&<TeamChat nurLesen={false/* lot j (A.chef-uniques, choix a) : le droit d’écrire dans le Team n’est pas tranché — aucun domaine chat dans SCHREIB_BEREICHE ; la garde viendra derrière AUS après la décision du propriétaire */} account={props.account} drole={drole} toast={props.toast} showroom={props.showroom}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
           go={go} data={data} glockeWer={glockeWer} antraege={props.antraege} week={week} ziel={oeffneZiel} fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)} postIch={dispoIch(props.account?.email,props.dispoProfiles)} anfr={setAnfrZiel} anfrAuf={anfrAuf} msgs={Array.isArray(props.msgs)?props.msgs:null} setMsgs={props.setMsgs||null} themen={topics} ansichten={allow} lnState={props.lnState} brettProps={{leser:(()=>{const a=verlaufAkteur();const n=(a&&a.name)||"";const dl=dispoLeser({email:(a&&a.email)||"",name:n,drole},{dispoProfile:props.dispoProfiles});return{istDispo:true,drole,id:dl.id,frueher:dl.frueher,name:(n&&!/\S+@\S+/.test(n)?n:"")||DROLE_LABEL[drole]||"Disposition",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null};})(),darfVerwalten:darfSchreiben("anschlaege",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null),gesamtMitarbeiter:data.stammdaten.mitarbeiter.length,toast:props.toast,empfaengerQuellen:{mitarbeiter:data.stammdaten.mitarbeiter,droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion),dispoProfile:props.dispoProfiles}}}/* P027-6 : le Schwarzes Brett vit dans Team — mêmes props que MsgsView, une seule source des droits *//* 09.11 KOMM-12 (Proprietaire) : les fils Dispo ↔ Mitarbeiter dans Team — même source, mêmes thèmes que MsgsView *//>}
@@ -17221,11 +17221,11 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     rd.onload=async(ev)=>{try{
       const {leseWorkbook,parseRegister,zeitraumMeldung,geldMeldung}=await import("../lib/excel.js");
       const wb=leseWorkbook(ev.target.result);
-      const rows=parseRegister(wb);
+      const RV5=await import("../modules/ln/registerV5.js");const rows=RV5.registerZeilen(wb,parseRegister);   /* HOTFIX 13.11 (propriétaire) : Rechnungsausgang « Tracker v5 », fusion par numéro — interrupteur rechnung.register_v5 (AUS = comme avant) */
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;const ersatz=registerErsatzFrage(registerVergleich(rechnreg&&rechnreg.rows,rows,data));   /* EXT-05 : das Register ersetzt den ganzen Rechnungsausgang — erst zählen und fragen (ersetzt / neu / wegfallend, betroffene Kästen) */
-      if(ersatz&&!(await frage(ersatz)))return toast(tt("Register nicht ersetzt — der bisherige Rechnungsausgang bleibt."),"warn");setRechnreg({stand:new Date().toISOString(),rows});
-      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
+      if(ersatz&&!(await frage(ersatz)))return toast(tt("Register nicht ersetzt — der bisherige Rechnungsausgang bleibt."),"warn");const neuReg=RV5.registerNachImport(rechnreg,rows);setRechnreg({stand:neuReg.stand,rows:neuReg.rows});
+      toast(neuReg.bilanz?RV5.registerImportMeldung(neuReg,alt,euro):`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.

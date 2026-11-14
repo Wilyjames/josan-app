@@ -33,9 +33,12 @@ export function kwLabel(tag) {
   const t = String(tag || "");
   let m = /^KW(\d{1,2})-\d{4}$/.exec(t);
   if (m) return "KW " + +m[1];
-  m = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})$/.exec(t);
+  m = /^(\d{2})\.(\d{2})-\d{2}\.(\d{2})\.(\d{2})$/.exec(t);
   if (!m) return "";
-  const d = new Date(Date.UTC(2000 + +m[3], +m[2] - 1, +m[1]));
+  // BA-05 / K-02 (M2.audit-flotte) : l'année de l'étiquette est celle du DIMANCHE ; un lundi de décembre
+  // devant un dimanche de janvier appartient à l'année d'avant (« 28.12-03.01.27 » = lundi 28.12.2026).
+  const jahrMo = 2000 + +m[4] - (+m[2] > +m[3] ? 1 : 0);
+  const d = new Date(Date.UTC(jahrMo, +m[2] - 1, +m[1]));
   const day = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - day + 3);
   const y = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));

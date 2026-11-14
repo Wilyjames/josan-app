@@ -1,23 +1,23 @@
 {
  "woche-voll": {
-  "laenge": 9141,
-  "sha": "e524e8ed9288cf3bb6987398221d953897300c5b68efe6b8a0f0d32ddedbd03b"
+  "laenge": 9140,
+  "sha": "6eda15855598ad5a556566a06d0971ed0f180a9d54a7cae71fd38a074b507ea4"
  },
  "woche-leer": {
   "laenge": 5521,
   "sha": "3d1218c968aaae6ec709d5936e5867797782064ec2dea35559e6dece81cfc639"
  },
  "ln-hochgeladen": {
-  "laenge": 8989,
-  "sha": "ba1f69495b8b7afb8257bce58dcfd367b124b03e618f3453973680b8fc691b86"
+  "laenge": 8988,
+  "sha": "f3b6e0f1a7256da16d47a036c4ff9e45db850c0561d842541f8d7dbf6c3241b8"
  },
  "ln-coquille": {
-  "laenge": 9141,
-  "sha": "e524e8ed9288cf3bb6987398221d953897300c5b68efe6b8a0f0d32ddedbd03b"
+  "laenge": 9140,
+  "sha": "6eda15855598ad5a556566a06d0971ed0f180a9d54a7cae71fd38a074b507ea4"
  },
  "andere-person": {
-  "laenge": 8470,
-  "sha": "4d1fd52c455e93015a321adc76c297f1e359f83a080fcb5a88753652a538abae"
+  "laenge": 8469,
+  "sha": "660cbb770f4f90a6edace1ac578d665816688b077f88474e53758cc6eba51351"
  },
  "nicht-freigegeben": {
   "laenge": 7320,

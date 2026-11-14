@@ -44,7 +44,7 @@ import {
 import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js"; import { mitNetzWache } from "../netzWache.js";
 import { SCHWELLEN } from "../regeln.js";
-import { hatRecht } from "../../../lib/rechte.js";
+import { hatRecht } from "../../../lib/rechte.js"; import BautagebuchBuero from "../../bautagebuch/components/BautagebuchBuero.jsx";   // T48
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -426,7 +426,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
-
+      {kundenVariante && <BautagebuchBuero spanne={spanne} />}{/* T48 : les entrées du Bautagebuch et leurs cases « an Auftraggeber freigeben » (AUS : rien) */}
       {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
           versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
           se rouvre telle qu'elle est partie. */}
