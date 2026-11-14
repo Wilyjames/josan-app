@@ -121,8 +121,8 @@ Tous les shas ci-dessous sont des têtes de branche relevées à 17:30Z. Aucune 
 | 76 | P3 P108 « À PROUVER » | LIVRÉ (preuve) @m4/t42-rappels-1114@6ee7990687 (8e705ef3e3 : les trois « À PROUVER » levés par le contenu) |
 | 77 | P3 P122 une seule lecture avant d'écrire | ABSENT du candidat, LIVRÉ @m3/t42-plan-a-1114@8cc78f1df0 (45e7501bc3 fiche plan:schreiben_eine_lesung, c2d2a90da3 relecture) |
 | 79 | P4 GF-05 Urlaubkürzung pour la GF | ABSENT du candidat, LIVRÉ : 20261113433790_gf05_urlaubkuerzung_recht_gf @m4/t42-socle-1114@063ff0d2e8 ; preuve @m5/t42-gf05-preuve-1114@c950878d9b |
-| 81 | P4 GF-23 aufgabeErledigtSetzen vérifie qui coche | JAMAIS FAIT. Porteur : C1 |
-| 82 | P4 GF-24 banc flex-zeilen TeamleiterBereich | JAMAIS FAIT. Porteur : C1 |
+| 81 | P4 GF-23 aufgabeErledigtSetzen vérifie qui coche | PRÉSENT @src/modules/dispoteam/nachrichtenRepository.js:204-214 (cand42-v2 @30d8f7acd0, adec798f7b mn10) — CORRIGÉ 18:15Z, l'ancien « JAMAIS FAIT » était une erreur de recherche |
+| 82 | P4 GF-24 banc flex-zeilen TeamleiterBereich | DÉJÀ VERT : flex-zeilen.sweep + wortlaut-308 46/46 sur cand42-v2 @30d8f7acd0 — CORRIGÉ 18:15Z |
 | 87 | P4 SM-09 3 clés smart:* sans code | JAMAIS FAIT. Porteur : C4 |
 | 88 | P4 SM-14 « Für dich » deux fois | ABSENT du candidat, LIVRÉ @m5/t42-sm14-1114@984dc99181 (300bb54b8d) |
 | 89 | P4 PN-18 bandeau Nachträge suit la période | ABSENT du candidat, LIVRÉ @m5/t42-pn18-1114@9ab33f87d4 (84e110e0e2) |
@@ -133,7 +133,7 @@ Tous les shas ci-dessous sont des têtes de branche relevées à 17:30Z. Aucune 
 | 96 | P4 ST-19 lohnkosten_ablage sans écran lohn | JAMAIS FAIT. Porteur : C2 |
 | 101 | P4 KS-02 Rückzahlung storniert → vivante | ABSENT du candidat, LIVRÉ : 20261113433800_ks02 @m4/t42-sql-v2-1114@89d92b94da |
 | 102 | P4 KS-03 banc des lectures de status | ABSENT du candidat, LIVRÉ @m5/t42-ks-03-1114@8e4ecffc68 (c9819e0b9a) |
-| 103 | P4 KS-06 T40 v2 voie B étapes 3-4 | À JUGER : src/lib/schalterKarte.js PRÉSENT (étape 4, lecteur pur) ; aucun commit « KS-06 ». Porteur : C5 |
+| 103 | P4 KS-06 T40 v2 voie B étapes 3-4 | COUVERT : 1658051bde (KS-05) ; 4 fichiers identiques au patch 584d72310f ; rouge regel-graph 1/5 réparé par VERLAUF n°4 m5/t41-fz02-1114@bac2894159 + lnL1Schalter (allumage, m5/t41-ln-a-1114-r) — JUGÉ 18:15Z |
 | 104 | P4 KS-16 11 gabarits CET | ABSENT du candidat, LIVRÉ @m5/t42-ks-16-1114@56e2509e81 (94797430b2) |
 | 105 | P4 FZ-05 tuevNeu sans clientRequestId | JAMAIS FAIT (le « FZ-05 » de MaC2ProblemWahl.jsx est un libellé, pas ce correctif). Porteur : C6 |
 | 106 | P4 FZ-13 aktueller_mitarbeiter_id | JAMAIS FAIT. Porteur : C6 |
