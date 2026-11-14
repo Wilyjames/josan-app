@@ -882,3 +882,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - nav37 : ba04-8 rejoué sur fe28c08b14, mode CLAIR = 0 défaut. Le SOMBRE au gel n'est pas rejoué : il manque pour fermer la condition 1.
 - a2-droits P94 : NON en l'état (1 rouge neuf, il manque l'entrée au catalogue). ① attend le texte d'A.mig ; ② fallback rolle → kein_recht sur la branche m3 → M3 via M4.
 - PERF H10-42 : périmètre réduit à 433760 (inventaire seul). Arbitrage M4. pg_stat_reset : recommandation CTRL = NON (écriture en prod, perte d'historique).
+
+## 17:07Z — RAPPELS ladewache ⑦ + DIAG paquets A/B
+- RAPPELS m4/t41-ladewache-1114 @071fc8d675 sur a8a77b8ead : 1 commit, 2 bancs, +164/-0, E64 = 0, 0 assertion retirée. CONFORME → ASM-41-42 (cherry-pick 41). Ferme v10.ladewache ⑦. Les 3 lignes de l'en-tête périmées : feu à RAPPELS pour corriger la prose, dans le même commit (amend local avant cherry-pick, rien n'est encore poussé dans la 41).
+- DIAG A : 17 rouges → A1 (7) fiches M5 (4a6fe76925) ; A2 (6) règle « Meldung ohne Empfänger » 60cd4d69f2 RAPPELS (dans la 41) → RAPPELS tranche ; A3 (1) jours en retard, tombe avec A1 ; A4 gs0-d2 nom de personne en clair l.146 (contraire à la règle du dépôt) → feu DIAG, forme en rôle ; A5 konversion-1-7 IDEMPOTENCE → décision M4.
+- DIAG B : joubar, profil-tage = cas (b), régénérés au gel. leser-anker ⑪ = ancre durchfuehrung.krank-df-zuruecknehmen sans décision K7 → porteur ba04-8/P03c (M5.a2-ma) via M4.
+- gs0-d2 : un seul écrivain = DIAG ; VERLAUF lâche son diagnostic gs0-d2.
