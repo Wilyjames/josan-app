@@ -12,6 +12,7 @@ export const LU_SCHALTER = Object.freeze({
   RESTURLAUB_SPALTE: "abwesenheit:resturlaub_spalte",   // P1 P40 · QCM ABW.1 colonne Resturlaub + ABW.3 Krank en jours calendaires
   KONTOJAHR_ANZEIGE: "urlaub:kontojahr_anzeige",
   UEBERTRAG_VERFALL_WAECHTER: "urlaub:uebertrag_verfall_waechter",   // P1 P39 · 18-K4 déchéance du report bookée sans écran ouvert (sentinelle de la coquille Dispo)        // P1 P38 · 18-K1 champ « Kontojahr » + date de déchéance ; 18-M5 « laut Register : n » à côté de « Genommen »
+  JAHRESWECHSEL: "urlaub:jahreswechsel_18h",           // P1 P37 · 18-H1/H4 passage d'année (report = reste au 31.12, même sans poche) + QCM U2 (déchéance après avertissement, dès 2027) + bouton « pour tous »
   GESPRAECH_GLOCKE: "antraege:gespraech_glocke",        // P1 P39 · 02-M5 la cloche du « Gespräch » va à qui décide (Teamleiter, Chefin) ; AUS = repli Verwaltung (App.jsx l.19746, par les lignes)
 });
 
