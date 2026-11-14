@@ -46,9 +46,10 @@ const _roh = {
       nachher: JSON.stringify({ entscheidung: neu.entscheidung, tage: neu.tage }) }).catch(() => {});
     // P36 N1 (14.11) : le Mitarbeiter apprend la décision. Sous la clé P36 seulement (gardes() refuse AUS) ;
     // la cloche ne défait pas une décision déjà écrite. Clé = la décision (maId|jahr + am) : une reprise puis une nouvelle décision sonnent à nouveau.
-    try {
-      await notificationsRepository.sende({ an: "ma:" + neu.maId, typ: "urlaub_kuerzung", prioritaet: "info",
-        id: `urlaubkuerzung:${kuerzungSchluessel(neu.maId, neu.jahr)}:${neu.am}`, titel: tt("Urlaubsanspruch"),
+    const glockeMa = clean(a.maId);   // garde (4 yeux paiea39-r) : kuerzungEintragen fait String(maId), « undefined » serait vrai — on lit l'entrée
+    if (glockeMa) try {
+      await notificationsRepository.sende({ an: "ma:" + glockeMa, typ: "urlaub_kuerzung", prioritaet: "info",
+        id: `urlaubkuerzung:${kuerzungSchluessel(glockeMa, neu.jahr)}:${neu.am}`, titel: tt("Urlaubsanspruch"),
         text: neu.entscheidung === "anwenden" ? `${neu.jahr}: ${tt("um")} ${neu.tage} ${tt("Tag(e) gekürzt")}` : `${neu.jahr}: ${tt("keine Kürzung")}`,
         ziel: { tab: "stunden" } });
     } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
