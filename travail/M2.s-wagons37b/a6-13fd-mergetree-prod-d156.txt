@@ -1,0 +1,38 @@
+1021ed25d5d178c6a2dba50f7be3039ec7c85256
+docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md
+docs/schalter/ETAT-CIBLE.json
+src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+src/__tests__/t36/fixtures/stammdaten-e2.json
+src/modules/fuhrpark/repository.js
+src/modules/maB3/MaterialMa.jsx
+src/modules/unterkunft/repository.js
+supabase/baseline/manifest-abweichungen.json
+
+Auto-merging docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+CONFLICT (content): Merge conflict in docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+Auto-merging docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md
+CONFLICT (content): Merge conflict in docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md
+Auto-merging docs/schalter/ETAT-CIBLE.json
+CONFLICT (content): Merge conflict in docs/schalter/ETAT-CIBLE.json
+Auto-merging scripts/w4/rechte-saat.mjs
+Auto-merging src/__tests__/audit-schirm-rendu.test.js
+Auto-merging src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+CONFLICT (content): Merge conflict in src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+Auto-merging src/__tests__/t36/fixtures/stammdaten-e2.json
+CONFLICT (content): Merge conflict in src/__tests__/t36/fixtures/stammdaten-e2.json
+Auto-merging src/lib/rechteKatalog.js
+Auto-merging src/modules/dokumentation/components/DokumentationBereich.jsx
+Auto-merging src/modules/dokumentation/repository.js
+Auto-merging src/modules/fuhrpark/logic.js
+Auto-merging src/modules/fuhrpark/repository.js
+CONFLICT (content): Merge conflict in src/modules/fuhrpark/repository.js
+Auto-merging src/modules/ma-profil/ProfilMaquette.jsx
+Auto-merging src/modules/maB3/MaterialMa.jsx
+CONFLICT (content): Merge conflict in src/modules/maB3/MaterialMa.jsx
+Auto-merging src/modules/statistik/components/StatistikBereich.jsx
+Auto-merging src/modules/unterkunft/repository.js
+CONFLICT (content): Merge conflict in src/modules/unterkunft/repository.js
+Auto-merging src/modules/verlauf/aktionen.js
+Auto-merging supabase/baseline/manifest-abweichungen.json
+CONFLICT (content): Merge conflict in supabase/baseline/manifest-abweichungen.json

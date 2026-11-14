@@ -1,0 +1,9 @@
+befunde-01-auszug-monat-geschlossen.test.js | wt-a6  Tests 3 failed | 9 passed (12) sortantes : 0 | wt-b38  Tests 12 passed (12) sortantes : 0 | mêmes: NON
+kontrollen.test.js | wt-a6  Tests 2 failed | 8 passed (10) sortantes : 0 | wt-b38  Tests 10 passed (10) sortantes : 0 | mêmes: NON
+leser-anker-poser.test.js | wt-a6  Tests 1 failed | 20 passed (21) sortantes : 0 | wt-b38  Tests 1 failed | 20 passed (21) sortantes : 0 | mêmes: oui
+leser-anker.test.js | wt-a6  Tests 2 failed | 26 passed (28) sortantes : 0 | wt-b38  Tests 28 passed (28) sortantes : 0 | mêmes: NON
+liens.test.js | wt-a6  Tests 3 failed | 8 passed (11) sortantes : 0 | wt-b38  Tests 1 failed | 10 passed (11) sortantes : 0 | mêmes: NON
+sceaux-morts-aucun-de-plus.test.js | wt-a6  Tests 1 failed | 4 passed (5) sortantes : 0 | wt-b38  Tests 1 failed | 4 passed (5) sortantes : 0 | mêmes: oui
+A6 13fd lot-00 : 6 rouges lauf4 (befunde-01, kontrollen, leser-anker-poser, leser-anker, liens, sceaux-morts) = MÊMES tests rouges sur la base équivalente d420+1c3b+4155 (42c3a70885, locale) qui ne diffère de 13fd que par ErloesSchirm.jsx et le banc A6 ; seuls, 0 sortie. (Contre la prod 4155 seule, 4 d'entre eux sont verts : ce sont des rouges du train 39, pas de la prod.)
+n297-das-wort-sagte-abmelden-und-meldete-niemanden-ab.test.js | wt-a6  Tests 1 failed | 13 passed (14) sortantes : 0 | wt-b38  Tests 1 failed | 13 passed (14) sortantes : 0
+praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js | wt-a6  Tests 1 failed | 6 passed (7) sortantes : 0 | wt-b38  Tests 1 failed | 6 passed (7) sortantes : 0
