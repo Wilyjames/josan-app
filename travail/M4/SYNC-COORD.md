@@ -476,3 +476,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - err24 prod 0,6 h : 5 lignes, anciennes (app_config, jeton anon expiré, hook). Aucune ne vient du 40.
 - Lenteur : cause 1 = f820bc97a4 (PERF g3kh) ; cause 2 = boucle kv_zeilen_setzen (M4, en cours chez PERF). Remède 1 (clé → aus) demandé au propriétaire ; pas de retour du front ; correctif de code au 41.
 - M3 : ma-a et ma-b en attente. M5 : en veille, attend les captures ST-21, VW-04 l.102 et medizinSicht.
+
+## 23:13Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 7 lignes, toutes anciennes ou info (hook ×5, app_config, jeton anon). Rien du 40.
+- Remède 1 : la clé est ENCORE « an » en staging et en prod à 23:12Z, alors que le verrou CTRL est posé depuis 23:03Z. Relance envoyée à M6.
+- Textes « wie gemeldet » : gardés, rattachés à ABGERECHNET-PARTOUT. Pas de retour du front. Dokumente : 1re photo pgss prise, différentiel à 23:22Z.
+- M3 : ma-a et ma-b en attente. M5 : en veille.

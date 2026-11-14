@@ -420,3 +420,7 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - Portée : la seule clé read_from « planung:woche_archivieren » passe à « aus », d'abord sur staging, puis en prod. Rien d'autre.
 - FEU ÉCRIT M4 donné à M6 à 23:02Z. Verrou CTRL exigé. Photo md5 avant et après. Retour en arrière : la même ligne avec « an ».
 - 23:03Z · PHRASE CONFIRMÉE mot pour mot par le propriétaire : « 1 wteind l option 1 / J'autorise de mettre planung:woche_archivieren sur aus, staging puis prod. » La portée et le FEU de 23:02Z ne changent pas.
+
+## 23:13Z · DÉCIDÉ (M4) · deux points
+- Hotfix abgerechnet, textes « wie gemeldet » du Wochenplan (App.jsx l.10836 placeholder, l.16094 impression) : ON N'Y TOUCHE PAS dans le hotfix. Ils décrivent la PAIE (effektiveZelle : abgerechnet vide → gemeldet), que l'ordre du propriétaire n'a pas changée. Ils sont rattachés à ABGERECHNET-PARTOUT (APRES-43). Avis de M6, M6.ctrl et M5 concordants.
+- Lenteur : PERF (fcy4) a rejoué le banc avec les 427 clés de prod. Le client du 39 n'est PAS plus lent (A ≈ B). Seul le 40 l'est, de +500 ms (clé woche_archivieren). Les allumages d'aujourd'hui n'ont aucun effet. PAS de retour du front (confirmé). Piste suivante : le domaine Dokumente, côté serveur. Photo pg_stat_statements prise par M4 à 23:12:59Z ; un différentiel suit à la prochaine synchro.
