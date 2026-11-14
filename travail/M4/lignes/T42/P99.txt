@@ -17,6 +17,24 @@ src/styles.js | 103
 /* 14.11.2026 · P3 P99 (A11Y-TUTO) : @keyframes bootfloat retire — code mort. .boot-logo porte animation:none depuis le 06.11 (l.94), aucune autre regle ne nommait bootfloat (grep : 1 seule occurrence, sa definition). Ligne gardee pour que styles.js reste a 21440 lignes. */
 --- fin
 #
+src/styles.js | 20672
+--- ancienne (telle quelle dans @e0744362ca) :
+@media (max-width:620px){
+--- nouvelle :
+@media (max-width:620px),(max-height:500px) and (orientation:landscape){
+--- fin
+# Defaut : « en paysage telephone (667x375, 844x390), le panneau cloche deborde ;
+# 25 a 45 px de liste visibles » (ORDRES-LOT-15 l.242, preuves-hotfix-postfach).
+# La source nommait la cause : « prod:src/styles.js:20672 ne borne le panneau que
+# sous 620 px ». Verifie : le bloc WORTLAUT 477 borne .nbell-panel a l'ecran utile
+# et fait defiler son corps, mais seulement a max-width:620px. En paysage telephone
+# la largeur est 667 ou 844 : la borne ne s'applique pas, et le panneau descend sous
+# la barre du bas. La hauteur, elle, est de 375 ou 390.
+# Correctif : la MEME borne, a la meme condition de hauteur que le reste du depot
+# (max-height:500px et orientation:landscape, deja employee a styles.js l.20730 et
+# l.21373). Une seule ligne, aucune regle recopiee, rien de neuf : l'ecran bas en
+# paysage recoit la borne qui existe deja.
+#
 # LES 9 AUTRES DEFAUTS DE P99 ne sont PAS ici :
 # · « Eine Antwort wahlen » a 3,12:1 : DOUBLON, deja corrige dans la base le 08.11
 #   (src/styles/baustellenChat.js l.222-227, B.ma2 MJ-S2, meme chiffre, meme classe).
