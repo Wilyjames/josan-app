@@ -14,7 +14,7 @@ import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pr
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
-import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js"; import { datumPflichtFehler } from "./schulungDatumUndAvis.js";
 // S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
@@ -693,7 +693,7 @@ export function dokumentTypFehler(t, vorhandene = []) {
 // ============================================================
 export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l'enregistrement DEJA en magasin, ou null pour du neuf. Second argument OPTIONNEL : l'unique appelant reel est repository.js:1765, et `schulungFehler(x)` garde exactement le sens d'avant pour qui ne le passe pas (du neuf).
   const x = s || {};
-  if (!clean(x.thema)) return "Thema ist Pflicht"; const datumGleich = (k) => clean(x[k]) === clean((alt || {})[k]); if (!clean(x.von) && !clean(x.datum) && (!alt || !(datumGleich("von") && datumGleich("bis") && datumGleich("datum")))) return "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt"; // 23.10, trou ⑤ de ma mesure : SEUL `thema` etait exige. ET MA GARDE ETAIT TROP STRICTE (relecture lot C) : elle refusait « Als bezahlt markieren » sur un enregistrement ANCIEN sans date, qui renvoie `{ ...s }` a la porte. La date n'est donc exigee que du NEUF (`!alt`) ou quand von/bis/datum CHANGENT — effacer une date EST un changement, et reste refuse.
+  if (!clean(x.thema)) return "Thema ist Pflicht"; const datumFehler = datumPflichtFehler(x, alt); if (datumFehler) return datumFehler; // 23.10 (lot C ⑤) : la date n'etait exigee que du NEUF ou quand von/bis/datum CHANGENT, pour ne pas refuser « Als bezahlt markieren » sur un ancien sans date. VW-06 (14.11, train 41) deplace ce juge dans schulungDatumUndAvis.js : AUS il rend EXACTEMENT cette regle, EIN il exige la date des qu'un champ autre que « bezahlt » change. Le motif ne bouge pas d'un mot.
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   // n°469 : une journée de formation dure entre rien et vingt-quatre heures.
   // Vide reste permis : c'est « la journée du contrat ».
