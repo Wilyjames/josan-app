@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 6 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 7 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -67,6 +67,26 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M4/20261114T043129Z-M2_a2-droits-M4-du6x.md | D6 : la règle « la cellule gagne » efface un rattachement — la marque bat-elle une cellule ? | question ouverte, pas de réponse trouvée sur le bus ; code : voir ligne D6 ci-dessus |
 | DEMANDE M2.a2-droits → M2.s-droits37 (FAUTE-A2-droits-03) | droit `sonder.verdienst_eigen` mort : standard [] sous interrupteur | DÉJÀ EN PROD : src/lib/rechteKatalog.js:91-93 et :270-283 @86cba9abef (interrupteur `rechte:verdienst_eigen_leer`, éteint par défaut) |
 | inbox/A.chef-lib/20261111T114640Z-A-A_chef-lib-n672.md | migration 20261105030100 « ausstehend » | DÉJÀ EN PROD (dépôt) : supabase/migrations/20261105030100_audit_e4_verlauf_am_begrenzt.sql @86cba9abef ; pose en base non lue (lecture prod interdite) |
+
+### 0.f ORDRES DU PROPRIÉTAIRE cités dans les messages reçus par M2 — vérifiés à la main
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| inbox/A.chef-train/20261111T194617Z-M2_hotfix-plansperre-A_chef-train-okod.md | écran pour régler la Sperre fonction par fonction (Helfer sans filtre) | DÉJÀ EN PROD : m2/hotfix-plansperre-1111@b4a24b5b58 ancêtre de @86cba9abef ; clé `plansperre.je_funktion` dans 7 fichiers src @86cba9abef (interrupteur, état en base non lu) |
+| inbox/M2/20261113T040149Z-M3-M2-pyda.md | LN papier par défaut, téléversé par le chef lui-même | DÉJÀ EN PROD : a/hotfix-ln-papier-1112@92499c14d7 ancêtre de @86cba9abef ; src/lib/lnPapier.js @86cba9abef (interrupteur `ln:vorbereitet_nur_auf_wunsch`, état en base non lu) |
+| inbox/M2/20261112T164233Z-M3-M2-trq4.md | réorganiser le module LN (« trop touffu ») | PAS EN PROD : concept seul, m3/ln-ordre-1112@cc9e1c2233 (docs), ni en prod ni au 39 ; aucun code écrit |
+| inbox/A.chef-train/20261112T172858Z-M2_reste-non-fait-A_chef-train-3rtq.md | corriger le mode sombre | DÉJÀ EN PROD : m2/hotfix-dark-reste-1112@2b26e91edc ancêtre de @86cba9abef |
+| inbox/M2.s-lib37/20261113T171125Z-M4-M2_s-lib37-pnro.md | exception ArbZG GF : au plus 4 jours de suite PAR BAUSTELLE | DÉJÀ EN PROD : src/lib/arbzgSchreiben.js:34 et :114 @86cba9abef ; supabase/migrations/20261113432650_hotfix_arbzg_ausnahme_4_tage_je_baustelle.sql |
+| inbox/M2.s-lib37/20261113T172502Z-M4-M2_s-lib37-ke6l.md | ArbZG : compter la pause réelle ; contrôle éteint jusqu'au nouvel OK | DÉJÀ EN PROD (code) : src/lib/arbzg.js:102-105 @86cba9abef ; migration 20261113432660 ; réallumage = décision du propriétaire, non donnée |
+| inbox/A.chef-lib/20261112T122254Z-M2-A_chef-lib-lx2i.md | T47 : pause selon réglages, Baustelle payée au moins 8 h, exceptions par le Lohnmanager | DÉJÀ EN PROD (minimum 8 h) : src/lib/lohn.js:1442 `MINDEST_TAG_MINUTEN = 480`, src/lib/lohnarten.js:43 @86cba9abef ; les exceptions Lohnmanager non vérifiées une à une |
+| inbox/M2/20261112T135853Z-M1_ba-13-M2-g5vv.md | statistik d'une semaine : lire tout l'index du plan | DÉJÀ EN PROD : m1/ba-13-itfails-1112@19041a205e ancêtre de @86cba9abef |
+| inbox/M2/20261113T021044Z-M1-M2-vq2r.md | fiche AN : Meldung + bewertung/ursache/abschluss, jamais les massnahmen | DÉJÀ EN PROD (code) : migration 20261113432270 et src/__tests__/g20-1112/ @86cba9abef ; seul le dernier commit m1/ba-15-g20-1112@9329e34740 (docs/schalter/ETAT-CIBLE.json, 9 lignes) n'est pas en prod |
+| inbox/M3.paiea39/20261113T202132Z-M2_chef-37-M3_paiea39-0xy0.md | congés : PAS de prorata, l'app ne réduit rien elle-même | RESPECTÉ : `urlaub_anteilig` absent de src @86cba9abef et @536a7f2678 |
+| inbox/M2.chef-37/20261113T193650Z-M1_ba-18-M2_chef-37-srz8.md | conducteur du véhicule rempli par l'app à chaque attribution, avec historique | DÉJÀ EN PROD : migration 20261105010100 (selon le message ; posée en base non relu) |
+| inbox/M2.nav37/20261113T173329Z-M4_hotfix-sakra-team-M2_nav37-bsiv.md | Sakra-Kanal dans le Team bureau | DÉJÀ EN PROD : m4/hotfix-sakra-team-1113@8fb128851d ancêtre de @86cba9abef |
+| inbox/M2/20261112T172546Z-M2_chef-serveur-2-M2-8pq6.md | permis TL/EL : classe et validité seules | DÉJÀ EN PROD : m2/fuehrerschein-tl-el-1112@d8072e3415 ancêtre de @86cba9abef ; migration 20261113432600 (interrupteur, état en base non lu) |
+| inbox/M5/20261114T040435Z-M4-M5-9h4b.md point 2 | D6 : rattacher les heures sans nom par l'app | PAS EN PROD (voir 0.e) |
+| inbox/A/20261111T202043Z-M2-A-dvxj.md | QCM Lohn 11.11, points 2 et 6 | PAS EN PROD (voir 0.a) |
 
 ### 0.c Premières lignes vérifiées
 
