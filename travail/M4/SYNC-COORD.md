@@ -352,3 +352,10 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - nav37 tourne en sonnet-5-5 (devrait être opus-5) : pas recréé, elle est archivée juste après la partie 3 (la nouvelle nav37 de M6 est déjà en opus-5).
 - err24 production 0.6 h : 0 erreur (7 « Hook ran successfully »).
 - Passation : 12/14 archivées ; ASM-40 gardée (historique, propriétaire « Garde ») ; nav37 après la partie 3.
+
+## 19:12Z · M4 modérateur
+- HOTFIX PARTIE 3 (pastilles « Antworten ») EN PROD 19:10:55Z, 90179ae500, index-gprMkVOo.js, err24 0 ; verrou rendu à M6.CTRL. Partie 4 (① 72 px) + GEL demandés à nav37.
+- Ordre du propriétaire 19:04Z : P50, P52, P53 (42) → M5. M5 19:10Z : P53 PRÉSENT @bf82ccef5a ; P50/P52 → r-paie-39 (scripts lecture seule, rapport hors dépôt).
+- DÉCIDÉ : n°7 après notiz_eng ; preuve staging MA par le propriétaire ; MT-06 reste au registre, état SANS OBJET ; P60 : un seul porteur nommé par CTRL.
+- M3 : 4 fenêtres archivées, ma-a (41) et ma-b (42) attendent les shas de CTRL.
+- err24 0.
