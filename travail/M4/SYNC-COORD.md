@@ -329,3 +329,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - ARCHIVÉES : CTRL, HORS-LIGNE, A11Y-TUTO, PERF, DATENCENTER, SOCLE-RESEAU, VERLAUF (7/14).
 - GEL envoyés : ASM-41-42, ASM-40, DIAG. FINAL attendus : RAPPELS, ASM-41-42, ASM-40, DIAG. A.mig et a2-droits : FINAL vérifiés → REPRIS demandés à M6. nav37 : après le hotfix.
 - FZ-05 (a). err24 0.
+
+## 18:31Z · M4
+- ARCHIVÉES 9/14 (+ A.mig, a2-droits). FINAL vérifiés en attente de REPRIS : DIAG, RAPPELS. GEL en cours : ASM-41-42, ASM-40. nav37 : hotfix élargi en cours.
+- Allumage 38 n°1 prod fait par M6 (18:26:40Z), verrou levé.
