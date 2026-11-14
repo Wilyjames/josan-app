@@ -10,6 +10,8 @@ import { torWache } from "../../lib/torwache.js";
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository } from "../notifications/repository.js";   // P36 N1 : la cloche au Mitarbeiter
+import { tt } from "../../i18n.js";
 import { URLAUB_KUERZUNG_KEY, urlaubKuerzungEntscheidungAn, darfKuerzungEntscheiden, kuerzungEintragen, kuerzungZuruecknehmen, kuerzungSchluessel } from "./urlaubKuerzung.js";
 
 export const URLAUB_KUERZUNG_QK = ["lohn", "urlaubkuerzung"];
@@ -42,6 +44,14 @@ const _roh = {
     logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_entschieden", ref: { mitarbeiter: neu.name },
       details: { maId: neu.maId, jahr: neu.jahr, monat: neu.monat, entscheidung: neu.entscheidung, tage: neu.tage, vorschlag: neu.vorschlag, grund: neu.grund },
       nachher: JSON.stringify({ entscheidung: neu.entscheidung, tage: neu.tage }) }).catch(() => {});
+    // P36 N1 (14.11) : le Mitarbeiter apprend la décision. Sous la clé P36 seulement (gardes() refuse AUS) ;
+    // la cloche ne défait pas une décision déjà écrite. Clé = la décision (maId|jahr + am) : une reprise puis une nouvelle décision sonnent à nouveau.
+    try {
+      await notificationsRepository.sende({ an: "ma:" + neu.maId, typ: "urlaub_kuerzung", prioritaet: "info",
+        id: `urlaubkuerzung:${kuerzungSchluessel(neu.maId, neu.jahr)}:${neu.am}`, titel: tt("Urlaubsanspruch"),
+        text: neu.entscheidung === "anwenden" ? `${neu.jahr}: ${tt("um")} ${neu.tage} ${tt("Tag(e) gekürzt")}` : `${neu.jahr}: ${tt("keine Kürzung")}`,
+        ziel: { tab: "stunden" } });
+    } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
     neuLaden();
     return neu;
   },
