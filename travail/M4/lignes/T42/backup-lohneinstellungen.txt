@@ -1,0 +1,17 @@
+# backup-lohneinstellungen · src/lib/backup.js (1 ligne) · base origin/m4/train42-cand-v2-1114 @79373459bd
+# Écrivain : M1.a3-sql (ordre M5 …iu3w). Fichier à JETON : REMPLACEMENT seul, 0 insertion — VÉRIFIÉ : backup.js 2307 → 2307.
+# L'ancienne ligne est IDENTIQUE au candidat @79373459bd (aucun recalage).
+# backup.js l.338 : ajoute "state:lohneinstellungen" (src/modules/lohn/einstellungen/katalog.js:34, LOHN_EINSTELLUNGEN_KEY) à ZUSATZ_BACKUP_KEYS.
+#   Même place que state:lohnexporte / state:lohnabzug_fuhrpark : dans la SAUVEGARDE, PAS dans STATE_KEYS (un reset des tableaux ne détruit pas les réglages du Lohn).
+# Aucun autre dépôt T4*/ ne touche backup.js l.330-345 (vérifié : T40/P3-P18 l.355, T40/UK-01 l.279, T41/F9 l.1100-1440).
+#
+# PREUVE DE POSE (faite en local sur le candidat @79373459bd, puis défaite — rien poussé) :
+#   candidat seul ............ interaktion.backup-portee : 1 rouge / 9 (« toute clé state: écrite par un module est dans BACKUP_KEYS » : state:lohneinstellungen)
+#   + cette ligne ............ 23 bancs qui lisent BACKUP_KEYS / ZUSATZ_BACKUP_KEYS (blanche 0 exclu) : 23 fichiers VERTS, 395/395
+# Ce n'est pas de la paie (liste de sauvegarde), mais la clé est celle des réglages du Lohn : à toi de dire si paiea39-r relit.
+
+--- src/lib/backup.js LIGNE 338
+ANCIEN:
+  "state:lohnexporte",
+NOUVEAU:
+  "state:lohnexporte", "state:lohneinstellungen",   // T42 (14.11.2026) : les réglages du Lohn (lohn/einstellungen, append-only, P49) — même place que `state:lohnexporte` : dans la SAUVEGARDE, pas dans `STATE_KEYS`
