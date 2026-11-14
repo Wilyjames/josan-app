@@ -255,7 +255,7 @@ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
-import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer } from "../modules/assistent/handelnTueren.js";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
+import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from "../modules/assistent/handelnTueren.js";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
 import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js";
 // 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
 // (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
-import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx";import { schalterAn as stammSchalterAn } from "../data/backendFlag.js"; import { rechteKatalogEinmal } from "../lib/rechteKatalogEinmal.js"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { siehtLohnJePerson, loehneOhneRecht, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen, jeKontoFreigabe } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx";import { schalterAn as stammSchalterAn } from "../data/backendFlag.js"; import { rechteKatalogEinmal } from "../lib/rechteKatalogEinmal.js"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -359,7 +359,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // clients dont le LNW-Typ n'est pas réglé.
 import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { sidFuer } from "../lib/schichtId.js";   /* P032-4 (11.11) : Bilanz 07 lit le LN dérivé */
 import { offenePflicht } from "../lib/dokument/objekt.js";
-import { kundenStammVon, normKunde } from "../lib/kunden.js";
+import { kundenStammVon, kundeEntscheidung } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
 // applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
 // reste pas sur le Kasten comme un objet que personne n'a rempli.
@@ -666,7 +666,7 @@ const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaede
 // 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Proprietaire).
 const DispoPosteingang=faul(()=>import("../modules/chat/components/DispoPosteingang.jsx"));
 const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
-const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
+const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));   // fzteam (hm72/bju8) : vue du Teamleiter, sous read_from["fuhrpark:team_sicht"]
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet Kunden des Stammdaten.
 const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenStammdaten.jsx"));
@@ -3467,7 +3467,7 @@ const NAVG=[
  // Cahier §9 (Bloc 3) : Unterkunft (🏠 logements) + Fahrgemeinschaft (covoiturage
  // de chantier) — géré Einsatzplanung/Verwaltung/Fuhrpark, filtré par `allow`.
  ["UNTERKUNFT & FAHRTEN",[["unterkunft","Unterkunft",I.box],["fahrgemeinschaft","Fahrgemeinschaft",I.users]]],
- ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
+ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro],["fzteam","Fahrzeuge meines Teams",I.users]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Befähigungen",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
@@ -4389,8 +4389,8 @@ function Dispo(props){
     const namen=[...new Set([...(sd.kunden||[]),...fichen.map(k=>k&&k.name)]
       .map(n=>String(n==null?"":n).trim()).filter(Boolean))];
     return namen.filter(n=>{
-      const f=fichen.find(k=>k&&String(k.name||"").trim().toLowerCase()===n.toLowerCase());
-      const norm=f?normKunde(f):null;
+      const e=kundeEntscheidung(sd,n),norm=e.geregelt?e.kunde:null;
+      // 13.11 · A3-lib-07 : réglé = la porte du LN (kundeEntscheidung), comme l'écran Kunden ; la ligne suivante garde l'épingle c5-die-kette.
       return !norm||!norm.lnwTyp;}).length;})();
   // 30.09.2026 · D5 — `badge(id)` A CESSÉ D'EXISTER SOUS CE NOM, et pas une
   // de ses sept sources n'est perdue : elles sont rangées telles quelles dans
@@ -5877,7 +5877,7 @@ function Dispo(props){
             côté — la leçon écrite en tête de `oeffneZiel`. */}
         {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
           onKlaerung={zbKlaerungOeffnen}/></>}
-        {view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}
+        {!loehneOhneRecht(drole)&&<>{view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}</>}{/* lohn-04 : sous AUS rollen:loehne_nur_saetze_lesen, rien ne change */}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
             paramétrable (un composant à 3 onglets) : Lohn-Monat automatisch
             (Grundlohn + Zuschläge, règle Ausfall bezahlt), Mitarbeiter-Verlauf
@@ -6033,14 +6033,14 @@ function Dispo(props){
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
         {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
-          <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}
+          <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}{view==="fzteam"&&<FuhrparkBereich view="fzteam" data={data} account={props.account}/>}
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} baustellenAdr={data.stammdaten.baustellenAdr||{}} stammdaten={data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
+          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}} stammdaten={data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
           weeks={data.weeks} toast={props.toast} akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
           kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} weeks={data.weeks}
+          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
           akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
           schreibRechte={data.stammdaten.schreibrechte||null}/>}
@@ -6061,7 +6061,7 @@ function Dispo(props){
             réellement vide est de toute façon anormal. */}
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
-            baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} einstellungen={data.stammdaten}
+            baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             /* n°471 (Wortlaut 260) : le signataire d'un contrôle de document
                porte son NOM ENTIER — le profil Dispo, sinon l'adresse du
@@ -15326,7 +15326,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
         :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
-      {!darfBaustellenAdresseBearbeiten(drole)&&<div className="hint" role="note" data-anker="kraftstoff-adressen.nur-lesen">{tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>}<div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
+      {!darfBaustellenAdresseBearbeiten(drole)?<div className="hint" role="note" data-anker="kraftstoff-adressen.nur-lesen">{tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>:jeKontoFreigabe("baustellen.adresse_bearbeiten",drole)&&<div className="hint" role="note" data-anker="kraftstoff-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}<div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
 }
@@ -17225,7 +17225,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;const ersatz=registerErsatzFrage(registerVergleich(rechnreg&&rechnreg.rows,rows,data));   /* EXT-05 : das Register ersetzt den ganzen Rechnungsausgang — erst zählen und fragen (ersetzt / neu / wegfallend, betroffene Kästen) */
       if(ersatz&&!(await frage(ersatz)))return toast(tt("Register nicht ersetzt — der bisherige Rechnungsausgang bleibt."),"warn");const neuReg=RV5.registerNachImport(rechnreg,rows);setRechnreg({stand:neuReg.stand,rows:neuReg.rows});
-      toast(neuReg.bilanz?RV5.registerImportMeldung(neuReg,alt,euro):`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
+      toast(neuReg.bilanz?RV5.registerImportMeldung(neuReg,alt,euro):`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");const bm=RV5.blattMeldung(wb);if(bm)toast(bm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.
@@ -19959,7 +19959,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
       {tab==="heute"&&!maDokId&&<MaHeuteTor /* 08.11 MA-DESIGN (jeton A) : Heute sur la palette, repli ma.heute=alt */ lageEl={<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={maLnOffen}
-        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:istSakra(data,name),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,t:Date.now()});},onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
+        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:istSakra(data,name),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
        sakraEl={<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
@@ -19984,7 +19984,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {tab==="heute"&&!maDokId&&<AssistentFrage ki={kiUmschreiben} sprache={LANG} beispiele={["was_fehlt"]} maWochen={data.weeks}
         kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""}}}
         welt={()=>({mappe:sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),welt:maWelt,materialJeKasten:maMaterialJeKasten,dokumente:maDokumente,person:maPerson}):null})}
-        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:()=>setModal("urlaub"),nurLesen:()=>nurLesen})}}/>}
+        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:"urlaub"),nurLesen:()=>nurLesen})}}/>}
       {/* 01.10.2026 · Wortlaut 331 — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART.
           Le droit existait (la garde des portes laisse passer le Mitarbeiter),
           l ecran manquait. Il ne voit ensuite que ses propres signalements. */}

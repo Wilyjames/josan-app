@@ -36,6 +36,7 @@ import { sidFuer } from "../../lib/schichtId.js";
 // (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
 // diverger au premier champ ajouté au sidecar `state:tankbelegzuordnung`.
 import { istZuordnungFreigegeben } from "../kraftstoff/logic.js";
+import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
 // défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
@@ -195,7 +196,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // (Wortlaut 55, 42) — volontairement ≠ `lnGrund` (règle du Sakra, qui
       // exclut l'Ausfall, le futur et le non confirmé). Ne pas aligner : voir
       // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
-      const nachweisPflichtig = clean(D.status) !== "Storniert";
+      const nachweisPflichtig = !istStorniert(D.status);   // A3-lib-09 : « storniert » plié (décision M4 …b7a2 / chef-39 …rblh) ; règle m-L1 inchangée
       out.push({
         bi, d, key,
         title: (b.titles && b.titles[d]) || fallback,
@@ -461,7 +462,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     // reste dû ; seul Storniert n'exige aucun Nachweis/Zuordnung).
     // m-L1 (i), 07.11.2026 : même règle que `nachweisPflichtig` (Wortlaut 55,
     // 42 : l'Ausfall reste facturé), volontairement ≠ `lnGrund` du Sakra.
-    const zaehlendTage = aktiveTage.filter((d) => clean((b.days[d] || {}).status) !== "Storniert");
+    const zaehlendTage = aktiveTage.filter((d) => !istStorniert((b.days[d] || {}).status));   // A3-lib-09 : plié (M4 …b7a2) ; règle m-L1 inchangée
     const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
     const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
     const von = dayDate(week.monday, vonD), bis = dayDate(week.monday, bisD);
@@ -611,7 +612,7 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     const aktiv = tagNachweisbar(b, d);
-    if (!aktiv || clean(D.status) === "Storniert") continue;
+    if (!aktiv || istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const iso = dd ? isoDay(dd) : null;
     if (iso && iso >= lo && iso <= hi) out.push(d);
@@ -654,7 +655,7 @@ export function reTageDesBlocks(week, bi, quellen = []) {
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     if (!(tagNachweisbar(b, d))) continue;
-    if (clean(D.status) === "Storniert") continue;
+    if (istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const t = dd ? isoDay(dd) : null;
     const gedeckt = quellen.some((q) => {
