@@ -63,7 +63,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehl
 const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12); const neuerBelegRuf = () => "r-uk-beleg-" + Math.random().toString(36).slice(2, 12);   // 26.10 : la même garde pour « Einquartieren »
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
-  unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
+  unterkunftStatus, UNTERKUNFT_STATUS, kapazitaetsBilanz,   // UK-06 : UNTERKUNFT_TYPEN n'est plus lu ici
   belegungsAnzeige, monatsKostenAm, mieteAnzeige, mitVorlaeufigenBelegungen, offeneVorlaeufige, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
   bettenNamen,
@@ -117,11 +117,9 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
     <>
       <label>{tt("Name")}
         <input className="inp" value={werte.name} onChange={f("name")} /></label>
-      <label>{tt("Typ")}
-        <JosanWahl className="inp" value={werte.typ} onChange={f("typ")}>
-          <option value="">{tt("—")}</option>
-          {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
-        </JosanWahl></label>
+      {/* UK-06 (ordre du propriétaire du 24.10.2026) : le menu « Typ » quitte la fiche maison.
+          `typ` reste dans le magasin et dans UNTERKUNFT_TYPEN (logic.js l.1134) : les maisons déjà
+          renseignées gardent leur valeur, plus personne ne la saisit ni ne la lit à l'écran. */}
       <label className="f2">{tt("Adresse")}
         <input className="inp" value={werte.adresse} onChange={f("adresse")} /></label>
       <label>{tt("Baustelle")}
@@ -453,7 +451,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           return (
             <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
-                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
+                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}</b>{/* UK-06 : plus de « · Typ » sur la carte */}
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
                 {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
