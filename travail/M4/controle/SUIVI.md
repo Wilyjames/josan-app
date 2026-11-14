@@ -1011,3 +1011,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 17:39Z — 40 @8d89d9d126, J5
 - 40 = @8d89d9d126 (P31 af93901a4f, 1 banc navigateur → nav37), E64 = 0. dist/ jamais commis ; l'adresse réelle reposée par un build local a été rebâtie aussitôt avec les adresses factices (ASM-40) : incident sans faute.
 - J5 : PRÉSENT au gel 39. Feu à A11Y : garde des 3 chapitres non couverts (banc seul, au 40). seiten.js / HORS-PERIMETRE-1111.md hors de la ligne J5 → M4.
+
+## 17:40Z — 42 @c3ee45843a, P48 + P94 catalogue
+- 42 = @c3ee45843a (+ banc B14 serveur 68a748a8e6), 10/10, E64 = 0.
+- a2-droits m4/t42-droits-p48-1114 @c69231f4d5 (base 9982329b92) : P94 catalogue (ln.sakra_aendern), P48 (lohn.urlaubkuerzung_entscheiden, chefin seulement sous lohn:urlaub_kuerzung_entscheidung AN), recapture e2 +1433 avec 2 clauses nommées. 5 fichiers +73/-10, E64 = 0, 0 assertion retirée. CONFORME pour CTRL ; relecture tierce SOCLE avant la pose.
