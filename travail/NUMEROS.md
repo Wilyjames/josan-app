@@ -226,3 +226,5 @@
 | 20261113433315 | A.mig (couloir SQL) | TRAIN 42 · P49 garde lohneinstellungen (trg_17_lohneinstellungen_garde), SQL de M3.paiea39 tel quel ; 12:25Z |
 | 20261113433745 | A.mig (couloir SQL) | TRAIN 42 · P3 P101 partie 1 : Alle Mitarbeiter, la direction masque un message (marque + journal, pas de DELETE) sous read_from[chat:alle_entfernen_leitung] ; après 433740 ; 12:25Z |
 | — | A.mig | 12:25Z : 433690 = A11 ÉCRITE (lecture seule, read_from[lohn:teamleiter_lesen]) ; 433700 (A12) LIBÉRÉE : mesure, aucune migration ; t42 v2 = m4/t42-sql-v2-1114@86de7e9d34 |
+| 20261113433615 | A.mig (couloir SQL) | TRAIN 42 · A16 bis : garde REST des colonnes non jugées de schichten (belegt, roh, sid…) pour LN / Material, sous la clé de 433610 ; après 433610 ; 12:33Z |
+| 20261113433665 | A.mig (couloir SQL) | TRAIN 42 · E3 delta (ex-570150), RÉSERVÉ si un fichier à part est nécessaire ; 433660 / 433670 / 433680 = E3 / E3 hindernis / E4 lignes (en cours) ; 12:33Z |
