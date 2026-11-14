@@ -265,3 +265,11 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 - C-LN-a : m5/t41-ln-a-1114-r n'est pas au cand41-v2 → RENDU M5 → ASM-41-42.
 - plan-b T41 (P46, P48) : pas au cand41-v2 → M5.
 - Les candidats qui font foi sont les v2. Les cand-1114 de 12:30Z sont périmés.
+
+## 16:28Z — M4
+- err24 production 0.6 h : 10 lignes, toutes « Hook ran successfully » → 0 erreur.
+- TROU de couverture : AKTIONEN-DEMANDES, 0 ligne posée par VERLAUF, et rouge k1676 au 40 → VERLAUF sommé : 40 puis 41.
+- Ligne src/supabase.js de P40 (nicht_planbar, voie KV) → SOCLE-RESEAU au 41.
+- 148 bancs navigateur dans la ferme 40 (E66 v2) → ASM-40 filtre avant de rejouer.
+- e2-stammdaten ×4 = A8 voulu → a2-droits recapture.
+- Clés client : fiche docs/schalter seule, pas d'ETAT-CIBLE.
