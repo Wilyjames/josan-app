@@ -491,7 +491,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 KS-13 | 43 | M5 | ? | PRÉVU | — | — | Archive hebdomadaire Kraftstoff |
 | P4 KS-14 | 43 | M5 | ? | PRÉVU | — | — | Saisie Kraftstoff après coup par le MA |
 | P4 FZ-16 | 43 | M5 | ? | PRÉVU | — | — | Livrés AUS au 38 : T02 Schaden sur tout véhicule (432330), T07 retenue |
-| P4 UK-11 | 43 → 41 | M5 | ? | PRÉVU | — | — | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, |
+| P4 UK-11 | 41 (à inscrire, E56) | M5 | C8 | PRÉVU | — | — | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, |
 | P4 UK-14 | 43 (abandon de 422000/422200 : couvert) | M5 | ? | PRÉVU | — | — | s-flotte : montants Miete et état de la Kaution aux seuls profils arge |
 | P4 VW-19 | 43 | M5 | ? | PRÉVU | — | — | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) |
 | AJ R6 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b→e4e81dda84→e0744362ca | 2026-11-14T09:16Z | m4/r-paie-a7-39-1114 (A7 Entwurf) |

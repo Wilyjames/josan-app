@@ -60,3 +60,4 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 | E54 | 2026-11-14T10:58Z | Écrivain unique non tranché : DokumentPruefDialog.jsx et DokumentWaehler.jsx cités par A11Y-TUTO (J1) ET DATENCENTER. Gelé chez les deux. | à M4 |
 | E55 | 2026-11-14T10:58Z | ORGANISATION-PARALLELE : départ sur e0744362ca, « pas de code avant le gel » levé, file de jetons remplacée par lignes T4x, ASM-40 / ASM-41-42 créées (M4 = 15 sessions). Ordre du propriétaire. | noté, réparti |
 
+| E56 | 2026-11-14T11:00Z | UK-11 (lit dans un mois clos) : registre « 43 → 41 », C8 (M5), décision du propriétaire PRISE (DECISIONS-PROPRIETAIRE l.24 : retrait accepté + cloche Verwaltung), mais ABSENT de TRAIN-41.txt et de toute fiche 41. Risque de perte. | à M4 : l'inscrire au 41 ; M5 prévenu (bus) |
