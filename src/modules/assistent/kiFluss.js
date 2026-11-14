@@ -19,6 +19,7 @@ import { kiBereit } from "./ki.js";
 import { HANDBUECHER } from "../../lib/assistent/handbuchIndex.js";
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
 import { readFromKarte } from "../../data/backendFlag.js";
+import { berlinTag } from "../../lib/dates.js";   // T-04 : le jour de Berlin, pas le jour UTC
 
 const LEERE_WOERTER = new Set(["morgen", "heute", "gestern", "uebermorgen", "bitte", "einmal", "wieder", "demain", "aujourd", "tomorrow", "today", "yarin", "jutro", "maine", "zeigen", "machen", "welche", "welcher", "welches", "comment", "pourquoi"]);
 
@@ -108,7 +109,7 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");
   const r = await Promise.resolve()
-    .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: (jetzt || new Date()).toISOString().slice(0, 10) }))
+    .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: berlinTag(jetzt || new Date()) }))   // T-04 (audit transverse 11.11) : le jour de Berlin, pas le jour UTC
     .catch(() => null);
   const dau = dauerId ? { dauerId } : {};   // audit 11.11 : le Dauerauftrag suit sa phrase jusqu'au oui
   if (r && r.satz) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
