@@ -1,0 +1,6 @@
+src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js
+src/__tests__/bugs947/l01/lot10-les-cinq-derniers.test.js
+src/__tests__/der-monat-in-dem-man-lebt-laesst-sich-oeffnen.test.js
+src/__tests__/modul-liste-5-monat-rechnet-keinen-lohn.test.js
+src/modules/abschluss/__tests__/agenten-szenario-s79-die-tuer-zur-wiedereroeffnung.test.jsx
+src/modules/durchfuehrung/__tests__/w3-pm-lohn-und-unbestaetigt-hinweis.test.js

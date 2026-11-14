@@ -1,0 +1,22 @@
+{
+ "master-voll": {
+  "laenge": 4453,
+  "sha": "5f161e83d740b3c3d583e1c1e3bcdd4eed2d8600a4de5e055f2403b421863b35"
+ },
+ "master-leer": {
+  "laenge": 3899,
+  "sha": "fdb7b5e8c159774ea5b4d9287fdefaddc4c78dbdafb73eec14c1a85317470612"
+ },
+ "statistiker-voll": {
+  "laenge": 4400,
+  "sha": "cd42b63f69b146a8af415728e7962089a1e83877b0beb450b50a38baa80dba65"
+ },
+ "lohn-voll": {
+  "laenge": 4453,
+  "sha": "5f161e83d740b3c3d583e1c1e3bcdd4eed2d8600a4de5e055f2403b421863b35"
+ },
+ "einsatzleiter-voll": {
+  "laenge": 4400,
+  "sha": "cd42b63f69b146a8af415728e7962089a1e83877b0beb450b50a38baa80dba65"
+ }
+}
