@@ -109,3 +109,8 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## E74-bis — CTRL, heure écrite sans date -u · 12:32:29Z
 - Dans 6 messages envoyés vers 12:32Z (RAPPELS, a2-droits, SOCLE, nav37, ASM-40, VERLAUF), j'ai écrit « 12:34Z » sans avoir lancé date -u ; date -u donnait 12:32Z. C'est une récidive d'E74. Correction : l'heure de ces messages est 12:32Z. Règle durcie : chaque groupe de messages commence par un appel à date -u dans le même bloc de commandes, et je recopie cette heure telle quelle.
+
+## Contrôle gel 39 @bb2bd27e98 · 12:35Z — conforme (prouvé)
+- f09c18d6d6 en est l'ancêtre. Delta = 2 commits (v10.loi ③c), 1 fichier docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md. 0 fichier à jeton.
+- Attribution : 0 trailer sur e0744362ca..bb2bd27e98 ; 0 mention sur le delta. anteilig : 0. cov.mjs : 13 hors « DANS » (inchangé).
+- origin/m4/train39-gel-1114 = bb2bd27e98. Les branches de gel partent de là (f09c18d6d6 accepté aussi).

@@ -59,6 +59,7 @@ Types : **A** = allumage de clé ; **G** = geste (staging/prod, propriétaire ou
 | 51 | P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) | — | G | items porteurs en prod (train 39–42) | — | à préparer |
 | 52 | P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | `geld_sicht.material` (état à relire) | X | items porteurs en prod (train 39–42) | — | à préparer |
 | 53 | P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | — | G | items porteurs en prod (train 39–42) | — | à préparer |
+| 54 | P47 / A11 | Teamleiter : les 6 droits d'écriture (geste) AVEC l'allumage de `lohn:teamleiter_lesen` ; A11 : `lohn.betraege_lesen` EXCLU (M4 12:35Z, validé) | `lohn:teamleiter_lesen` + geste des 6 droits | G | P47 et A11 en prod (42) ; verrou CTRL | avant ET après, par l'écran des droits, JAMAIS en SQL | à préparer |
 
 ## Remarques CTRL
 - Lignes tronquées dans le registre (« … ») : relire la ligne complète dans PLAN-1..4 avant l'allumage.

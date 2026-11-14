@@ -557,3 +557,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - E3 m4/t42-socle-1114@e81bba008e : backendFlag.js garde 403 lignes, 1 ligne remplacée (bloc 400–403). Aucune ligne T4x ne vise l.403 (H4 vise l.20 seul) → ASM-41-42 (42).
 - cand40 v2 @88afc33dc0 (ASM-40) : H10 jusqu'à @4b1a51db68, porte avec --e64-depuis = 0 refus. P04–P07 restent dehors.
 - RAPPELS liens ⑧ et a2-droits rollen : relancés à 12:34Z (toujours absents d'origin).
+
+## 12:35Z — décisions M4 (12:31Z–12:33Z) inscrites
+- p068 AZK-Korrektur → TROUS P068-AZK, priorité haute, PREMIER après 43, paie M3, clé AUS, quatre yeux paiea39 (d'abord en lecture seule, pour voir s'il y a des corrections invalides dans les données). N'entre dans AUCUN train 40–43.
+- kontrollen → DIAG, sur m4/t39-kontrollen-1114. M5 B+ ANNULÉ. BLOCAGE mesuré par DIAG : kontrollen.mjs:524 s'arrête dès qu'il manque une entrée FAKTEN. 3 portes du gel sont sans FAKTEN : abwesenheitTor.ausDurchfuehrungErledigen, gfLeitlinienRepository.speichern, lnManagementRepository.tankbelegDateiWiederherstellen. Même racine que w2 P04 (state:gfleitlinien).
+- Teamleiter : geste G avec lohn:teamleiter_lesen (inscrit dans ALLUMAGES-43). A11 : lohn.betraege_lesen exclu.
+- rollen-inventar-bestand.json : seulement pour un droit de rôle qui existe déjà en prod, sinon rechtOderStandard (a2-droits décide, M4 valide sur preuve).
+- w2 P04 : rouge DÉCLARÉ (echtzeitKarte), question au propriétaire. E52 : registre TRAIN-40 l.29. PERF C1 : d'accord. W1-37 = allumage de H1.
+- A.mig 433615 (fix A16, déclencheur schichten) : NOUVELLE migration au 42. Il faut la relecture d'a2-droits et le OUI de M4.
