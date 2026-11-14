@@ -273,3 +273,10 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 - 148 bancs navigateur dans la ferme 40 (E66 v2) → ASM-40 filtre avant de rejouer.
 - e2-stammdaten ×4 = A8 voulu → a2-droits recapture.
 - Clés client : fiche docs/schalter seule, pas d'ETAT-CIBLE.
+
+## 16:41Z — M4
+- err24 production 0.6 h : 6 lignes. 5 sont « Hook ran successfully ». 1 est « permission denied for table app_config » (16:38:07Z) : un 401 au démarrage d'une session (lecture des clés avant le jeton), suivi d'un 200 0,1 s plus tard. Passager, front prod inchangé, pas une régression.
+- Prod 39 : le geste ba04-8 de nav37 est en retard (cible 16:32Z). CTRL l'a relancé. Pas de verrou.
+- Gel 41 : seul verrou = ba04 (2 mots l.352 + banc krank-df absente, a2-ma).
+- Couverture passe 2 : plus d'orpheline stricte. H10 (40) → PERF. Passe 3 ligne par ligne sur 22 lignes du 41 et 14 du 42.
+- Registre 43 corrigé (n°28, n°29, P66).
