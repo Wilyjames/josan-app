@@ -329,3 +329,13 @@ export { MonatView, MonatsAbschluss };   // T36 W2 : MonatView réexporté (banc
 
 
 
+
+# --- AJOUT 14:40Z (décision M4 …b1ju : ordre 5C-R1 → 5C-R2 → F2 → libellé GF-06 ; recalage E1 UNE fois à la fin)
+# F2 (« Ist h ») et le libellé Gesamt de GF-06 vivent dans statistik/MonatView.jsx (m5/t41-c2a-1114 @56efd45209) ;
+#   App.jsx n'en reçoit AUCUNE ligne (l'ancien F2.txt « variante A » est retiré).
+# 5C-R2/e1-monat-gleicher-text.test.js porte désormais RUECK : 6 corrections DÉCLARÉES (F2 ×5, GF-06 ×1), chacune trouvée
+#   exactement 1 fois et ramenée au texte d'avant (mécanisme `rueck` de t36/_analyse.js). Fixture et sha INCHANGÉS ;
+#   un test de plus dit « exactement F2 ×5 et GF-06 ×1 ». Écart module 5C-R2 → tête : 8 lignes = ces 6 + 2 lignes d'import.
+# Essai gel + 5C-R1 + 5C-R2 + F2 + GF-06 : t36 et t41-c2a (F2, GF-06) = 15 fichiers, 64 verts ; 6 rouges = e1-maplan,
+#   e1-stammdaten, e2-stammdaten, IDENTIQUES sur la base. E1-monat 4/4, E2-monat vert (DOM inchangé sous AUS).
+#   Mutant : un espace non déclaré dans la fonction → E1 rouge.
