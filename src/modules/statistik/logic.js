@@ -29,7 +29,7 @@
 import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
+import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
@@ -782,7 +782,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
       // et il entre ici comme toute autre ligne de Lohnart — un arrondi par
       // (mois, Lohnart), jamais par Schicht. À 0 en régime « hinweis » :
       // `lohnLinie` écarte alors la ligne, et la Rentabilität ne bouge pas.
-      lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma, eTag);
+      lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma, eTag);   if (lohnSchalterAn(RENTABILITAET_WIE_PAIE)) (row._vmaLa || (row._vmaLa = new Set())).add(String(teile.vmaLohnart || VMA_LOHNART));   // audit-1111 ⑩ : la Lohnart du VMA, pour le dire à l'écran (« inkl. VMA »)
     } else {
       lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id], eTag);
     }
@@ -811,8 +811,8 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   for (const row of bs.values()) {
     row.tage = row._tage.size;
     let lohnCt = 0;
-    for (const eur of row._lohnLinien.values()) lohnCt += ct(eur);
-    row.lohnCt = lohnCt;
+    const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
+    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? ct(geldLinie(v)) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
     for (const jt of (row._lohnTage || new Map()).values()) {
@@ -1519,7 +1519,7 @@ export function rentabilitaetJeBaustelle({
     const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
-      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt),
+      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
       material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
       pauschalUmlage: eur2(r.pauschalCt),
       unterkunft: eur2(unterkunftCt), kfz: eur2(kfzCt),
@@ -1811,7 +1811,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
+  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).join("\r\n") + "\r\n";
 }
 
 export function defizitAnalyse(row, alle = []) {
@@ -2090,4 +2090,21 @@ function ipFenster(periode, ankerIso) {
   else if (periode === "quartal") { const q = Math.floor(m / 3) * 3; v = [y, q, 1]; b = [y, q + 3, 0]; }
   else { v = [y, 0, 1]; b = [y, 11, 31]; }
   return { a: new Date(v[0], v[1], v[2], 0, 0, 0, 0).getTime(), b: new Date(b[0], b[1], b[2], 23, 59, 59, 999).getTime() };
+}
+
+// audit-1111 ⑩ (décision A.chef-lib, 12.11.2026) — LE CSV DIT LA PART VMA DU LOHN. Le Lohn de la Rentabilität inclut le
+// VMA versé (BEFUND LNS-005) ; la paie le sort à part. Colonne « davon VMA » en DERNIÈRE position (les lecteurs qui comptent
+// les colonnes ne cassent pas), et SEULEMENT quand un VMA est versé dans la période : sans VMA, le fichier d'hier, à l'octet.
+// Ligne de seau : vide (pas de VMA hors Baustelle). Summe : la somme des lignes, au centime. Profil sans Lohn : jamais.
+function rentabilitaetCsvMitVma(res, lignes, ohneLohn) {
+  const z = (res && res.zeilen) || [];
+  const vmaCt = z.map((r) => Math.round((+r.lohnVma || 0) * 100));
+  if (!lohnSchalterAn(RENTABILITAET_WIE_PAIE) || ohneLohn || !vmaCt.some((c) => c > 0)) return lignes;   // D14 : AUS = le fichier d'avant, à l'octet
+  const nZ = z.length, mitSumme = !!(res && res.summe);
+  return lignes.map((l, i) => {
+    if (i === 0) return l + ";" + csvFeld("davon VMA");
+    if (i >= 1 && i <= nZ) return l + ";" + csvFeld(vmaCt[i - 1] / 100);
+    if (mitSumme && i === lignes.length - 1) return l + ";" + csvFeld(vmaCt.reduce((a, c) => a + c, 0) / 100);
+    return l + ";";
+  });
 }

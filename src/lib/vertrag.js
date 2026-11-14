@@ -1,4 +1,4 @@
-import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
+import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -109,7 +109,7 @@ export function vertragWechsel(ma, neu, ab) {
   // A.rel-paie (L-B4-W, 06.11) : DEUX gestes le même jour (clic corrigé). L'entrée qui finit déjà la veille FAIT FOI
   // — le contrat passé ne change pas ; si le nouveau contrat est le sien, le changement est annulé (entrée retirée).
   const meme = verlaufVon(ma).find((e) => e.bis === bis);
-  const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : alt ? [...vorher, { bis, vertrag: alt }] : vorher;
+  const altW = vertragSchalterAn(VERTRAGWECHSEL_RUECKWIRKEND) ? vertragAm(ma, bis) : alt; const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : altW ? [...vorher, { bis, vertrag: altW }] : vorher;   // audit-1111 L20 (interrupteur AUS) : EIN = le contrat en vigueur la veille de `ab`
   return verlauf.length ? { ...patch, vertragVerlauf: verlauf } : (ma && Array.isArray(ma.vertragVerlauf) && ma.vertragVerlauf.length ? { ...patch, vertragVerlauf: undefined } : patch);
 }
 
@@ -218,7 +218,7 @@ export function upRegelNeu(sd, datum) {
 //  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
 //  catégorie (ISO) ; sans date, la règle en vigueur.
 export function absenzBezahlt(sd, ma, kategorieId, datum) {
-  ma = maVertragAm(ma, datum);   // L-M9 : le Krank du jour suit le contrat du jour
+  ma = maVertragAm(ma, datum); if (kategorieId === "krank" && lohnMineurAn(LOHN_MINEURS.WARTEZEIT_KRANK) && krankInWartezeit(ma, datum)) return false;   // L-M9 : le Krank du jour suit le contrat du jour · EFZG §3 Abs. 3 : la loi passe avant la grille — D1 : sous lohn:wartezeit_krank_baustelle seulement
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
@@ -315,4 +315,13 @@ export function urlaubOhneVertragUnbezahlt() {
   if (URLAUB_OHNE_VERTRAG_UNBEZAHLT !== undefined) return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
   try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
 }
-export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; }
+export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; } export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend"; let VERTRAG_SCHALTER = null; export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; } export function vertragSchalterAn(name) { try { return (VERTRAG_SCHALTER || uovSchalterAn)(name) === true; } catch { return false; } }   // audit-1111 L20 (interrupteur AUS, fiche docs/schalter/lohn-vertragwechsel-rueckwirkend.md) : lu par uovSchalterAn (déjà importé : aucun cycle backendFlag ↔ vertrag) ; le setter ne sert qu aux bancs
+// 07.11.2026 · MINEURS PAIE (AUDIT-lohn FIN) — EFZG §3 Abs. 3 : « Der Anspruch … entsteht nach vierwöchiger
+// ununterbrochener Dauer des Arbeitsverhältnisses ». Le Büro l'appliquait seul (L-B2) ; n°179 veut la même règle
+// des deux côtés. Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours). Sans Eintritt ou sans date : pas de Wartezeit.
+const _isoJour = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
+export function krankInWartezeit(ma, iso) {
+  const t = _isoJour(iso), ein = _isoJour(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
+}

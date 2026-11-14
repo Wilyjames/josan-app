@@ -25,7 +25,7 @@
 //  und nachweis.js lesen diese Datei, lohn.js liest vertrag.js).
 // ============================================================
 import { clean } from "./format.js";
-import { isoDay, revDate } from "./dates.js";
+import { isoDay, revDate } from "./dates.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 · Entscheide des Inhabers, hinter Schaltern (AUS)
 
 export const LN_ABGLEICH_AB = "2026-09-01";
 export const LN_ABGLEICH_FELDER = Object.freeze(["zuschlagBasisAb", "zuschlagRegelnAb", "pauseZuschlagAb",
@@ -151,11 +151,26 @@ export function sdOhneAbgleich(sdRoh) {
 // ============================================================
 export const LN_OPT_AB = "2026-12-01";
 export const LN_OPT_FELDER = Object.freeze(["azkVortragenAb", "minijobDeckelAb", "pauseSchichtmodellAb", "nachtDeckelAb",
-  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb"]);
-/** Der Stichtag eines Vorschlags : eigenes Feld → « aus » (Abgleich aus) → 01.12.2026. */
+  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb", "uhrzeitStattGelebtAb", "lohngruppeVertragAb"]);   // 11.11.2026 · Entscheide des Inhabers : (C) uhrzeitStattGelebtAb = die Uhrzeit (bis − von − Pause), nicht die gelebte Zeit ; (F) lohngruppeVertragAb = die Lohngruppe des Vertrags (lnOptimierung.js ⑧) ; Feld-Standard und Schalter : LN_OPT_FELD_STANDARD / LN_OPT_FELD_SCHALTER am Dateiende
+/** Der Stichtag eines Vorschlags : eigenes Feld → « aus » (Abgleich aus) → Feld-Standard (Schalter EIN, LN_OPT_FELD_STANDARD am Dateiende) → 01.12.2026. */
 export function lnOptAb(sd, feld) {
   const eigen = lesbar(sd && feld ? sd[feld] : "");
   if (eigen) return eigen;
-  if (STANDARD === LN_AUS || KONFORMITAET_STANDARD === LN_AUS || lesbar(sd && sd.lnAbgleichAb) === LN_AUS) return LN_AUS;
+  if (STANDARD === LN_AUS || KONFORMITAET_STANDARD === LN_AUS || lesbar(sd && sd.lnAbgleichAb) === LN_AUS) return LN_AUS; if (feld && LN_OPT_FELD_STANDARD[feld] && lohnEntscheidAn(LN_OPT_FELD_SCHALTER[feld])) return LN_OPT_FELD_STANDARD[feld];   // 11.11.2026 · Entscheide (Schalter EIN)
   return LN_OPT_AB;
 }
+
+/** 11.11.2026 · ENTSCHEIDE DES INHABERS — der eigene Standard-Stichtag einzelner Vorschläge (vor LN_OPT_AB), NUR wenn
+ *  sein Schalter EIN ist (lib/lohnEntscheide1111.js, Standard AUS = 01.12.2026 wie heute) :
+ *   (A) NZ höchstens 6 h je Schicht ab 01.10.2026 · (B) AZK-Aufbau bleibt im Konto ab 01.09.2026 ·
+ *   (C) Uhrzeit statt gelebter Zeit ab 01.10.2026 · (D) VMA Außendienst 999 ab 01.10.2026 ·
+ *   (E) Werkstudent ohne Zulagen ab 01.10.2026 · (F) Lohngruppe des Vertrags ab 01.10.2026.
+ *  Ein eigenes Feld der Stammdaten und « aus » (Abgleich aus) gehen weiter vor. */
+export const LN_OPT_FELD_STANDARD = Object.freeze({
+  azkVortragenAb: "2026-09-01", nachtDeckelAb: "2026-10-01", uhrzeitStattGelebtAb: "2026-10-01",
+  vmaAussendienstAb: "2026-10-01", werkstudentOhneZulagenAb: "2026-10-01", lohngruppeVertragAb: "2026-10-01" });
+/** Der Schalter, der den Feld-Standard einschaltet. */
+export const LN_OPT_FELD_SCHALTER = Object.freeze({
+  azkVortragenAb: LOHN_ENTSCHEIDE_SCHALTER.azkKonto, nachtDeckelAb: LOHN_ENTSCHEIDE_SCHALTER.nz6h,
+  uhrzeitStattGelebtAb: LOHN_ENTSCHEIDE_SCHALTER.uhrzeit, vmaAussendienstAb: LOHN_ENTSCHEIDE_SCHALTER.vma999,
+  werkstudentOhneZulagenAb: LOHN_ENTSCHEIDE_SCHALTER.werkstudent, lohngruppeVertragAb: LOHN_ENTSCHEIDE_SCHALTER.lohngruppe });

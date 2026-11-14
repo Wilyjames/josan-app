@@ -78,7 +78,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
     sage("Urlaubstage konnten NICHT vom Konto abgezogen werden", "err");
     return { ok: false, fehler: e };
   }
-  if (r.tage > 0) sage(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
+  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`, r.kontoNeu ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
   // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
   // recomptent pas, et l'écran le DIT au lieu de se taire.
   else if (r.schonGedeckt) sage(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`, "warn");

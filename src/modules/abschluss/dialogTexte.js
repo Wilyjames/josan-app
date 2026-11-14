@@ -9,8 +9,8 @@
 //          wirkliche Liste (`schreibRollen`), dieselbe, die der Refus des Depots
 //          schon nennt (`repository.js` `rolleFehler`).
 //  17-M2 : Der Öffnen-Dialog versprach « der Mitarbeiter wird benachrichtigt ».
-//          `abschlussRepository.oeffnen` meldet aber nur `dispo:chefin` und
-//          `dispo:lohn`. Der Text nennt die beiden, die die Glocke bekommen.
+//          `abschlussRepository.oeffnen` meldet nur `dispo:lohn` (m8, 07.11 :
+//          die chefin nicht mehr ; der master sieht sie mit). Der Text nennt sie.
 //  17-M3 : « Trotzdem schließen » schrieb `notiz: null` — ein Monat mit offenen
 //          Punkten wurde ohne Grund festgeschrieben, obwohl die Anzeige einen
 //          Grund vorsieht. Bei `erzwungen` verlangt die Frage jetzt einen

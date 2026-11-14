@@ -668,7 +668,7 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 export function minutenSeitBasis(basis, tage, minuten) {
   // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre.
   if (typeof basis === "string" && typeof tage === "number" && typeof minuten === "number") {
-    const k = basis + "\u0001" + tage + "\u0001" + minuten;
+    const k = basis + "\u0001" + tage + "\u0001" + minuten + (datesSchalterAn(MINUTEN_BERLIN) ? "\u0001B" : "");   // audit-1111 ⑦ : la position de l'interrupteur fait partie de la clé
     let r = MINUTEN_MERK.get(k);
     if (r === undefined) { r = minutenSeitBasisRoh(basis, tage, minuten); if (MINUTEN_MERK.size >= 50000) MINUTEN_MERK.clear(); MINUTEN_MERK.set(k, r); }
     return r;
@@ -680,7 +680,7 @@ function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
-  if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil
+  if (datesSchalterAn(MINUTEN_BERLIN)) { const bt = berlinTeile(b); const n0 = bt && berlinInstant(bt.jahr, bt.monat, bt.tag); const z = bt && berlinInstant(bt.jahr, bt.monat, bt.tag + t, 0, m); if (n0 && z) return Math.round((z.getTime() - n0.getTime()) / 60000); } if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil   /* audit-1111 lot 2 ⑦ (interrupteur AUS, 1er if) */
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
@@ -736,4 +736,4 @@ function minutenSeitBasisBerlin(b, t, m) {
   const null0 = berlinInstant(tl.jahr, tl.monat, tl.tag, 0, 0), ziel = berlinInstant(tl.jahr, tl.monat, tl.tag + t, 0, m);
   if (!null0 || !ziel) return null;
   return Math.round((ziel.getTime() - null0.getTime()) / 60000);
-}
+} export const MINUTEN_BERLIN = "lohn:minuten_seit_basis_berlin"; var DATES_SCHALTER = null; export function datesSchalterLeserSetzen(fn) { DATES_SCHALTER = typeof fn === "function" ? fn : null; } export function datesSchalterAn(name) { try { return !!DATES_SCHALTER && DATES_SCHALTER(name) === true; } catch { return false; } }   // audit-1111 lot 2 ⑦ : fiche docs/schalter/lohn-minuten-seit-basis-berlin.md

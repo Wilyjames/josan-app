@@ -22,19 +22,19 @@
 //  « zuschlag » du Wortlaut 46 est supprimé ; la colonne ÜZ du template reste
 //  imprimée, à zéro, comme les autres majorations qu'un mois n'a pas gagnées.
 // ============================================================
-import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag, minutenSeitBasis } from "../../lib/dates.js"; import { parseHM as nwParseHM } from "../../lib/format.js";
 // n°321 : le Nachweis croise TROIS sources de noms — la cellule du plan
 // (`e.name`, déjà normalisée), les Stammdaten (`ma.name`, brutes) et les
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag, mindestZeileIstBuero } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { statusWirkung, feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
+import { statusWirkung, feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, mitUezTagesVorlauf, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet"; const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
+import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet", NACHWEIS_ZUSCHLAG_VERTRAG_TAG_SCHALTER = "lohn:nachweis_zuschlag_vertrag_tag", NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER = "lohn:nachweis_feiertag_unbezahlte_schicht", NACHWEIS_PAUSE_GELEBT_SCHALTER = "lohn:nachweis_pause_gelebt";   /* L19 (M1.ba-03) : la Pause imprimée = durée VÉCUE − net, comme netMinutes ; la nuit du changement d heure ne donne plus −0,5 h */ const nwSpanne = (von, bis, d, alt) => { const a = nwParseHM(von), b = nwParseHM(bis); const s0 = d && a != null ? minutenSeitBasis(d, 0, a) : null, e0 = d && b != null ? minutenSeitBasis(d, b <= a ? 1 : 0, b) : null; return s0 != null && e0 != null && e0 > s0 ? e0 - s0 : alt; };   /* M1.ba-03 11.11.2026 : L14 / L15 (audit M2 lohn.md), interrupteurs AUS (paie), docs/schalter/lohn-ba03-l14-l15.md */ const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { grundlohnLinie } from "./grundlohnVersionen.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { lohngruppeZeile, azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -271,11 +271,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // sien. Le taux et le seuil restent ceux du réglage : ce sont des nombres
   // imprimés, pas une frontière d'argent.
   const vma = vmaRegelAm(sd, monat);
-  const mitZuschlag = zuschlaegeErlaubt(maMonat);   // L-B4 : le contrat du mois (le jour près, `zuschlagVertragGesperrt(ma, sd, d)` plus bas)
+  const zuschlagJeTag = nwSchalter(NACHWEIS_ZUSCHLAG_VERTRAG_TAG_SCHALTER); const mitZuschlag = zuschlagJeTag ? true : zuschlaegeErlaubt(maMonat);   // L-B4 : le contrat du mois (le jour près, `zuschlagVertragGesperrt(ma, sd, d)` plus bas)   // L14 (AN) : le contrat du JOUR tranche, ligne par ligne (lib/vertrag.js L-M9) — un passage à « _oz » le 16 ne remet plus à 0 les Zuschläge des jours d avant, le Nachweis dit ce que la paie (lohnVoll) verse
 
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
   const zeilen = [];
-  for (const e of einsaetze) {
+  for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter((x) => x && gleicherName(x.name, name) && x.monday && zaehltAlsEinsatz(x)).map((x) => (x.date ? x : { ...x, date: dayDate(x.monday, x.tag) })).filter((x) => x.date && !konstatOffen(x, karte.istFuer(x), x.date)), (x) => istEinsatz(x, karte.istFuer(x), x.date).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR, comme la paie
     if (!gleicherName(e.name, name) || !e.monday) continue;
     const d = dayDate(e.monday, e.tag);
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
@@ -304,12 +304,12 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
     // 621,29 €, le même mois, le même homme). Une seule question, posée par
     // `zuschlagPflicht`, qui connaît la case des Konditionen.
-    const zs = zuschlagPflicht(e.wirk, d) && !zuschlagVertragGesperrt(ma, sd, d) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge
+    const zs = zuschlagPflicht(e.wirk, d) && (zuschlagJeTag ? zuschlaegeErlaubt(ma, sd, d) : !zuschlagVertragGesperrt(ma, sd, d)) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };   // LN-KONFORMITÄT : Geringfügig / Teilzeit ohne Zuschläge
     const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
       als, code, zweitCode: zweitCode && zweitCode !== code ? zweitCode : null,
-      von: eff.von || "", bis: eff.bis || "", pause: eff.net && eff.von && eff.bis ? R2(H((parseHMdiff(eff.von, eff.bis)) - eff.net)) : 0,
+      von: eff.von || "", bis: eff.bis || "", pause: eff.net && eff.von && eff.bis ? R2(H((nwSchalter(NACHWEIS_PAUSE_GELEBT_SCHALTER) ? nwSpanne(eff.von, eff.bis, d, parseHMdiff(eff.von, eff.bis)) : parseHMdiff(eff.von, eff.bis)) - eff.net)) : 0,
       // R02 (03.09.2026) : `std` est l'heure de l'ÉCRAN (2 décimales) ; les
       // MINUTES exactes voyagent à côté d'elle, parce que l'argent du
       // Grundlohn se calcule sur la vraie durée (n°65) et non sur l'affichage.
@@ -327,7 +327,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // « gültig ab » garde l'ancien — elle s'imprime, elle ne se verse pas.
       vmaZahlt: vmaVertragErlaubt(ma, sd, d) && vmaTagesSatz(eff.net, vma) > 0
         && vmaRegelAm(sd, d).modus === "auszahlung",
-      aufIst, ...(e.aussendienst === true ? { aussendienst: true } : {}), ...(lmAbr ? { lmEntschieden: true } : {}), ...(mindestZeileIstBuero(e) ? { buero: true } : {}), ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
+      ...lohngruppeZeile(sd, ma, e.funktion, code, d) /* 11.11.2026 · ENTSCHEID (F), Schalter AUS = {} : la Lohngruppe du contrat (lib/lnOptimierung.js) */, aufIst, ...(e.aussendienst === true ? { aussendienst: true } : {}), ...(lmAbr ? { lmEntschieden: true } : {}), ...(mindestZeileIstBuero(e) ? { buero: true } : {}), ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
     });
   } { const jeTag = new Map(); for (const z of zeilen) if (z.art === "einsatz") { const l = jeTag.get(z.datum) || []; l.push(z); jeTag.set(z.datum, l); } for (const [tag, l] of jeTag) { if (l.length < 2) continue; const satz = vmaVertragErlaubt(ma, sd, tag) ? vmaTagesSatz(l.reduce((s, z) => s + (+z.netMin || 0), 0), vma) : 0; l.forEach((z, i) => { z.vma = i === 0 ? satz : 0; z.vmaZahlt = i === 0 && satz > 0 && vmaRegelAm(sd, tag).modus === "auszahlung"; }); } } vmaAussendienstZeilen(zeilen, { sd, ma, erlaubt: (t) => vmaVertragErlaubt(ma, sd, t), zahlt: (t) => vmaRegelAm(sd, t).modus === "auszahlung" });   /* LN-OPTIMIERUNG ⑦ : Außendienst 25 € auf Code 999 (ab 01.12.2026) */   // 06.11.2026 · AUDIT L-M4 (C2) : un VMA par JOUR CIVIL (§ 9 Abs. 4a EStG) — les minutes nettes des Einsätze du même jour s'additionnent avant le seuil, un seul VMA, porté par la première ligne du jour (comme berechneLohnMonat) ; un jour à une ligne ne change pas
   // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------
@@ -374,7 +374,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // muet (03.09.2026, R02 · A13).
   const ohneZaehler = [];
   for (const z of zeilen) {
-    if (z.art === "einsatz" && z.code) zaehler.funktionen[z.code] = R2(zaehler.funktionen[z.code] + z.std);
+    if (z.art === "einsatz" && (z.lohngruppe || z.code)) zaehler.funktionen[z.lohngruppe || z.code] = R2(zaehler.funktionen[z.lohngruppe || z.code] + z.std);   // (F) : die Stunden unter der Lohngruppe der Abrechnung
     else if (z.art === "einsatz") zaehler.ohneFunktion = R2(zaehler.ohneFunktion + z.std);
     else if (z.art === "kategorie" && z.kategorie in zaehler.kategorien) zaehler.kategorien[z.kategorie] = R2(zaehler.kategorien[z.kategorie] + z.std);
     else if (z.std) ohneZaehler.push(z.datum);
@@ -485,10 +485,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
-    const hk = herkunftVon(z.als, z.datum);
+    const hk = herkunftVon(z.lohngruppe ? funktionsLabel(z.lohngruppe) : z.als, z.datum), zc = z.lohngruppe || z.code;   // (F) 11.11.2026 : la Lohngruppe du contrat (lib/lnOptimierung.js#lohngruppeZeile)
     einsatzLohnExakt += h * hk.satz;
-    if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
-    if (z.code) letzterTagJeCode[z.code] = z.datum; festsatzMerken(festJeCode, z.code, h, hk, grundsatz);
+    if (zc && hk.zusatz) zusatzExakt[zc] = (zusatzExakt[zc] || 0) + h * hk.zusatz;
+    if (z.lohngruppe) letzterTagJeCode[z.lohngruppe] = z.datum; else if (z.code) letzterTagJeCode[z.code] = z.datum; festsatzMerken(festJeCode, zc, h, hk, grundsatz);   // 13.11 fusion D13 × 38 : le Festsatz suit le code PAYÉ (zc = Lohngruppe sous EIN, z.code sous AUS)
   }
   // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
   const einsatzLohn = geldLinie(einsatzLohnExakt);
@@ -507,8 +507,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
-    grundlohn: { stunden: grundStunden, satz: grundsatz,
-      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
+    grundlohn: grundlohnLinie({ sd, ma, zeilen, stunden: grundStunden, satz: grundsatz,   // m11 (07.11) : `versionen` quand le mois porte deux taux
+      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) }),
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
@@ -556,7 +556,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map(), sonst: new Map() };   // L-M3 : « sonst » = les règles sans colonne du gabarit
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
-    const satz = ma.id ? zuschlagBasisAm(sd, ma.id, z.datum, rateFor(sd, ma.id, z.als, z.datum)) : grundsatz;   // LN-ABGLEICH 04.11.2026 : la base d'une heure majorée est le GRUNDLOHN du jour (Lohnnachweise de la maison : NZ 25 % de 16 € = 4 €, quel que soit le code), la même que la paie (`lib/lohn.js#zuschlagBasisAm`)
+    const satz = ma.id ? zuschlagBasisAm(sd, ma.id, z.datum, rateFor(sd, ma.id, z.lohngruppe ? funktionsLabel(z.lohngruppe) : z.als, z.datum)) : grundsatz;   /* (F) 11.11.2026 */   // LN-ABGLEICH 04.11.2026 : la base d'une heure majorée est le GRUNDLOHN du jour (Lohnnachweise de la maison : NZ 25 % de 16 € = 4 €, quel que soit le code), la même que la paie (`lib/lohn.js#zuschlagBasisAm`)
     for (const t of z.zuTeile || []) {
       const eurH = t.eurProStunde != null ? t.eurProStunde : null, schluessel = eurH != null ? `eur:${eurH}` : t.prozent;   // K1-LOHN-ZUSCHLAG 30.10.2026 : une règle en € par heure paie h × montant (lib/lohn.js#zuschlagEuro) — une version €/h est une ligne à part
       const v = zuschlagVersionen[t.spalte].get(schluessel) || { prozent: t.prozent, stunden: 0, eur: 0, ...(eurH != null ? { eurProStunde: eurH } : {}) };
@@ -637,7 +637,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // 22.10, ordre de Proprietaire (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
   // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).
   const mindestGeliefert = mindestAusLohn == null ? null : (typeof mindestAusLohn === "object" ? +mindestAusLohn.betrag || 0 : +mindestAusLohn || 0);
-  const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, ausfall: !!z.ausfall, lmEntschieden: !!z.lmEntschieden, buero: !!z.buero, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz } })), { name, sd }) : null;
+  const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, ausfall: !!z.ausfall, lmEntschieden: !!z.lmEntschieden, buero: !!z.buero, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.lohngruppe ? funktionsLabel(z.lohngruppe) : z.als, z.datum) : grundsatz } })), { name, sd }) : null;
   // Règle DATÉE : avant son Stichtag, aucune trace, pas même un champ à zéro.
   if (mindestGeliefert != null ? mindestGeliefert > 0 : (miNw.tage.length || miNw.sonder)) { lohnkosten.mindest = geldLinie(mindestGeliefert != null ? mindestGeliefert : miNw.eur); lohnkosten.mindestTage = mindestGeliefert != null ? ((typeof mindestAusLohn === "object" && +mindestAusLohn.tage) || 0) : miNw.tage.length; lohnkosten.mindestMin = mindestGeliefert != null ? ((typeof mindestAusLohn === "object" && +mindestAusLohn.minuten) || 0) : miNw.minuten; }   // R3.3 : les minutes du plancher, pour la ligne « Mindestvergütung » de l'écran et du PDF
   lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + (lohnkosten.mindest || 0) + lohnkosten.vmaAusgezahlt);
@@ -1222,7 +1222,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     if (iso.slice(0, 7) !== monat) continue;
     const d = new Date(iso + "T00:00:00");
     if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
-    if (!gearbeitet) gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
+    if (!gearbeitet) gearbeitet = einsatzTageVon(nwSchalter(NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER) ? (einsaetze || []).filter((e) => !(e && e.lohnZaehltNicht)) : einsaetze, ma && ma.name, monat);   // L15 (AN) : une Schicht que la paie ne compte pas (`lohnZaehltNicht`) n est pas un jour travaillé — le férié payé du Vollzeit reste
     if (gearbeitet.has(iso)) continue;   // ① travaillé : heures réelles + FZ
     out.push({ datum: iso, kuerzel: "Feiertag", stunden: lnFeiertag && !bueroSeite ? 8 : stundenProTag, ...(bueroSeite ? { buero: true } : {}) }); // LN-ABGLEICH : Baustelle 8 h · ③ (② chantier chômé : RIEN — sans jour Büro la boucle ne tourne pas)
   }

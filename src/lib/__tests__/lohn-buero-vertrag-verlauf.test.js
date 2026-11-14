@@ -1,3 +1,5 @@
+// audit-1111 L20 : ce banc décrit l'état AUS de l'interrupteur `lohn:vertragwechsel_rueckwirkend` (écriture d'avant,
+// contrat d'aujourd'hui dans le Verlauf). EIN : banc src/modules/lohn/__tests__/audit-1111/l20-vertragwechsel-rueckwirkend.rouge.test.js.
 // 06.11.2026 · lot lohn-buero (L-B4 / L-M9) — la Vertragsart datée : lecteur `vertragAm`, écrivain `vertragWechsel`.
 import { describe, it, expect } from "vitest";
 import { vertragAm, maVertragAm, vertragWechsel, absenzBezahlt, zuschlagVertragGesperrt, vmaVertragErlaubt, zuschlaegeErlaubt } from "../vertrag.js";

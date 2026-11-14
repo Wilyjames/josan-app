@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
@@ -184,7 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
+  if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN); if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
@@ -323,3 +323,46 @@ export function feiertagStundengenau() {
   try { return fzSchalterAn(FEIERTAG_STUNDENGENAU_SCHALTER) === true; } catch { return false; }
 }
 export function feiertagStundengenauSetzen(an) { FEIERTAG_STUNDENGENAU = an == null ? undefined : !!an; }
+// ---------- ⑧ Die Lohngruppe des Vertrags (Entscheid des Inhabers, 11.11.2026 — F) ----------
+//  Ab 01.10.2026 (`sd.lohngruppeVertragAb`, Standard LN_OPT_FELD_STANDARD) wird JEDE Baustellen-Stunde zum Satz der
+//  Lohngruppe des Vertrags bezahlt (Grundlohn + Zusatz DIESES Codes, oder dessen expliziter Satz — lib/lohn.js#rateFor),
+//  nicht zum Satz der Funktion der Schicht. Die Lohngruppe ist eine Einstellung JE PERSON : `sd.lohngruppeAbrechnung[maId]`
+//  (Stammdaten-Karte, wie `sd.azkModus`), sonst `ma.lohngruppeAbrechnung`, sonst `ma.lohngruppe` (die des Vertrags).
+//  « zeile » = je Person ausgeschaltet (die Funktion der Schicht, wie bisher). Ohne Lohngruppe : nichts ändert sich.
+//  Das Büro (Code 999, eigener Lohn) behält seinen Code. Schalter `lohn:entscheide_1111_lohngruppe_vertrag` AUS (Standard)
+//  oder LOHNGRUPPE_VERTRAG = false : die alte Rechnung, auf das Byte.
+export const LOHNGRUPPE_VERTRAG = true;
+export const LOHNGRUPPE_ZEILE = "zeile";
+/** Die Lohngruppe der Abrechnung EINER Person ("" = keine ; « zeile » = ausgeschaltet). */
+export function lohngruppeVertragVon(sd, ma) {
+  const karte = sd && sd.lohngruppeAbrechnung && typeof sd.lohngruppeAbrechnung === "object" ? sd.lohngruppeAbrechnung : null;
+  const roh = (karte && ma && ma.id != null ? karte[ma.id] : null) ?? (ma ? (ma.lohngruppeAbrechnung ?? ma.lohngruppe) : null);
+  return clean(roh == null ? "" : roh);
+}
+/** Die Funktion, deren Satz die Stunde bezahlt : die Lohngruppe des Vertrags ab Stichtag, sonst `funktion`. */
+export function satzFunktionAm(sd, ma, funktion, datum) {
+  if (!LOHNGRUPPE_VERTRAG || !lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.lohngruppe) || istAussendienstCode(funktion)) return funktion;
+  const lg = lohngruppeVertragVon(sd, ma);
+  if (!lg || lg.toLowerCase() === LOHNGRUPPE_ZEILE) return funktion;
+  const c = funktionsCode(lg);   // nur ein Code des Katalogs (« 250 », « 250 BE ») — eine unlesbare Lohngruppe ändert nichts
+  if (!c || istAussendienstCode(c)) return funktion;
+  return lnOptGilt(sd, "lohngruppeVertragAb", datum) ? funktionsLabel(c) : funktion;
+}
+/** Der Nachweis (modules/lohn/nachweis.js) : `{ lohngruppe: code }`, wenn die Lohngruppe des Vertrags den Code der Zeile
+ *  ersetzt (`satzFunktionAm`, dieselbe Eingabe `e.funktion` wie lib/lohn.js#lohnVoll), sonst `{}` — die Zeile von heute. */
+export function lohngruppeZeile(sd, ma, funktion, code, datum) {
+  const lg = satzFunktionAm(sd, ma, funktion, datum);
+  if (lg === funktion) return {};
+  const c = funktionsCode(lg);
+  return c && String(c) !== String(code || "") ? { lohngruppe: c } : {};
+}
+
+//  11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) — eigene Stichtage je Regel (lib/lnAbgleich.js#LN_OPT_FELD_STANDARD) :
+//  ① vortragen ab 01.09.2026 · ④ nur der 6-h-Deckel (NZ_DECKEL_6H) ab 01.10.2026 · ⑥ ab 01.10.2026 · ⑦ ab 01.10.2026 ·
+//  ⑧ Lohngruppe des Vertrags ab 01.10.2026 · Zeitumstellung : Uhrzeit ab 01.10.2026 (lib/lohn.js#uhrzeitStattGelebtAb).
+//  Jeder dieser Stichtage gilt NUR mit seinem Schalter EIN (lib/lohnEntscheide1111.js, Standard AUS = die Rechnung von heute).
+//  ② ③ ⑤ bleiben beim 01.12.2026 (nicht entschieden).
+/** 11.11.2026 · ENTSCHEID DES INHABERS (A), Schalter `lohn:entscheide_1111_nz6h` (AUS = kein Deckel, wie heute) : NZ höchstens 6 h je Schicht, ab 01.10.2026 (`sd.nachtDeckelAb`,
+ *  Standard LN_OPT_FELD_STANDARD). NUR der Deckel : die Pause geht von den Nachtstunden ab wie bisher
+ *  (NZ_MAX_6H bleibt aus — dessen « Pause nur nach Mitternacht » ist NICHT entschieden). */
+export const NZ_DECKEL_6H = true;

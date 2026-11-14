@@ -6,7 +6,7 @@
 //  reste montrable. Effacer la photo à la réouverture rendrait la clôture
 //  inutile — il suffirait de rouvrir pour faire disparaître le passé.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-25 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { queryClient } from "../../data/queryClient.js";
@@ -76,7 +76,7 @@ const rolleFehler = (rolle, schreibRechte) => (!rolle
   ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
   : null);
 
-export const ABSCHLUSS_KEY = "state:monatsabschluss";
+export const ABSCHLUSS_KEY = "state:monatsabschluss";   export const LOHN_GLOCKE = Object.freeze(["dispo:lohn"]); const LOHN_GLOCKE_AUS = Object.freeze(["dispo:chefin", "dispo:lohn"]); export const lohnGlocke = () => (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? LOHN_GLOCKE : LOHN_GLOCKE_AUS);   // D1 (13.11) : AUS = chefin + lohn, comme avant   // m8 (07.11.2026, Wortlaut n°560 ②) : une cloche de paie va au profil Lohn — le master la voit (passtZuWho), la chefin plus
 
 // Q15 — « Un mois qui n'a pas encore eu lieu se ferme » (02.09.2026, agents).
 // `abschlussFehler` vérifiait la FORME du mois, jamais sa place dans le
@@ -270,7 +270,7 @@ const kv = {
       && neu.schnappschuss.lohn.mitarbeiter != null)
       ? neu.schnappschuss.lohn.mitarbeiter : null;
     const text = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of lohnGlocke()) {   // m8 (07.11.2026, Wortlaut n°560 ②) : Lohn + master, plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "lohn_monat_geschlossen", prioritaet: "wichtig",
@@ -376,7 +376,7 @@ const kv = {
     // verrou qui n'existe plus, pendant que les heures d'un mois déjà payé
     // redevenaient modifiables. MÊME id que l'avis de clôture : il n'est pas
     // doublé, il est REMPLACÉ par son issue, avec le motif.
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of lohnGlocke()) {   // m8 (07.11.2026, Wortlaut n°560 ②) : Lohn + master, plus la chefin
       try {
         await notificationsRepository.sende({
           an, typ: "lohn_monat_wieder_geoeffnet", prioritaet: "wichtig",
