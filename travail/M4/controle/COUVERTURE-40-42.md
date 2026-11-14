@@ -489,3 +489,5 @@ Vérifiés à la main au 40 : C1 réécrit (AuthGate.jsx l.604), F6 renuméroté
 | 41 | P3 P76 | M3.lnp3 | RENDU ceea07c9c5 contrôlé → ASM (push après OUI a2-droits) | 3 rouges de base → diag A11Y |
 | 42 | n°55 P101 client (8720ebe878) | RAPPELS | contenu 68/68 au 42 ; 433740 dans t42-sql-v2 | — |
 | 40/41 | GF-21, PN-08, KS-04 (libellés aktionen) | VERLAUF | à poser avec leur émetteur, même train | — |
+| 40 | l.28 P2 H10 (part kit) | PERF | FAIT — DÉCIDÉ M4 16:44Z (kit au 40 ; 4 migrations hygiene déjà en prod/staging) | — |
+| 42 | P2 H10 (part correctifs, 433760 réservée) | PERF + A.mig (SQL) | SANS TRACE : 433760 absente de t42-sql-v2 et de toute branche | ALERTE — liste demandée à PERF 16:45Z ; 0 DELETE, marquer sans purger |
