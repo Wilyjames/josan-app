@@ -6,7 +6,7 @@ Repères : PROD = origin/coord/train-ecrans-5 @86cba9abef. TRAIN 39 = origin/a/t
 ## En tête
 Branches lues : 81 / 81. Fonctions : 200. EN PROD 113 · AU 39 5 · À REPRENDRE 50 · pas de fonction 30 · refus du propriétaire 2 (Urlaub au prorata, AD-4).
 
-Comment les preuves ont été faites (14.11, 05:30-06:00Z) :
+Comment les preuves ont été faites (14.11, vers 05:30Z) :
 - Chaque fichier:ligne du tableau a été résolu en chemin complet dans PROD (ou dans le 39 pour AU 39) par `git ls-tree` puis relu par `git show 86cba9abef:<fichier>` : aucune référence absente, aucune ligne hors fichier.
 - Les 24 lignes « DÉJÀ » qui n'avaient pas de fichier:ligne lisible (renvois, migrations citées par nom, chemins ambigus) ont été prouvées une par une : migration du même nom dans `git ls-tree 86cba9abef supabase/migrations`, ligne de code, banc présent en prod, ou commit ancêtre de PROD (`git merge-base --is-ancestor`).
 - Correction en route : coord/zf01-suite porte aussi ZF-03/04/05 (6 commits de plus que coord/zf01) ; les trois sont EN PROD (src/modules/zeitbefund/abrechnung.js:386 et :655, src/modules/lohn/components/LohnBereich.jsx:467, src/modules/abwesenheit/wirkung.js:127 ; 4 bancs src/__tests__/bancs/zf03…, zf04…, zf05…).
