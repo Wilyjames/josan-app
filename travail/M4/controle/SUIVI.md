@@ -990,3 +990,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - A.mig m4/t42-sql-b14-1114 @68a748a8e6 (base 89d92b94da) : banc seul +90, 10/10, 0 migration. CONFORME → relecture SOCLE ; ligne NUMEROS après la décision M4 (b').
 - I0 : 96 gestes, 2 réglés, 86 dans I0-86-GESTES, 8 dehors (5 ohne I3, 3 rot I1) → M4.
 - Historique ASM-41-42 @3d2a90352 reçu pour M4.
+
+## 17:36Z — 40 : groupe C levé, 433000
+- ASM-40 : sur l'arbre figé 18dd8c5534, fehlendeFakten = 3 (abwesenheitTor.ausDurchfuehrungErledigen, gfLeitlinienRepository.speichern, lnManagementRepository.tankbelegDateiWiederherstellen) ; sur la tête du 40 @21fd57d120, fehlendeFakten = 0, tage = 16 (fiches 88723899cf, 8f006db6c7, b036af68fc du gel 39). Les 11 lauf4 rejoués : 7 verts / 4 rouges ; groupe C entièrement VERT ; restent kontrollen ① (au gel), liens ⑧ (B), leser-anker ⑬, liens ⑦, sceaux-morts ② (A, rouges en prod). 0 rouge neuf.
+- A.mig 433000 / t17 : NON voulu en prod, c'est un artefact du monde du banc (_welt.js recharge l'instantané du 03.11, sans le semis ② de 433000). ACTE refusé (il serait faux). Feu : une ligne dans _welt.js comme droits-fuites/_basis.js l.51 + mesure des 10 bancs avant/après.
