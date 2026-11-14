@@ -1126,3 +1126,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Tête 40 m4/train40-cand-v2-1114 @e518edeb4f sur origin : avance rapide depuis 5e49d6b5d4 ; 3 cerises -x (committer M6.ASM-40) ; E64 0 ; migrations inchangées ; 2 assertions retirées = remplacées 1↔1 (signature Stunden + onMeldung) ; src/modules/zeitMeldung identique au 41 @a7d49295c2 et au 42 @79373459bd → CONFORME. Ferme différentielle en cours chez ASM-40 depuis 20:07:48Z (1108 fichiers).
 - I2/I4 repris à plan-b → M6.diag (écart noté).
 - P50 : rapport 42 FAIT par M4 20:19Z (hors dépôt, aucun nom). VW-03 lignes T42/VW-03.txt reçues (M5) → à contrôler.
+
+## 2026-11-14T20:44:07Z — passe 20:43Z (M6.CTRL)
+- FERME DIFFÉRENTIELLE 40 @e518edeb4f (ASM-40, 20:07:48Z→20:32:56Z) : 1108 joués, 7 écartés E66 nommés ; 4 rouges, 0 NEUF (kontrollen ① déclaré DIAG ; sceaux-morts ② connu, rouge en prod ; sim5-t6u ⑨ déclaré M5.C8 ; lot-d4-kosten-pglite 325 ms = charge, 3/3 vert seul). VERDICT : VERT pour le gel. Réserve : incident E66 p_aa (10 tentatives sortantes bloquées, 20:21:55Z) → le fichier doit être NOMMÉ (NAVIGATEUR-*.txt + nav37) avant que je fige LISTE-40.
+- B9 m3/t42d-plan-b-1114 @df6396b9b8 : réserve DIAG corrigée (4f08b7a2f0), banc 16 verts (+4, 0 retiré), E64 0, 0 fichier à jeton → CONFORME ; ASM : cerises -x 7eb0566b17 ff4f1e0f97 4f08b7a2f0 (PAS la fusion df6396b9b8, auteur « Claude »).
+- VW-03 : M4 20:39Z → reste au 41 (règle des trains) ; T42/VW-03.txt ne se pose PAS au 42 ; j'attends la version T41 (m5/t41-vw03-04-1114).
+- M5 9xn8 : 17 items T41 livrés absents du candidat 41 + PN-07 (tête entière m5/t41-c3b-1114) → file d'ASM-41-42 à confronter.
