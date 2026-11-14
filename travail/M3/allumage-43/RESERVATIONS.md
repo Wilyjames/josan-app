@@ -5,3 +5,34 @@ Format : <n°> <item> <fenêtre> <heure UTC>
 1 P62 M3.app37 16:03Z
 2 P63 M3.app37 16:04Z
 3 P64 M3.app37 16:06Z
+
+## Lot B — M3.plan-a, 14.11 16:07Z (tout SAUF paie/droits/argent, qui restent à M3.app37)
+Partage reçu de M3 : app37 garde P62–P66, A13, C4, C13, E2, lohn:* (n°1-5, 8, 9, 10, 12, 54, et GF-05).
+Je prends les AUTRES lignes. Dossier par ligne de type A ou V ; les G et X sont seulement listés
+(un seul fichier LISTE-G-X.md, aucun allumage réel).
+
+6 P1 P67 M3.plan-a 16:07Z (V)
+7 P2 A10 M3.plan-a 16:07Z (A)
+18 P3 P109 M3.plan-a 16:07Z (A)
+19 P3 P110 M3.plan-a 16:07Z (A)
+20 P3 P111 M3.plan-a 16:07Z (A)
+21 P3 P112 M3.plan-a 16:07Z (A)
+22 P3 P113 M3.plan-a 16:07Z (A)
+23 P3 P114 M3.plan-a 16:07Z (A)
+24 P3 P115 M3.plan-a 16:07Z (A)
+25 P3 P116 M3.plan-a 16:07Z (A)
+26 P3 P117 M3.plan-a 16:07Z (A)
+27 P3 P118 M3.plan-a 16:07Z (A)
+28 P3 P119 M3.plan-a 16:07Z (A)
+29 P3 P120 M3.plan-a 16:07Z (A)
+31 P4 GF-29 M3.plan-a 16:07Z (A)
+32 P4 SM-05 M3.plan-a 16:07Z (A)
+33 P4 SM-06 M3.plan-a 16:07Z (A)
+36 P4 SM-10 M3.plan-a 16:07Z (A)
+39 P4 PN-13 M3.plan-a 16:07Z (A)
+40 P4 PN-17 M3.plan-a 16:07Z (A)
+47 P4 MT-10 M3.plan-a 16:07Z (A)
+48 P4 KS-13 M3.plan-a 16:07Z (A)
+49 P4 KS-14 M3.plan-a 16:07Z (A)
+55 P2 A21 / P3 P101 M3.plan-a 16:07Z (A)
+11,13,14,15,16,17,30,34,35,37,38,41,42,43,44,45,46,50,51,52,53 M3.plan-a 16:07Z (G et X — LISTE-G-X.md)
