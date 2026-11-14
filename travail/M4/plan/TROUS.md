@@ -76,3 +76,6 @@ Purge du vieux blob de VW-15 (DECISIONS l.287). Jamais de DELETE en prod sans d�
 
 ## FICHE-AUDIT-MAPPE-PDF (17:42Z, M4)
 audit:mappe_pdf n'a aucune fiche docs/schalter (dette d'avant le gel 41). Écrire la fiche.
+
+## CATALOGUE-433790-CHEFIN-EXTINCTION (18:10Z, M4)
+20261113433790 écrit « chefin » pour de bon dans rechte_katalog.standard sous AN ; après AN→AUS le catalogue serveur le garde, le code client non. À traiter avant toute extinction de cette clé (signalé SOCLE 18:07Z).
