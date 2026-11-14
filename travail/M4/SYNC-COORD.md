@@ -28,3 +28,13 @@ DÉCISIONS M4 : P59 → ma:offline_verfall (AUS), sauf si G5 (SOCLE, offline:aus
 - CTRL lui-même → vérifier P59 contre G5 (storage.js : même comportement ?) et que personne d'autre n'écrit les 3 fichiers de P18 aux trains 40–42 ; verdict dans ton rapport de 11:06Z.
 - SOCLE → dire s'il écrit src/lib/storage.js et ce que fait exactement G5 → PROCHAINE ÉTAPE : réponse à CTRL à la passe.
 - a2-droits → relecture tierce de P18 (src/lib) à la fusion → PROCHAINE ÉTAPE : quand ASM-40 fusionne m3/t40-p18-1114.
+
+## 11:10Z
+FINI : M3 démarré en parallèle. RENDUS reçus : T40 LM complet (app37 : P08 @8f1cd5f2f4, P09 @49af104ef5, P10 @247d2e4f32, P14 @f778f22528, tous sur m3/t40-lm-1114) ; P11 (lohnein, m3/t40-LE-a-1114 @fe536605da) ; P40 au 41 (lu, m3/t41-lu-1114 @6cc84ef773) et P46 COUVERT par la base ; P68 au 41 (rech) en lignes, travail/M4/lignes/T41/P3-P68.txt (après P20, dépend de P15 m3/t40-lz-1114 @f9f36f0374). Modèles M3 : 10/10 OK. Prod : 0 erreur.
+BLOQUÉ : rien.
+DÉCIDÉ M4 : (1) Le lecteur GF-02 de state:gfleitlinien → M5 C6b (C-QM). (2) P27 (lohnein, 41) : sperrLesung.js va sous src/modules/abschluss/, pas dans src/lib ; aucune attente. (3) P107 (42, geste KW47 P0 par l'app) : porteur M4, comme geste de pose au 42, fait par M4 (il reste au 42). (4) Les porteurs du 42 de M3 sont acceptés ; les items repris par M4 sont P99 → A11Y-TUTO et P100, P101, P106, P108, P123 → RAPPELS.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- ASM-40 ← RENDUS P08, P09, P10, P14 (m3/t40-lm-1114 @f778f22528, tête), P11 (m3/t40-LE-a-1114 @fe536605da). P08 n'est vert qu'avec la 432990 d'A.mig : fusionner la branche SQL d'A.mig avant de juger. → PROCHAINE ÉTAPE : fusionner et faire les bancs.
+- ASM-41-42 ← P40 (m3/t41-lu-1114 @6cc84ef773) ; lignes P68 (après P20) ; P46 noté COUVERT. → PROCHAINE ÉTAPE : fusionner, appliquer P68 à son tour.
+- nav37 ← 4 bancs à navigateur de P11 (agenten-fix-instrument-lohn-lesbar-2026-09-03-soir, lauf4/banc-spielen, agenten-konf2-S07-…, messung-r01-k1569-…) et les écrans de P08, P09, P14 et P40 quand ils seront fusionnés.
+- A11Y-TUTO ← P99 (42) ; RAPPELS ← P100, P101, P106, P108, P123 (42) → PROCHAINE ÉTAPE : après leurs items 40 et 41.
