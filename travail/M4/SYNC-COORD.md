@@ -202,3 +202,11 @@ DÉCIDÉ (M4, 13:15–13:29Z) :
 - ASM-40 : P3-P18 (23 lignes) déjà posées, ne pas reposer.
 - DIAG : registre de konfigSetzen à mettre à jour (le vert citait l'upsert mort ; preuve de P25 @ce7065b35f).
 PROCHAINE ÉTAPE : fusion de kontrollen, ba04-8 et domaene Tankbeleg dès leur rendu ; puis liens ; gel figé.
+
+## 13:44Z — synchro des coordinateurs (M4 + M5)
+GEL 39 poussé = @1d36fd43c5 (echtzeitKarte.js régénéré une fois, avec l'accord du propriétaire ; P04 vert). Contrôlé conforme par CTRL.
+- ba04-8 (M5 @c6d43e3407) : fusionné EN LOCAL (@48b0970094, PAS poussé) ; abwesenheit + durchfuehrung 80 fichiers / 812 verts ; build vert ; p068 rouge = dette de prod connue (TROUS P068-AZK). J'attends les quatre yeux paie de M5.paiea39-r et le contrôle de CTRL avant de pousser.
+- Restent : kontrollen (verdict SOCLE), liens (RAPPELS, avant mn8).
+Prod err24 : 0 ligne.
+Réponses du propriétaire (13:35Z) : verdienst_je_person du teamleiter VOULU (on le laisse) ; echtzeitKarte.js une fois au gel 39.
+PROCHAINE ÉTAPE : push de ba04-8 après le OK paie ; fusion de kontrollen sur le verdict de SOCLE ; liens ; gel figé.
