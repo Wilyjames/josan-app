@@ -1,0 +1,72 @@
+# P3-P57 (part A) · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source fix/k3-ma-dokumente @c0c59ef82c (réécrit sur le gel)
+# REMPLACEMENT seul, 0 insertion. 11 lignes. Déposé par M3.ma-a (couloir C-MA-a).
+# PART A = ce qui ne dépend de personne. La PART B (« Meine Dokumente », MaOhneAkte, Sprungmarken)
+# attend P19 (M3.ma-b, ma-profil/meineDokumente.js) et C9 (M5, verwaltung/akteNoetig.js) : elle viendra dans un second fichier.
+# Aucune de ces lignes n'est touchée par mes P55/P56.
+
+--- LIGNE 112   (P57 : les gestes purs du profil (04-6, 04-9, 04-11) et l'écriture espacée de la Verfügbarkeit (04-15))
+ANCIEN:
+import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
+NOUVEAU:
+import { frage } from "../lib/frage.js"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { verfSchreiber } from "../lib/entprellen.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
+
+--- LIGNE 2061   (P57 04-15 : la Verfügbarkeit s'écrit une fois, pas à chaque clic)
+ANCIEN:
+  const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
+NOUVEAU:
+  const setVerf=(v)=>{setVerfS(v);verfSchreiber.plane(()=>spiegelSchreiben("state:verf",v));};   // K3 · 04-15 : l'écran bouge tout de suite, le serveur reçoit UNE écriture par rafale
+
+--- LIGNE 21644   (P57 04-10 : une photo illisible)
+ANCIEN:
+    try{const d=await compressImage(f,256,0.85);
+NOUVEAU:
+    let d;try{d=await compressImage(f,256,0.85);}catch{e.target.value="";return toast(tt("Foto konnte nicht verarbeitet werden"),"err");}   /* K3 · 04-10 : la photo illisible… */
+
+--- LIGNE 21645   (P57 04-10 : …et le refus ou le hors-ligne du serveur ne se confondent plus)
+ANCIEN:
+      await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
+NOUVEAU:
+    try{await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
+
+--- LIGNE 21646   (P57 04-10 : le vrai motif du serveur, nommé)
+ANCIEN:
+    catch{toast(tt("Foto konnte nicht verarbeitet werden"),"err");}
+NOUVEAU:
+    catch(err){toast(tt(schreibFehlerText(err)),"err");}
+
+--- LIGNE 21648   (P57 04-11 : ouvrir un bulletin)
+ANCIEN:
+  const down=async(l)=>{const f=await getFile(l.fileId);
+NOUVEAU:
+  const down=async(l)=>{const r=await dateiLaden(l.fileId,{lesen:getFile,merken:true});const f=r.datei;   /* 04-11 : absent, hors ligne et refusé ne se confondent plus ; le dernier bulletin ouvert reste en mémoire, lié au compte */
+
+--- LIGNE 21649   (P57 04-11 : le motif exact au lieu de « Datei nicht gefunden »)
+ANCIEN:
+    if(!f)return toast(tt("Datei nicht gefunden"),"err");
+NOUVEAU:
+    if(r.fehler)return toast(tt(r.fehler),"err");
+
+--- LIGNE 21654   (P57 04-6 : l'erreur du mot de passe, en allemand)
+ANCIEN:
+    if(error)return toast(error.message,"warn");
+NOUVEAU:
+    if(error)return toast(tt(passwortFehlerText(error)),"warn");   /* 04-6 : jamais le texte brut (anglais) */
+
+--- LIGNE 21759   (P57 : « noch N Tage » passe par la traduction de phrase)
+ANCIEN:
+          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} ${dl===1?"Tag":"Tage"}`}</span>}
+NOUVEAU:
+          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):ttSatz(`noch ${dl} ${dl===1?"Tag":"Tage"}`)}</span>}
+
+--- LIGNE 21920   (P57 04-9 : « Änderung melden »)
+ANCIEN:
+  const[detail,setDetail]=useState("");const[betrag,setBetrag]=useState("");
+NOUVEAU:
+  const[detail,setDetail]=useState(()=>typ==="sonstige"?antragVorlageNehmen():"");   /* 04-9 : « Änderung melden » ouvre le sonstiger Antrag déjà rempli */const[betrag,setBetrag]=useState("");
+
+--- LIGNE 21585   (P57 04-11 : regarder un Nachweis — absent, hors ligne et refusé ne se confondent plus)
+ANCIEN:
+  const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);const[maVorschau,setMaVorschau]=useState(null);/* 23.10 · Wortlaut : « par la dispo ou par le MITARBEITER » — ses deux pieces se regardent ici */const maAnsehen=async(fileId,nom)=>{const f=await getFile(fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setMaVorschau({...f,name:f.name||nom});};
+NOUVEAU:
+  const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);const[maVorschau,setMaVorschau]=useState(null);/* 23.10 · Wortlaut : « par la dispo ou par le MITARBEITER » — ses deux pieces se regardent ici */const maAnsehen=async(fileId,nom)=>{const r=await dateiLaden(fileId,{lesen:getFile});const f=r.datei;if(r.fehler)return toast(tt(r.fehler),"err");setMaVorschau({...f,name:f.name||nom});};
+
