@@ -104,3 +104,25 @@ reprise de ces deux items, il restera moins que prévu, je remesurerai avant d'�
 ## Reste au 41
 MT-02, MT-03 (même source, ce que MT-01 ne couvre pas) · MT-04, MT-06, MT-09 (lignes à déposer dans
 travail/M4/lignes/T41/, aucun jeton) · MT-07 : rien à coder, déjà en prod, M4 décide s'il sort du 41.
+
+## MT-02 — fini (14:20Z), m5/t41-material-1114 @1e2d0008cb — AUCUN CODE
+Mesuré avant d'écrire : le banc du wagon (`audit-1111-material-a-bestand-wandert`, B1 à B5)
+est 5/5 ROUGE sur la base nue du gel @f09c18d6d6 et 5/5 VERT dès que MT-01 est là.
+MT-02 ne demandait donc pas de code, il demandait son banc : posé tel quel, étiquettes de
+personnes remplacées par des étiquettes neutres (règle du propriétaire), aucun cas ni nombre changé.
+
+## MT-03 — ce qui reste vraiment (mesuré 14:21Z sur ma branche)
+Bancs du wagon joués sur ma tête : `audit-1111-material-c-rechnungen` 6/7, `…-d-schirme` 1/4.
+Déjà vert (par le portage MT-01) : C5, D1, D2, D3, D4, D6.
+ROUGE, à écrire :
+1. C4 — badge « unter Mindest » : il doit compter le DISPONIBLE, pas le Bestand brut
+   (Bestand 12, Mindest 6, 8 sortis → le tableau dit 1, le badge doit dire 1 aussi).
+2. E1 côté ÉCRAN — `MaterialAktionSheet.jsx` et le MaMaterialSheet : le rappel du plan doit
+   vérifier la Baustelle et ne pas écraser le TOTAL du plan par la quantité sortie.
+   ATTENTION : en MT-01 j'ai porté le CALCUL de E1 (`planMengeNachAusgabe`/`planMenge`,
+   logic.js) — l'écran, lui, n'est pas fait. Mon RENDU MT-01 disait « couvre E1 » : c'est vrai
+   du calcul seulement. Correction envoyée à M5.
+3. E2 — l'effet qui appelle `fehlschlagVerbuchen` doit être gardé par `darfIchSchreiben`
+   (la veille des 14 jours ne s'exécute que chez qui a le droit d'écrire).
+Restent aussi hors de ces deux bancs : L06 §10 (date stable du catalogue) et S-066 n°19
+(refus de Rückgabe avec motif) — à mesurer avant d'écrire.
