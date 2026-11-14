@@ -47,4 +47,11 @@ describe("défaut du dialogue = la box ouverte", () => {
     expect(src).not.toMatch(/buffer: PDF \}/);
     expect(src).toMatch(/const pdfFuer = \(rolle\) =>[^\n]*\$\{rolle\}/);
   });
+  it("⑥ rendu : les ✓ se comptent dans la CARTE de la box visée, sans repli sur tout l'écran (nav37b …btxc : +7/+15)", () => {
+    const src = lies("./sicht/rendu-lnp3.mjs");
+    const h = src.slice(src.indexOf("const haken = "), src.indexOf("const zielMarkieren = "));
+    expect(h).toMatch(/data-lnp3-karte/);
+    expect(h).not.toMatch(/k \|\| document\.querySelector/);
+    expect(h).toMatch(/const wo = k0;/);
+  });
 });

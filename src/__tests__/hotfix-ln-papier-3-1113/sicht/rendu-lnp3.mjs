@@ -302,10 +302,10 @@ const POSTFACH = (nr, drole) => ({ nr, drole, view: "postfach", wurzel: '[data-a
 const SCHIRME_UI = ["lnb", "master", "chefin"].flatMap((d) => [LN07("lnp3-07-" + d, d), LNDIALOG("lnp3-dialog-" + d, d), POSTFACH("lnp3-postfach-" + d, d)]);
 // Un PDF minimal, inventé (aucune donnée réelle).
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");   const pdfFuer = (rolle) => Buffer.from(PDF.toString("latin1").replace("%%EOF", `%lnp3-${rolle}\n%%EOF`), "latin1");   // nav37b …fkyq : un CONTENU par rôle (lnb, master, chefin déposent dans le même monde ; même contenu = doublon refusé à bon droit)
-const haken = (page, id = null) => page.evaluate((id) => {
-  const z = id ? document.querySelector(`[data-anker="lnb-ln-hochladen"][data-id="${CSS.escape(id)}"]`) : document.querySelector("[data-lnp3-ziel]");
-  let k = z; while (k && !k.querySelector(".wchip")) k = k.parentElement;
-  const wo = k || document.querySelector('[data-anker="ln"]');
+const haken = (page, id = null) => page.evaluate((id) => {   // M3.lnp3 (nav37b …btxc) : on compte dans la CARTE marquée au premier relevé, jamais sur tout l'écran
+  const z = id ? document.querySelector(`[data-anker="lnb-ln-hochladen"][data-id="${CSS.escape(id)}"]`) : document.querySelector("[data-lnp3-ziel]"); let k0 = document.querySelector("[data-lnp3-karte]");
+  if (!k0) { let k = z; while (k && !k.querySelector(".wchip")) k = k.parentElement; if (k) { k.setAttribute("data-lnp3-karte", "1"); k0 = k; } }
+  const wo = k0;   // plus de repli sur tout l'écran 07 : la carte disparue compte 0 (rouge), elle ne gonfle plus le compte
   return wo ? [...wo.querySelectorAll(".wchip")].filter((c) => (c.textContent || "").includes("✓")).length : 0;
 }, id);
 // marque le bouton « LN selbst hochladen » de la 1re box qui a une pastille « LN? » ; rend { id, offen } ou null.
