@@ -289,3 +289,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 17:24Z · sim5-postfach ⑥ (cloche sans ziel, sous nurAnsicht) : PAS de bouton « Im Plan öffnen » sans destination. RAPPELS ajuste la clause, déclarée, au 41.
 - 17:24Z · A18 écrit deux fois : la forme (A) du 41 (VERLAUF) est gardée à la cascade ; la (B) et son import sortent du 42. Confirmé.
 - 17:24Z · J5 (40, tutoriel, 13 chapitres) : jamais ouvert → A11Y-TUTO, au 40, URGENT (vérifier d'abord si m3/tutorial-13-39-1113 @58fdd91534 a été absorbé).
+- 17:25Z · A16 = 433610 (NUMEROS l.197) ; PLAN-2 corrigé (texte périmé 433310, qui est B5/P36). Pas de collision.
+- 17:25Z · ST-04 = COUVERT pour l'écran (la clôture du mois courant est déjà REFUSÉE, AUD-D16-G5-002, au gel). L'allumage de abschluss.laufender_monat_zu (porte du dépôt, fond) n'est dans aucun registre : il n'est pas ajouté (un allumage non prévu exige une phrase du propriétaire) → TROUS.
+- 17:25Z · B14 (42) : le masque à l'écran seul ne remplit PAS l'item (« masqués sans droit santé ») : le serveur envoie encore le nom de l'examinateur et la note. L'item incomplet se finit DANS SON TRAIN : au 42 = client + catalogue (a2-droits) + projection serveur sous une clé AUS (A.mig ; le droit personal.gesundheit_lesen existe déjà ; numéro dans NUMEROS avant le commit ; 0 DELETE). Données de santé : relecture tierce obligatoire.

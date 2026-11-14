@@ -28,7 +28,7 @@ Q6 droits par compte (432720, RechteJeKonto, RechteMatrix, `a/chef-uniques-q6-ap
 | A13 | Droit séparé « LN-Postfach : accepter, archiver, clôturer » (sonder.ln_postfach_entscheiden), retirable à l'écran Droits | feat/qcm-los-l2 @0d1ef73e28 (131500 + postfachFile.js) ; E7 « ABANDON : droit sans lecteur » | oui | src/modules/ln/postfachFile.js, rechteSpeicher.js, migration | non | oui : 131500 → **433340** | le droit lui-même | LN-Postfach, Rechte-Schirm | voir § Abandonnés | 43 | — | M |
 | A14 | rechte_setzen : le nom de rôle (303000) et le mot « chefin » corrigé dans le message SQL (D29) | commit 662479e7c7 (dans a/ba11-e1-1111 et 4 autres) ; D29 jamais écrit | — | migration | non | oui : 303000 → **433270** (sur le corps de 433010) | — | Rechte-Schirm (message de refus) | A5 | 41 | SQL | P |
 | A15 | rechte_rt seulement avec une session (aucun abonnement Realtime anonyme) | m2/rechte-rt-session-1112 @fa20006073 | oui (rechte.js) | src/lib/rechte.js | non | non | rechte_rt_sitzung + VITE_RECHTE_RT_SITZUNG AUS→AN | aucun | A3 | 41 | DROITS-LIB | P |
-| A16 | Wochenplan : seul `schreiben.plan` écrit le plan côté serveur (RPC + policies), exception « ses colonnes » LN/Material (K05.22) | fix/cockpit-k4-k05-plan-schreiben @332ce27609 (110400) — à réécrire sur plan_woche_schreiben de 431130 | oui | migration, manifest | non | oui : **433310** | — | Wochenplan sous TL / Material / LN : écriture refusée, colonnes permises | — | 42 | SQL | G |
+| A16 | Wochenplan : seul `schreiben.plan` écrit le plan côté serveur (RPC + policies), exception « ses colonnes » LN/Material (K05.22) | fix/cockpit-k4-k05-plan-schreiben @332ce27609 (110400) — à réécrire sur plan_woche_schreiben de 431130 | oui | migration, manifest | non | oui : **433610** | — | Wochenplan sous TL / Material / LN : écriture refusée, colonnes permises | — | 42 | SQL | G |
 | A17 | Cloches des veilleurs liées au droit côté serveur (uk-* → schreiben.unterkunft ; ks-beleg-mahnung → kraftstoff.bearbeiten) | fix/k3-waechter-server @a1bd382c70 (121000, E7 « remplacée ») — à réécrire | oui | migration (trigger notifications) | non | oui : **433330** | — | cloches Unterkunft/Kraftstoff, profil sans droit | — | 42 | SQL | M |
 | A18 | Documents : la demande de correction « feld » passe sous le droit « dateien » | t10-gs-audit @6ec122993c (ablage.js) — à réécrire | oui | src/lib/dokument/ablage.js | non | non | — | Dokumente › Korrektur anfordern | — | 42 | — | P |
 | A19 | Fil archivé et message retiré : verrou aussi au serveur (aujourd'hui seulement à l'écran) | jamais écrit (audit-droits:79) | — | migration | non | oui : **433410** | — | Chat (refus) | — | 42 | SQL | M |
@@ -247,7 +247,7 @@ Total conseillé : 13 couloirs, 14 à 15 fenêtres au plus fort du 41/42.
 | 13 | 433270 | rechte_setzen rollenname + message « chefin » (ex-303000, D29) | 5 (433010) | 41 |
 | 14 | 433280 | read_from clé par clé (ex-426100) | — | 41 |
 | 15 | 433290, 433300 | s-flotte Miete/Kaution aux profils argent (ex-422000/422200) | — | 41 |
-| 16 | 433310 | K05.22 plan écrit seulement avec schreiben.plan | — | 42 |
+| 16 | 433610 (M4 17:25Z : était 433310, déjà donné à B5 P36 ; NUMEROS l.197) | K05.22 plan écrit seulement avec schreiben.plan | — | 42 |
 | 17 | 433320 | K26.7c notation sans texte de Stellungnahme | 5 (432970) | 42 |
 | 18 | 433330 | cloches des veilleurs liées au droit | — | 42 |
 | 19 | 433350 | Schichten non envoyées : projection serveur (+ wa_ohne caché au MA) | D5 432940 | 42 |

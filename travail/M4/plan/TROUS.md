@@ -61,3 +61,6 @@ Un nom de personne figure dans environ 283 fichiers déjà en prod : 274 dans do
 
 ## I0-86-GESTES (17:19Z, M4)
 86 gestes du drehbuch nomment « I0 » comme les 2 de A5, mais ils ne sont pas dans la clause ⑦. Revue après 43.
+
+## ABSCHLUSS-LAUFENDER-MONAT-ALLUMAGE (17:25Z, M4)
+La clé abschluss.laufender_monat_zu (38) ferme aussi la porte du dépôt (autres chemins, fond) sous EIN. Elle n'est dans aucun ALLUMAGES ni registre. L'écran couvre déjà ST-04. Pour l'allumer, il faut une phrase du propriétaire.
