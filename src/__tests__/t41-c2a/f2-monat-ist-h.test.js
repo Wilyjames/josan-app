@@ -29,7 +29,7 @@ const LIST = [
 describe("F2 · l'Ist à côté du plan, derrière statistik.monat_ist_h", () => {
   it("l'interrupteur est lu par son nom, AUS par défaut", () => {
     expect(MONAT_IST_H_SCHALTER).toBe("statistik.monat_ist_h");
-    expect(APP.some((l) => l.includes('import { monatIstAn } from "./monatSchalter.js";'))).toBe(true);
+    expect(APP.some((l) => /import \{ monatIstAn(, [A-Za-z]+)* \} from "\.\/monatSchalter\.js";/.test(l))).toBe(true);   // GF-06 ajoute quartalSprungAn au même import
     _readFromFuerBank({}); expect(monatIstAn()).toBe(false);
     _readFromFuerBank({ [MONAT_IST_H_SCHALTER]: "an" }); expect(monatIstAn()).toBe(true);
     _readFromFuerBank(null);

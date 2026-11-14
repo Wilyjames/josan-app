@@ -8,10 +8,10 @@
 // ============================================================
 import React from "react";
 import { tt } from "../../i18n.js";
-import { dayDate, isoDay, monthKey, monthLabel } from "../../lib/dates.js";
+import { dayDate, isoDay, monthKey, monthLabel, quartalLabel } from "../../lib/dates.js";
 import { clean, fmtH, namensSchluessel } from "../../lib/format.js";
 import { isSakraFn } from "../../lib/lohn.js";
-import { ansichtenVon } from "../../lib/roles.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "./istStunden.js"; import { monatIstAn } from "./monatSchalter.js";   // F2 (train 41, BA-07 F9) : la colonne « Ist h », AUS par défaut
+import { ansichtenVon } from "../../lib/roles.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "./istStunden.js"; import { monatIstAn, quartalSprungAn } from "./monatSchalter.js";   // F2 (train 41, BA-07 F9) : la colonne « Ist h », AUS par défaut
 import { allEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { C } from "../../styles.js";
 import MonatsAbschluss from "../abschluss/components/MonatsAbschluss.jsx";
@@ -104,7 +104,7 @@ export function MonatView({data,drole,toast,goto,ist=null,befund=null,   /* BA-0
         <button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
         <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
         <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
-      :<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>}
+      :<><div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>{quartalSprungAn()&&quartalLabel(data)&&<span className="fns" data-anker="monat.gesamt-zeitraum">{quartalLabel(data)}</span>}</>}
     </div>
     <div className="kpis big">
       <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim}/>
