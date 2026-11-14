@@ -90,7 +90,7 @@ export function gehoertZuProjekt(projekt, e) {
  *  « 0 Schichten » proposait « Verlängerung 20 Tag(e) … bis 2026-11-26 ».
  *  Une seule appartenance, celle de `projektIst` (gehoertZuProjekt : PNR,
  *  A-Nr, Baustelle) et le même tri : storniert/gelöscht et Ausfall dehors. */
-export function projektIstRand({ weeks = [], projekt } = {}) {
+export function projektIstRand({ weeks = [], projekt, heute = null } = {}) {   // m1/ba-04 (revue F8) : `heute` (jour de Berlin, AAAA-MM-JJ) — une Schicht à venir ne mesure pas une Verlängerung ; absent = la règle d'avant
   if (!projekt) return { bisDatum: "", personen: 0 };
   const leute = new Set();
   let bis = "";
@@ -102,7 +102,7 @@ export function projektIstRand({ weeks = [], projekt } = {}) {
       if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
       if (e.name) leute.add(e.name);
       const d = dayDate(w.monday, e.tag);
-      const iso = d ? isoDay(d) : "";
+      const iso = d ? isoDay(d) : ""; if (heute && iso > heute) continue;
       if (iso && iso > bis) bis = iso;
     }
   }
@@ -566,7 +566,7 @@ export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {
   const bekanntAnr = new Set((projekte || []).flatMap((p) => p.anrs || []).map((a) => clean(a).toLowerCase()));
   const funde = new Map(); // pnr|anr -> {pnr, anr, kunde, baustelle}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    const pnr = clean(e.pnr), anr = clean(e.anr);
+    if (clean(e.status) === "Storniert") continue; const pnr = clean(e.pnr), anr = clean(e.anr);   // m1/ba-04 (revue F12) : même règle que le registre (n°116) — une Schicht stornée ne propose pas de projet
     if (pnr && !bekanntPnr.has(pnr.toLowerCase())) {
       if (!funde.has("p:" + pnr.toLowerCase()))
         funde.set("p:" + pnr.toLowerCase(), { pnr, anr, kunde: e.kunde || "", baustelle: e.baustelle });
