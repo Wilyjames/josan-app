@@ -793,3 +793,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 14:12Z
 - a2-droits : porte-escalier @92937498ab À REVOIR (3 défauts : gel introuvable, suppression, marque en sous-chaîne). Renvoyé à PERF avec 3 témoins.
+
+## 14:13Z
+- DIAG a obéi : 30 bancs tués, gate-sweep non poussé, les 4 corrections de kontrollen écrites, fichiers de jour régénérés (le geste recht-entzogen Wiederherstellen passe du 12-04 au 11-30, motif « Leistungsnachweise »). Push imminent. Reco à M4 : ne pas reprendre avant 14:25Z.
+- gate-sweep (a) après le gel : transmis à DIAG.
