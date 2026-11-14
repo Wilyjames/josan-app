@@ -1,0 +1,16 @@
+# T42 · ST-18 (audit-lohn mineur : le bandeau « Lohn ≈ » estime l'ÜZ par Schicht au lieu de la règle de paie) — lignes de src/legacy/App.jsx
+# Déposé par M2.s-wagons37b (couloir C2b), ordre M5 …qo8l. Code et banc : m5/t42-c2b-statistik-1114 (src/modules/statistik/wochenLohnSchaetzung.js, src/__tests__/t42-c2b/st18-lohn-schaetzung-uez-je-tag.test.js).
+# Base des numéros : m4/train39-gel-1114 @2e374e8ba3 (App.jsx 22520 lignes ; ces 2 lignes sont identiques sur cad00277cf). On REMPLACE la ligne entière, on n'insère jamais. 2 lignes : App.jsx 2.
+# Interrupteur : celui de la paie, lohn:uez_je_tag (AUS par défaut) — AUS : schaetzungsEinsaetze rend le MÊME tableau EV, le bandeau ne change pas d'un centime.
+
+## ligne 584 — ST-18 (import)
+FICHIER: src/legacy/App.jsx
+LIGNE: 584
+ANCIENNE: import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
+NOUVELLE: import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { schaetzungsEinsaetze } from "../modules/statistik/wochenLohnSchaetzung.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
+
+## ligne 11197 — ST-18 (le bandeau « Lohn ≈ »)
+FICHIER: src/legacy/App.jsx
+LIGNE: 11197
+ANCIENNE:       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
+NOUVELLE:       const lohnS=schaetzungsEinsaetze(EV,(x)=>dayDate(week.monday,x.tag)).reduce((s,x)=>s+lohnVoll(data.stammdaten,
