@@ -121,7 +121,12 @@ describe("④ la greffe (consigne A.mig …o2u7) : une ligne, rejouable, le rest
   });
   it("sans la greffe, le corps est un des deux corps connus d'A.mig (…fg05) : prod après le 36 (3bd9779b…) ou après FILE-37 v7 (ced15f33…, greffe 432350 en tête)", async () => {
     const md5 = (await q("select md5(replace($1, $2, '')) m", [await prosrc(), GREFFE]))[0].m;
-    expect(["3bd9779b3e974f9655ffb16e113e8f09", "ced15f3384097690c10b5940d080a5f6"]).toContain(md5);
+    // ACTE A.mig 14.11.2026 17:12Z (feu CTRL 17:11Z, bisect ASM-40 → 6dec298e86, SQL v2 du 40) : 3e corps LÉGITIME
+    //   bae6b6ed922996498b3e2622443e03bf = ced15f33… + la greffe de 20261113433300 (P07 = D6, ex-428600, posée APRÈS
+    //   432530) : « if v_u is false and public.app_state_stunden_fiche_eigen(p_key) then v_u := … ; -- 428600 ».
+    //   Ce corps n'est admis QUE si cette ligne de 433300 est bien dans le corps (assertion ajoutée ci-dessous).
+    expect(["3bd9779b3e974f9655ffb16e113e8f09", "ced15f3384097690c10b5940d080a5f6", "bae6b6ed922996498b3e2622443e03bf"]).toContain(md5);
+    if (md5 === "bae6b6ed922996498b3e2622443e03bf") expect(await prosrc()).toContain("public.app_state_stunden_fiche_eigen(p_key) then v_u := public.app_state_lesbar(p_key); end if;   -- 428600");
   });
   it("rejouer la migration ne change rien (marque déjà là)", async () => {
     const fs = await import("node:fs");
