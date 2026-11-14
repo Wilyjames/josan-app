@@ -13,7 +13,7 @@ import { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER } from "./schichtS
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
 import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
-import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
+import { BACKUP_KEYS, sammleBackupSicher, AUTO_RESET_BACKUP_KEY } from "./backup.js";
 import { planungRepository, wochenLesen } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
@@ -3074,7 +3074,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   const zuMonate = await kaskadeLohnmonateGesperrt(plan);
   if (zuMonate.length) { const e = new Error(lohnmonatSatz(zuMonate)); e.verweigert = true; e.lohnmonate = zuMonate; throw e; }
   await kaskadeVorpruefung(plan);
-  const backup = await sammleBackup();
+  const backup = await sammleBackupSicher({}, "Löschen abgebrochen: Stand");   // R24-01 (11.11.2026) : la photo d'avant suppression est JUGÉE — une lecture tombée y entrait comme `null` et la restauration vidait ce magasin ; elle refuse avant la première écriture. Une seule ligne, remplacée : les lignes de ce fichier sont citées par numéro (baustelleCascade.js:3077)
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
   // S042-5 — LE PLAN RESTAIT SALE QUAND LE MENAGE TOMBAIT. `writeWeek` ne
   // partait qu'APRES `baustelleSidecarsLoeschen` : si celui-ci jetait, les
