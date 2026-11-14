@@ -13,7 +13,7 @@ Mis à jour : 14.11 08:56Z
 | M2.chef-serveur-2 | KS-05 vert sur le candidat train39-gel@e0744362ca (1085 bancs, 10951 tests, 0 rouge, tentatives 0) | RENDU | m4/t39-ks05-1114@69b46df1b9 | attend gel 39 définitif + JETON KS-09 |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | T40 : P19 (client seul), P24 (clé OUI) ; T41 : FZ-08, FZ-09, P65, P84–P86 ; FZ-14 retrait demandé — PREPA faite | EN COURS (prépa) | — | commit DÉFINITIF du gel 39 ; commit A.mig du SQL E7 ; réponse : P19 client posé par moi ou par M3.ma-b ? |
-| M1.ba-22 | T40 ajout « Änderung beantragen » (MA, Team › Gesendet) sur candidat gel @e0744362ca ; C7 : PREPA prête | RENDU | m5/t40-aenderung-geste-1114@c258ad1106 | commit définitif du gel du 39 (rebase), contrôle visuel nav |
+| M1.ba-22 | T40 (geste 38 n°1) pris par M4 dans le gel 39 ; PREPA 41 à jour (MT-05 + P034-02, colonne Menge, garde « gelöscht ») | RENDU | m5/t40-aenderung-geste-1114@c258ad1106 | commit du gel 39 pour démarrer MT-08 et MT-05 |
 | M1.ba-18 | 11:05Z · UK-12 : DÉJÀ EN PROD par le code (preuve PREPA.md) ; captures 390/1280 en local : demande …df5t à M2.nav37 (avant la règle …am0p), reprise par M5 | EN COURS | — | captures de M2.nav37 ; gel DÉFINITIF du 39 puis jeton backup.js à M5 (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a3-sql | PREPA écrite (GF-11, FZ-03, ST-12, UK-09, GF-05) — travail/M1.a3-sql/PREPA.md | EN COURS | — | commit du gel définitif du 39 ; décision M4 sur FZ-03 (27.10 « GF à tort » contre F94) |

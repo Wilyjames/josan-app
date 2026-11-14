@@ -52,4 +52,8 @@ a/corr-g3-divers-1111 touche 8 fichiers de material. Seules ces trois fonctions 
 - P064-02, brouillon périmé : repository.js `MIETE_FEHLER.veraltet` (« Der Mietvorgang wurde inzwischen geändert — bitte neu öffnen »), `stand: m.geaendertAm || m.createdAt` dans la fiche ouverte, et le refus `(daten.stand || null) !== (alt.geaendertAm || alt.createdAt || null)` à l'écriture.
 - P064-06, zurücknehmen nomme l'article, et « 1 offener Vorschlag » au singulier : côté écran (MaterialVerfolgung / AktionSheet).
 - MaterialMiete.jsx : le formulaire se montre quand un brouillon s'ouvre (ref + scrollIntoView).
-NE PAS prendre dans ce lot : P034-02 (unité à la pièce, mengeGanzFehler), colonne « Menge » du tableau Miete, gardes « Artikel wurde inzwischen gelöscht » — autres items, autres bancs. À signaler à M5 si personne ne les porte.
+À PRENDRE AUSSI (décision M5 …do90, 11:12Z : travail fini, zone Material, rien ne se perd) — au 41, avec MT-05 :
+- P034-02 : une unité comptée à la pièce ne se coupe pas (mengeGanzFehler dans logic.js, appels dans repository.js : ausgabe, transfert, rückgabe). Change un comportement → derrière la clé AUS `material:menge_ganz_pruefen`.
+- Colonne « Menge » du tableau Miete (MaterialMiete.jsx, en-tête + cellule, classe num tnum) : affichage seul, pas de clé.
+- Garde « Artikel wurde inzwischen gelöscht — bitte neu laden » et le refus d'un Bestand vidé sur un article qui existe (repository.js, inventar) : refus plus clair, pas de clé.
+Bancs : un rouge par part avant le code.
