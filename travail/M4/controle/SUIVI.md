@@ -625,3 +625,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Masquage OK. DROIT REFUSÉ : la l.14 compare des noms de rôle → rollen-inventar-wache rouge. Correction renvoyée à A.mig : hat_recht('sonder.vollzugriff').
 - A14 433270 l.64-66 (CASE sur le nom du rôle pour un libellé) → M4 : bestand « kein_recht » (reco CTRL) ou réécriture.
 - a2-droits a fait P101 avant 433615, contre l'ordre donné deux fois : rappel envoyé.
+
+## 12:51Z — M4 12:49Z
+- P18 MaPlan : lignes déjà déposées par plan-b (T40/P18.txt, P3-P18.txt, 34 lignes). ASM-40 les applique avec le chemin src/modules/ma/MaPlan.jsx ; une ligne qui ne correspond pas → M5.
+- FZ-06 : NON sans clé. Derrière fuhrpark:bussgeld_abzug AUS (PLAN-4 l.191, TRAIN-40 l.55). M5 refait avec un banc AUS + AN. ASM-40 retire le delta posé.

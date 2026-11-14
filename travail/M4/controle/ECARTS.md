@@ -117,3 +117,8 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## E74-ter — CTRL, heure écrite sans date -u juste avant · 12:42:28Z
 - Dans 3 messages (SOCLE, ASM-41-42, A.mig), j'ai écrit « 12:42Z ». Le dernier date -u disait 12:41Z, et le suivant, juste après l'envoi, 12:42:18Z. L'heure est donc probablement juste, mais elle n'était PAS prouvée au moment de l'écrire. Même règle qu'E74-bis : date -u dans le même bloc, juste avant chaque groupe de messages.
+
+## Contrôle gel 39 @cb0202b0ba · 12:51Z — conforme (prouvé)
+- bb2bd27e98 est l'ancêtre. Delta = rollen @158a2eebc2 + le merge, 1 fichier src/lib/rechteSpeicher.js. 0 fichier à jeton.
+- 0 trailer sur e0744362ca..cb0202b0ba, 0 modèle sur le delta, anteilig 0, cov.mjs 13 (inchangé). origin/m4/train39-gel-1114 = cb0202b0ba.
+- Reste du gel : kontrollen (DIAG), liens (RAPPELS, après FAKTEN), e1 ×2 (M5). Base : bb2bd27e98 ou cb0202b0ba.
