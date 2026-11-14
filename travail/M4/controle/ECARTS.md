@@ -423,3 +423,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:41Z — 41 @64bed1b133 (MT-04 net, conflit J1 résolu en gardant les deux) et 42 @09da85d3c8 (ST-17) CONFORMES.
 
 ## 15:45Z — fileindex VERLAUF d1edf3ef73 CONFORME (cause AUDIT3 T6-03, pas de chemin hors porte ; 8 compté là où vivent les chemins + 2 pinces ; 18/18) → ASM. sitzung-tot 982307821e = identique au 40 (rien à poser). c2a après C1a (sha attendu). befunde-01 → DIAG gel 41.
+
+## 15:47Z — 41 @c2024b1622 conforme (f26c, 66d7, siPose 15 clauses, 0 expect retiré). P67 81dbd7f272 : 3 lignes App.jsx jamais posées (révélé par siPose) → feu ASM branche + lignes ensemble. r33-lohn-sieht-urlaub-und-krank (4 rouges) → famille P68 (LZ M5) via M4.
