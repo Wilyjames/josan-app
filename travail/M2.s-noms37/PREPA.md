@@ -23,3 +23,19 @@ Rappel : App.jsx / styles.js / roles.js / backup.js ne sont PAS touchés dans ma
 ## À FAIRE dès le gel définitif
 - Refaire ces mesures si la tête du gel n'est pas @e0744362ca.
 - P3 P57 et UK-11 d'abord (petits, 4 lignes en tout), puis VW-02.
+
+## MISE À JOUR 12:14Z — le candidat du gel a BOUGÉ
+origin/m4/train39-gel-1114 est passé de @e0744362ca à **@cad00277cf** (11 commits de plus : correctifs d'allumage 38 n°1/n°5/n°7, notiz, 433160 cron des orphelins, manifeste m02, T40 « Änderung beantragen »). UK-11 a été rédigé sur @aaade41fde, qui est l'un de ces 11.
+Vérifié sur @cad00277cf : les 2 hooks conditionnels du travail C sont TOUJOURS là (Checkliste.jsx:392, Zeiterfassung.jsx imFlug) — mon correctif reste nécessaire. Relint du nouveau candidat en cours ; je dirai si les 11 commits ont ajouté des erreurs.
+
+### Lignes exactes relevées sur @cad00277cf (prêtes à poser dès le gel, RIEN n'est écrit)
+P3 P57 — src/modules/verwaltung/akteNoetig.js : fichier NEUF, 17 lignes, copié tel quel de fix/k3-ma-dokumente @c0c59ef82c (akteNoetig() : vrai si DEMO, profil absent ou droits pas chargés ; sinon personal.akte_lesen || personal.select).
+P3 P57 — src/modules/verwaltung/repository.js, 2 remplacements, aucune insertion :
+- l.29 (et non l.20 : au gel, l.20 est un commentaire ; l'ordre disait « l'import sur la ligne existante ») — ajouter `import { akteNoetig } from "./akteNoetig.js";` en fin de la ligne d'import existante.
+- l.531 — ancienne : `const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteLesen()]); …` → remplacer `akteLesen()` par `akteNoetig() ? akteLesen() : null`.
+  (La fonction akteLesen() est déclarée l.492 ; zusammenfuehren reçoit déjà `akte` et doit accepter null — à vérifier avant de poser.)
+UK-11 — src/modules/verwaltung/repository.js, 2 remplacements (lignes confirmées sur @cad00277cf) :
+- l.1215 `    let betten = 0;` → `    let betten = 0, bettenGesperrt = 0;`
+- l.1220 `        betten = (r && r.belegungen) || 0;` → ajouter `bettenGesperrt = (r && r.gesperrt) || 0;` sur la même ligne.
+- facultatif, l.1268 et l.1270 : porter `bettenGesperrt` au rapport. À faire seulement si M5 le veut (l'écran Datencenter ne peut pas dire le nombre de lits gardés sans ça).
+Dépendance : UK-11 ne sert que si C8 (M1.ba-18) a posé son `gesperrt` dans unterkunft/repository.js, mitarbeiterEntfernt. Interrupteur `unterkunft:austritt_monat_zu` (AUS), tenu par C8.
