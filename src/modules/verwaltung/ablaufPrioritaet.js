@@ -26,6 +26,25 @@ export function ablaufStufeAusId(id) {
   return /^\d+$/.test(s) ? Number(s) : null;
 }
 
+/** Pose la priorite DANS le tableau recu, sans en creer un autre.
+ *
+ *  Pourquoi en place : trois epingles tiennent `repository.js` au nombre de
+ *  lignes exact, et une quatrieme (perf-wp1 ⑦) tient le TEXTE de l'envoi,
+ *  `await melde(lot.slice(i, i + ABLAUF_LOT_MAX))`, mot pour mot — la porte
+ *  doit rester lisible par le Gate Sweep. Un appel en place tient sur la meme
+ *  ligne que la boucle, sans rien deplacer. AUS : le tableau n'est pas touche.
+ */
+export function ablaufPrioritaetImLot(lot) {
+  if (!ablaufJ7HochAn() || !Array.isArray(lot)) return lot;
+  for (let i = 0; i < lot.length; i += 1) {
+    const n = lot[i];
+    if (!n || n.typ !== "dokument_ablauf" || n.prioritaet !== "wichtig") continue;
+    const st = ablaufStufeAusId(n.id);
+    if (st != null && st <= ABLAUF_HOCH_AB_TAGEN) lot[i] = { ...n, prioritaet: "hoch" };
+  }
+  return lot;
+}
+
 export function ablaufPrioritaetSetzen(lot) {
   if (!ablaufJ7HochAn() || !Array.isArray(lot)) return lot;
   return lot.map((n) => {

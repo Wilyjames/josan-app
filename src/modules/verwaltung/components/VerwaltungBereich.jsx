@@ -66,7 +66,7 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
-} from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
+} from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js";   /* P1 P38/P43 (couloir LU) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
@@ -1209,7 +1209,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       // repli « Verwaltung » écrivait un RÔLE là où un homme doit être nommé.
       // Vide, le journal garde l'acteur de session (logEreignis le reprend) et
       // l'écran dit que le contrôle n'est pas signé.
-      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
+      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz, maName: (ma && ma.name) || null });   // AV-22 : la cloche nomme l'homme, jamais le type
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       sagErfolg(toast, "✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));   // R29A-7
@@ -1429,7 +1429,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
               <div key={d.id} className="kf-item grau" data-archiv={d.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">🗃 {d.typName}</b>
-                  <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}</span>
+                  <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}{papierkorbZusatz(d, tt("durch"))}</span>
                   <span className="grow" />
                   <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id} anker="verwaltung-dokument-entfernen-retour" datenId={d.id}
                     label="↩ Wiederherstellen"
@@ -2740,7 +2740,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     if (!await frage({ titel: tt("Bestellung als geliefert buchen?"), gefahr: false,
       details: tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."),
       okLabel: tt("Buchen") })) return;
-    const vorher = stempelNehmen(); try { await vw.psaBestellungLiefern(b.id); ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
+    const vorher = stempelNehmen(); try { const r = await vw.psaBestellungLiefern(b.id); if (psaZweiteLieferungAn() && r && r.schonGeliefert) { toast && toast(tt("Schon geliefert — nichts erneut gebucht")); } else ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLoeschen = async (id) => {
