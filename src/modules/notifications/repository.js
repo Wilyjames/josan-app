@@ -2353,7 +2353,16 @@ const faecherBasis = (n) => {
   const an = String((n && n.an) || ""), id = String((n && n.id) || "");   // parcours 097 (P097-4, tranché) : le profil peut aussi être AU MILIEU de l'id, ou l'id tiré au hasard par `sende`
   if (!an.startsWith("dispo:")) return null;
   const r = an.slice(6), suffix = ":" + r, mitte = ":" + r + ":";
-  if (id.endsWith(suffix)) return id.slice(0, -suffix.length); if (id.includes(mitte)) return id.replace(mitte, ":");
+  if (id.endsWith(suffix)) return id.slice(0, -suffix.length);
+  //  P71 (train 41) · reprise de l'écriture de M2 (m2/train33-candidat-1111 @5bef8e723a), absente du
+  //  candidat — portée ici le 14.11.2026 par RAPPELS. Le profil « au milieu » ne compte que JUSTE
+  //  après le préfixe (`<préfixe>:<profil>:<objet>` — uk-leerstand, uk-bedarf), là où il tient la
+  //  place du destinataire. `aufgabe:<id>:<rôle>:status` est un id PROPRE à l'Abteilung porteuse
+  //  (ereignisse.js l.1391/1413/1426, retiré par ce rôle en koordination/repository.js:931), pas une
+  //  copie éventaillée : replié au milieu sans regarder OÙ, deux Abteilungen porteuses d'une même
+  //  Aufgabe recevaient la même base et deux dettes se lisaient comme une seule.
+  const kopf = id.indexOf(":");
+  if (kopf > 0 && id.startsWith(mitte, kopf)) return id.slice(0, kopf) + id.slice(kopf + mitte.length - 1);
   return /^nx-\d+-[a-z0-9]+$/.test(id) ? "nx:" + String(n.created_at || "").slice(0, 16) : null;   // nx : seules les copies du MÊME envoi (même minute) se replient
 };
 
