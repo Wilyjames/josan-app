@@ -1,0 +1,46 @@
+# VW-04 · volet 1 (K09.19) · train 42 · couloir C9 · déposé par M2.s-noms37 pour a2-ma
+# Décision M5 du 14.11 (…y74n) : src/modules/ma-profil/ProfilMaquette.jsx a UN SEUL écrivain,
+#   a2-ma. J'ai donc remis ce fichier tel qu'au gel sur ma branche (commit neuf @83ad2647a4,
+#   pas de réécriture d'histoire, pas de force-push) et je dépose ici mon remplacement.
+# Fichier : src/modules/ma-profil/ProfilMaquette.jsx — 769 lignes au gel fe28c08b14.
+#   DEUX changements : 1 insertion (l'import) + 1 remplacement (la ligne). 769 → 770 lignes.
+#   Si l'insertion ne convient pas, l'import peut être accroché en fin d'une ligne d'import
+#   existante : le fichier n'est cité par aucun numéro de ligne (vérifié : aucun banc ne
+#   l'épingle).
+# Pourquoi : l'indice nommait l'EINSATZLEITUNG, qui n'a jamais eu le droit côté serveur, et
+#   taisait la VERWALTUNG et le TEAMLEITER. Les quatre profils autorisés sont
+#   personal.select ∪ mitarbeiter.write (20261027040750 / 20261010140000).
+# La règle est DÉJÀ POSÉE sur m5/t42-c9-1114@83ad2647a4 :
+#   src/modules/verwaltung/notfallkontakt.js (117 l., porté verbatim de feat/qcm-pa1 @9642d99804)
+#   src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js (6 cas, 6 verts)
+#   Ses 3 imports existent au gel : rechtOderStandard (lib/rechteSpeicher.js), DROLE_LABEL et
+#   MITARBEITER_WRITE_SERVER (lib/roles.js).
+
+--- INSERTION · après la DERNIÈRE ligne d'import du fichier (ligne 53 au gel)
+NOUVELLE LIGNE :
+import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
+
+--- REMPLACEMENT · ligne 574 au gel (1 ligne → 1 ligne)
+ANCIENNE :
+        <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
+NOUVELLE :
+        <p className="mx-hint2">{tt(NOTFALL_SICHT_TEXT)}</p>   {/* VW-04 · K09.19 : le texte vient de la RÈGLE du serveur (notfallkontakt.js), il n'est plus recopié — l'ancien nommait l'Einsatzleitung, qui n'a jamais eu le droit, et taisait Verwaltung et Teamleiter */}
+
+--- LE CAS DE BANC À AJOUTER EN MÊME TEMPS
+# Il était dans mon banc tant que je posais le fichier ; il en est SORTI avec le fichier, et
+# il est recopié ici mot pour mot — il n'est pas supprimé, il attend sa ligne. À remettre dans
+# src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js, avec en tête du fichier :
+#   const MAQUETTE = readFileSync(new URL("../../ma-profil/ProfilMaquette.jsx", import.meta.url), "utf8");
+# et en retirant alors, de l'en-tête, la puce qui renvoie à ce fichier de lignes.
+
+  it("⑦ l'écran du profil LIT la règle au lieu de la recopier", () => {
+    expect(MAQUETTE, "l'ancienne phrase, fausse, est partie")
+      .not.toMatch(/sehen nur Geschäftsführung, Einsatzleitung und Administrator/i);
+    expect(MAQUETTE).toContain("{tt(NOTFALL_SICHT_TEXT)}");
+    expect(MAQUETTE).toContain('from "../verwaltung/notfallkontakt.js"');
+  });
+
+# MESURÉ AVANT LE DÉPÔT, dans mon arbre, ligne posée : le banc passait à 7/7, le build était
+#   vert, et eslint ne signalait sur ProfilMaquette.jsx que ses DEUX erreurs d'origine
+#   (`saveFile` et `nwSendetRef` jamais utilisés), identiques au gel nu. Mon import n'en ajoute
+#   aucune. Après la pose, à rejouer : ce banc (7 cas) et un npm run build.
