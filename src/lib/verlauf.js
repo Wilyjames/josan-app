@@ -715,7 +715,7 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       // puisqu'on ne la lit plus en entier. `null` = « je ne sais pas » : on
       // archive quand même (conserver passe avant alerter) et on se taira.
       const standVorher = await archivStandLesen();
-      const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
+      const nurNeu = new Map([...nachTag].map(([k, v]) => { const da = new Set((gelesen.get(k) || []).map((x) => x && x.id).filter(Boolean)); return [k, v.filter((x) => !(x && x.id && da.has(x.id)))]; })); const echtNeu = [...nurNeu.values()].reduce((n, v) => n + v.length, 0); const standNachher = standVorher == null ? null : standVorher + echtNeu;   /* F3 bis (M4 T41, 14.11.2026 ; écart S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01, banc sim5-n484-paquet-02 ②) — LE COMPTEUR NE SUIT PLUS `ueberlauf.length`, MAIS CE QUI ENTRE VRAIMENT. `logEreignis` tourne dans `sSeriell`, qui enveloppe le rappel ENTIER dans `mitWiederholung` (dix reprises) : à la reprise, les écritures d'archive ont déjà abouti, le contenu est protégé par la déduplication par `id` (perf-0311, plus bas), mais le compteur avançait de `ueberlauf.length` à CHAQUE reprise — mesuré : 500 pour 50 entrées, et c'est le compteur qui porte le seuil d'alerte. Les entrées neuves sont donc comptées UNE fois, ici, avant la marque de franchissement, qui se décide sur le même chiffre. */
       // 02.09.2026 — décision de Proprietaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
@@ -767,8 +767,8 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       for (const k of tage) {
         // perf-0311 : une tranche ne se réécrit que si elle CHANGE — une entrée
         // déjà archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois.
-        const da = new Set(gelesen.get(k).map((x) => x && x.id).filter(Boolean));
-        const dazu = (k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k)).filter((x) => !(x && x.id && da.has(x.id)));
+        // perf-0311 : la déduplication par `id` est faite une fois, au-dessus (`nurNeu`) — une entrée déjà
+        const dazu = k === letzte ? [...nurNeu.get(k), ...marke] : nurNeu.get(k);   // archivée (rejeu de la file, deux fenêtres) n'y entre pas deux fois ; le compteur suit le même chiffre
         if (dazu.length) await sSet(k, [...gelesen.get(k), ...dazu]);
       }
       // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un
