@@ -661,3 +661,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 433615 ACCEPTÉE (a2-droits) → entre. P06 v2 SQL ACCEPTÉE. ①–④ du banc RPC A16 → A.mig, sans blocage.
 - ASM-40 @eff6c9c743 : FZ-06 encore posé, retrait rappelé. Doublon de clé de plan-a non trouvé → M4 / M5.
 - nav37, coque MA 390 : 6 onglets (pas 7), pas d'onglet Profil → M4. Mesure du « saut » avec la clé EIN en local.
+
+## 13:04Z
+- ASM-40 @ceb8b7fa64 : FZ-06 retiré (revert b143e970f8), P18 MaPlan posé (4 lignes : 36, 206, 233, 242), ma-erreichbarkeit 25/25 VERT. PN-14 vert (P3-P22 déjà posé). P04–P07 en porte.

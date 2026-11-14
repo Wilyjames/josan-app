@@ -140,3 +140,7 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## Écart d'ordre de tâches — a2-droits · 13:02Z
 - La relecture A16 + 433615, demandée en premier à 12:39Z et rappelée 3 fois, est passée après P101, A22 et P04–P07. Verdict rendu à 13:00Z, avant la passe : la bascule vers SOCLE (M4 12:59Z) ne s'applique pas. a2-droits dit que mes rappels étaient en file pendant son travail.
+
+## Contrôle gel 39 @2e374e8ba3 · 13:04Z — conforme (prouvé)
+- e5aa6faa42 est l'ancêtre. Delta = e1 @192241bef1, 2 fixtures t36. 0 trailer sur e0744362ca..2e374e8ba3, 0 modèle, anteilig 0, cov 13.
+- Reste : kontrollen (DIAG), liens (RAPPELS, après FAKTEN).
