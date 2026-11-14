@@ -9,9 +9,9 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 
 | ordre proposé | interrupteur | prérequis (source) | état |
 |---|---|---|---|
-| 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | attend : captures nav37 |
-| 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | attend : captures nav37 |
-| 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | **BLOQUÉ — correctif M5 au 40** : côté MA, « Änderung beantragen » atteignable par aucun écran actuel (TeamMaB1) ; « · » orphelin UrlaubAenderungen.jsx:59 (RENDU-p1 nav37) |
+| 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | captures OK (16, 0 défaut, AUS=EIN) ; STAGING an 2026-11-14T10:18Z (nachfuellen 20 sem., err24 0) ; PROD : après n°3 |
+| 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | aucun écran (2 fonctions jamais appelées par le client) ; STAGING an 10:18Z ; **PROD : 3 conditions CONFIRMÉES par CTRL 2026-11-14T10:19Z** |
 | 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | attend : captures nav37 |
 | 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
 | 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
@@ -22,3 +22,9 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | après | `fuhrpark:fahrzeug_notiz_eng` | 403 sous EIN (banc 9/11) | attend : correctif M5 C6a (train 40) + captures |
 
 Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis Fuhrpark Schaden (7 → 8), puis ceux qui attendent un item d'un train.
+
+## Journal
+| date UTC | n° | geste | preuve |
+|---|---|---|---|
+| 10:18Z | 2 et 3 | staging an (en même temps) | msg M4 ; ÉCART E42 : deux staging à la fois |
+| 2026-11-14T10:19Z | 3 | CTRL confirme les 3 conditions pour la PROD | RENDU-p1 (n°3 sans écran), § 4 sans prérequis, aucun allumage prod en cours |
