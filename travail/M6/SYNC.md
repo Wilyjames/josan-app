@@ -88,3 +88,7 @@
 - EN COURS : je prépare la pose du 40. Tête @5e49d6b5d4 ; 14 migrations neuves, absentes du staging et de la prod. Brouillon travail/M4/pose/LISTE-40.txt. 433130 (F2) : DELETE et DROP dans le corps de s2_aufbewahrung_purgen, à vérifier (identique à 180320 ?). Passe 7 du 40 par CTRL avant 20:10Z (demande de M4).
 - n°7 : staging fait ; prod en attente de la preuve MA du propriétaire.
 - err24 production 0,6 h : 0 erreur.
+
+## 2026-11-14 20:10Z
+- GEL 40 décidé (M4 z9dw, plan CTRL 9aa7) : P15+P19 par ASM-40 (≈ 20:25Z) → ferme différentielle (≈ 20:55Z) → kontrollen DIAG → mes documents engendrés (≈ 21:10Z) → gel + LISTE-40 figée (≈ 21:15Z) → staging (≈ 21:30Z) → captures nav37 (≈ 22:00Z) → verrou + feu → prod (≈ 22:10Z).
+- FAIT : diff de s2_aufbewahrung_purgen 180320/433130 : aucun DELETE ajouté (pose-staging-40/).
