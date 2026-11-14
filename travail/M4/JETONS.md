@@ -3,13 +3,14 @@
 
 ## Train 40 (ASM-40)
 - App.jsx + roles.js : 1 GF-04 (M5 C1a, menu GF, priorité du propriétaire, source m3/gf-profil-38-l6-1113-wip @97460a1211)
-- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P3 P18 (M3 plan-b) → 6 P3 P22 (M3 plan-b) → 7 P3 P33 (M3 ma-b, 8 lignes) → 8 P1 P15 part App.jsx (M3 rech) ; + P3 P28 (M4 RAPPELS, 1 l. App.jsx:15296, ajouté par CTRL 2026-11-14T10:40Z, règle premier PRÊT) → 9 kraftstoff-adressen (M4 a2-droits, App.jsx l.227 + l.289, imports rechte.js en double ; décision M4 10:59Z) — P1 P12 et P1 P16 : déjà en prod/gel selon M3, pas de tour
+- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P3 P18 (M3 plan-b) → 6 P3 P22 (M3 plan-b) → 7 P3 P33 (M3 ma-b, 8 lignes) → 8 P1 P15 part App.jsx (M3 rech) ; + P3 P28 (M4 RAPPELS, 1 l. App.jsx:15296, ajouté par CTRL 2026-11-14T10:40Z, règle premier PRÊT) → 9 P3 P21 (M3, 2 l. : 607 + 1, déposé T40/P3-P21.txt, vérifié CTRL) → 10 kraftstoff-adressen (M4 a2-droits, App.jsx l.227 + l.289, imports rechte.js en double ; décision M4 10:59Z) — P1 P12 et P1 P16 : déjà en prod/gel selon M3, pas de tour
 - backup.js : 1 UK-01 (M5 C8) → 2 P3 P18 part backup.js (M3 plan-b, state:wa_ohne dans BACKUP_KEYS)
-- styles.js : 1 P3 P36 (M4 A11Y-TUTO, l.14305) → 2 AJOUT 40 allumage 38 n°7, défaut 390 Schaden/Unfall (M4 A11Y-TUTO, décision M4 10:44Z)
+- styles.js : 1 P3 P36 (M4 A11Y-TUTO, l.14305, vérifié CTRL)
+- (hors jeton) allumage 38 n°7 : la cause est src/modules/ma-profil/profilStil.js l.139 (couloir AUTH = nav37), pas styles.js ; ligne prête dans T40/ALLUMAGE-7-schaden-390.txt — train à trancher par M4 (règle : correctif tout de suite)
 
 ## Train 41 (ASM-41-42)
-- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6+F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » : P68 (rech, après P20) → P45 (plan-a) → P54 (plan-a) → P67 (ma-a) → P53 (M5 C6b, ex-gf38 ; rééquilibrage 09:59Z) ; P73 et P88 déjà en prod (pas de tour) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
-- backup.js : 1 F9 (M4) → 2 E5 part backup.js (M4 SOCLE)
+- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6 (M4 a2-droits) + F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » : P68 (rech, après P20) → P45 (plan-a) → P54 (plan-a) → P67 (ma-a) → P53 (M5 C6b, ex-gf38 ; rééquilibrage 09:59Z) ; P73 et P88 déjà en prod (pas de tour) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
+- backup.js : 1 F9 (M4 VERLAUF) → 2 P1 P36 / B5 (M3 paiea39, l.320, vérifié CTRL) → 3 E5 part backup.js (M4 SOCLE, dernier)
 - roles.js : rien au 41 hors GF-04
 - styles.js : P88 déjà en prod (pas de tour) ; P3 P87 (M4 A11Y-TUTO, l.6 + l.21440) ; P3 P37, P3 P39, P3 P55 (avec leur App.jsx) ; autres items CSS de A11Y-TUTO à la suite
 
