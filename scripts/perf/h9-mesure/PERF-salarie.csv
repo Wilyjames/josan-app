@@ -1,0 +1,7 @@
+# PERF.csv — H9, train 42. Monde de banc LOCAL (PGlite + PgRest), build de prod servi depuis 127.0.0.1.
+# NI staging NI prod. Les SECONDES ne sont donc PAS comparables à l'audit du 04.11 ; le nombre de
+# requetes, les octets, les taches longues et les noeuds du DOM le sont. La colonne req_plus_1s vaut
+# '-' : PgRest repond en millisecondes, ce banc ne peut pas reproduire la latence du staging.
+# mesure=2026-11-14T13:23:10Z role=mitarbeiter ecran=telephone 390x844 cpu=x4 tirages=5 aboutis=5 dist=josan-h9-dist
+ecran,tirages,ms_median,ms_min,ms_max,req_median,ko_median,req_plus_1s,taches_longues_ms_median,noeuds_dom_median
+dispo-froid,5,2417,2114,2689,26,187.1,-,1319,237
