@@ -1,0 +1,48 @@
+# GF-21 (K23.7, train 41) — LE DÉCLENCHEUR, POUR C1a (M2.a2-durch), SEUL PORTEUR DE GfCockpit.jsx
+# M2.s-maplan37, 14.11.2026. Ce n'est PAS une ligne d'App.jsx : c'est un bloc à poser dans
+# src/modules/koordination/components/GfCockpit.jsx, que je ne touche pas (frontière …usx9).
+# Le reste de GF-21 est fini et poussé : m5/t41-c1b-1114 @4306d45ca8.
+#
+# CE QU'IL FAUT : quand le Morgen-Digest a lu le monde, dire à la porte ce qu'il a MONTRÉ.
+# Tout le reste est déjà en place et testé (10/10) ; tant que ce bloc n'est pas posé, rien ne se
+# déclenche, même sous « an ». Sans danger : AUS est l'état voulu.
+#
+# IMPORTS à ajouter (sur des lignes existantes, pour ne déplacer aucun numéro) :
+#   isoDay      depuis ../../../lib/dates.js
+#   (rien d'autre : la porte se lit par l'intégrateur `ko`, comme les autres aktions)
+#
+# BLOC, à placer juste avant le « KOMPASS DE LA GESCHÄFTSFÜHRUNG » :
+# ------------------------------------------------------------
+#  GF-21 · K23.7 — CE QUE LE DIGEST A VU. L'écran dit les faits MESURÉS de la file et le JOUR ;
+#  la porte tient le journal et, au troisième jour distinct, pose la tâche au Teamleiter.
+#  RIEN N'EST ÉCRIT SANS MESURE : `digest.gelesen` faux, ou aucun fait, et la porte n'est pas
+#  appelée. `ko` peut MANQUER (un banc qui rend ce cockpit pour mesurer autre chose n'a pas
+#  d'intégrateur) : rien n'est noté alors, et rien ne casse.
+#  L'interrupteur est lu DANS la porte (koordination:befund_wiederkehr, AUS par défaut) : cet
+#  appel-ci n'a pas à le connaître, et sous AUS il ne fait rien.
+# ------------------------------------------------------------
+  const faktenSchluessel = digest.gelesen ? digest.fakten.map((f) => f.id).sort().join(" ") : "";
+  const faktenTag = isoDay(new Date());
+  const koFakten = (ko && ko.faktenGesehen) || null;
+  useEffect(() => {
+    if (!faktenSchluessel || !koFakten) return;
+    const ids = faktenSchluessel.split(" ").filter(Boolean);
+    const fakten = ids.map((id) => {
+      const f = digest.fakten.find((x) => x && x.id === id);
+      return { id, text: (f && f.text) || "", ziel: (f && f.ziel) || null };
+    });
+    // Best-effort : noter ce qu'on a vu ne doit JAMAIS casser l'écran de la direction
+    // (même doctrine que les cloches après écriture).
+    Promise.resolve(koFakten({ fakten, tag: faktenTag }))
+      .catch((e) => console.warn("[koordination] K23.7 faktenGesehen", e));
+    // `digest.fakten` n'est pas une dépendance : la CLEF le résume, et l'objet est neuf à chaque
+    // rendu — il relancerait l'effet sans fin.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [faktenSchluessel, faktenTag, koFakten]);
+#
+# ORIGINE : feat/qcm-g1 @25a02790c4, relu et recalé sur la tête du jour. Je n'ai rien inventé ici.
+# CE QUE J'AI VÉRIFIÉ DE MON CÔTÉ : la porte `faktenGesehen` existe (koordination/repository.js, en
+# fin de fichier), elle est exposée par hooks.js (`faktenGesehen: aktion(...)`) donc disponible sur
+# l'intégrateur `ko`, et son banc passe 10/10 sans cet écran.
+# À VÉRIFIER PAR C1a AU MOMENT DE POSER : le nom exact de l'intégrateur dans ce fichier (`ko`), et
+# que `digest.gelesen` / `digest.fakten` portent toujours ces noms sur sa tête.
