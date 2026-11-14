@@ -1,5 +1,5 @@
 // 12.11 · Archivage de semaine (M2.chef-serveur-2, migration 20261111429970, fiche docs/schalter/plan-woche-archivieren.md)
-// — part App. Tout est derrière le MÊME interrupteur `plan.woche_archivieren` (wocheArchivAn, planung.js).
+// — part App. Tout est derrière le MÊME interrupteur `planung:woche_archivieren` (la clé canonique du gel, ETAT-CIBLE.json) (wocheArchivAn, planung.js).
 //  · La borne d'addWeek (au plus l'année courante + 2, cause de la semaine 2056) RÉDUIT ce qu'un profil peut
 //    faire : sous AUS, la borne reste celle d'avant (2000..2099), et les deux toasts « jahr » aussi.
 //  · Le bouton « Woche archivieren » : sous EIN seulement, et par le DROIT nommé `plan.archivieren`

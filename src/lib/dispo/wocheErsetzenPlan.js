@@ -328,7 +328,7 @@ export function namenZuordnen(week, mitarbeiter) {
 //      quel et la liste le nomme (`offen`).
 //  `week` est DÉPLIÉE et modifiée. Rend { neueFiches, verknuepft, offen }.
 //
-//  24.10.2026 · KW 44, ordre de Wilfrid : « N'ajoute pas de nouveaux
+//  24.10.2026 · KW 44, ordre du propriétaire : « N'ajoute pas de nouveaux
 //  mitarbeiter dans la liste... ça doit rester à 86... la liste des
 //  mitarbeiter c'est manuellement qu'on ajoute... si les infos manquent tu
 //  laisses mais n'invente rien. » `anlegen: false` coupe donc la SEULE
