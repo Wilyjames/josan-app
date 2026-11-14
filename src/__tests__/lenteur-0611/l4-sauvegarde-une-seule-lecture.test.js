@@ -84,7 +84,7 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
   });
 
   it("EIN : la sauvegarde lit les tables SEULES — la copie KV n'est plus relue", async () => {
-    await laden({ schalter: { "plan:schreiben_eine_lesung": "ein" } });
+    await laden({ schalter: { "plan:schreiben_eine_lesung": "an" } });
     expect(P.planSchreibenEineLesungAn()).toBe(true);
     await P.planungRepository.readWeek(TAG).catch(() => {});   // même départ que le cas AUS : l'écran a lu, la base est posée
     kvGets.length = 0;
@@ -93,7 +93,7 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
   });
 
   it("EIN : la lecture ORDINAIRE n'est pas touchée (chargement, écrans)", async () => {
-    await laden({ schalter: { "plan:schreiben_eine_lesung": "ein" } });
+    await laden({ schalter: { "plan:schreiben_eine_lesung": "an" } });
     await P.planungRepository.readWeek(TAG).catch(() => {});
     expect(kvWochenLesungen(), "le chargement rapproche toujours les deux formes").toBeGreaterThan(0);
   });
