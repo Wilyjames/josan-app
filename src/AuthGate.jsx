@@ -1136,7 +1136,7 @@ export default function AuthGate() {
       <ZugVideo aus={busy} className="jg-video" />   {/* R3.5 : affiche d'abord, vidéo après 1,5 s, retirée dès la connexion (components/ZugVideo.jsx) */}
 
       {/* Fond animé navy/or (par-dessus la vidéo) */}
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
+      <div className="jg-glow-rahmen" aria-hidden="true" style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}><div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} /></div>{/* 13.11 hotfix : la lueur bouge de ±8 % et grossit de 15 % ; hors de ce cadre elle débordait de .jg-root (24 px à 360, mesuré), débordement caché mais défilable au focus */}
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} /><style>{CSS_DESIGN}</style><div className="jg-voile-links" aria-hidden="true" /><div className="jg-rahmen" aria-hidden="true" />   {/* 06.11 design : ≥1024 px, voile gauche (n’éclaircit jamais) ; liseré or sur tous les écrans */}
 
@@ -1185,7 +1185,7 @@ export default function AuthGate() {
           </div>
         </form>
         <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.82)", fontSize: "var(--fs-sm)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
-          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Proprietaire</span>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Wilfrid Nya</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </div>
       </div>

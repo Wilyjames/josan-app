@@ -2,13 +2,15 @@
 //  T01 · « ARBEITSUNFALL / VERLETZUNG » — la feuille du Mitarbeiter (palette mx-sheet),
 //  ouverte depuis Problem melden (MaC2EinreichenBlatt) quand le schalter
 //  read_from["ma:arbeitsunfall"] est « an ». Le serveur rejuge tout.
-//  Hors ligne : rien ne fait semblant — l'envoi refuse avec OHNE_NETZ_TEXT et la
-//  saisie reste à l'écran (la RPC ne peut pas attendre en file).
+//  Hors ligne (wagon file, 12.11) : la déclaration attend SUR L'APPAREIL (warteschlange.js : le minimum,
+//  effacée après l'envoi, sous l'uid du déclarant) et l'écran le dit (WARTET_UNFALL_TEXT) ; si l'appareil ne
+//  peut rien garder, l'envoi refuse avec OHNE_NETZ_TEXT et la saisie reste à l'écran.
 // ============================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
-import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS } from "../logic.js";
+import { frage } from "../../../lib/frage.js";
+import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, wannText } from "../logic.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
@@ -32,6 +34,9 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
   const [busy, setBusy] = useState(false);
   const [fertig, setFertig] = useState(null);
   const laeuft = useRef(false);
+  const [warten, setWarten] = useState([]);   // SES déclarations en attente sur cet appareil (date + Baustelle, rien de médical)
+  const wartenLesen = () => arbeitsunfallRepository.wartende().then(setWarten).catch(() => setWarten([]));
+  useEffect(() => { arbeitsunfallRepository.nachholen().catch(() => {}).then(wartenLesen); }, []);   // l'ouverture rejoue aussi la file
   const patch = (p) => { setF((x) => ({ ...x, ...p })); setFehler(null); };
 
   const senden = async () => {
@@ -43,9 +48,10 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
       // FAUTE-ARBEITSUNFALL-01 (audit 12.11, repli décidé par M1) : PAS DE PHOTO tant que le serveur ne la
       // garde pas derrière lesen.verbandbuch (migration 20261113432250). Un file:* du magasin commun que
       // rien ne référence se lit par les 15 profils Dispo et se liste dans state:fileindex.
-      const r = await arbeitsunfallRepository.melden({ ...f, id: idRef.current, fotoDatei: null });
+      // T01 file (38) : seule la file hors ligne s'ajoute — la déclaration attend sur l'appareil, sans photo.
+      const r = await arbeitsunfallRepository.meldenOderWarten({ ...f, id: idRef.current, fotoDatei: null });
       setFertig(r);
-      toast && toast(tt(GESENDET_TEXT));
+      toast && toast(tt(r && r.wartet ? WARTET_UNFALL_TEXT : GESENDET_TEXT), r && r.wartet ? "warn" : undefined);
     } catch (e) {
       setFehler({ feld: "", text: (e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.") });
     } finally { laeuft.current = false; setBusy(false); }
@@ -66,13 +72,15 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
         </div>
         {fertig ? (
           <div className="mx-sh-b" data-anker="arbeitsunfall.fertig">
-            <p className="mx-info"><span>{tt(GESENDET_TEXT)}</span></p>
+            {fertig.wartet ? <p className="mx-sd-warn sm" data-anker="arbeitsunfall.wartet">{tt(WARTET_UNFALL_TEXT)}</p> : <p className="mx-info"><span>{tt(GESENDET_TEXT)}</span></p>}
             {fertig.arbeitsunfaehig && <p className="mx-sd-warn sm">{tt(AU_HINWEIS)}</p>}
             <button className="mx-btn gold" type="button" onClick={() => onClose && onClose()}>{tt("Fertig")}</button>
           </div>
         ) : (<>
           <div className="mx-sh-b">
             <p className="mx-sd-warn sm">{tt("Bei einer schweren Verletzung zuerst den Notruf 112 wählen.")}</p>
+            {warten.length > 0 && <div className="mx-fld" data-anker="arbeitsunfall.warteliste"><span>{tt(WARTET_LISTE_TEXT)}</span>
+              {warten.map((w) => <small key={w.id} data-wartet={w.id}>⏳ {wannText(w.am)} · {w.baustelle}{w.fehler ? " — " + tt(w.fehler) : ""} <button type="button" className="chip-pick" data-verwerfen={w.id} onClick={async () => { const r = await frage({ titel: tt("Meldung verwerfen?"), text: tt("Die Unfallmeldung wurde noch NICHT gesendet. Verworfen ist sie weg."), gefahr: true, okLabel: tt("Verwerfen") }); if (!r || r.ok === false) return; await arbeitsunfallRepository.verwerfen(w.id); wartenLesen(); }}>{tt("Verwerfen")}</button></small>)}</div>}
             <label className="mx-fld"><span>{tt("Wann ist es passiert?")}<i>*</i></span>
               <input id="au-am" type="datetime-local" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Baustelle (auch eine frühere)")}<i>*</i></span>

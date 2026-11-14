@@ -212,10 +212,10 @@ ${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.la
 .shell .josan-vorwarnung .jv-gruppe-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .shell .josan-vorwarnung .jv-text{font-size:15px;font-weight:650;line-height:1.35;color:var(--rfa-tinte)}
 .shell .josan-vorwarnung .jv-liste{list-style:none;margin:8px 0 0;padding:0}
-.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:anywhere}
+.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-zeile+.jv-zeile{border-top:1px solid var(--rfa-weich)}
 .shell .josan-vorwarnung .jv-n{color:var(--rfa-tinte)}
-.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:anywhere}
+.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-mehr>summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--rfa-tinte);cursor:pointer}
 .shell .josan-vorwarnung .jv-mehr>summary:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
 .shell .josan-vorwarnung .jv-aktionen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
@@ -346,6 +346,21 @@ ${EF} .ef-btn{min-height:44px}
    à partir de 1280 px, la grille 7/5 de la maison revient. */
 @media (min-width:1024px) and (max-width:1279px){
 ${LAGE} .sx-raster:not(.sx-raster-eins){grid-template-columns:minmax(0,1fr)}
+}
+/* HOTFIX 13.11.2026 (propriétaire, contrôle visuel nav37 @ac4659d5b8) — trois défauts de la Lage :
+   ① le bouton J (.jd-knopf, fixe, 56 px à 16 px du bas et de la droite) couvrait la colonne de droite (chevron de
+     « Leistungsnachweise einholen ») et la fin de la page : la Lage garde à droite et en bas la place du bouton,
+     dès qu'il flotte sur la page (au téléphone, ≤ 430 px, il loge dans la barre du bas : rien à réserver) ;
+   ② ≥ 1280 px : « Heute im Einsatz » s'étirait à la hauteur de « Jetzt erledigen » (~110 px vides) : chaque carte
+     de la grille garde sa propre hauteur ;
+   ③ ≤ 759 px : la règle du téléphone des lignes (16 px) était posée AVANT la règle de base (20 px) et perdait ;
+     les lignes de « Heute zuerst » sortaient à 20 px, son en-tête et son bilan du soir à 16 px. Reposée après. */
+@media (min-width:431px){
+${LAGE}{padding-right:calc(56px + var(--sp-2));padding-bottom:calc(56px + var(--sp-4) + var(--sp-2))}
+}
+${LAGE} .sx-raster>*{align-self:start}
+@media (max-width:759px){
+${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 }
 /* ---- fin ANKER-css-seite-lage ---- */
 `;
