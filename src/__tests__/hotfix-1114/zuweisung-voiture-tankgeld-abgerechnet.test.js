@@ -115,8 +115,8 @@ describe("HOTFIX 14.11 · Tankgeld : abgerechnet seul, jamais gemeldet", () => {
   });
   it("kraftstoff.rueckzahlungsFaelle : même lecture du nom", () => {
     const f = rueckzahlungsFaelle({ weeks: WEEKS, anfragen: [
-      anfrage("r-gm", NUR_GEMELDET, 0, "genehmigt"),
-      anfrage("r-ab", ABGERECHNET_ALS, 1, "genehmigt"),
+      anfrage("r-gm", NUR_GEMELDET, 0, "angenommen"),
+      anfrage("r-ab", ABGERECHNET_ALS, 1, "angenommen"),
     ] });
     expect(f.map((x) => [x.anfrage.id, x.grund])).toEqual([["r-gm", "nicht_erschienen"]]);
   });
