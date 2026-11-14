@@ -75,3 +75,11 @@ Remonte déjà dans statistik (import direct) :
 À vérifier (montants dans le module, aucun import par statistik) :
 - antraege (betragFreigegeben : Auslagen/Erstattungen ?), maB3 (betragFreigegeben/geprueft, côté MA), dateien (Belege betragCt), einsatzsteuerung (KostenTag, preisJeLiter, KostenTeilen), fahrgemeinschaft (Kosten).
 Suite : pour chaque « à vérifier », dire si c'est un coût réel de l'entreprise et par quel chemin (state, repository) il doit remonter ; sans code avant le gel.
+
+### ST-25 — les 5 « à vérifier », tranchés (candidat @e2a4323d6e, 11:50Z, lecture seule)
+- antraege : montant = Vorschuss (state:sonstige_antraege, typ « vorschuss », retenue sur paie via abzugMonat/abzugBetrag). Avance, pas un coût de l'entreprise ; la retenue passe par le Lohn. Statistik ne lit pas sonstige_antraege → normal. Remonte : NON requis (à confirmer par M5 si la règle « tous les coûts » vise aussi les avances).
+- maB3 (Tank côté MA : TankBeleg, TankBlattKonto…) : écrit dans state:material / fuelreq, que Statistik lit déjà (sammler.js, StatistikBereich.jsx). Remonte : OUI (par Kraftstoff/Material).
+- dateien (Belege, postfachGeld.js, betragCt) : lit et écrit state:finanzen, fuelreq, ln, que Statistik lit (repository.js, StatistikBereich.jsx). Remonte : OUI, par finanzen. À vérifier au code : un Beleg du Baustellen-Postfach sans Finanzen-Eintrag reste-t-il hors Statistik ?
+- einsatzsteuerung (posten/summe, state:steuerfaelle, bareme) : chiffrage d'AIDE À LA DÉCISION (coût estimé d'un choix d'Einsatz), pas une dépense. bareme lu par StatistikBereich ; steuerfaelle non lu → normal.
+- fahrgemeinschaft : `betrag` = ÉCONOMIE de carburant estimée (kmErsparnis × prix), pas une dépense ; le carburant réel passe par fuelreq/fuhrpark, déjà lus. Remonte : rien à ajouter (au plus : afficher l'économie, hors règle des coûts).
+=> Trou réel trouvé : PERSONALBUCH (aucune lecture Statistik). Point ouvert : le Beleg du Postfach sans Finanzen-Eintrag ; les Vorschüsse (si M5 dit qu'ils comptent).
