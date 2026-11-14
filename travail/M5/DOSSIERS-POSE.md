@@ -14,23 +14,18 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°7 : POSÉ EN PROD 01:49Z (14.11) @1c3b16b892 (ausgabe-art @68692a6372, 0 migration). Vérifié par M5 : 9af8..1c3b = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 01:50Z : material:ausgabe_ablage_foto (staging puis prod).
 ## DÉPLOIEMENT n°8 : POSÉ EN PROD 02:03Z (14.11) @41551759f5 (rech Storno @e1f61f145c, aucun écran). Vérifié par M5 : 1c3b..4155 = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 02:05Z : rechnung.register_v5 (staging puis prod ; contrôle du vrai classeur fait EN LOCAL par M4 : 742 lignes = ancien lecteur, 126 Stornos, 0 doublon).
 RÉSERVE rech : l'onglet « 2025 » n'est lu par AUCUN des deux lecteurs (en-têtes non reconnus, sauté en silence) : pas une régression, mais un MANQUE → lot au 39 (M3.rech ; il lui faut les en-têtes seuls de cet onglet, donnés par M4).
-## DÉPLOIEMENT n°9 (après la pose du 38) — 02:58Z
+## DÉPLOIEMENT n°9 (visé 04:00Z ; base NEUVE d1566eb86a : merger la prod, bancs du lot + nav) — 02:58Z
 Base : 41551759f5.
 | hotfix | branche @tête | rendu nav | manque |
 |---|---|---|---|
 | bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @8816cb7849 | sur 090e : 3/3, défauts vus : 1 (halo clair du fondu en thème clair) | corriger le halo ; re-rendu « défauts vus : 0 » ; BON |
 | lnp3 | m3/ln-papier-mehrfach-37-1113 @477876d8c9 (tête neuve) | sur da84 : 64/72 ; période de la box bonne ; 8 rouges = doublon refusé (défaut du banc) | banc corrigé ; re-rendu ; 4 bis ; BON |
 | ArbZG | m4/hotfix-arbzg-schalter-1113 @9790e0352a | — | si prêt |
-## TRAIN 38 (pose par UN commit de M4) — 02:58Z
-TÊTE : a/train38-1113 @945914d17c = f5698 + 1 commit (acte déclaré présumés 558 → 562, voie (a), OUI M4 ; 1 fichier de test, 3 lignes remplacées). Vérifié par M5 : 0 auteur « Claude », 0 signature sur la part du 38, 22520/21440/1901.
-PIÈCES :
-- suite node 8/8 verte (sur 772a ; depuis : 2 commits de registre / test, aucun écran) ;
-- nav37 (1-264) : 2486/2494 ; notiz-rendu = connu, sous EIN ; présumés = acté, REJEU SEUL par nav37 sur 945914d17c à 02:35Z : 18/18 VERT (sa moitié : sans rouge neuf) ;
-- nav37b (265-527) : RENDU 02:57Z : 0 rouge neuf (team-chat-geste vert en rejeu seul = charge ; register-v5 AUS 390 = ancien) ;
-- visuel : clos ;
-- migrations : STAGING posé 24/24 à 02:54Z (APRÈS : 77 ok, 0 écart ; 102 déclencheurs). INCIDENT déclaré par M4 : à 02:47Z il a lancé le staging alors que les sondes AVANT montraient 6 écarts (2 fonctions à fins de ligne différentes) ; arrêt à la 21e ; réparé selon le verdict d'A.mig ; PROD INTACTE. PROD : gardes 6/6, AVANT v3 : 77 ok, 0 écart, 0/24 inscrite.
-MANQUE à 02:58Z : SEULEMENT le message « BON 38 » de chef-serveur-2 (demandé en urgente par M5 à 02:58Z). Puis M4 pose la prod, commit unique, déploiement ; ensuite 433070 (D8 ①).
-INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (tombe après un rendu nav vert du banc corrigé A8), josan.vorwarnen, planung:arbzg_streng.
+## TRAIN 38 : EN PROD 03:05Z (14.11) @d1566eb86a
+BON de chef-serveur-2 à 03:02Z sur a/train38-1113 @945914d17c. Migrations : 24/24 en prod 03:02Z → 03:04Z (gardes 6/6, AVANT 0 écart, APRÈS 77 ok / 0 écart, 102 déclencheurs, anon 0). Code : UN commit d'auteur M4 sur la prod 41551759f5. konto_gueltig_sperre_setzen(true) rejouée : 266.
+VÉRIFIÉ par M5 à 03:07Z dans le dépôt : 41551759f5..d1566eb86a = 1 commit, auteur M4, 0 signature, 0 auteur « Claude », 0 identifiant de modèle ; 22520/21440/1901 ; 24 migrations ; la prod ne diffère de la tête du 38 que par 26 fichiers, tous des hotfix n°6 à n°8 (lohn-pause, material/ausgabe-art, rech).
+RIEN N'EST ALLUMÉ par le 38. INTERDITS D'ALLUMAGE : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen, planung:arbzg_streng.
+SUITE : M1.allumage refait la liste L2 sur d1566eb86a (« L2 PRÊT ») ; 433070 (D8 ①) posée au prochain tour de M4.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |

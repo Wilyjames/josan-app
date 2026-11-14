@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 02:58Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 03:07Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -38,3 +38,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 02:32Z (M4 …hyeq) : n°61 voie (a) faite : 38 @945914d17c ; pose prête chez M4 (24/24 md5) dès le BON ; n°62 : jeton App.jsx l.17228 → rech (toast « onglet 2025 non lu », lot 39) ; A1 puis design-stamm5 : épingle stammdaten-e1 recalculée une fois par chef-37.
 - 02:37Z : 433070 (D8 étape 3 ①) @df80cc1961 : OUI de s-droits37 (relecture tiers, 1605 lecteurs, 0 rouge neuf, ETAT-CIBLE corrigé) ; n°57 clos. Reste à A.mig : sondes avant/après.
 - 02:49Z–02:55Z (M4 …wf6t, …5ouq) : pose du 38 arrêtée sur écarts de sondes ; staging lancé trop tôt (faute déclarée), réparé, 24/24 ; prod intacte et prête (AVANT v3 : 0 écart) ; attend « BON 38 ».
+- 03:06Z (M4 …mj8i) : TRAIN 38 EN PROD 03:05Z @d1566eb86a (24 migrations, 0 écart ; commit unique) ; nouvelle base de tout ; chef-37 merge la prod dans le 39 ; D8 lots ② ③ abandonnés (fonctions mortes) ; 433080 à relire par s-droits37 ; M1.allumage : L2 sur d1566eb86a ; n°9 visé 04:00Z.
