@@ -1370,6 +1370,26 @@
    "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_kuerzung_entscheidung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
+   "migration": "SQL B5 chez A.mig (numéro à venir) : droit lohn.urlaubkuerzung_entscheiden + garde state:urlaubkuerzung",
+   "item": "P1 P36 (T41)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_kuerzung_ausblenden",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
+   "migration": null,
+   "item": "P1 P36 (T41)"
   }
  ]
 }
