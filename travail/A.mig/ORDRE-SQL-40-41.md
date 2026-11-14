@@ -88,3 +88,12 @@ Rejeu : 433000 refuse volontairement une 2e passe (« lesematrix porte déjà st
 - 433000 : jeton kvEigen.js et 4 bis restent chez M4.r-paie-39.
 Ordre train 40 : 40-1 E1 · 40-2 F2 · 40-3 432990 · 40-4 433050 · 40-5 P04 433000 · 40-6 P05 432360 · 40-7 P06 429943 · 40-8 P07 433300.
 Train 41 : B1, D6, D7 retirés (433200, 433240, 433250 libérés).
+
+## Exception REVOKE anon : abschluss_journal_nur_anfuegen_an() (429943). ACTÉE par M4 à 09:32Z
+Raison : les policies restrictives monatsabschluss_verlauf_nur_anfuegen et buero_abschluss_verlauf_nur_anfuegen (« to authenticated, anon ») appellent la fonction, donc anon doit pouvoir l'exécuter.
+Lu dans le corps : aucun argument ; renvoie un boolean ; lit seulement app_config.read_from ->> 'lohn.abschluss_journal_nur_anfuegen' ; security definer, search_path fixé.
+Conditions, à prouver par banc PGlite au train 40 (item 40-7) :
+① aucun argument (pg_proc.pronargs = 0) ;
+② renvoie seulement un boolean tiré du drapeau, aucune donnée de table : sortie vraie ou fausse selon read_from, et rien d'autre ;
+③ anon ne peut toujours ni lire ni écrire dans monatsabschluss_verlauf et buero_abschluss_verlauf (select, insert, update, delete en anon : 42501, ou 0 ligne).
+Manifeste : l'exception et sa raison entrent dans supabase/baseline/manifest-abweichungen.json au commit 40-7 (après le gel, comme tout le code).
