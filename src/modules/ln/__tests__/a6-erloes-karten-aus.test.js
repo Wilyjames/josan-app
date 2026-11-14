@@ -27,7 +27,8 @@ describe("A6 · ErloesSchirm : sous AUS aussi, les tableaux deviennent des carte
 
   it("① le tableau des Schichten (branche AUS) porte tbl-karten dans une enveloppe ts-karten", () => {
     expect(schicht.a).toBeGreaterThan(0);
-    expect(zeilen[schicht.a]).toContain('<div className="table-scroll ts-karten"><table className="tbl tbl-karten">');
+    expect(zeilen[schicht.a]).toContain('<table className="tbl tbl-karten">');
+    expect(zeilen[schicht.a]).toContain('<div className="table-scroll ts-karten"');
   });
 
   it("② chaque cellule du tableau des Schichten porte son libellé (data-lbl), sans condition", () => {
@@ -50,9 +51,13 @@ describe("A6 · ErloesSchirm : sous AUS aussi, les tableaux deviennent des carte
     expect(geld.text).toContain("<tr><td><b>{tt(\"Summe\")}</b></td><td /><td /><td><b>{eur(geld.gesamt)}</b></td></tr>");
   });
 
-  it("⑤ sous EIN rien ne change : ErloesMehrfach et l'enveloppe sans boîte restent", () => {
+  it("⑤ sous EIN rien ne change : ErloesMehrfach reste le bloc des Schichten", () => {
     expect(src).toContain("mehrfach ? <ErloesMehrfach");
-    expect(zeilen[geld.a]).toContain('style={mehrfach ? { maxHeight: "none", overflow: "visible" } : undefined}');
+  });
+
+  it("⑦ (nav37b …qekx) à 390 la liste ENTIÈRE : les deux enveloppes AUS portent le style de n°6 (sans boîte à 62vh), comme sous EIN", () => {
+    expect(zeilen[schicht.a]).toContain('<div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">');
+    expect(zeilen[geld.a]).toContain('<div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten"');
   });
 
   it("⑥ forme : lignes remplacées, jamais insérées (136 lignes)", () => {
