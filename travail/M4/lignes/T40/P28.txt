@@ -1,0 +1,13 @@
+P3 P28 — lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF)
+Couloir RAPPELS (fenetre RAPPELS) · depose le 2026-11-14 11:01Z
+Base : origin/m4/train39-gel-1114 @e0744362ca · source a/u-app1-j-1111 @77f27114e7
+Banc : src/__tests__/rappels-1114/p28-texte-param-und-tag.test.js (sur m4/t40-rappels-1114 @12f5039bcc)
+ROUGE tant que la ligne n est pas appliquee : ① attend [PARAMETER, PARAMETER], recoit [ZUGRIFF, ZUGRIFF]. Les 5 autres essais sont verts.
+UN SEUL REMPLACEMENT, aucune insertion. ZUGRIFF apparait DEUX FOIS dans la meme ligne : les deux changent.
+
+fichier : src/legacy/App.jsx
+ligne   : 15296
+ancienne:
+      sub={chefTel?`Empfängerin: +${chefTel} (Stammdaten → ZUGRIFF änderbar).`:"Keine Chefin-Nummer hinterlegt (Stammdaten → ZUGRIFF) — WhatsApp öffnet mit freier Empfängerwahl."}>
+nouvelle:
+      sub={chefTel?`Empfängerin: +${chefTel} (Stammdaten → PARAMETER änderbar).`:"Keine Chefin-Nummer hinterlegt (Stammdaten → PARAMETER) — WhatsApp öffnet mit freier Empfängerwahl."}>
