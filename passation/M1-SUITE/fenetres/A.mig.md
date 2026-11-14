@@ -66,6 +66,7 @@
 - 14.11 03:08Z : buero_tag_nicht_doppelt sortie de l'étape 3 (garde morte, 3e constat, décision propriétaire) ; GO étape 6 demandé.
 - 14.11 03:22Z : sondes 433070 v2 / 433080 v2 @038bb77873 (CR) ; GO étape 6 reçu.
 - 14.11 03:27Z : 433090 (étape 6, garde trg_000_d8_zu sous AUS) @cf6516177c md5 21d1a7c4, banc 3/3 + mutant, sondes @19ff9b05a1 ; NUMEROS ; RENDU M4, relecture tiers demandée.
+- 14.11 03:35Z : TOUR …hl4k : 432590 (t03 v2) au 39 ; testée sur copie prod post-38 (pose ×2 OK, greffes OK) ; sondes @41624247f5 ; RENDU M4.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
