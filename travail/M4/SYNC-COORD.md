@@ -280,3 +280,9 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 - Gel 41 : seul verrou = ba04 (2 mots l.352 + banc krank-df absente, a2-ma).
 - Couverture passe 2 : plus d'orpheline stricte. H10 (40) → PERF. Passe 3 ligne par ligne sur 22 lignes du 41 et 14 du 42.
 - Registre 43 corrigé (n°28, n°29, P66).
+
+## 16:54Z — M4
+- err24 : voir 16:41Z (0 erreur réelle).
+- Gel 41 : ba04 OK paie → posé avec les 3 FAKTEN (2c6b9074e4, 4a6fe76925). Les 6 rouges lauf4 viennent du générateur kontrollen à 0 jour : B12 innocent.
+- Ferme 40 : croisement atteint ; 5 rouges neufs M3, tous routés (2 P18 → ASM-40, aktionen → VERLAUF, ancre UK-01 → C8, setPaket → LM).
+- Prod 39 : verrou en attente (1440 px, 8 px non attribués, nav37).
