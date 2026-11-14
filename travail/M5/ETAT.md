@@ -8,7 +8,7 @@ Mis à jour : 14.11 08:56Z
 | M4.r-paie-39 | C2a 41 : P35 RENDU ; suite GF-06 (statistik), GF-10/ST-06, ST-02, 5C-R2, F2 | P35 RENDU, GF-06 EN COURS | m5/t41-c2a-1114@4400086823 | gel 39 = commit à fusionner quand il tombe |
 | M2.s-wagons37b | (12:18Z) 41 C2b : ST-10 fait ; en cours ST-11 (puis ST-24, 08, 07, 12) ; B rendu (t39 @c24ddaec50) | EN COURS | m5/t41-c2b-statistik-1114@a22d01739b | — |
 | M2.chef-37 | C3a (12:22Z) : R3 RENDU (squash, conflit supabase.js réglé, 14 verts, clé AUS) ; PN-14 couvert par P3 P22 | RENDU R3 | m5/t41-r3-1114@0d820ea24d | dire qui porte le banc faute-posee de PN-14 |
-| M1.liaison-m3 | C3b : PREPA écrite et relue sur le candidat gel @e80fdb44ef (PN-07…PN-11, PN-20) ; clés et lignes partagées : OUI M5 (…xr4e) ; PRÊT 09:39Z | EN COURS | — | commit définitif du gel du 39 |
+| M1.liaison-m3 | C3b : PN-11 RENDU ; PN-09 en cours (puis PN-10, PN-07, PN-08) | EN COURS | m5/t41-c3b-1114@a7196aa92e | — |
 | M1.allumage | R2 (train 40) RENDU : base gel 39 @f09c18d6d6, banc g13 7/7, voisins demo+g13 69 fichiers / 501 bancs 0 rouge, 2 fichiers + banc + fiche, aucun des 4 gros fichiers | RENDU | m5/t40-r2-1114@dd341f6b06 | 1 question : règle 5 — la garde est active par défaut (voir mon message) ; puis je démarre le 41 sur m5/t41-c4-1114 |
 | M2.chef-serveur-2 | 40 : KS-09 rendu (89890820e0). 41 : KS-10 poussé (AUS kraftstoff:offline_wartet_netz) ; suite KS-11, KS-08, KS-04, KS-07, KS-12 | EN COURS | m5/t41-c5-1114@f2aafb515d | KS-11 |
 | M1.a2-ma | C6a (12:25Z) : P64 fuhrpark RENDU m5/t41-c6a-1114@c7b497c163 (2/2) ; FZ-02 RENDU m5/t41-fz02-1114@2fe11adfe9 ; FZ-06 RENDU @cde3b218d8 ; suivant FZ-12 | RENDU | m5/t41-c6a-1114@c7b497c163 | rien |
