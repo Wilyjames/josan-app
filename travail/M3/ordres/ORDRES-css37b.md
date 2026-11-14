@@ -1,10 +1,27 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 25 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 26 (périmètre v2, synthèse en tête)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
 > ATTENTION (rendu 18) : les sections automatiques « REMPLACÉ » et « REFUSÉ » contiennent des faux positifs (le mot vise des lignes ou un nom de banc). Les sections 0.j et 0.k les corrigent ; en cas de conflit, les sections 0.* (vérifiées à la main) priment.
 
 > PÉRIMÈTRE v2 (M3 05:39Z) : ma part = boîtes inbox/M2.a2-droits … inbox/M2.chef-profils-2 (23 boîtes, SOURCES-css37b-v2.txt 1re moitié) + travail/M2.*. inbox/M2 (boîte du coordinateur), passations et chef-36..39 : à M4. Les lignes déjà faites sur inbox/M2 restent ici, marquées « doublon M4 ». La section « ## V2 » ci-dessous filtre mes 23 boîtes.
+
+## SYNTHÈSE V2 (mes 23 boîtes + travail/M2.*) — fonctions PAS EN PROD, vérifiées à la main
+
+Ni en prod ni au 39 :
+1. D1 lohn-mineurs, 7 règles de paie, lot ACCEPTÉ : m3/d1-lohn-mineurs-39-1113@734d02c181 (0.o)
+2. D6 rattachement des heures par l'app, ordre du propriétaire : m2/a2-droits-d6app-1114@ede743d3c6 (0.e, 0.n)
+3. Fautes mineures A2-droits-02/04/05/06 : fca815c8fa (0.j)
+4. D3 koord (432920), D5, D13 = QCM Lohn 11.11 points 2 et 6 (0.a), D14, B5, t40e5, a7, L-D7 v2 (433000) : lots du 39 non montés (0.j, 0.m, V2)
+5. T05 feuilles MA ZeitMeldung (0.l) ; T51-38 styles du tracker (0.l) ; T03 v2 + 432200 (0.k)
+6. chunk-plan 39 : il bloque hotfix perf 2 et D15 fzteam (0.n)
+7. FAUTE-14 doublons (duplikatNeuZuordnen) (0.j) ; P098-3 groupement Lohnabrechnungen par nom (0.p)
+8. koepfe P2/direkt, l-perf, design-stamm5-refus, zero-g38 : PRIS au 39 par h0qw (0.h)
+9. D26 : 11 migrations anciennes jamais renumérotées, dont 431200 W1 et 429920 (0.i)
+
+Au 39 seulement : tutoriel 13 chapitres, T48 v2, D4 (432930), s-ki37, Josan G3, profil GF L5, rech 2025, lohn-04 + fzteam2, t10 Kaution.
+Partiel en prod : le geste Retour sur les feuilles MA (seul MaterialMa) (0.p).
+À NE PAS reprendre (exceptions du propriétaire 04:46Z) : AD-4 / Urlaub au prorata, 030100, T45, la vidéo.
 
 ## Méthode
 - 905 branches citées « branche@sha » dans les messages M2* ; tête poussée (origin) jugée : ancêtre de la prod = EN PROD (428) ; contenu ≥ 90 % des lignes ajoutées présentes en prod = EN PROD par squash/reprise (93) ; sans code (21). Les EN PROD ne sont pas listés (preuve = ancêtre ou contenu, rejouable).
