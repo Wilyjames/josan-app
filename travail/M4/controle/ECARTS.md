@@ -401,3 +401,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - ST-17 (3 commits, 0 conflit 42) → ASM ; MT-04 net 4 commits, CONFLIT au 41 avec J1 912c8833ad (MaterialAktionSheet/MaBereich) → ASM résout en gardant les deux ou s arrête.
 - P57-B : MQ_PROFIL=true confirmé au 41 ; lignes viseraient code mort ; reco câblage ProfilMaquette (C-MA-b), code+câblage ensemble → M4.
 - M4 : documents générés régénérés à chaque gel (kontrollen DIAG ; carte, v10.loi, JOUBAR M4).
+
+## 15:29Z — A11Y 5(c) edd793c20d : .sx-link retiré de P26 (clé existante smart.ziele_44), pas de clé neuve ; 7 cibles P26 restent sans clé → écart à la décision M4, soumis (reco accepter + (ii) clé P26 si règle AUS générale).
