@@ -45,3 +45,10 @@ Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on 
 - statistik/lohnkosten.js PRÊTÉ à M3.lohnein pour P33 (les +66 de 3074351c06 passent sans conflit sur le gel candidat). Je n'y écris pas tant que lohnein le tient.
 - Jetons : la file est tenue par CTRL (travail/M4/JETONS.md). 5C-R2 = tour 7 d'App.jsx (après 5C-R1 tour 6).
 - Libellés Verlauf : inscrire dans travail/M4/AKTIONEN-DEMANDES.md (écrivain unique M4 VERLAUF).
+
+## P35 (= ST-05) — plan de résolution, relu sur le candidat @e0744362ca (10:58Z, sans code)
+- Source 3074351c06, befunde.js 11/11 : monatsTor(monat, was, nachAbschlussErlaubt) rend « mois clos » ; befundAnlegen et aufgabeVerknuepfen passent le mois clos (true) et marquent `nachAbschluss: true` ; zurücknehmen/trennen n'ouvrent la porte qu'aux Befunde `nachAbschluss` ; la mesure reste fermée.
+- Conflit sur le candidat : seulement dans aufgabeVerknuepfen (le candidat y a mis clientRequestId D2 et « une tâche liée ne rouvre pas un Befund clos »). Résolution : garder les lignes du candidat telles quelles, ne changer que l'appel monatsTor (3e argument). Remplacement de lignes, aucune insertion au milieu.
+- AUS : la source n'a pas d'interrupteur → clé à ajouter (proposée : statistik:befund_nach_abschluss, AUS = la porte d'avant, mot pour mot) + fiche docs/schalter.
+- Bancs : qcm-los-a1 (part K0304.11b), e1-die-kette-eines-befundes (en conflit dans la source : à reprendre côté candidat, aucune assertion retirée), bancs befunde existants en AUS et EIN.
+- Branche à venir : m5/t41-c2a-1114, sur le gel DÉFINITIF.
