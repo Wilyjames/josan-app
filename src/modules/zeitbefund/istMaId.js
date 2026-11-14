@@ -100,11 +100,11 @@ export function istKarteMitMaId(neu, alt, wochen) {
     let soll;
     if (id) soll = id;
     else if (hat && hat !== vorher) continue;   // un maId neuf, nommé par l'appelant
-    else soll = "";
+    else soll = (v.zugeordnet === true && hat && hat === vorher) ? hat : "";   // D6 (14.11) : une case rattachée (« Stunden ohne Person », marque zugeordnet) garde sa personne quand la cellule n'en a pas
     if (hat === soll) continue;
     if (aus === neu) aus = { ...neu };
-    if (soll) aus[k] = { ...v, maId: soll };
-    else { const ohne = { ...v }; delete ohne.maId; aus[k] = ohne; }
+    if (soll) { const { zugeordnet: _marke, ...ohneMarke } = v; aus[k] = { ...ohneMarke, maId: soll }; }   // D6 : la cellule gagne → la marque tombe
+    else { const ohne = { ...v }; delete ohne.maId; delete ohne.zugeordnet; aus[k] = ohne; }
   }
   return aus;
 }
@@ -121,4 +121,18 @@ export function istSetzerWert(v, alt, wochenFn, opt) {
   const wochen = () => (w === undefined ? (w = (typeof wochenFn === "function" ? wochenFn() : wochenFn) || null) : w);
   if (typeof v === "function") return (x) => istKarteMitMaId(v(x), x, wochen);
   return istKarteMitMaId(v, alt, wochen);
+}
+
+/** D6 (14.11.2026) — le maId d'une case réécrite, règle pure (istMaIdFuer, repository.js).
+ *  LA CELLULE GAGNE (relecture ist-maid, MAJEUR 1) :
+ *   · la cellule porte un maId → celui-là ;
+ *   · la cellule existe sans maId → le maId que l'appelant NOMME, s'il est autre que celui
+ *     d'avant ; sinon celui d'avant SEULEMENT si la case était rattachée (marque
+ *     `zugeordnet`, posée par la RPC ist_person_zuordnen) ; sinon "" ;
+ *   · la cellule est introuvable (semaine non chargée) → celui de l'appelant, sinon celui
+ *     d'avant, sinon "". */
+export function istMaIdWahl({ zelleDa = false, zellenMaId = "", genannt = "", vorher = "", vorherZugeordnet = false } = {}) {
+  const z = clean(zellenMaId), g = clean(genannt), v = clean(vorher);
+  if (zelleDa) return z || (g && g !== v ? g : (vorherZugeordnet === true && v ? v : ""));
+  return g || v || "";
 }
