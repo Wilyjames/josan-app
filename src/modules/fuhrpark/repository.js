@@ -1178,7 +1178,7 @@ const kv = {
     // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le
     // journal montrait donc des suppressions de documents dont l'arrivée
     // n'existait nulle part. `dateien` porte l'id du fichier, comme au retrait.
-    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id, akteur: neu.wer || null,
+    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id,   /* F4 (M4 T42, 14.11.2026 ; GS④ AUDIT BEWEIS-BANC-2026-11-28:292) — « Fuhrpark-Manager » EST UN POSTE, PAS UNE PERSONNE. `neu.wer` est la mention du dossier, et les quatre écrans qui ouvrent le Fahrzeugpostfach la posaient en dur ; passée en `akteur`, elle occupait la colonne de la PERSONNE : « aucune entrée au nom de "VT2609 Fuhrpark · Dennis Baum" (vus : Fuhrpark-Manager) » — Dennis Baum avait déposé la pièce, le journal nommait son poste, donc personne. Le n°159 dit où chacun va : la personne dans `akteur`, le reste à côté. Rien n'est perdu — la mention reste sur la fiche et dans `details.wer` (l.1185), et `logEreignis` (verlauf.js:507) met l'acteur de session dès qu'on ne la dicte plus. */
       vorher: null, nachher: neu.titel,
       dateien: neu.dateiId ? [neu.dateiId] : undefined,
       details: { fahrzeugId: neu.fahrzeugId, art: neu.art, titel: neu.titel,
