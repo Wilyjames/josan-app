@@ -10,6 +10,10 @@ Le Mitarbeiter signe sa ligne ou la zone Sakra d'un LN-Entwurf non libéré.
 
 ## AN
 Pour un LN (vorlage LNW-…), les zones ZEILE et FUNKTION (Mitarbeiter, Sakra) refusent `freigabe_vor_unterschrift` tant que la Fassung n'est pas libérée. Kunde et zones Büro : comme hier. RETIRE un geste : AUS jusqu'à l'allumage.
+
+⚠ Sous AN, un LN DÉJÀ « gesendet » ou « zurück » qui n'a pas de Freigabe ne se signe plus par le Mitarbeiter (zones ligne et Sakra) : la Freigabe du LN-Management doit d'abord être posée sur cette Fassung. Avant l'allumage, compter ces LN (lecture seule) et les libérer, ou accepter qu'ils attendent la Freigabe. (Relecture a2-droits ②.)
+
+Reconnaissance du LN : `istLnwVorlage` (lnwVordruck.js), comme le reste de unterschrift.js (relecture a2-droits ①).
 Aucune migration. La part C2 de la source (droit séparé) est P93, couvert par LN-ORDRE W6 (ln:ordre_entscheid_ln).
 
 ## Banc
