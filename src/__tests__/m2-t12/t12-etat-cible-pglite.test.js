@@ -32,6 +32,11 @@ export function inventar() {
     for (const m of s.matchAll(/kv_spiegel_an\(\s*'{1,2}([a-z0-9_]+)'/g)) out.kv_spiegel.add(m[1]);
     for (const m of s.matchAll(/key\s*=\s*'read_from'[^;]{0,200}?\bvalue\s*(?:->>|\?)\s*'([a-z0-9_.:]+)'/g)) out.read_from.add(m[1]);
     for (const m of s.matchAll(/\bvalue\s*(?:->>|\?)\s*'([a-z0-9_.:]+)'[^;]{0,200}?key\s*=\s*'read_from'/g)) out.read_from.add(m[1]);
+    // Forme en DEUX temps (14.11) : « select value into v_rf ... where key = 'read_from' ; » puis « v_rf ->> 'cle' ».
+    // Sans elle, la garde est lue par la migration et l'alarme ne la voit pas (zeit:ist_person_zuordnen, chat:nach_abschluss, smart.ki_knopf).
+    const vrf = new Set();
+    for (const m of s.matchAll(/\bvalue\s+into\s+([a-z_][a-z0-9_]*)\b[^;]{0,200}?key\s*=\s*'read_from'/gi)) vrf.add(m[1]);
+    for (const v of vrf) for (const m of s.matchAll(new RegExp(`\\b${v}\\s*(?:->>|\\?)\\s*'([a-z0-9_.:]+)'`, "g"))) out.read_from.add(m[1]);
   }
   return Object.entries(out).flatMap(([q, s]) => [...s].map((k) => `${q}|${k}`)).sort();
 }

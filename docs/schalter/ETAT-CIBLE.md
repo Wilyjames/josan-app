@@ -25,3 +25,23 @@ Le banc échoue si une migration lit une garde absente du fichier, ou si le fich
 
 ## Gardes ajoutées après le train 34
 - `read_from` `komm:antraege_ansicht` (AUS, `valeur_ein` = `eigene`), lue par 20261112431180 (Anträge eigene), fiche `docs/schalter/komm-antraege-ansicht.md`.
+
+## Train 42 (14.11.2026) — la forme en deux temps était invisible
+L'alarme ne lisait que la forme en UN temps (`c.value ->> 'cle' ... where c.key = 'read_from'`). Une migration qui écrit
+`select value into v_rf from public.app_config where key = 'read_from';` puis `v_rf ->> 'cle'` lit bel et bien la garde,
+et le banc ne la voyait pas. `inventar()` reconnaît maintenant les deux formes. Quatre gardes lues depuis le 12.11 sont
+donc entrées dans le fichier :
+- `read_from` `zeit:ist_person_zuordnen` (AUS, `valeur_ein` = `an`), lue par 20261113433120 (D6, Stunden ohne Person), fiche `docs/schalter/zeit-ist-person-zuordnen.md`.
+- `read_from` `chat:nach_abschluss` (AUS, `valeur_ein` = `ein`), lue par 20261112418440 (T11), fiche `docs/schalter/chat-nach-abschluss.md`.
+- `read_from` `chat:nach_abschluss_tage` (absent = 30 jours ; un nombre, pas un oui/non, donc pas de `valeur_ein`), même migration, même fiche.
+- `read_from` `smart.ki_knopf` (AUS, `valeur_ein` = `ein`), lue par 20261113432960 (SMART), fiche `docs/schalter/smart-ki-knopf.md`.
+
+Trois entrées de clés CLIENT sont sorties du fichier, aucune migration ne les lisant (règle M4 du 14.11 16:28Z : une clé
+client a sa fiche `docs/schalter`, pas de ligne ici) : `lohn:einstellungen`, `lohn:urlaub_kuerzung_ausblenden`,
+`lohn:urlaub_kuerzung_entscheidung`. Leurs trois fiches restent en place.
+
+**Ce qui n'entre PAS :** un domaine seulement INSCRIT dans `kv_spiegel_quellen`, `kv_lese_quellen` ou
+`kv_zeilen_domaenen` n'est pas une garde « lue par une migration » au sens de ce banc — sinon il faudrait une ligne pour
+les ~120 domaines inscrits. Seul l'appel littéral `kv_spiegel_an('<d>')` / `schreib_zeile_an('<d>')` / `lies_zeile_an('<d>')`
+compte. C'est pourquoi `kv_spiegel.azkeinstellungen` n'a pas de ligne, et `schreib_zeile.azkeinstellungen` n'existe pas :
+20261113433305 est la variante « miroir seul » et n'inscrit rien dans `kv_zeilen_domaenen`.

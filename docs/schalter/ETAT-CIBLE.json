@@ -1382,36 +1382,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "lohn:urlaub_kuerzung_entscheidung",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
-   "migration": "SQL B5 chez A.mig (numéro à venir) : droit lohn.urlaubkuerzung_entscheiden + garde state:urlaubkuerzung",
-   "item": "P1 P36 (T41)"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "lohn:urlaub_kuerzung_ausblenden",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
-   "migration": null,
-   "item": "P1 P36 (T41)"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "lohn:einstellungen",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "ein",
-   "fiche": "docs/schalter/lohn-einstellungen.md",
-   "migration": "SQL P49 chez A.mig (numéro à venir) : droit lohn.einstellungen_pflegen + garde state:lohneinstellungen",
-   "item": "P1 P49 (T42)"
-  },
-  {
-   "quelle": "read_from",
    "cle": "lohn.abschluss_journal_nur_anfuegen",
    "prod": null,
    "staging": null,
@@ -1535,6 +1505,45 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/notation-dispo-zusammenfassung.md",
    "migration": "20261113432970_e7_k26_notation_dispo_zusammenfassung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zeit:ist_person_zuordnen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zeit-ist-person-zuordnen.md",
+   "migration": "20261113433120_d6_ist_person_zuordnen.sql",
+   "item": "D6 (T42)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chat:nach_abschluss",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/chat-nach-abschluss.md",
+   "migration": "20261112418440_t11_chat_nach_abschluss.sql",
+   "item": "T11 (T42)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chat:nach_abschluss_tage",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/chat-nach-abschluss.md",
+   "migration": "20261112418440_t11_chat_nach_abschluss.sql",
+   "item": "T11 (T42) — nombre de jours, pas un oui/non : sans valeur_ein, absent = 30"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.ki_knopf",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-ki-knopf.md",
+   "migration": "20261113432960_smart_ki_schalter.sql",
+   "item": "SMART (T42)"
   }
  ]
 }
