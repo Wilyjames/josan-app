@@ -94,7 +94,7 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 | 53 | geld_sicht.material = ein | Les montants du matériel loué (Preis, Nebenkosten, Kaution, Endkosten, Mietschein, aussi dans l'audit des Mietvorgänge) ne partent plus que vers material.miete_geld ou schreiben.material ; les autres profils Dispo reçoivent state:material sans ces champs. L'écran ne change pas (il montre déjà « — »). | P (109000 + 109100 ; greffe 422400) | geld-sicht.md | lot-j-geld-sicht/geld-sicht-pglite + geld-sicht-schreiben-aus-pglite (AUS = vorher, compte par compte) ; 4 bis sur 4c2d À DEMANDER (nav37/nav37b) | Material › Mietmaterial (TL : montants « — ») ; Fuhrpark : créer un Mietvorgang + confirmer une Rückgabe (rien ne change) | D | **L4** | M4 d0fj ; fiche « FÜR DEN INHABER » : PHRASE DU PROPRIÉTAIRE obligatoire (retire une lecture à 10 profils : TL, QM, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager) ; Fuhrpark inchangé (décidé 10.11) ; comptage ci-dessous (§ COMPTAGES L4) ; EIN = update de la fiche puis `select public.geld_sicht_abgleichen()` → material:true ; RETOUR = `value - 'geld_sicht.material'` |
 | 45 | planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen | Porte ArbZG du plan, carte ArbZG de Josan. | P | josan-arbzg-tor.md, josan-vorwarnen.md | vorwarnung 25/25 ; arbzg-rendu | Lage, Wochenplan | D/A | HORS | « aus » exprès (propriétaire 17:23Z) ; attend le correctif « pause réelle » (s-wagons37b) |
 | 46 | smart.kein_modell = ein | Coupe l'appel au modèle de langue de Josan. | P | smart-kein-modell.md | kein-modell, -netz-16 | assistant | — | HORS | décision nominative du propriétaire |
-| 47 | rechnung.register_v5 = an | Registre des factures v5 (liste multiple, Storno). | — (express rech) | — | register-v5-browser 6/6 | Rechnung | A | HORS | express pas en prod ; noms des colonnes des 2 onglets à donner par le propriétaire |
+| 47 | rechnung.register_v5 = an | Registre des factures v5 (liste multiple, Storno). | — (express rech) | — | register-v5-browser 6/6 | Rechnung | A | FAIT (M4) | ALLUMÉE en prod (etat/M4 02:32Z, n°8) |
 | 48 | planung:arbzg_nacht = an | Juge le travail de nuit (ArbZG). | — (38/39) | — | arbzg-nacht.rouge | Wochenplan | D | HORS | choix 4_wochen/kalendermonat + jeton App.jsx |
 | 49 | unterkunft:meldung_status | Statut des signalements d'Unterkunft (T03 v2). | 38 (432590) | — | node 7270 | Unterkunft | A | HORS | jeton backup.js + 515 nav (répartition) |
 
@@ -116,8 +116,10 @@ select public.geld_sicht_abgleichen();   -- attendu AVANT : "material": false, g
 ```
 Le résultat de l.53 va au propriétaire avec la phrase à demander : « geld_sicht.material : ces profils (n comptes) ne reçoivent plus les montants de location ; l'écran ne change pas. On allume ? »
 
+## ALLUMÉES HORS PROGRAMME PAR M4 (14.11) : lohn:ohne_pause_schicht (01:33Z), material:ausgabe_ablage_foto (n°7), rechnung.register_v5 (n°8).
+
 ## INTERDITS D'ALLUMAGE (etat/M4 tour 23:55Z)
-ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (l.38), josan.vorwarnen (l.45), rechnung.register_v5 (l.47, avant correctif 390). Plus smart.auftragsbuch_server (l.35, 3 gestes au 39). Avant chaque lot : relire cette liste ET le registre.
+ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (l.38), josan.vorwarnen (l.45), rechnung.register_v5 (l.47 : ALLUMÉE par M4, prod n°8 02:03Z — n'est plus interdite). Plus smart.auftragsbuch_server (l.35, 3 gestes au 39). Avant chaque lot : relire cette liste ET le registre.
 
 ## CLÉS DE FICHE SANS CODE EN PROD — reconstruit (M4 6szn : la liste brute est perdue)
 Méthode : toutes les clés citées dans le titre des 258 fiches docs/schalter de a/train38-1113 @08b744651f (215 clés) ; une clé est « sans code en prod » si elle n'apparaît ni comme chaîne dans src (hors __tests__), ni dans supabase/migrations de la prod @51b741141d. Résultat : **23**. Les 7 de l'audit qui ont leur code client en prod (4 lohn:*, anschlaege, material, verwaltung) sont DÉJÀ aux lignes 9–11 et 41–44.
