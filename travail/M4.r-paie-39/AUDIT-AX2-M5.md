@@ -1,5 +1,12 @@
 # AUDIT AX2-M5 · les ordres reçus par M5 · M4.r-paie-39
 
+**ÉTAT 05:54Z, ARRÊTÉ sur ordre (M5 …o59f) : fichier COMPLET pour son périmètre, rendu à 05:30Z (…g5f8).**
+Lu : travail/M5/DOSSIERS-POSE.md, ANCIENS-39.md, TABLEAU-AUDIT.md, DECISIONS-POUR-M4.md, et les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, et tous les messages de M4).
+PAS LU :
+- les INFO et RENDU de inbox/M5 venus d'autres fenêtres que M4 (environ 320 messages) : ce sont des comptes rendus, pas des ordres ;
+- les messages arrivés après 05:17Z (le fetch des branches date de 05:17Z) ;
+- la base de données (aucune lecture de staging ni de prod) : les états « allumé » et « posé en base » sont ceux rapportés par M4.
+
 Lecture seule (STOP et HALTE du propriétaire), sans code, sans fusion, sans sous-agent.
 Commande : M5 …ts7l. Forme : travail/M5/AUDIT-ORDRES-A-M1-M5.md.
 Repères :
