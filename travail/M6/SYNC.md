@@ -126,3 +126,8 @@
 - ARRÊT LEVÉ (M4 e1f4) : hotfix au gel 40 en cerises -x. Mon erreur : test par ascendance. CTRL jtku : aucun commit prod manquant (patch-id).
 - VW-02 : dépôt bus cc5901fb53 → a2-droits (pose au 41). nav37 corrigé, rendu 22:00Z.
 - Bus : worktreeConfig M6 posé (M3 tz4j). err24 prod : 0.
+
+## 21:47Z
+- nav37 retire son alerte (ohi6) : gel 40 rend les lignes minces, mesuré identique à la prod. Rappel : RENDU sur 5fc8653fd6.
+- Identité bus : worktreeConfig déjà posé chez M6 (décision M4 21:35Z). lnp3 archivée 21:50Z par M3.
+- err24 prod : 0. Attente RENDU nav37 → verrou CTRL → FEU staging.
