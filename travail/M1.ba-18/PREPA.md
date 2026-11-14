@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 17:48Z — 40 : libelles problem_in_bearbeitung / problem_erledigt deposes (M4 les avait deja poses, texte identique, confirme) + ancre ⑨ recalee 2532 -> 2599 avec preuve. Fusion 40 -> 41 -> 42 faite, conflit de l epingle resolu en faveur de 2701. Tetes : 40 @60384d5ca6, 41 @9b02e7da68, 42 @636b59b9f5. Verts 293/2988.
+ETAT 18:03Z — VEILLE. Tetes : 40 @60384d5ca6, 41 @9b02e7da68, 42 @636b59b9f5, verts 293/2988. Auto-controle : aucun secret ni nom de personne dans mes diffs, aucune ligne d attribution interdite, mes 6 interrupteurs ont leur fiche. UNE FAUTE SIGNALEE (DEMANDE j5kq) : 2 commits de fusion du 42 (a80044de93, 5b278a9cba) ne portent pas la signature M1.ba-18 ; fusions pures, sans contenu propre ; 40 et 41 propres ; je ne reecris pas l historique.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
