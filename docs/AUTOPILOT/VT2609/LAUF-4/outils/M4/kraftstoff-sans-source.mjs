@@ -58,7 +58,14 @@ const gardeRzEcran = zeileVon("src/modules/kraftstoff/logic.js", "if (!istGenehm
 const rzPorteDebut = lies(KS).split("\n").findIndex((x) => x.includes("async rueckzahlungAnfordern({ anfrageId"));
 const rzPorteFin = lies(KS).split("\n").findIndex((x, i) => i > rzPorteDebut && x.includes("async rueckzahlungErledigen("));
 const rzPorteGardeStatut = rzPorteDebut >= 0 && rzPorteFin > rzPorteDebut
-  && lies(KS).split("\n").slice(rzPorteDebut, rzPorteFin).some((x) => /aRueck\.status|istGenehmigt/.test(x));
+  // (verdict C.rel-m4 T2, mineur 1) — n'importe quelle lecture de `status` sur
+  //  une Anfrage dans le corps de la porte, pas seulement `aRueck.status` : un
+  //  filtre `x.status === "angenommen"` glissé dans le `.find` doit faire sortir
+  //  l'outil. La seule lecture de statut admise est celle des Rückzahlungen
+  //  (`r.status === "offen"`, le refus « bereits angefordert »), et celle de la
+  //  Rückzahlung qu'elle crée (`neu.status`, écrite au journal).
+  && lies(KS).split("\n").slice(rzPorteDebut, rzPorteFin)
+    .some((x) => /\b(?!r\.)\w+\.status\b|istGenehmigt|GENEHMIGT_STATUS/.test(x.replace(/\/\/.*$/, "").replace(/\br\.status === "offen"/g, "").replace(/\bneu\.status\b/g, "")));
 const rzFaux = !!(gardeRzResolveur && gardeRzEcran && rzPorteDebut >= 0 && !rzPorteGardeStatut);
 
 // ── ③ LA PRODUCTRICE DES versuchId ─────────────────────────────
