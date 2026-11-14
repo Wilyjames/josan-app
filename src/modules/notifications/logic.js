@@ -14,6 +14,7 @@
 import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
+import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -395,7 +396,13 @@ export function schichtVergangen(n, now = new Date()) {
     out = out.filter((a) => !VERFALLENE_KINDS.includes(a.kind));
   if (!out.length && n.ziel && (n.ziel.view || n.ziel.tab))
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
-  if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
+  // P100 b3-2 (14.11.2026) : un accusé posé par le COMPTEUR du 01.11 (stichtag.js,
+  // `stichtagAccuse`) n'a été donné par personne. Sous EIN, il ne vole plus l'accusé
+  // §5 d'une kritisch ; le chiffre, lui, ne bouge pas (istOffen lit toujours
+  // bestaetigt_am). Sous AUS : la ligne d'aujourd'hui, mot pour mot.
+  const accuseFehlt = !n.bestaetigt_am
+    || (!!n.stichtagAccuse && stichtagAccuseKnopfAn(opts && "stichtagAccuse" in opts ? { an: opts.stichtagAccuse } : undefined));
+  if (n.prioritaet === "kritisch" && accuseFehlt && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
   if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !String(n.id || "").startsWith("hinweis:") && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
