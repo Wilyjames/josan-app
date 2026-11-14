@@ -455,3 +455,8 @@ J'ai déclaré H10 @d417f384d7 conforme et écrit à ASM-41-42 « banc 12/12 att
 
 ## 18:07Z (date -u) — heures estimées dans mes messages
 Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans lancer `date -u` et avec une avance de 5 à 7 min (« 18:01Z », « 18:03Z », « 18:04Z », « 18:05Z », « 18:06Z », « 18:07Z », « 18:08Z », « 18:10Z », « 18:11Z »). Heures réelles : toutes entre 17:59Z et 18:05Z. La section FINAL dit « relecture tierce DIAG demandée 18:11Z » : lire ≈18:04Z. Même faute que celle que PERF a reconnue ; règle : `date -u` avant chaque heure.
+
+## 2026-11-14T18:24:09Z — M6.CTRL : heures écrites sans date -u
+- Rapport à M6 18:09:52Z (rur3) daté « écrit 18:14Z » (avance 4 min). Message VERROU n°1 18:15:22Z (tkbs) daté « 18:16Z ». Message M4 (w5w5) « 18:15Z » écrit à 18:14:48Z.
+- Règle (rappel E et anti-récidive) : l'heure d'un message = la sortie de `date -u` lancée dans la MÊME commande que l'écriture ; jamais une heure prévue.
+- Délai : preuve staging n°1 (18:15:57Z) confirmée à 18:23:04Z (7 min), faute de lecture du bus entre deux passes. Règle : pendant un verrou tenu, lecture du bus toutes les 3 min (rappel court), pas 12.

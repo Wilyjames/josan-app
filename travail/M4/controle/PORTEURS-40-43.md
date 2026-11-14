@@ -189,3 +189,5 @@ Anti-doublon fait sur le bus (registre TRAIN-41/42, SUIVI, COUVERTURE-40-42, cou
 **ANTI-RÉCIDIVE** : pour comparer des heures entre fenêtres, `git log --date=iso-strict` (qui montre le fuseau) ou `TZ=UTC git log --date=local`. Jamais `format-local` avec un « Z » écrit à la main.
 **VW-13 EXISTE** : `26d529dc2f` (2026-11-12, « u-app3-b : correctif A.chef-lib sur rechteKatalogEinmal — Proxy »), **ancêtre du gel fe28c08b14 ET de la prod 86cba9abef** (vérifié par `git merge-base --is-ancestor`). L'ETAT de M5 citait la branche au lieu du commit : l'item est **DÉJÀ FAIT**, pas « compté fait sans l'être ». Mon signalement est clos.
 Ce qui ne change pas : **les quatre items VW restent inscrits à C9** et je n'ai rien codé. Cette conclusion n'a jamais reposé sur une mesure de fraîcheur, seulement sur le porteur inscrit au registre et dans la répartition de M5.
+
+| P2 H9-M (H9 mesure finale) | 43 | M6.PERF (scripts/perf/h9-mesure/**, kit SQL travail/M6.perf/H9-43-*) ; lecture prod = M6 | inscrit par M6.CTRL 2026-11-14T18:24:09Z (registre TRAIN-43 « P2 H9-M », bus @baa0c4da60) |

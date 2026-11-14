@@ -1054,3 +1054,14 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
   (2) clé absente de PLAN-2/PLAN-4 § 4 (grep 0) ; garde SQL 20261113432320 dans le gel ET posée en prod (pose/logs/pose-production/20261113432320.log) ; « après la pose du 39 » tenu (prod 39 17:49Z) ;
   (3) aucun autre allumage en cours (verrou AUCUN depuis 17:52Z).
 - VERROU POSÉ. Geste : M6 seul, feu M4 (DECISIONS 17:51Z). Forme : value || clé, avant/après relus, staging → err24 staging → prod → err24 2 et 15 min ; rollback value - clé. Le verrou se lève sur la preuve de M6.
+
+## 2026-11-14T18:24:09Z — passe 18:22Z (M6.CTRL)
+- Allumage 38 n°1 : staging « an » 18:15:30Z, err24 staging 0 (travail/M6/allumages-38/n1-staging.txt) → PROD CONFIRMÉE 18:23:04Z. Verrou tenu jusqu'à la preuve prod + err24 15 min.
+- Hotfix m4/hotfix-1114-dispo-fein @dbf7415f25 (nav37) : base fe28c08b14, 1 commit, src/styles/refonte/dispo.js −4/+1 + banc hotfix-1113 ⑦ remplacée et DÉCLARÉE (retour voulu du propriétaire), 988 migrations = prod, E64 0 (auteur ADR). Mesures nav37 1440/390 clair/sombre (hauteurs = référence d'avant le 13.11), console 0. CONFORME → APRÈS la levée du verrou n°1 : verrou propre, deploy:staging, contrôle, deploy prod (geste M6/M4) ; puis même commit aux 40/41/42 par les ASM.
+- Têtes : 40 @d740a4a03d (+ J5 garde 33d61506ae en cerise, banc seul +78, E64 0) ; 41 @cceedc314c ; 42 @30d8f7acd0.
+- F8 m4/t42-f8-1114 @24663adea6 (base 42 f3d59a446a) : 2 commits, 6 fichiers +308/−6, backup.js 2 lignes REMPLACÉES (jeton M4 DECISIONS @fe07f3760), clé planung:kaskade_foto_h3 + fiche, 0 assertion retirée, 1038, E64 0. CONFORME pour CTRL ; (A) attend la relecture DIAG → ASM-41-42.
+- E64 A11Y : 4 commits avec lignes interdites DANS LE MESSAGE (21876073a5 J3, 785a192d4a P36 = tête de m4/t40-a11y-1114, 49aa948d99 et 0805d9f9fc J1 ①②), aucun dans un candidat → règle : posés UNIQUEMENT en cerise réécrite ou squash, message neutre ; jamais tels quels. 26/26 commits du couloir ont l'auteur « Claude » (identité seule, messages propres pour 22) : on ne réécrit rien de poussé.
+- M5 quatre yeux paie OK : P12 (40) m5/t40-p12-1114@8858f96b12 → posable au 40 (ASM-40) ; uk N1 @25fce04514 (garde maId à suivre) ; VERLAUF n°3 @b7110268a5 ; VW-15 EIN @500214b48d.
+- MT-06 (41) : RIEN À CODER (R33 dérive le catalogue, banc uebersicht-ecrit-sans-garde 8 cas) — accepté. VW-13 = 26d529dc2f (gel + prod), pose seule. Horloge M5 : pas d'avance (+01:00 mal lu par M3).
+- FZ-05 : doublon de PORTEUR (C6a inscrit, app37 a codé, contenu non doublé) → M4 tranche ; reco (a) a2-ma relit et prend @f4ac07fa46.
+- PORTEURS : H9-M inscrit (M6.PERF).
