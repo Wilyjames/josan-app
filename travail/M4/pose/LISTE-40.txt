@@ -1,7 +1,8 @@
 # FIGÉE par M6.CTRL 2026-11-14T20:57:45Z contre le GEL m4/train40-gel-1114 @6534be05d0 (= e518edeb4f + 2 documents engendrés M6, aucune migration touchée).
+# RE-ANCRÉE 2026-11-14T21:19:12Z sur la tête finale du gel @5fc8653fd6 (kontrollen DIAG c4d7070473 + 5fc8653fd6 : 0 migration touchée, vérifié par git diff -- supabase/) ; md5 inchangés.
 # Mesure par commande : ls-tree supabase/migrations/ gel 40 contre gel 39 fe28c08b14 → 14 ajoutées, 0 retirée ; = brouillon M6 19:58Z ; contenu identique à 5e49d6b5d4 pour les 14.
 # Ordre de pose : celui-ci (ORDRE-SQL-40-41-42.md, train 40). md5 de chaque fichier au gel en fin de ligne.
-# Condition restante pour le verrou staging 40 : fichier E66 de p_aa NOMMÉ (NAVIGATEUR-*.txt + nav37).
+# Conditions du verrou staging 40 : E66 nommé (FAIT 21:08Z) ; kontrollen DIAG (FAIT 21:17Z) ; captures nav37 sur 5fc8653fd6 (attendu).
 20261113432990_e7_w1d1_buero_ueberlappung_server.sql  a95871584944
 20261113433050_e7_k3_meine_dokumente.sql  d3f9e2711fe7
 20261113433090_d8_e6_zuweisungen_zu.sql  f5db2c7c2791

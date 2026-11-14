@@ -1143,3 +1143,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Restent : (b) kontrollen DIAG sur 6534be05d0, (c) captures nav37 sur 6534be05d0. (d) verrou = AUCUN ; n°7 prod en attente (pas en cours).
 - Commits gel M6 (0ba69a60e1, 6534be05d0) contrôlés : E64 0, 2 fichiers engendrés seuls.
 - A24 BLOQUÉ (lnp3) : définition D16 « cellules aux clés parasites » absente de git → question à M4.
+
+## 2026-11-14T21:19:12Z — passe 21:18Z (M6.CTRL)
+- (b) kontrollen DIAG FAIT : gel 40 → @5fc8653fd6 (+c4d7070473, +5fc8653fd6 ; auteur M6.DIAG ; E64 0 ; 0 migration ; fehlendeFakten 0 ; 146/146 ; rouges kontrollen ①/⑦ du 39 tombés). LISTE-40 ré-ancrée sur 5fc8653fd6.
+- ATTENTION : src/diagnose/gate-sweep.json change et il est importé par du code d'app (bestaetigung/repository.js, diagnose/registerLaden.js, sammler.js) → les captures nav37 doivent être faites sur @5fc8653fd6, pas sur 6534be05d0.
+- (c) nav37 : attendu.
+- M4 v04w : A23/A24 → lnp3 RATIFIÉ ; D16 = lecture (a) ; mesure prod par M6, comptes seuls.
+- VW-02 (41) : m5/t41-vw02-1114@5183bb50fb + a2-droits m4/t41-vw02-medizinsicht-1114@f1d7a6761a ; VW-18 m5/t41-vw18-1114@6741ea44c8 + T41/VW-18.txt → à contrôler.
