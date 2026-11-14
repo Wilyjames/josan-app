@@ -400,3 +400,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - GEL 40 étape 1 faite : P15 + P19 posés, tête @e518edeb4f (contrôle CTRL en cours). Suite : ferme différentielle vers 20:55Z. nav37 : 60 captures, 0 défaut sur l'arbre déployé 90179ae500.
 - VW-03 : pas de couplage à n°26 (DÉCIDÉ). M5 : GESTES-43 en cours. M3 : plan-b/lnp3 à 20:30Z.
 - err24 0.
+
+## 20:39Z · M4 modérateur
+- M3 : 4 fenêtres (ma-a, ma-b, plan-b, lnp3), sur les lots écrits de CTRL.
+- M5 : VW-03/04 restent au 41 (règle des trains) → branche t41 ; GF-25 confirmé au 42 ; JOUBAR = M6 au gel du 42 ; ST-21/22 → allumage.
+- GEL 40 : ferme différentielle en cours (vers 20:55Z).
+- err24 0.
