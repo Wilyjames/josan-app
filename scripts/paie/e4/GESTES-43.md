@@ -7,7 +7,7 @@ La liste des personnes de chaque code est dans E4-PRIVE.md, chez M4, hors du dé
 
 | code | paramètre | compte | geste | profil |
 |---|---|---|---|---|
-| E4-04 | Vertragsart absente | 41 | LOHN › Stundenlöhne › colonne « Vertrag » | Lohnbuchhaltung, GF |
+| E4-04 | Vertragsart absente | 41 | **aucun geste au 43** — DÉCIDÉ par M4, mesuré : TROUS (§1) | — |
 | E4-08 | contrat « ohne Zuschläge » | 1 | même écran, même colonne | Lohnbuchhaltung, GF |
 | E4-07 | Krank non payé (défaut) | 71 | LOHN › Lohn (automatisch) › Konditionen › grille Absenzen | Lohnbuchhaltung, GF |
 | E4-06 | Urlaubstage = défaut du contrat | 93 | VERWALTUNG › Stammdaten › colonne « Urlaub/J. » | Verwaltung, GF |
@@ -16,9 +16,9 @@ La liste des personnes de chaque code est dans E4-PRIVE.md, chez M4, hors du dé
 
 ## Ordre, et pourquoi
 
-1. **E4-04 d'abord.** E4-06, E4-07 et E4-08 dépendent de la Vertragsart (défauts du contrat).
-   Les poser avant la Vertragsart donnerait des comptes faux.
-2. **E4-08**, dans le même écran que E4-04.
+1. **E4-04 : aucun geste au 43** (§1). Conséquence : les 41 fiches sans contrat restent sans contrat. Pour elles,
+   E4-06 et E4-07 ne tombent pas (le défaut dépend du contrat) : c'est attendu, pas une faute du geste.
+2. **E4-08**, LOHN › Stundenlöhne, colonne « Vertrag ».
 3. **E4-07**, une règle par Vertragsart, une fois les Vertragsarten justes.
 4. **E4-06**, personne par personne, contre les Lohnnachweise.
 5. **E4-01**, avec le contrôle mis à jour (§5, fait au 43 @a148beb273).
@@ -27,32 +27,36 @@ La liste des personnes de chaque code est dans E4-PRIVE.md, chez M4, hors du dé
 Après chaque étape, M4 relance E4 (LIESMICH.md). Le compte du code fait doit tomber à 0, ou au
 nombre que la décision garde (cas voulus). Les autres codes ne doivent pas monter.
 
-## 1 · E4-04 — Vertragsart absente (41)
+## 1 · E4-04 — Vertragsart absente (41) — DÉCIDÉ : aucun geste au 43, va dans TROUS
 
-1. Menu **LOHN** › **Stundenlöhne** (App.jsx:3476 → vue `loehne`, :5880).
-2. Section « STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION » (App.jsx:14101).
-   Chercher la personne avec « Mitarbeiter suchen … » (:14105).
-3. Colonne **« Vertrag »** (:14113) : choisir la Vertragsart du contrat signé (liste VERTRAGSARTEN,
-   lib/vertrag.js:21-30). « — kein Vertrag — » est le vide.
-4. Enregistrement **au changement**, sans bouton (App.jsx:14017). Pas de date au choix.
-- **Le contrat choisi vaut AUSSI pour le passé, mois clos compris.** Une fiche d'E4-04 n'a aucun contrat :
-  vertragWechsel (vertrag.js:103-113) n'écrit alors aucun Verlauf (ancien contrat vide), et vertragAm rend le
-  contrat posé pour tous les jours. L'interrupteur VERTRAGWECHSEL_RUECKWIRKEND n'y change rien.
-- **Avant le premier clic, M4 décide** si des mois clos peuvent bouger. Ce qui se recalcule pour un mois déjà
-  abgerechnet : le Nachweis, l'AZK-Soll, les Zuschläge, le droit Urlaub du contrat. 41 fiches sont touchées.
-  Sans décision, aucun geste E4-04.
-- Profil : qui a « Lohnsätze pflegen » (lohnsaetze.js:158 ; défaut Administrator, GF, Lohnbuchhaltung).
-  Sans ce droit l'écran dit « Nur lesen … » (App.jsx:14071). Le serveur demande lohn.write.
-- Vérifier : E4 relancé, **E4-04 = 0**.
-- À savoir : la fiche Stammdaten n'a PAS de champ Vertrag ; c'est le seul écran qui le pose.
+- **Règle de M4 (14.11, 21:01Z)** : un mois clos NE BOUGE PAS. Le geste n'est permis que par un vertragWechsel
+  DATÉ (à partir du 1er jour du premier mois ouvert), avec un banc qui prouve que les mois clos sont identiques
+  avant et après. Sinon, aucun geste : TROUS (E4-04-CONTRAT-SANS-VERLAUF). Pas de Nachtrag de masse, pas de SQL.
+- **Mesure** (banc témoin `src/__tests__/t42-p50/e4-04-mois-clos.test.js`, monde inventé, 3/3) :
+  - ① fiche SANS contrat (le cas E4-04) + vertragWechsel daté du 1er jour du mois ouvert : **aucun Verlauf
+    n'est écrit** (l'ancien contrat est vide, vertrag.js:103-113), vertragAm rend le nouveau contrat dans le
+    mois clos, et **le Nachweis du mois clos change** (nachweisMonat lit le contrat du mois, nachweis.js:259).
+    Sous l'interrupteur VERTRAGWECHSEL_RUECKWIRKEND : pareil.
+  - ② contraste, fiche AVEC contrat (le cas E4-08) + le même geste daté : le Verlauf garde l'ancien contrat
+    jusqu'à la veille, et le Nachweis du mois clos est **identique**.
+- **Donc l'app ne sait pas poser un contrat sur une fiche vide sans toucher les mois clos.** De plus, l'écran
+  « Vertrag » (App.jsx:14126) date toujours d'aujourd'hui, sans date au choix.
+- **Aucun geste E4-04 au 43.** À inscrire dans TROUS (E4-04-CONTRAT-SANS-VERLAUF) : pour le faire plus tard, il
+  faudrait que vertragWechsel écrive un Verlauf « sans contrat » jusqu'à la veille, derrière un interrupteur
+  AUS, avec ce banc passé du témoin au vert.
+- Pour mémoire, l'écran : LOHN › Stundenlöhne › colonne « Vertrag » (App.jsx:14113). Profil : « Lohnsätze
+  pflegen » (lohnsaetze.js:158). La fiche Stammdaten n'a pas de champ Vertrag.
 
 ## 2 · E4-08 — contrat « ohne Zuschläge » (1)
 
-1. Même chemin que §1, colonne **« Vertrag »**.
+1. Menu **LOHN** › **Stundenlöhne** (App.jsx:3476 → vue `loehne`, :5880), section « STUNDENLÖHNE (BRUTTO €/H) »
+   (:14101), chercher la personne (« Mitarbeiter suchen … », :14105), colonne **« Vertrag »** (:14113).
 2. Les deux seuls contrats de ce type sont « Teilzeit 80 h · ohne Zuschläge » et
    « Teilzeit 100 h · ohne Zuschläge » (vertrag.js:25,27). Si le contrat signé prévoit des Zuschläge :
    choisir la même durée **sans** « · ohne Zuschläge ». Si c'est voulu : ne rien changer.
-- Profil et enregistrement : comme §1.
+- Enregistrement au changement, sans bouton (App.jsx:14017). Profil : « Lohnsätze pflegen » (lohnsaetze.js:158).
+- Mois clos : le banc ② de e4-04-mois-clos.test.js prouve que, sur une fiche qui A un contrat, le Nachweis d'un
+  mois clos est identique avant et après le changement.
 - **Ici la fiche A un contrat** : le changement vaut à partir d'aujourd'hui, l'ancien contrat reste au Verlauf
   jusqu'à hier. Si le contrat signé avait des Zuschläge depuis le début, les mois passés restent
   « ohne Zuschläge ». Ces mois-là ne se corrigent pas par ce geste : Nachtrag du mois (motif « E4-08 ») si le mois
