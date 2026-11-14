@@ -379,3 +379,12 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 42 | 110 | P4 VW-15 | C9 | — | — | SANS ÉTAT / SANS ACTIVITÉ 60 min |
 | 42 | 111 | P4 VW-16 | C9 | — | — | SANS ÉTAT / SANS ACTIVITÉ 60 min |
 | 42 | 112 | P4 VW-17 | C9 | — | 09:57Z | SANS ÉTAT / SANS ACTIVITÉ 60 min |
+
+## Trous ajoutés (M4 16:15Z, contrôlés 16:26Z)
+| Train | Ligne | Porteur | État | Alerte |
+|---|---|---|---|---|
+| 40 | P3 P18 / D5 (1761c31333) | ASM-40 (JS) + A.mig (SQL jumeau) | RETENU : 37ce6cd308 local, parité SQL = JS rouge sans le jumeau | en cours |
+| 41 | C-LN-a P40 ln, P74, P75 | M5 (m5/t41-ln-a-1114-r) | pas au 41 @ef7531a740 | RENDU attendu |
+| 41 | plan-b P46, P48 | M5 (m5/t41-plan-b-1114-r) | pas au 41 | RENDU attendu |
+| 41 | l.82 P3 P52 part 2 | VERLAUF (selon M3.lnp3) | dernière branche 13:46Z | ALERTE > 60 min, état demandé |
+| 41 | P55 ligne styles.js l.2991 | ASM-41-42 | feu 16:24Z | — |
