@@ -17,66 +17,66 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 
 | n° | train prévu | compte | fenêtre | état | preuve | date UTC | quoi |
 |---|---|---|---|---|---|---|---|
-| P1 P01 | 39 | M3 | ? | PRÉVU | — | — | Ce que le 39 apporte déjà à la paie : D15 droits par compte + fzteam ( |
-| P1 P02 | 39 (ajout) | M3 | ? | PRÉVU | — | — | D15 rendu final : bon bouton actif et bonne taille de texte dans « Ein |
-| P1 P03 | 39 (ajout ; sinon tête du 40 si le banc | M3 | ? | PRÉVU | — | — | Paquet paie D14 en un wagon (P03a–P03e), toutes les règles derrière de |
-| P1 P03a | 39 | M3 | ? | PRÉVU | — | — | Décisions Lohn A–G : NZ 6 h max, AZK au compte, heure d'horloge au cha |
-| P1 P03b | 39 | M3 | ? | PRÉVU | — | — | lohn-mineurs D1 : Wartezeit EFZG au Krank chantier, ÜZ 25 % par jour c |
-| P1 P03c | 39 | M3 | ? | PRÉVU | — | — | ba-03 / ba-03b + s-lohn04-paie : L04 Kondition Büro datée, L05 date Bü |
-| P1 P03d | 39 | M3 | ? | PRÉVU | — | — | Audit Lohn lots 1/2/3 (D14) : L01 LN avec toutes les Stammdaten, L02 S |
-| P1 P03e | 39 | M3 | ? | PRÉVU | — | — | Paie 3 : boucle entre modules de calcul cassée, ligne du dépôt des jus |
-| P2 A1 | 39 | M4 | ? | PRÉVU | — | — | Q6 : droits réglables par compte (onglet « Einzelne Personen ») |
-| P2 A2 | 39 (ajout) | M4 | ? | PRÉVU | — | — | Q6 suite D15 : le bon bouton actif et la bonne taille de texte dans «  |
-| P2 A3 | 39 (ajout) | M4 | ? | PRÉVU | — | — | A2-droits 02/04/05/06 : miroir verwaltung = lesematrix B2 ; menu atten |
-| P2 A4 | 39 (ajout) | M4 | ? | PRÉVU | — | — | Garde Koordination T1/R3 côté serveur : un tiers ne valide, ne rouvre, |
-| P2 D1 | 39 (ajout) | M4 | ? | PRÉVU | — | — | Dérive git ↔ prod : 433070 et 433080 sont posées en base mais absentes |
+| P1 P01 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Ce que le 39 apporte déjà à la paie : D15 droits par compte + fzteam ( |
+| P1 P02 | 39 (ajout) | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D15 rendu final : bon bouton actif et bonne taille de texte dans « Ein |
+| P1 P03 | 39 (ajout ; sinon tête du 40 si le banc | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Paquet paie D14 en un wagon (P03a–P03e), toutes les règles derrière de |
+| P1 P03a | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Décisions Lohn A–G : NZ 6 h max, AZK au compte, heure d'horloge au cha |
+| P1 P03b | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | lohn-mineurs D1 : Wartezeit EFZG au Krank chantier, ÜZ 25 % par jour c |
+| P1 P03c | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | ba-03 / ba-03b + s-lohn04-paie : L04 Kondition Büro datée, L05 date Bü |
+| P1 P03d | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Audit Lohn lots 1/2/3 (D14) : L01 LN avec toutes les Stammdaten, L02 S |
+| P1 P03e | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Paie 3 : boucle entre modules de calcul cassée, ligne du dépôt des jus |
+| P2 A1 | 39 | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Q6 : droits réglables par compte (onglet « Einzelne Personen ») |
+| P2 A2 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Q6 suite D15 : le bon bouton actif et la bonne taille de texte dans «  |
+| P2 A3 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | A2-droits 02/04/05/06 : miroir verwaltung = lesematrix B2 ; menu atten |
+| P2 A4 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Garde Koordination T1/R3 côté serveur : un tiers ne valide, ne rouvre, |
+| P2 D1 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Dérive git ↔ prod : 433070 et 433080 sont posées en base mais absentes |
 | P2 D10 | 39–41 | M4 | ? | PRÉVU | — | — | Pose des numéros < 433080 après 433070/433080 (432920, 432970–433010,  |
-| P2 F1 | 39 (Worker) ; branches a/t18-1112, m2/t1 | M4 | ? | PRÉVU | — | — | T18 sauvegardes (SQL + Worker) |
-| P3 P01 | 39 | M3 | ? | PRÉVU | — | — | T48 Bautagebuch v2 : le journal de chantier par entrée, côté serveur |
-| P3 P02 | 39 | M3 | ? | PRÉVU | — | — | T01 : la déclaration d'Arbeitsunfall part en file d'attente hors ligne |
-| P3 P03 | 39 | M3 | ? | PRÉVU | — | — | D11 mineurs : « Abmelden » par ancre schale-abmelden ; marque « réacti |
-| P3 P04 | 39 | M3 | ? | PRÉVU | — | — | lot j : TeamChat et MitteilungenZentrale en nurLesen={false} explicite |
-| P3 P05 | 39 | M3 | ? | PRÉVU | — | — | ba-01-ma V-18/19 : « Heute » transmet abschnitt, onTeamGruppe, onBrett |
-| P3 P06 | 39 | M3 | ? | PRÉVU | — | — | A2-ma-19 et ANCIENS A3 : au téléphone, le Bereich ouvert revient dans  |
-| P3 P07 | 39 | M3 | ? | PRÉVU | — | — | T36 W3 : MsgsView sort d'App.jsx ; ✎/🗑 seulement sur ses propres mess |
-| P3 P08 | 39 | M3 | M3.app37 | PRÉVU | — | — | D10 Stunden v5 du MA : banc témoin, le code est déjà couvert par maDes |
-| P3 P09 | 39 | M3 | M3.app37 | PRÉVU | — | — | D25 ba-06 aup-uk-01/02, dt-01, B3 |
-| P3 P10 | 39 | M3 | M3.app37 | PRÉVU | — | — | Josan G3 : portes d'Antrag (ANTRAG_TUER_ARTEN) — partagé avec le plan  |
-| P3 P11 | 39+ | M3 | M3.lohnein | PRÉVU | — | — | Zentrale à 390 px : bande sans débordement (voile collant, bagues remi |
-| P3 P12 | 39+ | M3 | M3.lohnein | PRÉVU | — | — | V-19 à 1440 : la section PSA dépliée vient à l'écran |
-| P3 P13 | 39+ | M3 | M3.app37 | PRÉVU | — | — | T28 : 25 listes vides disent « nicht geladen » quand la source tombe |
-| P3 P14 | 39+ | M3 | M3.app37 | PRÉVU | — | — | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier |
-| P3 P15 | 39+ | M3 | M3.rech | PRÉVU | — | — | l-revue-b n°48–59 : correction sans ligne refusée (zeilenIndex) ; même |
-| P3 P16 | 39+ | M3 | M3.lohnein | PRÉVU | — | — | Stammdaten à 390 px : tableaux Funktionen en cartes ; plus de toast pa |
-| P3 P17 | 39+ | M3 | M3.rech | PRÉVU | — | — | A6 : ErloesSchirm en cartes à 390 px (une carte par jour) |
-| P4 GF-01 | 39 | M5 | ? | PRÉVU | — | — | gf38 L1–L4 : Aufgabenblick et Kontrolle du GF dans le GF-Cockpit |
-| P4 GF-02 | 39 | M5 | ? | PRÉVU | — | — | gf38 L5 : Leitlinien de la GF (`state:gfleitlinien`, droit `schreiben. |
-| P4 GF-03 | 39 | M5 | ? | PRÉVU | — | — | T36 W3 : MsgsView dans le profil GF |
-| P4 GF-09 | 39+ | M5 | ? | PRÉVU | — | — | T28 : listes vides du GF-Cockpit, de la Statistik et de 25 écrans dise |
-| P4 GF-16 | 39+ | M5 | ? | PRÉVU | — | — | D3 / T1 / R1–R3 : garde SERVEUR des Aufgaben et Berichte (geprüft, vid |
-| P4 GF-18 | 39+ | M5 | ? | PRÉVU | — | — | rev-koordination : « Verknüpfen » ne renvoie plus titre ni porteur d'u |
-| P4 SM-01 | 39 | M5 | ? | PRÉVU | — | — | smart-ki parts 1–6 : bouton « Assistent KI » ; la direction pilote ell |
-| P4 SM-02 | 39 | M5 | ? | PRÉVU | — | — | Josan G3 (L07) : l'assistant prépare aussi Krank et Material, pas seul |
-| P4 SM-03 | 39+ | M5 | ? | PRÉVU | — | — | JA7 Kennzahlen « vorlauf » : le pire cas = le plus PETIT délai |
-| P4 SM-13 | 39+ | M5 | ? | PRÉVU | — | — | Daueraufträge : « verpasst » ne compte que les échéances passées (tolé |
+| P2 F1 | 39 (Worker) ; branches a/t18-1112, m2/t1 | M4 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T18 sauvegardes (SQL + Worker) |
+| P3 P01 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T48 Bautagebuch v2 : le journal de chantier par entrée, côté serveur |
+| P3 P02 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T01 : la déclaration d'Arbeitsunfall part en file d'attente hors ligne |
+| P3 P03 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D11 mineurs : « Abmelden » par ancre schale-abmelden ; marque « réacti |
+| P3 P04 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | lot j : TeamChat et MitteilungenZentrale en nurLesen={false} explicite |
+| P3 P05 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | ba-01-ma V-18/19 : « Heute » transmet abschnitt, onTeamGruppe, onBrett |
+| P3 P06 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | A2-ma-19 et ANCIENS A3 : au téléphone, le Bereich ouvert revient dans  |
+| P3 P07 | 39 | M3 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T36 W3 : MsgsView sort d'App.jsx ; ✎/🗑 seulement sur ses propres mess |
+| P3 P08 | 39 | M3 | M3.app37 | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D10 Stunden v5 du MA : banc témoin, le code est déjà couvert par maDes |
+| P3 P09 | 39 | M3 | M3.app37 | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D25 ba-06 aup-uk-01/02, dt-01, B3 |
+| P3 P10 | 39 | M3 | M3.app37 | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Josan G3 : portes d'Antrag (ANTRAG_TUER_ARTEN) — partagé avec le plan  |
+| P3 P11 | 39+ | M3 | M3.lohnein | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Zentrale à 390 px : bande sans débordement (voile collant, bagues remi |
+| P3 P12 | 39+ | M3 | M3.lohnein | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | V-19 à 1440 : la section PSA dépliée vient à l'écran |
+| P3 P13 | 39+ | M3 | M3.app37 | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T28 : 25 listes vides disent « nicht geladen » quand la source tombe |
+| P3 P14 | 39+ | M3 | M3.app37 | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier |
+| P3 P15 | 39+ | M3 | M3.rech | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | l-revue-b n°48–59 : correction sans ligne refusée (zeilenIndex) ; même |
+| P3 P16 | 39+ | M3 | M3.lohnein | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Stammdaten à 390 px : tableaux Funktionen en cartes ; plus de toast pa |
+| P3 P17 | 39+ | M3 | M3.rech | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | A6 : ErloesSchirm en cartes à 390 px (une carte par jour) |
+| P4 GF-01 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | gf38 L1–L4 : Aufgabenblick et Kontrolle du GF dans le GF-Cockpit |
+| P4 GF-02 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | gf38 L5 : Leitlinien de la GF (`state:gfleitlinien`, droit `schreiben. |
+| P4 GF-03 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T36 W3 : MsgsView dans le profil GF |
+| P4 GF-09 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T28 : listes vides du GF-Cockpit, de la Statistik et de 25 écrans dise |
+| P4 GF-16 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D3 / T1 / R1–R3 : garde SERVEUR des Aufgaben et Berichte (geprüft, vid |
+| P4 GF-18 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | rev-koordination : « Verknüpfen » ne renvoie plus titre ni porteur d'u |
+| P4 SM-01 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | smart-ki parts 1–6 : bouton « Assistent KI » ; la direction pilote ell |
+| P4 SM-02 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Josan G3 (L07) : l'assistant prépare aussi Krank et Material, pas seul |
+| P4 SM-03 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | JA7 Kennzahlen « vorlauf » : le pire cas = le plus PETIT délai |
+| P4 SM-13 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Daueraufträge : « verpasst » ne compte que les échéances passées (tolé |
 | P4 SM-17 | DÉJÀ (prod/39) | M5 | ? | PRÉVU | — | — | Suite Josan G1–G8 |
-| P4 PN-12 | 39 | M5 | ? | PRÉVU | — | — | T48 Bautagebuch v2 |
-| P4 PN-15 | 39+ | M5 | ? | PRÉVU | — | — | Renommer une Baustelle garde coordonnées vérifiées et adresse du Kaste |
-| P4 ST-01 | 39 | M5 | ? | PRÉVU | — | — | D9 : Kosten/Erlös je Mitarbeiterstunde sur les heures du Lohn |
-| P4 ST-09 | 39+ | M5 | ? | PRÉVU | — | — | A6 : ErloesSchirm (sous AUS) en cartes à 390 px, liste entière |
-| P4 MT-11 | 39 | M5 | ? | PRÉVU | — | — | D23 Material-Postfach, ba05 wagon 2 (K-01, R-02) |
-| P4 KS-01 | 39 | M5 | ? | PRÉVU | — | — | D4 Rückzahlung-garde : Rückforderung seulement pour une Anfrage genehm |
+| P4 PN-12 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T48 Bautagebuch v2 |
+| P4 PN-15 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Renommer une Baustelle garde coordonnées vérifiées et adresse du Kaste |
+| P4 ST-01 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D9 : Kosten/Erlös je Mitarbeiterstunde sur les heures du Lohn |
+| P4 ST-09 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | A6 : ErloesSchirm (sous AUS) en cartes à 390 px, liste entière |
+| P4 MT-11 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D23 Material-Postfach, ba05 wagon 2 (K-01, R-02) |
+| P4 KS-01 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D4 Rückzahlung-garde : Rückforderung seulement pour une Anfrage genehm |
 | P4 KS-05 | 39+ (sinon 40) | M4 (résolution) | M4.hotfix-tank | EN COURS | origin/m4/t39-ks05-1114 @5ee40d6282 (4 rouges) ; recalé ANNULÉ par M4 | 2026-11-14T09:13Z | T40 étape 5 : l'alerte de consommation calculée par le serveur comme p |
-| P4 FZ-15 | 39 | M5 | ? | PRÉVU | — | — | fzteam : Teamleiter voit « Fahrzeuge meines Teams » en lecture |
-| P4 UK-02 | 39 | M5 | ? | PRÉVU | — | — | T10 : Kaution, clés, état des lieux |
-| P4 UK-03 | 39 | M5 | ? | PRÉVU | — | — | D25 aup-uk-01/02, dt-01 + B3 (anlegen mit Vertrag, Buchhaltung, Suche) |
-| P4 UK-04 | 39+ | M5 | ? | PRÉVU | — | — | aup-uk-03 : le Belegungsbuch compte la part du loyer de chaque mois au |
-| P4 VW-01 | 39 | M5 | ? | PRÉVU | — | — | AV-02, AD-2, AD-3 (décision du propriétaire 11.11) + AV-01, 03–07, 09– |
-| P4 VW-07 | 39+ | M5 | ? | PRÉVU | — | — | « Dokument anfordern: <type> » sur chaque bouton du radar « Wer ist ni |
-| P4 VW-08 | 39+ | M5 | ? | PRÉVU | — | — | Stammdaten 390 px : FUNKTIONEN, DOPPELFUNKTIONEN, KOMBINATIONEN en car |
-| P4 VW-09 | 39+ | M5 | ? | PRÉVU | — | — | design-stamm-5 : 2 tailles au jeton de taille ; 3 champs Kraftstoff en |
-| P4 VW-10 | 39+ | M5 | ? | PRÉVU | — | — | Stammdaten A1 : lecture des comptes ratée → pas de toast par-dessus l' |
-| P4 VW-12 | 39+ | M5 | ? | PRÉVU | — | — | ZahlFeld partagé (Kraftstoff-Einstellungen, WegToleranz, AZK, Büro, Na |
+| P4 FZ-15 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | fzteam : Teamleiter voit « Fahrzeuge meines Teams » en lecture |
+| P4 UK-02 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | T10 : Kaution, clés, état des lieux |
+| P4 UK-03 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | D25 aup-uk-01/02, dt-01 + B3 (anlegen mit Vertrag, Buchhaltung, Suche) |
+| P4 UK-04 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | aup-uk-03 : le Belegungsbuch compte la part du loyer de chaque mois au |
+| P4 VW-01 | 39 | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | AV-02, AD-2, AD-3 (décision du propriétaire 11.11) + AV-01, 03–07, 09– |
+| P4 VW-07 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | « Dokument anfordern: <type> » sur chaque bouton du radar « Wer ist ni |
+| P4 VW-08 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Stammdaten 390 px : FUNKTIONEN, DOPPELFUNKTIONEN, KOMBINATIONEN en car |
+| P4 VW-09 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | design-stamm-5 : 2 tailles au jeton de taille ; 3 champs Kraftstoff en |
+| P4 VW-10 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | Stammdaten A1 : lecture des comptes ratée → pas de toast par-dessus l' |
+| P4 VW-12 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef (contrôle CTRL E13) | 2026-11-14T09:16Z | ZahlFeld partagé (Kraftstoff-Einstellungen, WegToleranz, AZK, Büro, Na |
 | P1 P04 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | L-D7 v2 : le Brutto libéré n'est lu qu'avec le droit `lohn.freigabe_br |
 | P1 P05 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | Le Stundenlohn d'un MA retiré se tait au serveur pour qui n'a pas lohn |
 | P1 P06 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | Journaux de clôture en ajout seul (monatsabschluss_verlauf, buero_absc |
@@ -167,7 +167,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 A7 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Note : corriger/retirer un Notenpunkt exige `sonder.note_korrigieren`  |
 | P2 A8 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Führerschein GF : « Standard wiederherstellen » ne reprend plus le dro |
 | P2 A14 | 41 | M4 | M4.A.mig | PRÉVU | — | — | rechte_setzen : le nom de rôle (303000) et le mot « chefin » corrigé d |
-| P2 A15 | 41 | M4 | M4.a2-droits | PRÉVU | — | — | rechte_rt seulement avec une session (aucun abonnement Realtime anonym |
+| P2 A15 | 41 | M4 | M4.a2-droits | EN PROD (retiré du 41) | RENDU 20261114T091207Z-M2_a2-droits-M4-lha9 | 2026-11-14T09:16Z | rechte_rt seulement avec une session (aucun abonnement Realtime anonym |
 | P2 B1 | 41 | M4 | M4.A.mig | PRÉVU | — | — | Verlauf des sortis : le Stundenlohn d'un MA retiré se tait au serveur  |
 | P2 B3 | 41 | M4 | M4.ausgabe-art | PRÉVU | — | — | Datencenter ne charge que les sources des catégories visibles (Lohn, A |
 | P2 B11 | 41 | M4 | M4.ausgabe-art | PRÉVU | — | — | E-mail gardé : une version d'Audit-Mappe nomme la personne, jamais son |
@@ -344,7 +344,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P1 P59 | 42 | M3 | M3.rech | PRÉVU | — | — | PJ-04 : la correction manuelle de l'Ist change aussi les tableaux KW / |
 | P1 P60 | 42 | M3 | M3.app37 | PRÉVU | — | — | D2 reste : L-M12 (Statistik ≠ paie, FinanzenView) ; banc rouge R3.3 lo |
 | P1 P61 | 42 | M3 | M3.lu | PRÉVU | — | — | Vorschuss : la feuille C2Vorschuss n'est pas atteinte, jamais testée e |
-| P2 A9 | 42 | M4 | M4.a2-droits | PRÉVU | — | — | Masque du permis côté client : sans `sonder.fuehrerschein_pflegen`, la |
+| P2 A9 | 42 | M5 | M5 Fuhrpark | PRÉVU | — | — | Masque du permis côté client : sans `sonder.fuehrerschein_pflegen`, la |
 | P2 A11 | 42 | M4 | M4.A.mig | PRÉVU | — | — | Teamleiter et paie : accès à toute la paie (lecture, ou écriture) — la |
 | P2 A12 | 42 | M4 | M4.A.mig | PRÉVU | — | — | Matrice incohérente B4 : QM a `ansicht.medizinisch` sans droit de lect |
 | P2 A16 | 42 | M4 | M4.A.mig | PRÉVU | — | — | Wochenplan : seul `schreiben.plan` écrit le plan côté serveur (RPC + p |
@@ -494,18 +494,18 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 UK-11 | 43 → 41 | M5 | ? | PRÉVU | — | — | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, |
 | P4 UK-14 | 43 (abandon de 422000/422200 : couvert) | M5 | ? | PRÉVU | — | — | s-flotte : montants Miete et état de la Kaution aux seuls profils arge |
 | P4 VW-19 | 43 | M5 | ? | PRÉVU | — | — | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) |
-| AJ R6 | 39 (ajout) | M4 | ? | PRÉVU | — | — | m4/r-paie-a7-39-1114 (A7 Entwurf) |
-| AJ F4 | 39 (ajout) | M4 | ? | PRÉVU | — | — | m2/rouges-p4-39-1114 @e0a792aa57 sammler.js |
-| AJ E1-fix | 39 (ajout) | M4 | ? | PRÉVU | — | — | fix/d15-testkonten-bezug-null @07c3c9c2ff (avant C4) |
-| AJ R1 | 40 (ajout) | ? | ? | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
-| AJ R2 | 40 (ajout) | ? | ? | PRÉVU | — | — | a/g13-demo-1112 |
-| AJ R7 | 40 (ajout) | ? | ? | PRÉVU | — | — | patch R24-01 |
-| AJ R8 | 40 (ajout) | ? | ? | PRÉVU | — | — | telHref (sim5/essai-cloud-sonnet5) |
-| AJ R3 | 41 (ajout) | ? | ? | PRÉVU | — | — | a/l-refus-9 ba04-7 |
-| AJ R4 | 41 (ajout) | ? | ? | PRÉVU | — | — | m1/ba-01-eslint-profil-1112 |
-| AJ R5 | 41 (ajout) | ? | ? | PRÉVU | — | — | m2/a2-partiels-mineures-1113 (19 corr.) |
+| AJ R6 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef | 2026-11-14T09:16Z | m4/r-paie-a7-39-1114 (A7 Entwurf) |
+| AJ F4 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef | 2026-11-14T09:16Z | m2/rouges-p4-39-1114 @e0a792aa57 sammler.js |
+| AJ E1-fix | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef | 2026-11-14T09:16Z | fix/d15-testkonten-bezug-null @07c3c9c2ff (avant C4) |
+| AJ R1 | 40 (ajout) | M3 | M3 C-CSS | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
+| AJ R2 | 40 (ajout) | M5 | M5 C4 | PRÉVU | — | — | a/g13-demo-1112 |
+| AJ R7 | 40 (ajout) | M4 | M4 VERLAUF | PRÉVU | — | — | patch R24-01 |
+| AJ R8 | 40 (ajout) | M3 | M3 C-MA-b | PRÉVU | — | — | telHref (sim5/essai-cloud-sonnet5) |
+| AJ R3 | 41 (ajout) | M5 | M5 C3 | PRÉVU | — | — | a/l-refus-9 ba04-7 |
+| AJ R4 | 41 (ajout) | M3 | M3 C-MA-b | PRÉVU | — | — | m1/ba-01-eslint-profil-1112 |
+| AJ R5 | 41 (ajout) | M3 | M3 réparti | PRÉVU | — | — | m2/a2-partiels-mineures-1113 (19 corr.) |
 | AJ 5C-R1 | 41 (ajout) | M3 | ? | PRÉVU | — | — | m3/t36-w1-37-1113 @709dfbf88f (jeton App.jsx) |
-| AJ F3 | 42 (ajout) | ? | ? | PRÉVU | — | — | Woche archivieren sur RPC 402100 (jamais 429970) |
+| AJ F3 | 42 (ajout) | M3 | M3 C-PLAN-a | PRÉVU | — | — | Woche archivieren sur RPC 402100 (jamais 429970) |
 | AJ R9 | 43 (ajout) | M4 | ? | PRÉVU | — | — | allumer anschlaege:nur_besetzte_rollen |
 | AJ R10 | 43 (ajout) | M4 | ? | PRÉVU | — | — | porte e42_40 (lire état prod d'abord) |
 | AJ UK-12 | 41 (ajout) | M5 | ? | PRÉVU | — | — | déjà en prod : retirer du 41 après contrôle visuel |
