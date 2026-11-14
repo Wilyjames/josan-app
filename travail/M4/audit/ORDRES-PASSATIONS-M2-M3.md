@@ -2,7 +2,7 @@
 Démarré 05:30Z. **Heure de fin visée : 07:00Z.** PROD = origin/coord/train-ecrans-5 @86cba9abef.
 Sources (en cours) : passation/M2-chef-37, passation/M2-vers-M1 (42 fichiers), passation/M3, passation/M4-M5, passation/M1-M3, travail/chef-36 (GO-36, gel/balayage-62, gel/c15-13), travail/chef-37 (WAGONS.md, GO-EXPRESS-LN, express-ln/RESULTATS-chef37, suite-37/LISEZ-MOI), travail/chef-38 (ORDRE-38, REPARTITION-AUDIT-38-39, ENTREE-38, OUBLIES-REPARTITION, VISUEL-38), travail/chef-39 (PLAN-39, D11-TRI, D26-TRI).
 Non lus comme sources d'ordres : les sorties de bancs et listes de lecteurs de chef-36/chef-37 (lecteurs-*, suite-*, rejeu-*, final-*, *-propres, moitie-*, full-*, gp-/sp-*, procedures-587, pglite-hors-340, nav-exclus) — ce sont des journaux de tests, pas des ordres.
-Comptes : paquet B fait (190 : 91 EN PROD, 99 PAS EN PROD) ; paquets A (M2-vers-M1) et C (chef-38 + passations) en cours.
+Comptes : B (190 : 91 EN PROD, 99 PAS) et C (139 : 64 EN PROD, 75 PAS) faits ; paquet A (M2-vers-M1) en cours.
 
 ## Paquet B — chef-36, chef-37, chef-39 (190 lignes : 91 EN PROD, 99 PAS EN PROD)
 PROD = origin/coord/train-ecrans-5 @86cba9abef. Train 38 posé en prod par le squash d1566eb86a de a/train38-1113 @945914d17c : « ANC38 » = commit ancêtre de 945914d17c, donc contenu en prod. Train 39 (a/train39-1113, a/train39b-1113 @536a7f2678) jamais posé (HALTE propriétaire 05:05Z) : non ancêtre de la prod.
@@ -201,3 +201,171 @@ COMPTES : 190 lignes — 91 EN PROD — 99 PAS EN PROD. (« conforme » = un ord
 | PLAN-39.md:185 | 14.11 04:39Z | propriétaire | Tout allumer, seule condition le visuel CSS ; 11 absents du 38 → 39 avant 08:00Z | PAS EN PROD | allumage non prouvable dans le dépôt ; 39 arrêté @536a7f2678 non ancêtre |
 | PLAN-39.md:186 | 14.11 05:05Z | propriétaire | HALTE : 39 arrêté, gel et pose annulés ; chef-37 à l'audit AX1-m2-1 | PAS EN PROD | conforme : 536a7f2678 non ancêtre de la prod |
 | D26-TRI.md:11 + PLAN-39.md:98 | 13.11 20:30Z | M4 | AV-02 : la prod (p046) gagne ; AV-21 : garder la prod (ba-08) | EN PROD | p046 92a6877430 et ba-08 3705fab678 ancêtres de la prod |
+
+## Paquet C — chef-38 + passations M2-chef-37, M3, M4-M5, M1-M3 (139 lignes : 64 EN PROD, 75 PAS EN PROD)
+PROD = origin/coord/train-ecrans-5 @86cba9abef. Le train 38 est entré en prod par un SQUASH : d1566eb86a « pose groupée (squash de a/train38-1113 @945914d17c) ». Un wagon monté dans a/train38-1113 (ancêtre de 945914d17c) a donc son contenu dans la prod ; la preuve donnée est un fichier:ligne ou une migration de la prod. Le train 39 (a/train39-1113) N'EST PAS en prod (aucune migration ≥ 432920 dans la prod).
+
+Fichiers lus en entier :
+- /root/bus/travail/chef-38/ : ORDRE-38.md (402 l.), REPARTITION-AUDIT-38-39.md (100 l.), ENTREE-38.md (76 l.), OUBLIES-REPARTITION.md (43 l.), VISUEL-38.md (34 l.)
+- /root/bus/passation/M2-chef-37/ : ETAT-1455Z.md, PASSE-PROFOND.md
+- /root/bus/passation/M3/ : css37-FICHE.md
+- /root/bus/passation/M4-M5/ : TRANSFERT.md
+- /root/bus/passation/M1-M3/ : M1-VERS-M3.md, M3-VERS-M1.md, PROTOCOLE.md (règles seules, aucun lot), SUIVI-LIAISON.md, SUIVI-PROD-M3.md
+
+COMPTES : 139 lignes · EN PROD : 64 · PAS EN PROD : 75
+
+Abréviations des sources : ORDRE = ORDRE-38.md · REPART = REPARTITION-AUDIT-38-39.md · ENTREE = ENTREE-38.md · OUBLIES = OUBLIES-REPARTITION.md · VISUEL = VISUEL-38.md · ETAT37 = ETAT-1455Z.md · PASSE37 = PASSE-PROFOND.md · FICHE-CSS = css37-FICHE.md · TRANSFERT = TRANSFERT.md · M1→M3 = M1-VERS-M3.md · M3→M1 = M3-VERS-M1.md · LIAISON = SUIVI-LIAISON.md · SUIVI-M3 = SUIVI-PROD-M3.md. Les adresses de fenêtres (M1.ba-24…) sont des rôles, pas des personnes.
+
+## A. Wagons du train 38 montés et EN PROD
+
+| source (fichier:ligne) | date | qui | ce qui était demandé | état | preuve |
+|---|---|---|---|---|---|
+| ENTREE:7 ; ORDRE:23,36,180,358,375,378 ; VISUEL:128 | 13.11 | coordinateur | Monter t06 (changer un congé déjà accordé), migration 418450 renommée 432320 | EN PROD | supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql ; src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:16 (DatumFeld, correctif du 17:11Z) |
+| ENTREE:8 ; ORDRE:19,98,157,170,181,359 ; VISUEL:130 ; SUIVI-M3:16 | 13.11 | coordinateur | Monter T02 (dégât sur chaque véhicule), migration 418480 renommée 432330 | EN PROD | supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql |
+| ORDRE:373 | 13.11 16:55Z | propriétaire (règle) | Retirer le nom réel d'une personne d'un banc de T02 | EN PROD | src/modules/fuhrpark/__tests__/ba05-terrain-fotos.test.js:26 (pseudonyme) |
+| LIAISON:17 ; SUIVI-M3:7 | 13.11 08:41Z | coordinateur | Épingle audit-ba01 ④ : porteur au 38 (code T02 corrigé) | EN PROD | src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:106 (commit b5925c96b2, monté au 38) |
+| ENTREE:10 ; ORDRE:45,387,397,398 ; REPART:29 ; M1→M3:34 ; SUIVI-M3:23 | 13.11 | coordinateur | Monter C6 + preuve paie | EN PROD | src/__tests__/allumage-c6/c6-preuve-avant-apres.test.js:1 (monté ac3fb7a389) |
+| ENTREE:12,70 ; ORDRE:46,108,120,125,131,136,354,384,387 ; REPART:45 ; VISUEL:132 | 13.11 | coordinateur | Monter A2-droits-03 (parties 1 et 2, migration 432540) | EN PROD | supabase/migrations/20261113432540_m2_verdienst_eigen_ohne_wirkung.sql |
+| ENTREE:16 ; ORDRE:11,27,356,380,382,384,385,390,393 ; OUBLIES:115 ; REPART:34 ; VISUEL:139 | 13.11 | coordinateur | Monter A3-01 + notiz, migration 432410 renommée 432910 | EN PROD | supabase/migrations/20261113432910_a3_fahrzeug_notiz_eng.sql |
+| ENTREE:17 ; ORDRE:22,35,99 ; OUBLIES:86 ; REPART:63 | 13.11 | coordinateur | Monter A2' (s-lib37), 431440 renommée 432750 (le brouillon 439990 est le même lot) | EN PROD | supabase/migrations/20261113432750_app_state_datei_waise_marke.sql |
+| ORDRE:381,384 | 13.11 18:22Z | coordinateur | Correctif du chef : banc datei-waise, vraie table arbeitsunfaelle | EN PROD | src/__tests__/s-lib37-waise/datei-waise-marke-pglite.test.js:11 |
+| ENTREE:45 ; ORDRE:24,74 ; OUBLIES:86 | 13.11 | coordinateur | Monter fileindex Dispo, 432350 renommée 432770 | EN PROD | supabase/migrations/20261113432770_app_state_fileindex_dispo_eng.sql |
+| ENTREE:18 ; ORDRE:271,275,345 | 13.11 12:40Z | coordinateur | Monter perf b1 ⑥, 431160 refusée puis 432580 avec classes | EN PROD | supabase/migrations/20261113432580_m2_ma_zellen_index.sql |
+| ENTREE:19 ; ORDRE:26,258,352,375,377 ; VISUEL:129 | 13.11 | coordinateur | Monter T07 Bußgeld (432370) avec title sur les 2 boutons | EN PROD | supabase/migrations/20261113432370_t07_lohnabzug_fuhrpark_schreibmatrix.sql ; src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 |
+| ORDRE:372 | 13.11 16:41Z | propriétaire (règle) | Retirer un nom de personne d'un commentaire de T07 | EN PROD | src/modules/lohn/fuhrparkAbzug.js:47 (plus de nom) |
+| ENTREE:25,26 ; ORDRE:48,141,164,166,265-268,282,283,296,300,351 | 13.11 | coordinateur + audit | Monter a2-durch (min3 + min4 + a2-durch-fix remis), sans ligne insérée en src/lib, cloche appelée AVANT le commentaire | EN PROD | src/lib/ketten/repository.js:728 (appel glockeFuerFehlendeFreigabe avant « // ») ; src/__tests__/audit-a2-partiels-1113/durchfuehrung-cadenas.rouge.test.js:1 |
+| ENTREE:27 ; ORDRE:47,183 ; OUBLIES:91 | 13.11 | coordinateur | Monter a2-modules mineures | EN PROD | src/modules/rueckgaengig/__tests__/faute-a2-modules-02.rouge.test.js:1 |
+| ENTREE:30,69 ; ORDRE:18,110,119,185,198-200 ; OUBLIES:85 ; REPART:31 | 13.11 | coordinateur | Monter T18 sauvegardes, 401800/810/820 renommées 432690/700/710 | EN PROD | supabase/migrations/20261113432690_t18_sicherung_taeglich_und_aussen.sql, …432700_t18_sicherung_robot.sql, …432710_t18_sicherung_export_scheiben.sql |
+| ORDRE:194,199 | 13.11 10:45Z | propriétaire | Fiche FR simple d'installation du Worker T18 | EN PROD | docs/sicherung/INSTALLATION-SIMPLE.md (fichier de la prod) |
+| ENTREE:32,71 ; ORDRE:121,124,288 ; OUBLIES:93 ; LIAISON:20 | 13.11 | coordinateur | T33 : branche neuve (revert du revert, chapitres sans barrel) | EN PROD | src/modules/tutorial-integriert/TutorialAnstoss.jsx:44 (kapitel/register.js) |
+| ENTREE:33,72 ; ORDRE:121,124,149,154,159,171,322,325,340 ; VISUEL:133 | 13.11 | coordinateur | A2-ma-07 (mtFoto) : branche neuve, it A2-ma-07 remis | EN PROD | src/__tests__/audit2-1113/a2-ma/a2-ma-06-07-material-browser.test.js:46 |
+| ENTREE:38 ; ORDRE:52,150,383,397 ; FICHE-CSS:32 ; SUIVI-M3:9 ; VISUEL:131 ; M1→M3:19 | 13.11 | coordinateur | Monter T32 (ui:zentrale_kopf) | EN PROD | src/modules/gemeinsam/ZentraleKopf.jsx:1 ; src/modules/dokumentation/components/DokumentationBereich.jsx:31 |
+| ENTREE:40,61 ; ORDRE:58,377 ; LIAISON:14 ; SUIVI-M3:19 | 13.11 | coordinateur | Monter T50 (voie principale, mesure) | EN PROD | src/modules/dispoteam/nachrichtenRepository.js:208 |
+| ENTREE:58 ; ORDRE:28,132,263,396 ; OUBLIES:89 ; REPART:35,49 ; VISUEL:140 | 13.11 | coordinateur | Monter A2-sql mineures 06-29 (432420…520 et provisoires 439901-904) renommées 432800…432890 | EN PROD | supabase/migrations/20261113432800_a2m_buero_tag_storniert.sql … 20261113432890_a2m_plan_woche_archiv_garde.sql (439901 = 432800, même md5 4ffab3ec) |
+| OUBLIES:96 ; ORDRE:381 ; VISUEL:137 | 13.11 | coordinateur | Monter uk-06/07 | EN PROD | src/__tests__/m2-s-chantier/uk-n1-lectures-ecritures.test.js:42 |
+| OUBLIES:98 ; ORDRE:381 ; VISUEL:138 | 13.11 | coordinateur | Monter la cloche client (hotfix-team-glocke) | EN PROD | src/__tests__/hotfix-team-glocke-1111/team-glocke-client.test.js:1 |
+| OUBLIES:98 ; ORDRE:381 | 13.11 | coordinateur | Monter ba07-07 | EN PROD | src/modules/assistent/__tests__/kein-modell-netz-16.test.js:15 |
+| OUBLIES:98 ; ORDRE:381 ; PASSE37:22 | 13.11 | coordinateur | Monter wocheArchivieren idem (FAKTEN idempotence) | EN PROD | docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-30.kontrolle.json:5517 |
+| OUBLIES:114 ; ORDRE:382 ; VISUEL:141 | 13.11 18:29Z | coordinateur | Embarquer le hotfix ArbZG GF 432650 | EN PROD | supabase/migrations/20261113432650_hotfix_arbzg_ausnahme_4_tage_je_baustelle.sql |
+| ORDRE:367,377 | 13.11 17:24Z | coordinateur | Hotfix ArbZG GF 432610 | EN PROD | supabase/migrations/20261113432610_hotfix_arbzg_ausnahme_gf_ref_und_tage.sql |
+| ORDRE:396 ; TRANSFERT:36 | 13.11 | coordinateur | Hotfix GF + pause (432660) | EN PROD | supabase/migrations/20261113432660_hotfix_arbzg_pause_der_paie.sql |
+| OUBLIES:115 ; ORDRE:140,147,254,353,373 ; REPART:34,48 ; TRANSFERT:34 | 13.11 | coordinateur | Monter torWache / maregel 432530 (provisoire 439999) | EN PROD | supabase/migrations/20261113432530_m2_app_state_ma_schreiben_nur_regel.sql |
+| ORDRE:158,222,347,377 ; VISUEL:134 | 13.11 | coordinateur | Monter permis TL/EL v4, 432210 renommée 432600 | EN PROD | supabase/migrations/20261113432600_m2_fuhrpark_fuehrerschein_tl_el_v4.sql |
+| ORDRE:240-243,349,382,386 ; PASSE37:57 ; VISUEL:127 | 13.11 | coordinateur | Monter .jv-namen puis jv-v10 (carte « Josan warnt vor ») | EN PROD | src/styles/refonte/assistenz.js:218 |
+| ORDRE:280,357 ; LIAISON:32 | 13.11 12:39Z | coordinateur | Fiche docs/schalter de postfach:domaenen (334) | EN PROD | docs/schalter/postfach-domaenen.md (fichier de la prod, monté a10598415e) |
+| ORDRE:341,373 ; VISUEL:136 | 13.11 16:05Z | coordinateur | Monter a2-gestes A2-gestes-03, décision (b) (pas de gestes monat-zu) | EN PROD | src/__tests__/audit2-1113/a2-gestes/a2-gestes-03-board-monat-abgeschlossen.test.js:1 |
+| ORDRE:373-376,386,387 | 13.11 | coordinateur + audit | 432630 classe audit_g6 (v3 après le rouge wache1) | EN PROD | supabase/migrations/20261113432630_a_mig_klasse_audit_g6_nz_sicherung.sql:2 (v3) |
+| ORDRE:386 | 13.11 18:50Z | coordinateur | Monter t37-welt | EN PROD | src/lib/__tests__/t37-arbzg-streng-server-pglite.test.js:20 |
+| ORDRE:204,205,346 ; REPART:60 ; PASSE37:8,15 | 13.11 10:55Z | coordinateur | 420800 de smart-ki sort, remplacée par 432560 (PT409) | EN PROD | supabase/migrations/20261113432560_pt409_konto_gedaechtnis.sql |
+| REPART:47,96 ; ORDRE:389 | 13.11 19:31Z | coordinateur | 432670 hotfix Tank Anfrage, en hotfix si nav verte | EN PROD | supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql |
+| REPART:46 | 13.11 | propriétaire (hotfix) | Écran Arbeitszeitregelung an/aus (432620 renommée 432680) | EN PROD | supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql (même md5 daa37edd que le 432620 de 92813ccd6d) |
+| REPART:72-74,89 ; ORDRE:89,96,157,259,260,395-401 ; PASSE37:67 | 13.11 21:13Z | coordinateur | Gel du 38 : FAKTEN t06/T07/rueck, gate-sweep, kette, registre c-eventlog, sceaux-morts déclaré 12 | EN PROD | src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js:12 (102 déclencheurs) ; commit du gel 4d2b6100ca dans a/train38 @945914d17c (squash d1566eb86a) |
+| ORDRE:172 ; LIAISON:24 | 13.11 10:27Z | propriétaire / coordinateur | Hotfix 1f28c6c796 (Josan warnt vor regroupé), base du 38 doit le contenir | EN PROD | commit 1f28c6c796 ancêtre de la prod ; src/legacy/App.jsx:115 (vorwarnZeilen) |
+| M3→M1:26 | 14.11 03:05Z | coordinateur | Train 38 en prod | EN PROD | d1566eb86a « train 38 : pose groupée » ancêtre de 86cba9abef |
+| ENTREE:24 | 13.11 | coordinateur | G20 correctif t12 : déjà corrigé dans le 37 par 5d19e0c919 | EN PROD | commit 5d19e0c919 ancêtre de la prod (docs/schalter/ETAT-CIBLE.json) |
+| OUBLIES:119 ; REPART:61,62 | 13.11 | coordinateur | 431340 et 270900 : fichiers déjà en prod | EN PROD | supabase/migrations/20261112431340_m2_dokumente_ketten_filter_vorher.sql ; 20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql |
+| REPART:57 | 13.11 | coordinateur | dispoteam_praesenz : doublon, en prod sous 140000/140100 | EN PROD | supabase/migrations/20261103140000_dispo_praesenz_kanal.sql |
+| REPART:58 | 13.11 | coordinateur | glocke_droits…_liste remplacée par …_sachverhalt (posée) | EN PROD | supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql |
+| REPART:22 | 13.11 | coordinateur | D12 rouges-charge 3/4 : vérifier m2/charge-rouges-1112 | EN PROD | commit ec373afffa (tête de origin/m2/charge-rouges-1112) ancêtre de la prod |
+
+## B. Train 37 et lots antérieurs (passations)
+
+| source (fichier:ligne) | date | qui | ce qui était demandé | état | preuve |
+|---|---|---|---|---|---|
+| ETAT37:22-29 ; PASSE37:5,58,67-75 ; ORDRE:331,371,372 | 13.11 15:01Z | coordinateur | Sceaux-morts du 37 : choix (B), revert partiel d'a2-gestes-fix, puis GO et prod du 37 | EN PROD | caf06077b1 et 43b68e8528 ancêtres de la prod ; 37 en prod @3bba51ba4b (ancêtre) |
+| PASSE37:8-26 | 13.11 | coordinateur | Commits du 37 : PT409, T04 + t04-fix, 431120 alias, registre problemMelden, Gate Sweep, FAKTEN wocheArchivieren, it A2-ma-07 retirés, abri.mjs | EN PROD | supabase/migrations/20261112431120_m2_t38_r16_pruefer_zugang.sql:65 (« as uid ») ; 0924781959, 94c7e4dbbc, 2f2c7e4de0, a90ab751e0, ad717e56e2, 0de814f4ba, 206423872a, a0b819812a ancêtres de la prod |
+| PASSE37:57 ; ETAT37:7 | 13.11 | audit | Rouge design.klassen .jv-namen accepté, corrigé au 38 | EN PROD | src/styles/refonte/assistenz.js:218 |
+| ENTREE:60 ; ORDRE:61 | 13.11 | coordinateur | a2-outils fix + premier-tour-b : déjà au 37 | EN PROD | 4a5d554c54 et 9e10e2f557 ancêtres de la prod |
+| ENTREE:62 ; ORDRE:59,163 ; M1→M3:4,28 ; SUIVI-M3:21 | 13.11 | coordinateur | W10-glocke / L10 (M3-L10) à mettre en prod | EN PROD | 355cf9e1ba ancêtre de la prod |
+| FICHE-CSS:11 ; M1→M3:21 | 13.11 | coordinateur | H-CSS-POSTFACH : fermé, déjà en prod | EN PROD | bb1434959b ancêtre de la prod |
+| M1→M3:19 ; SUIVI-M3:21 ; LIAISON:6 | 13.11 | coordinateur | Lot 1 M3 : T34, T35, T39, T46 en prod (T45 : wagon c87c1ca2e8) | EN PROD | têtes origin/m3/t34-37-1113 @3ea5badb9f, t35-37 @3767d5a0e4, t39-37 @58f7132906, t46-37 @c936d7721f et c87c1ca2e8 ancêtres de la prod |
+| M1→M3:20 ; SUIVI-M3:21 | 13.11 | coordinateur | M3-L02 : T19 jusqu'en prod | EN PROD | origin/m3/t19-37-1113 @fc5181f2ba ancêtre de la prod |
+| M1→M3:23 ; SUIVI-M3:21 ; LIAISON:5 | 13.11 | coordinateur | M3-L05 : W1-37, W9, W11 (431200 non posée) | EN PROD | b25cca7dfd, 67a8f1ccff, af5d7aff74 ancêtres de la prod |
+| M1→M3:24 ; SUIVI-M3:13,21 | 13.11 | coordinateur | M3-L06 : Josan G1–G8 avec la migration 431320 | EN PROD | supabase/migrations/20261112431320_josan_gedaechtnis.sql ; d7e6df3295 ancêtre |
+| M1→M3:26,27 ; SUIVI-M3:21 | 13.11 | coordinateur | M3-L08 ma-l-03 et M3-L09 aup-uk-03 | EN PROD | origin/m3/ma-l-03-37-1113 @459b486029 et origin/m3/aup-uk-03-37-1113 @f263457763 ancêtres de la prod |
+| M1→M3:29,30 ; SUIVI-M3:15 ; LIAISON:10 | 13.11 | coordinateur | M3-L11 W3 Team, M3-L12 koepfe-p1 (432390/432400) | EN PROD | supabase/migrations/20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql ; 20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql ; 70f74bacff ancêtre |
+| SUIVI-M3:4 ; LIAISON:13 | 13.11 07:40Z | coordinateur | Express n°1 LN papier (M3-L04) | EN PROD | 5899d6dff3 ancêtre de la prod ; src/lib/dokument/planFolger.js:149 |
+| ENTREE:49 ; SUIVI-M3:5 ; LIAISON:19 ; M3→M1:8,26 | 13.11–14.11 | coordinateur | Express lnp3 (LN papier phase 3, plusieurs dépôts) | EN PROD | src/__tests__/hotfix-ln-papier-3-1113/ln-papier-mehrfach.test.js (pose n°9 6cbe40f20c) ; 5cc7c12202 et 51675a6977 ancêtres |
+| ENTREE:49 ; SUIVI-M3:6 ; LIAISON:15,16 ; M3→M1:7 | 13.11 08:18Z | propriétaire | Hotfix Rechnungsausgang Excel v5 (M3-L16) | EN PROD | docs/schalter/rechnung-register-v5.md (pose n°5 4f94e9ce81) ; 715a9ad661 ancêtre |
+| ENTREE:75 ; ORDRE:196 | 13.11 10:45Z | propriétaire | Nouveau logo de l'app sur le web | EN PROD | 5c0d490e0d ancêtre ; desktop/LOGO-1112-AUF-DEM-PC.md:1 |
+| REPART:90 ; TRANSFERT:33 | 13.11 19:31Z | coordinateur | Hotfix perf d'abord (chef-serveur-2) | EN PROD | af47370afa (pose groupée n°2 b52d2a13f0) ancêtre de la prod |
+
+## C. PAS EN PROD
+
+| source (fichier:ligne) | date | qui | ce qui était demandé | état | preuve |
+|---|---|---|---|---|---|
+| ENTREE:9 ; ORDRE:21,37,184,217 ; OUBLIES:102 ; REPART:29 ; M1→M3:34 | 13.11 | coordinateur | ba-03 lot 1 (420700/431250/431260) + É1 + paie + fzteam2 + lohn-04 + Q6 + ba-03/03b | PAS EN PROD | origin/m2/s-lohn04-1113 @73b8e70f30 ; origin/m2/s-lohn04-paie-1113 @60fd119355 ; 420700 (a/chef-uniques-q6-app-1112) et 431250 (a/u-app3-fzteam2-1112) absentes |
+| ENTREE:37 ; ORDRE:214-219,297,388,390,392 ; REPART:29,86,94-95 ; LIAISON:22 ; SUIVI-M3:12,18 ; M3→M1:3,10 | 13.11 | coordinateur | Paie 3 (5 rouges paie, jetons echtzeitKarte/woche) | PAS EN PROD | origin/m3/paie-rouges-38-1113 @9a72ad28b3 |
+| ENTREE:11 ; ORDRE:355,385 ; REPART:76 | 13.11 | coordinateur | a2-droits mineures 02/04/05/06 (accepté 18:41Z) | PAS EN PROD | origin/m2/a2-droits-1113 @fca815c8fa ; origin/m2/a2-droits-min37-1113 @7b1149a1ea |
+| ENTREE:13 ; ORDRE:25,237 ; OUBLIES:87,115 ; REPART:34 | 13.11 | coordinateur | Masque Verlauf des sortis (432360) / austritt renommée 432780 | PAS EN PROD | origin/m2/a2-droits-verlauf-1113 @7c8cb15515 ; aucun fichier 432780 |
+| ENTREE:14,15 ; ORDRE:360,395 ; TRANSFERT:28 | 13.11 | coordinateur | A3-lib-07/09 et A3-lib-13 machbarkeit | PAS EN PROD | origin/m1/a3-lib-fix-1113 (contient d20c94e593, 3165a92432) |
+| ENTREE:20,21,74 ; ORDRE:148,193,227-236,246-250,276-277,281,289,350 ; OUBLIES:115 ; REPART:36 | 13.11 10:45Z | propriétaire | Règle de nuit ArbZG option A sous AUS planung:arbzg_nacht, avec FAUTE-14 (a2-plan 09+14) | PAS EN PROD | origin/m2/a2-plan-09-nacht-1113 @a51c55cd1f ; origin/m2/a2-plan-14-1113 ; clé planung:arbzg_nacht absente de src et supabase |
+| ENTREE:22 ; ORDRE:182 ; OUBLIES:90 | 13.11 | coordinateur | a2-partiels 06 (432300 renommée, revert du revert) | PAS EN PROD | 20261113432300 sur origin/m2/a2-partiels-fix-1113, absente de la prod (c447b3e261 reverté par 983d589c16, les deux en prod) |
+| ENTREE:23 ; ORDRE:105,109,114,142 ; OUBLIES:90 ; REPART:35 | 13.11 | coordinateur | A2-partiels mineures | PAS EN PROD | origin/m2/a2-partiels-mineures-1113 @12a982274a |
+| ENTREE:28,29 ; ORDRE:49,50 ; OUBLIES:101 ; REPART:35 ; ORDRE:391,392,394 ; TRANSFERT:35 | 13.11 | coordinateur | a2-ma ajout + A2-ma-19 + 3 fautes / a2-ma-fix | PAS EN PROD | origin/m1/a2-ma-fix-1113 ; clé zeiten:ist_offen_bis_antwort absente de la prod |
+| ENTREE:31,36,63 ; ORDRE:51,292,306-308,314,321,344,377 ; SUIVI-M3:11 ; M3→M1:3 ; M1→M3:20 | 13.11 | coordinateur | T36 W1 + T6-03 / W1-38 | PAS EN PROD | origin/m3/t36-w1-37-1113 @709dfbf88f |
+| ENTREE:34 ; ORDRE:367 ; SUIVI-M3:23 | 13.11 | coordinateur | T36 W2 MonatView, refait sur la prod du 37 | PAS EN PROD | origin/m3/t36-w2-37-1113-wip @26cc4ec7c2 ; origin/m3/t36-w2-38-1113-wip |
+| ENTREE:35 ; M3→M1:14 | 13.11 | coordinateur | T36 W3 MsgsView + T5-03 | PAS EN PROD | origin/m3/t36-w3-38-1113 @495ece9540 |
+| ENTREE:38 ; ORDRE:54,94,388 ; FICHE-CSS:14-22 ; SUIVI-M3:10 ; REPART:36 ; M3→M1:3 ; M1→M3:19 | 13.11 | coordinateur | T28 (états d'erreur, App.jsx) | PAS EN PROD | origin/m3/t28-38-1113 @13bacaf384 ; origin/m3/t28-39-1114 @96ccacf84f |
+| ENTREE:38 ; ORDRE:53,383 ; FICHE-CSS:24-30 ; SUIVI-M3:8 ; M3→M1:9 ; M1→M3:19 | 13.11 | coordinateur | T31 (focus des fenêtres, src/lib/dialogFokus.js) | PAS EN PROD | origin/m3/t31-39-1113 @37debf804a ; dialogFokus.js absent de la prod |
+| ORDRE:383,397 ; REPART:76 | 13.11 18:30Z | coordinateur | Reste css37b (T31/T32 reste, MaPlan) | PAS EN PROD | origin/m3/t31-t32-reste-38-1113 @133a11abf9 |
+| ENTREE:39 ; ORDRE:62 ; OUBLIES:115 ; REPART:36 | 13.11 | coordinateur | T45 e7ad8b75dc : NE PAS LIVRER (le wagon c87c1ca2e8 est déjà en prod) | PAS EN PROD | origin/m3/t45-37-1113 @e7ad8b75dc (conforme à l'ordre) |
+| ENTREE:40 ; ORDRE:58,377 ; OUBLIES:115 | 13.11 | coordinateur | T50 voie (i) + regex IDIOM.anhaengen + 2 questions → 39 | PAS EN PROD | origin/m3/t50-mesure-37-1113 @ff5ea54c81 |
+| ENTREE:41 ; ORDRE:55,57,385 ; OUBLIES:92 ; REPART:38 ; SUIVI-M3:14 ; M1→M3:25 ; M3→M1:16 | 13.11 | coordinateur | L07 Josan G3 | PAS EN PROD | origin/m3/josan-g3-38-1113 @df757e4e47 ; origin/m3/josan-g3-37-1113 |
+| ENTREE:42 ; ORDRE:107,257,298,301,342,399 | 13.11 | coordinateur | verw-c | PAS EN PROD | origin/m2/verw-c-38-1113 @95fff9325c |
+| ENTREE:43 ; ORDRE:20,203-209,361 ; REPART:60 ; TRANSFERT:29 ; SUIVI-M3:23 | 13.11 | coordinateur | smart-ki (420600) | PAS EN PROD | origin/m2/s-ki37-1113 @3af1091e43 ; origin/m1/a3-lib-ki-1113 @e7a04744df ; 420600 absente |
+| ENTREE:44 ; ORDRE:56,106,137,284,287,343 ; REPART:76 | 13.11 | coordinateur | s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 (rendu complet 13:00Z) | PAS EN PROD | origin/m2/s-wagons37b-1113 @ca94bc5303 (présent dans a/train39 seulement) |
+| ENTREE:46 | 13.11 10:38Z | coordinateur | Piste ma-l-04 −2 retirée | PAS EN PROD | jamais écrit |
+| ENTREE:59 ; ORDRE:60,91 | 13.11 09:41Z | coordinateur | T51 assets : doublon, non monté (t34-a 469779fc57 au 37) | PAS EN PROD | origin/m1/ba-23-T51-37-1113 @1b1f2a83c7 (469779fc57 est ancêtre de la prod) |
+| OUBLIES:79 | 13.11 17:58Z | propriétaire | TOUT va au 38 (les retardataires au 39 avec motif) | PAS EN PROD | voir les lignes de cette section C (wagons non montés) |
+| OUBLIES:84 ; REPART:18 ; ORDRE:394 | 13.11 | coordinateur | T48 Bautagebuch v2 (432260 → 432760) | PAS EN PROD | origin/m1/ba-20-t48-v2-1113 @5eb5aae7b2 ; 432760 sur origin/m2/l-audit-mix-39-1113 |
+| OUBLIES:88 ; REPART:34 ; M3→M1:3,7 | 13.11 | coordinateur | R2 purge (432380 → 432790) | PAS EN PROD | origin/m1/ba-19-t38r16-1113 @b909d071fb |
+| OUBLIES:95 ; REPART:36,83 ; ORDRE:391,394,396 ; TRANSFERT:24 | 13.11 | coordinateur | T10 Kaution (OUI au 38) | PAS EN PROD | origin/m1/ba-22-T10-37-1113 @6d79a7e2e7 |
+| OUBLIES:97 ; REPART:37 | 13.11 | coordinateur | ba-05 wagon 2 (K-01, R-02) + ba-05-material 418400/410/420 | PAS EN PROD | origin/m1/ba-05-material-1111 (contient c33b1dec9b) |
+| OUBLIES:98 ; ORDRE:381 ; REPART:38 ; TRANSFERT:27 | 13.11 | coordinateur | lot j nurLesen (file du jeton App.jsx) | PAS EN PROD | origin/a/u-app1-j-1111 @a00889dcc4 |
+| OUBLIES:98 ; ORDRE:381 ; REPART:38 | 13.11 | coordinateur | T01 warteschlange | PAS EN PROD | origin/m1/ba-04-t01-ohne-netz-1112 @db2c8225ea |
+| OUBLIES:99 ; REPART:40 | 13.11 | coordinateur | l-audit-mix (src/lib, jetons) | PAS EN PROD | origin/a/l-audit-mix-1111 |
+| OUBLIES:100 ; REPART:39 | 13.11 | coordinateur | ba-06 (aup-uk-01/02, dt-01) + B3 | PAS EN PROD | origin/m1/ba-06-verwaltung-1111 @5ca5f3908c ; origin/m3/ba06-b3-38-1113 |
+| OUBLIES:102 ; REPART:27 ; M3→M1:10 | 11.11–13.11 | coordinateur | Lohn A–G (D13), éteint derrière ses clés | PAS EN PROD | origin/m2/lohn-entscheide-1111 @f430fb0cae ; origin/m3/paie-39-d13-1113 |
+| OUBLIES:102 ; REPART:28 ; TRANSFERT:30 | 13.11 | coordinateur | l-audit-lohn 1/2/3 (D14) | PAS EN PROD | origin/a/l-audit-lohn-1111, -2-1111, -3-1111 ; origin/m4/r-paie-d14-39-1113 |
+| OUBLIES:103 ; REPART:30 ; ORDRE:384 ; M3→M1:11,22 | 11.11 21:47 | propriétaire | AV-02 / AD-2 / AD-3 (wagon 16 ; AV-12 sorti, doublon A2-gestes-03) | PAS EN PROD | origin/m3/av02-38-1113 @3238ef5132 ; origin/m2/zero-verwaltung-av-1111 |
+| OUBLIES:115 ; REPART:36 | 13.11 | coordinateur | T05 → 39 (App.jsx) | PAS EN PROD | origin/m1/ba-21-T05-37-1113 |
+| OUBLIES:116 ; REPART:40 | 13.11 | coordinateur (avis A.mig) | Migrations retirées : 429910, 429880, 431500 v3, 431370 | PAS EN PROD | absentes de la prod ; fichiers sur origin/m2/zero-g10-verlauf-maske-1111, m2/zero-g38-pdf-1111, m2/fuehrerschein-tl-el-1112, m2/koepfe-direkt-1112 |
+| OUBLIES:117 ; REPART:40 | 13.11 | coordinateur | Au 39 avec numéro neuf : 431200 W1, 422000/422200, 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100 | PAS EN PROD | origin/m3/perf-w1-verlauf-1112 (431200), m2/s-flotte-1111 (422000/422200), m2/zero-g42-spiegel-alarm-1111, m2/zero-abschluss-journal-1111, m2/zero-ein-fix-stunden-1111, a/l-f47-f94-1111, m2/s-chantier-1111, m2/s-chantier-2-1111, a/fix32a-1111, m2/s-realtime-1111 |
+| OUBLIES:118 ; REPART:40 | 13.11 | coordinateur | Branches de code en tri : mod-tutorial, l-revue-b, fix-verw-2, ba-01-ma | PAS EN PROD | origin/a/mod-tutorial-1111 ; origin/a/l-revue-b-1111 ; origin/m3/fix-verw-2-reste-39-1113 ; origin/m1/ba-01-ma-39-1113 |
+| REPART:61,62,99 | 13.11 19:31Z | coordinateur | 431360 et 20261108990000 au 39 s'ils apportent plus que la prod | PAS EN PROD | origin/a/chef-uniques-t38-klassen36-1112 (431360) ; origin/coord/b-rouges-sondes (990000) |
+| REPART:11 ; M3→M1:11 | 13.11 | audit | D1 lohn-mineurs (155100, 190100) | PAS EN PROD | origin/coord/lohn-mineurs @14af4c53ce ; origin/m3/d1-lohn-mineurs-39-1113 |
+| REPART:12 | 13.11 | audit | D2 restes audit paie (L-M17, L-M7/L-M12, L-B2) | PAS EN PROD | jamais écrit |
+| REPART:13 ; TRANSFERT:22 | 13.11 | audit | D3 R3 koord / T1 (135300/135400 → 432920) | PAS EN PROD | origin/m2/s-koord-d3-39-1113 ; origin/coord/koord-garde-t1b |
+| REPART:14 ; TRANSFERT:23 | 13.11 | audit | D4 rueckzahlung-garde (201000) | PAS EN PROD | origin/coord/rueckzahlung-garde |
+| REPART:15 ; TRANSFERT:24,25 | 13.11 | audit | D5 ma-erreichbarkeit client | PAS EN PROD | origin/coord/ma-erreichbarkeit ; origin/m1/ba-18-d5-mig-39-1113 |
+| REPART:16 | 13.11 | audit | D6 R7 ist-maid (outil de données) | PAS EN PROD | origin/coord/ist-maid-r7 |
+| REPART:17,19 ; TRANSFERT:25 | 13.11 | audit | D7 aktueller_mitarbeiter_id et D9 stat-mineurs | PAS EN PROD | origin/m1/ba-18-d7-d9-1113 ; origin/coord/stat-mineurs |
+| REPART:18 ; M3→M1:26 | 13.11–14.11 | audit / coordinateur | D8 bascule zuweisungen → schicht_zeilen (433070) | PAS EN PROD | origin/a/d8-1114 ; 433070 absente de supabase/migrations de la prod |
+| REPART:20,21 | 13.11 | audit | D10 MaStundenV5 + MJ-D1/D3 ; D11 mineurs acceptés | PAS EN PROD | jamais écrit (aucune branche de reprise) |
+| ORDRE:190,331,339,376 ; REPART:19 ; TRANSFERT:25 ; PASSE37:14 | 13.11 | coordinateur | T03 v2 (432200 → 432590) au 38 | PAS EN PROD | origin/m1/ba-18-t03-v2-1113 ; 432590 absente |
+| ORDRE:208,223,224,370,373,379 ; REPART:46 ; LIAISON:23,25-28 ; M3→M1:14 | 13.11 | coordinateur | gf38 L1–L4, L5 Leitlinien (432570, AUS-06 432620), L6 | PAS EN PROD | origin/m3/gf-profil-38-1113 @dd8a57159c ; origin/m3/gf-profil-38-l5-1113 ; origin/m3/gf-profil-38-l6-1113-wip ; gf:profil_v2 absent |
+| REPART:55,56,66,98 | 13.11 19:31Z | coordinateur | Classe G laissée : Q1/Q4, R1 unterkunft, kvs:lohnsaetze | PAS EN PROD | origin/audit/vorschlag-g4a-leerstand ; origin/audit/vorschlag-d16-zuschlag-basis |
+| REPART:59 | 13.11 | coordinateur | 44 + 13 migrations renumérotées : preuve « déjà en prod sous X » par A.mig | PAS EN PROD | jamais écrit |
+| REPART:64 ; M3→M1:9 | 13.11 | coordinateur | design-stamm5-refus → 39 | PAS EN PROD | origin/m2/design-stamm5-refus-1112 ; origin/m3/design-stamm5-39-1113 |
+| REPART:68 ; ORDRE:195,363,394 ; M1→M3:30 ; TRANSFERT:27 | 13.11 | propriétaire / coordinateur | koepfe P2 retiré par le propriétaire ; AD-4, l-perf, vidéo et autres → 39 en tri | PAS EN PROD | koepfe P2 jamais écrit ; origin/a/l-perf-1111 |
+| REPART:69 ; ORDRE:362 | 13.11 | coordinateur | 030100 et smart.kein_modell : ne pas monter sans OUI écrit | PAS EN PROD | jamais écrit (conforme) |
+| ORDRE:293,299,302,305,307,315,326,348 | 13.11 13:16Z | propriétaire (URGENT) | « Gemeldet als » déborde à 390 px : wagon 36 (refonte + .nwahl-refus), puis rallumer josan.arbzg_tor | PAS EN PROD | origin/m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab ; src/styles.js:14305 a encore l'ancienne ligne max-width:min(22rem,80vw) |
+| ORDRE:143,144,186,235,250,367 | 13.11 09:57Z | coordinateur | T4-02 : dernier wagon du 38 (App.jsx l.9144, 9151, 10240, 10718) | PAS EN PROD | origin/m1/a3-app-1113 (banc rouge seul, correctif jamais commité) |
+| ORDRE:341 ; PASSE37:67 ; ORDRE:331 | 13.11 | coordinateur | Drehbuch a2-gestes : 2 gestes 12-03 à id réels ; instrument (a) au 39 | PAS EN PROD | jamais écrit (décision (b) au 38) |
+| ORDRE:399 | 13.11 20:47Z | coordinateur | Rejeu des sceaux du 04.12 au 39 | PAS EN PROD | jamais écrit dans la prod (train 39 non posé) |
+| ORDRE:374 ; VISUEL:120-151 | 13.11 16:54Z | propriétaire (règle) | Contrôle visuel du gel : chaque écran du 38 en 390/1440, clair/sombre, AUS/EIN, captures | PAS EN PROD | contrôle sans code ; bancs origin/m3/sicht-38-gel-1113, origin/m3/sicht-38-ui-1113 (à ne pas monter) |
+| VISUEL:153 | 13.11 21:2xZ | coordinateur | Visuel avant allumage : t06, T07, T02, permis v4 (clés AUS en prod) | PAS EN PROD | jamais écrit (aucune trace dans le dépôt) |
+| ENTREE:30,76 ; ORDRE:194,364 | 13.11 10:45Z | propriétaire | Worker T18 installé au bureau après le 38 | PAS EN PROD | geste hors dépôt, aucune preuve lisible sans lecture de la prod (interdite) ; fiche présente (section A) |
+| ENTREE:75 ; ORDRE:196 | 13.11 10:59Z | propriétaire | Recompiler exe 1.0.1 / APK versionCode 3 au bureau | PAS EN PROD | geste hors dépôt, aucune preuve dans le dépôt |
+| SUIVI-M3:9 | 13.11 09:07Z | coordinateur | T32 : chiffres « X von Y » et titres en capitales à faire valider par le propriétaire | PAS EN PROD | jamais écrit |
+| M1→M3:7-14,22 ; M3→M1:3 ; TRANSFERT:31 ; LIAISON:24 ; ORDRE:326 | 13.11–14.11 | propriétaire / coordinateur | Allumages (LN, SMART L01/L02, Josan L03, L04–L11, marge, classe C ; « TOUT ALLUMER » ; josan.vorwarnen et josan.arbzg_tor éteints) | PAS EN PROD | valeurs en base, non lisibles sans lecture de la prod (interdite) ; les clés existent dans le code (ex. src/lib/echtzeitKarte.js:193 ln:ordre_reiter) |
+| M3→M1:7 | 14.11 | coordinateur | rech : lot 39 « onglet 2025 » | PAS EN PROD | origin/m3/rech-2025-39-1114 @e8902c0214 |
+| M3→M1:8 | 14.11 | coordinateur | lnp3 : branche 39 @7fc9c626d5 et 433050 | PAS EN PROD | origin/m3/fix-verw-2-reste-39-1113 ; 433050 sur origin/m1/e7-qcm-1113 |
+| M3→M1:10 ; REPART:29 | 14.11 | coordinateur | D15 banc de rendu (app37) | PAS EN PROD | origin/m3/paie-39-d15-1113 @b89c3f5bcf |
+| M3→M1:11 | 14.11 | coordinateur | paiea39 : D1 correction src/lib, B5 étapes 1-2 | PAS EN PROD | origin/m3/d1-lohn-mineurs-39-1113 ; origin/m3/b5-entscheidung-39-1113 @b5c8ad03a7 |
+| M3→M1:12 | 14.11 | coordinateur | T40 étape 5 | PAS EN PROD | origin/m3/t40-e5-39-1113 @b7b9c5ef02 |
+| M3→M1:13 | 14.11 | coordinateur | Tutoriel 13 chapitres (39) | PAS EN PROD | origin/m3/tutorial-13-39-1113 @58fdd91534 |
+| M3→M1:15 | 14.11 04:43Z | propriétaire (TOUT ALLUMER) | Lohn-Einstellungen tranche 1 → 40 | PAS EN PROD | origin/m3/lohnein-t1-40-1114 @6295d9404d |
+| TRANSFERT:26 | 13.11 | coordinateur | E1 / E7 (432970–432990) | PAS EN PROD | origin/m1/e7-qcm-1113 |
+| TRANSFERT:1-11 | 13.11 20:13Z / 20:17Z | propriétaire | Transfert des 3/4 des fenêtres vers M5 ; jamais d'archive sans PASSÉ | PAS EN PROD | organisation des fenêtres, rien à poser dans le code |
