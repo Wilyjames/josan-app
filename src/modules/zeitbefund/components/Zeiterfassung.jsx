@@ -78,7 +78,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js"; import IstOhnePerson from "./IstOhnePerson.jsx";   // D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -823,7 +823,7 @@ export default function Zeiterfassung({
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>
           <button type="button" className="btn-prim" data-anker="ze-abschluss"
             disabled={!!abschlussSperre} title={abschlussSperre}
-            onClick={abschliessen}>{tt("Monat abschließen")}</button>
+            onClick={abschliessen}>{tt("Monat abschließen")}</button><IstOhnePerson drole={drole} toast={toast} />
         </div>
         {(() => {
           // Ce que cette porte ne fait pas, et OÙ cela se fait — écrit, pas
