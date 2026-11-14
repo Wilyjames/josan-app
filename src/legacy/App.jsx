@@ -17221,11 +17221,11 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     rd.onload=async(ev)=>{try{
       const {leseWorkbook,parseRegister,zeitraumMeldung,geldMeldung}=await import("../lib/excel.js");
       const wb=leseWorkbook(ev.target.result);
-      const rows=parseRegister(wb);
+      const RV5=await import("../modules/ln/registerV5.js");const rows=RV5.registerZeilen(wb,parseRegister);   /* HOTFIX 13.11 (propriétaire) : Rechnungsausgang « Tracker v5 », fusion par numéro — interrupteur rechnung.register_v5 (AUS = comme avant) */
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;const ersatz=registerErsatzFrage(registerVergleich(rechnreg&&rechnreg.rows,rows,data));   /* EXT-05 : das Register ersetzt den ganzen Rechnungsausgang — erst zählen und fragen (ersetzt / neu / wegfallend, betroffene Kästen) */
-      if(ersatz&&!(await frage(ersatz)))return toast(tt("Register nicht ersetzt — der bisherige Rechnungsausgang bleibt."),"warn");setRechnreg({stand:new Date().toISOString(),rows});
-      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
+      if(ersatz&&!(await frage(ersatz)))return toast(tt("Register nicht ersetzt — der bisherige Rechnungsausgang bleibt."),"warn");const neuReg=RV5.registerNachImport(rechnreg,rows);setRechnreg({stand:neuReg.stand,rows:neuReg.rows});
+      toast(neuReg.bilanz?RV5.registerImportMeldung(neuReg,alt,euro):`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.

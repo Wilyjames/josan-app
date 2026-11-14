@@ -23,7 +23,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
 import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js";
-import { erloesSchichtRepository } from "../erloesSchichtRepository.js";
+import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
 const eur = euroOderStrich;
 
@@ -54,27 +54,27 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
     try { return geldeingangJeBaustelle({ data, fin: fin || null, rechnreg, zuordnung, week }); }
     catch (e) { console.warn("[erloes] Geldeingang je Baustelle", e); return null; }
   }, [data, fin, rechnreg, zuordnung, week]);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const mehrfach = registerV5An();
 
   const melde = (text, art = "ok") => { if (toast) toast(text, art); };
   const akteur = () => (verlaufAkteur() && verlaufAkteur().name) || "";
-  const setzen = async (s, nr) => {
-    if (busy) return;
+  const setzen = async (s, nr, wegNr = "") => {   // HOTFIX 13.11 · EIN : `s.keys` = toutes les Schichten d'une Baustelle ; `wegNr` = le numéro à retirer (les autres restent) ; rend true si posé
+    if (busy) return false;
     setBusy(true);
     try {
       if (clean(nr)) {
-        await erloesSchichtRepository.zuordnen({ keys: [s.key], nr, rechnreg, akteur: akteur(), baustelle: s.baustelle });
-        melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`);
+        await erloesSchichtRepository.zuordnen({ keys: s.keys || [s.key], nr, rechnreg, akteur: akteur(), baustelle: s.baustelle, mehrere: mehrfach });
+        melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`); return true;
       } else {
         const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
-          text: `${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
+          text: `${wegNr ? "Nr. " + wegNr + " · " : ""}${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
           eingabe: { label: tt("Begründung"), pflicht: true } });
-        if (!a || !a.ok) return;
-        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text });
+        if (!a || !a.ok) return false;
+        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text, nr: wegNr });
         melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
       }
     } catch (e) {
-      melde(String((e && e.message) || e), "err");
+      melde(String((e && e.message) || e), "err"); return false;
     } finally { setBusy(false); }
   };
 
@@ -91,7 +91,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {!schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
-          : <div className="table-scroll"><table className="tbl">
+          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll"><table className="tbl">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
                 <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnung (Schicht)")}</th>
@@ -117,16 +117,16 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               </tbody>
             </table></div>}
         {geld && geld.zeilen.length > 0 &&
-          <div className="table-scroll"><table className="tbl" data-anker="erloes-geldeingang-je-baustelle">
+          <div className={mehrfach ? "table-scroll ts-karten" : "table-scroll"}><table className={mehrfach ? "tbl tbl-karten" : "tbl"} data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>
             <tbody>
               {geld.zeilen.map((z) => <tr key={z.baustelle}>
-                <td>{z.baustelle}</td>
-                <td>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
-                <td>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${eur(r.eingNetto)}${r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
-                <td><b>{eur(z.geldeingang)}</b></td>
+                <td data-lbl={mehrfach ? tt("Baustelle") : undefined}>{z.baustelle}</td>
+                <td data-lbl={mehrfach ? tt("Schichten mit Nummer") : undefined}>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
+                <td data-lbl={mehrfach ? tt("Rechnungen") : undefined}>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
+                <td data-lbl={mehrfach ? tt("Geldeingang") : undefined}><b>{eur(z.geldeingang)}</b></td>
               </tr>)}
               <tr><td><b>{tt("Summe")}</b></td><td /><td /><td><b>{eur(geld.gesamt)}</b></td></tr>
             </tbody>
