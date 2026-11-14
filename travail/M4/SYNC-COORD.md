@@ -63,3 +63,24 @@ DÉCIDÉ M4 :
 - VERLAUF ← 2 libellés Verlauf de B5 (AKTIONEN-DEMANDES.md), au 41.
 - nav37 ← bancs navigateur de P27 (gate-sweep, lauf4/kontrollen, lauf4/m4-avis-les-six, umzug/d9-pglite) et 3 de B5 (gkti).
 - CTRL ← leser-anker (StatistikBereich.jsx:1376) et befunde-01 ③ sont rouges sur la BASE : rouges en prod ou neufs ? Si neufs, ils portent le gel, va à M5 B.
+
+## 11:33Z
+FINI : prod 0 erreur. M3 : ~21 RENDUS de plus (synchro M3 11:23Z) ; plan-a a fini TOUS ses items (40, 41, 42). M5 : notiz_eng @083cfbd6fd ; B partiel m5/t39-rouges-1114 @53663962d3 (t12, e2) ; GF-04 en lignes T41.
+DÉCIDÉ M4 :
+- notiz_eng : accepté. La cause était le 403 voulu de la sonde du banc (RENDU-notiz-eng-1114.md). Correction dans le banc seul, clé AUS, et elle entre dans le gel 39. CONDITION avant l'allumage de fahrzeug_notiz_eng : nav37 capture sous EIN avec console et réseau sans aucun 403.
+- t12 / ETAT-CIBLE : d8:ohne_zuweisungen est ABSENTE en prod et en staging (lue à 11:32Z). La valeur « null / null » de M5 B est donc JUSTE.
+- FZ-03 : on suit F94 (11.11), plus récent que la note du 27.10 de rechteKatalog.js:105.
+- SM-14 : M5 applique le dernier ordre écrit d'ORDRES-LOT-16 ; s'il est ambigu, la maquette de la prod, derrière AUS. SM-11 : la part LN (ln/rechnungRepository.js, rechnungInsPlan.js) va en lignes → M3.lnp3.
+- P19 : clé zeit:schicht_fahrt_nachtrag confirmée. befunde-04, qui lit maintenant le bloc AUS qu'il cite : accepté si CTRL constate que l'assertion couvre le même texte qu'avant pour le geste AUS.
+- P18 : la ligne sonder.ist_person_zuordnen de rechteKatalog.js → a2-droits (41). La SQL 433120 → A.mig (41).
+- P49 (42) : la SQL travail/M3.paiea39/p49-sql/ → A.mig, numéro 4333xx au 42.
+- P21 : clé lohn:algo_okt_1114 → CTRL l'ajoute à ALLUMAGES-43.
+- P40 (plan-a) : son rouge attend la ligne supabase.js l.1061 → SOCLE la pose dans sa t41.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- ASM-40 ← plan-b P22 (lignes App.jsx), notiz m5/t40-notiz-eng-1114 @083cfbd6fd (si tu l'acceptes au gel, plutôt chez M4 au gel : voir ci-dessous).
+- ASM-41-42 ← tous les RENDUS T41 de M3 listés dans la synchro M3 de 11:23Z (bus …ljvp), en squash, plus rech m3/t41-lz-1114 @33fc32fb3e (P18 + correctif P19), app37 m3/t41-lm2-1114 @98bcb11758 (P21, P22), lu @40fc7628cf (P39 + lignes + banc), lohnein @c2f2386a1b (P32), et plan-a F3 au 42 (m3/t42-plan-a-1114 @7edfbf90bb).
+- A.mig ← SQL 433120 (P18, 41) ; SQL P49 (42).
+- a2-droits ← ligne rechteKatalog sonder.ist_person_zuordnen (41).
+- SOCLE ← supabase.js l.1061 (P40).
+- nav37 ← capture EIN de fahrzeug_notiz_eng (console et réseau propres).
+GEL 39 (M4) : j'y prends notiz @083cfbd6fd, n°1 @c258ad1106, B (M5) dès que c'est complet, et A.mig (m02, t12, c-eventlog, cron).
