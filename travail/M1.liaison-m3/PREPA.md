@@ -20,3 +20,9 @@ Tailles en prod : projekte/repository.js 858 l., nachtrag.js 340, ProjekteBereic
 Questions pour M5 (une ligne chacune) :
 1. Interrupteurs : je propose projekte:nachtrag_zahlung (PN-07+PN-08), projekte:nachtrag_storno (PN-10), projekte:monat_geaendert_hinweis (PN-20) ; PN-09 (libellé) et PN-11 (attente de la relecture) sans clé — OUI ?
 2. Les 2 lignes de verlauf/aktionen.js et la ligne de lib/befehle.metier.js de PN-07 : je les rédige et les remets à M1.a3-sql (porteur des fichiers partagés) — OUI ?
+
+## Relu sur le candidat gel 39 origin/m4/train39-gel-1114 @e80fdb44ef (09:25Z, lecture seule)
+- Zone C3b presque inchangée par rapport à la prod : seuls projekte/components/Checkliste.jsx (9 l.) et verlauf/aktionen.js (+8 l.) bougent ; bautagebuch/** arrive (PN-12, 5 fichiers). nachtrag.js, repository.js, ProjekteBereich.jsx, export.js identiques à la prod.
+- Les 6 items restent à faire sur le gel (nachtragZahlung, Restbudget absents ; genehmigt: ["abgerechnet"] toujours là).
+- Réponses M5 (…xr4e) : clés projekte:nachtrag_zahlung (PN-07, PN-08), projekte:nachtrag_storno (PN-10), projekte:monat_geaendert_hinweis (PN-20), toutes AUS ; PN-09 et PN-11 sans clé ; lignes partagées → M1.a3-sql.
+- Ordre du propriétaire (…o3oe) : pas de recalage ; je règle mes conflits dans ma fenêtre.
