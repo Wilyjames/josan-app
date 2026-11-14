@@ -182,3 +182,33 @@
 | 20261113433130 | M3.rech | TRAIN 39 : R2 purge (t38r16, ba-19) ex 20261113432790 / ex 432380, jamais posée ; corps md5 cbbaebe6 INCHANGÉ (git mv) ; audit_kette_purge_kopf, audit_kette_siegel_inhalt, s2_aufbewahrung_purgen, corps audit_kette_pruefen / reprise_inhalt, contrainte audit_kette_art_check ; m3/r2-purge-38-1113 ; attribué par A.mig 14.11 04:45Z (…i9ew) ; OUI A.mig 04:47Z md5 cbbaebe6 (s2 = 180320 + bloc sceau seul ; pruefen/reprise sur 432340 ; pose ×2 OK sur copie prod post-n°9 + 8 du 39 ; ACL inchangées ; anon/authenticated → 42501) À CONDITION : banc ⑤ couvre aussi audit_kette_purge_kopf (fonction neuve, règle) ; sondes a/mig-1111 @db27fa2571 (md5 63f617e3) ; condition remplie @e29b453286 (git mv 433130, md5 cbbaebe6, banc ⑤ + purge_kopf : 5/5 rejoué A.mig, manifeste 0 écart) → OUI FINAL A.mig 04:55Z ; HALTE : ni montage ni pose |
 | 20261113433140 | M3.paiea39 | B5 étape 2 (propriétaire n°3, M4 04:04Z) : geschaeftsfuehrung ajouté au droit lohn.urlaubkuerzung_entscheiden (rechte_katalog.standard + role_permissions, on conflict do nothing) ; APRÈS 433060 (non réécrite) ; RETOUR SANS DELETE (règle) ; RÉSERVÉ A.mig 05:00Z (…w9ms) — HALTE : aucun code avant l'ordre écrit de M4 |
 | 20261113433150 | M3.lohnein | LOHN-EINSTELLUNGEN T1 (train 40) : droit lohn.einstellungen_pflegen (catalogue + semis 1er passage) + déclencheur app_state sur state:lohneinstellungen (droit, ajout seul, gültig ab = 1er du mois) ; m3/lohnein-t1-40-1114 ; RÉSERVÉ A.mig 05:00Z (…7p1u) — HALTE : aucun code avant l'ordre écrit de M4 |
+| — | A.mig | BLOCS (M4 Q1, 14.11 09:01Z) : 4332xx = couloir SQL droits/serveur du train 41 ; 4333xx = paie ; 4334xx = plan/LN ; 4335xx = métier ; 4336xx = droits/serveur des trains 42/43 (PLAN-2 433310…433480 décalés de +300, table dans travail/A.mig/ORDRE-SQL-40-41.md). A.mig = SEUL porteur de tout fichier de supabase/migrations (trois comptes). Hors ordre DÉCLARÉ (sans renumérotation) pour 432970/980/990, 433010, 433050 : preuve « 0 objet commun » dans chaque RENDU, dry-run M4 avant pose. 433120/433140/433150 gardés. |
+| 20261113433200 | A.mig (couloir SQL) | TRAIN 41 : B1 Verlauf des sortis : Stundenlohn masqué (ex-432360 ; un seul fichier, pas de copie M3) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433210 | A.mig (couloir SQL) | TRAIN 41 : A8 F94 sonder.fuehrerschein_pflegen : GF au standard, ajout seul (ex-404700) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433220 | A.mig (couloir SQL) | TRAIN 41 : C2 une fiche, un compte (ex-429880 G38 ; konto.eine_fiche_ein_konto) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433230 | A.mig (couloir SQL) | TRAIN 41 : D5 G42 alarme kv_spiegel_fehler (ex-429920) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433240 | A.mig (couloir SQL) | TRAIN 41 : D7 journaux de clôture en ajout seul (ex-429943) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433250 | A.mig (couloir SQL) | TRAIN 41 : D6 Disponent avec fiche jugé comme MA (ex-428600 lot L) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433260 | A.mig (couloir SQL) | TRAIN 41 : H1 verlauf_seite_brut (ex-431200 ; spec + relecture par la fenêtre VERLAUF) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433270 | A.mig (couloir SQL) | TRAIN 41 : A14 rechte_setzen : nom de rôle + « chefin » (ex-303000, D29 ; sur le corps de 433010) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433280 | A.mig (couloir SQL) | TRAIN 41 : D8 read_from clé par clé (ex-426100 S-RT-09) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433290 | A.mig (couloir SQL) | TRAIN 41 : B16 s-flotte Miete : montants aux profils argent (ex-422000) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433295 | A.mig (couloir SQL) | TRAIN 41 : B16 s-flotte Kaution (ex-422200) ; RÉSERVÉ 09:01Z (programme validé, M4) — aucun code avant « gel 39 = <commit> » |
+| 20261113433610 | A.mig (couloir SQL) | TRAIN 42/43 : A16 K05.22 plan seulement avec schreiben.plan (PLAN-2 433310) ; RÉSERVÉ 09:01Z |
+| 20261113433620 | A.mig (couloir SQL) | TRAIN 42/43 : B15 K26.7c notation sans Stellungnahme (PLAN-2 433320) ; RÉSERVÉ 09:01Z |
+| 20261113433630 | A.mig (couloir SQL) | TRAIN 42/43 : A17 cloches des veilleurs liées au droit (PLAN-2 433330) ; RÉSERVÉ 09:01Z |
+| 20261113433640 | A.mig (couloir SQL) | TRAIN 42/43 : A13 droit LN-Postfach séparé (PLAN-2 433340) ; RÉSERVÉ 09:01Z |
+| 20261113433650 | A.mig (couloir SQL) | TRAIN 42/43 : B6/B7 Schichten non envoyées (projection) + wa_ohne caché (PLAN-2 433350) ; RÉSERVÉ 09:01Z |
+| 20261113433660 | A.mig (couloir SQL) | TRAIN 42/43 : E3 zeile-c Blob aus (PLAN-2 433360) ; RÉSERVÉ 09:01Z |
+| 20261113433670 | A.mig (couloir SQL) | TRAIN 42/43 : E3 hindernis (PLAN-2 433370) ; RÉSERVÉ 09:01Z |
+| 20261113433680 | A.mig (couloir SQL) | TRAIN 42/43 : AZK-Einstellungen en lignes (PLAN-2 433380) ; RÉSERVÉ 09:01Z |
+| 20261113433690 | A.mig (couloir SQL) | TRAIN 42/43 : A11 Teamleiter paie (PLAN-2 433390) ; RÉSERVÉ 09:01Z |
+| 20261113433700 | A.mig (couloir SQL) | TRAIN 42/43 : A12 matrice B4 (PLAN-2 433400) ; RÉSERVÉ 09:01Z |
+| 20261113433710 | A.mig (couloir SQL) | TRAIN 42/43 : A19 verrou chat archivé (PLAN-2 433410) ; RÉSERVÉ 09:01Z |
+| 20261113433720 | A.mig (couloir SQL) | TRAIN 42/43 : A20 file:a1 / claims (PLAN-2 433420) ; RÉSERVÉ 09:01Z |
+| 20261113433730 | A.mig (couloir SQL) | TRAIN 42/43 : A22 clé conf (PLAN-2 433430) ; RÉSERVÉ 09:01Z |
+| 20261113433740 | A.mig (couloir SQL) | TRAIN 42/43 : A21 id chat préfixé + débit (PLAN-2 433440) ; RÉSERVÉ 09:01Z |
+| 20261113433750 | A.mig (couloir SQL) | TRAIN 42/43 : E2 fin de zuweisungen (PLAN-2 433450) ; RÉSERVÉ 09:01Z |
+| 20261113433760 | A.mig (couloir SQL) | TRAIN 42/43 : H10 hygiène base (PLAN-2 433460) ; RÉSERVÉ 09:01Z |
+| 20261113433770 | A.mig (couloir SQL) | TRAIN 42/43 : passation uebernommen des veilles (PLAN-2 433470) ; RÉSERVÉ 09:01Z |
+| 20261113433780 | A.mig (couloir SQL) | TRAIN 42/43 : D11 backfill lignes vides + essai (PLAN-2 433480) ; RÉSERVÉ 09:01Z |
