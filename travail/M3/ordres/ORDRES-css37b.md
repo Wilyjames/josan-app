@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 16 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 17 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -154,7 +154,12 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | m1/ba-01-ma-39-1113@24ddf42099, m3/paie-39-d15-1113@bff1f868d8 | wagons du 39 (a2-ma, D15) | AU 39 en version antérieure (ba-01-ma @c59c229e75, D15 @0bcc3d8bb7 dans l'historique de @536a7f2678) ; les têtes plus récentes ne sont pas montées (halte) |
 | m3/paie-39-d13-1113@4a470c5e4e, m2/s-koord-d3-39-1113@d1daac97e4, m1/ba-22-d5-39-1113@a25007278a | wagons du 39 (D13, D3 koord, D5) | PAS EN PROD ni au 39 en tête ; lots du 39 non montés (halte) |
 | m3/t28-39-1114@96ccacf84f, m3/t31-39-1113@1a31f73280 | mes lots T28 / T31 | PAS EN PROD ni au 39 (livrés sous halte) |
-| m2/p-off-l-*, m2/p-tl-l-*, m2/chef-profils-2-1111, m3/audit-admin-1111, m1/rendu-37-1113, m2/fuehrerschein-maske-1112 | profils / outils / étage 1 du permis | vrai remplacement : fuehrerschein-maske remplacé par m2/fuehrerschein-tl-el-1112 (EN PROD, voir 0.f) ; les autres ne portent que scripts et rapports |
+| 20261113T160203Z-M2_a2-droits-M4-6be9 | FAUTES mineures A2-droits-02, -04, -05, -06 (droits : miroir verwaltung, menu après la table des droits, panne réseau ne ferme plus le domaine, « Kein » sur un domaine partagé) | PAS EN PROD ni au 39 : fca815c8fa (porté par m2/a2-droits-min37-1113@7b1149a1ea) non ancêtre ; clé `rechte:menue_erst_nach_tabelle` et marques A2-droits-02/05/06 absentes de src @86cba9abef et @536a7f2678 (8 fichiers src/lib + ModuleJeProfil.jsx) |
+| m1/a3-sql-fix-1113@63a584b228 | notiz véhicule (432410) | REMPLACÉ et EN PROD : renuméroté 432910 (ba-24), supabase/migrations/*432910* présent @86cba9abef |
+| m3/t45-37-1113@e7ad8b75dc | T45 (1 ligne App.jsx) | ABANDONNÉ (RENDU 20261113T182934Z « T45 abandon ») |
+| m1/a3-lib-fix-1113@f32dc0cf2f | a3-lib fix (13 fichiers) | AU 39 par m1/a3-lib-38-1113@d09782d982 (abe2f9b850 dans l'historique de @536a7f2678) ; l'égalité du contenu n'est pas vérifiée |
+| m2/p-off-l-*, m2/p-tl-l-*, m2/chef-profils-2-1111, m3/audit-admin-1111, m1/rendu-37-1113, m3/vitesse-w2-37-1112 | profils / outils / rapports | aucun fichier src ni migration (vérifié par git diff) : rien à monter |
+| m2/fuehrerschein-maske-1112@132839665b | permis, étage 1 | vrai remplacement : par m2/fuehrerschein-tl-el-1112, EN PROD (voir 0.f) |
 
 ### 0.c Premières lignes vérifiées
 
