@@ -16,7 +16,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitAenderungTor } from "../repository.js";
-import { aenderungAn, aenderungFehler } from "../aenderung.js";
+import { aenderungFehler, aenderungMoeglich } from "../aenderung.js";
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
@@ -28,7 +28,7 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
   const [grund, setGrund] = useState("");
   const [gesendet, setGesendet] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  if (!aenderungAn(schalter) || nurLesen || !antrag || antrag.typ !== "urlaub" || antrag.status !== "genehmigt") return null;
+  if (!aenderungMoeglich(antrag, { nurLesen, schalter })) return null;
   const ae = gesendet || antrag.aenderung || null;
   if (ae && ae.status === "offen")
     return <span className="hint" data-anker="ma-urlaub-aenderung-offen">{tt("Änderung beantragt — wartet auf Entscheidung")}</span>;
