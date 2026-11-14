@@ -16,3 +16,10 @@ Méthode : MA 390×844 sur Heute, clé read_from[perf:ma_heute_wartet] absente (
 - Chunks : 16 chargés dans les 0,6 premières secondes puis 25 à ~8,6 s — séquence IDENTIQUE en AUS et en EIN.
 **Limite importante** : je ne vois AUCUNE différence entre AUS et EIN (ni barre, ni CLS, ni cadence des chunks). Je ne peux donc PAS affirmer que le chemin `wennMaSteht` s'est exécuté : `maStartVorladen.js:51` ne l'emprunte que si `aufPlan` est vrai (démarrage sur l'onglet Plan) alors que ma mesure démarre sur Heute ; ou le lecteur n'a pas lu la clé. À vérifier avec PERF (démarrage sur Plan). Un premier passage AUS clair a eu un `.boot` de 11 s (premier chargement à froid du conteneur) : écarté.
 Défauts vus : 0 sur ce qui est mesuré (aucun saut), effet de l'interrupteur NON démontré.
+
+## 13:20Z — comparaison avec la PROD (commit 86cba9abef, construit ici, local, 0 sortie) — ordre M4/CTRL 13:05Z
+Même mesure que le candidat 41, MA 390×844, Heute / Plan / Team / Tank, clair et sombre :
+- PROD 86cba9abef : `nav.mx-tabbar` = fixed, y784, 390×60 ; **6 onglets** (Heute, Plan, Stunden, Team (pastille), Tank, Material) ; largeur 63 px chacun ; hauteur min 49 px.
+- CANDIDAT 41 : exactement les mêmes valeurs (6 onglets, 63 px, 49 px, mêmes libellés).
+- **Profil sur la PROD** : par ≡ (`ma-kopf-menu`) puis l'avatar (`ma-kopf-gesten › ma-avatar`) → écran « Profil » (PROFILFOTO…) atteint, comme au candidat. Pas d'onglet « Profil » dans la barre sur la prod non plus.
+**Conclusion : la prod a aussi 6 onglets et le Profil par ≡ › avatar → l'énoncé (7 onglets, « Profil » entier) est périmé ; la coque n'a pas changé entre la prod et le candidat 41 ; aucun commit à nommer.**
