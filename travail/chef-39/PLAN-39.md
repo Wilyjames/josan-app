@@ -164,3 +164,6 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D13 tête = @0ba8eece21 (merge des 2 correctifs sim5, arbre identique).
 - 00:42Z : 38 REGELÉ a/train38-1113 @772a87ee85 (regel 1/3 ancres T07, 2/3 acte gs0-d2 ④ 298→300, 3/3 torWache 432530, + prod n°5) MERGÉ → a/train39b-1113 @51b40de7b9 ; conflits ANKER (côté train) et manifeste (3 voies : + ausstehend 432530) ; lecteurs 59 fichiers 196/196. a2-ma-fix @54f13a3614 (…pdcx) = merge du 38 seul, rien à remonter ; nav 386 chez nav37.
 - T31 (css37b …ehzy) : rouge neuf t31-dialog-fokus (MaPlan revenu au 37) → correctif 5 lignes MaPlan + épingle t36 maplan-e1 réécrite DÉCLARÉE (commit à part) : OUI (A) chef-39 00:47Z ; gf38 prévenu.
+- B5 (paiea39 …aq74) : m3/b5-entscheidung-39-1113 @efb4cd207c ; jeton src/lib backup.js l.320 demandé à M4 ; echtzeitKarte.js régénéré AU GEL par chef-39 ; migration 433060 (A.mig, pose M4).
+- ACTE c-eventlog ⑤ AU GEL (chef-39, une fois pour tout le train) : D4 trg_12_fuelreq_rueckzahlung_genehmigt + B5 trg_17_urlaubkuerzung_garde — compter sur la tête gelée, nommer chaque déclencheur.
+- T31 : M3 aussi OUI (A) (…fewi) ; épingle maplan-e1 à ACTER au montage (commit à part en tête du RENDU).
