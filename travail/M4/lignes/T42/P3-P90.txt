@@ -1,40 +1,69 @@
-# P3-P90 · src/legacy/App.jsx · base origin/m4/train42-cand-v2-1114 @e893d97ec2
-# D5 restes, points m-ws et m-a (audit mae tour 4 ; ORDRES-LOT-18).
-# REMPLACEMENT seul, 0 insertion — VÉRIFIÉ : App.jsx 22521 → 22521 lignes, les 3 lignes posées ensemble.
-# Bancs (dans ma branche m3/t42b-plan-b-1114, ROUGES avant / VERTS après, mesuré) :
-#   src/__tests__/t42-d5-restes/p90-m-ws-gesendet-frisch.test.js      (2 rouges / 4 → 4/4)
-#   src/__tests__/t42-d5-restes/p90-m-a-umbenennen-frisch.test.js     (3 rouges / 5 → 5/5)
-# Avec les 3 lignes posées : 18 bancs voisins de waState / state:wa → 671/671 verts.
-# Interrupteur : aucun (corrections d écriture concurrente ; rien ne change à l écran).
+# P3-P90 · src/legacy/App.jsx · base origin/m4/train42-cand-v2-1114 @e893d97ec2 (candidat qui fait foi, M4 16:18Z)
+# D5 restes — audit mae tour 4 ; ORDRES-LOT-18.
 #
-# m-ws — « gesendet() repart du waState du rendu ; une écriture concurrente serait écrasée. »
-#   state:wa porte l heure d envoi PAR CELLULE. Entre le rendu et le clic, le temps réel ou un
-#   second onglet peut écrire l heure d une AUTRE cellule ; réécrire la carte entière depuis la
-#   copie du rendu l efface, la cellule repasse pour « jamais envoyée », et le plan est renvoyé à
-#   quelqu un qui l a déjà reçu (sous mae:client, marque « nicht gesendet » fausse).
-# m-a — « au renommage hors ligne, setWaState part sur une valeur calculée avant l attente. »
-#   p.wa est calculé AVANT l aller-retour waOhneUmhaengen ; on rejoue donc le renommage sur la
-#   carte du moment, par karteUmhaengen — la fonction même qu emploie umbenennenPlan
-#   (umbenennen.js:136), pour que la règle reste UNE. La voie hors mae:client est synchrone :
-#   elle garde p.wa, et le banc ⑤ l épingle.
-# Les deux suivent BUGS-947 L01 (src/lib/bugs947/frischerWert.js) : setWaState SAIT recevoir une
-#   fonction, frischRejouer la résout sur la boîte `frisch` avant d écrire — on ne lui écrit
-#   jamais une fonction.
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  RÉVISION DU 14.11, APRÈS MESURE — CE DÉPÔT EST PASSÉ DE 4 LIGNES À 1.   ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+# La première version portait 4 lignes (71, 3050, 7237, 13024). Je les ai
+# repassées une par une sur les bancs VOISINS, chacune seule. Résultat :
+#   ligne 71    (import karteUmhaengen) .... 0 rouge — mais ne servait qu'à 3050
+#   ligne 3050  (m-a) ....................... 1 rouge : ma-erreichbarkeit/tour10-t9-majeurs
+#   ligne 7237  (mi-2) ...................... 0 rouge  ← LA SEULE QUI RESTE
+#   ligne 13024 (m-ws) ...................... 3 rouges : lot-c-app-1111/p077-1 (×2),
+#                                              zero-preuve-ein-1111/stunden-rollen-matrix-pglite
+# Les deux lignes retirées, et pourquoi — en détail, parce que ce sont des
+# constats, pas des abandons :
+#
+#  • 13024 (m-ws) — RETIRÉE, ET C'ÉTAIT UNE FAUTE DE MA PART.
+#    Le geste `gesendet` a deux voies. Sous mae:client EIN il appelle
+#    `waGesendet` (planSenden.js:760), qui écrit DÉJÀ par fonction :
+#    `setWaState((p) => ({ ...(p||{}), ...e }))`. Le point de l'audit est donc
+#    DÉJÀ TENU là où il compte. Ma ligne corrigeait l'autre voie — la voie AUS,
+#    celle du 38 — qui doit rendre le comportement d'avant mot pour mot. Le
+#    témoin du lot C (p077-1-wa-gesendet-nur-mit-recht) épingle cette forme et
+#    avait raison de la tenir. Rien à poser : m-ws est tenu.
+#    Banc refait en conséquence : t42-d5-restes/p90-m-ws-gesendet-frisch.test.js
+#    prouve le point PAR LE COMPORTEMENT sous EIN (une heure posée entre le
+#    rendu et l'écriture survit), et épingle que la voie AUS n'a pas bougé. 4/4.
+#
+#  • 3050 (m-a) — RETIRÉE EN ATTENTE D'ARBITRAGE. LE DÉFAUT, LUI, EST RÉEL.
+#    `p.wa` est calculé AVANT l'attente `waOhneUmhaengen` et écrit APRÈS : une
+#    heure d'envoi posée entre-temps (temps réel, second onglet) est effacée.
+#    Le correctif (rejouer le renommage par `karteUmhaengen`, la fonction même
+#    d'umbenennenPlan) est écrit et mesuré — mais il casse
+#      src/__tests__/ma-erreichbarkeit/tour10-t9-majeurs.test.js:110-119
+#    qui n'épingle pas un COMPORTEMENT mais un TEXTE : il exige mot pour mot
+#    `…if(n===null){…return;}if(p.zahlen.wa)setWaState(p.wa);});` et compte les
+#    occurrences de `setWaState(p.wa)`. Le correctif garde l'ordre (la liste
+#    d'abord), garde le retour sur refus, ne touche pas la voie AUS — mais il
+#    change ce texte, et AUCUNE forme ne passe, pas même derrière un
+#    interrupteur neuf : la chaîne exigée ne laisse pas de place.
+#    Le témoin n'est pas dans mon couloir (C-PLAN-b = einsatzsteuerung +
+#    bestaetigung) et on ne retire pas l'assertion d'un autre lot sans
+#    arbitrage. → DEMANDE à M4, copie M3.
+#    Les trois essais du correctif sont gardés en `it.skip` dans
+#    t42-d5-restes/p90-m-a-umbenennen-frisch.test.js : rien n'est effacé, ils se
+#    rallument d'un mot. Le banc constate le défaut (essai ⓪) et reste vert.
+#
+# ── CE QUI RESTE À POSER : UNE LIGNE, 7237 ────────────────────────────────────
+# REMPLACEMENT seul, 0 insertion — VÉRIFIÉ : App.jsx 22521 → 22521.
+# Aucun import à ajouter : `useWaOhne` est déjà importé (App.jsx:74).
+# Aucun interrupteur de neuf : mi-2 est un recalcul manquant, pas un comportement neuf.
+# Banc, dans m3/t42b-plan-b-1114 — ROUGE sans cette ligne, VERT avec (mesuré) :
+#   t42-d5-restes/p90-mi2-grille-bei-ankunft.test.js   3/3
+# Voisins avec la ligne posée : 114 fichiers de bancs touchant waState / state:wa /
+#   nichtGesendet / useWaOhne / meineFiche / waGesendet → aucun rouge nouveau.
+#
+# mi-2 — « la grille PlanEdit doit se recalculer quand la liste arrive. »
+#   Les marques « nicht gesendet » croisent la liste des orphelines (sicht →
+#   ohneStand, planSenden.js:618), qui arrive APRÈS le premier rendu. PlanEdit ne
+#   s y abonnait pas et ne la nommait pas dans les dépendances du memo : la grille
+#   gardait les marques calculées SANS elle, donc une cellule orpheline passait
+#   pour envoyée — personne ne la renvoyait. useWaOhne() existe déjà pour cet
+#   abonnement (useSyncExternalStore) ; WhatsAppExport l appelait, PlanEdit non.
 
---- src/legacy/App.jsx LIGNE 71
+--- src/legacy/App.jsx LIGNE 7237
 ANCIEN:
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { maAppMarke } from "../modules/ma-design/maAppMarke.js";import { useWurzelMarke } from "../modules/gemeinsam/wurzelMarke.js";import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
+  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand]);   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
 NOUVEAU:
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { maAppMarke } from "../modules/ma-design/maAppMarke.js";import { useWurzelMarke } from "../modules/gemeinsam/wurzelMarke.js";import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen, karteUmhaengen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
-
---- src/legacy/App.jsx LIGNE 13024
-ANCIEN:
-  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}return setWaState({...waState,[curKey]:new Date().toISOString()});};   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
-NOUVEAU:
-  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}return setWaState((v)=>({...(v||{}),[curKey]:new Date().toISOString()}));};   // P3 P90 m-ws (14.11) : la carte du RENDU écrasait une heure d envoi écrite entre-temps (autre onglet, temps réel). Forme BUGS-947 L01 : setWaState reçoit la fonction et frischRejouer la résout sur la valeur fraîche.   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
-
---- src/legacy/App.jsx LIGNE 3050
-ANCIEN:
-  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){console.warn("[stammdaten] state:wa_ohne nicht frisch gelesen — Sendezeiten bleiben beim alten Namen (erneut senden)");return;}if(p.zahlen.wa)setWaState(p.wa);});}else if(p.zahlen.wa)setWaState(p.wa);   /* D5 (39) : sous mae:client */if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
-NOUVEAU:
-  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){console.warn("[stammdaten] state:wa_ohne nicht frisch gelesen — Sendezeiten bleiben beim alten Namen (erneut senden)");return;}if(p.zahlen.wa)setWaState((v)=>karteUmhaengen(v,alt,neu).karte);});}else if(p.zahlen.wa)setWaState(p.wa);   /* P3 P90 m-a (14.11) : sous mae:client on ÉCRIT APRÈS une attente serveur ; p.wa a été calculé AVANT elle, et l écrire effacerait une heure d envoi posée entre-temps (temps réel, second onglet). On rejoue donc le renommage sur la carte du moment, par la fonction même qu emploie umbenennenPlan (umbenennen.js:136). La voie hors mae:client est synchrone : elle garde p.wa. */   /* D5 (39) : sous mae:client */if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const waOhneStandJetzt=useWaOhne();const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand,waOhneStandJetzt]);   /* P3 P90 mi-2 (14.11) : les marques croisent la LISTE DES ORPHELINES (sicht → ohneStand, planSenden.js:618), qui arrive APRÈS le premier rendu. Sans abonnement ni dépendance, la grille gardait les marques calculées sans elle — une cellule orpheline passait pour envoyée. */   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
