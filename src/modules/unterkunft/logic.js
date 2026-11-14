@@ -1682,6 +1682,37 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
   return out;
 }
 
+// ============================================================
+//  ST-14 · 14.11.2026 (proposition g4a) — UNE SEULE RÈGLE POUR LA MAISON VIDE.
+//
+//  Aujourd'hui elles sont DEUX, et l'écran ne fait que le DIRE : sans
+//  Zuordnung ni Belegung, l'Übersicht chiffre la maison 100 % Leerstand
+//  (`aufteilungJeBaustelle`, `leerstand.anteil = 1`), tandis que la
+//  Statistik pose le loyer ENTIER sur le chantier de rattachement
+//  (Wortlaut 45), ou en pauschal sur tous. `leerstandStatistikAbweichung`
+//  nomme chaque maison où les deux lectures divergent — un pansement, pas
+//  une règle.
+//
+//  LA RÈGLE UNIQUE : ce que personne n'occupe est du Leerstand, classé
+//  Gemeinkosten, jamais réparti (simulation s.164/177, Konzept Statistik
+//  §B.4). Elle vit DANS LA STATISTIK (`sammler.kostenAusUnterkunft`,
+//  couloir C2a) : ce n'est pas ma moitié, et je n'y touche pas.
+//
+//  CE QUE FAIT CETTE MOITIÉ-CI : quand la Statistik suit la même règle, il
+//  n'y a plus d'écart à nommer, et l'alerte s'en va. Les deux moitiés
+//  DOIVENT porter le MÊME interrupteur `leerstand:eine_regel` — allumer
+//  celui-ci sans l'autre ferait taire un écart qui existe encore. L'ordre
+//  d'allumage : la Statistik d'abord, l'écran ensuite ; ils ne se lisent
+//  pas l'un l'autre, c'est la fiche docs/schalter qui le tient.
+//
+//  AUS (départ) : l'alerte reste, au mot près. Rien d'autre ne change —
+//  aucun montant, ni ici ni ailleurs.
+// ============================================================
+export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel";
+export const leerstandEineRegelAn = () => {
+  try { return schalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; }
+};
+
 /** 04.11.2026 · AUD-D17-009 — DEUX LECTURES DE LA MÊME MAISON VIDE, DITES.
  *  Sans Zuordnung ni Belegung dans le mois, l'Übersicht compte le loyer 100 %
  *  Leerstand ; la Statistik (Wortlaut 45, « regard historique ») le pose sur le
@@ -1690,6 +1721,7 @@ export function vertragsUeberschneidungen(unterkuenfte = [], vertraege = [], zah
  *  fait. La règle unique est une proposition à part (vorschlag-g4a-leerstand). */
 export function leerstandStatistikAbweichung(unterkuenfte = [], zuordnungen = [], vertraege = [], monat) {
   const out = [];
+  if (leerstandEineRegelAn()) return out;   // ST-14 : la Statistik suit la même règle, il n'y a plus d'écart à nommer
   if (!monat) return out;
   for (const u of unterkuenfte || []) {
     if (!u || !u.id) continue;
