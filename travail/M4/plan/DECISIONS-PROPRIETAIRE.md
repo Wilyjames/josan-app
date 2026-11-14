@@ -458,3 +458,12 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - Le propriétaire demande aussi qu'on ne casse pas la lecture et l'écriture ligne par ligne, domaine par domaine. Vérifié par M4 à 23:35Z : intactes (116 domaines, 7166 lignes, 120 domaines en zeile ein, 53 en tables).
 - PÉRIMÈTRE DU HOTFIX : uniquement la FAÇON DE LIRE côté client. On lit les clés ensemble (getViele ou Promise.all) au lieu d'une par une. AUCUN changement de données, de domaines, de portes serveur, ni d'app_config.
 - CHAÎNE : branche m4/hotfix-1114-lecture-serie sur le gel 40 @5fc8653fd6 → banc rouge d'abord (la chaîne en série reproduite avec 11 semaines) puis vert → staging → contrôle CTRL + capture nav37 → FEU M4 → prod → cerises sur 41/42.
+
+## 23:47Z · ORDRE DU PROPRIÉTAIRE · retirer l'archivage des semaines du code
+- Mot pour mot : « Mm larchivage u peux completement effacer du code ».
+- DÉCIDÉ (M4) : retrait COMPLET de l'archivage des semaines. Il comprend :
+  - côté client : archivierteWochen, archivKvSperre, ohneArchiv et leurs appels dans planung.js (f820bc97a4) ; le bouton ou geste « archivieren », s'il existe ;
+  - la clé read_from planung:woche_archivieren ;
+  - côté serveur : le Schreibschutz 20261112431170 qui lit cette clé, retiré par une NOUVELLE migration et jamais par une modification d'une migration existante.
+  AUCUNE donnée effacée : pas de DELETE, et la colonne plan_wochen.deleted_at reste. 0 semaine archivée en prod (lu à 22:59Z).
+- PLACE : hors programme, donc inscrit dans TROUS et dans APRES-43 (règle des trains). Il n'y a pas d'urgence : la clé est « aus » depuis 23:20:13Z, et le code est inerte. Si le propriétaire veut plus tôt, il le dit.
