@@ -44,8 +44,6 @@ const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.me
 // Elles ne sont pas désarmées : elles s'allument toutes seules à la pose et deviennent alors le
 // contrôle d'assemblage de M4. Les laisser rouges avant la pose dirait faux — ce n'est pas un
 // défaut du code, c'est une pose qui n'a pas eu lieu.
-const siPose = (b) => (b ? it : it.skip);
-const POSE_B9 = APP.includes("modules/notifications/startpunktMeldung.js");
 
 
 const MA = { id: "ma-dorian", name: "Dorian Hellmann", start: "Hauptstr. 1, 68159 Mannheim" };
@@ -107,11 +105,11 @@ describe("B9 ② sie erreicht die zwei Profile wirklich, auf einem Schirm, den s
 });
 
 describe("B9 ③ der Schirm ruft sie am Ort der Änderung auf", () => {
-  siPose(POSE_B9)("App.jsx führt `startpunktGeaendertNotif` ein (s'allume quand M4 a posé la ligne)", () => {
+  it("App.jsx führt `startpunktGeaendertNotif` ein (s'allume quand M4 a posé la ligne)", () => {
     expect(APP).toMatch(/startpunktGeaendertNotif[^;]*from "\.\.\/modules\/notifications\/startpunktMeldung\.js"/);
   });
 
-  siPose(POSE_B9)("das Feld « Startpunkt / Adresse » meldet nach `updMe` und verschickt (s'allume quand M4 a posé la ligne)", () => {
+  it("das Feld « Startpunkt / Adresse » meldet nach `updMe` und verschickt (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("Startpunkt aktualisiert"));
     expect(zeile, "die Zeile des onBlur").toBeTruthy();
     expect(zeile).toContain("updMe({start:v})");

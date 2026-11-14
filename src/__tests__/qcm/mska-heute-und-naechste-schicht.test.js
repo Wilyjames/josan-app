@@ -194,10 +194,8 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
   // ci-dessous jugent donc un App.jsx qui ne l'a pas ENCORE. Elles s'allument toutes seules dès
   // la pose et deviennent le contrôle d'assemblage de M4 — comme les deux clauses d'écran
   // ci-dessus, qui attendent MaSchlank.jsx (travail/M4/lignes/T41/MaSchlank-ma-a.txt).
-  const POSE_APP = APP.includes("heuteKarteSchreiben(heuteKarteBauen(");
-  const siPose = (b) => (b ? it : it.skip);
 
-  siPose(POSE_APP)("App.jsx schreibt die Karte — und NIE unter geliehener Ansicht (s'allume quand M4 a posé la ligne)", () => {
+  it("App.jsx schreibt die Karte — und NIE unter geliehener Ansicht (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("heuteKarteSchreiben(heuteKarteBauen("));
     expect(zeile, "die Schreibzeile in MaPlan").toBeTruthy();
     // RÉÉCRIT sur le gel 39 : `upcoming` n'existe plus, et la carte ne part
@@ -207,7 +205,7 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
     expect(zeile).toContain("kastenKarte(HEUTE_KARTE_SCHALTER)===\"an\"");
   });
 
-  siPose(POSE_APP)("das Konto der Karte ist das ANGEMELDETE, aus der einen Quelle (s'allume quand M4 a posé la ligne)", () => {
+  it("das Konto der Karte ist das ANGEMELDETE, aus der einen Quelle (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("heuteKarteSchreiben(heuteKarteBauen("));
     expect(zeile).toContain("konto:maHeuteKonto");
     expect(zeile).not.toMatch(/konto:\s*me\.id|konto:\s*name/);

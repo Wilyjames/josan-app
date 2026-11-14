@@ -18,12 +18,7 @@ const APP = lies("legacy/App.jsx");
 // Elles ne sont pas désarmées : elles s'allument toutes seules à la pose et deviennent alors le
 // contrôle d'assemblage de M4. Les laisser rouges avant la pose dirait faux — ce n'est pas un
 // défaut du code, c'est une pose qui n'a pas eu lieu.
-const siPose = (b) => (b ? it : it.skip);
 // P57 parts A et B : chaque clause s'allume sur le symbole que sa ligne apporte.
-const POSE_PW = APP.includes("passwortFehlerText(");
-const POSE_DATEI = APP.includes("dateiLaden(");
-const POSE_VORLAGE = APP.includes("antragVorlageNehmen(");
-const POSE_TTSATZ = APP.includes("ttSatz(`noch ");
 
 const profil = () => { const i = APP.indexOf("function MaProfil("); return APP.slice(i, APP.indexOf("\nfunction ", i + 10)); };
 
@@ -41,7 +36,7 @@ describe("04-6 — Passwortfehler nur auf Deutsch", () => {
     expect(t).toMatch(re);
     expect(t).not.toMatch(/password|should|failed|session missing/i);
   });
-  siPose(POSE_PW)("das Profil zeigt nie error.message roh (s'allume quand M4 a posé la ligne)", () => {
+  it("das Profil zeigt nie error.message roh (s'allume quand M4 a posé la ligne)", () => {
     expect(profil()).not.toMatch(/toast\(error\.message/);
     expect(profil()).toMatch(/passwortFehlerText\(error\)/);
   });
@@ -69,7 +64,7 @@ describe("04-11 — Datei: fehlt, offline, Fehler getrennt; letzte Abrechnung im
     await dateiLaden("lohn-1", { lesen, merken: true, konto: null });
     expect(n).toBe(3);
   });
-  siPose(POSE_DATEI)("das Profil nutzt dateiLaden (ansehen und Lohnabrechnung mit merken) (s'allume quand M4 a posé la ligne)", () => {
+  it("das Profil nutzt dateiLaden (ansehen und Lohnabrechnung mit merken) (s'allume quand M4 a posé la ligne)", () => {
     const p = profil();
     expect(p).toMatch(/const maAnsehen=async\(fileId,nom\)=>\{const r=await dateiLaden\(fileId,\{lesen:getFile\}\)/);
     expect(p).toMatch(/const down=async\(l\)=>\{const r=await dateiLaden\(l\.fileId,\{lesen:getFile,merken:true\}\)/);
@@ -84,7 +79,7 @@ describe("04-9 — Änderung melden", () => {
     expect(antragVorlageNehmen(1002)).toBe(AENDERUNG_VORLAGE);
     expect(antragVorlageNehmen(1000 + 60000)).toBe("");
   });
-  siPose(POSE_VORLAGE)("Profil-Knopf und Antrag-Modal sind verbunden (s'allume quand M4 a posé la ligne)", () => {
+  it("Profil-Knopf und Antrag-Modal sind verbunden (s'allume quand M4 a posé la ligne)", () => {
     // Le BOUTON (<AenderungMeldenKnopf>) vient de MaProfilDokumente.jsx : part B, avec P19.
     const m = APP.slice(APP.indexOf("function AntragModal("), APP.indexOf("function AntragModal(") + 1500);
     expect(m).toMatch(/useState\(\(\)=>typ==="sonstige"\?antragVorlageNehmen\(\):""\)/);
@@ -92,7 +87,7 @@ describe("04-9 — Änderung melden", () => {
 });
 
 describe("04-14 (ohne Text) — „noch N Tage“ läuft durch tt", () => {
-  siPose(POSE_TTSATZ)("kein roher Satz im Template (s'allume quand M4 a posé la ligne)", () => {
+  it("kein roher Satz im Template (s'allume quand M4 a posé la ligne)", () => {
     const p = profil();
     // ttSatz : la phrase porte un nombre — le gabarit se traduit (garde r34 : le littéral reste)
     expect(p).toMatch(/ttSatz\(`noch \$\{dl\} \$\{dl===1\?"Tag":"Tage"\}`\)/);

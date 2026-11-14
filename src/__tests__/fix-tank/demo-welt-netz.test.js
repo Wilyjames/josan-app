@@ -7,8 +7,15 @@ import { fileURLToPath } from "node:url";
 import { demoWeltFetch, demoWeltOhneNetz } from "../../lib/demoWeltNetz.js";
 
 const SUPA = readFileSync(fileURLToPath(new URL("../../supabase.js", import.meta.url)), "utf8");
+// 14.11.2026 (train 41, M4.SOCLE-RESEAU, item C5) — LE MEMBRE `auth` DES OPTIONS EST ADMIS, LE FILET NE BOUGE PAS.
+// C5 donne à auth-js un adaptateur de magasin (`sitzungsSpeicher`, lib/sitzungsmagazin.js : module FEUILLE sans
+// aucun import, getItem/setItem/removeItem sur le localStorage — aucun fetch, aucune requête, donc rien de neuf
+// à retenir pour la garde). Le câblage du fetch est inchangé, mot pour mot. Ce qui change ici : les options ne
+// sont plus forcément le SEUL membre `global`, donc l'expression admet `, auth: { storage: sitzungsSpeicher(…) }`
+// — et seulement lui, entre `global` et la fermeture : un second `global`, ou le câblage déplacé hors de `global`,
+// restent ROUGES (les deux mutants ajoutés plus bas le mesurent).
 const verdrahtet = (q) => /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
-  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)? \} \}\)/.test(q);
+  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
 
 async function sendetNachAussen(wrap, aktiv) {
   const echt = vi.fn(async () => new Response("[]", { status: 200 }));
@@ -37,6 +44,15 @@ describe("Demo-Welt palette · kein Netz", () => {
   it("supabase.js passe chaque requête du client par la garde", () => { expect(verdrahtet(SUPA)).toBe(true); });
   it("Mutant : la garde retirée de supabase.js → ROUGE", () => {
     const mut = SUPA.replace("ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))", "ohneSitzungFetch(() => globalThis.fetch)");
+    expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
+  });
+  it("Mutant : un SECOND `global: { fetch }` glissé après `auth` → ROUGE (il écraserait le filet)", () => {
+    const mut = SUPA.replace(/(auth: \{ storage: sitzungsSpeicher\(.*?\) \})/, "$1, global: { fetch: globalThis.fetch }");
+    expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
+  });
+  it("Mutant : le câblage déplacé hors de `global` → ROUGE", () => {
+    const mut = SUPA.replace("{ global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) }",
+      "{ global: { fetch: globalThis.fetch }, x: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) }");
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : une garde qui laisse passer → ROUGE", async () => {
