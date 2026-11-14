@@ -14,7 +14,7 @@ import { schalterAn } from "../../data/backendFlag.js";   // ST-08 (41)
 import { useQuery } from "@tanstack/react-query";
 import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
-import { LOHNKOSTEN_QK, lohnkostenRepository } from "./lohnkosten.js";
+import { LOHNKOSTEN_QK, lohnkostenRepository, lohnkostenServerAn, lohnkostenLaden, serverMonate } from "./lohnkosten.js";   // ST-12 (41)
 import { useLohnPforte } from "./lohnPforte.js";   // LAUF 4 · R2 : la porte de la paie
 import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
 
@@ -50,7 +50,11 @@ export function _ergebnisseVergessen() { ergebnisse.length = 0; }
 export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden = [], befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte l'a
   const st = useStatistik(); const lohnZaehlt = useLohnPforte(data);
   const fkQ = useFirmenQuellen();
-  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
+  // ST-12 (41) : EIN → les mois regardés viennent de la fonction serveur (clé de requête à part, sous LOHNKOSTEN_QK) ; AUS → comme avant.
+  const lkServer = lohnkostenServerAn(); const lkMonate = lkServer ? serverMonate(perioden) : [];
+  const lkQ = useQuery(lkServer
+    ? { queryKey: [...LOHNKOSTEN_QK, "server", lkMonate.join(",")], queryFn: () => lohnkostenLaden(lkMonate, { an: true }) }
+    : { queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const schluessel = (perioden || []).map((p) => `${p.periode}|${ankerText(p.anker)}`).join(",");
   // PERF 03.11.2026 (audit : connexion Statistiker 12,1 s, 8 s de long tasks) : tant
   // qu'une des quatre lectures est EN ROUTE, aucun calcul. Avant, chaque arrivée

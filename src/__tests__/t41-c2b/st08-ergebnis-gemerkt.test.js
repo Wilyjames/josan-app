@@ -17,7 +17,7 @@ vi.mock("../../data/backendFlag.js", () => ({ schalterAn: (k) => KARTE[k] === "a
 vi.mock("@tanstack/react-query", () => ({ useQuery: () => ({ data: [], isLoading: false }) }));
 vi.mock("../../modules/statistik/hooks.js", () => ({ useStatistik: () => STAT }));
 vi.mock("../../modules/statistik/firmenQuellen.js", () => ({ useFirmenQuellen: () => QUELLEN }));
-vi.mock("../../modules/statistik/lohnkosten.js", () => ({ LOHNKOSTEN_QK: ["lk"], lohnkostenRepository: { liste: async () => [] } }));
+vi.mock("../../modules/statistik/lohnkosten.js", () => ({ LOHNKOSTEN_QK: ["lk"], lohnkostenRepository: { liste: async () => [] }, lohnkostenServerAn: () => false, lohnkostenLaden: async () => ({}), serverMonate: () => [] }));
 vi.mock("../../modules/statistik/lohnPforte.js", () => ({ useLohnPforte: () => true }));
 vi.mock("../../modules/statistik/firmenkosten.js", () => ({ firmenErgebnisse: (...a) => calcul(...a), ohneLohnKeinGewinn: (x) => x }));
 vi.mock("../../lib/geld.js", () => ({ buildGeld: (...a) => geldBau(...a) }));
