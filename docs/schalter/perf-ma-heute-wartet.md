@@ -25,7 +25,7 @@ Les deux mêmes gestes que H4, et la ligne est la MÊME (un seul lecteur sert to
 
 Aucun texte neuf, aucun écran neuf.
 
-## Ce qui N'EST PAS derrière cet interrupteur, et pourquoi
+## La barre d'onglets : PAS D'INTERRUPTEUR POSSIBLE (accepté par la coordination, 14.11 11:59Z)
 La barre d'onglets de la coque (`src/ma/MaSchlank.jsx`, W2-k 36-10) est livrée SANS interrupteur. Deux raisons, dites franchement :
 * c'est la correction d'un défaut constaté à l'écran, pas un comportement neuf : la coque roulait de côté, coupait « Profil » et tenait sous 48 px, alors que `styles.js` l.803-806 dit que la barre appartient au cadre de l'app et qu'aucun module ne la redéfinit ;
 * un interrupteur y serait de toute façon INATTEIGNABLE : la coque se rend pendant le démarrage, avant que la carte `read_from` soit lue, donc il vaudrait toujours AUS.
