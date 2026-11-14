@@ -405,3 +405,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 14.11 02:19Z M4 : OUI acte déclaré 558 → 562 lauf4/m4-rejeu-des-presumes (38, porte T07 432370). rech : onglet 2025 non lu = formules sans valeurs en cache (pas l en-tête).
 - 14.11 02:32Z M4 : JETON App.jsx l.17228 → M3.rech (toast onglet 2025, rang chef-37). 38 @945914d17c : FILE-38 v2 24/24 md5 vérifiés, pose prête, attend le BON.
 - 14.11 02:50Z M4 : POSE DU 38 ARRÊTÉE. Sondes AVANT_38 : prod 2 écarts (rechnung_zuordnen, rechnung_zeitraum_zuordnen), staging 6. STAGING posé à tort par M4 jusqu à 432860 (20/24), arrêt 432870 (greffe 07). PROD INTACTE. A.mig saisi (…b4ry).
+- 14.11 02:55Z M4 : FILE-38 STAGING FINIE 02:54Z (réparation CRLF de 2 fonctions par le DO d A.mig, puis 432870-432910) : APRÈS 0 écart, 24/24, APP_STATE 102, ANON 0. Prod : GARDES 6/6, AVANT v3 lu, non posée (attend BON 38).
