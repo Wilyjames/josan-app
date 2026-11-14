@@ -411,3 +411,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - FERME 40 VERTE pour le gel (0 rouge neuf). Il reste le nom du banc E66 (ASM-40), les kontrollen de DIAG, les documents de M6, puis le GEL.
 - E4-13 : voie (a), l'app est la source ; TROUS E4-13-TABLE-ZUSCHLAGSREGELN. GF-25 déjà au 42 (f82de27a28). DIAG : I2/I4 clos (M6).
 - err24 0.
+
+## 21:01Z · M4 modérateur
+- GEL 40 FAIT : m4/train40-gel-1114 @6534be05d0 ; LISTE-40 figée. Pour le verrou staging, il manque : E66 nommé (ASM-40, muet depuis 20:34Z → relancé), kontrollen DIAG et captures nav37 (en parallèle).
+- E4-04 : un mois clos ne bouge pas ; sinon TROUS. M3 : A23 conforme, A24 bloqué (D16, à CTRL), plan-b archivée 21:10Z.
+- err24 0.
