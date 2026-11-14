@@ -1,0 +1,6 @@
+allumage 38 n°1 · read_from["abwesenheit:aenderung_nach_genehmigung"] · STAGING · M6 · verrou M6.CTRL (paoo, bus @e450aac42a)
+18:15:27Z AVANT  : v=null · md5(read_from)=4c5ae1aea342092f405c537623882913
+18:15:2xZ UPDATE : update public.app_config set value = value || jsonb_build_object('abwesenheit:aenderung_nach_genehmigung','an') where key='read_from' → v=an
+18:15:30Z APRÈS  : v=an · md5(read_from)=9b7db885dc06815a4a28cc1e6f4956d3
+18:15:37Z err24 staging 0,2 h : 0 ligne d'erreur
+retour arrière : value - 'abwesenheit:aenderung_nach_genehmigung'
