@@ -162,7 +162,10 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
     nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
-  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
+  // 14.11.2026 · P104 (ORDRES-LOT-16 l.184, preuves-k4 ma-cablage-T2:48) : sans Schicht, Heute montrait DEUX
+  // titres « Für dich » — celui de cette carte et celui de MaFuerDich (FuerDichPlatz, plus bas). « Für dich »
+  // reste le seul titre de MaFuerDich ; la liste à faire garde le mot qu'elle porte déjà avec une Schicht.
+  const tunTitel = q ? (s0 && vor ? "Vor deiner Schicht" : "Noch offen") : "Jetzt zu tun";
   const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>
