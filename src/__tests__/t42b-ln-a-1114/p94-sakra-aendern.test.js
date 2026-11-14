@@ -8,6 +8,7 @@
 //   ② AN : la règle — client signé, LN-Manager accepté, pas Sakra, pas LN : refus nommés ;
 //   ③ AN : Sakra avec le droit, LN ouvert : permis ;
 //   ④ AN : la porte refuse un compte qui n'est pas Sakra du Kasten ;
+//   ⑥ AN : sans profil, refus « kein_recht » (A2-droits-01 : aucun repli sur mitarbeiter) ;
 //   ⑤ l'écran : sans `sakraPruefen`, DokumentAnsicht garde la règle d'hier ; MaDokument passe les fils.
 //  Données inventées (TEST-…). Aucun nom réel.
 // ============================================================
@@ -61,5 +62,14 @@ describe("P3 P94 · le Sakra modifie son LN, sous ln:sakra_aendern", () => {
     expect(da).toContain("const korrekturOffen = !!onKorrigieren && (darfSchreiben || typeof sakraPruefen === \"function\") && istLnw;");
     const ma = lies("src/components/MaDokument.jsx");
     expect(ma).toContain("darfSchreiben={false} darfSenden={false} empfaenger={null} {...sakraFaeden({ dokument, kette, gabarit, data, person, nurLesen, onOeffnen, toast: sag })}");
+  });
+  it("⑥ AN : sans profil (aucun drole, aucun acteur), la porte refuse « kein_recht » et l'écran n'a aucun fil (A2-droits-01)", async () => {
+    SA.lnSakraAendernSetzen(true);
+    await S.sSet("state:dokumente", [ln()]);
+    const r = await SA.sakraLnAendern("dok-p94", null, { aenderungen: [], person: { name: "TEST-OHNE-PROFIL" }, weeks: [] });
+    expect(r.refus && r.refus.code).toBe("sakra_kein_recht");
+    expect((await S.sGet("state:dokumente", [])).length).toBe(1);
+    expect(SA.darfSakraAendern(null)).toBe(false);
+    expect(SA.darfSakraAendern("")).toBe(false);
   });
 });
