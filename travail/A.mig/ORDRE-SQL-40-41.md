@@ -63,3 +63,13 @@ Pose HORS ORDRE déclarée, comme pour la FILE-38. Condition : 0 définition com
 | 433470 | 433770 | passation uebernommen des veilles |
 | 433480 | 433780 | D11 backfill lignes vides + essai |
 Train 41 (bloc 4332xx) : B16 = 433290 + 433295 (et non 433300). Les blocs 4333xx (paie), 4334xx (plan/LN) et 4335xx (métier) restent aux autres plans. Les numéros 433120, 433140, 433150 sont gardés (Q6).
+
+## Pré-vérification « 0 objet commun » (lecture seule, 09:02Z, base prod @86cba9abef + 433070/433080 posées)
+Posées APRÈS 432970 en prod : seulement 433070 (d8_ohne_zuweisungen, schicht_version_sync, schicht_storno_benachrichtigen, presence_genehmigt_pruefen) et 433080 (push_nicht_stoeren_lage). Aucune ne crée de déclencheur ni de policy.
+Objets des migrations hors ordre (m1/e7-qcm-1113, md5 = OUI) :
+- 432970 (2905ef53) : une table e7_*, ses fonctions et un déclencheur trg_* ;
+- 432980 (7774508a) : app_state_notation_korrektur_recht + trg_* ;
+- 432990 (a9587158) : app_state_buero_ueberlappung, buero_minuten + trg_* ;
+- 433010 (8f8d94e5) : app_state_ma_sitzung, rechte_setzen ;
+- 433050 (d3f9e271) : meine_dokumente.
+→ 0 objet commun aujourd'hui. 432990 et 433100 : objets distincts (déclencheur app_state contre buero_tag_nicht_doppelt sur buero_zeiten). À REFAIRE sur la base du gel 39, et à chaque nouvelle pose, avant le RENDU.
