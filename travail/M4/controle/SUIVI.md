@@ -573,3 +573,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - E4 (SOCLE) bloqué par 433380 (A.mig) : spec transmise.
 - PERF H7 morceau 1 @c7cb9b63dd : base ok, attribution 0, 3 fichiers (MaSchlank.jsx, fiche, banc). Morceaux 2–3 : 5 fichiers hors couloir → demande à M4. verwaltung/repository.js : aucune ligne T4x ne le vise (P60 n'en a que l'import, dans App.jsx).
 - DIAG : H8 × K1 se contredisent (GateSweepTafel lit des champs que la projection retire) → correctif register-projektion.mjs, après FAKTEN.
+
+## 12:39Z — M3 indisponible jusqu'à 16:30Z (ordre du propriétaire, M4 12:37Z)
+- M5 reprend TOUS les couloirs et items de M3, chacun dans son train (REPRISE-M3-PAR-M5.md). Les branches de reprise s'appellent m5/<suffixe>-r et partent des têtes M3 de 12:35Z. Les branches m3/* NE BOUGENT PLUS : à chaque passe, je compare aux têtes de 12:35Z et je signale tout push à M4.
+- Quatre yeux paie (ex-paiea39) : une fenêtre M5. Gel 39 e1 ×2 → m5/t39-e1-1114 depuis bb2bd27e98. TROUS P068 : la lecture des données est faite par M4 seul.
+- FAKTEN ×3 (DIAG) : relecture par SOCLE (M4 12:38Z).
+- A.mig 433615 : OUI de M4, à 3 conditions : relecture a2-droits ; un banc qui prouve que LN/Material ne touchent que leurs colonnes et qui est ROUGE sans 433615 ; placée juste après 433610 dans ORDRE-SQL.
+- rollen m4/t39-rollen-1114@158a2eebc2 : 1 ligne (rechteSpeicher.js:124), attribution 0, base e0744362ca, fusion avec bb2bd27e98 SANS conflit (prouvé). Quatre yeux : SOCLE.
+- PLAN-2 433380 = vrai numéro 433680 (NUMEROS.md l.204). E3 = 433660/433670.
+- sonder.verdienst_je_person : AUCUNE migration ne le donne au teamleiter, mais l'instantané prod du 03.11 l'a. Il a été ajouté par l'écran des droits entre le 28.10 et le 03.11, ce qui contredit la décision du 27.10. → propriétaire, par M4 (retrait par l'écran, jamais en SQL).
