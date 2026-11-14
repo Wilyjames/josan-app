@@ -45,6 +45,7 @@ NACH_32.push("20261113432270");   // G20 (M1.ba-15, 13.11) : 432270 redéfinit a
 NACH_32.push("20261113432600");   // M2 permis TL/EL v4 (13.11, numéro A.mig) : greffe app_state_ma_projektion et app_state_eigen_schreiben (corps posés après la 3.2) — après, comme en Production
 NACH_32.push("20261113432750");   // WAISE A2' (M2.s-lib37, 13.11) : 431440 greffe app_state_lesbar AVANT l'ancre AUS-06 de 429500 (dans NACH_32) : elle la suit, comme en Production (ajout déclaré par M1.ba-24, 432350 en dépend)
 NACH_32.push("20261113432770");   // fileindex Dispo (M1.ba-24, 13.11) : 432350 greffe app_state_lesbar (corps de S1 180000 + AUS-06 429500 + WAISE 431440), app_state_schreibbar (corps de S1 180000) et app_state_ma_projektion (corps de 132600/KV-DROITS) : elle les suit, comme en Production
+NACH_32.push("20261113432530");   // torWache/MA (M2.s-maplan37, train 38) : 432530 greffe app_state_schreibbar (corps de S1 180000, dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

@@ -1396,6 +1396,11 @@
       "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
       "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
     ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
     "20261113432950": [
       "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
       "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
