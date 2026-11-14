@@ -8,9 +8,11 @@ import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
-import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie } from "./quellenTeil.js";
+import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie,
+  quellenFuerSicht, DATENCENTER_SICHTBARE_QUELLEN } from "./quellenTeil.js";
+import { schalterAn } from "../../data/backendFlag.js";   // B3 (14.11) : `datencenter:nur_sichtbare_quellen`, AUS au 41
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
-  nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
+  nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge, sichtbareKategorien } from "./logic.js";
 
 export const QUELLEN_QK = ["datencenter", "quellen"];
 
@@ -134,14 +136,24 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
   // les LN) ne lit que les sources de cette catégorie, reclassements de la
   // couche d'affichage compris (`quellenFuerKategorie`, qui attend donc les
   // réglages). Sans catégorie, ou origine inconnue : les seize, clé partagée.
+  // 14.11.2026 · B3 (audit G5, 22-1/22-4) — SANS catégorie choisie, l'écran ne
+  // lit plus les seize sources : seulement celles des catégories que le profil
+  // peut voir. Le voile cachait la paie et la santé APRÈS les avoir fait
+  // descendre ; un voile n'est pas un droit. Derrière l'interrupteur
+  // `datencenter:nur_sichtbare_quellen` : ÉTEINT, la lecture est celle d'avant.
+  const b3An = schalterAn(DATENCENTER_SICHTBARE_QUELLEN);
   const nurQuellen = useMemo(
-    () => (nurKategorie && einstQ.data ? quellenFuerKategorie(nurKategorie, einstQ.data.dokumente || {}) : null),
-    [nurKategorie, einstQ.data]);
+    () => (nurKategorie && einstQ.data ? quellenFuerKategorie(nurKategorie, einstQ.data.dokumente || {})
+      : !nurKategorie && einstQ.data ? quellenFuerSicht(sichtbareKategorien(drole), einstQ.data.dokumente || {}, b3An)
+      : null),
+    [nurKategorie, einstQ.data, drole, b3An]);
   const teilweise = !!nurKategorie;
   const quellenQ = useQuery({
     queryKey: nurQuellen ? [...QUELLEN_QK, "nur", nurQuellen.join(",")] : QUELLEN_QK,
     queryFn: () => datencenterRepository.quellen(nurQuellen ? { nur: nurQuellen } : undefined),
-    enabled: !teilweise || !!einstQ.data,
+    // B3 ALLUMÉ : on attend la couche d'affichage (elle borne les sources) ;
+    // si elle est illisible, on lit TOUT — on ne cache jamais une pièce due.
+    enabled: b3An ? (!!einstQ.data || einstQ.isError) : (!teilweise || !!einstQ.data),
   });
   // Cycle de vie repris de l'Eingang — même sidecar, donc même historique.
   const statusQ = useQuery({ queryKey: ["dateien", "status"], queryFn: () => datencenterRepository.bearbStatusList() });
@@ -259,6 +271,9 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
     // se declarait pret en affichant des Stand vides.
     laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data),
+    // B3 (22-3) : une couche de suivi illisible ne se lit pas « Neu ». L'écran
+    // le DIT (« Stand nicht gelesen ») au lieu d'afficher un chiffre faux.
+    statusUngelesen: b3An && !!statusQ.isError,
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen, quellKategorien,
