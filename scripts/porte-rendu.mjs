@@ -43,7 +43,18 @@ const RACINE = process.cwd();
 const ARG = process.argv.slice(2);
 const opt = (n, d = null) => { const i = ARG.indexOf(n); return i >= 0 && ARG[i + 1] && !ARG[i + 1].startsWith("--") ? ARG[i + 1] : d; };
 const flag = (n) => ARG.includes(n);
-const viele = (n) => { const i = ARG.indexOf(n); if (i < 0) return []; const a = []; for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]); return a; };
+/** Toutes les valeurs d'un drapeau, y compris quand il est RÉPÉTÉ.
+ *  Première version (14.11) : elle ne lisait que la PREMIÈRE occurrence
+ *  (ARG.indexOf), donc « --ausnahme a --ausnahme b » perdait b en silence —
+ *  trouvé par ASM-40 le jour même, sur deux exceptions dont une seule passait. */
+const viele = (n) => {
+  const a = [];
+  for (let i = 0; i < ARG.length; i++) {
+    if (ARG[i] !== n) continue;
+    for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]);
+  }
+  return a;
+};
 
 const BASE = opt("--base");
 const COULOIR = opt("--couloir");

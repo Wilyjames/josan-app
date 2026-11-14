@@ -351,6 +351,22 @@ describe("la porte : les deux soupapes (exception accordée, borne E64)", () => 
     expect(mit.aus, "et la borne est écrite").toMatch(new RegExp(`seuls les commits après ${borne.slice(0, 10)}`));
   });
 
+  it("⑳bis --ausnahme RÉPÉTÉ garde TOUTES ses valeurs (et --bancs aussi)", () => {
+    // Trouvé par ASM-40 le 14.11 : « --ausnahme a --ausnahme b » ne gardait que a,
+    // et b restait refusé en silence.
+    const { wo, base } = neu0({
+      "scripts/profils-1111/lanceur-sur.sh": "#!/usr/bin/env bash\necho x\n",
+      "scripts/profils-1111/proxy-piege.mjs": "export const x = 1;\n",
+    });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh",
+      "--ausnahme", "scripts/profils-1111/proxy-piege.mjs",
+      "--wegen", "E52, décision M4"]);
+    expect(r.aus, "les DEUX sont accordées").toMatch(/EXCEPTION ACCORDÉE pour scripts\/profils-1111\/lanceur-sur\.sh, scripts\/profils-1111\/proxy-piege\.mjs/);
+    expect(r.aus, "et plus aucun hors-couloir").not.toMatch(/hors couloir PERF/);
+    expect(r.aus).toMatch(/PASSE\s+2\. les fichiers touchés/);
+  });
+
   it("㉑bis --e64-depuis accepte une DATE, et c'est ce qu'il faut entre deux branches parallèles", () => {
     // Trouvé le 14.11 sur ma propre t41 : une borne-COMMIT posée sur la t40 ne
     // couvre pas la t41 (branches parallèles), et ses commits d'avant E64 restaient
