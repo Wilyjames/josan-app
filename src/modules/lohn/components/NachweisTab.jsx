@@ -427,7 +427,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     const x = n.lohnkosten.kategorien[z.id];
                     return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? tt("im Grundlohn") : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn */
+                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? (n.lohnkosten.eigeneZeilen ? euro(x.summe) : tt("im Grundlohn")) : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn · P1 P22 (lohn:nachweis_eigene_zeilen_1114, AN) : la ligne porte SON euro */
                   })}
                   {["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])].map((k) => {   /* L-M3 : « SONST » = les règles sans colonne du gabarit, comptées au total */
                     const x = n.lohnkosten.zuschlaege[k];

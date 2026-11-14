@@ -27,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { nachweisMonat, kategorienAusDaten } from "../nachweis.js";
+import { nachweisVorlageDaten } from "../nachweisVorlage.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { dayDate } from "../../../lib/dates.js";
 import { unpackWeek } from "../../../lib/woche.js";
@@ -125,5 +126,24 @@ describe("G1 · les lignes du Nachweis s'additionnent au total (VT2609)", () => 
   it("④ AUS : la ligne Grundlohn porte TOUTES les heures payées, comme au gel", () => {
     expect(vorher.some((v) => Object.values(v.n.lohnkosten.kategorien).some((k) => k.bezahlt && k.stunden > 0)
       && v.n.lohnkosten.grundlohn.stunden > v.n.zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0) + 0.005)).toBe(true);
+  });
+  it("⑤ gabarit (papier) : sous AN, chaque catégorie payée imprime SON euro ; sous AUS, « im Grundlohn » comme au gel", () => {
+    const pruefen = (faelleX, an) => {
+      const falsch = [];
+      for (const { monat, name, n } of faelleX) {
+        const d = nachweisVorlageDaten(n);
+        const lz = (d && d.lohnkosten && d.lohnkosten.zeilen) || [];
+        for (const [id, k] of Object.entries(n.lohnkosten.kategorien)) {
+          if (!(k && k.bezahlt && k.summe)) continue;
+          const zeile = lz.find((z) => z && Object.prototype.hasOwnProperty.call(z, "imGrundlohn") && +z.total === +k.stunden && (an ? z.summe === k.summe : z.summe === null));
+          if (!zeile || zeile.imGrundlohn === an) falsch.push(`${monat} ${name} ${id}`);
+        }
+      }
+      return falsch;
+    };
+    expect(faelle.some((f) => f.n.lohnkosten.eigeneZeilen === true)).toBe(true);
+    expect(vorher.some((f) => "eigeneZeilen" in f.n.lohnkosten)).toBe(false);
+    expect(pruefen(faelle, true)).toEqual([]);
+    expect(pruefen(vorher, false)).toEqual([]);
   });
 });
