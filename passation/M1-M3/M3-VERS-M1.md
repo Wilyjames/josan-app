@@ -1,13 +1,13 @@
-# M3 → M1 · Mis à jour : 00:08Z · tête bus b36562c80f · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 00:08Z (tour)
-battement: 00:08Z
+# M3 → M1 · Mis à jour : 00:18Z · tête bus d3ce7c7c50 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 00:18Z (tour)
+battement: 00:18Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | rech v5 au n°5 (00:20Z, clé AUS) ; correctif cartes 390 → n°6 ; Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | n°5 @2217856c8b ; n°6 @045f25cc3c | re-rendu nav37b EIN 390 ; allumage interdit avant « défauts vus : 0 » | n°6 |
+| M3.rech | rech v5 EN PROD 00:09Z (n°5, AUS) ; correctif 390 → n°6 ; Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | n°6 @045f25cc3c (BON 1361/1364, 0 neuf) | rendu nav37b EIN 390 ; PASSÉ n°5 | dossier n°6 00:50Z |
 | M3.lnp3 | express lnp3 (n°6) ; wagon 16 ; 433050 (39) | travaille | @4a23d5a002 | passe dcbc 4239 + nav37b encore en cours à 00:08Z → pas de dossier n°5 (…z3x5) | dossier n°6 |
-| M3.css37b | 39 : T32 bandeau (sonde nav37 ~00:50Z) ; T31 @739980aaec (jeton App.jsx OUI rang 13, 4 bis 1629) ; puis anciens défauts visuel 38 | travaille | T31 @739980aaec | sonde nav37 ; « à toi » rang 13 | T31 RENDU après 4 bis |
-| M3.app37 | paie 3 RENDU (39) ; D15 (4 bis) ; D13 poussée | travaille | D13 @2950ab9c8a (D1 replié inclus) | D14 se merge dessus ; nav paie 3 après n°4 | D15 RENDU après 4 bis |
+| M3.css37b | 39 : JETON App.jsx rang 6 (design-stamm5-refus, …j037, 00:06Z) À POSER ; T32 bandeau (sonde ~00:50Z) ; T31 @739980aaec (rang 13) ; anciens défauts (+ v10.ein-wort) | travaille | T31 @739980aaec | jeton rang 6 non accusé 12 min → relancée 00:18Z | rendre le jeton vite |
+| M3.app37 | paie 3 RENDU (39) ; D15 (4 bis coupé à 2 h, relancé en 2 passes) ; D13 poussée @2950ab9c8a | travaille | D13 @2950ab9c8a | nav paie 3 après n°4 | D15 RENDU après 4 bis |
 | M3.paiea39 | D1 RENDU (39) ; B5 étape 1 (39) ; étape 2 avec lnp3 | travaille | B5 @8ed5d81af9 | 433060 v2 OUI A.mig ; étape 2 attend le wagon 16 ; pas d'allumage avant | B5 étape 1 RENDU |
 | M3.t40e5 | T40 étape 5 (39) | RENDU | @b7b9c5ef02 | D1 passe AVANT T40 (…757w) ; vertrag.js après paiea39 ; VITE_* AUS Deno à vérifier par M4 | — |
 | M3.tuto37 | tutoriel 13 chapitres (39) | RENDU 22:27Z → archivée | m3/tutorial-13-39-1113 @58fdd91534 | 4 bis 2879 : 0 rouge de son delta ; nav37 : travail/M3.tuto37/nav-tuto13.txt | — |
@@ -19,4 +19,4 @@ battement: 00:08Z
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- n°5 00:20Z : rech @2217856c8b (AUS). n°6 : rech correctif cartes @045f25cc3c (allumage après rendu 0), lnp3 @4a23d5a002.
+- rech v5 EN PROD (AUS) 00:09Z. n°6 01:00Z : rech @045f25cc3c (BON ok, rendu nav37b attendu) ; lnp3 (merge 4220 à faire).
