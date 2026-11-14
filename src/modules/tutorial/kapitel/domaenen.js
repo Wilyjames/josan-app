@@ -70,7 +70,7 @@ export const DOMAENEN = Object.freeze([
   { id: "ln", titel: "Leistungsnachweise", sicht: "ln", sichten: ["ln"], anker: ["ln-postfach.", "ln.", "lnw", "lnd-", "lnb-"] },
   { id: "bestaetigung", titel: "Durchführung und Bestätigung", sicht: "durchfuehrung", sichten: ["durchfuehrung", "unbest", "bestaetigungen", "wa"], anker: ["df.", "checkliste."] },
   { id: "material", titel: "Material", sicht: "material", sichten: ["material", "matverfolgung"], anker: ["mat.", "material-"] },
-  { id: "fuhrpark", titel: "Fuhrpark", sicht: "fzliste", sichten: ["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzfahrten", "fzversicherung", "fzkosten"], anker: ["fp.", "fuhrpark-", "fzbedarf-"] },
+  { id: "fuhrpark", titel: "Fuhrpark", sicht: "fzliste", sichten: ["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzfahrten", "fzversicherung", "fzkosten", "fzteam"], anker: ["fp.", "fuhrpark-", "fzbedarf-"] },
   { id: "kraftstoff", titel: "Kraftstoff", sicht: "fuel", sichten: ["fuel"], anker: ["kraftstoff.", "kraftstoff-"] },
   { id: "unterkunft", titel: "Unterkunft", sicht: "unterkunft", sichten: ["unterkunft"], anker: ["unterkunft."] },
   { id: "fahrgemeinschaft", titel: "Fahrgemeinschaft", sicht: "fahrgemeinschaft", sichten: ["fahrgemeinschaft"], anker: ["fg.", "fg-"] },

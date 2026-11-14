@@ -71,7 +71,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     // App.jsx L20011 (jeton A 11:21Z) : Stunden reçoit nurLesen
     expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>');
   });
-  it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", () => {
+  it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", async () => {
     expect(PLAN).toContain('value={von} readOnly={nurLesen}'); expect(PLAN).toContain('value={bis} readOnly={nurLesen}');
     expect(PLAN).toMatch(SPEICHERN);
     expect(PLAN).toContain('<button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>');
@@ -79,12 +79,12 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     const geste = /onClick=\{(\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)[\s\S]*?setIstAuf\(false\); \})\}/.exec(PLAN)[1];
     // revue ma-design 11.11 (P002-8) : le geste lit aussi `istHM` (lib/bugs947/zeit.js, la règle de saveIst) — fourni
     // ici ; en plus : une heure illisible n'est jamais fermée par le geste (la porte refuse, la saisie reste).
-    for (const nurLesen of [true, false]) {
+    for (const nurLesen of [true, false]) for (const an of [false, true]) for (const antwort of [undefined, false]) {   // AUDIT2-1113 A2-ma-19 (OUI M1 08:10Z) : interrupteur zeiten:ist_offen_bis_antwort ; antwort = ce que saveIst rend (false = refus)
       for (const [von, bis, zu] of [["07:00", "15:30", true], ["", "15:30", false]]) {
         const gerufen = [], auf = [];
-        new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", "istHM", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); }, {}, "2026-11-05", von, bis, (v) => auf.push(v), console, istHM);
+        new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", "istHM", "istBisAntwort", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); return antwort; }, {}, "2026-11-05", von, bis, (v) => auf.push(v), console, istHM, () => an);
         expect(gerufen.length).toBe(nurLesen ? 0 : 1);
-        expect(auf).toEqual(nurLesen || !zu ? [] : [false]);
+        expect(auf).toEqual(nurLesen || !zu || an ? [] : [false]);   /* au tap : AUS ferme (avant → après : inchangé) ; EIN attend la réponse */ await new Promise((r) => setTimeout(r, 0)); expect(auf).toEqual(nurLesen || !zu || (an && antwort === false) ? [] : [false]);   /* après la réponse : EIN ferme sauf refus ; AUS ne rouvre ni ne ferme une 2e fois */
       }
     }
     expect(APP[zeilenIndex(20582)]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);

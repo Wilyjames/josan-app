@@ -29,7 +29,7 @@ import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam 
 import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
 import { nachAbschlussRest, nachAbschlussText } from "../chat/nachAbschluss.js";   // T11 (12.11) : derrière read_from["chat:nach_abschluss"] = "ein"
-import { useTeamEntwurf } from "./teamEntwurf.js";
+import { useTeamEntwurf } from "./teamEntwurf.js"; import { entwurfPerson } from "./entwurfPerson.js";   // AUDIT2-1113 : brouillon par personne (interrupteur)
 import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
@@ -72,7 +72,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const archiviert = !!aktiv.archiviert && !(nachRest != null && nachRest >= 0);
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
-  const [txt, setTxt] = useTeamEntwurf(nurLesen ? null : "konv:" + aktiv.konvId, aktiv.vorlage || "");   // t-mateam PR-ma-c-06 : le brouillon survit au changement d'onglet
+  const [txt, setTxt] = useTeamEntwurf(nurLesen ? null : "konv:" + aktiv.konvId + entwurfPerson(michId), aktiv.vorlage || "");   // t-mateam PR-ma-c-06 : le brouillon survit au changement d'onglet
   const [anhang, setAnhang] = useState(null);
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null);
