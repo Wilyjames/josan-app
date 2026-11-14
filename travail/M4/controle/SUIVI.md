@@ -967,3 +967,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - VERLAUF m4/t41-p52-kunde-1114 @a58cdfcf43 : 1 banc +26, E64 = 0, clause ⑧ (kunde) plus forte que a18 ⑤ (statistiker ajouté, mutant qui mord). CONFORME → 41 → cascade → retrait déclaré d'a18 du 42.
 - P100 (RAPPELS) : G4, m-S3b, b3-2, mn8 FAITES (avec shas) ; m-R1 PAS FAITE → feu de mesure. Résidu de données mn8 (avant le 29.10) dans TROUS, lecture en prod par M4.
 - ASM-41-42 : (i) confirmé (ETAT 189, t12 vert, push du 42).
+
+## 17:31Z — historique CTRL, B14 (b')
+- Historique nettoyé de CTRL écrit dans controle/VERLAUF-CTRL.md @48a52553b (3015 messages ; outil outils/m4/verlauf-export.py, lu avant usage). Relecture : 2 noms de personnes + 1 identifiant de personne + identifiant de modèle masqués (mots passés en ligne de commande, aucune liste en fichier) ; 0 restant ; 0 montant de paie ; 0 e-mail.
+- B14 serveur : A.mig montre que 20261106120500 (en prod) ferme déjà la fuite (serveur plus strict que le client). Reco CTRL (b') : pas de migration, banc de preuve, clé client seule. Feu au banc seul ; la migration attend M4.
