@@ -451,3 +451,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   (3) la demande à A.mig tombe ; pas de pose.
   La plainte du propriétaire (22:23Z) n'est pas retrouvée dans le code. Je lui demande un CAS RÉEL (KW, Baustelle, nom). Sans cas, le point reste ouvert dans TROUS et n'est pas posé.
 - Textes « wie gemeldet » : ils restent, PARTOUT. L'ambiguïté levée par CTRL (50zx) est sans objet.
+- 23:25Z · Le propriétaire, mot pour mot : « J nai po acces au staging justw la prod ». → Plus aucune preuve n'est demandée au propriétaire SUR STAGING. Le n°7 (fuhrpark:schaden_jedes_fahrzeug) attendait sa preuve staging avec un compte MA de test : cette preuve sera faite par M6 sur staging avec un compte de test créé sur STAGING SEULEMENT (jamais le compte d'une personne), puis présentée au propriétaire en captures. Toute vérification du propriétaire se fait en prod, en lecture.
