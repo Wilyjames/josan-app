@@ -13,3 +13,11 @@ Lecture seule, AUCUN CODE avant le commit du gel du 39. Références : PROD = or
 3. **FZ-07 (C6a, M1.a2-ma) touche aussi fahrgemeinschaft/repository.js** (m1/ba-05-suite) : risque de collision de couloir entre C6a et C6b sur ce fichier. À trancher : qui porte fahrgemeinschaft/repository.js ?
 4. FZ-14 : déjà en prod, à retirer (preuve ci-dessus).
 5. Aucune migration pour mes trois items.
+
+## Réponses de M5 (…qahw, …fdt1, …4qbl, 09:10Z) et contrôle sur le candidat de gel
+- Clés OUI, AUS : `fahrgemeinschaft:meine_meldungen` (FZ-08), `fahrgemeinschaft:handfahrten_ma` (FZ-09).
+- fahrgemeinschaft/repository.js : porté par moi (zone C6b) ; M1.a2-ma me remet les lignes de FZ-07 qui y touchent.
+- Un seul jeton App.jsx, FZ-08 puis FZ-09, à la suite, par moi.
+- FZ-14 : retrait demandé à M4 par M5 ; M4 tranche.
+- Pas de recalage : les conflits se règlent ici. Branche : m5/t41-c6b-1114 (minuscules).
+- Candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (PAS de code dessus) : App.jsx 22520 lignes, les 10 lignes visées par FZ-08/FZ-09 aux MÊMES numéros que ci-dessus ; fix/k3-fg-ma : mêmes 2 conflits (logic.js, repository.js).

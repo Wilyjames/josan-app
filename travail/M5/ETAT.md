@@ -12,7 +12,7 @@ Mis à jour : 14.11 08:56Z
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-serveur-2 | C5 : PREPA écrite (13 items, travail/M2.chef-serveur-2/PREPA.md) ; KS-09 mesuré 6 l. App.jsx + 2 l. aktionen.js, 0 conflit | EN COURS | — | commit du gel du 39 ; jeton App.jsx 6 l. (KS-09) ; réponse aux 5 questions de PREPA (KS-05, KS-12/15 en src/lib, interrupteurs KS-04/KS-10) |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M2.s-droits37 | FZ-08, FZ-09 (41), FZ-14 (42) : sources relues → travail/M2.s-droits37/PREPA.md ; FZ-14 déjà en prod (retrait proposé) | EN COURS | — | commit du gel du 39 ; OUI sur 2 interrupteurs ; qui porte fahrgemeinschaft/repository.js (C6a FZ-07 aussi) ; 1 jeton App.jsx pour FZ-08+FZ-09 |
+| M2.s-droits37 | FZ-08 puis FZ-09 (41) ; FZ-14 (42, retrait demandé à M4) : PREPA faite, revérifiée sur le candidat @e80fdb44ef | EN COURS (prépa) | — | commit DÉFINITIF du gel du 39 ; puis jeton App.jsx (FZ-08+FZ-09) ; lignes FZ-07 de M1.a2-ma pour fahrgemeinschaft/repository.js |
 | M1.ba-22 | C7 : PREPA écrite (MT-01…MT-09 mesurés ; MT-07 déjà en prod) | EN COURS | — | commit du gel du 39 |
 | M1.ba-18 | PREPA C8 (11 items) écrite : travail/M1.ba-18/PREPA.md | EN COURS | — | commit du gel du 39 ; puis jeton backup.js (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
