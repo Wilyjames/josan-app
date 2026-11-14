@@ -131,3 +131,7 @@
 - nav37 retire son alerte (ohi6) : gel 40 rend les lignes minces, mesuré identique à la prod. Rappel : RENDU sur 5fc8653fd6.
 - Identité bus : worktreeConfig déjà posé chez M6 (décision M4 21:35Z). lnp3 archivée 21:50Z par M3.
 - err24 prod : 0. Attente RENDU nav37 → verrou CTRL → FEU staging.
+
+## 22:02Z
+- nav37 RENDU 60/0 (67e1). CTRL : captures valables pour 5fc8653fd6 ; VERROU STAGING 40 POSÉ 21:59Z (pcya).
+- DEMANDE de FEU staging 40 envoyée à M4. err24 prod : 0.
