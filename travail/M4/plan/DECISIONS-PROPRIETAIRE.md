@@ -255,3 +255,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:22Z · DIAG, 101 citations à repointer : OUI, en UN commit mesuré, posé comme la régénération unique de kontrollen au gel 41. Les 102 restantes en LISTE, sans rien forcer.
 - 16:22Z · A11Y P87, variante synchrone (GEMERKTE_SCHALTER) : NON au 41, hors couloir (le poseur à 5 regards suffit, AUS = rien) → TROUS, après 43.
 - 16:29Z · A18 « feld » sous dateien : (A) dateien OU destinataire du document (exemption nommée, bancs des deux côtés ; §3.2 et la décision du 05.11 gardés). Porteur VERLAUF avec P52(2) au 41 ; A18 se ferme au 42 par une preuve « couvert », sans déplacement. M5 ne la commence pas.
+- 16:32Z · aktionen.js l.1213 bewegung_storniert = « Kraftstoff-Buchung storniert » (validé 14:05Z ; AKTIONEN-DEMANDES l.14 corrigée).
+- 16:32Z · problem_erledigt / problem_in_bearbeitung : posés au 40 avec leur émetteur UK-01 (8c110bc72a). AB-98 au 41 ne les repose pas.
+- 16:32Z · Feuilles src/styles « pures » (P87 responsiveGesamtSchalter.js lit ../data/backendFlag.js) : NON au 41 → TROUS.

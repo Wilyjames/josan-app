@@ -49,3 +49,6 @@ Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch
 
 ## A11Y-P87-SYNCHRONE (16:22Z, M4)
 Variante synchrone de P87 (clé dans GEMERKTE_SCHALTER, lecture schalterAnGemerkt), proposée par A11Y, hors couloir. Refusée au 41 : le poseur à 5 regards suffit, AUS = rien. À revoir après l'allumage, après 43.
+
+## STYLES-PURES (16:32Z, M4)
+La feuille P87 src/styles/responsiveGesamtSchalter.js importe ../data/backendFlag.js. C'est la première feuille de src/styles qui lit hors de son dossier. Le banc r355 est corrigé (d3d3d53c70) pour mesurer dans les deux cas. Une règle « feuilles pures » éventuelle sera vue après 43.
