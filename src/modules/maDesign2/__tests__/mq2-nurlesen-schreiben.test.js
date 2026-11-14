@@ -90,7 +90,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(APP[zeilenIndex(20582)]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
   });
   it("② Stunden ne voit que le MA regardé", () => {
-    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false })");
+    expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null })");
     expect(STUNDEN).not.toMatch(/useAuth|currentUser|getSession|session|whoami|\bme\b\s*[,})]/);
     expect(STUNDEN).toContain("const ma = maByName(sd, name);");
     expect(APP[20010]).toContain("<Stunden data={data} name={name}");
