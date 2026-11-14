@@ -110,3 +110,9 @@
 - Documents engendrés : m4/train40-gel-1114 @6534be05d0 (0ba69a60e1 echtzeitKarte, 6534be05d0 WORTLAUT), bancs 29/29. RENDU CTRL 7u5u, M4 fyrs.
 - VW-02 (M5) transmis à a2-droits (py8k), pose au 41 après dépôt.
 - err24 prod 0,6 h : 0 erreur.
+
+## 21:10Z
+- LISTE-40 figée (CTRL ye82). Commits du gel contrôlés, E66 nommé (u04m).
+- (b) kontrollen DIAG (m1v8) et (c) captures nav37 (o3b6) lancées en parallèle sur 6534be05d0 ; sessions prévenues.
+- Ensuite : verrou CTRL → DEMANDE de FEU staging 40 à M4.
+- plan-b archivée 21:10Z par M3. A24 bloqué (D16) chez CTRL. err24 prod : 0.
