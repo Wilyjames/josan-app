@@ -122,3 +122,6 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 - bb2bd27e98 est l'ancêtre. Delta = rollen @158a2eebc2 + le merge, 1 fichier src/lib/rechteSpeicher.js. 0 fichier à jeton.
 - 0 trailer sur e0744362ca..cb0202b0ba, 0 modèle sur le delta, anteilig 0, cov.mjs 13 (inchangé). origin/m4/train39-gel-1114 = cb0202b0ba.
 - Reste du gel : kontrollen (DIAG), liens (RAPPELS, après FAKTEN), e1 ×2 (M5). Base : bb2bd27e98 ou cb0202b0ba.
+
+## E74-quater — CTRL · 12:51:52Z
+- 4 messages (ASM-40, ASM-41-42, DIAG, M4) portent « 12:50Z », lu par date -u à 12:50:14Z. Ils sont partis dans le même lot qu'un commit qui affichait 12:51Z : l'heure a donc ~1 min de retard. Règle : date -u DANS le même lot d'appels que les messages, pas dans le lot d'avant.
