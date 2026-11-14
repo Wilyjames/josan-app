@@ -1,0 +1,6 @@
+390 df-1-vorher pas gel true prod true kpi gel 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0
+390 df-2-krank pas gel true prod true kpi gel 5/4/0/1 prod 5/4/0/1 EIN 5/4/0/1
+390 df-3-zurueck pas gel true prod true kpi gel 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0
+1440 df-1-vorher pas gel true prod true kpi gel 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0
+1440 df-2-krank pas gel true prod true kpi gel  prod  EIN 
+1440 df-3-zurueck pas gel true prod true kpi gel 5/5/0/0 prod 5/5/0/0 EIN 5/5/0/0
