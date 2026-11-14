@@ -275,12 +275,20 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
     expect(garde, "avant d'écrire au magasin").toBeLessThan(t.indexOf("saveFile("));
   });
 
-  it("son `input` ne propose plus que le PDF", () => {
+  // RÉÉCRITURE DÉCLARÉE · 14.11.2026, P3 P75 D9 (M3.ma-b, part C-MA-b de l'item de M3.lnp3).
+  // CE QUI CHANGE, ET POURQUOI. Le sélecteur n'est plus écrit en dur : sous l'interrupteur `ln:foto_pdf`
+  // (AUS par défaut) il reste `PDF_ACCEPT`, et sous AN il devient `LN_FOTO_ACCEPT` (lib/lnPapier.js), qui
+  // ajoute JPG et PNG parce que la photo est convertie en PDF avant d'être jugée.
+  // CE QUI NE CHANGE PAS, et que ce test garde : `image/*` n'entre JAMAIS dans le sélecteur du Sakra, et
+  // sous AUS l'écran est exactement celui d'aujourd'hui. L'autorité sur les octets (test précédent) juge
+  // toujours AVANT prepFile et saveFile : la porte reste fermée, elle accepte seulement un format de plus.
+  it("son `input` ne propose que le PDF sous AUS, et jamais `image/*`", () => {
     const i = APP.indexOf("<input ref={lnFileRef} type=\"file\"");
     expect(i, "l'input du dépôt LN de la vue Sakra existe toujours").toBeGreaterThan(0);
     const ligne = APP.slice(i, APP.indexOf("/>", i));
     expect(ligne, "plus d'`image/*` dans le sélecteur du Sakra").not.toContain("image/*");
-    expect(ligne).toContain("accept={PDF_ACCEPT}");
+    expect(ligne, "AUS = l'écran d'aujourd'hui").toContain("PDF_ACCEPT");
+    expect(ligne, "AN = le format de plus, derrière l'interrupteur").toContain("lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT");
   });
 
   it("son refus se dit, traduit", () => {
