@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 17 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 18 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -160,6 +160,19 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | m1/a3-lib-fix-1113@f32dc0cf2f | a3-lib fix (13 fichiers) | AU 39 par m1/a3-lib-38-1113@d09782d982 (abe2f9b850 dans l'historique de @536a7f2678) ; l'égalité du contenu n'est pas vérifiée |
 | m2/p-off-l-*, m2/p-tl-l-*, m2/chef-profils-2-1111, m3/audit-admin-1111, m1/rendu-37-1113, m3/vitesse-w2-37-1112 | profils / outils / rapports | aucun fichier src ni migration (vérifié par git diff) : rien à monter |
 | m2/fuehrerschein-maske-1112@132839665b | permis, étage 1 | vrai remplacement : par m2/fuehrerschein-tl-el-1112, EN PROD (voir 0.f) |
+
+### 0.k CORRECTION de la section « REFUSÉ » (le mot « refus » figure souvent dans un NOM de lot ou de banc : « l-refus-6 », « actif puis refusé »)
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| h0qw (0.h) | design-stamm5-refus, l-perf, AD-4 prorata | NON refusés : PRIS au 39 par le verdict final ; PAS EN PROD (voir 0.h) |
+| 20261113T044919Z-M2_a2-droits-M1-qopm | A2-droits mineures (m2/a2-droits-1113@fca815c8fa) | NON refusé (« l-refus-6 » = nom de banc) ; PAS EN PROD (voir 0.j) |
+| 20261112T023743Z-M1_ba-03-A-53x4 | ba-03-paie, lot nommé « actif puis refusé » | NON refusé ; PAS EN PROD : m1/ba-03-paie-1111@b1283eea7a (4/600 lignes) ; déjà compté par AX1-m1-2 (33 À REPRENDRE) |
+| 20261111T223736Z-M1_ba-05-A-c6xf | ba-05-material : seule la partie migrations est annulée (portée ailleurs) | code PAS EN PROD : m1/ba-05-material-1111@371e5ebea4 (4/600 lignes) ; déjà compté par AX1-m1-2 (32 À REPRENDRE) |
+| 20261113T103932Z-M2_chef-37-M1_ba-24-vod4 | T03 v2 (signaler un problème) sorti du 37 par revert, renvoyé au 38 avec 432200 | PAS EN PROD : m1/ba-18-t03-v2-1113@f70bdbf473 ni en prod ni au 39 ; 432200 absente de @86cba9abef et @536a7f2678 ; listé parmi les « 11 absents du 38 → 39 » (VERDICT 20261114T044325Z) |
+| 20261112T174904Z-A_u-app3-M2-yn9d | fzteam : ancienne branche abandonnée, remplacée par fzteam2 | vrai remplacement : a/u-app3-fzteam2-1112@e88cab1776 AU 39, PAS EN PROD |
+| 20261111T232416Z-A-A_chef-train-d4y7 | ba-06-verwaltung (squash au 33a) | PAS EN PROD par contenu (12/600 lignes, manque src/modules/dat…) ; cité parmi les orphelins du VERDICT COMPLÉMENT 20261113T180221Z |
+| 20261113T025227Z-M1_ba-20-M2_chef-36-kltw | T48 v2 (Bautagebuch, <select> maison) | PAS EN PROD : m1/ba-20-t48-v2-1113@5eb5aae7b2 ; besoin non prouvé (voir 0.d) |
 
 ### 0.c Premières lignes vérifiées
 
