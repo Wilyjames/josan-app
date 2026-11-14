@@ -1,4 +1,6 @@
-# REPRISE HORS-LIGNE (couloir du Service Worker et du build) — écrite 17:19Z le 14.11.2026
+# REPRISE HORS-LIGNE (couloir du Service Worker et du build) — écrite 17:19Z, mise à jour 17:29Z le 14.11.2026
+
+> **Mise à jour 17:29Z : le gel 39 est figé (fe28c08b14, depuis 15:01Z) et DÉJÀ fusionné dans les 3 branches. Le couloir n'a plus AUCUN travail en attente.** Nouvelles têtes au § 2 ; passe rejouée 39/39 verte et build vert sur la tête t42 @286c97045d.
 
 Couloir : `public/sw.js`, `public/_headers`, `vite.config.js` (+ `scripts/lib/boot-wache-inline.mjs` et mes bancs).
 Source de cette fiche : lignes du registre `travail/M4/plan/registre/TRAIN-40.txt` et `TRAIN-42.txt`, et `travail/M4/plan/PLAN-2-DROITS-SERVEUR.md` § G.
@@ -7,7 +9,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 ## 1. Les items, un par un
 
 ### G1 — train 40 — « SW : les vraies pages de public/ (Datenschutz, Impressum, Download) ne sont plus copiées sous /index.html »
-- État : **FAIT ET INTÉGRÉ**. Rendu sur `m4/t40-horsligne-1114@21554855f6` ; présent au candidat `m4/train40-cand-v2-1114@ea65521fc4` (et 41, 42) — intégré en SQUASH, donc mes commits n'y sont pas ancêtres, seul le contenu y est.
+- État : **FAIT, INTÉGRÉ, SUR LE GEL FINAL**. Rendu sur `m4/t40-horsligne-1114@21554855f6` (branche maintenant @a2c34dfba4) ; présent au candidat `m4/train40-cand-v2-1114@ea65521fc4` (et 41, 42) — intégré en SQUASH, donc mes commits n'y sont pas ancêtres, seul le contenu y est.
 - Source reprise : `m2/zero-pr-off-f-01-1111@00a585bd33` (cherry-pick, 0 conflit).
 - Fichiers : `public/sw.js` (+8/-1) ; bancs neufs `src/__tests__/profils-1111/off-f-01-rechtsseite-ueberschreibt-schale.rouge.test.js`, `src/__tests__/profils-1111/off-f-sw-coquille.js` (profil commun à G1 et G2, identique des deux côtés), `src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js`.
 - Preuve jouée : bancs posés sur le sw.js de la base = 9 rouges (dont les 3 de G1) ; après = verts.
@@ -16,7 +18,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 - Rouges connus : aucun.
 
 ### G2 — train 40 — « SW : la nouvelle coquille n'entre au cache qu'avec tous ses /assets/ »
-- État : **FAIT ET INTÉGRÉ**. `m4/t40-horsligne-1114@093e829421` ; présent aux 3 candidats (squash).
+- État : **FAIT, INTÉGRÉ, SUR LE GEL FINAL**. `m4/t40-horsligne-1114@093e829421` (branche maintenant @a2c34dfba4) ; présent aux 3 candidats (squash).
 - Source reprise : `m2/zero-pr-off-f-04-1111@b22b51b7d7` (cherry-pick après G1, 0 conflit ; le registre le notait déjà « sans conflit avec G1 »).
 - Fichiers : `public/sw.js` (+28/-1) ; bancs neufs `off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js`, `zero-pr-off-f-04/neue-schale-erst-mit-dateien.test.js`.
 - Interrupteur : AUCUN (même raison).
@@ -24,7 +26,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 - Rouges connus : aucun.
 
 ### G3 — train 40 — « Garde de démarrage des 12 s inline dans dist/index.html (existe hors ligne dès la 1re visite) »
-- État : **FAIT ET INTÉGRÉ**. `m4/t40-horsligne-1114@cf9cce649b` ; présent aux 3 candidats.
+- État : **FAIT, INTÉGRÉ, SUR LE GEL FINAL**. `m4/t40-horsligne-1114@cf9cce649b` (branche maintenant @a2c34dfba4) ; présent aux 3 candidats.
 - Source reprise : `m2/off-l-04-35-1112@dd2a7b93e8`.
 - Fichiers : `vite.config.js` (l.8 import, +1 ligne `PLAN.plugin`), `public/_headers` (+commentaire, et 2e empreinte sha256 dans `script-src`), `scripts/lib/boot-wache-inline.mjs` (neuf, 57 l.), banc neuf `src/__tests__/off-l-04-inline/boot-wache-inline.test.js`.
 - Preuve jouée : `vite build` vert ; `dist/index.html` porte la garde (12 s / 12000) inline et ne renvoie plus à `/boot-wache.js` (0 occurrence) → plus de 504 hors ligne dès la 1re visite. Garde d'empreinte éprouvée : en modifiant `public/boot-wache.js`, le build s'ARRÊTE (rc=1, « l'empreinte … manque dans le script-src de public/_headers ») ; fichier remis.
@@ -34,7 +36,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 - Rouges connus : aucun.
 
 ### G6 — train 42 — « SW : repli dans `activate` si aucun GET même origine (n-1) ; banc du délai de 8 s (n-2) »
-- État : **FAIT ET INTÉGRÉ**. `m4/t42-horsligne-1114@e4ffb37411` ; présent au candidat `m4/train42-cand-v2-1114@f4202bd99b`.
+- État : **FAIT, INTÉGRÉ, SUR LE GEL FINAL**. `m4/t42-horsligne-1114@e4ffb37411` (branche maintenant @286c97045d) ; présent au candidat `m4/train42-cand-v2-1114@f4202bd99b`.
 - n-2 (banc du délai de 8 s) : était DÉJÀ au gel 39 ; rejoué comme preuve, vert. Rien à écrire.
 - n-1 : n'existait pas (le registre dit « n-1 jamais écrit »), écrit ici. Ce que ça règle : le vorrat du MA ne partait qu'au premier GET de même origine servi par ce worker (m-3) ; une fenêtre déjà chargée (page venue du cache HTTP, appels suivants vers le backend) peut ne plus jamais lui en demander, et les écrans faul du MA n'entraient alors jamais au cache.
 - Comment : `public/sw.js` (+20/-0) — `VORRAT_REPLI_MS` (20 s), drapeau `sahGleicheHerkunft` levé dans `fetch` APRÈS le garde d'origine, `vorratRepliPlanen()` pousse le vorrat à l'échéance si le drapeau est resté faux. `activate` remet le drapeau à faux et arme le repli SANS l'attendre.
@@ -48,12 +50,13 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 - G4 n'est PAS de ce couloir (le registre du 40 le laissait croire ; décision du coordinateur 09:33Z : il va à SOCLE-RESEAU, ses fichiers sont chez eux).
 - `src/lib/storage.js` n'est dans aucun item de ce couloir : écrivain unique = SOCLE (décision E53).
 
-## 2. Branches (git ls-remote, 17:19Z)
-- `m4/t40-horsligne-1114` @3af05c3af8 — G1+G2+G3, puis fusion du candidat de gel f09c18d6d6.
-- `m4/t41-horsligne-1114` @3af05c3af8 — VIDE d'items (aucun item 41 dans ce couloir) ; existe pour la cascade des assembleuses.
-- `m4/t42-horsligne-1114` @eb87118dd5 — G6, posée sur la t41, puis fusion du candidat de gel.
-- Base de départ des trois : `e0744362ca`. Toutes poussées, aucun force-push, aucune PR.
-- Gel : la tête était f09c18d6d6 quand j'ai fusionné ; elle est maintenant **fe28c08b14**. CTRL a confirmé que la fusion n'était pas fausse et qu'il faudra REFUSIONNER par-dessus (fusion normale) à l'annonce « gel 39 = <commit> » par le coordinateur. **C'est le seul geste git qui reste.**
+## 2. Branches (git ls-remote, 17:25Z — après la fusion du gel FINAL)
+- `m4/t40-horsligne-1114` @a2c34dfba4 — G1+G2+G3, puis fusion du gel final fe28c08b14.
+- `m4/t41-horsligne-1114` @a2c34dfba4 — VIDE d'items (aucun item 41 dans ce couloir) ; existe pour la cascade des assembleuses.
+- `m4/t42-horsligne-1114` @286c97045d — G6, posée sur la t41, puis fusion du gel final.
+- Base de départ des trois : `e0744362ca`. Toutes poussées, aucun force-push, aucune PR, aucun rebase.
+- **Gel 39 = fe28c08b14** (figé 15:01Z, annoncé par le coordinateur 17:24Z). Fusion normale faite à 17:25Z dans les 3 branches : 0 conflit, et le gel n'a touché AUCUN des 4 fichiers du couloir. Passe rejouée après fusion : 7 fichiers, 39/39 verts ; `vite build` vert ; `dist/index.html` sans renvoi à `/boot-wache.js` ; `dist/sw.js` avec le repli n-1 et `node --check` ok.
+- Historique, pour comprendre les sha plus anciens : j'avais d'abord fusionné le candidat f09c18d6d6 (têtes 3af05c3af8 / eb87118dd5), puis refusionné le gel final par-dessus, comme demandé.
 
 ## 3. Décisions que j'applique
 - Aucun interrupteur pour G1, G2, G3, G6 : le SW ne lit pas le KV à l'installation (accord du coordinateur 09:33Z) ; à écrire dans chaque rendu.
@@ -71,7 +74,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 - La fenêtre voisine DIAG a posé sa branche sur ma tête d'AVANT le gel (cf9cce649b) : nos histoires ont divergé quand j'ai fusionné. Elle devra fusionner le gel à son tour.
 
 ## 5. Ce que j'attends, et de qui
-- **Du coordinateur** : l'annonce « gel 39 = <commit> » du gel FINAL (la tête bouge encore : f09c18d6d6 → fe28c08b14), pour refusionner dans les 3 branches et rejouer la passe du couloir. C'est le seul travail en attente.
+- **Du coordinateur** : RIEN. L'annonce du gel final est venue (fe28c08b14) et le geste est fait : fusionné, passe rejouée 39/39, build vert, poussé. Le couloir n'a plus aucun travail en attente.
 - **De CTRL** : la suite de la passe des doublons à la prochaine vague de branches, si elle reste dans ce couloir ; et le routage des 4 rouges d'entretien que j'avais rendus (registre des droits, 2 empreintes T36, document de couverture) — déjà portés par d'autres fenêtres, 1 des 5 (t36 e2) a été fermé par M5.
 - **Des assembleuses** : appliquer la règle du point 4 sur mes 3 fichiers.
 - **De personne d'autre** : sur les 74 branches du jour, aucune autre fenêtre n'écrit `public/sw.js`, `public/_headers` ni `vite.config.js` (hors l'intégration en squash et la ligne H8).
@@ -80,4 +83,4 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 Un seul vitest à la fois :
 `npx vitest run src/__tests__/t42-g6 src/__tests__/faul-hors-ligne src/__tests__/off-l-04-inline src/__tests__/profils-1111/off-f-01-rechtsseite-ueberschreibt-schale.rouge.test.js src/__tests__/zero-pr-off-f-01 src/__tests__/profils-1111/off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js src/__tests__/zero-pr-off-f-04 --reporter=dot`
 Attendu : 7 fichiers, 39/39 verts. Puis `npx vite build` : vert, `dist/index.html` sans renvoi à `/boot-wache.js`, `dist/sw.js` avec `vorratRepliPlanen`.
-Dernier état mesuré sur ma tête t42 (@eb87118dd5) : 39/39 verts, build vert.
+Dernier état mesuré sur ma tête t42 (@286c97045d, sur le gel final) : 39/39 verts, build vert — 17:25Z.
