@@ -112,7 +112,7 @@ export const AKTION_LABEL = {
   lohn_freigegeben: "Lohn freigegeben",
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
-  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
+  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
   nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
