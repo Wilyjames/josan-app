@@ -23,3 +23,23 @@ Question de M4 : « sous AN, LN et Material ne touchent que LEURS colonnes ».
 4. **d[5] (LN)** n'est jamais exercé ; seuls d[3] et rn le sont.
 
 Aucun DELETE, garde AUS respectée (plan_schreiben_plan_ok vrai sous AUS), droits d'exécution fermés (service_role pour les aides). RAS sur ces points.
+
+## MISE À JOUR · @f5859cd9a3 (433615 + banc a16-rest-spalten-ln-material) — verdict sur la tête courante
+**433615 : ACCEPTÉ. Trou REST (mon point 1) : FERMÉ et MESURÉ.**
+- Rejoué ici, piège v2, 0 tentative sortante : a16-rest-spalten 7/7 et a16-plan-nur-schreiben 4/4.
+- Le banc REST essaie CHAQUE colonne des trois tables (liste lue dans information_schema, plus de 40 colonnes, aucun type ignoré), avec le jeton du hook de production.
+  Sous AN : LN = exactement {schicht_zeilen.lnw_buchstabe, schichten.ln_nr, lohn_nr, rechnung_nr} ; Material = ∅ ; plan_bloecke fermé.
+  Cela couvre les cas croisés REST (Material sur les colonnes LN : refusé ; LN sur la mosaïque et le reste : refusé).
+- Le déclencheur est correct :
+  - liste blanche (une colonne future est fermée d'office à LN et Material) ;
+  - sans effet pour josan.intern, les RPC security definer, service_role, AUS et schreiben.plan ;
+  - exécutable par personne ;
+  - ordre trg_00/trg_01 puis trg_02 ;
+  - les colonnes de v_gejudged (von, bis, notiz…) restent refusées à LN par pruefe_spalten_rechte (jwt_rolle, sans interrupteur), ce que le banc confirme colonne par colonne.
+- Remarque, sans blocage : la liste blanche ne vaut que pour schichten. Sur schicht_zeilen, une colonne ajoutée plus tard ne serait fermée que si une garde existante la nomme. Le banc ① le verrait (il relit information_schema), ce qui suffit.
+
+**Ce qui manque ENCORE (banc RPC a16-plan-nur-schreiben, inchangé depuis 5d671dbbfc) — à compléter, sans bloquer 433615 :**
+1. RPC croisé : lnb + matGeste (m[0][2]) → 42501 ; material + lnGeste (d[0][3], rn) → 42501 ; lnb change une personne (p) ou le client (d[1][1]) → 42501.
+2. RPC geste mixte : lnb avec LN + heure dans la même écriture → 42501, puis relecture chefin : ni la LN ni l'heure n'ont changé.
+3. d[5] (colonne LN) jamais exercée : lnb pose d[0][5] → ok.
+4. REST, combinaison en un seul UPDATE : lnb `set ln_nr = …, von = …` → refus entier (implicite par l'exception, mais pas écrit).
