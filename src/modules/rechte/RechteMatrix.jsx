@@ -151,7 +151,7 @@ export default function RechteMatrix(props) {
       <div role="tablist" className="seg" data-anker="rechte.reiter" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {reiter.map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} data-anker={"rechte.reiter." + k}
-            className={tab === k ? "btn sm" : "btn-ghost sm"} onClick={() => setTab(k)}>{tt(l)}</button>))}
+            className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{tt(l)}</button>))}
       </div>
       {tab === "personen" ? <RechteJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
         : <RechteMatrixRollen {...props} />}
