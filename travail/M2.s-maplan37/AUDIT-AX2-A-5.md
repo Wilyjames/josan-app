@@ -7,7 +7,7 @@ Ordre de coordination sans code attendu : PAS EN PROD, « aucun code attendu » 
 ## État
 - Messages lus : 590/590 (107 DEMANDE/VERDICT/URGENT/BLOQUE/ACK lus un à un ; 483 INFO/RENDU : sujet lu, corps lu quand il porte un ordre ou une faute, têtes vérifiées par script).
 - Lignes : 573. Commencent par EN PROD : 472. Commencent par PAS EN PROD : 100 (une ligne peut porter les deux).
-- Bancs rejoués en local sur l'arbre 86cba9abef (vitest, env -u VITE_SUPABASE_*, aucun navigateur) : 25 fichiers, 1 rouge : src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js ②.
+- DÉCLARATION : entre 05:23 et 05:44Z j'ai rejoué 28 fichiers de banc en local, sur un arbre détaché de 86cba9abef dans mon scratchpad (vitest, env -u VITE_SUPABASE_*, aucun navigateur, aucun réseau, rien écrit dans le dépôt). L'ordre « aucun banc » de M5 (…0bx8, 05:30Z) n'était pas encore lu. Arrêté dès sa lecture (05:46Z), arbre retiré. Résultat : 27 verts, 1 rouge : src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js ②.
 
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
 |---|---|---|---|---|
