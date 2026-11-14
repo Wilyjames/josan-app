@@ -255,7 +255,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
     // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
+    // 14.11.2026 (M6.DIAG, décision M4 18:08Z, recalage d'ancre au 41) : +111 lignes, trois commits M5.C8 posés par ASM —
+    // 8c110bc72a (t40 UK-01 : +72 −5 = +67), 0806d98f5f (t41 UK-11+UK-06 : +36 −2 = +34), 43dcda6438 (t41 UK-08 : +11 −1 = +10).
+    // Ancres de ce banc non touchées (elles sont dans verwaltung/repository.js). Mesure 2643.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2643);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
