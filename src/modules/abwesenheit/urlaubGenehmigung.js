@@ -76,6 +76,27 @@ export function genehmigungDetails(a, v) {
   return "Die beantragten Tage werden vom Urlaubskonto abgezogen." + (zeile ? " " + zeile + "." : "") + " Der Mitarbeiter wird benachrichtigt.";
 }
 
+/** P3 P103 (train 42) — LE PANNEAU « AUSWIRKUNGEN », AUSSI SUR UN CONGÉ.
+ *
+ *  Une Krankmeldung se confirme depuis le 04.11 dans une boîte qui NOMME ce
+ *  que la décision touche (`krankIstDetails`, AUD-D06-G2-009). Un congé
+ *  accordé déplace pourtant les mêmes choses — des Schichten, un covoiturage,
+ *  un véhicule, du matériel, un logement — et sa boîte ne disait que le
+ *  compte de congés. Qui accorde ne voyait pas qu'il vidait un chantier.
+ *
+ *  Même source que la maladie (`abwesenheitsImpakt`), même mot, même ordre :
+ *  les conséquences d'abord, le compte ensuite. Sans conséquence, le texte
+ *  est exactement celui d'avant — la boîte ne grossit que lorsqu'il y a
+ *  quelque chose à dire.
+ *  `auswirkungen` : les textes déjà traduits de `impakt.betroffen`.
+ */
+export function genehmigungDetailsMitImpakt(a, v, { auswirkungen = [] } = {}) {
+  const satz = genehmigungDetails(a, v);
+  const liste = (auswirkungen || []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+  if (!liste.length) return satz;
+  return "⚠ Auswirkungen: " + liste.join(" · ") + "\n\n" + satz;
+}
+
 /** Der Text der Rückfrage „Genehmigten Antrag stornieren?“ — derselbe Fehler wie 02-K3. */
 export function stornoDetails(a) {
   if (a && a.typ === "urlaub" && istUrlaubAnrechenbar(a.art))
