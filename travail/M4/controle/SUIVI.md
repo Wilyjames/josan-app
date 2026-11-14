@@ -1107,3 +1107,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Hotfix Dispo fini (p1-p4 en prod). 40 @5e49d6b5d4 (cerise p4) : E64 0, dispo.js = p4 + bloc ⑥ P36 du 40 (13 l.) : CONFORME.
 - schalterAn (41) : M4 a vérifié en lecture : aucune clé fahrgemeinschaft:* ni ma:meine_meldungen dans read_from (staging, prod) → ligne d'import posable au 41 après mon contrôle de T41/schalterAn-import.txt.
 - Registre TRAIN-41 l.194 (VW-04) annoté : volets 1-2 (c9 @86ccf9155c), masque (a2-droits @21791cbf0d), volet 3 K09.8b CLOS (M4 19:34Z).
+
+## 2026-11-14T19:45:22Z — RAPPELS (rendu qcn0), P60, P101
+- m4/t41-sandkasten-1114 @83792bbf4a (base 41 de9ab99c9b) : 5 commits (FEU 1 e4b7fb3263, ⑥ 619a22dccf + clé 83792bbf4a, m-R1 e2908e5400 témoin seul, lauf500 76311134d4), 9 fichiers +567/−21, 5 lignes d'assertion retirées = réécritures de décor DÉCLARÉES et remplacées, E64 0 (auteur « Claude » = identité seule), DIAG OUI sur ① et ⑥ (sonde 128). CONFORME → ASM-41-42 au 41. Dette : la clé ⑥ entre dans logic.js par import statique de backendFlag.js, lu par les scripts node (kontrollen.mjs) → TROUS (même famille que VERLAUF n°4).
+- P71 98e71b16d2 : déjà au 41 (cceedc314c). P106 e37822eac1 : CONFORME (19:04Z), chez ASM.
+- P60 : un porteur, M5 r-paie-39 (PORTEURS). P101 reste client (42501 de débit lu comme « pas le droit ») : a2-droits, derrière la clé de la limite.
+- Auteur git des commits RAPPELS : pas de réécriture (décidé pour tous les couloirs) ; l'ASM cueille, committer = ASM.

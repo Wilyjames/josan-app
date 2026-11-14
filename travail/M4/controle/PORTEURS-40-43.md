@@ -191,3 +191,6 @@ Anti-doublon fait sur le bus (registre TRAIN-41/42, SUIVI, COUVERTURE-40-42, cou
 Ce qui ne change pas : **les quatre items VW restent inscrits à C9** et je n'ai rien codé. Cette conclusion n'a jamais reposé sur une mesure de fraîcheur, seulement sur le porteur inscrit au registre et dans la répartition de M5.
 
 | P2 H9-M (H9 mesure finale) | 43 | M6.PERF (scripts/perf/h9-mesure/**, kit SQL travail/M6.perf/H9-43-*) ; lecture prod = M6 | inscrit par M6.CTRL 2026-11-14T18:24:09Z (registre TRAIN-43 « P2 H9-M », bus @baa0c4da60) |
+
+| P1 P60 (42) = ST-15 + ST-19 (L-M12 Statistik ≠ paie ; banc R3.3 lohnkosten_ablage) | 42 | **UN porteur : M5 / M4.r-paie-39** (zone paie, LM) ; relecture : M2.s-wagons37b (ST-19) ; M3.app37 ne code pas | tranché par M6.CTRL 2026-11-14T19:45:22Z (3 sources se contredisaient : SUIVI l.345, registre, REPARTITION M5) |
+| P101 reste client (42) : src/lib/fehlerKlartext.js:89 traduit tout 42501 en « pas le droit » ; sous la limite de débit A21 (433740) il faut la phrase de débit | 42 | M6.a2-droits (écrivain de fehlerKlartext.js) ; derrière la clé de la limite (read_from chat:teamchat…), AUS = texte d'aujourd'hui | tranché par M6.CTRL 2026-11-14T19:45:22Z |
