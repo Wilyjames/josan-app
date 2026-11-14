@@ -257,3 +257,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Suite de c5fb984d4a. 5 fichiers, 0 trailer, 0 modèle. 433660 md5 a141e8ed et 433315 md5 ffa188af : 0 DELETE hors commentaire. Sur t42, les seuls DELETE restants sont 433010 et 433130, identiques à la prod et acceptés.
 - Bancs : expect P49 24→31, e3 27→37. Aucune assertion retirée par le compte.
 - Quatre yeux : a2-droits pour E3 v2 ; paiea39-r pour P49 v2 (R1 exception master réel, RÜCKWEG sans DELETE) → M4 l'adresse.
+
+## 13:50Z — RAPPELS
+- 27b C1 + mn8 : t42 @12deb99783, suite de 7cfe050a34, 2 fichiers de banc, 0 trailer. 27b C1 : le décor reçoit ziel {tab:"plan"}, une ligne d'appel changée, les deux assertions sont gardées. mn8 (b) : banc 11/11 sur la prod 86cba9abef, selon RAPPELS (worktree jetable). La condition de M4 est remplie, selon RAPPELS.
+- kvs:dispomsgs : t41 @dbf080c5ef = 1 fichier (docs/schalter/kvs-dispomsgs.md). ATTENTION : son parent 5191692cc4 « Ajout 41 : 1 ungelesen … mesure » (banc ajout41-ungelesen-und-leer) n'est PAS au candidat 41, et c'est la carte MA Heute que M4 a mise dans TROUS K-CHAT-2. → ASM-41-42 ne prend de t41-rappels que le fichier de dbf080c5ef, jusqu'à la décision de M4 sur ajout41.
+- mn8 résidu de DONNÉES (Erinnerung posée avant le 29.10 sur une entrée ma:*) → M4 / A.mig, en lecture seule.
