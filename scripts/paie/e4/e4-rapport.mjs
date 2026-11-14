@@ -60,6 +60,20 @@ export const maKleeSicher = (k) => /^[a-z0-9]{7}$/.test(String(k == null ? "" : 
 
 const zelle = (v) => String(v == null ? "" : v).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 
+/** Garde v3 (…0tco) : une clé ne sort en clair que si (a) elle a la forme uid(), (b) elle est l'id d'une fiche
+ *  de la liste des personnes (la ref de TABLEAU), et (c) elle n'est égale à aucun nom de ces fiches, en
+ *  minuscules, ni à aucun de ses mots. Sans liste de fiches, rien ne sort en clair. */
+export function klarErlaubt(tableau, { kleeSicher = maKleeSicher } = {}) {
+  const ids = new Set(), namen = new Set();
+  for (const r of Array.isArray(tableau) ? tableau : []) {
+    if (!r) continue;
+    ids.add(zelle(r.ref));
+    const n = String(r.name == null ? "" : r.name).toLowerCase().trim();
+    if (n) { namen.add(n); for (const w of n.split(/[^\p{L}\p{N}]+/u)) if (w) namen.add(w); }
+  }
+  return (k) => kleeSicher(k) && ids.has(k) && !namen.has(String(k).toLowerCase());
+}
+
 /** Met les résultats (id → lignes) en rapport. Rend { lisible, privat, zaehler, parameter, aktive }.
  *  `kleeSicher` ne sert qu'au banc (monde inventé m1…m4) ; la ligne de commande garde toujours maKleeSicher. */
 export function rapport(resultate, { kleeSicher = maKleeSicher } = {}) {
@@ -78,8 +92,9 @@ export function rapport(resultate, { kleeSicher = maKleeSicher } = {}) {
     if (!jeKlee.has(k)) jeKlee.set(k, new Set());
     jeKlee.get(k).add(c);
   }
+  const klar = klarErlaubt(R.TABLEAU, { kleeSicher });
   const anonym = new Map();   // vraie clé → « k-NNN », dans l'ordre des vraies clés ; le lien ne va qu'au PRIVÉ
-  for (const k of [...jeKlee.keys()].sort()) if (k !== "(sans clé)" && !kleeSicher(k)) anonym.set(k, `k-${String(anonym.size + 1).padStart(3, "0")}`);
+  for (const k of [...jeKlee.keys()].sort()) if (k !== "(sans clé)" && !klar(k)) anonym.set(k, `k-${String(anonym.size + 1).padStart(3, "0")}`);
   const zeigen = (k) => anonym.get(k) || k;
   const parameter = codes.filter((c) => zaehler[c] > 0).map((c) => ({ code: c, personen: personen[c], lignes: zaehler[c] }));
   const L = [];
