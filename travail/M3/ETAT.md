@@ -1,6 +1,27 @@
 # ETAT M3 — programme trains 40–43 (lu par CTRL)
 Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, aucun code.
 
+## RÉPARTITION CORRIGÉE (M3, 09:30Z) — fait foi, selon la colonne « train · couloir » de PLAN-1 / PLAN-3 et les registres TRAIN-41/42
+| fenêtre | T40 | T41 | T42 | jetons seuls (41) |
+|---|---|---|---|---|
+| rech (LZ) | P1 P15 (=P3 P20), PN-06 | P1 P17–P20 | P1 P55, P56, P57, P59 | P3 P68 (T05, lié à P20) |
+| app37 (LM) | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 | P1 P54, P60 | — |
+| lohnein (LE-a) | P1 P11, P12, P16 | P1 P24, P27–P35, ST-03, ST-04 | — | — ; + découpe R5 |
+| paiea39 (LE-b) | — | P1 P36 | P1 P49 | — |
+| lu (LU) | — | P1 P37–P46 (les 10) | P1 P58, P61 | — |
+| t40e5 (LD) | P1 P04–P07 | — | P1 P47, P48 | — |
+| plan-a (C-PLAN-a) | P3 P21, P27 | P3 P40, P41, P42, P43, P50, P51, P52 (part 1) | F3 | P3 P45 |
+| plan-b (C-PLAN-b) | P3 P18, P22, P23, P25 | P3 P37, P38, P39, P44, P46, P47, P48 | — | P3 P54 |
+| ma-a (C-MA-a) | P3 P29 | P3 P55–P61 | — | P3 P67 |
+| ma-b (C-MA-b) | P3 P33, R8 | P3 P62, P63, P64, P66, R4 | — | — |
+| komm (C-KOMM) | P3 P28, P30, P34 | P3 P49, P69–P72 | — | P3 P73 |
+| lnp3 (C-LN-a) | — | P3 P52 (part 2), P74–P79 | — | — |
+| ln-b (C-LN-b) | — | P3 P80, P82 (P81, P83 = M4 DATENCENTER) | — | — |
+| gf38 (C-QM) | P3 P19, P24 | P3 P65, P84–P86 | — | P3 P53 |
+| css37b (C-CSS) | P3 P26, P31, P35, P36, R1 | P3 P87 | — | P3 P88 |
+Train 42 du plan 3 (P89–P108, P122, P123) : réparti plus tard par M3.
+Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors zone se demande au couloir porteur par le bus (copie M3), un fichier à jeton se demande à M4.
+
 | fenêtre | couloir | items T40 | items T41 | état | branche@commit | besoin |
 |---|---|---|---|---|---|---|
 | M3.rech | LZ Zeiterfassung | P1 P15 (=P3 P20) | P1 P17, P18, P19, P20 (P55, P56, P57, P59 : voir besoin) | PRÊT (plan lu ; 7 sources vérifiées : têtes = plan — ba-21-T05 @2fc7d0d5d7, ba-13-t05 @edf999fc08, zf-mineurs @ed58004a48, d6app @ede743d3c6, l4c-d1 @17d296bb40, l4c-d1-b @0f54381ac2, ba-04 @0e9e7fe4dd ; 0 AD-4) | — | commit du gel ; P1 P55–P59 sont au TRAIN-42 dans PLAN-1 et registre (pas au 41) : à confirmer M3/M4 ; P15 = P3 P20 même branche T05 (un seul RENDU ?) ; P18 migration 433120 à renuméroter par M4 |
