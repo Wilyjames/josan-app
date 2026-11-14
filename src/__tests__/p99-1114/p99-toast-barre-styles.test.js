@@ -56,6 +56,39 @@ describe("P99 · le toast ne couvre plus ce qu'on lit", () => {
   });
 });
 
+describe("P99 · le panneau de la cloche tient dans l'écran en paysage", () => {
+  //  Mesure nav37 (travail/M2.nav37/a11y-p99/MESURES.md ②, candidat 40 v2) : à 667×375
+  //  et 844×390 le panneau reste absolute, 384 px de large, et son bas tombe à y=416
+  //  (MA) ou 526-532 (Zentrale) — hors de l'écran. Trois pièces : la borne reçoit la
+  //  condition de paysage, l'ancrage devient fixe comme au téléphone, et --mobbar-raum
+  //  reçoit un repli SANS QUOI LA BORNE NE BORNAIT RIEN hors du téléphone.
+  const paysage = "(max-height:500px) and (orientation:landscape)";
+  it("(d) la borne de hauteur s'applique aussi en paysage téléphone", () => {
+    expect(STYLES).toContain("@media (max-width:620px)," + paysage + "{");
+    const b = bloc(STYLES, "@media (max-width:620px)," + paysage + "{");
+    expect(b).toContain(".nbell-panel{display:flex;flex-direction:column;");
+    expect(b).toContain("max-height:calc(100dvh - 60px");
+  });
+  it("(d) --mobbar-raum a un repli : la borne vaut partout, pas seulement sous 430 px", () => {
+    //  la variable n'est définie que dans @media(max-width:430px) (l.11153) : lue sans
+    //  repli, le calc est invalide at computed-value time et max-height retombe à none
+    expect(STYLES).toContain("var(--mobbar-raum, 0px) - var(--sicher-unten, 0px)");
+    expect(STYLES).not.toContain("env(safe-area-inset-top) - var(--mobbar-raum) -");
+  });
+  it("(d) en paysage, le panneau est ancré comme au téléphone et garde ses 384 px", () => {
+    const b = bloc(STYLES, "@media " + paysage + " and (min-width:621px){.nbell-panel{");
+    expect(b).not.toBe("");
+    expect(b).toContain("position:fixed");
+    expect(b).toContain("top:calc(60px + env(safe-area-inset-top))");
+    expect(b).toContain("right:10px");
+    expect(b).toContain("left:auto");
+    expect(b).toContain("width:384px");                      // la largeur mesurée, pas pleine largeur
+  });
+  it("(d) le repli du téléphone (≤620) n'est pas touché", () => {
+    expect(STYLES).toContain("@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}");
+  });
+});
+
 describe("P99 · la barre du bas ne disparaît plus à 568×320 ni à 600×960", () => {
   const fenetre = "@media screen and (min-width:431px) and (max-width:620px)";
   const tel = bloc(STYLES, "@media(max-width:430px){\n /* La barre mobile apparait");
