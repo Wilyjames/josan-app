@@ -71,16 +71,28 @@ describe("G13 · Globale Demo et tables du plan", () => {
     expect(P.g13DemoImKv()).toBe(false);
     expect(P.planungBackend()).toBe("tables");
   });
-  it("③ (b) : la garde refuse une carte SANS « planung » en mode équipe", async () => {
+  it("③ (b) : SOUS AN de la sperre, la garde refuse une carte SANS « planung » en mode équipe", async () => {
+    B._readFromFuerBank({ [G.G13_SPERRE_SCHALTER]: "an" });
     await expect(garde({})).rejects.toThrow(/planung = tables/);
     await expect(garde({ planung: "n'importe" })).rejects.toThrow(/planung = tables/);
   });
-  it("④ (b) : planung = kv passe ; interrupteur AN passe ; planung = tables refuse", async () => {
+  it("④ (b) : sous AN de la sperre — planung = kv passe ; globale_demo_kv AN passe ; planung = tables refuse", async () => {
+    B._readFromFuerBank({ [G.G13_SPERRE_SCHALTER]: "an" });
     await expect(garde({ planung: "kv" })).resolves.toMatchObject({ leser: [] });
     await expect(garde({ [P.G13_DEMO_KV_SCHALTER]: "an" })).resolves.toMatchObject({ leser: [] });
     await expect(garde({ planung: "tables" })).rejects.toThrow(/planung = tables/);
   });
+  it("⑥ (b) AUS par défaut : la sperre se tait, la démo s'allume comme aujourd'hui", async () => {
+    // Décision M5 du 14.11 12:32Z, voie b (règle 5) : sans planung:globale_demo_sperre = "an",
+    // la garde ne compte PAS le défaut d'équipe. C'est l'état livré en prod.
+    await expect(garde({})).resolves.toMatchObject({ leser: [] });
+    await expect(garde({ planung: "n'importe" })).resolves.toMatchObject({ leser: [] });
+    // La garde D'ORIGINE, elle, ne bouge pas : une carte qui dit « tables » en clair
+    // reste refusée sous AUS, exactement comme avant G13.
+    await expect(garde({ planung: "tables" })).rejects.toThrow(/planung = tables/);
+  });
   it("⑤ hors mode équipe : la carte vide passe comme avant ; carte null : comme avant", async () => {
+    B._readFromFuerBank({ [G.G13_SPERRE_SCHALTER]: "an" });
     delete globalThis.window.storage;
     expect(S.istTeamModus()).toBe(false);
     await expect(garde({})).resolves.toMatchObject({ leser: [] });
