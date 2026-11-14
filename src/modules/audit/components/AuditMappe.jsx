@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
+import { mappePaketHerunterladen } from "../mappePaket.js";   /* P80/G21 : le paquet AUS der Mappe */ import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -242,7 +242,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   const [offen, setOffen] = useState(null);
   const [busy, setBusy] = useState(false);
   const [meldung, setMeldung] = useState("");
-  const [rueckzugGrund, setRueckzugGrund] = useState("");
+  const [rueckzugGrund, setRueckzugGrund] = useState(""); const [paketLauf, setPaketLauf] = useState(false); const [paketStand, setPaketStand] = useState(null);   // P80/G21
 
   const darf = darfSchreiben(AUDIT_MAPPE_BEREICH, drole, schreibRechte);
   const grund = darf ? "" : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(SCHREIB_BEREICHE[AUDIT_MAPPE_BEREICH].label)}`;
@@ -276,7 +276,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     });
   }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
-  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
+  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]); const paketAusMappe = async () => { if (paketLauf || !mappe) return; setPaketLauf(true); setPaketStand(null); try { setPaketStand(await mappePaketHerunterladen({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen), weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null })); } finally { setPaketLauf(false); } };   // P80/G21 (Audit 24 #2) : la Mappe remet Umfang et Lücken a la MEME porte que le Datencenter et l'Akte (mappePaket.js) ; lecture et telechargement seuls
 
   const tun = async (fn) => {
     setBusy(true);
@@ -517,7 +517,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}> {tt("Als PDF")}</button> : null}
+            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p><button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten" onClick={paketAusMappe} disabled={paketLauf || !ketten.length} title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>{paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>{paketStand ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">{paketStand.kaesten != null ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}` : null}{paketStand.fehler ? <span className="amp-warn"> {tt(paketStand.fehler)}</span> : null}</p> : null}{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}> {tt("Als PDF")}</button> : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
