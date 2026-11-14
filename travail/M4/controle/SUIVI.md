@@ -648,3 +648,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - A.mig t41 @d6f81e1702 : GF-11 433297, UK-09 433298, FZ-03 = doublon d'A8. ST-12 rappelé.
 - À M4 : banc-spielen:3033 (porteur ?), identité git de SOCLE, client GF-11 (M1.a3-sql), d7-schreib-zeile contre 433680, tableau GATE-SWEEP-0 D2 ③.
 - RAPPELS : 27b C1 (notifications/logic.js:699). A11Y : l.69 gardée, l.72 (72 px inexistant) à justifier ou retirer.
+
+## 12:57Z
+- M4 12:55Z : luecke-g21 ACCEPTÉ sur la preuve par mutation de CTRL → feu à ASM-41-42 (t41 @3541c7fc51, t42-b5 @c4f12956eb, t42-b4 @c8d54bd282). Allumage A21 déjà inscrit (ALLUMAGES-43 n°55).
