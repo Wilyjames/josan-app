@@ -70,6 +70,7 @@
 - 14.11 04:00Z : 433090 v2 (écritures induites passent, point s-droits37 …iujt) @a383298640 md5 f5db2c7c, sondes v2 @28e38019eb.
 - 14.11 04:02Z : prod git @86cba9abef (pose n°9 : lnp3 + 432680 md5 daa37edd) = nouvelle base FILE-39.
 - 14.11 04:13Z : décision 4 (…cxft) : 433100 (Büro) + 433110 (ArbZG) sur schicht_zeilen.gemeldet, chacun sous son interrupteur AUS, @0c43792ded ; a/d8-1114 a fusionné la prod @86cba9abef (@4a0321620b) ; sondes @62a45dc690 ; RENDU M4.
+- 14.11 04:35Z : 433120 à M2.a2-droits (D6). E1 + E3 v2 (staging) rendus à M4 @578bc2c631 (défaut des originaux E3 : sauvegardes sans classe).
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
