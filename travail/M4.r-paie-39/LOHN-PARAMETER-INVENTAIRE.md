@@ -165,6 +165,12 @@ zuschlagBasisAb, zuschlagRegelnAb, pauseZuschlagAb, pausenregelAb, vmaAb, feiert
 
 ## §E4 · Script de lecture seule (travail/M4.r-paie-39/E4-lecture-prod.sql)
 
+**v2 (04:55Z), celle à jouer** : travail/M4.r-paie-39/E4-requetes-select.sql, pour sql-mondes.
+- 32 blocs, chacun UNE requête SELECT, sans variable psql : Q00 (totaux), puis pour chaque code E4-01…E4-15 un bloc COMPTE (code, paramètre, personnes_ou_cles, lignes ; aucun nom, aucun montant) et un bloc DÉTAIL (privé), puis TABLEAU (privé).
+- Banc local : travail/M4.r-paie-39/e4-banc.mjs.
+
+La v1 (psql) ci-dessous reste comme référence.
+
 Joué par M4 seul, sur la prod, dans une transaction READ ONLY terminée par ROLLBACK. Il produit deux fichiers PRIVÉS :
 - e4-detail.txt (noms et taux, hors bus) :
   - A. un tableau par personne active (Vertragsart, Urlaubstage, Grundlohn de l'app et de la table, Zusätze propres, mois avec document / Freigabe / abgerechnet sur 12 mois), à poser à côté des Lohnnachweise ;

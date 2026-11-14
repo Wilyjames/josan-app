@@ -64,8 +64,8 @@ tab_std as (
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
 ),
-vertraege(id) as (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
-                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')),
+vertraege as (select v.id from (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
+                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')) v(id)),
 monate as (  -- les 12 derniers mois : document déposé, Freigabe, abgerechnet
   select x.ref, x.monat,
          bool_or(x.q = 'doc') as doc, bool_or(x.q = 'frei') as frei, bool_or(x.q = 'abg') as abg
@@ -214,8 +214,8 @@ tab_std as (
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
 ),
-vertraege(id) as (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
-                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')),
+vertraege as (select v.id from (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
+                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')) v(id)),
 monate as (  -- les 12 derniers mois : document déposé, Freigabe, abgerechnet
   select x.ref, x.monat,
          bool_or(x.q = 'doc') as doc, bool_or(x.q = 'frei') as frei, bool_or(x.q = 'abg') as abg
@@ -364,8 +364,8 @@ tab_std as (
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
 ),
-vertraege(id) as (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
-                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')),
+vertraege as (select v.id from (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
+                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')) v(id)),
 monate as (  -- les 12 derniers mois : document déposé, Freigabe, abgerechnet
   select x.ref, x.monat,
          bool_or(x.q = 'doc') as doc, bool_or(x.q = 'frei') as frei, bool_or(x.q = 'abg') as abg
@@ -514,8 +514,8 @@ tab_std as (
   where s.art = 'grundlohn' and s.gueltig_ab <= current_date
   order by s.mitarbeiter_ref, s.gueltig_ab desc
 ),
-vertraege(id) as (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
-                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')),
+vertraege as (select v.id from (values ('geringfuegig_36'), ('geringfuegig_40'), ('teilzeit_80'), ('teilzeit_80_oz'),
+                         ('teilzeit_100'), ('teilzeit_100_oz'), ('werkstudent_80'), ('vollzeit_168')) v(id)),
 monate as (  -- les 12 derniers mois : document déposé, Freigabe, abgerechnet
   select x.ref, x.monat,
          bool_or(x.q = 'doc') as doc, bool_or(x.q = 'frei') as frei, bool_or(x.q = 'abg') as abg
