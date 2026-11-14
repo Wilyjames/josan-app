@@ -32,6 +32,11 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { schalterAn } from "../../../data/backendFlag.js";
+
+/** P104 (ORDRES-LOT-16 l.241-242) : en Nur-Ansicht, la porte d'écriture disparaît au lieu d'être grisée.
+ *  read_from["ma:nur_ansicht_ohne_tuer"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS = l'écran d'aujourd'hui. */
+export const NUR_ANSICHT_OHNE_TUER = "ma:nur_ansicht_ohne_tuer";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { isoDay } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
@@ -165,11 +170,15 @@ export default function MaAbweichungMelden({
         {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}
       </p>
 
+      {/* P104 : sous AN, une action impossible est ABSENTE (règle déjà en prod pour les boutons de Heute) ;
+          sous AUS, l'écran d'aujourd'hui, bouton grisé avec son motif. La liste des signalements déjà
+          faits se lit dans les deux cas : seul le geste d'écriture disparaît. */}
       {!offen
-        ? <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
-          onClick={() => setOffen(true)} disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
-          {tt("Abweichung melden")}</button>
+        ? (nurLesen && schalterAn(NUR_ANSICHT_OHNE_TUER) ? null
+          : <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
+            onClick={() => setOffen(true)} disabled={nurLesen}
+            title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
+            {tt("Abweichung melden")}</button>)
         : (
           <div className="mam-panel" data-anker="ma.abweichung.panel">
             <label className="mam-feld" data-anker="ma.abweichung.was">
