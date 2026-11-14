@@ -6,7 +6,7 @@
 //  règles d'affichage (pures) et le chemin vers le serveur, ou vers le magasin
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
+import { DEMO } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
 
@@ -28,7 +28,48 @@ export function gruppenText(roh) {
   const t = String(roh || "").trim();
   return t.length >= 1 && t.length <= GRUPPE_TEXT_MAX ? t : "";
 }
-export const neueGruppenNachrichtId = () => "g_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+// ============================================================
+//  P3 P101 (part CLIENT de P2 A21), 14.11.2026 — L'ID D'UNE ENTRÉE DU CHAT
+//  D'ÉQUIPE COMMENCE PAR L'ID DU COMPTE, DERRIÈRE SON INTERRUPTEUR.
+//
+//  La migration 20261113433740 (A21, A.mig) pose un déclencheur BEFORE INSERT
+//  sur `team_gruppen_nachrichten` : sous `read_from["chat:teamchat_id_drossel"]
+//  = "an"`, un id qui ne commence pas par `auth.uid()::text` est refusé
+//  (42501), et plus de N envois par minute aussi. Son en-tête nomme la part
+//  qui reste au client : l'id doit être « <uuid>_<temps>_<hasard> », ≤ 80
+//  signes. Sans elle, l'allumage refuserait TOUS les envois du chat d'équipe.
+//
+//  SOUS AUS (la clé est absente de read_from aujourd'hui) : la forme
+//  d'aujourd'hui, au signe près, « g_<temps>_<hasard> ». Les ids déjà en base
+//  ne changent pas, et l'écran ne change pas d'un signe.
+//  SANS SESSION, même sous EIN : la forme d'aujourd'hui aussi. Le déclencheur
+//  rend `new` sans juger quand `auth.uid()` est null, et fabriquer
+//  « null_… » écrirait un faux compte dans la clé primaire.
+//  LA LIMITE DE DÉBIT N'EST PAS ICI : elle est entière au serveur
+//  (edge_drossel_zaehlen). Le client ne la devine ni ne la compte.
+//  Banc : src/__tests__/rappels-1114/p101-a21-client-id-prefixee.test.js.
+//  Fiche : docs/schalter/chat-teamchat-id-drossel.md.
+// ============================================================
+export const TEAMCHAT_ID_SCHALTER = "chat:teamchat_id_drossel";
+/** Ce que le check de la colonne permet (migration 433740, en-tête). */
+export const GRUPPE_NACHRICHT_ID_MAX = 80;
+function teamchatIdAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(TEAMCHAT_ID_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Le compte connecté MAINTENANT, synchrone (src/supabase.js#kontoId, = auth.uid()). */
+function kontoIdJetzt() {
+  try {
+    const f = typeof window !== "undefined" && window.storage && window.storage.kontoId;
+    return typeof f === "function" ? window.storage.kontoId() || null : null;
+  } catch { return null; }
+}
+export const neueGruppenNachrichtId = (opts) => {
+  const schwanz = Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  if (!teamchatIdAn(opts)) return "g_" + schwanz;
+  const konto = opts && "konto" in opts ? opts.konto : kontoIdJetzt();
+  return konto ? String(konto) + "_" + schwanz : "g_" + schwanz;
+};
 /** Les initiales d'un groupe sans image (deux lettres au plus). */
 export const gruppenKuerzel = (name) => String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(erstesZeichen).join("").toUpperCase() || "?";
 

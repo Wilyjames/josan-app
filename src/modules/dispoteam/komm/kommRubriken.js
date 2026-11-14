@@ -13,7 +13,8 @@ import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.
 import { ALLE_PROFILE } from "../../../lib/roles.js"; import { namensSchluessel } from "../../../lib/format.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
-import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
+import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";
+import { schalterAn } from "../../../data/backendFlag.js";   // B17 : l'interrupteur komm:abwesenheit_maske   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
 /** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
 export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
@@ -86,9 +87,41 @@ export function antragPasst(a, f) {
 }
 const datumKurz = (iso) => { const d = new Date(String(iso || "") + (String(iso || "").length === 10 ? "T12:00" : "")); if (Number.isNaN(d.getTime())) return "";
   return ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(); };
-/** Un Antrag → une ligne de antrPanel. */
-export function antragZeile(a, jetzt = Date.now()) {
-  const T = ANTRAG_TYP[a.typ] || (a.typ === "abwesend" ? { l: "Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" } : ANTRAG_TYP.sonst);   // rev P085-5 : eine vom Server verdeckte Krankmeldung (typ « abwesend ») ist eine Abwesenheit, kein « Sonstiger Antrag »
+// ============================================================
+//  P2 B17, 14.11.2026 — « abwesend » MONTRÉ AUSSI POUR LES CONGÉS, POUR QU'ON
+//  NE DEVINE PLUS LA MALADIE. Décision du propriétaire (D-3, 06:59Z) ; forme
+//  tranchée par M4 (12:13Z, cas (a)).
+//
+//  LA FUITE. Le serveur masque déjà une Krankmeldung pour un lecteur sans
+//  droit santé : il rend `typ: "abwesend"`, et l'écran écrit « Abwesenheit ».
+//  Mais un congé s'écrit « Urlaub / Abwesenheit » : les deux mots diffèrent,
+//  donc « Abwesenheit » tout court ne peut vouloir dire qu'une maladie. Le
+//  masque du serveur ne masquait rien.
+//
+//  LA RÈGLE. Sous EIN, `urlaub` se dit « Abwesenheit » pour un lecteur qui ne
+//  DÉCIDE pas les congés — la même porte que l'écran Anträge et que
+//  `antragFuerMich` (les droits injectés, sinon antragEntscheidetWirklich).
+//  Le Teamleiter qui décide les congés garde « Urlaub / Abwesenheit ».
+//  `krank` est INCHANGÉ : un lecteur à qui le serveur rend `typ: "krank"` a le
+//  droit santé, sinon il aurait reçu `abwesend` ; masquer son seul libellé
+//  serait du théâtre. Les types qui ne sont pas des absences ne bougent pas.
+//  Ni `pv`, ni `status`, ni les dates ne changent : une période ne dit pas
+//  pourquoi.
+//  SOUS AUS, et sans lecteur passé, l'écran d'aujourd'hui mot pour mot.
+//  Banc : src/__tests__/rappels-1114/b17-abwesenheit-maske.test.js.
+//  Fiche : docs/schalter/komm-abwesenheit-maske.md.
+// ============================================================
+export const ABWESENHEIT_MASKE_SCHALTER = "komm:abwesenheit_maske";
+const ABWESENHEIT_WORT = Object.freeze({ l: "Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" });
+function abwesenheitMaskeAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(ABWESENHEIT_MASKE_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Un Antrag → une ligne de antrPanel. `leser` = { drole, rechte, an } (B17). */
+export function antragZeile(a, jetzt = Date.now(), leser = null) {
+  let T = ANTRAG_TYP[a.typ] || (a.typ === "abwesend" ? { ...ABWESENHEIT_WORT } : ANTRAG_TYP.sonst);   // rev P085-5 : eine vom Server verdeckte Krankmeldung (typ « abwesend ») ist eine Abwesenheit, kein « Sonstiger Antrag »
+  if (a.typ === "urlaub" && leser && leser.drole && abwesenheitMaskeAn(leser)
+      && !antragFuerMich(a, leser.drole, leser.rechte || null)) T = { ...ABWESENHEIT_WORT };
   // KOMM-DESIGN-4 : la palette donne le jour ET l'heure (« Heute 06:58 », « Gestern 18:40 », « Di. 17:20 ») ; au-delà d'une semaine, la date.
   const tag = tagWort(a.erstellt, jetzt);
   const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
