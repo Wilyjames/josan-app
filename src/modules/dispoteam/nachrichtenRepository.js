@@ -205,7 +205,7 @@ const _nachrichtenRoh = {
     const alt = await lies();
     // 06.11 (relecture P2C, mn10) : nur der Empfänger oder der Geber hakt ab.
     const m = alt.find((x) => x && x.id === id);
-    if (!m || !wer || !(istVon(m, wer) || [...(m.toIds || []), ...(m.to || [])].map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
+    if (!m || !wer || !(istVon(m, wer) || [m.toIds || [], m.to || []].flat().map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
       return { gesetzt: false, liste: alt };
     }
     const zus = await schreiben(alt, aufgabeErledigtSetzen(alt, id), wer);

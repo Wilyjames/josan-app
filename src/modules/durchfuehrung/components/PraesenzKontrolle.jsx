@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel, heuteIso } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
-import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten } from "../kontrolle.js";
+import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten, wiederoeffnenMitGrundAn } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
 // S63 (06.09.2026) — et la règle du cadenas non plus : `offeneAbwesenheiten`
@@ -39,7 +39,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
-import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
+import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 
 const STATUS_FARBE = {
@@ -201,7 +201,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
       // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
       // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
-      if (status === "bestaetigt") {
+      if (pruefungGilt(status)) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
         const antraege = await sGet("state:antraege", []).catch(() => []);
         const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
         const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
@@ -209,11 +209,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           abwesend: (p) => abw(proId.get(p.id) || { name: p.name, tag: g.tag }) });
         if (pr.fehler) { toast && toast("⛔ " + tt(pr.fehler), "err"); return; }
         if (pr.ungeprueft.length || pr.widerspruch.length) {
-          const ja = await frage({ titel: tt("Situation trotzdem bestätigen?"), gefahr: true,
+          const ja = await frage({ titel: status === "abgeschlossen" ? tt("Kontrolle trotzdem abschließen?") : tt("Situation trotzdem bestätigen?"), gefahr: true,
             text: `${g.baustelle || "—"} · ${gruppenDatum(g) ? dateLabel(dayDate(week.monday, g.tag)) : ""}`,
             details: [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
               ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n"),
-            okLabel: tt("Trotzdem bestätigen") });
+            okLabel: status === "abgeschlossen" ? tt("Trotzdem abschließen") : tt("Trotzdem bestätigen") });
           if (!ja) return;
         }
       }
@@ -270,7 +270,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         });
         if (!a.ok) return;
         bemerkung = a.text.trim() || null;
-      }
+      } else if (status === "offen" && wiederoeffnenMitGrundAn()) { const a = await frage({ titel: tt("Kontrolle wieder öffnen?"), gefahr: true, text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`, details: tt("Die Bestätigung bzw. der Abschluss dieser Schicht wird aufgehoben. Wer und wann bleiben im Verlauf."), eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true }, okLabel: tt("Wieder öffnen") }); if (!a || !a.ok || !String(a.text || "").trim()) return; bemerkung = String(a.text).trim(); }   // FAUTE-A2-partiels-27 (13.11) : sous EIN, rouvrir demande un motif (A1-8)
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
         wer: akteurAnzeige || null, bemerkung, baustelle: g.baustelle,
         // §5.2 : sans la DATE la commande ne sait pas si le mois est clos,
@@ -316,7 +316,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     // parce que ces deux faits n'ont pas de repository — la trace non plus
     // n'existait pas.
     const k = await korrekturKontext({ schichtDatum: gruppenDatum(g), rolle: drole, notiz: grund });
-    if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; }
+    if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; } { const f = typeof was.pruefen === "function" ? was.pruefen(grund) : null; if (f) { toast && toast(tt(f), "warn"); return false; } }   // FAUTE-A2-partiels-23 (13.11) : un refus après la phrase ne laisse pas de trace
     // ============================================================
     //  05.09.2026 · KONF2, 2ᵉ passe · S05 — LE JOURNAL DISAIT « abwesend »
     //  TOUT NU, À LA MINUTE OÙ L'ÉCRAN DISAIT « abwesend · Krank (AU) ».
@@ -489,6 +489,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
             if (roh === "") { if (el) el.value = alt; return; } if (wert === normierteIstZeit(alt)) { if (el) el.value = wert; return; } /* REV-DF-1111 F04 ② : « 7:00 » sur « 07:00 » se réaffiche normalisé · MOD-DF-1111 ⑤ : sortir du champ SANS changer l'heure n'est pas une saisie — rien ne s'écrit, et une Ist-Zeit « offen » n'est pas libérée pour la paie par un simple passage du curseur */ let frei = true;
+            // La carte relue, et non la capture du rendu (S119-4) ; REV-DF-1111 P012-2 / P092-2 : Beginn = Ende refusé, > 14 h demandé (mêmes gardes que la Zeiterfassung, `istDauerPruefung`). · FAUTE-A2-partiels-23 (13.11) : AVANT la porte du mois clos — une durée refusée ne laisse plus de « korrektur_* » fantôme au Verlauf
+            { const b0 = istRef.current || ist || {}; const pr = istDauerPruefung(feld === "von" ? wert : (b0[pk] && b0[pk].von) || (p.real && p.real.von) || "", feld === "bis" ? wert : (b0[pk] && b0[pk].bis) || (p.real && p.real.bis) || "");
+              if (pr.fehler) { if (el) el.value = alt; toast && toast(tt(pr.fehler), "warn"); return; } if (pr.rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(pr.rueckfrage), okLabel: tt("So speichern"), gefahr: false })) { if (el) el.value = alt; return; } }
             if (wert !== String(alt || "")
               && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
@@ -496,9 +499,6 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               if (el) el.value = alt;
               return;
             }
-            // La carte relue, et non la capture du rendu (S119-4) ; REV-DF-1111 P012-2 / P092-2 : Beginn = Ende refusé, > 14 h demandé (mêmes gardes que la Zeiterfassung, `istDauerPruefung`).
-            { const b0 = istRef.current || ist || {}; const pr = istDauerPruefung(feld === "von" ? wert : (b0[pk] && b0[pk].von) || (p.real && p.real.von) || "", feld === "bis" ? wert : (b0[pk] && b0[pk].bis) || (p.real && p.real.bis) || "");
-              if (pr.fehler) { if (el) el.value = alt; toast && toast(tt(pr.fehler), "warn"); return; } if (pr.rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(pr.rueckfrage), okLabel: tt("So speichern"), gefahr: false })) { if (el) el.value = alt; return; } }
             const jetzt = istRef.current || ist || {};
             const nv = feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "";
             const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
@@ -583,7 +583,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               // Mois CLOS : `grund` est encore vide à cette ligne, et la seule
               // phrase qui existe est celle que la porte est en train de
               // demander. L'APRÈS du journal se compose donc AVEC elle.
-              nachher: (phrase) => praesenzWortlaut(s, grund || phrase) });
+              nachher: (phrase) => praesenzWortlaut(s, grund || phrase), pruefen: (phrase) => praesenzGrundFehler(s, grund || phrase) });   // FAUTE-A2-partiels-23 : la règle juge le motif AVANT la trace
             if (!frei) return;
             // Le mois clos exige SA phrase : elle devient le motif du dossier.
             if (zuMon && typeof frei === "string") grund = frei;
@@ -712,3 +712,16 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     })}
   </div>);
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-11 — « 🔒 Kontrolle abschließen » passait à
+// côté de `bestaetigenPruefung` (AUD-D07-G2-007) : à 03:13, une Schicht de
+// 07:00 se fermait et s'attestait. Interrupteur
+// read_from["durchfuehrung.abschluss_pruefung"] = "an"
+// (docs/schalter/durchfuehrung-abschluss-pruefung.md). Absent = AUS : le
+// cadenas d'avant, mot pour mot. Écrit en fin de fichier : ses numéros de
+// ligne sont cités ailleurs.
+export const ABSCHLUSS_PRUEFUNG_SCHALTER = "durchfuehrung.abschluss_pruefung";
+export function abschlussPruefungAn() { try { return schalterAn(ABSCHLUSS_PRUEFUNG_SCHALTER); } catch { return false; } }
+/** La garde AUD-D07-G2-007 joue-t-elle pour ce geste ? « bestätigt » toujours ;
+ *  « abgeschlossen » sous EIN seulement ; « offen » jamais. */
+export function pruefungGilt(status) { return status === "bestaetigt" || (status === "abgeschlossen" && abschlussPruefungAn()); }

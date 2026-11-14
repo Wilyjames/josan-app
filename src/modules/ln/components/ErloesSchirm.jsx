@@ -117,7 +117,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               </tbody>
             </table></div>}
         {geld && geld.zeilen.length > 0 &&
-          <div className={mehrfach ? "table-scroll ts-karten" : "table-scroll"}><table className={mehrfach ? "tbl tbl-karten" : "tbl"} data-anker="erloes-geldeingang-je-baustelle">
+          <div className={mehrfach ? "table-scroll ts-karten" : "table-scroll"} style={mehrfach ? { maxHeight: "none", overflow: "visible" } : undefined}><table className={mehrfach ? "tbl tbl-karten" : "tbl"} data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>
