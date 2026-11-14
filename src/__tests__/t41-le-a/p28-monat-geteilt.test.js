@@ -39,9 +39,12 @@ describe("P28 · lohn:monat_geteilt", () => {
     expect(LB).toContain("</MonatGeteiltKontext.Provider>{/* P28 : fin du contexte du mois commun */}");
     expect(LB, "épingle r33-e2 tenue").toContain("<NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />");
     expect(LB).toContain("useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]);");
-    for (const f of ["NachweisTab", "KlaerungTab", "BueroTab"]) {
+    for (const f of ["NachweisTab", "KlaerungTab"]) {
       const s = lies(`src/modules/lohn/components/${f}.jsx`);
       expect(s, f).toContain("const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };");
     }
+    const BT = lies("src/modules/lohn/components/BueroTab.jsx");
+    expect(BT, "épingle r05 tenue").toContain("const [monat, setMonat] = useState(monthKey(new Date()));");
+    expect(BT).toContain("if (gemeinsamerMonat && gemeinsamerMonat !== gmGesehen) { setGmGesehen(gemeinsamerMonat); if (gemeinsamerMonat !== monat) setMonat(gemeinsamerMonat); } useEffect(() => { if (onMonat && monat) onMonat(monat); }, [monat, onMonat]);");
   });
 });
