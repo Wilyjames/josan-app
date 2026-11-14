@@ -113,3 +113,72 @@ Dépôts sur le bus : `travail/M4/lignes/T41/H4.txt`, `travail/M4/lignes/T42/H7.
 10. **Les chiffres du kit ont corrigé deux de mes hypothèses** (C-1, et les annulations attribuées au rejeu après collision d'`App.jsx` : impossible, `state:msgs` est à la version 261). Mesurer avant de demander une réécriture, surtout quand elle toucherait les fonctions d'un autre lot.
 11. **Un signal levé, pour ne pas le rouvrir** : `sicherung-taeglich` n'avait aucun passage dans `cron.job_run_details`. Ce n'est pas un défaut — le cron est créé par `20261113432690_t18_sicherung_taeglich_und_aussen.sql`, posé le 14.11 vers 04:03Z, premier passage le **15.11 à 01:17Z**. À vérifier après cette heure (c'est déjà dans le LISEZMOI du transfert).
 12. **La sortie du kit est tronquée à 1 508 caractères par ligne** dans les deux fichiers de chiffres (c'est l'outil d'enregistrement). Trois tâches cron sont coupées ; M4 a lu le reste lui-même : 0 échec partout. Ne pas conclure « 0 échec » depuis le fichier seul.
+
+## FINAL 18:06Z — passation sans perte (protocole M4, LISEZMOI §12)
+
+**Rien de neuf n'a été commencé après le GEL.** Les deux gestes en cours au moment du gel sont
+TERMINÉS et RENDUS, pas mis en pause :
+- **⑦ correction 1** (porte-rendu, train 41) : `m4/t41-porte7-1114@03fecf884b`, contrôlé CONFORME
+  par CTRL, **déjà posé au 41 @3807f82b82**. Vérifié après la greffe : `scripts/porte-rendu.mjs` et
+  `src/__tests__/perf-porte-1114/porte-rendu.test.js` sont **identiques** à ma branche sur le
+  candidat, et les deux marqueurs (`schluessel.size === 0`, le cas ⑦quater) y sont. Rien n'a été perdu.
+- **H10 kit README** (train 42) : `m4/t42-h10-grant-1114@3da009a60e`, contrôlé CONFORME, donné à
+  ASM-41-42 pour la repose au 42.
+
+### Branches, lues sur origin au gel (`git ls-remote`)
+| branche | sha | état |
+|---|---|---|
+| m4/t40-h10-1114 | 4b1a51db68 | H10 kit + E52 ; déjà dans le candidat 40 `52a0ddf0a8` |
+| m4/t41-perf-1114 | 850f0d4ca0 | H4/KS-15 `941b24ba55`, H6 `99c0a0f1e3` + `5f5ae6ddff`, chunk-plan C2 |
+| m4/t41-porte7-1114 | 03fecf884b | ⑦ corr.1 — **posée au 41 @3807f82b82** |
+| m4/t42-h7-base42-1114 | 81b5f12acd | **H7 pour le 42** : c'est celle-là qu'ASM prend |
+| m4/t42-h7-1114 | c4f44b42cc | H7, branche historique en escalier depuis le 41 |
+| m4/t42-h9-1114 | 4c3647bf27 | H9 : banc de mesure, PERF.csv, RAPPORT-H9.md, chiffre maSteht |
+| m4/t42-h10-1114 | 9489bf2f14 | banc du contrat de 433760 (11 cas, avant ⑪) |
+| m4/t42-h10-grant-1114 | 3da009a60e | 433760 (a) : grant remis + ⑪ + README du kit — **à reposer au 42** |
+| m4/t42-porte-escalier-1114 | 1667b3d8b4 | porte v2, acceptée par a2-droits ; train à fixer par M4 |
+| *(A.mig, pas à moi)* m4/t42-sql-h10-1114 | 11e43335e7 | 433760 écrite par A.mig |
+
+### Point d'arrêt
+Aucun travail à moitié fait : aucun fichier modifié non commité, aucune branche non poussée (sha
+local = sha origin pour les neuf branches ci-dessus). Les arbres de travail restants
+(`/root/t42`, `/root/gel`, `/root/t41p7`, `/root/t42g2`, le clone du bus) ne portent **rien** qui ne
+soit sur origin — la session avait saturé son disque à 17:3xZ et j'ai supprimé six arbres après avoir
+vérifié que tout était poussé.
+
+### H10 à la pose prod du 42 — ce qui reste, et qui le fait
+Le code et le SQL sont finis. Restent **trois gestes d'écriture, coordinateur seulement**, staging
+d'abord, jamais un lot :
+1. `select public.speicher_befund_markieren(true)` (150320) — marque les doublons `file:`/`foto:`
+   (mesuré : 16 Mo de doublons exacts, et 50 Mo présents à la fois dans le KV et dans le bucket) ;
+2. `select public.eventlog_kv_tage_archivieren(true)` (150310) — sort les 147 clés
+   `state:eventlog*` (41 Mo des 71 Mo d'app_state) ;
+3. `select public.kv_familien_befund_markieren(true)` (433760) — relève les familles de clés.
+Les quatre fonctions de la famille hygiène sont réservées au rôle de service ou à `postgres`.
+**0 DELETE partout : on marque, on ne purge pas. Toute purge est une décision du propriétaire**,
+en particulier la bascule `read_from.dateien` de 'dual' vers 'bucket' et la purge des `file:` du KV.
+
+### Prochaine étape pour le repreneur
+Rien à lancer. Dans l'ordre où les choses peuvent revenir :
+1. repose de `m4/t42-h10-grant-1114@3da009a60e` au 42 (ASM) ;
+2. si un banc tombe, jouer le **DOSSIER** `src/__tests__/perf-h10-1114/` (**21 cas**, 2 fichiers),
+   jamais un seul fichier — c'est la faute qui m'a valu un rouge au 42 ;
+3. les trois gestes ci-dessus à la pose prod du 42, par le coordinateur ;
+4. H9-C1…C6 : **ne pas coder** tant que M4 ne les met pas dans un train ou dans TROUS ;
+5. la « mesure finale » de H9 au 43 **n'a aucune ligne dans TRAIN-43.txt** : la faire inscrire avant
+   de la commencer.
+
+### Messages non traités
+**Aucun.** Toutes les notifications reçues ont été lues et répondues ; la file est à zéro au gel.
+
+### Attentes (rien ne m'est dû pour avancer)
+- ASM : repose du 42 avec `3da009a60e` ; cascade déjà faite pour ⑦ au 41.
+- M4 : train à fixer pour `m4/t42-porte-escalier-1114@1667b3d8b4` (acceptée par a2-droits, 40/40).
+- M4 : correction 2 de ⑦ est aux TROUS, pas à moi.
+- Propriétaire : les purges et la bascule `read_from.dateien`.
+
+### Outils poussés
+`travail/M4/outils-PERF/` : deux sondes qui portent chacune une **preuve** (pourquoi C-1 est clos ;
+pourquoi 433760 a besoin d'un `grant execute` explicite), avec leur LISEZMOI. Elles ne lisent jamais
+la prod. Ce qui est au dépôt plutôt que là : le kit `scripts/perf/hygiene-lecture/`, le banc de
+mesure `scripts/perf/h9-mesure/`.
