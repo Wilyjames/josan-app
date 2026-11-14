@@ -1,0 +1,7 @@
+src/__tests__/bugs947/l08/MEDIUM-dateien-datencenter.test.js
+src/__tests__/lauf4/gs0-d1-une-porte-qui-versionne-na-pas-de-code-pour-l-idempotence.test.js
+src/__tests__/sim5-verlauf-spanne-appelants.test.js
+src/__tests__/vt-lns/lohn/vt-lns-lohn-abschluss.test.js
+src/__tests__/vt-lns/lohn/vt-lns-lohn-datev.test.js
+src/modules/abschluss/__tests__/agenten-lns-l02-die-glocke-zaehlt-was-das-haus-behaelt.test.js
+src/modules/datencenter/__tests__/agenten-phase2-lohn-entscheidung-28-die-lohndatei-im-zentrum.test.js
