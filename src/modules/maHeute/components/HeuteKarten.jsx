@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { stilEinsetzen } from "../stil.js";
-import { alleszurSchichtZeilen } from "../logic.js";
+import { alleszurSchichtZeilen } from "../logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js"; import { barrierefreiAn } from "../../gemeinsam/barrierefrei.js";   // J4 (14.11) : focus dans le panneau, Tab piege, focus rendu au bouton ; tout sous ui:barrierefrei
 
 export function HeuteWoche({ tage = [], onTag, onPlan, frei = false }) {
   useEffect(() => { stilEinsetzen(); }, []);
@@ -106,7 +106,7 @@ export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat, onDokument, sta
     if (!offen || typeof document === "undefined") return undefined;
     const esc = (ev) => { if (ev.key === "Escape") setOffen(null); };
     document.addEventListener("keydown", esc);
-    return () => document.removeEventListener("keydown", esc);
+    return () => { document.removeEventListener("keydown", esc); if (!barrierefreiAn()) return; const b = document.querySelector('[data-anker="heute.alles-zur-schicht.zeile"][data-k="' + offen + '"]'); if (b && typeof b.focus === "function") b.focus({ preventScroll: true }); };   // J4 : a la fermeture (Echap, fond, bouton), le focus revient a la ligne qui a ouvert
   }, [offen]);
   const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
   if (!zeilen.length) return null;
@@ -124,7 +124,7 @@ export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat, onDokument, sta
           <span aria-hidden="true">›</span>
         </button>))}
       {z0 && <div className="mc-sheet-grund" data-anker="heute.panel" role="presentation" onClick={(ev) => { if (ev.target === ev.currentTarget) setOffen(null); }}>
-        <div className="mc-sheet" role="dialog" aria-modal="true" aria-label={tt(z0.t)} data-k={z0.k}>
+        <div className="mc-sheet" role="dialog" aria-modal="true" aria-label={tt(z0.t)} data-k={z0.k} {...dialogA11y(tt(z0.t))}>
           <div className="mc-sec"><h3><span aria-hidden="true">{z0.ic}</span> {tt(z0.t)}</h3><small>{ms.einsatz.baustelle}</small>
             <button type="button" className="mc-r" data-anker="heute.panel.schliessen" onClick={() => setOffen(null)}>{tt("Schließen")}</button></div>
           <SchichtPanelInhalt k={z0.k} ms={ms} onDokument={onDokument ? (id) => { setOffen(null); onDokument(id); } : null} />
