@@ -1,5 +1,5 @@
-nav-regel 38, 2e moitié (nav-regel-nav37b.txt, 263 fichiers, md5 3202d126) sur a/train38-1113 @f5698fe663, worktree détaché, piège v2 @497c453ffc (garde @6dfaaf9adb, vitest, env -u des VITE_SUPABASE_*), passe SEULE 01:37Z → 02:22Z. Tentatives sortantes : 0.
-Résultat provisoire : 261/263 fichiers verts ; 2594/2614 tests, 19 rouges, 1 skip.
-2 fichiers rouges. Je les rejoue maintenant, SEULS, sur f569 puis sur la prod 9af8019d5b ; classement définitif vers ~02:45Z.
-1. src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js : 18 rouges, tous « défauts vus (…, 390, clair|sombre, AUS) : kleber » sur les écrans a/b (tableau Erlös collé au bord sous AUS). C'est le même relevé que mes rendus rech @2217 et @8920 (18 rouges AUS 390, état prod clé absente). Classement attendu : ANCIEN (rouge aussi sur la prod). Le lot A6 (s-wagons37b, 39) corrige ces tableaux sous AUS.
-2. src/__tests__/parcours-097-1111/team-chat-geste.test.js ① « la saisie d'un chat survit à l'ouverture d'un autre chat » : page.waitForSelector('.pw-tile, .side-grp-items') timeout 180 s, dans teamOeffnen. Le rejeu seul tranchera entre charge et vrai rouge.
+nav-regel 38, 2e moitié (263, md5 3202d126) @f5698fe663 : CLASSEMENT DÉFINITIF. Piège v2, tentatives sortantes : 0 partout.
+Passe : 261/263 fichiers verts. Rejeu SEUL sur f569 (02:29Z → 02:52Z) :
+1. parcours-097-1111/team-chat-geste.test.js : VERT seul (passed). Le timeout de la passe vient de la charge ; pas de rouge. Colonne prod sans objet.
+2. ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js : 18 rouges seul, identiques à la passe (kleber AUS 390, écrans a/b, 4/4/9/4/9/7/7/7/12, clair et sombre). ANCIEN : mêmes 18 sur @89205b1387, le code rech en prod depuis le n°6, clé AUS. Le rejeu sur la prod 9af8019d5b tourne (~03:15Z), pour confirmation seulement.
+=> 0 rouge neuf. Pour moi, la 2e moitié du 38 est BONNE.
