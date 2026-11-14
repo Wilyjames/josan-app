@@ -241,7 +241,7 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
       `il reste des cris « ohne Empfänger » (piles entières : ${RAPPORT})`).toEqual([]);
   });
 
-  it("④ les cris ne viennent QUE des deux sites nommés du joueur — l'invariant, pas un plafond", () => {
+  it("④ aucun cri ne subsiste — ET la porte refuse bien un non-avis, présenté ici", async () => {
     // CE QUE CETTE CLAUSE A D'ABORD EXIGÉ, ET POURQUOI JE L'AI RETIRÉ.
     //  J'avais posé un plafond : `cris.length <= 4000`, choisi sur UNE mesure
     //  (3 612, ce fichier joué seul). Joué dans la suite, il rend 4 052 : le
@@ -272,9 +272,60 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     //  sans la première, un zéro pourrait venir d'un chemin jamais pris ;
     //  sans la seconde, le refus pourrait mordre et laisser quand même passer
     //  des non-avis par un autre chemin.
-    expect(refus.length,
-      "le refus n'a pas mordu une seule fois : la clause passerait à vide")
-      .toBeGreaterThan(0);
+    // ━━━ 14.11.2026 · LA GARDE EST REPOINTÉE, PAS RELÂCHÉE ━━━
+    //  CE QUE J'AVAIS ÉCRIT, ET POURQUOI C'ÉTAIT FAUX. J'exigeais ici que le
+    //  refus MORDE pendant le jour joué (`refus.length > 0`). Mesuré le 14.11
+    //  sur QUATRE têtes (gel 39 48b0970094, 40 84b3aef6dc, 41 2b204b130e,
+    //  42 4e6bcdca6c) plus la prod 86cba9abef : rouge partout, le même message
+    //  partout, et ce banc n'a JAMAIS été vert depuis sa naissance au 41.
+    //  La cause n'est pas dans l'app : le défaut est corrigé DEUX fois, et la
+    //  première est en AMONT de la porte. `scripts/v10/lauf4/banc/aufrufer.mjs`
+    //  (l. 3516-3517) porte désormais un adaptateur pour
+    //  `notificationsRepository.sende` et `.sendeAlle` — `avisTor` DÉBALLE
+    //  l'enveloppe avant l'appel. Plus rien de mal formé n'arrive donc jusqu'à
+    //  `nichtAvisMotif` (repository.js:2122), et la garde aval n'a plus rien à
+    //  refuser. À raison. Ma clause surveillait un geste qui n'arrive plus :
+    //  c'était ELLE qui mentait, comme son ancêtre `sites.length > 0` me
+    //  l'avait déjà appris.
+    //
+    //  CE QU'ELLE EXIGE MAINTENANT. On ne DEMANDE plus au jour joué de produire
+    //  un objet mal formé : on en PRÉSENTE un soi-même à la porte, et on exige
+    //  qu'elle le refuse AVEC SON MOTIF. La garde contre le retour du défaut
+    //  garde toute sa force — davantage, même : elle ne dépend plus de ce que
+    //  le scénario sème — et elle ne peut plus passer à vide.
+    const nonAvis = [
+      ["un non-objet (null)", null],
+      ["une chaîne", "nicht eine Meldung"],
+      ["un tableau", []],
+      ["un objet sans destinataire", { typ: "info", text: "Probe" }],
+      ["L'ENVELOPPE D'APPEL elle-même — le défaut d'origine, mot pour mot",
+        { n: { an: "dispo:teamleiter", typ: "info", text: "Probe" }, akteur: "probe", drole: "master" }],
+    ];
+    for (const [quoi, objet] of nonAvis)
+      await expect(notificationsRepository.sende(objet), quoi)
+        .rejects.toThrow(/ohne Empfänger|keine Meldung/);
+    // Un LOT qui en contient un seul se refuse en entier : une cloche tue vaut
+    // pire qu'un refus (QCM 30.10.2026), et repository.js:2177 le tient.
+    await expect(notificationsRepository.sendeAlle([{ n: { an: "dispo:teamleiter" } }]))
+      .rejects.toThrow(/ohne Empfänger|keine Meldung/);
+
+    //  ET LA PORTE NE REFUSE PAS EN AVEUGLE — sans cette moitié, une porte qui
+    //  refuserait TOUT avec un motif unique passerait cette clause. On exige
+    //  donc qu'elle INSPECTE : les trois formes donnent trois motifs distincts.
+    const motifDe = async (objet) => {
+      try { await notificationsRepository.sende(objet); return null; }
+      catch (e) { return String(e && e.message); }
+    };
+    const mNonObjet = await motifDe(null);
+    const mSansAn = await motifDe({ typ: "info", text: "Probe" });
+    const mUmschlag = await motifDe({ n: { an: "dispo:teamleiter" }, akteur: "probe" });
+    expect(mNonObjet, "un non-objet est nommé comme tel").toMatch(/keine Meldung/);
+    expect(mSansAn, "un objet sans destinataire n'est pas confondu avec un non-objet")
+      .not.toMatch(/keine Meldung/);
+    expect(mUmschlag, "l'enveloppe est NOMMÉE comme enveloppe, pas juste refusée")
+      .toMatch(/Umschlag|verschachteltes/);
+    expect(mSansAn, "et un objet sans `n` imbriqué ne reçoit PAS la phrase de l'enveloppe")
+      .not.toMatch(/Umschlag|verschachteltes/);
     // Et chaque refus nomme ce qui cloche : un refus sans motif ne vaut rien.
     for (const m of refus) expect(m).toMatch(/ohne Empfänger|keine Meldung/);
     expect(cris.length, "des cris subsistent alors que la porte refuse").toBe(0);
