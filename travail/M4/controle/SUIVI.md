@@ -620,3 +620,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Option « A11 sème ansicht.* du Teamleiter » → M4 (reco CTRL : non).
 - t36/e1-maplan rouge au 41 = gel e1 ×2 (M5, m5/t39-e1-1114).
 - nav37 P09 Nachweis + Büro : 0 défaut.
+
+## 12:49Z — P101 part 1 (433745) : quatre yeux a2-droits
+- Masquage OK. DROIT REFUSÉ : la l.14 compare des noms de rôle → rollen-inventar-wache rouge. Correction renvoyée à A.mig : hat_recht('sonder.vollzugriff').
+- A14 433270 l.64-66 (CASE sur le nom du rôle pour un libellé) → M4 : bestand « kein_recht » (reco CTRL) ou réécriture.
+- a2-droits a fait P101 avant 433615, contre l'ordre donné deux fois : rappel envoyé.
