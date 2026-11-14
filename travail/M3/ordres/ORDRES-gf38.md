@@ -463,6 +463,22 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | coord/audit-droits:AUDIT-droits.md:17 | m-1 (mineur) : la MA lit entières les marques de lecture des collègues (anschlag_lesungen, brettack) | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef (notation-brett dbe607a4f ancêtre) |
 | coord/audit-droits:AUDIT-droits.md:18 | m-2 (mineur) : notify zurueckziehen jugé par le rôle « disposition » au lieu de la session | À VÉRIFIER : supabase/functions/notify/index.ts:308 et :349 jugent encore absender.role === "disposition" @86cba9abef ; le rapport dit m-2 traité par admin-a3 (ancêtre), sans ligne qui le montre |
 | coord/audit-droits:AUDIT-droits.md:19 | m-3 (mineur, latent) : une MA ajoute au Verlauf KV une entrée qui prime sur la table | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne de src/lib/verlaufTabelle.js à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:12 | A1 (majeur, droits) : un salarié écrit une cloche de sa plume à un collègue | DÉJÀ : glocke-droits ee09029c3 / 099629ea8 ancêtres de la prod ; supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:1 @86cba9abef |
+| coord/audit-notifications:AUDIT-notifications.md:13 | A6 (majeur, droits) : glocke_zurueckziehen ouvert à tous, retrait chez tous les destinataires | DÉJÀ : supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:1 @86cba9abef |
+| coord/audit-notifications:AUDIT-notifications.md:14 | A12 (majeur, paie indirecte) : « Plan senden » plie N Schichten en une cloche soldée sur la première | DÉJÀ : notif-a12-mineurs 3e28e65fa / 7f4bc8eb6 ancêtres de la prod (ligne à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:15 | A3 (majeur) : envoi des cloches d'affectation raté, semaine pourtant marquée reçue | DÉJÀ : f7e3ecf64 (même patch que notif-a3-t24 71318503c) ancêtre de la prod (ligne de planSenden.js à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:16 | A2 (majeur, pwa) : ?frisch= tombé dans un commentaire, intercepté par le worker | DÉJÀ : public/sw.js:397 @86cba9abef |
+| coord/audit-notifications:AUDIT-notifications.md:17 | A5 (majeur, systémique) : aucune file de reprise pour les cloches | DÉJÀ : notif-bout-en-bout 5dd1562cf ancêtre de la prod (ligne à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:18 | A4 (majeur) : clic sur un push ouvre la cloche, pas l'avis visé | DÉJÀ : notif-bout-en-bout 5dd1562cf ancêtre de la prod (ligne de NotificationBell.jsx à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:19 | A7 (majeur) : Aufgabe réattribuée sans cloche au nouveau porteur | DÉJÀ : notif-bout-en-bout 2b60498fa ancêtre de la prod (ligne de koordination/repository.js à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:20 | A8 (majeur, connu) : cloches automatiques sans navigateur ouvert → tâche serveur (waechter_uhr inactif) | À VÉRIFIER : supabase/migrations/20261108250200_waechter_uhr_nichts_uebernommen.sql:1 @86cba9abef laisse « uebernommen » vide (décision écrite) ; aucune tâche serveur prouvée |
+| coord/audit-notifications:AUDIT-notifications.md:21 | A9 (mineur) : Dispo-Team, le 1er échec d'envoi saute les destinataires suivants | DÉJÀ : dispoteam ad2372852 ancêtre ; src/modules/dispoteam/nachrichtenRepository.js (try par destinataire, ligne à repointer sur 86cba9abef : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:22 | A10 (mineur) : push envoyé même si l'avis a été lu entre-temps | DÉJÀ : supabase/migrations/20261107120200_notif_gelesen_sonnt_nicht_sichtbar_ab.sql:1 @86cba9abef ; m-A10 f78d31b00 ancêtre |
+| coord/audit-notifications:AUDIT-notifications.md:23 | A11 (mineur) : résumé push, un 429/5xx repose p_rest sur chaque ligne du groupe | DÉJÀ : notif-bout-en-bout 2b60498fa ancêtre (ligne de push-dispatch/index.ts à pointer : À VÉRIFIER) |
+| coord/audit-notifications:AUDIT-notifications.md:327 | AUDIT-2 S1-S4, S6, G1, G3, N1 (assistant hors planification silencieuse, réponse de relais mal adressée, rappel adressé à un nom, badge sans avis…) | DÉJÀ : notif-audit2 80d30c328 + 63c2290b6 et notif-mineurs 54142669a ancêtres de la prod |
+| coord/audit-notifications:AUDIT-notifications.md:345 | m-S3a (mineur) : garde d'adresse de auftragLauf.js sans banc qui la tienne | PAS EN PROD : jamais écrit (verdict r97z : « à faire au prochain tour ») |
+| coord/audit-notifications:AUDIT-notifications.md:346 | m-S3b (mineur) : rappel envoyé au premier homonyme (empfaengerFuer = .find par nom) | PAS EN PROD : jamais écrit (verdict r97z) |
+| coord/audit-notifications:AUDIT-notifications.md:348 | S7, G4, S5 (mineurs) : non faits, décision écrite acceptée | PAS EN PROD : jamais écrit (décision : pas de correctif) |
 <!-- RAPPORTS --> FIN
 
 ## Bilans
@@ -533,6 +549,7 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- BILANS-RAPPORTS -->
 <!-- coord/audit-dokumente (rapport) : 14 défauts, 11 en prod, 0 pas en prod, 3 à vérifier (ligne à pointer) -->
 <!-- coord/audit-droits (rapport, tableau des constats) : 9 défauts, 5 en prod avec ligne, 0 pas en prod, 4 à vérifier (ligne à pointer ou m-2 encore visible) -->
+<!-- coord/audit-notifications (rapport, audits 1 et 2) : 16 lignes, 13 en prod (dont 8 sans ligne pointée), 3 pas en prod (mineurs), 1 à vérifier (A8) -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
