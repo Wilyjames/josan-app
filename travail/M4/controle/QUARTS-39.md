@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 1/4 | PERF | en cours | | | |
 | 2/4 | DIAG | en cours | | | |
-| 3A | DATENCENTER | partiel 2/9 paquets (fin ≈ 11:35Z) | 1000 | 2 / 5 | 3 tests (1 fichier) |
+| 3A | DATENCENTER (l.1–2250) + HORS-LIGNE (l.2251–4051, DÉCIDÉ CTRL 2026-11-14T11:21Z) | DATENCENTER paquet 3/9 en cours ; HORS-LIGNE lancé | | | |
 | 3B | VERLAUF | RENDU (4/4 paquets) | 4050 fichiers ; 38701 tests : 38587 V / 4 R / 110 S | 4 rouges (3 fichiers) | 3 neufs (w2-datenschicht ×2, m02) + 1 déjà en prod (stamm-oeffnen-browser) |
 | 4/4 | RAPPELS | RENDU 2026-11-14T10:39Z | 2025 | 8 / 14 | 7 fichiers |
 
