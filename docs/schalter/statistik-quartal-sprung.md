@@ -1,18 +1,11 @@
-# Interrupteur `read_from["statistik:quartal_sprung"]` — GF-06 (train 41, couloir C2a)
+# `statistik:quartal_sprung` — ENTFÄLLT, siehe `gf:cockpit_periode`
 
-Code : `src/legacy/App.jsx` (4 lignes REMPLACÉES par les assembleuses de M4, fichier travail/M4/lignes/T41/GF-06.txt sur coord/bus-1111) : l.584 import `periodeSchreiben` + lecteur `quartalSprungAn` (via `stammSchalterAn`, déjà importé l.289) ; l.5731 la vue Quartal reçoit `zurQuartalsbilanz` ; l.12680 signature de `QuartalView` ; l.12727 le bouton « 📊 Quartalsbilanz ».
-Fonction pure du pas de période : `periodeSchritt` dans `src/modules/statistik/logic.js` (banc `src/__tests__/t41-c2a/gf06-periode-schritt.test.js`).
-Source : fix/luecken-statistik e897795485. Aucune migration. Côté client seulement.
+GF-06 (train 41). Diese Fiche beschrieb einen eigenen Schalter der Statistik für den Quartals-Hinweis
+der Monatsansicht (« Gesamt — alle geladenen Wochen · Q4/2026 »).
 
-## AUS (défaut)
-Rien ne change : la vue Quartal n'a pas de bouton vers la Statistik.
+Entscheidung M4 (…6nak, 14.11.2026) : EIN Träger (C1a, GF-Cockpit), EIN Schlüssel :
+`read_from["gf:cockpit_periode"]`, gelesen von `src/modules/koordination/gfPeriode.js` (`gfCockpitPeriodeAn`).
+`statistik/MonatView.jsx` liest diesen Leser ; `statistik:quartal_sprung` wird nirgends mehr gelesen
+und darf nie gesetzt werden.
 
-## EIN
-Pour qui a le droit `rentab` : un bouton « 📊 Quartalsbilanz » dans la vue Quartal. Il écrit la période « quartal » dans la mémoire de session (`periodeSchreiben`, même clé que la Statistik) et ouvre la Statistik (rentab) sur le Quartal.
-
-## Qui perd quoi
-Personne. Sans `rentab`, le bouton n'existe pas, sous AUS comme sous EIN.
-
-## Basculer
-`… value || '{"statistik:quartal_sprung":"an"}'::jsonb …` ; retour : `value - 'statistik:quartal_sprung'`.
-Texte neuf (allemand, à traduire) : « Quartalsbilanz ».
+Umlegen / Zurück : siehe die Fiche von `gf:cockpit_periode` (C1a).
