@@ -258,3 +258,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:32Z · aktionen.js l.1213 bewegung_storniert = « Kraftstoff-Buchung storniert » (validé 14:05Z ; AKTIONEN-DEMANDES l.14 corrigée).
 - 16:32Z · problem_erledigt / problem_in_bearbeitung : posés au 40 avec leur émetteur UK-01 (8c110bc72a). AB-98 au 41 ne les repose pas.
 - 16:32Z · Feuilles src/styles « pures » (P87 responsiveGesamtSchalter.js lit ../data/backendFlag.js) : NON au 41 → TROUS.
+- 16:41Z · AB-98 l.789 : exécution de CTRL acceptée (remplacement pur au 40 = la l.789 du 41 au caractère ; 0 conflit, 0 doublon).
+- 16:41Z · Sweep élargi au writer pur (jusqu'à 125 portes) : NON au 41 → TROUS.
+- 16:41Z · urlaubKuerzung grund (P36) : écrivain unique = DIAG (kontrollen.mjs + banc). M5 ne refait pas ce remplacement.

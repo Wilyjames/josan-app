@@ -52,3 +52,6 @@ Variante synchrone de P87 (clé dans GEMERKTE_SCHALTER, lecture schalterAnGemerk
 
 ## STYLES-PURES (16:32Z, M4)
 La feuille P87 src/styles/responsiveGesamtSchalter.js importe ../data/backendFlag.js. C'est la première feuille de src/styles qui lit hors de son dossier. Le banc r355 est corrigé (d3d3d53c70) pour mesurer dans les deux cas. Une règle « feuilles pures » éventuelle sera vue après 43.
+
+## SWEEP-WRITER-PUR (16:41Z, M4)
+Élargir le Gate Sweep d'un cran, en suivant le writer pur appelé par la porte, rejugerait jusqu'à 125 portes sur 350 « ohne G0 », chacune avec sa fiche FAKTEN. Refusé au 41. À voir après 43.
