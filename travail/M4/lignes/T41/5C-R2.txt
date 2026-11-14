@@ -25,7 +25,7 @@ NOUVELLE :
 export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/ma/MaPlan.jsx", "src/modules/mitteilungen/MsgsView.jsx", "src/modules/dateien/SpeicherView.jsx", "src/modules/statistik/MonatView.jsx"];   // T36 : Stammdaten, puis MaPlan (train 36), puis MsgsView (W3, train 38), puis SpeicherView (W1, train 41) et MonatView (W2, train 41)
 
 --- BLOC LIGNES 12527 à 12677 (151 lignes, remplacement seul)
-ANCIEN (151 lignes, telles quelles sur cad00277cf) :
+ANCIEN (151 lignes, telles quelles sur le candidat 41 m4/train41-cand-v2-1114 @202fb77b83) :
 function MonatView({data,drole,toast,goto,
   // n°5 (27.10.2026) : ni `ist` ni `befund` — aucun montant ne se calcule ici.
   }){
@@ -112,7 +112,7 @@ function MonatView({data,drole,toast,goto,
         <button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
         <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
         <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
-      :<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>}
+      :<><div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>{gfCockpitPeriodeAn()&&quartalLabel(data)&&<span className="fns" data-anker="monat.gesamt-zeitraum">{quartalLabel(data)}</span>}</>}
     </div>
     <div className="kpis big">
       <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim}/>

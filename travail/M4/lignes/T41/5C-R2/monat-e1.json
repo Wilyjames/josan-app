@@ -1,5 +1,5 @@
 {
- "sha": "59f69ac12d979bcbcdaf418ed2d22a971b1f74b10945aee5b51afa6efdbda37e",
+ "sha": "3f4f182a7f0ae1d8b1b2bfe27a512402d3250e3426d68ccb2ffd4a6e9c909e43",
  "zeilen": 151,
  "aufloesung": {
   "C": "src/styles.js#C",
@@ -18,11 +18,13 @@
   "dayDate": "src/lib/dates.js#dayDate",
   "fmtH": "src/lib/format.js#fmtH",
   "geplanteSchicht": "src/lib/woche.js#geplanteSchicht",
+  "gfCockpitPeriodeAn": "src/modules/koordination/gfPeriode.js#gfCockpitPeriodeAn",
   "isSakraFn": "src/lib/lohn.js#isSakraFn",
   "isoDay": "src/lib/dates.js#isoDay",
   "monthKey": "src/lib/dates.js#monthKey",
   "monthLabel": "src/lib/dates.js#monthLabel",
   "namensSchluessel": "src/lib/format.js#namensSchluessel",
+  "quartalLabel": "src/lib/dates.js#quartalLabel",
   "tt": "src/i18n.js#tt",
   "undefined": "global",
   "useEffect": "react#useEffect",

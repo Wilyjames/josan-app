@@ -41,7 +41,7 @@ describe("W3c (1) · un montant de paie PAR PERSONNE ne se lit que par Admin, GF
     expect(APP).not.toContain('{geld&&<td className="r b">{euro(v.eur)}</td>}');
     expect(APP).toContain("<span className=\"bv\">{fmtH(v.net)}</span></div>))}");
     expect(APP).not.toContain('{geld&&<div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden');
-    expect(APP).toContain('<td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>');   // heures par personne : toujours
+    expect(APP).toMatch(/<td className="r pet">\{fmtH\(v\.net\)\}<\/td>(\{istAn&&<td className="r" data-anker="monat\.ist-h">[^\n]*\})?<\/tr>\)\)\}<\/tbody><\/table><\/div>/);   // heures par personne : toujours — F2 (train 41, statistik:monat_ist_h) : la cellule « Ist h » (heures seules) peut suivre, jamais un montant
   });
   it("les coûts AGRÉGÉS par Baustelle sont montrés à tous", () => {
     expect(APP).toContain("const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;");   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant : le coût par Baustelle se lit dans la Statistik (Rentabilität je Baustelle, `state:lohnkosten`, l'agrégat sans nom)
