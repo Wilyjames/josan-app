@@ -3,7 +3,7 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 
 | fenêtre | couloir | items T40 | items T41 | état | branche@commit | besoin |
 |---|---|---|---|---|---|---|
-| M3.rech | LZ Zeiterfassung | P1 P15 (=P3 P20) | P1 P17, P18, P19, P20, P55, P56, P57, P59 | LECTURE DU PLAN | — | commit du gel |
+| M3.rech | LZ Zeiterfassung | P1 P15 (=P3 P20) | P1 P17, P18, P19, P20 (P55, P56, P57, P59 : voir besoin) | PRÊT (plan lu ; 7 sources vérifiées : têtes = plan — ba-21-T05 @2fc7d0d5d7, ba-13-t05 @edf999fc08, zf-mineurs @ed58004a48, d6app @ede743d3c6, l4c-d1 @17d296bb40, l4c-d1-b @0f54381ac2, ba-04 @0e9e7fe4dd ; 0 AD-4) | — | commit du gel ; P1 P55–P59 sont au TRAIN-42 dans PLAN-1 et registre (pas au 41) : à confirmer M3/M4 ; P15 = P3 P20 même branche T05 (un seul RENDU ?) ; P18 migration 433120 à renuméroter par M4 |
 | M3.app37 | LM Lohn moteur | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 (P54, P60 : voir besoin) | PRÊT (plan lu, 10 sources vérifiées : têtes = plan, 0 AD-4) | — | commit du gel ; P1 P54/P60 sont au train 42 dans PLAN-1 (TRAIN-41 liste P3 P54/P60, autres items) : à confirmer par M3/M4 |
 | M3.lohnein | LE-a verrou + Abschluss | P1 P11, P12, P16 | P1 P24, P27–P35 | LECTURE DU PLAN | — | commit du gel |
 | M3.paiea39 | LE-b B5 + Einstellungen | — | P1 P36, P49 | LECTURE DU PLAN | — | commit du gel |
