@@ -10,6 +10,8 @@ Lecture : `src/modules/abwesenheit/luSchalter.js` (`luAn`).
 | Colonne « Resturlaub » (Urlaub genehmigt) | absente ; les comptes ne sont pas lus | visible seulement pour un profil qui a la vue `urlaubverw`. C'est le même chiffre que la Verwaltung (`urlaubRestAnzeige` sur les jours réellement pris) |
 | Krank (bestätigt) | aucun nombre de jours | « n Tage · Kalendertage », de von à bis, week-end compris (aussi dans l'export CSV) |
 
+À savoir avant l'allumage (relecture M3.paiea39, 14.11) : sous AN, le nombre de jours calendaires du Krank passe aussi dans l'export CSV des absences et dans le livre Dokumentation (buecher/verwaltung.js lit `tage` ; son commentaire dit « lu–ve »). C'est conforme à ABW.3. Si le propriétaire veut ce nombre à l'écran seulement, il faut le limiter avant l'allumage. Aucun calcul de paie ne lit ce champ.
+
 Aucun droit neuf, aucune migration, aucune écriture. Sans le droit `urlaubverw`, rien n'est lu, même avec la clé AN.
 
 ## Bascule et retour arrière (M4)

@@ -34,7 +34,7 @@ describe("18-K1 · le champ de l'année du compte dit son nom (clé AN)", () => 
     expect(an).toMatch(/uebertragVerfaelltAm\(entwurf\.jahr/);
   });
   it("AUS : la cellule d'aujourd'hui, à l'identique", () => {
-    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>}');
+    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <>');   // P1 P37 : le champ « Hinweis » ne s'ajoute que clé urlaub:jahreswechsel_18h AN
   });
 });
 
@@ -76,6 +76,19 @@ describe("18-K4 · la déchéance du report se booke sans écran ouvert", () => 
     const ma = [{ id: "a", name: "MA A" }, { id: "b", name: "MA B" }, { id: "c", name: "MA C" }];
     const konten = { a: { uebertrag: 3, jahr: 2027 }, b: { uebertrag: 0, jahr: 2027 }, c: { uebertrag: 2, jahr: 2028 } };
     expect(verfallBetroffene(ma, konten, new Date("2027-04-02T10:00:00"))).toEqual(["MA A (3)"]);
+  });
+
+  it("même filtre et même montant que l'écran (R5) : seule la part NON consommée tombe", async () => {
+    const { verfallBetroffene } = await import("../../verwaltung/uebertragVerfall.js");
+    const ma = [{ id: "a", name: "MA A" }, { id: "b", name: "MA B" }];
+    const tage = (l) => ({ "A-1": { tage: l.length, tageListe: l, von: l[0], bis: l[l.length - 1] } });
+    const konten = {
+      a: { jahr: 2027, uebertrag: 3, genommen: 3, gebuchteAntraege: tage(["2027-02-01", "2027-02-02", "2027-02-03"]) },   // tout pris avant le 01.04
+      b: { jahr: 2027, uebertrag: 5, genommen: 2, gebuchteAntraege: tage(["2027-02-01", "2027-02-02"]) },                    // 2 consommés, 3 tombent
+    };
+    expect(verfallBetroffene(ma, konten, new Date("2027-04-02T10:00:00"))).toEqual(["MA B (3)"]);
+    const VB = lies("../../verwaltung/components/VerwaltungBereich.jsx");
+    expect(VB).toContain("+k.uebertrag - uebertragWirksam(k, now) > 0");
   });
 
   it("P1 P39 : la sentinelle ne fait RIEN clé AUS (urlaub:uebertrag_verfall_waechter)", () => {
