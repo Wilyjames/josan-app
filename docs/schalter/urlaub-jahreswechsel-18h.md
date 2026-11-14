@@ -32,3 +32,8 @@ Un compte déjà passé AN reste écrit (année, report, `uebertragJahre`) aprè
 
 ## Écran à contrôler (clé AN, date simulée en local)
 Verwaltung › Urlaub, au 01.02.2027 avec des comptes restés en 2026 : bandeau + bouton, aperçu, puis passage ; puce « ↻ » ; dans la fiche, le champ « Hinweis » et la puce « ohne Hinweis: kein Verfall » ; 390 px et bureau.
+
+## Remarques de la relecture paie (4 yeux, non bloquantes)
+
+- Un compte resté **deux ans** en arrière : seule la première année intermédiaire compte les jours réellement pris (belegtDurch) ; l'année suivante se juge sur le compteur `genommen`. Cas rare, accepté.
+- Clé AN, report ≥ 2027 **sans** avertissement : rien ne déchoit, mais `uebertragVerfallBuchen` (bloc 10, sentinelle P39) pose encore la marque et la ligne de Verlauf « verfällt » avec une liste vide — comme la base les années où personne ne perd rien. Suite proposée : ne pas écrire quand la liste est vide.
