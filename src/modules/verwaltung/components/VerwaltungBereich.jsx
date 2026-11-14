@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions. import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";   // P1 P38/P43 (couloir LU)
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";   /* P1 P38/P43 (couloir LU) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
