@@ -58,7 +58,7 @@ const eigenerAnspruch = (ma) => {
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 export const urlaubsAnspruchStandard = (ma) =>
-  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+  urlaubMindestAnwenden(ma, eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null));   // P1 P54 (b) (lohn:urlaub_mindest_teilzeit, AUS) : le plancher légal Teilzeit ; AUS = la valeur d'avant
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
 export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
@@ -325,3 +325,42 @@ export function krankInWartezeit(ma, iso) {
   const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
   return t < d.toISOString().slice(0, 10);
 }
+
+// ============================================================
+//  14.11.2026 · P1 P54 (b) (train 42, couloir LM) — PLANCHER LÉGAL DES CONGÉS TEILZEIT (BUrlG § 3).
+//  Audit Lohn « encore ouvert » : le défaut de 12 jours peut être sous le minimum légal d'un Teilzeit qui
+//  travaille plusieurs jours par semaine. Décision M4 (11:46Z) : champ OPTIONNEL `arbeitstageProWoche`
+//  (1–7) sur la personne, SANS SQL (il reste dans le blob, comme tout champ sans colonne) ; plancher =
+//  4 × ce nombre ; champ vide = pas de plancher + une indication. Interrupteur lohn:urlaub_mindest_teilzeit
+//  (AUS = le droit d'avant, au jour près). Lu par `lohnMineurAn` (bancs : lohnMineurSetzen).
+// ============================================================
+export const URLAUB_MINDEST_TEILZEIT_SCHALTER = "lohn:urlaub_mindest_teilzeit";
+const urlaubMindestAn = () => lohnMineurAn(URLAUB_MINDEST_TEILZEIT_SCHALTER);
+/** Les jours travaillés par semaine saisis pour la personne (entier 1–7), sinon null. */
+export function arbeitstageProWoche(ma) {
+  const v = ma && ma.arbeitstageProWoche;
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 1 && n <= 7 ? n : null;
+}
+/** Le minimum légal d'un Teilzeit : 4 × jours par semaine ; null hors Teilzeit ou sans le nombre. */
+export function urlaubMindestTeilzeit(ma) {
+  const n = istTeilzeit(ma) ? arbeitstageProWoche(ma) : null;
+  return n ? 4 * n : null;
+}
+/** Le droit, relevé au plancher sous AN ; AUS ou hors Teilzeit : inchangé. */
+function urlaubMindestAnwenden(ma, anspruch) {
+  if (!urlaubMindestAn()) return anspruch;
+  const mindest = urlaubMindestTeilzeit(ma);
+  return mindest != null && anspruch != null && anspruch < mindest ? mindest : anspruch;
+}
+/** Ce que l'écran dit (des DONNÉES ; les mots passent par tt() côté écran), sous AN seulement :
+ *  `fehlt` = Teilzeit sans jours par semaine (aucun plancher vérifié) ; `angehoben` = le droit relevé au minimum. */
+export function urlaubMindestHinweis(ma) {
+  if (!urlaubMindestAn() || !istTeilzeit(ma)) return null;
+  if (arbeitstageProWoche(ma) == null) return { code: "fehlt" };
+  const roh = eigenerAnspruch(ma) ?? 12, mindest = urlaubMindestTeilzeit(ma);
+  return roh < mindest ? { code: "angehoben", vorher: roh, mindest } : null;
+}
+/** L'écran montre-t-il le champ ? Sous AN, pour un Teilzeit. */
+export function arbeitstageFeldSichtbar(ma) { return urlaubMindestAn() && istTeilzeit(ma); }
