@@ -162,8 +162,39 @@ moi** ; suivre A.mig pour 433740.
 · rouges : aucun.
 
 **P3 P106** — *« Tâches MA : cartes Rückgabe / Nachweise ; phrase Sakra-Kanal (GF, Admin, Teamleitung écrivent aussi) »* (TRAIN-42.txt:74, C-KOMM)
-· train 42 · **état : NON OUVERT dans cette fenêtre.** Aucun code, aucun banc, aucune branche.
-· prochaine étape : tout, depuis la ligne 74 · rouges : aucun (rien n'existe).
+· train 42 · **état : FAIT** (14.11, 18:23Z) — `m4/t42-p106-1114@e37822eac1`, base 42 `434a242c5a`, E64 = 0.
+· **UNE clé AUS pour tout l'item** (arbitrage CTRL 18:01Z) : `chat:ma_todo_rueckgabe_nachweise_sakra`,
+déclarée dans `src/modules/chat/maKanaele/p106Schalter.js` (`P106_SCHALTER` + littéral + `p106An`).
+AUS = l'écran d'aujourd'hui, octet pour octet. Clé CLIENT → pas dans ETAT-CIBLE.json.
+Fiche : `docs/schalter/chat-ma-todo-rueckgabe-nachweise-sakra.md`.
+· les trois parts : ① la phrase nomme les quatre membres permanents, **mot pour mot depuis
+PLAN-V2.md l.68** ; ② un `dokument_anfordern` reçoit un bouton vers Profil (cible déjà tranchée,
+`anforderungen/fuerDichAnsicht.js:40`, « TRANCHÉ D1 »), **abteilung « einsatzleitung » inchangée** ;
+③ les cartes Rückgabe reprennent la lecture qui existe (la date est posée sur la SORTIE, et
+`maB3/MaterialMa.jsx:57-59` la lit déjà ainsi).
+· banc : `src/__tests__/rappels-1114/p106-cartes-rueckgabe-nachweise-et-la-phrase.test.jsx`,
+15 clauses, les trois parts dans LES DEUX états, 15/15. Il MORD (3 points d'effet retirés pour
+l'essai → 4 rouges, puis restauré). Voisins : 114 fichiers, 847 verts, 2 rouges PRÉEXISTANTS
+(rejoués rouges à l'identique sur la tête 42 non touchée 62841b3bc4). Les 2 bancs k5 restent verts.
+· **PIÈGES À RETENIR** : (a) la part ③ ne montrera RIEN tant que la Materialwirtschaft ne pose pas
+de date — `rueckgabeBis` est optionnel sur la sortie et **rien ne l'écrit aujourd'hui**
+(`material/maKartenPuces.js:3-4`, « côté Dispo / Material-Manager en pause ») ; ne pas lire
+« 0 carte » comme une panne. (b) l'id de la carte Rückgabe est un CHOIX de cette fenêtre :
+`<artikelId>|<baustelle>`, la clef interne de la position (`material/logic.js:2869`), parce que la
+position n'a pas d'id. (c) `MaTodoKarten` l.63 faisait `l.offen.map(anforderungKarte)` : avec un 2e
+paramètre d'options, `map` passait l'INDEX — l'état est désormais passé explicitement.
+· prochaine étape : aucune · rouges : aucun qui soit à moi.
+
+**P3 P71** — *« Notifications : faecherBasis ne replie le profil qu'après le préfixe ;
+aufgabe:<id>:<rôle>:status plus fusionné entre rôles »* (TRAIN-41.txt:101, PLAN-3 l.96, C-KOMM)
+· train 41 · **état : FAIT** (14.11, 17:53Z) — `m4/t41-p71-faecher-1114@98e71b16d2`, base `de9ab99c9b`,
+E64 = 0. Signalé ABSENT du candidat par M4 à 17:45Z ; contrôlé CONFORME par CTRL à 17:56Z et donné
+à ASM-41-42 (il ira au 42 par la cascade, pas en double).
+· les deux lignes posées sont **identiques à l'écriture de M2** (`m2/train33-candidat-1111
+@5bef8e723a`), vérifié par `diff`. Le profil « au milieu » ne compte que JUSTE après le préfixe.
+· banc neuf `src/__tests__/rappels-1114/p71-faecher-le-profil-ne-se-replie-qu-apres-le-prefixe.test.js`,
+écrit ROUGE d'abord (une seule ligne là où il en fallait deux), 5/5 ; voisins : 85 fichiers, 696 verts.
+· prochaine étape : aucune · rouges : aucun.
 
 **P3 P108** — *« À PROUVER par le contenu : hotfix sakra-team, hotfix plan-update, cloche Team côté client (C7 du 38, dtZielFaden) »* (TRAIN-42.txt:76, C-KOMM)
 · train 42 · **état : FINI** — banc `src/__tests__/rappels-1114/p108-preuve-par-le-contenu.test.js`.
@@ -178,6 +209,30 @@ prod. **Ce banc ne peut rien dire d'un déploiement** : il lit le contenu du dé
 · prochaine étape : suivre DATENCENTER · rouges : aucun.
 
 ---
+
+## 1 bis. LA PORTE DU RENDU REFUSE ② — À RÉGLER AVANT L'ASSEMBLAGE (14.11, 18:20Z)
+
+Jouée par cette fenêtre : `node scripts/porte-rendu.mjs --base de9ab99c9b --couloir RAPPELS --ohne-build`
+sur `m4/t41-sandkasten-1114`. Ce qu'elle a dit avant d'être arrêtée :
+① la base est un ancêtre : **PASSE** · ③ aucun jeton, aucune migration : **PASSE** ·
+② **les fichiers touchés sont dans le couloir : REFUS** · ④ NE SAIT PAS (`--ohne-build`) ·
+⑤ « 1311 banc(s) sous le piège ». **Arrêtée là** : ② refusait déjà donc le verdict était écrit, et
+elle tenait le seul vitest plus de 30 min. ⑤⑥⑦⑧⑨⑩ **n'ont pas été jugés** — à rejouer par ASM.
+
+**La cause est une carte, pas un rendu.** `scripts/porte-rendu.couloirs.json` ne donne à RAPPELS que
+trois zones — `src/modules/todo/**`, `src/**/koordination/components/KoordinationWaechter.jsx`,
+`supabase/functions/push-dispatch/**` — et **la carte ne connaît AUCUN couloir C-KOMM** (couloirs
+listés : A11Y-TUTO, AUTH, BANCS, DATENCENTER, DIAG, DROITS-LIB, FEHLER, HORS-LIGNE, LIGNES, PERF,
+RAPPELS, SOCLE-RESEAU, SQL, VERLAUF). Or C-KOMM a été remis à cette fenêtre par M3 et tous les items
+du 42 y vivent. Fichiers hors zones, mesurés : `src/modules/notifications/logic.js`,
+`src/modules/notifications/repository.js`, et pour P106 `src/modules/chat/maKanaele/**`.
+**De plus** `porte-rendu.mjs:201` compte un banc MODIFIÉ (non créé) comme « fremd » sans
+`--gel <ref>` : cela touche `sim5-postfach-profile.test.js`, `lauf500.familie12`, `lauf500.familie20`.
+
+Trois sorties, **décision du coordinateur, pas de cette fenêtre** : (a) la carte gagne une entrée
+C-KOMM, ou RAPPELS gagne `src/modules/notifications/**` et `src/modules/chat/**` — c'est le fichier
+d'un autre, rien n'y a été touché ; (b) ASM joue avec `--ausnahme … --wegen …` et `--gel` ;
+(c) un autre couloir est passé en argument.
 
 ## 2. CE QUI N'EST PAS DANS LE REGISTRE ET QUI ATTEND
 
