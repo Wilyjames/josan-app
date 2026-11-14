@@ -7,7 +7,7 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 | M3.app37 | LM Lohn moteur | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 (P54, P60 : voir besoin) | PRÊT (plan lu, 10 sources vérifiées : têtes = plan, 0 AD-4) | — | commit du gel ; P1 P54/P60 sont au train 42 dans PLAN-1 (TRAIN-41 liste P3 P54/P60, autres items) : à confirmer par M3/M4 |
 | M3.lohnein | LE-a verrou + Abschluss | P1 P11, P12, P16 | P1 P24, P27–P35 | LECTURE DU PLAN | — | commit du gel |
 | M3.paiea39 | LE-b B5 + Einstellungen | — | P1 P36, P49 | LECTURE DU PLAN | — | commit du gel |
-| M3.lu | LU Urlaub/Abwesenheit | — | P1 P38, P40, P43, P44, P46, P58, P61 | LECTURE DU PLAN | — | commit du gel |
+| M3.lu | LU Urlaub/Abwesenheit | — | P1 P38, P40, P43, P44, P46, P58, P61 | PRÊT (plan lu, sources vérifiées, aucun code) | — | commit du gel du 39 ; P58/P61 = train 42 au registre ; P44 doublon P3 P48 (C-PLAN) |
 | M3.t40e5 | LD droits paie | P1 P04, P05, P06, P07 | P1 P47, P48 | LECTURE DU PLAN | — | commit du gel |
 | M3.plan-a | C-PLAN-a planung/Plansperre/archive | P3 P21, P27 | P3 (part C-PLAN-a) | LECTURE DU PLAN | — | commit du gel |
 | M3.plan-b | C-PLAN-b einsatzsteuerung/bestaetigung | P3 P18, P22, P23, P25 | P3 (part C-PLAN-b) | LECTURE DU PLAN | — | commit du gel |
