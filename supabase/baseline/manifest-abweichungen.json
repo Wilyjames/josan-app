@@ -1598,6 +1598,25 @@
       "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
       "koerper:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
       "koerper:app_state_ma_verborgen(p_key text)"
+    ],
+    "20261113432970": [
+      "constraint:e7_432970_zusatz.e7_432970_zusatz_pkey",
+      "funktion:e7_notation_dispo_schalten(p_an boolean)",
+      "funktion:e7_notation_dispo_schalter_folgen()",
+      "index:e7_432970_zusatz_pkey",
+      "koerper:e7_notation_dispo_schalten(p_an boolean)",
+      "koerper:e7_notation_dispo_schalter_folgen()",
+      "recht:e7_432970_zusatz anon",
+      "recht:e7_432970_zusatz authenticated",
+      "recht:e7_432970_zusatz service_role",
+      "spalte:e7_432970_zusatz.gesetzt_am",
+      "spalte:e7_432970_zusatz.pfad",
+      "tabelle:e7_432970_zusatz",
+      "trigger:app_config.trg_95_e7_notation_dispo_schalter",
+      "index:e7_432970_zusatz_offen",
+      "spalte:e7_432970_zusatz.aufgehoben_am",
+      "spalte:e7_432970_zusatz.aufgehoben_von",
+      "spalte:e7_432970_zusatz.id"
     ]
   },
   "jamais": {
