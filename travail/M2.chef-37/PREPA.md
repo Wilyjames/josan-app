@@ -13,3 +13,8 @@
 | PN-19 | 42 | jamais écrit | — | projekte, statistik | M | statistik est la zone de C2a/C2b : besoin d'accord pour les lignes statistik. |
 
 Hors couloir, non pris : PN-06 (Lohnbuch, abschluss, durchfuehrung) est sur la même branche ba-04 → zone paie.
+
+## Relu sur le gel candidat m4/train39-gel-1114 @e80fdb44ef (09:22Z)
+- PN-15 : ses 3 fichiers src/lib y sont déjà, à l'octet → PN-15 est dans le 39. Plus rien à faire ; la question du porteur de src/lib tombe.
+- PN-14 : toujours absent (0 référence dans App.jsx), merge-tree propre.
+- PN-01..05 : les mêmes 3 conflits (LvLosePanel, LvWaechter, ProjekteBereich). Je les règle moi-même, sans recaler (ordre du propriétaire).
