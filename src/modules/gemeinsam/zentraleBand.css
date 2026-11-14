@@ -24,7 +24,11 @@
 /* HOTFIX 14.11 (remarque nav37b, OUI M4 …lm8b) — au téléphone (refonte/szene.js : ≤ 640 px ou doigt) la bande à
    plusieurs modules défile D'UN BLOC sur .zentrale elle-même (titre + pastilles), et son fondu propre a été retiré
    (pastille dorée délavée). Elle se coupait donc net au bord : « Notation & Stellungna… ». La section porte maintenant
-   ueberlauf (ZentraleBand.jsx) : un fondu court du seul côté qui continue ; la pastille active reste ramenée au centre. */
-.shell .content .zentrale[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
-.shell .content .zentrale[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.shell .content .zentrale[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
+   ueberlauf (ZentraleBand.jsx). Un MASQUE rendait la bande transparente au bord : en thème clair le fond de la page
+   y faisait un halo pâle (nav37b …75aw). Le fondu est donc un VOILE collant (::before à gauche, ::after à droite,
+   libres dans la rangée compacte, szene.js) qui va vers le bleu nuit de la bande elle-même (--rf-nacht) : même
+   rendu en clair et en sombre. Hors flux (marge négative), il ne déplace rien ; il ne capte aucun clic. */
+.shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after,
+.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{content:"";display:block;position:sticky;z-index:2;flex:0 0 24px;width:24px;align-self:stretch;margin-block:-11px;pointer-events:none}
+.shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after{right:0;margin-left:-24px;background:linear-gradient(90deg,transparent,var(--rf-nacht))}
+.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{left:0;margin-right:-24px;background:linear-gradient(270deg,transparent,var(--rf-nacht))}

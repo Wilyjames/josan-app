@@ -19,8 +19,11 @@ describe("hotfix 14.11 — la bande de Zentrale dit qu'elle continue", () => {
     const html = renderToStaticMarkup(h(ZentraleBand, { view: "notation", nav: NAV }));
     expect(html).toMatch(/<section class="zentrale no-print"/);
   });
-  it("le fondu des trois côtés sur .zentrale, sans !important, dans la feuille déjà construite", () => {
-    for (const z of ["start", "mitte", "ende"]) expect(CSS).toContain(`.shell .content .zentrale[data-ueberlauf=${z}]{-webkit-mask-image`);
+  it("le fondu est un voile collant vers le bleu de la bande (pas un masque : le fond clair faisait un halo, nav37b …75aw)", () => {
+    expect(CSS).toContain(".shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after{right:0;margin-left:-24px;background:linear-gradient(90deg,transparent,var(--rf-nacht))}");
+    expect(CSS).toContain(".shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{left:0;margin-right:-24px;background:linear-gradient(270deg,transparent,var(--rf-nacht))}");
+    expect(CSS).toMatch(/::before\{content:"";display:block;position:sticky;z-index:2;[^}]*pointer-events:none\}/);
+    expect(CSS).not.toMatch(/\.zentrale\[data-ueberlauf=[a-z]+\]\{-webkit-mask-image/);
     expect(CSS).not.toContain("!important");
   });
 });

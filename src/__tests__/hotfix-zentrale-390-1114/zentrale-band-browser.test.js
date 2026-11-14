@@ -4,7 +4,7 @@
 //  Teamleiter, écran Notation (zone Planung, plusieurs modules) ; requêtes hors 127.0.0.1 refusées et comptées.
 //  À 390 (tactile), clair et sombre :
 //   ① la bande déborde bien (sinon le banc ne mesure rien : il le dit) ;
-//   ② elle porte data-ueberlauf et un masque (fondu) du côté qui continue ;
+//   ② elle porte data-ueberlauf et un VOILE collant (fondu vers son bleu) du côté qui continue, sans masque ;
 //   ③ la page ne déborde pas.
 //  Témoin 1440 : la bande ne défile pas, aucun masque posé sur la section.
 //  Captures : si RENDU_DIR est posé, zentrale-<breite>-<thème>.png (haut de page).
@@ -51,7 +51,8 @@ async function messen(breite, theme) {
       const z = document.querySelector('.shell .content .zentrale[data-anker^="zentrale."]');
       const s = getComputedStyle(z);
       return { anker: z.getAttribute("data-anker"), sw: z.scrollWidth, cw: z.clientWidth, ueberlauf: z.getAttribute("data-ueberlauf") || "",
-        maske: s.maskImage || s.webkitMaskImage || "none", page: document.documentElement.scrollWidth };
+        maske: s.maskImage || s.webkitMaskImage || "none", page: document.documentElement.scrollWidth,
+        voile: ["::before", "::after"].map((p) => { const v = getComputedStyle(z, p); return { p, an: v.content !== "none" && v.display !== "none", pos: v.position, bild: v.backgroundImage.slice(0, 80) }; }) };
     });
   } finally { await ctx.close(); }
 }
@@ -63,7 +64,11 @@ describe("hotfix 14.11 — la bande de Zentrale à 390 dit qu'elle continue", ()
       const info = JSON.stringify(m);
       expect(m.sw, "① la bande ne déborde pas : rien à juger ici (choisir un écran plus chargé) " + info).toBeGreaterThan(m.cw);
       expect(["start", "mitte", "ende"], "② data-ueberlauf " + info).toContain(m.ueberlauf);
-      expect(m.maske, "② fondu " + info).not.toBe("none");
+      // ② le fondu est un VOILE collant vers le bleu de la bande (un masque laissait voir le fond clair de la page : halo, …75aw)
+      const an = m.voile.filter((v) => v.an);
+      expect(an.length, "② un voile au moins " + info).toBeGreaterThan(0);
+      for (const v of an) { expect(v.pos, "② voile collant " + info).toBe("sticky"); expect(v.bild, "② voile en dégradé " + info).toMatch(/linear-gradient/); }
+      expect(m.maske, "② plus de masque (halo clair) " + info).toBe("none");
       expect(m.page, "③ la page déborde " + info).toBeLessThanOrEqual(390);
     }, 240000);
   }
