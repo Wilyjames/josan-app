@@ -149,3 +149,9 @@
 ## 22:38Z
 - FEU M4 htuu. PRODUCTION 40 FAITE : deploy:staging refait 22:34Z ; 14/14 rc=0 (22:34:51–22:35:53Z) ; deploy prod index-D1oSZj9M.js ; schema_migrations 987 → 1001 ; err24 +2 = 0. +15 à 22:51Z, puis verrou rendu.
 - Hotfix : Tankgeld ajouté (règle propriétaire, M4 bqh9) → socle-reseau (anrz) ; audit DIAG (o4vd) avant 23:30Z ; liste voiture socle-reseau chez CTRL.
+
+## 22:59Z
+- err24 prod +15 : 2 lignes anciennes (app_config ; dokumente_ketten_der_ids en anon). Verrou levé par CTRL 22:43Z.
+- PROPRIÉTAIRE : prod lente après le 40 (M4 dj8b). Mesure sans login : 4,2 s puis 1,3 s → lenteur après connexion. Pas de profil de test. PERF mesure 40 vs fd7fe7b181 (hcys, avant 23:20Z).
+- Retour front PRÉPARÉ sans geste : wrangler rollback a1a19fc8 (19:28Z) ou worktree /home/user/r39 @fd7fe7b181. Migrations 40 additives.
+- Hotfix : socle-reseau @18a7cf0c35, ajouts hnmj transmis ; migration A.mig à décider par M4.
