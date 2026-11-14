@@ -4,7 +4,7 @@ Mis à jour : 14.11 08:56Z
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
 | M2.a2-durch | GF-04 RENDU ; GF-07 (+GF-08) | EN COURS | m5/t41-c1a-1114@fbe26a86e0 | — |
-| M2.s-maplan37 | C1b (vu 12:05Z) : PREPA écrite ; GF-19 et GF-21 (41, clés AUS OK, hors fichiers RAPPELS de M4) ; GF-25 (42) BLOQUÉ ; GF-12 retrait accepté (preuve dans PREPA) ; GF-26 remis à C3a | EN COURS | — | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
+| M2.s-maplan37 | C1b (vu 12:16Z) : GF-25 (42) FINI et poussé — m5/t41-c1b-1114 @efebe0113b, interrupteur AUS antraege:gespraech_teamleiter, banc + fiche, aucun numéro de ligne déplacé, aucune ligne App.jsx à poser (RENDU …weha). GF-19 et GF-21 (41) attendent le RENDU de GF-07 puis GF-20 par M2.a2-durch (ordre …usx9) ; je prépare GF-19 en lecture seule | EN COURS | m5/t41-c1b-1114@efebe0113b | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35 RENDU ; suite GF-06 (statistik), GF-10/ST-06, ST-02, 5C-R2, F2 | P35 RENDU, GF-06 EN COURS | m5/t41-c2a-1114@4400086823 | gel 39 = commit à fusionner quand il tombe |
 | M2.s-wagons37b | (12:00Z) B RENDU COMPLET : 6 rouges fermés sur @aaade41fde (gate-sweep régénéré, leser-anker re-signé) ; kontrollen ①⑦ gel connu ; 7 rouges drehbuch après gate-sweep + poser ⑬ à classer par M4 | RENDU | m5/t39-rouges-1114@c24ddaec50 | — |
 | M2.chef-37 | C3a (12:15Z) : PN-14 RENDU = couvert par P3 P22 (6/6 lignes identiques ; ProjekteBereich déjà au gel) ; PN-14.txt retiré pour éviter la double pose ; reste le banc faute-posee, M5 dit qui le porte. Je démarre R3 | EN COURS | — | dire qui porte le banc faute-posee |
