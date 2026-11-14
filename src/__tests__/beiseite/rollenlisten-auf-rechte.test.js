@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect, afterEach } from "vitest";
 import * as RS from "../../lib/rechteSpeicher.js";
-import { kannBearbeiten, nurUrlaubKrank, siehtAltAntrag } from "../../modules/antraege/logic.js";
+import { kannBearbeiten, nurUrlaubKrank, siehtAltAntrag } from "../../modules/antraege/logic.js"; import { istZeitMeldung, ZEIT_MELDUNG_TYPEN } from "../../modules/zeitMeldung/logic.js";   // T41 (reprise rech, 14.11) : ⑥ recalé sur la règle T05/P68
 import { darfSchreiben } from "../../lib/roles.js";
 
 const lies = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), "utf8");
@@ -111,7 +111,7 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     expect(APP).not.toContain('if(drole==="lohn")return a.typ==="urlaub"||a.typ==="krank";');
     expect(APP).not.toContain('return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;');
     expect(APP).toContain("const limited=nurUrlaubKrank(drole);");
-    expect(APP.split("return siehtAltAntrag(drole,a.typ);").length - 1).toBe(2);
+    expect(APP.split("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);").length - 1).toBe(2); /* T41 (reprise rech) : épingle de TEXTE recalée — siehtAltAntrag reste LA règle de la liste (sees) ET du compteur (seesAntrag), ×2 ; seules les Zeit-Meldungen T05 passent avant. PREUVE AUS = aujourd'hui : aucun type d'avant n'est une Zeit-Meldung, donc la branche siehtAltAntrag est la seule prise pour eux */ expect(["urlaub", "krank", "sonstige", "gespraech", "tausch", "vorschuss"].some((t) => istZeitMeldung(t))).toBe(false); expect(ZEIT_MELDUNG_TYPEN.length).toBe(2);
   });
   it("Standard wie vorher : einsatzleiter und lohn sehen nur Urlaub/Krank, die anderen alles (ohne Tausch/Vorschuss)", () => {
     for (const d of ["einsatzleiter", "lohn"]) {
