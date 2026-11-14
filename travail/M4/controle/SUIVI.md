@@ -250,7 +250,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P86 | 41 | M3 | M3.gf38 | PRÉVU | — | — | Audit NK : même mesure / même demande saisie deux fois = pas recréée |
 | P3 P87 | 41 | M3 | M3.css37b | PRÉVU | — | — | Grand écran ≥ 1600/1920/2400 (échelle, Cockpit 8 tuiles) ; tactile (ci |
 | P3 P88 | 41 | M3 | ? | PRÉVU | — | — | Couleurs : 4 noms de couleurs inexistants remplacés (fonds, traits, su |
-| P4 GF-04 | 41 | M5 | ? | PRÉVU | — | — | gf38 L6 : menu GF (gfNav / gfNavAlle), atterrissage chefin, « gfsteuer |
+| P4 GF-04 | 40 (avancé, jeton n°1) | M5 | ? | PRÉVU | — | — | gf38 L6 : menu GF (gfNav / gfNavAlle), atterrissage chefin, « gfsteuer |
 | P4 GF-06 | 41 | M5 | ? | PRÉVU | — | — | Période du GF-Cockpit : Monat/Quartal/Jahr avec ‹ ›, archive lue à l'o |
 | P4 GF-07 | 41 | M5 | ? | PRÉVU | — | — | Tuiles « nicht gemessen » (K23.16) : plus de faux 0 € ni de « 0 » vert |
 | P4 GF-08 | 41 | M5 | ? | PRÉVU | — | — | K23.17 : la tuile Einsatzleitung compte les Schichten prévues (plus «  |
