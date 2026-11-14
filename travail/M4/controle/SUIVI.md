@@ -771,3 +771,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - M4 13:54Z relayé : RAPPELS G4 forme (b) ; nav37 parcours-099 sur @9e669dc79e ; ASM-41-42 a2-ma @9df54b5a8d/@349db7980c (contrôlés), témoin @77956ae7c8 exclu, GF-04 l.223 retirée.
 - DIAG @707fbf8cc9 : GATE-SWEEP-0 D2 ③ seul ; les 4 corrections de kontrollen ne sont TOUJOURS PAS faites → relancé. banc-spielen:3033 : question à M4 (où la liste a été mesurée vide).
 - ba04-8 : contrôle redit à M4 (conforme).
+
+## Passe 14:00Z
+- m3/* : 38/38 inchangées. Verrou allumage : rien en cours, je le tiens.
+- Gel 39 @1d36fd43c5 : ba04-8 attend le OK paie (M4 local @48b0970094) ; kontrollen @707fbf8cc9, les 4 corrections TOUJOURS PAS faites ; liens régénéré en dernier.
+- 40 @89e4a4286a : SQL t40 entrée (contrôlée). Acte c-eventlog 103→104 au 40 → ASM-40 (ordre M4 13:59Z).
+- 41 @3854cb20b2 / 42 @9625170254 : cascade du 40 d'avant la SQL faite ; recascade avec 89e4a4286a à faire ; GF-04 l.223 à remettre.
+- PERF H7 @4d9f4e130c : porte-rendu retirée (3 fichiers remis), 0 trailer. Branche séparée m4/t42-porte-escalier-1114 @a9b6a0ce72 → a2-droits.
+- A.mig : read_from/verlauf à remettre sur t40/t41/t42.
