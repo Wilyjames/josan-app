@@ -1,0 +1,13 @@
+# SM-12 · train 41 · couloir C4 (M1.allumage) — 477-7.3 : la réponse de l'assistant va au compte qui a demandé.
+# Source : a/u-app3-g-1111 @41c9d8a499 (wagon g). Numéros établis sur la tête du gel 39 @aaade41fde ; App.jsx = 22520 lignes.
+# 6 lignes REMPLACÉES, 0 insérée. Chaque ancienne ligne est unique dans le fichier (vérifié par grep -nxF).
+# Pas pris de cette branche : l.1351 (maId S2) et l.11322 (statusVon) — ce sont d'autres items, pas SM-12.
+# AssistentFrage.jsx lit déjà kontext.kontoId (AssistentFrage.jsx:621 sur le gel) : rien à y faire.
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/legacy/App.jsx · 5971 ·           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}, ·           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(props.account&&props.account.id)||null,
+src/legacy/App.jsx · 6165 ·             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}, ·             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(props.account&&props.account.id)||null,
+src/legacy/App.jsx · 6948 ·   josanBand=null,josanBandZahl=null}){ ·   josanBand=null,josanBandZahl=null,account=null}){
+src/legacy/App.jsx · 11215 ·       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}} ·       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(account&&account.id)||null}}
+src/legacy/App.jsx · 11349 ·         relais:nurLesen?null:{profil:drole||null, ·         relais:nurLesen?null:{profil:drole||null,kontoId:(account&&account.id)||null,
+src/legacy/App.jsx · 19985 ·         kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""}}} ·         kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""},kontoId:kontoId||null}}
