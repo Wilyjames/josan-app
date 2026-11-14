@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ, stueckFamilienAn } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ, stueckFamilienAn } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js"; import { uebergabeWort } from "./ausgabeArtWort.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -403,7 +403,7 @@ export function materialDokumentVerlauf(weeks, {
     return {
       id: b.id, quelle: b.quelle || "qr", aktion: istRueckgabe
         ? (b.quelle === "rueckgabe_pruefung" ? "Rückgabe freigegeben" : "Rückgabe")
-        : "Ausgabe",
+        : (uebergabeWort(b) ? "Ausgabe · " + uebergabeWort(b) : "Ausgabe"),   // HOTFIX ausgabe-art (13.11., nav37 …eqa0) : la colonne « Aktion » se voit à 390 ; les lignes d'avant gardent « Ausgabe »
       ts: b.ts || null, date: d && !isNaN(d) ? d : null,
       dateIso: d && !isNaN(d) ? isoDay(d) : null, tag: "QR", dtag: null,
       baustelle: b.baustelle || "—", artikelId: b.artikelId,
