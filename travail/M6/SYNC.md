@@ -183,3 +183,7 @@
 - plan_wochen deleted_at : encore 10 GET entre 23:26 et 23:29Z (clients ouverts ; le propriétaire a 4 onglets) → question à PERF (0i62). err24 0,25 h : 0.
 - Propriétaire : « toujours très lent » après rechargement → M4 8goz : lenteur dans le téléphone, PERF rejoue avec volume prod synthétique + 3 onglets, RENDU 00:15Z.
 - Hotfix abgerechnet : code déjà juste au gel 40 (socle-reseau tjej) ; M4 iuu3 : revert + banc témoin, pas de migration ni pose.
+
+## 23:37Z (date -u 23:36:49Z)
+- +15 extinction : err24 0 ; plan_wochen deleted_at tari après 23:32:14Z. Extinction tient.
+- M4 hjbi : clic Wochenplan = ~18 paires kv_zeilen_lesen/kv_tabellen_lesen en série (~14 s). PERF cherche (00:05Z). Écrivain proposé SOCLE-RESEAU (tpf0), pré-alerté en lecture seule (6qzc).
