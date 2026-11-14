@@ -1097,14 +1097,14 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // les papiers (Q46, Q47). Le Werksreset gardait déjà qualis ; l'autre
   // bouton du même écran l'emportait.
   const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]); const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
-  let anzahl = 0;
+  let anzahl = 0; let mitDaten = 0; const stabil = (v) => (Array.isArray(v) ? "[" + v.map(stabil).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((s) => JSON.stringify(s) + ":" + stabil(v[s])).join(",") + "}" : JSON.stringify(v === undefined ? null : v));   // F9 (M4 T41, 14.11.2026) — `anzahl` compte les Bereiche TRAVERSÉS : il vaut la même chose à chaque appui, et la ligne de Verlauf l'annonçait pourtant comme « N Bereiche MIT DATEN », faux dès le second appui. `mitDaten` compte ceux qui ont vraiment changé. `stabil` compare deux états sans se faire prendre par l'ordre des clefs (une remise à zéro réécrit par étalement) : un JSON.stringify nu dirait « ça a changé » à chaque fois.
   const fehlgeschlagen = []; const ohneKopie = await kvAusGlocke(); for (const k of STATE_KEYS) { try { if (ohneKopie && k === "state:notifv2") continue;   /* K4-NOTIF-KV-AUS : unter kvAus keine Kopie — die Glocken zieht notifRueckzugNachziehen in der Tabelle zurück */   // EXT-26 3.5.5 (OFFEN n°1) « atomar oder vollständig » : pas de transaction côté client ni de migration dans ce lot → le reset va JUSQU'AU BOUT ; une clé qui refuse (droit, réseau, collision) ne coupe plus la boucle au milieu (avant : suivantes pleines, ni audit ni Verlauf), elle est nommée à l'audit et au Verlauf et le geste finit en erreur qui le dit (la photo d'avant reste le retour)
     if (behaltenKeys.has(k)) {
       // gardé tel quel — mais jamais laissé à null : les vues font .filter/.map
       if ((await sGet(k, null)) == null) await sSet(k, resetDefault(k));
       continue;
     }
-    if (k === "state:material") {
+    const vorherRoh = stabil(await sGet(k, null)); if (k === "state:material") {
       const m = await sGet(k, {});
       await sSet(k, { ...(m || {}), inventar: (m && m.inventar) || [], qrEinzelKategorien: (m && m.qrEinzelKategorien) || {},
         bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit: [] });
@@ -1145,10 +1145,10 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
         reglinks: s?.reglinks || {},
         rechnungen: [], ausgaben: [], regZeit: {} });
     } else await ersetzenMitLoeschGeste(k, resetDefault(k));   // EXT-26 3.5.4 (Listen-Wache) : antraege / ln / sonstige_antraege — le vidage s'annonce (sans quoi le reset s'arrêtait à moitié)
-    anzahl++;
+    if (stabil(await sGet(k, null)) !== vorherRoh) mitDaten++; anzahl++;   // F9 : ce magasin portait des données, et elles sont parties
   } catch (e) { console.warn("[reset] " + k, e); fehlgeschlagen.push(k); } }
   const eintrag = { id: neueTechnischeId("admin-reset-"), sid: neueElementSid(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
-    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, mitDaten, backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}),
     ...(tabellenFehler ? { tabellenFehler } : {}), ...(fehlgeschlagen.length ? { fehlgeschlagen } : {}) };   // S041-2 ; EXT-26 3.5.5
@@ -1176,8 +1176,8 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
     await logEreignis({ domaene: "system", aktion: "dashboards_zurueckgesetzt",
       akteur: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || "System",
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
-      vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
-      details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
+      vorher: mitDaten + " Bereiche mit Daten", nachher: "zurückgesetzt",   // F9 : le chiffre MESURÉ, pas le nombre de passages
+      details: { bereiche: anzahl, mitDaten, backup: AUTO_RESET_BACKUP_KEY,
         backupAm: backup.erstelltAm, backupBehalten: !!behalten,
         ...(tabellenFehler ? { tabellenFehler } : {}), ...(fehlgeschlagen.length ? { fehlgeschlagen } : {}) } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
@@ -1209,7 +1209,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
       id: "reset:" + eintrag.id,
       an: "dispo:chefin", typ: "dashboards_zurueckgesetzt", prioritaet: "hoch",
       titel: "Dashboards zurückgesetzt",
-      text: `${eintrag.wer} — ${eintrag.grund} · ${anzahl} Bereiche`,
+      text: `${eintrag.wer} — ${eintrag.grund} · ${mitDaten} Bereiche`,
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[reset] Glocke", e); }
   if (fehlgeschlagen.length) throw new Error(`Zurücksetzen unvollständig: ${fehlgeschlagen.length} Bereich(e) nicht geschrieben (${fehlgeschlagen.join(", ")}). Alle anderen sind zurückgesetzt; das automatische Backup liegt vor. Bitte erneut ausführen.`); return eintrag;
@@ -1396,7 +1396,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
       + live.zeilen.length + " Tagesabschnitte gelesen) — "
       + "es wurde nichts gelöscht.");
   }
-  await sSet("state:eventlog", []);
+  const zaehleEintraege = (v) => (Array.isArray(v) ? v.length : 0); let geloeschteEintraege = zaehleEintraege(await sGet("state:eventlog", [])) + zaehleEintraege(await sGet("state:eventlog_archiv", [])); await sSet("state:eventlog", []);   // F9 (Befund 09) : les entrées effacées se comptent AVANT le vidage, par les mêmes portes que l'app (fenêtre vive, archive, tranches et anciennes clefs) — après, il n'y a plus rien à compter. C'est ce chiffre que porte la cloche de la chefin : ce qui a DISPARU, jamais un plafond ni un arrondi.
   await sSet("state:eventlog_archiv", []);
   // 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR, SINON L'EFFACEMENT
   // MENT. Depuis que l'archive s'écrit par tranches (`verlauf.js`), vider la
@@ -1408,12 +1408,12 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // administrateur, avec son motif, après une sauvegarde, et tracé juste en
   // dessous. Ce n'est pas une purge d'ancienneté — la maison n'en fait pas.
   {
-    for (const z of archiv.zeilen) await sSet(z.key, []);
+    geloeschteEintraege += archiv.zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0); for (const z of archiv.zeilen) await sSet(z.key, []);   // F9 : les tranches d'archive comptent aussi
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, sinon l'effacement ment de
     // la même façon : l'écran d'historique se rouvrirait plein après un geste
     // qui promet le vide. Le compteur repart à zéro avec elles.
-    for (const z of live.zeilen) await sSet(z.key, []);
+    geloeschteEintraege += live.zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0); for (const z of live.zeilen) await sSet(z.key, []);   // F9 : et les tranches de la fenêtre vive
     await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
   await sSeriell("state:material", async () => { const m = await sGet("state:material", {}); // 27.10.2026 · audit material n°13 — DANS la file du magasin, relu dedans : une Ausgabe en vol n'est plus écrasée, et ne défait plus la purge
@@ -1437,7 +1437,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
       details: { backup: AUTO_RESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
-  return { geloescht: true, eintrag };
+  try { const { notificationsRepository } = await import("../modules/notifications/repository.js"); await notificationsRepository.sende({ id: "protokolle:" + eintrag.id, an: "dispo:chefin", typ: "protokolle_geloescht", prioritaet: "hoch", titel: "Protokolle gelöscht", text: `${eintrag.wer} — ${eintrag.grund} · ${geloeschteEintraege} Einträge`, ziel: { view: "verlauf" } }); } catch (e) { console.warn("[protokolle] Glocke", e); }   /* F9 (Befund 09, K4 → M4, klasse A « silence ») — L'EFFACEMENT DES JOURNAUX NE SONNAIT CHEZ PERSONNE, alors que la carte voisine du même écran Diagnose sonne (l.1206-1214) : les deux boutons effacent la même mémoire opérationnelle. La chefin apprenait la disparition du journal en ouvrant un écran VIDE ET INNOCENT, ou jamais — DiagnoseView est exclusif du master. Écrit APRÈS le vidage : state:notifv2 est dans STATE_KEYS. L'id dérive de l'entrée d'audit (une cloche par pièce, jamais deux). Best effort : une cloche cassée ne défait pas un effacement déjà fait. */ return { geloescht: true, eintrag };
 }
 
 const istKlarObjekt = (v) => v != null && typeof v === "object" && !Array.isArray(v);
