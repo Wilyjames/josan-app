@@ -24,3 +24,6 @@ Hors couloir, non pris : PN-06 (Lohnbuch, abschluss, durchfuehrung) est sur la m
 |---|---|---|---|---|---|---|
 | R3 (ba04-7) | 41 (allumage 43) | a/l-refus-9-1111 @4ed5efa71b (1 commit) | src/supabase.js (fin de fichier, +33 lignes) : je le règle | src/supabase.js, docs/schalter/ecrire-direkt-part.md, 1 banc pglite | P | Clé `ecrire:direkt_part` AUS ; valeur d'allumage « ein » (pas « an »). Absente du gel. l-refus-7 ne se pose pas. |
 | GF-26 (PJ-02 réserve) | 42 | jamais écrit ; défaut dans coord/audit-gfcockpit @8a1dfd3055 AUDIT.md:26/:45 | — | src/modules/projekte/logic.js (≈ l. 427-429, pas koordination/logic.js comme dit le PLAN-4) + 1 banc | P | Prouver d'abord par un banc rouge : l'alias « af:<id> » masque le candidat d'une autre personne au même rang. Aucun jeton, migration ni interrupteur. Prépa reçue de M2.s-maplan37 (…5jem). |
+
+## PN-19 : question tranchée par le plan (règle 11:05Z, « sinon le plan »)
+Le PLAN-4 ligne 109 met PN-19 au couloir C3, fichiers « projekte, statistik ». Je ne reste pas bloqué : je le porte entier, partie statistik comprise, et je préviens M5 au rendu pour que C2a/C2b le sachent. Mesuré au gel @365f49b72a : mêmes conflits qu'avant (PN-01..05 : 3 fichiers ; R3 : supabase.js) ; PN-14 toujours absent et propre.
