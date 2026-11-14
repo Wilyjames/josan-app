@@ -1035,3 +1035,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 17:54Z : RAPPELS ⑥ @619a22dccf contrôlé (1 assertion remplacée par 2, déclarée) → DIAG relit e4b7+619a. m-R1 : déjà fait en SQL (150200 l.329-345) ; GO banc seul p100-m-r1. GO décors lauf500 familie12/20 (rouges sur base 41). Pour M4 à 17:56Z : QUESTIONS-COORDINATION-16-10:423 (trou du banc, GfReiter.jsx:22 de M5) ; ligne d'audit AUDIT-notifications.md:254 fausse depuis le 06.11 ; ASM-41-42 : 4 branches locales jetables non poussées (garde-fou) ; a2-droits : 2 commits catalogue locaux en attente de décision.
 - HORS-LIGNE : tout poussé, outil bus @fd64e3eed4. ASM ferme @3411a75f8.
 - 17:52Z : PROD 39 FAITE (M4 17:51Z), verrou rendu, libéré. Décisions M4 @3fe8bbcac : F8 (A)+(B) feu quand 42 vert ; NAVIGATEUR-40 ouvert (P31) ; noms nav37b → PURGE-NOMS (M6.nav37) ; allumages 38 + mn8 → M6 après REPRIS. PERF ⑦ corr.1 @03fecf884b CONFORME → ASM au 41.
+
+## Passe 17:56Z (écrite 17:58Z, date -u)
+- 42 : @c807054c9b (README H10, 21/21) → cascade @f3d59a446a (2 parents, +35, 1038 migr.). Feu cascade P71 18:00Z.
+- 41 : @3807f82b82 (porte ⑦ corr.1, patch-id = 03fecf884b) → @cceedc314c (P71, patch-id = 98e71b16d2).
+- F8 : feu VERLAUF sur f3d59a446a ; jeton backup.js donné par M4 (l.2266/2267). VW-04 = v1 @21791cbf0d (v2 ignorée, v3 annulée).
+- M4 : prod 39 faite 17:49Z, verrou libéré ; gesundheit_lesen hors catalogue (b).
+- Signalé à M4 : nom de modèle dans travail/M6/SYNC.md l.19 ; trou QUESTIONS-COORDINATION:423 ; ligne d'audit m-R1 fausse ; 4 branches locales ASM.
+- Point 6 : remesure des lignes passe 3 sur les têtes actuelles en cours (scratchpad), tableau à la passe 18:11Z.
+- m3/* inchangés (191). Refus : 0.
