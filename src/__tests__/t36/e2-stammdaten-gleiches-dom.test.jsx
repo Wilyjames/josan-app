@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import process from "node:process";
+import process from "node:process"; import { designStamm5Html } from "./_design-stamm-5.js";
 
 const FIX = new URL("./fixtures/stammdaten-e2.json", import.meta.url);
 const sha = (t) => createHash("sha256").update(t).digest("hex");
@@ -74,7 +74,7 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
-      const html = await rendern(props);
+      const html = designStamm5Html(await rendern(props));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté

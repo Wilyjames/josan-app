@@ -1,0 +1,34 @@
+// T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) — LES CORRECTIONS VOULUES APRÈS LE DÉPLACEMENT.
+// E1 et E2 prouvent que Stammdaten a quitté App.jsx À COMPORTEMENT ÉGAL. design-stamm-5 change ensuite, EXPRÈS,
+// cinq endroits de StammdatenSchirm.jsx (la dispense héritée d'App.jsx, levée) :
+//   · 2 × `fontSize:13` → `fontSize:"var(--fs-md)"` (même 13 px, par l'échelle) ;
+//   · 3 champs Kraftstoff en lecture seule `<input type="number">` → `ZahlFeld` (la virgule allemande).
+// Les deux preuves ramènent ces cinq endroits, et SEULEMENT eux, à leur forme d'avant, puis jugent le reste
+// octet pour octet contre les fixtures de la base. Chaque remplacement doit se trouver le NOMBRE EXACT de fois.
+const TITEL = 'title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}';
+
+/** E1 : le texte. */
+export const DESIGN_STAMM_5_TEXT = [
+  { neu: 'style={{fontSize:"var(--fs-md)"}}', alt: "style={{fontSize:13}}", anzahl: 2 },
+  { neu: '<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauch} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" value={sd.verbrauch} readOnly disabled ' + TITEL, anzahl: 1 },
+  { neu: '<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauchBus??12} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled ' + TITEL, anzahl: 1 },
+  { neu: '<ZahlFeld className="inp" nachkomma={3} value={sd.preis} readOnly disabled ' + TITEL, alt: '<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled ' + TITEL, anzahl: 1 },
+];
+
+/** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la
+ *  même valeur (un `<input type="number">` sans valeur n'écrivait pas d'attribut `value`). 0 ou 3 occurrences. */
+const TITEL_HTML = 'title="Wird im Modul Kraftstoff geändert (Auswertung › Woche)"';
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const NEU_HTML = new RegExp(esc('<input class="inp" readOnly="" disabled="" ' + TITEL_HTML + ' type="text" inputMode="decimal" autoComplete="off" lang="de" value="') + '([^"]*)"/>', "g");
+const ALT_HTML = [
+  (w) => '<input class="inp" type="number" readOnly="" disabled="" ' + TITEL_HTML + (w ? ` value="${w}"` : "") + "/>",
+  (w) => '<input class="inp" type="number" step="0.1" readOnly="" disabled="" ' + TITEL_HTML + (w ? ` value="${w}"` : "") + "/>",
+  (w) => '<input class="inp" type="number" step="0.01" readOnly="" disabled="" ' + TITEL_HTML + (w ? ` value="${w}"` : "") + "/>",
+];
+export function designStamm5Html(html) {
+  const treffer = [...html.matchAll(NEU_HTML)];
+  if (treffer.length !== 0 && treffer.length !== 3) throw new Error(`design-stamm-5 : ${treffer.length} champs Kraftstoff rendus, 0 ou 3 attendus`);
+  let i = 0;
+  // Les valeurs des fixtures sont entières ou vides (« 12 ») : la forme allemande et la forme d'avant coïncident.
+  return html.replace(NEU_HTML, (_m, w) => { if (/[,.]/.test(w)) throw new Error(`design-stamm-5 : valeur « ${w} » non entière, comparaison non déclarée`); return ALT_HTML[i++](w); });
+}
