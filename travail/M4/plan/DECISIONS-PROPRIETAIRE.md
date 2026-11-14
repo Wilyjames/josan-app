@@ -134,3 +134,5 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 
 ## 12:35Z — ordre du propriétaire
 - « M3 n'est plus dispo jusqu'à 16.30 … envoie toutes ses fenêtres à M5 ». De 12:35Z à 16:30Z, M5 porte tous les couloirs et items de M3, dans leur train. Cadre : travail/M4/plan/REPRISE-M3-PAR-M5.md. Les synchros des coordinateurs se font à deux (M4, M5).
+- 12:38Z · Gel, FAKTEN des 3 portes neuves du 39 (écrites par DIAG à partir du code, lignes citées) : relecture par SOCLE pour les trois (abwesenheitTor.ausDurchfuehrungErledigen, gfLeitlinienRepository.speichern, lnManagementRepository.tankbelegDateiWiederherstellen). SOCLE ne les écrit pas. a2-droits reste sur rollen.
+- 12:38Z · A.mig 433615 (42, ferme le trou d'A16 : LN écrivait schichten.belegt, roh et sid) : OUI. C'est le même item A16, au même train. Conditions : relecture d'a2-droits ; un banc prouve que LN et Material ne touchent plus que leurs colonnes, et qu'il échoue sans 433615 ; elle s'ordonne juste après 433610 dans ORDRE-SQL.
