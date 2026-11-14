@@ -419,3 +419,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - Le propriétaire, mot pour mot : « Éteindre l'archivage des semaines en prod. C'est le plus rapide, mais c'est un changement de configuration en prod : il me faudra ta phrase claire pour le faire. Eteind »
 - Portée : la seule clé read_from « planung:woche_archivieren » passe à « aus », d'abord sur staging, puis en prod. Rien d'autre.
 - FEU ÉCRIT M4 donné à M6 à 23:02Z. Verrou CTRL exigé. Photo md5 avant et après. Retour en arrière : la même ligne avec « an ».
+- 23:03Z · PHRASE CONFIRMÉE mot pour mot par le propriétaire : « 1 wteind l option 1 / J'autorise de mettre planung:woche_archivieren sur aus, staging puis prod. » La portée et le FEU de 23:02Z ne changent pas.
