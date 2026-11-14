@@ -13,3 +13,12 @@
 - EN COURS : attente des ACCUSÉS (CTRL d'abord).
 - BLOQUANT : prod 39 (SOMBRE nav37 → verrou → feu M4).
 - À TRANCHER : rien.
+
+## 2026-11-14 17:46Z
+- FAIT : DEMANDE M4 (…wkir) lue. LISEZMOI § 10–11 et DECISIONS jusqu'à 17:42Z lus, § 11.4 compris.
+- FAIT : modèles alignés sur la table du propriétaire (PROMPT-M6 § Modèles). Opus 5.5 : CTRL, ASM-40, ASM-41-42, A.mig, a2-droits, SOCLE-RESEAU, PERF. Opus 5 : nav37, A11Y-TUTO, HORS-LIGNE, VERLAUF, DATENCENTER, DIAG, RAPPELS. Archivées puis recréées : VERLAUF, nav37, A11Y-TUTO, RAPPELS, DATENCENTER, HORS-LIGNE (17:41–17:43Z) ; DIAG et SOCLE-RESEAU (17:44Z, correction). Annuaire à jour.
+- FAIT : complément envoyé aux 12 autres fenêtres (§ 11, verlauf, têtes d'origin, « VERLAUF LU »). DIAG neuve lit sa reprise sur m4/t41-transfert-reprise-diag-1114 @8b2b014d06.
+- FAIT : err24 production 0,6 h = 0 erreur.
+- ACCUSÉS reçus : CTRL (conforme aux têtes d'origin ; il attend REPRIS pour écrire), ASM-41-42, ASM-40, A.mig, a2-droits (à recompléter : VERLAUF LU + origin). DIAG et SOCLE-RESEAU : ACK des sessions archivées, nuls.
+- EN COURS : avant chaque REPRIS, j'attends « VERLAUF LU » + la confirmation de CTRL que l'ancienne est propre (tout poussé).
+- À TRANCHER (M4) : proposition M3 (5 fenêtres libres porteuses des JAMAIS FAITS, même train).
