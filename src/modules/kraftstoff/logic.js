@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -931,13 +931,13 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     const seitWort = seit ? berlinDatum(seit) : null;
     if (a.maId) {
       soll.push(key);
-      meldungen.push({
+      meldungen.push(mitVollHinweis(beleg, {   // KS-08 · 10-K4 : la Freigabe entièrement compensée se dit
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
         text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
         ziel: { tab: "antr", bereich: "kraftstoff" },
-      });
+      }));
     }
     // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
     if (stufe.tage >= 14) {

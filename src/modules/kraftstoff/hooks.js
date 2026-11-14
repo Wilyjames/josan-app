@@ -534,3 +534,16 @@ export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = n
   return { prognose: week && r.prognosen ? r.prognosen[week.tag] || null : null, laedt: r.laedt,
     regeln: r.regeln, fehler: r.fehler };
 }
+
+const aufrechnungAus = (d) => !!(d && d.aufrechnungFreigeschaltet);
+/** KS-08 · K3-FIX-WAECHTER-SERVER (Audit 10-K3) : l'Aufrechnung du MA est-elle ouverte ?
+ *  La MÊME requête que `useKraftstoff` (même clé, même porte) : aucune lecture de plus. */
+export function useAufrechnungFreigeschaltet(me) {
+  const maId = (me && me.id) || null;
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId, select: aufrechnungAus,
+  });
+  return !!q.data;
+}
