@@ -880,6 +880,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "verlauf.ein_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-ein-lesen.md",
+   "migration": "20261113433260_m3_verlauf_seite_brut.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "verlauf:lohnsatz_maske",
    "prod": null,
    "staging": null,
