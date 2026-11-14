@@ -832,3 +832,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - P49 : paiea39-r « v3 OK » mais a2-droits REFUSE → v4 ; bloquant feu SQL 42.
 - Bus M5 : ST-17 cd279df541, MT-04, P57-B e705715f11 → OUI M4 ?
 - m3/* inchangées ; verrou tenu. Prochaine passe 15:38Z (trig_01NsF9bZEr9hDoxJC5MPS13i).
+
+## 15:40Z — passe : P87 OUI M4 (fiche + poseur) ; main.jsx a écrivain H4 au 41 → fichier de lignes. m3/* inchangées, verrou tenu. Prochaine passe 15:52Z.
