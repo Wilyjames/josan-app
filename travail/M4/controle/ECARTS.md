@@ -437,3 +437,4 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:55Z — nav37 gel 39 local vs prod : 60 captures, 0 défaut neuf ; condition 1 PAS fermée : ba04-8 sans donnée (graine à semer, AUS = prod) + preuve « aucune vue » GF-Leitlinien/Bautagebuch/Smart KI. Différence visible MaHeute « Diese Woche »/« Ab morgen » (ba-01-ma f6a1e7f0f3) → M4. DIAG : feu B (grund antragBearbeiten) + C (citation 1589→1291) ; E 5C-R4 2f7b0a55c2 → ASM.
 - 16:30Z (date -u) : ÉCART CTRL — mes messages de 16:31Z à 16:36Z portaient des heures écrites sans date -u, en avance de 2 à 6 min. Corrigé ; date -u avant chaque heure.
 - 16:39Z (date -u) : ÉCART CTRL — les 3 messages de la passe 16:34Z portent « 16:40Z », écrits sans date -u (heure réelle 16:38–16:39Z).
+- 16:43Z (date -u) : ÉCART CTRL — les 6 messages marqués « 16:45Z » et les 2 « 16:42–16:43Z » ont été écrits sans date -u ; heure réelle 16:41–16:43Z. Règle reprise : date -u juste avant chaque lot de messages.
