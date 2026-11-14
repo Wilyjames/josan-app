@@ -132,7 +132,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 KS-09 | 40 | M5 | ? | PRÉVU | — | — | u-app3-e : bandeau des lectures en échec (FG, Tankbeleg-Zuordnung) ; l |
 | P4 FZ-06 | 40 | M5 | ? | PRÉVU | — | — | T07 Bußgeld : le conducteur à la date lit l'heure DÉCLARÉE du protocol |
 | P4 UK-01 | 40 | M5 | ? | PRÉVU | — | — | T03 v2 : le signalement Unterkunft du MA devient un CAS (photo faculta |
-| P1 P17 | 41 | M3 | M3.rech | PRÉVU | — | — | ZF-mineurs : chevauchement d'absences par personne, Krank un samedi/di |
+| P1 P17 | 41 | M3 | M3.rech | EN COURS (part ZF-m4 NON FAITE : migration 20261107157500 interdite, règle dure — M4 11:20Z) | — | — | ZF-mineurs : chevauchement d'absences par personne, Krank un samedi/di |
 | P1 P18 | 41 | M3 | M3.rech | PRÉVU | — | — | D6 « Stunden ohne Person » : rattacher par l'app les cases `state:ist` |
 | P1 P19 | 41 | M3 | M3.rech | PRÉVU | — | — | Zeitbefund : un état de trajet n'est plus pris pour une présence (bran |
 | P1 P20 | 41 | M3 | M3.rech | PRÉVU | — | — | ba-04 (part paie) : le Lohnbuch ne prête plus les heures Büro ni la Fr |

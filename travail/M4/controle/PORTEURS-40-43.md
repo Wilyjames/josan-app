@@ -128,3 +128,24 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 | P2 D11 | 42 | M4.A.mig | migration |
 | M3 P89–P108, P122, P123 | 42 | demandé à M3 (bus, au nom de M4), réponse avant 11:24Z | |
 | M5 GF-15, GF-27, GF-28, ST-21, ST-22 | 42 | demandé à M5 (bus, au nom de M4), réponse avant 11:24Z | |
+
+## ATTRIBUTIONS 42 — réponses des coordinateurs (2026-11-14T11:27Z)
+| items | porteur | source |
+|---|---|---|
+| P3 P95, P96, P97, P122 (+ F3) | M3.plan-a | M3 …nd4e (11:08Z) |
+| P3 P89, P90, P91, P92, P98 | M3.plan-b | M3 …nd4e |
+| P3 P93, P94 | M3.lnp3 | M3 …nd4e |
+| P3 P102, P103 | M3.ma-a | M3 …nd4e |
+| P3 P104, P105 | M3.ma-b | M3 …nd4e |
+| P3 P99 | M4.A11Y-TUTO | M4 SYNC 11:10Z |
+| P3 P100, P101, P106, P108, P123 | M4.RAPPELS | M4 SYNC 11:10Z |
+| P3 P107 (geste KW47 P0 par l'app) | M4 (geste de pose au 42) | M4 SYNC 11:10Z |
+| P4 GF-15 | M5 C4 (M1.allumage) | M5 …h0el (11:12Z) |
+| P4 GF-27, GF-28, ST-21, ST-22 | M5 C1b (M2.s-maplan37), lignes styles.js T42 | M5 …h0el |
+| P2 B13, B14 | M5 C9 (M2.s-noms37) | M5 …h0el (OUI) |
+| P4 SM-15 (41) | M5 C4 | M5 …h0el |
+| P4 UK-11 (41) | M5 C8, clé unterkunft:austritt_monat_zu AUS | M5 …h0el |
+| P4 GF-25 | M5 C1b, clé antraege:gespraech_teamleiter AUS | M4 SYNC 11:20Z |
+| P1 P17 part ZF-m4 | NON FAITE : migration 20261107157500 INTERDITE (règle dure, jamais posée) | M4 SYNC 11:20Z |
+
+**Contrôle 2026-11-14T11:27Z : 0 ligne des trains 40–42 sans porteur** (6 + 39 lignes du contrôle de 11:01Z toutes attribuées ; B8 couvert par P3 P25 ; P3 P66 couvert par P1 P40).
