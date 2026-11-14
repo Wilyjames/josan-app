@@ -35,6 +35,38 @@ src/styles.js | 20672
 # l.21373). Une seule ligne, aucune regle recopiee, rien de neuf : l'ecran bas en
 # paysage recoit la borne qui existe deja.
 #
+src/styles.js | 2473
+--- ancienne (telle quelle dans @e0744362ca) :
+.nbell-ruf{position:absolute;top:calc(100% + 9px);right:0;width:300px;max-width:calc(100vw - 24px);display:flex;align-items:stretch;background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.prim};border-radius:12px;box-shadow:var(--sh2);z-index:44;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
+--- nouvelle :
+.nbell-ruf{position:absolute;top:calc(100% + 9px);right:0;width:300px;max-width:calc(100vw - 24px);display:flex;align-items:stretch;background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.prim};border-radius:12px;box-shadow:var(--sh2);z-index:44;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}@media (min-width:1440px){.nbell-ruf{position:fixed;top:var(--ruf-oben,calc(60px + env(safe-area-inset-top)));right:max(26px,calc((100vw - 1440px) / 2 + 26px))}}
+--- fin
+# (a) toast, grand ecran. Decision M4 12:05Z : a 1440 px et plus, le toast est ancre au BORD DROIT DE LA COLONNE DE CONTENU. La colonne est .content (l.291 : max-width:1440px, padding lateral 26px), donc son bord droit est a max(26px, (100vw - 1440)/2 + 26px) du bord de l'ecran. On passe en position:fixed pour sortir du cadre de la cloche (le toast etait absolute dans .nbell-wrap, qui est a droite DANS l'en-tete, d'ou le recouvrement de la bande), et on reprend --ruf-oben, la variable que la regle du telephone emploie deja (mesuree a l'apparition par useAnkerUnterkante, NotificationBell.jsx). Largeur et max-width inchangees (300 px). Ajoute sur la meme ligne : aucune insertion.
+#
+src/styles.js | 2562
+--- ancienne (telle quelle dans @e0744362ca) :
+@media(max-width:620px){.nbell-ruf{position:fixed;top:var(--ruf-oben,calc(60px + env(safe-area-inset-top)));left:10px;right:10px;width:auto;max-width:none}}
+--- nouvelle :
+@media(max-width:620px){.nbell-ruf{position:fixed;top:auto;bottom:calc(var(--mobbar-raum, 0px) + var(--sicher-unten, 0px) + var(--sp-2));left:16px;right:16px;width:auto;max-width:none}}
+--- fin
+# (a bis) toast, telephone. Decision M4 : a 320 px, pleine largeur moins 16 px de chaque cote, AU-DESSUS de la barre du bas. Avant : left/right 10px et top:--ruf-oben (il se calait sous la cloche et recouvrait le haut de la carte, ORDRES-LOT-15 l.155). Maintenant : 16 px de chaque cote, et il remonte depuis le bas de --mobbar-raum (l'encombrement nomme de la barre) plus la zone sure plus un pas. --mobbar-raum a un repli de 0 : la ou la barre n'existe pas, le toast se cale juste au-dessus du bord bas. top:auto annule le haut d'avant.
+#
+src/styles.js | 9685
+--- ancienne (telle quelle dans @e0744362ca) :
+.mobbar{display:none}
+--- nouvelle :
+.mobbar{display:none}@media screen and (min-width:431px) and (max-width:620px){:root{--mobbar-h:calc(var(--tap) + var(--sp-2));--mobbar-raum:calc(var(--mobbar-h) + var(--sp-2))}.mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--flaeche);border-top:1px solid var(--linie);box-shadow:var(--sh-3);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts);padding-bottom:var(--sicher-unten)}}
+--- fin
+# (b) barre du bas, piece 1 sur 3 : la barre elle-meme et les deux variables. Decision M4 : seuil 620 pour les 3 pieces SEULES, pas pour tout le bloc telephone. Defaut mesure : ORDRES-LOT-17 l.12 (preuves-komm:PREUVE-komm-resp-T1.md:10) « la barre du bas du telephone est cachee a 568x320 et 600x960 », cause nommee « barre seulement sous 430 px ». 568 et 600 de large depassent 430 : la barre disparait. Les regles visibles sont celles de la l.9830, mot pour mot, et les variables celles de la l.11153 : rien de neuf, la meme barre a une largeur de plus. Le bloc s'ajoute sur la meme ligne (aucune insertion) et ne vaut QUE de 431 a 620 px, donc le bloc de 430 ne change pas.
+#
+src/styles.js | 12677
+--- ancienne (telle quelle dans @e0744362ca) :
+.mobbar-platz{display:none}
+--- nouvelle :
+.mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}
+--- fin
+# (b) barre du bas, piece 2 sur 3 : la place que la barre prend sous le contenu. C'est .mobbar-platz qui la reserve (l.12680, bloc de 430) : sans elle, montrer la barre ferait passer la fin du contenu DESSOUS. Regles recopiees mot pour mot de la l.12680, y compris l'exception html[data-komm-voll]. Meme fenetre 431-620 px.
+#
 # LES 9 AUTRES DEFAUTS DE P99 ne sont PAS ici :
 # · « Eine Antwort wahlen » a 3,12:1 : DOUBLON, deja corrige dans la base le 08.11
 #   (src/styles/baustellenChat.js l.222-227, B.ma2 MJ-S2, meme chiffre, meme classe).
