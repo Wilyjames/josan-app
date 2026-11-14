@@ -417,7 +417,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - E4-04 : un mois clos ne bouge pas ; sinon TROUS. M3 : A23 conforme, A24 bloqué (D16, à CTRL), plan-b archivée 21:10Z.
 - err24 0.
 
-## 21:15Z · M4 modérateur
+## 21:13Z · M4 modérateur
 - GEL 40 : E66 nommé (p002-zeiten-erfassen-ziel, p002-ist-formular-schliesst) ; kontrollen + nav37 sur 6534be05d0 lancés à 21:10Z → puis verrou staging.
 - DÉCIDÉ : lnp3 ratifié pour A23/A24 ; D16 = (a). E4-04 → TROUS. P50 relancé (0c57aeeb6b) : comptes inchangés.
 - err24 0.

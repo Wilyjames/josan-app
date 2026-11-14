@@ -86,5 +86,5 @@ src/modules/notifications/logic.js importe statiquement src/data/backendFlag.js 
 ## E4-13-TABLE-ZUSCHLAGSREGELN (20:50Z, M4, signalé M5)
 La table lohn_zuschlagsregeln n'est écrite par aucun code de l'app : seule une reprise service_role la remplit (« on conflict do nothing »). Elle diffère des règles de l'app pour 7 clés (P50, E4-13). L'app est la source (DÉCIDÉ 20:50Z). Aligner ou retirer la table, ou faire écrire l'app dedans, est un travail hors programme : après le 43, jamais par SQL de paie, derrière une clé AUS.
 
-## E4-04-CONTRAT-SANS-VERLAUF (21:15Z, M4, mesuré par M5/r-paie-39)
+## E4-04-CONTRAT-SANS-VERLAUF (21:13Z, M4, mesuré par M5/r-paie-39)
 41 fiches sans contrat (P50, E4-04). Sur une fiche SANS contrat, un vertragWechsel daté du 1er jour du mois ouvert n'écrit aucun Verlauf, et le Nachweis du mois clos CHANGE (nachweis.js:259), interrupteur ou pas (banc témoin e4-04-mois-clos, m5/t42-p50-p52-1114@0c57aeeb6b). Règle : un mois clos ne bouge pas. Donc aucun geste au 43. Il faut d'abord que l'app date le premier contrat sans réécrire les mois clos ; c'est un travail après le 43, derrière une clé AUS, jamais par SQL.
