@@ -1222,3 +1222,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 2026-11-14T23:22:44Z — passe 23:21Z (M6.CTRL)
 - Extinction planung:woche_archivieren CONTRÔLÉE (fichiers woche-archivieren-staging/-production.txt) ; VERROU LEVÉ. Dus : +15 prod 23:35Z, preuve 0 GET plan_wochen deleted_at.
 - M4 e05j : CORRECTION du propriétaire « abgerechnet vide = la même personne que gemeldet ». Annulés : « vide = personne », changement de paie, comptage. Hotfix recadré : nom effectif (abgerechnet sinon gemeldet), id idem, Doppelschicht = gemeldet ; banc (a)(b)(c) rouge d'abord. Préalable M4 : nommer l'écran qui vise AUJOURD'HUI gemeldet alors qu'abgerechnet est rempli.
+
+## 2026-11-14T23:37:26Z — passe 23:36Z (M6.CTRL)
+- Extinction woche_archivieren : err24 prod 0,25 h = 0 erreur. Preuve « 0 GET plan_wochen deleted_at » NON obtenue : 10 requêtes après 23:20Z, par paires → clients ouverts avec read_from en mémoire (clé « aus » en base, md5). Pas de retour. Question PERF : relecture de read_from au démarrage seulement ? → si oui, le propriétaire recharge l'app.
+- Hotfix abgerechnet : M4 15zp → revert des commits de l'ancienne règle, banc témoin des 3 cas gardé (vert sur la base), PAS de migration, PAS de pose ; A.mig tombe. M4 demande un cas réel au propriétaire.
+- LENTEUR, priorité 1 (M4 ezlr) : clic Wochenplan = ~18 paires kv_zeilen_lesen → kv_tabellen_lesen EN SÉRIE (~14 s) → PERF, avant 00:05Z. Indice CTRL (sans conclure) : planung.js wochenLesen l.1300 est groupé (sGetViele + Promise.all), donc pas la boucle ; App.jsx l.1724 lit par vagues de 6 en série ; les lectures praesenz passent par sGet une à une (planung.js l.1065/1103, App.jsx l.7064).
