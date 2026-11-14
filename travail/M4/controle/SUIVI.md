@@ -122,7 +122,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P28 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF) |
 | P3 P29 | 40 | M3 | M3.ma-a | PRÉVU | — | — | Anträge et Tausch : un refus motivé ne se rouvre pas sans motif ; un T |
 | P3 P30 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | Team au téléphone : le geste Retour ferme le fil et reste dans Team |
-| P3 P31 | 40 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | Sonde « 15 fils × 390/820/1440 sans débordement » |
+| P3 P31 | 40 | M3 | M3.ma-b (fiche css37b, option b) ; contrôle visuel A11Y-TUTO | PRÉVU | — | — | Sonde « 15 fils × 390/820/1440 sans débordement » |
 | P3 P32 | 40 | M3 | M3.app37 | PRÉVU | — | — | Nachweis-Paket : dit la période réellement couverte ; case « alle Woch |
 | P3 P33 | 40 | M3 | M3.ma-b | PRÉVU | — | — | u-app3-e : MA « Tankbelege konnten nicht gelesen werden » au lieu du s |
 | P3 P34 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | Push : le lien profond /?notif=<id> encode l'id (+ & #) |
@@ -497,7 +497,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | AJ R6 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b→e4e81dda84→e0744362ca | 2026-11-14T09:16Z | m4/r-paie-a7-39-1114 (A7 Entwurf) |
 | AJ F4 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b→e4e81dda84→e0744362ca | 2026-11-14T09:16Z | m2/rouges-p4-39-1114 @e0a792aa57 sammler.js |
 | AJ E1-fix | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b→e4e81dda84→e0744362ca | 2026-11-14T09:16Z | fix/d15-testkonten-bezug-null @07c3c9c2ff (avant C4) |
-| AJ R1 | 40 (ajout) | M4 | M4.A11Y-TUTO | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
+| AJ R1 | 40 (ajout) | M3 | M3.ma-b (fiche css37b, option b) ; contrôle visuel A11Y-TUTO | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
 | AJ R2 | 40 (ajout) | M5 | M5 C4 | PRÉVU | — | — | a/g13-demo-1112 |
 | AJ R7 | 40 (ajout) | M4 | M4 VERLAUF | PRÉVU | — | — | patch R24-01 |
 | AJ R8 | 40 (ajout) | M3 | M3 C-MA-b | PRÉVU | — | — | telHref (sim5/essai-cloud-sonnet5) |
