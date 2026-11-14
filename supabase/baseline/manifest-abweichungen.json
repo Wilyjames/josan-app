@@ -1512,6 +1512,16 @@
       "constraint:schicht_zeilen.arbzg_zeile_tor",
       "koerper:d8_arbzg_zeilen()",
       "trigger:schicht_zeilen.arbzg_zeile_tor"
+    ],
+    "20261113433130": [
+      "constraint:audit_kette.audit_kette_art_check",
+      "funktion:audit_kette_purge_kopf(p_grenze timestamp with time zone)",
+      "funktion:audit_kette_siegel_inhalt(p_kopf text, p_bis_id bigint, p_nach_seq bigint)",
+      "koerper:audit_kette_pruefen()",
+      "koerper:audit_kette_purge_kopf(p_grenze timestamp with time zone)",
+      "koerper:audit_kette_reprise_inhalt(p_sicherung_id uuid, p_bis_id bigint)",
+      "koerper:audit_kette_siegel_inhalt(p_kopf text, p_bis_id bigint, p_nach_seq bigint)",
+      "koerper:s2_aufbewahrung_purgen(p_anwenden boolean, p_stichtag timestamp with time zone)"
     ]
   },
   "jamais": {
