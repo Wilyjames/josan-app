@@ -499,12 +499,41 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | coord/audit-notifications:AUDIT-notifications.md:345 | m-S3a (mineur) : garde d'adresse de auftragLauf.js sans banc qui la tienne | PAS EN PROD : jamais écrit (verdict r97z : « à faire au prochain tour ») |
 | coord/audit-notifications:AUDIT-notifications.md:346 | m-S3b (mineur) : rappel envoyé au premier homonyme (empfaengerFuer = .find par nom) | PAS EN PROD : jamais écrit (verdict r97z) |
 | coord/audit-notifications:AUDIT-notifications.md:348 | S7, G4, S5 (mineurs) : non faits, décision écrite acceptée | PAS EN PROD : jamais écrit (décision : pas de correctif) |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:123 | PS-01 (majeur, droits+paie) : garde conf2 contournable | DÉJÀ : supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql:1 @86cba9abef (t24 7f36fbb0e ancêtre) |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:124 | PS-02 (majeur, notif) : un refus puis une modification ne redemande pas | DÉJÀ : 8b2c6c14d0 + m1 d563148fc3 dans la prod |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:125 | PS-03 (majeur, Wortlaut) : rappel automatique de confirmation | DÉJÀ : supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:1 @86cba9abef |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:126 | PS-05 (majeur, paie) : Abgleich d'absence touche une Schicht d'un mois clos | DÉJÀ : f16f8e25f0 dans la prod |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:127 | PS-06 (majeur, paie) : Zeile löschen, les Ist sont héritées par la ligne suivante | DÉJÀ : r1-reindex 0ad5b46ab ancêtre ; supabase/migrations/20261107137500_r1_ist_garde_reine_verschiebung.sql:1 @86cba9abef |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:130 | PS-04 (mineur) : gedeckt.schluessel non réindexé à l'effacement de rangée (affichage) | PAS EN PROD : jamais écrit (ouvert, sans fenêtre) |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:131 | mineur : planSendenLage « veraltet » au jour du Kasten (sur-envoi) | PAS EN PROD : jamais écrit |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:136 | Hotfix « Plan senden » + m1 lint | DÉJÀ : t24 8d8f37c29 et 0ecc9f0af ancêtres de la prod |
+| coord/audit-plan-schicht:AUDIT-plan-schicht.md:140 | PLAN-MINEURS (trous de banc M-c, M-e ; o1-o3) | DÉJÀ : 778378012 ancêtre (les survivants M-c / M-e restent sans banc : PAS EN PROD, jamais écrit) |
 | coord/audit-remontee:REMONTEE.md:40 | R1 (bloquant, paie) : « Zeile löschen » ne réindexe pas state:ist, le pointage glisse sur la ligne suivante | DÉJÀ : r1-reindex e81dbc5ba ancêtre ; supabase/migrations/20261107137500_r1_ist_garde_reine_verschiebung.sql:1 + supabase/migrations/20261107137600_r1_ist_garde_v3_gleiche_person.sql:1 @86cba9abef |
 | coord/audit-remontee:REMONTEE.md:41 | R5 (bloquant, paie) : « Kasten duplizieren » au milieu de la semaine fait glisser l'Ist | DÉJÀ : même correctif (r1-reindex e81dbc5ba ancêtre ; migrations 137500/137600 @86cba9abef) |
 | coord/audit-remontee:REMONTEE.md:42 | R6 (majeur, paie, latent) : le rejeu hors ligne fusionne deux corrections d'un même pointage champ par champ | DÉJÀ : 696830e24 (⊂ e81dbc5ba) ancêtre de la prod (ligne de storage.js à pointer : À VÉRIFIER) |
 | coord/audit-remontee:REMONTEE.md:43 | R2 (majeur, Statistik) : coût salarial par chantier recalculé sur l'Ist brut, sans le décompte du Lohn-Manager | DÉJÀ : stat-kosten 00dbfb4fe ancêtre de la prod (patch App.jsx compris ; ligne à pointer : À VÉRIFIER) |
 | coord/audit-remontee:REMONTEE.md:44 | R3 (majeur, carburant) : estimation retirée sur toute la période pour les chantiers à carburant réel | DÉJÀ : stat-kosten 35f448e78 ancêtre de la prod |
 | coord/audit-remontee:REMONTEE.md:45 | R4 (majeur latent, paie) : un tag de semaine en double dans plan:index charge la semaine deux fois | DÉJÀ : 52648de7f (⊂ e81dbc5ba) ancêtre de la prod |
+| coord/audit-statistik:AUDIT-statistik.md:11 | ST-01 (majeur) : Tankbeleg affecté à plusieurs chantiers compté en entier sur chacun | DÉJÀ : stat-kosten 40b00d81a ancêtre de la prod (bdddd65d4 / 35f448e78 ancêtres) |
+| coord/audit-statistik:AUDIT-statistik.md:12 | ST-02 (majeur) : pool « Pauschal nach Umsatz », chantier sans Erlös mal réparti | DÉJÀ : stat-kosten 40b00d81a ancêtre de la prod (bdddd65d4 / 35f448e78 ancêtres) |
+| coord/audit-statistik:AUDIT-statistik.md:13 | ST-03 (majeur) : Eigene Kosten « monatlich » avec période de prestation mal fenêtrées | DÉJÀ : stat-kosten 40b00d81a ancêtre de la prod (bdddd65d4 / 35f448e78 ancêtres) |
+| coord/audit-statistik:AUDIT-statistik.md:14 | ST-04 (majeur) : coût pauschal « nach Umsatz » avec période de prestation | DÉJÀ : stat-kosten 40b00d81a ancêtre de la prod (bdddd65d4 / 35f448e78 ancêtres) |
+| coord/audit-statistik:AUDIT-statistik.md:15 | ST-05 (majeur, paie→Kosten) : abMonat Büro réécrit à chaque modification | DÉJÀ : stat-kosten 40b00d81a ancêtre de la prod (bdddd65d4 / 35f448e78 ancêtres) |
+| coord/audit-statistik:AUDIT-statistik.md:16 | ST-06 (majeur) : Eigene Kosten, taux filtré par date mal appliqué | DÉJÀ : stat-kosten 35f448e78 ancêtre de la prod |
+| coord/audit-statistik:AUDIT-statistik.md:17 | ST-07 (majeur) : registre des créances/factures sans les avoirs | DÉJÀ : stat-kosten 35f448e78 ancêtre de la prod |
+| coord/audit-statistik:AUDIT-statistik.md:130 | mineur : ratio Kosten/Erlös par heure de MA (minutes du plan au lieu des minutes payées) | À VÉRIFIER : stat-mineurs fabec2574 PAS ancêtre ; la prod porte 496494568f « Kosten je Mitarbeiterstunde liest die Stunden der Periode », autre correctif dont l’équivalence n’est pas prouvée |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:259 | ZF-06 (+bis, -g) (bloquant/majeur, droits) : une Prüfung glisse sur la case d'un autre au déplacement de ligne | DÉJÀ : r1-reindex 3db0f0162 ancêtre ; supabase/migrations/20261107137500_r1_ist_garde_reine_verschiebung.sql:1 + supabase/migrations/20261107137600_r1_ist_garde_v3_gleiche_person.sql:1 @86cba9abef |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:260 | ZF-01 (majeur, paie) | DÉJÀ : src/lib/lohn.js:696 (istTagVersatz) @86cba9abef (zf01 a53fed10e non ancêtre, contenu présent) |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:261 | ZF-02 (majeur) : rejeu d'une case garée | DÉJÀ : doctrine H2 (train 23) + 3db0f0162 ancêtre |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:262 | ZF-03 (majeur, paie) | DÉJÀ : src/modules/zeitbefund/abrechnung.js:569 (vorschlagGeaendert) @86cba9abef |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:263 | ZF-04 (majeur, paie) | DÉJÀ : src/modules/lohn/components/LohnBereich.jsx:134 (istUnentschieden) @86cba9abef ; zf01-t24r 9e668f057 ancêtre |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:264 | ZF-05 (majeur) : Krank téléphoné au bureau n'alerte pas l'Einsatzleitung | DÉJÀ : src/modules/abwesenheit/wirkung.js:133 (krankGeplantWirkung) @86cba9abef |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:265 | ZF-01-r (mineur) : réserve acceptée en l'état | PAS EN PROD : jamais écrit (accepté en l'état) |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:273 | ZF-m1 : personne reconnue par maId des deux côtés, sinon par nom | À VÉRIFIER : zf-mineurs ed58004a4 PAS ancêtre ; présence du contenu non prouvée |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:274 | ZF-m2 : Krank un samedi/dimanche planifié payé, jamais sans Schicht | À VÉRIFIER : zf-mineurs ed58004a4 PAS ancêtre |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:275 | ZF-m3 : champ Pause dans la Zeiterfassung, impression au LNW | À VÉRIFIER : zf-mineurs ed58004a4 PAS ancêtre |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:277 | ZF-m4 : retirer les politiques MA d'écriture directe de ist_zeiten | PAS EN PROD : coord/zf-mineurs@ed58004a4 (migration 20261107157500 absente de la prod) |
+| coord/audit-zeiterfassung:AUDIT-zeiterfassung.md:279 | ZF-m5 : reprise d'un Krank sur Schichten planifiées → cloche « wichtig » à l'Einsatzleiter | À VÉRIFIER : zf-mineurs ed58004a4 PAS ancêtre |
 <!-- RAPPORTS --> FIN
 
 ## Bilans
@@ -578,6 +607,9 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- coord/audit-notifications (rapport, audits 1 et 2) : 16 lignes, 12 en prod (dont 8 sans ligne pointée), 3 pas en prod (mineurs), 1 à vérifier (A8) -->
 <!-- coord/audit-remontee (rapport) : 6 défauts, 6 en prod (2 sans ligne pointée), 0 pas en prod -->
 <!-- coord/audit-lohn (rapport) : 36 lignes, 28 en prod, 8 pas en prod (coord/lohn-ouverts@cfc21c8bb1 non posée : 7 lignes ; 6 mineurs jamais écrits : 1 ligne) -->
+<!-- coord/audit-plan-schicht (rapport) : 9 lignes, 7 en prod, 2 pas en prod (mineurs jamais écrits) -->
+<!-- coord/audit-statistik (rapport) : 8 défauts, 7 en prod (ancêtres ; lignes à pointer), 0 pas en prod, 1 à vérifier -->
+<!-- coord/audit-zeiterfassung (rapport) : 12 lignes, 6 en prod, 2 pas en prod, 4 à vérifier (zf-mineurs non posée) -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
