@@ -1,0 +1,379 @@
+diff --git a/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js b/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
+index a6f31f1c27..939e03a5cb 100644
+--- a/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
++++ b/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
+@@ -13,7 +13,7 @@
+ // ============================================================
+ import { describe, it, expect, afterEach, vi } from "vitest";
+ const KARTE = vi.hoisted(() => ({ werte: {}, kaputt: false }));
+-vi.mock("../../data/backendFlag.js", () => ({ schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));
++vi.mock("../../lib/schalterKarte.js", () => ({ schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));
+ import { absenzBezahlt, urlaubOhneVertragUnbezahlt, urlaubOhneVertragUnbezahltSetzen, URLAUB_OHNE_VERTRAG_SCHALTER } from "../../lib/vertrag.js";
+ 
+ const OHNE = { id: "m1", name: "Bank Ohne", vertrag: "" };
+diff --git a/src/__tests__/t40/t40-regel-graph-rein.test.js b/src/__tests__/t40/t40-regel-graph-rein.test.js
+new file mode 100644
+index 0000000000..f4fe1460e0
+--- /dev/null
++++ b/src/__tests__/t40/t40-regel-graph-rein.test.js
+@@ -0,0 +1,66 @@
++// ============================================================
++//  T40 voie (B) · étape 3 (M2 GO 16:20Z) — LE GRAPHE DE LA RÈGLE EST PUR.
++//  L'edge ks-schaetz-waechter (Deno) n'importera QUE la règle et les normaliseurs purs. Il faut donc que
++//  leur graphe d'imports STATIQUE (import … from / export … from) n'atteigne AUCUN module du navigateur :
++//  le magasin (storage.js), la carte des interrupteurs et son client (backendFlag.js), le cache react-query
++//  (queryClient.js), le client Supabase (supabase.js), ni les écrivains de journal (sentinelle.js, verlauf.js,
++//  verlaufTabelle.js, schreibZeile.js), ni geo.js (géocodage réseau) — et aucune dépendance npm.
++//  Racines : la règle (verbrauchSchaetzung.js), sa colle (schaetzLauf.js), wegToleranz.js, et les normaliseurs
++//  que l'edge appliquera (normSd : lib/lohn.js ; unpackWeek : lib/woche.js).
++//  Banc STATIQUE : aucun module n'est chargé (lecture des fichiers seulement).
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++
++const WURZELN = [
++  "src/modules/kraftstoff/verbrauchSchaetzung.js",
++  "src/modules/kraftstoff/schaetzLauf.js",
++  "src/modules/kraftstoff/wegToleranz.js",
++  "src/lib/lohn.js",
++  "src/lib/woche.js",
++];
++const VERBOTEN = [
++  "src/lib/storage.js", "src/data/backendFlag.js", "src/data/queryClient.js", "src/supabase.js",
++  "src/lib/sentinelle.js", "src/lib/verlauf.js", "src/lib/verlaufTabelle.js", "src/lib/schreibZeile.js", "src/lib/geo.js",
++];
++const RE = /^\s*(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']/gm;
++
++/** Le graphe statique : { module → [modules importés] } et les imports non relatifs (npm). */
++function graph(wurzeln) {
++  const kanten = new Map(), npm = [];
++  const geh = (f) => {
++    if (kanten.has(f)) return;
++    kanten.set(f, []);
++    const text = fs.readFileSync(f, "utf8");
++    for (const m of text.matchAll(RE)) {
++      const sp = m[1] || m[2];
++      if (!sp.startsWith(".")) { npm.push(`${f} → ${sp}`); continue; }
++      let ziel = path.relative(".", path.resolve(path.dirname(f), sp));
++      if (!/\.(m?js|jsx|json)$/.test(ziel)) ziel += ".js";
++      kanten.get(f).push(ziel);
++      if (fs.existsSync(ziel)) geh(ziel);
++    }
++  };
++  for (const w of wurzeln) geh(w);
++  return { kanten, npm };
++}
++
++describe("T40 voie (B) · le graphe de la règle est pur", () => {
++  it("aucun chemin statique vers un module du navigateur, aucune dépendance npm", () => {
++    const { kanten, npm } = graph(WURZELN);
++    expect(kanten.size).toBeGreaterThan(20);                                    // la règle est bien lue
++    for (const w of WURZELN) expect(kanten.has(w), w).toBe(true);
++    const verboten = new Set(VERBOTEN);
++    const eintritte = [];
++    for (const [von, nach] of kanten) for (const z of nach) if (verboten.has(z) && !verboten.has(von)) eintritte.push(`${von} → ${z}`);
++    expect(eintritte.sort()).toEqual([]);
++    expect(npm.sort()).toEqual([]);
++  });
++
++  it("le lecteur des interrupteurs de la règle est PUR (schalterKarte.js) : il n'importe rien", () => {
++    const text = fs.readFileSync("src/lib/schalterKarte.js", "utf8");
++    expect(text.match(RE)).toBeNull();
++    expect(text).not.toMatch(/\bwindow\b|localStorage|import\.meta/);
++  });
++});
+diff --git a/src/__tests__/t40/t40-schalter-karte-gleich.test.js b/src/__tests__/t40/t40-schalter-karte-gleich.test.js
+new file mode 100644
+index 0000000000..a48e6d5367
+--- /dev/null
++++ b/src/__tests__/t40/t40-schalter-karte-gleich.test.js
+@@ -0,0 +1,42 @@
++// ============================================================
++//  T40 voie (B) · étape 4 — LE LECTEUR PUR DIT CE QUE DIT backendFlag.
++//  La règle lit ses interrupteurs (lohn:urlaub_ohne_vertrag_unbezahlt dans vertrag.js,
++//  tuer_nachtschicht_ende dans einsatzsteuerung/logic.js) par schalterKarte.js. Dans l'app, backendFlag.js y pose
++//  son lecteur : pour CHAQUE carte, schalterKarte.schalterAn === backendFlag.schalterAn, et la règle elle-même
++//  (urlaubOhneVertragUnbezahlt, nachtschichtEndeAn…) suit la carte posée par la porte de banc de backendFlag.
++//  Sans lecteur : AUS. Un lecteur qui lève : AUS.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterAn as flagAn, _readFromFuerBank } from "../../data/backendFlag.js";
++import { schalterAn as karteAn, schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { urlaubOhneVertragUnbezahlt, URLAUB_OHNE_VERTRAG_SCHALTER } from "../../lib/vertrag.js";
++
++const KARTEN = [
++  {},
++  { [URLAUB_OHNE_VERTRAG_SCHALTER]: "an" },
++  { [URLAUB_OHNE_VERTRAG_SCHALTER]: "aus", tuer_nachtschicht_ende: "an" },
++  { tuer_nachtschicht_ende: "ein", "kraftstoff:alarm_server": "an" },
++];
++
++afterEach(() => { _readFromFuerBank(null); });
++
++describe("T40 B · schalterKarte = backendFlag", () => {
++  it("pour chaque carte, même réponse que backendFlag.schalterAn, et la règle suit", () => {
++    for (const k of KARTEN) {
++      _readFromFuerBank(k);
++      for (const d of [URLAUB_OHNE_VERTRAG_SCHALTER, "tuer_nachtschicht_ende", "kraftstoff:alarm_server", "gibt_es_nicht"]) {
++        expect(karteAn(d), `${JSON.stringify(k)} ${d}`).toBe(flagAn(d));
++      }
++      expect(urlaubOhneVertragUnbezahlt(), JSON.stringify(k)).toBe(k[URLAUB_OHNE_VERTRAG_SCHALTER] === "an");
++    }
++  });
++
++  it("sans lecteur ou lecteur en panne : AUS ; un lecteur posé hors app (edge) est suivi", () => {
++    schalterLeserSetzen(null);
++    expect(karteAn("tuer_nachtschicht_ende")).toBe(false);
++    schalterLeserSetzen(() => { throw new Error("carte illisible"); });
++    expect(karteAn("tuer_nachtschicht_ende")).toBe(false);
++    schalterLeserSetzen((d) => ({ tuer_nachtschicht_ende: "an" })[d]);
++    expect([karteAn("tuer_nachtschicht_ende"), karteAn("x")]).toEqual([true, false]);
++  });
++});
+diff --git a/src/data/backendFlag.js b/src/data/backendFlag.js
+index a17b3dbc8a..921d1f31f5 100644
+--- a/src/data/backendFlag.js
++++ b/src/data/backendFlag.js
+@@ -17,7 +17,7 @@
+ // ============================================================
+ import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+ import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
+-import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte);   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
++import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen((d) => { ladeKonfig(); return konfig ? konfig[d] : undefined; });   // T40 B : la règle lit la MÊME carte par le lecteur pur ;   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
+ 
+ let konfig = null;
+ let geladen = false; let konfigLesung = null; let ersteLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
+diff --git a/src/lib/geo.js b/src/lib/geo.js
+index 3d6cd7435c..b7f4c3d9c4 100644
+--- a/src/lib/geo.js
++++ b/src/lib/geo.js
+@@ -408,29 +408,29 @@ export async function distanceKm(start,ziel){
+   const B=await geocode(ziel);if(!B)return null;
+   return routeKm(A,B);}
+ 
+-// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
+-// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
+-// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
+-// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
+-export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
+-export function ortVon(s){
+-  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
+-  let c=parts.length?parts[parts.length-1]:clean(s);
+-  c=c.replace(/\b\d{5}\b/g,"").trim();
+-  return c.toLowerCase();
+-}
+-export function naehe(maAddr,bAddr){
+-  const p1=plzVon(maAddr),p2=plzVon(bAddr);
+-  if(p1&&p2){
+-    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
+-    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
+-    return{stufe:"fern",grund:""};
+-  }
+-  const o1=ortVon(maAddr),o2=ortVon(bAddr);
+-  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
+-  return{stufe:null,grund:""};
+-}
+-export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
++// ---- Proximité SYNCHRONE (sans réseau) : DÉPLACÉE mot pour mot dans geoNaehe.js (T40 voie B :
++// la règle l'importe sans tirer le magasin ni le réseau). Réexportée ici : les importeurs de geo.js
++// ne changent pas. ----
++export { plzVon, ortVon, naehe, NAEHE_BONUS } from "./geoNaehe.js";
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
+ 
+ // ---- Vérification d'adresse RÉELLE (Wortlaut 47.3, cahier §7) ----
+ // « adresses allemandes réelles vérifiées » : l'adresse se contrôle contre
+diff --git a/src/lib/geoNaehe.js b/src/lib/geoNaehe.js
+new file mode 100644
+index 0000000000..e45c623380
+--- /dev/null
++++ b/src/lib/geoNaehe.js
+@@ -0,0 +1,31 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026) — LA PROXIMITÉ SYNCHRONE, SEULE.
++//  Déplacée MOT POUR MOT de geo.js (qui la réexporte : ses importeurs ne changent pas). geo.js tire le
++//  magasin, le journal et le géocodage réseau ; la règle (via unterkunft/logic.js, planungsAssistent.js,
++//  einsatzsteuerung/logic.js) n'a besoin que de ceci. Seul import : format.js (pur).
++// ============================================================
++import { clean } from "./format.js";
++
++// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
++// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
++// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
++// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
++export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
++export function ortVon(s){
++  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
++  let c=parts.length?parts[parts.length-1]:clean(s);
++  c=c.replace(/\b\d{5}\b/g,"").trim();
++  return c.toLowerCase();
++}
++export function naehe(maAddr,bAddr){
++  const p1=plzVon(maAddr),p2=plzVon(bAddr);
++  if(p1&&p2){
++    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
++    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
++    return{stufe:"fern",grund:""};
++  }
++  const o1=ortVon(maAddr),o2=ortVon(bAddr);
++  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
++  return{stufe:null,grund:""};
++}
++export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
+diff --git a/src/lib/planbarkeitMelder.js b/src/lib/planbarkeitMelder.js
+new file mode 100644
+index 0000000000..1576b58836
+--- /dev/null
++++ b/src/lib/planbarkeitMelder.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026) — LE TÉMOIN DE PLANIFIABILITÉ, INJECTÉ.
++//  planungsAssistent.js signalait « tous bloqués » par sentinelle.meldePlanbarkeit, qui écrit au magasin :
++//  la règle (qui importe planungsAssistent) tirait donc storage.js. sentinelle.js pose ici son témoin à son
++//  chargement (main.jsx l'importe au démarrage) ; hors de l'app (edge, banc) personne ne le pose et le
++//  signalement est muet. AUCUN import.
++// ============================================================
++let melder = null;
++
++/** Pose le témoin : `({ gesperrt, gesamt, quelle }) => void`. `null` le retire. */
++export function planbarkeitMelderSetzen(fn) { melder = typeof fn === "function" ? fn : null; }
++
++/** Même signature que sentinelle.meldePlanbarkeit ; ne lève jamais. */
++export function meldePlanbarkeit(lage) {
++  if (!melder) return;
++  try { melder(lage); } catch { /* un témoin ne casse jamais la planification */ }
++}
+diff --git a/src/lib/planungsAssistent.js b/src/lib/planungsAssistent.js
+index 41d887fbd9..123be931a0 100644
+--- a/src/lib/planungsAssistent.js
++++ b/src/lib/planungsAssistent.js
+@@ -13,13 +13,13 @@
+ //  notes, charge, disponibilités) sont passées en argument au lieu d'être
+ //  capturées par la fermeture du composant.
+ // ============================================================
+-import { meldePlanbarkeit } from "./sentinelle.js";
++import { meldePlanbarkeit } from "./planbarkeitMelder.js";   // T40 B : témoin injecté (sentinelle.js le pose)
+ import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
+ import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
+ import { maByName, rateFor } from "./lohn.js";
+ import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+ import { istAbgeleiteteSid } from "./schichtId.js";
+-import { naehe, NAEHE_BONUS } from "./geo.js";
++import { naehe, NAEHE_BONUS } from "./geoNaehe.js";
+ import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+ // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
+ import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
+diff --git a/src/lib/schalterKarte.js b/src/lib/schalterKarte.js
+new file mode 100644
+index 0000000000..32dfcf6da1
+--- /dev/null
++++ b/src/lib/schalterKarte.js
+@@ -0,0 +1,21 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026) — LE LECTEUR PUR DES INTERRUPTEURS.
++//  La règle (verbrauchSchaetzung.js et son graphe : vertrag.js, einsatzsteuerung/logic.js) lit des
++//  interrupteurs de la carte app_config.read_from PENDANT le calcul (`schalterAn`). Elle les lisait dans
++//  backendFlag.js, qui tire le magasin, le client Supabase et react-query : la règle n'était pas importable
++//  hors du navigateur. Ici, AUCUN import : celui qui détient la carte pose son lecteur.
++//   · dans l'app : backendFlag.js pose `(d) => carte[d]` (sa carte, chargée et rafraîchie comme avant) —
++//     même valeur que backendFlag.schalterAn, qui reste exporté pour ses autres appelants ;
++//   · dans l'edge ks-schaetz-waechter : la carte lue en base AU MOMENT de l'exécution.
++//  Sans lecteur posé, ou si le lecteur échoue : AUS (le défaut de toute la carte).
++// ============================================================
++let leser = null;
++
++/** Pose le lecteur de la carte : `(domaine) => valeur` (« an » = allumé). `null` le retire. */
++export function schalterLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
++
++/** Même contrat que backendFlag.schalterAn : vrai seulement si la carte dit « an ». */
++export function schalterAn(domain) {
++  if (!leser) return false;
++  try { return leser(domain) === "an"; } catch { return false; }
++}
+diff --git a/src/lib/sentinelle.js b/src/lib/sentinelle.js
+index e979af91d2..8f939480c9 100644
+--- a/src/lib/sentinelle.js
++++ b/src/lib/sentinelle.js
+@@ -26,7 +26,7 @@
+ //  dans la même session (§39, pas de bruit) ; le journal est borné
+ //  (les 200 derniers constats) ; la Sentinelle n'écrit QUE son journal.
+ // ============================================================
+-import { sGet, sSet } from "./storage.js";
++import { sGet, sSet } from "./storage.js"; import { planbarkeitMelderSetzen } from "./planbarkeitMelder.js"; planbarkeitMelderSetzen((lage) => meldePlanbarkeit(lage));   // T40 B : planungsAssistent signale par le témoin injecté
+ // 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
+ // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
+ // 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.
+diff --git a/src/lib/vertrag.js b/src/lib/vertrag.js
+index 0da7647693..4514da1c26 100644
+--- a/src/lib/vertrag.js
++++ b/src/lib/vertrag.js
+@@ -1,4 +1,4 @@
+-import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
++import { schalterAn as uovSchalterAn } from "./schalterKarte.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
+ // ============================================================
+ //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
+ //
+diff --git a/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js b/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
+index b934d46568..8b9667c4c5 100644
+--- a/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
++++ b/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
+@@ -223,7 +223,7 @@ describe("U4.3 — la garde structurelle : zéro réseau dans le module", () =>
+   const OHNE_NETZ = ["naehe", "NAEHE_BONUS", "plzVon", "ortVon"];
+ 
+   it("F14 · de lib/geo.js, le module n'importe que ce qui ne touche pas le réseau", () => {
+-    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo\.js["']/g)];
++    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo(?:Naehe)?\.js["']/g)];   // T40 B : geoNaehe.js = la proximité seule
+     const namen = zeilen.flatMap((m) => m[1].split(",").map((s) => s.trim()).filter(Boolean));
+     expect(namen.length).toBeGreaterThan(0);      // sinon l'assertion ne garde rien
+     for (const n of namen) expect(OHNE_NETZ).toContain(n);
+diff --git a/src/modules/einsatzsteuerung/logic.js b/src/modules/einsatzsteuerung/logic.js
+index 43d8c12db2..550c1e5f26 100644
+--- a/src/modules/einsatzsteuerung/logic.js
++++ b/src/modules/einsatzsteuerung/logic.js
+@@ -43,13 +43,13 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
+ // elle ne deplace pas un seul chiffre.
+ import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
+ import { maByName, rateFor } from "../../lib/lohn.js";
+-import { NAEHE_BONUS } from "../../lib/geo.js";
++import { NAEHE_BONUS } from "../../lib/geoNaehe.js";
+ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
+ // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
+ // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
+ // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
+ import { weekEinsaetze } from "../../lib/woche.js";
+-import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
++import { schalterAn } from "../../lib/schalterKarte.js";   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
+ 
+ // Deux champs portent un nom, donc deux portent un identifiant. La
+ // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
+diff --git a/src/modules/unterkunft/logic.js b/src/modules/unterkunft/logic.js
+index 5c320ac287..1f9f89404d 100644
+--- a/src/modules/unterkunft/logic.js
++++ b/src/modules/unterkunft/logic.js
+@@ -20,7 +20,7 @@ import { tt } from "../../i18n.js";
+ // 24.09.2026 · n°453 — `berlinDatum` : le titre d'une cloche dit la DATE,
+ // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
+ import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
+-import { naehe } from "../../lib/geo.js";
++import { naehe } from "../../lib/geoNaehe.js";
+ 
+ /* ------------------------------------------------------------
+  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,

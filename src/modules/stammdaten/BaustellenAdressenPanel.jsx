@@ -99,7 +99,7 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
         {" — "}{tt("Eine Adresse je Baustelle, für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff, Leistungsnachweis, Material und Karte lesen sie hier.")}
       </div>
       <RueckgaengigLeiste angebot={angebot} onZurueck={() => annehmen({ sagen: toast })} anker="baustellen-adressen.rueckgaengig" />
-      {!darf && <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>}{archiviert.length > 0 && <div><button type="button" className="btn-ghost sm" data-testid="baustellen-archiv-zeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((v) => !v)}>🗄 {zeigeArchiv ? tt("Archivierte ausblenden") : tt("Archivierte zeigen")} ({archiviert.length})</button></div>}
+      {!darf ? <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div> : jeKontoFreigabe("baustellen.adresse_bearbeiten", drole) && <div className="hint" role="note" data-anker="baustellen-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}{archiviert.length > 0 && <div><button type="button" className="btn-ghost sm" data-testid="baustellen-archiv-zeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((v) => !v)}>🗄 {zeigeArchiv ? tt("Archivierte ausblenden") : tt("Archivierte zeigen")} ({archiviert.length})</button></div>}
       {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
       {zeilen.length ? <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th><th>{tt("Archiv")}</th></tr></thead>
@@ -117,3 +117,4 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
     </div>
   );
 }
+import { jeKontoFreigabe } from "../../lib/rechte.js";   // Q6 (20261113432720) : « Freigegeben für dich » — import en bas, les lignes du haut sont citées par numéro

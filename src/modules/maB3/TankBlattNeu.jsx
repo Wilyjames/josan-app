@@ -13,7 +13,8 @@ import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
 
 const TANK = "M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5";
 
-export default function TankBlattNeu({ me, name, sd, toast, onClose, onZurBestaetigung }) {
+export default function TankBlattNeu({ me, name, sd, toast, onClose, onZurBestaetigung, korrektur = null }) {   // HOTFIX TANK (C) 13.11 : `korrektur` = sa demande offen, l'assistant la corrige
+
   return (
     <>
       <div className="mx-sh-h">
@@ -21,15 +22,15 @@ export default function TankBlattNeu({ me, name, sd, toast, onClose, onZurBestae
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={TANK} /></svg>
         </span>
         <span>
-          <b>{tt("Neue Kraftstoff-Anfrage")}</b>
-          <small>{tt("Erst anfragen, dann tanken.")}</small>
+          <b>{tt(korrektur ? "Anfrage korrigieren" : "Neue Kraftstoff-Anfrage")}</b>
+          <small>{tt(korrektur ? "Solange sie offen ist — die Schicht bleibt." : "Erst anfragen, dann tanken.")}</small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
       <div className="mx-sh-b mxb3-nk">
-        <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={onClose} onZurBestaetigung={onZurBestaetigung} />
+        <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={onClose} onZurBestaetigung={onZurBestaetigung} korrektur={korrektur} />
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" data-a="nkAbbrechen" onClick={onClose}>{tt("Abbrechen")}</button>

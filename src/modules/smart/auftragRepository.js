@@ -20,7 +20,7 @@
 //  RIEN NE SE PERD, RIEN NE PASSE D'UN COMPTE À L'AUTRE :
 //   · la copie de l'appareil est rangée PAR COMPTE (`<clef>@konto:<id>`) ;
 //   · deux appareils qui écrivent en même temps : le serveur refuse le
-//     second (40001, `stand` périmé), on relit, on FUSIONNE, on réécrit ;
+//     second (PT409 depuis 432560, train 37 ; 40001 avant — `stand` périmé), on relit, on FUSIONNE, on réécrit ;
 //   · la fusion est une union (un ordre soldé ne redevient jamais ouvert) ;
 //   · la vieille liste de l'appareil (clef sans compte) n'est reprise
 //     qu'UNE fois, par le premier compte qui l'ouvre avec EIN (marque

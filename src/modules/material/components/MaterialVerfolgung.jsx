@@ -10,7 +10,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { uebergabeWort } from "../ausgabeArtWort.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
@@ -1346,7 +1346,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {b.stornoAufgehobenTs && <span className="wchip blue" style={{marginLeft:4}}
                           title={(b.stornoAufgehobenGrund||"")+(b.stornoAufgehobenVon?` · ${b.stornoAufgehobenVon}`:"")}>
                           ↺ {tt("Storno aufgehoben")}</span>}
-                        {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>📅 {tt("geplant für")} {b.geplantFuer}</span>}
+                        {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>📅 {tt("geplant für")} {b.geplantFuer}</span>}{uebergabeWort(b) && <span className="wchip blue" style={{marginLeft:4}} data-anker="material-verlauf-uebergabe">{tt(uebergabeWort(b))}</span>}
                         {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
                       </div></td>
                       {/* n°148 : cette colonne n'est plus réservée aux outils

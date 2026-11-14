@@ -680,7 +680,7 @@ const LESER = {
       tausch: leer(sonstige && (Array.isArray(sonstige) ? sonstige : sonstige.antraege)),
       materialStore: { ...(materialStore || {}), bewegungen: bew },
       fuelreq: fuelreq || {}, tbZuordnung: tbZuordnung || {},
-      fahrten: leer(fahrg && fahrg.fahrten), chats,
+      fahrten: leer(fahrg && fahrg.fahrten), chats, bautagebuchEintraege: await (await import("../bautagebuch/repository.js")).eintraegeFuerDoku(spanne),   // T48 : AUS → [] sans requête
     };
   },
   async kraftstoff(spanne) {
@@ -1017,7 +1017,7 @@ const _dokumentationRepositoryRoh = {
     const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
     const gemeinsam = { abteilung, spanne, erstelltVon, stand, datenstand, aktionName, dateiNamen };
 
-    let buch, maskieren = [], abschnitte, buchOhneBetraege = null;
+    let buch, maskieren = [], abschnitte, buchOhneBetraege = null; let kundenBautagebuchFotos = [];   // T48
     const varianten = {};
     if (buchDef && buchDef.zusammengesetzt) {
       // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
@@ -1092,7 +1092,7 @@ const _dokumentationRepositoryRoh = {
       if (variante === "kunde" && buchDef.varianten.includes("kunde")) {
         const k = bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, sicht: "kunde" });
         k.buch.verlauf = { eintraege: [], ausArchiv: 0 };
-        varianten.kunde = buchZuDokument(k.buch, { ...gemeinsam, optionen: { mitVerlauf: false, variante: "kunde", fokus: fokus ? { label: fokus } : null } });
+        varianten.kunde = buchZuDokument(k.buch, { ...gemeinsam, optionen: { mitVerlauf: false, variante: "kunde", fokus: fokus ? { label: fokus } : null } }); kundenBautagebuchFotos = k.buch.bautagebuchFotos || [];   // T48
       }
     } else {
       const roh = await faktenFuer(abteilungId, spanne);
@@ -1109,7 +1109,7 @@ const _dokumentationRepositoryRoh = {
     if (bilder) {
       dok.bloecke.push(bilder);
       for (const v of Object.values(varianten)) if (v && Array.isArray(v.bloecke)) v.bloecke.push(bilder);
-    }
+    } if (mitBildern && varianten.kunde && kundenBautagebuchFotos.length) { const kb = await bilderBlockFuer(kundenBautagebuchFotos); if (kb && Array.isArray(varianten.kunde.bloecke)) varianten.kunde.bloecke.push({ ...kb, titel: "Fotos aus dem Bautagebuch" }); }   // T48 : les photos du Bautagebuch LIBÉRÉES par le bureau, dans les images du client seulement
     const gefallen = leseFehlerListe().filter((f) => f.am >= losAm); if (gefallen.length) throw new Error(`Nicht gelesen: ${gefallen.map((f) => f.key).join(", ")} — ohne diese Daten wird keine Dokumentation erstellt.`);   /* parcours 088-1 (11.11.2026) : une lecture tombée pendant la fabrication (réseau qui répond mal, navigateur « en ligne ») ne devient plus une pièce vide « keine Vorgänge » — refus nommé */ return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
       bilder: bilder ? bilder.bilder.length : 0, bildQuellen: bildbareAnlagen(buch.anlagen).length,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };

@@ -22,7 +22,7 @@ import TankBlattNeu from "./TankBlattNeu.jsx";
 import TankBlattFil from "./TankBlattFil.jsx";
 import TankBelegAkte from "./TankBelegAkte.jsx";
 import { TankBlattNotfall, TankMaAktionen } from "./TankNachtraeglich.jsx"; import { nachtraeglichAn } from "../kraftstoff/maNachtraeglich.js";   // T04 (12.11) : derrière read_from["kraftstoff:ma_nachtraeglich"] = "ein", AUS = rien de monté
-import "./ma-b3.css";
+import { korrekturAn, korrigierbar } from "../kraftstoff/anfrageKorrektur.js"; import "./ma-b3.css";   // HOTFIX TANK (C) 13.11 : derrière read_from["kraftstoff:anfrage_korrektur"] = "ein", AUS = rien de neuf
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
 const tagKurz = (a) => {
@@ -37,7 +37,7 @@ const minus = (t) => String(t).replace(/^-/, "\u2212");
 
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null, glockeZahl = 0 }) {
   const buero = useBuero();
-  const t04 = !nurLesen && nachtraeglichAn();
+  const t04 = !nurLesen && nachtraeglichAn(); const korr = !nurLesen && korrekturAn();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
   const kf = useKraftstoff(me);
@@ -360,7 +360,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
           {blatt.art === "det" && t04 && anfragen.find((x) => x.id === blatt.id) && <TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast}
-            onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />}
+            onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />} {blatt.art === "det" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && ( <div className="mx-sh-f" data-hotfix-tank="korrektur"> <button type="button" className="mx-btn gold" data-a="tkAnfrageKorrigieren" onClick={() => setBlatt({ art: "korr", id: blatt.id })}>{"Anfrage korrigieren"}</button> </div>)} {blatt.art === "korr" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && <TankBlattNeu me={me} name={name} sd={sd} toast={toast} korrektur={anfragen.find((x) => x.id === blatt.id)} onClose={() => setBlatt({ art: "det", id: blatt.id })} />}
           {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
             chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
             onClose={() => setBlatt(null)} onZurueck={() => setBlatt({ art: "det", id: blatt.id })} />}

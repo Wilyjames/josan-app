@@ -15,7 +15,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
@@ -53,8 +53,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnZieleTeilen, lnZielKey,   // EXT-26 · Inhaber-Entscheid (a)
-  lnPlanMarkeSetzen,
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen, planSchreiben, lnZieleTeilen, lnZielKey, hinzufuegenSatz, fotoBeiSichtLaden, fotoOeffnen,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -223,17 +222,25 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
 }
 
 // Vignette d'une photo — charge le binaire à la demande (data-URL).
-function FotoThumb({ fileId, name, note, onOpen }) {
+function FotoThumb({ fileId, name, note, onOpen, onFehler }) {
   const [datei, setDatei] = useState(null);
   const [mini, setMini] = useState(false);
-  useEffect(() => { let a = true; dateiLaden(getFile, fileId).then((r) => { if (a) setDatei(r.datei); }); return () => { a = false; }; }, [fileId]);   // REV-DATEIEN 3 : la lecture qui rejette ne lâche plus une promesse sans `catch`
+  const knopf = useRef(null);
+  // REV 14 : la lecture part à l'entrée en vue (corbeille repliée, bas du dossier : rien n'est lu) ; REV 3 gardé (jamais de promesse sans `catch`)
+  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, getFile, setDatei), [fileId]);
+  const oeffnen = async () => {
+    const r = await fotoOeffnen(datei, fileId, getFile, typeof navigator === "undefined" ? true : navigator.onLine);
+    if (!r.datei) return onFehler && onFehler(r.fehler);
+    if (!datei) setDatei(r.datei);
+    onOpen && onOpen(r.datei);
+  };
   return (
     // 04.09 (ronde responsive) — la vignette avait sa taille écrite en px DANS
     // le JSX (120×84, trois `maxWidth:120`). Sur un téléphone de 390 px, deux
     // vignettes + les gouttières dépassaient la carte. La taille vit désormais
     // dans `.pf-foto` (classe de la maison, deux vignettes par ligne sous
     // 390 px) et le JSX ne compte plus de pixels.
-    <button className="pf-foto klickbar" title={name} onClick={() => datei && onOpen && onOpen(datei)}>
+    <button ref={knopf} className="pf-foto klickbar" title={name} onClick={oeffnen}>
       <span>
         {datei && datei.data && !mini
           ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} />
@@ -291,8 +298,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   // courante. « — alle — » = ne pas filtrer sur ce critère.
   const [zielName, setZielName] = useState((kasten && kasten.title) || "");
   const [zielAnr, setZielAnr] = useState((kasten && kasten.anrs && kasten.anrs.length === 1) ? kasten.anrs[0] : "");
-  const [von, setVon] = useState(isoOf(ersterTag));
-  const [bis, setBis] = useState(isoOf(letzterTag));
+  const p3Std = useMemo(() => (canLn && lnPapierMehrfachGilt(drole) && kasten && kasten.title) ? lnPapierStandardZeitraum(weeks || [], zielBefundP3(weeks || [], { name: kasten.title }).ziele) : null, []); const [von, setVon] = useState(p3Std ? p3Std.von : isoOf(ersterTag));   // eslint-disable-line react-hooks/exhaustive-deps -- HOTFIX LN-PAPIER phase 3 (AN) : défaut = les jours de la Baustelle, lu une fois (key={kasten.key})
+  const [bis, setBis] = useState(p3Std ? p3Std.bis : isoOf(letzterTag));
   const [nr, setNr] = useState("");
   const [betrag, setBetrag] = useState("");
   const [note, setNote] = useState("");
@@ -328,7 +335,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn");   // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
+    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn"); if (lnPapierMehrfachGilt(drole)) return postfachLnMehrfach({ file, vorhanden, ziele, von: vD_iso, bis: bD_iso, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone });   /* HOTFIX LN-PAPIER phase 3 (13.11, AN, lnb/master/chefin) : un dépôt de PLUS, jamais un remplacement (fin de fichier) */ // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
     setBusy(true);
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
     // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
@@ -410,7 +417,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
       });
       for (const z of ziele) {
-        updateWeek(z.wi, (ww) => {
+        planSchreiben(updateWeek, z.wi, (ww) => {   // P016-F5 (même famille)
           const b = ww.blocks[z.bi]; if (!b) return;
           b.rechnr = n;
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
@@ -526,7 +533,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   return (
     <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
-      sub={modi.length === 1 && modi[0][0] === "foto" ? "Foto zu dieser Baustelle hinzufügen." : "Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum."}>{/* 023-F4 : la phrase ne promet que ce qui est offert */}
+      sub={hinzufuegenSatz(modi.map(([v]) => v), tt)}>{/* 023-F4 (train) et REV 13 (ba-06) : la phrase ne promet que ce qui est offert — hinzufuegenSatz */}
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
         {modi.map(([v, label]) => (
@@ -1065,7 +1072,7 @@ export default function BaustellenPostfach(props) {
       for (const k of zuLoeschen) {
         await lnManagementRepository.dateiLoeschen({ key: k, rec: cur[k], akteur, baustelle: kasten.title, art: "ln", grund: (a.text || "").trim() });
       }
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });   // P016-F5
       if (setLnState) setLnState(await sGet("state:ln", {}));
       toast && toast(tt("Leistungsnachweis entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
@@ -1104,7 +1111,7 @@ export default function BaustellenPostfach(props) {
     if (!a || !a.ok) return;
     try {
       await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title, grund: String(a.text || "").trim() });
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
       toast && toast(tt("Rechnungs-Zuordnung entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
   };
@@ -1486,7 +1493,7 @@ export default function BaustellenPostfach(props) {
             ? <div className="kf-lt-akt pf-fotos">
                 {kFotos.map((f) => (
                   <div key={f.id} data-anker={"bau-postfach.foto." + f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
                     {/* 05.09.2026 · S56 — la pièce mal classée change de boîte
                         aux lettres SANS changer d'histoire (voir `moveFoto`).
@@ -1536,7 +1543,7 @@ export default function BaustellenPostfach(props) {
                 {fotoKorb.map((f) => (
                   <div key={f.id}
                     data-fotokorb={f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     <div className="fns pf-foto-n">
                       🗑 {f.geloeschtVon || "—"}{f.geloeschtGrund ? " · " + f.geloeschtGrund : ""}</div>
                     {canFoto && kannSchreiben &&
@@ -1695,6 +1702,29 @@ async function postfachLnOhnePlantag({ file, kasten, zielName, von, bis, akteur,
     return r;
   } catch (e) {
     toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — PLUSIEURS LN
+//  PAPIER SUR LA MÊME BAUSTELLE. Appelé par `addLn` (AktionenPanel) sous AN,
+//  pour lnb/master/chefin. Le Leistungszeitraum (von → bis) du panneau est
+//  celui de CE dépôt ; aucun Nachweis existant n'est remplacé, la question
+//  « ersetzen » ne se pose pas (lib/lnPapierMehrfach.js).
+// ============================================================
+async function postfachLnMehrfach({ file, vorhanden, ziele, von, bis, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone }) {
+  setBusy(true);
+  try {
+    const r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
+      repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
+    for (const g of r.geschrieben) lnPlanMarkeSetzen(updateWeek, g.z);   // 016-F5 : la marque suit la porte du plan
+    if (setLnState) setLnState(await sGet("state:ln", {}));
+    toast && toast(lnPapierMehrfachText(r, tt));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${tt(e.message)}` : ""), "err");
     return null;
   } finally { setBusy(false); }
 }

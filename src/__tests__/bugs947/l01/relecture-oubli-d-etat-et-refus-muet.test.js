@@ -44,9 +44,10 @@ import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenet
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { appMitMsgsView } from "../../t36/appMitMsgsView.js";
 
 const RACINE = new URL("../../../", import.meta.url);
-const APP = fs.readFileSync(new URL("legacy/App.jsx", RACINE), "utf8");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 
 /** Le texte d'un fichier, prive de ses commentaires et de ses chaines :
  *  ce qui reste est du CODE, donc des identifiants. */
