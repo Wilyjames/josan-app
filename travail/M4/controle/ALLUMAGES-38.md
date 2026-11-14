@@ -14,7 +14,7 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | aucun écran (2 fonctions jamais appelées par le client) ; STAGING an 10:18Z ; **ALLUMÉ EN PROD 10:19:47Z** (garde A2-sql-07 a=b=true ; err24 prod 0 ; rollback : value - 'uebernahme:rueckgabe_gesperrt') — conditions confirmées CTRL 2026-11-14T10:19Z** |
 | 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | **ALLUMÉ EN PROD 10:47:18Z** (staging 10:44:01Z ; err24 prod 0 ; rollback : value - 'app_state.ma_schreiben_nur_regel') |
 | 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | STAGING 10:47:30Z (calcul ② : 216 vérifiés, 22 orphelins, 0 erreur) ; **PROD BLOQUÉE (M4)** : aucune tâche planifiée ne recalcule la marque → AJOUT 40 A.mig : cron.schedule horaire sur app_state_datei_waisen_berechnen ; attend cette migration en prod |
-| 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 ; **PROGRAMME-COMPLET l.170 (L38-D) : « APRÈS datei_waise_eng »** ; garde SQL : 431440 posée | STAGING 10:48:22Z (err24 0) ; PROD en attente d'une décision écrite de M4 (ordre du programme, ÉCART E51) |
+| 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 ; **PROGRAMME-COMPLET l.170 (L38-D) : « APRÈS datei_waise_eng »** ; garde SQL : 431440 posée | STAGING 10:48:22Z puis ÉTEINT 10:49:35Z ; M4 choix (b) : attend n°5 → ordre : cron 40 (A.mig) → n°5 prod → n°6 |
 | 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | **NON PRÊT** : RENDU-p3 nav37 @a111dc885, 1 défaut 390 (formulaire 2 colonnes, « Un-fall ») → AJOUT 40 A11Y-TUTO (styles.js au jeton), puis nouvelle capture nav37 (M4 10:44Z) |
 | 8 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | idem rang 6 ; après schaden_jedes_fahrzeug | captures OK (p3, 0 défaut, garde serveur) ; attend n°7 allumé (ordre PLAN-4, M4 10:44Z) |
 | 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + F6 en prod (VERLAUF, train 40) — TRANCHÉ M4 09:51Z (P41 complète ensuite, pas requis) |
@@ -39,3 +39,4 @@ Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis F
 | 10:47:30Z | 5 | staging an ; PROD bloquée par M4 (pas de cron) | msg M4 10:48Z |
 | 10:48:22Z | 6 | staging an | msg M4 |
 | 2026-11-14T10:49Z | 6 | CTRL : conditions 1 et 3 OK, condition 2 = écart au programme (n°6 avant n°5) → décision M4 | PROGRAMME-COMPLET.md l.170 |
+| 10:49:35Z | 6 | staging éteint (M4 choix b, programme à la lettre) ; allumages 38 du jour arrêtés à n°2, 3, 4 | msg M4 10:49Z |
