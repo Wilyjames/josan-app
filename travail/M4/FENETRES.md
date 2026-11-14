@@ -21,3 +21,6 @@ Train 39 : gel en cours par M4, branche m4/train39-gel-1114. Recalé : KS-05 →
 ## 14.11 09:26Z — remplacement (choix du propriétaire)
 8 fenêtres refusaient leur rôle sans un « oui » humain. 7 archivées (nav37b, s-lib37, ln-css, lohn-pause, ausgabe-art, sakra-team, plan-update) et remplacées par des fenêtres neuves Opus 5.5 qui reçoivent leur rôle à la création. hotfix-tank (session_016ocQJZ1UveHRRfvrvXFpjK) finit seulement KS-05 (train 39), puis est archivée. VERLAUF neuve prend le couloir.
 À récupérer : nav37b avait deux résultats non envoyés (D15, paie3) : chercher sur ses branches.
+
+## 14.11 ~10:00Z — rééquilibrage (ordre du propriétaire : M3 a ~1,5× moins d'usage)
+M3 : 15 → 10 fenêtres. Repris par M4 : C-KOMM → RAPPELS ; C-LN-b (P80, P82) → DATENCENTER ; C-CSS (P26, P31, P35, P36, R1, P87) → A11Y-TUTO ; LD (P1 P47, P48) → a2-droits. Repris par M5 : C-QM → C6b.
