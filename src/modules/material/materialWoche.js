@@ -334,6 +334,7 @@ export const WOCHE_ANOMALIE = Object.freeze({
  *  module (la prop manque encore à App.jsx, FAUTE …un5d).
  */
 export function materialWocheAnomalien({ inventar = [], bewegungen = [], miete = [], weeks = [], stammdaten = null,
+  projekte = null,   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS ; sans projets, l'app du 11.11)
   montag, heute = mieteHeute(), grenzeDraussen = 1, grenzeTage = 21, grenzeVerlust = 1 } = {}) {
   const tage = wochenTage(montag);
   if (!tage.length) return [];
@@ -386,7 +387,7 @@ export function materialWocheAnomalien({ inventar = [], bewegungen = [], miete =
       artikel: namen.get(g.artikelId) || String(g.artikelId || ""), menge: offen, seitTagen: alterTage, seit: g.letzteAusgabe });
   }
   // Les signaux des locations : on reprend le juge du module, on n'en écrit pas un second.
-  const leser = mieteEndeLeser(weeks, stammdaten, bis);
+  const leser = mieteEndeLeser(weeks, stammdaten, bis, projekte);
   for (const m of miete || []) {
     if (!mieteLaufendInWoche(m, montag)) continue;
     if (!clean(m.baustelle)) { out.push({ art: WOCHE_ANOMALIE.MIETE_OHNE_BAUSTELLE, baustelle: BS_LEER, bezeichnung: m.bezeichnung || "" }); continue; }
