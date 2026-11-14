@@ -322,7 +322,7 @@ export const schichtSchluessel = (t, regeln = STUNDENZETTEL_REGELN) => {
 };
 
 /** Prüft EINEN Monat des Stundenzettels gegen die Regel.
- *  `excel` : { monat, tage, kopf: { funktionen, andereFunktionen, krank, urlaub, feiertag, up, azkAufbau, azkAbbau, azkVormonat, azkNeu } } ;
+ *  `excel` : { monat, tage, kopf: { funktionen, krank, urlaub, feiertag, up, azkAufbau, azkAbbau, azkVormonat, azkNeu } } ;
  *  `belege` (optional) : Map schichtSchluessel → { feld: Map(wert → anzahl) } aus ALLEN Blättern — der Beweis, dass das Excel
  *  dieselbe Schicht anderswo nach der Regel einträgt. Rend { ergebnis, fehler[] }. */
 export function stundenzettelPruefen(excel, { vertrag = null, azkVormonatVorher = null, belege = null } = {}, regeln = STUNDENZETTEL_REGELN) {
@@ -362,7 +362,7 @@ export function stundenzettelPruefen(excel, { vertrag = null, azkVormonatVorher 
     fehler.push({ art, datum, feld: "vma", excel: e, regel: r, beweis: beleg(belege, t ? schichtSchluessel(t, regeln) : "", "vma", r) });
   }
   // Kopf : Lohngruppen gegen die Zeilen (Funktion der Zeile, Stunden nach der Regel).
-  const kopfF = { ...(kopf.funktionen || {}), ...(kopf.andereFunktionen || {}) };
+  const kopfF = { ...(kopf.funktionen || {}) };   // VERLAUF n°3 (14.11) : le second champ du Kopf n'était écrit par personne, le registre ne le demande pas — garde mort retiré
   const kopfSumme = R2(Object.values(kopfF).reduce((s, v) => s + zahl(v), 0));
   const zeilenSumme = R2(Object.entries(ergebnis.funktionen).reduce((s, [, v]) => s + v, 0));
   if (kopfSumme === 0 && zeilenSumme > 0) fehler.push({ art: "KOPF_LEER", datum: null, feld: "funktionen", excel: 0, regel: zeilenSumme, beweis: "kein Wert im Kopf (C4…I7)" });
