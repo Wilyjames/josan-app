@@ -40,7 +40,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
+import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js"; import { kopieNurEigeneAn, tagNurEigeneKopie } from "./kopieNurEigene.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -243,6 +243,7 @@ export function weltFuerMa(data, name, waState, heute) {
   const k = namensSchluessel(name);
   const h = heute || heuteIso();
   const ws = waState || {};
+  const nurEigeneKopie = kopieNurEigeneAn();   //  P3 P92 : STANDARD AUS
   let geaendert = false;
   const weeks = data.weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
@@ -306,9 +307,24 @@ export function weltFuerMa(data, name, waState, heute) {
       const i0 = kopieTage.values().next().value;
       return { ...b, pers, days, titles, addr: i0.a || b.addr, rechnr: i0.rn || b.rechnr };
     });
-    if (!wGeaendert && !nurLesen.length) return w;
+    //  P3 P92 (14.11) · réserve m2 de l'audit plan-schicht, famille E1 : la
+    //  carte `gesendet` du jour (index 17) porte les entrées de TOUS les
+    //  hommes servis. Elle ne doit suivre que son destinataire. Le filtre
+    //  passe sur TOUS les jours — y compris ceux que rien n'a fait recopier
+    //  plus haut, qui sont justement le cas le plus courant. Sous AUS, rien
+    //  ne bouge (kopieNurEigene.js).
+    let kopieGefiltert = false;
+    const blocks2 = !nurEigeneKopie ? blocks : blocks.map((b) => {
+      if (!b || !Array.isArray(b.days)) return b;
+      let ch = false;
+      const days = b.days.map((D) => { const T = tagNurEigeneKopie(D, k); if (T !== D) ch = true; return T; });
+      if (!ch) return b;
+      kopieGefiltert = true;
+      return { ...b, days };
+    });
+    if (!wGeaendert && !nurLesen.length && !kopieGefiltert) return w;
     geaendert = true;
-    const neu = wGeaendert ? { ...w, blocks } : { ...w };
+    const neu = (wGeaendert || kopieGefiltert) ? { ...w, blocks: blocks2 } : { ...w };
     if (nurLesen.length) neu.nurLesenIds = nurLesen;
     return neu;
   });
