@@ -8,6 +8,7 @@ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
 import { MAT_BEREICHE, MAT_REITER_LABEL, rueckgabenInPruefung, artikelUnterMindest } from "../matBereiche.js";
 import { useMemo } from "react";
+import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { DAYS_S } from "../../../lib/dates.js";
 // 09.11.2026 · SUCHE-MODULE L2b : la recherche du module, sous ses Bereiche (positions de la semaine, Artikel).
 import SucheKopf from "../../suche/SucheKopf.jsx";
@@ -29,7 +30,8 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const artikel = (mat.inventar || []).length;
   // relecture C7 : le même juge que l'onglet (MaterialMiete) — « Baustelle beendet » compte aussi dans l'en-tête.
   const mieteHeuteTag = mieteHeute();
-  const mieteEnde = useMemo(() => mieteEndeLeser(weeks, stammdaten, mieteHeuteTag), [weeks, stammdaten, mieteHeuteTag]);
+  const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
+  const mieteEnde = useMemo(() => mieteEndeLeser(weeks, stammdaten, mieteHeuteTag, projekte), [weeks, stammdaten, mieteHeuteTag, projekte]);
   const mieteFaellig = mieteKennzahlenVoll(mat.miete || [], mieteHeuteTag, mieteEnde).faellig;
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");

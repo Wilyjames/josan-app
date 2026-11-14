@@ -7,6 +7,7 @@
 //  Kaution n'apparaît qu'aux profils d'argent (`mieteGeldSicht`).
 // ============================================================
 import { useMemo, useState } from "react";
+import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -21,7 +22,8 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
   const [offen, setOffen] = useState(false);
   const heute = mieteHeute();
   const geld = mieteGeldSicht(drole);
-  const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute), [weeks, stammdaten, heute]);
+  const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
+  const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute, projekte), [weeks, stammdaten, heute, projekte]);
   const pf = useMemo(() => materialPostfach({ mat, heute, engpass, leser, geld }), [mat, heute, engpass, leser, geld]);
   const n = pf.eintraege.length;
   return (

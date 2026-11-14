@@ -16,6 +16,7 @@
 //  affiche cet écran quand son Reiter est actif.
 // ============================================================
 import { useMemo, useState } from "react";
+import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
@@ -108,8 +109,9 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
   const betrag = (n) => (geld ? euro(n) : "—");
   const trend = useMemo(() => materialWocheTrend({ inventar: mat.inventar || [], bewegungen: mat.bewegungen || [],
     miete: mat.miete || [], weeks, montag, anzahl: TREND_WOCHEN, heute }), [mat.inventar, mat.bewegungen, mat.miete, weeks, montag, heute]);
+  const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
   const anomalien = useMemo(() => materialWocheAnomalien({ inventar: mat.inventar || [], bewegungen: mat.bewegungen || [],
-    miete: mat.miete || [], weeks, montag, heute }), [mat.inventar, mat.bewegungen, mat.miete, weeks, montag, heute]);
+    miete: mat.miete || [], weeks, montag, heute, projekte }), [mat.inventar, mat.bewegungen, mat.miete, weeks, montag, heute, projekte]);
   // L'export n'écrit rien dans l'app : il rend un fichier à la personne.
   const exportieren = () => csvDownload(materialWocheCsv(r, { geld }), `Josan_Material_Woche_${r.montag || montag}.csv`);
 
