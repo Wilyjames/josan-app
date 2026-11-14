@@ -126,3 +126,40 @@ ROUGE, à écrire :
    (la veille des 14 jours ne s'exécute que chez qui a le droit d'écrire).
 Restent aussi hors de ces deux bancs : L06 §10 (date stable du catalogue) et S-066 n°19
 (refus de Rückgabe avec motif) — à mesurer avant d'écrire.
+
+## MT-03 — fini (13:33Z), m5/t41-material-1114 @b2a180bacd puis @e680e62773
+- C4 : `artikelUnterMindest(inventar, bewegungen)` compte le DISPONIBLE par `lagerInventar`,
+  comme le tableau ; `MaterialModulKopf` passe `mat.bewegungen`. Sans `bewegungen`, le compte brut
+  d'avant — aucun appelant ne perd sa valeur. Pas de clé : un chiffre faux devient juste.
+- E2 : la veille des 14 jours (bloc 22 de MaterialVerfolgung) sous la clé AUS
+  `material:fehlschlag_wache_nur_schreiber` — retirer à un rôle le pouvoir de déclencher une
+  écriture est un droit qu'on enlève, et cela ne se fait jamais sans interrupteur (règle du
+  propriétaire). Fiche : docs/schalter/material-fehlschlag-wache-nur-schreiber.md.
+- E1 : `MaterialAktionSheet` envoie le nouveau TOTAL du plan (`planMengeNachAusgabe`, porté en
+  MT-01) et seulement sur la Baustelle de la vorgabe — ses deux porteurs sont dans App.jsx et
+  posent `m.menge = menge` tel quel, donc le total DOIT partir d'ici. Aucun jeton ouvert.
+  `MaMaterialSheet` ne reçoit QUE la garde de Baustelle : son porteur est dans le même fichier
+  (l.478) et convertit par `planMengeNachEntnahme`, juge du gel (audit ba-16 du 12.11, plus récent
+  que le wagon) que le banc src/__tests__/audit-ba16/e1-ma-planmenge.rouge.test.js FIXE. Reprendre
+  le wagon mot pour mot l'aurait rendu rouge → on garde le juge du gel. L'en-tête du banc
+  audit-1111-material-d-schirme dit pourquoi, et M5 en est informé.
+- L06 §10 (date stable du catalogue, `STAMMDATEN_SEIT`) et S-066 n°19 (motif obligatoire au refus
+  d'une Rückgabe) : DÉJÀ posés, rien à écrire.
+Bancs : material + audit-ba16 = 181 fichiers / 1958 verts ; balayage complet en cours.
+
+## MT-06 — préparation (13:40Z), à écrire après MT-03
+Source l4c-d3 @013b50b65a. Ma zone : `material/stammdaten.js` (NEUF, 110 lignes) et
+`material/repository.js` (façade + `ohneWache`). Ce que ça corrige : `uebersicht()` — une LECTRICE
+déclarée `nurLesen` — semait le catalogue en écrivant `state:material` HORS de la file d'écritures,
+ce qui pouvait écraser un Verbrauch. Le semis reçoit sa propre porte, appelée UNE FOIS au démarrage.
+- INTERRUPTEUR AUS : `material:stammdaten_saat_eigene_tuer`. La garde se met DANS `stammdatenSaen`
+  ET dans `uebersicht` : sous AUS, `stammdatenSaen` ne sème rien du tout et `uebersicht` sème comme
+  aujourd'hui. C'est ce qui rend la ligne déposée dans App.jsx INERTE sous AUS — sans cela, la ligne
+  d'App.jsx écrirait une ligne de Verlauf neuve dès la pose, ce qui serait un changement sous AUS.
+- Ligne App.jsx à déposer dans travail/M4/lignes/T41/MT-06.txt : l'ancre du wagon
+  (`anschlaegeRepository.migriereVomLegacy()` seule) N'EXISTE PLUS dans le gel — elle est passée
+  dans `bootVorab({ …, mig: … })`, App.jsx l.1517 du gel @8c2971bf27. La ligne neuve enchaîne le
+  semis APRÈS la migration des Anschläge, hors du filtre de rôle `brettMigrationErlaubt`
+  (le semis est `ohneWache`, comme la migration des Anschläge : personne ne clique).
+- verlauf/aktionen.js : déjà demandé dans travail/M4/AKTIONEN-DEMANDES.md (material_stammdaten_gesaet).
+- i18n : à mesurer (le wagon touche src/i18n.js de 10 lignes, mais pour d'autres lots aussi).
