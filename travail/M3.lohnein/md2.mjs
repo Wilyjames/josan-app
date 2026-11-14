@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 const [json, phrasesF, sortie] = process.argv.slice(2);
 const o = JSON.parse(readFileSync(json, "utf8")); const PH = JSON.parse(readFileSync(phrasesF, "utf8"));
 const REPO = "/home/user/josan-app", PROD = "86cba9abef";
+const codeArtig = (t) => !/^\{\/\*/.test(t) && /[=;{}()<>]|:\s*[^\s]/.test(t) && !/^[A-ZÀ-Üa-zà-ü«»'’,.\s-]{25,}$/.test(t) && (t.match(/[A-Za-zÀ-ü]+ [a-zà-ü]+ [a-zà-ü]+ [a-zà-ü]+ [a-zà-ü]+/) == null || /[=;{}()]/.test(t.slice(0, 30)));
 const git = (a) => { try { return execFileSync("git", a, { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); } catch { return null; } };
 const migProd = (git(["ls-tree", "--name-only", PROD, "supabase/migrations/"]) || "").split("\n").filter(Boolean).map((f) => f.split("/").pop());
 const pidC = new Map(); const pid = (c) => { if (!pidC.has(c)) { let r = c; try { r = execFileSync("sh", ["-c", `git show ${c} | git patch-id --stable`], { cwd: REPO, encoding: "utf8" }).split(" ")[0] || c; } catch {} pidC.set(c, r); } return pidC.get(c); };
@@ -14,11 +15,25 @@ const tests = (git(["ls-tree", "-r", "--name-only", PROD]) || "").split("\n").fi
 const bc = new Map(); const banc = (f) => { const base = f.split("/").pop().replace(/\.(jsx?|mjs|sql|css)$/, ""); if (!bc.has(base)) { const h = (git(["grep", "-l", "-F", base, PROD, "--", "*.test.js", "*.test.jsx"]) || "").split("\n").filter(Boolean)[0]; bc.set(base, h ? h.replace(PROD + ":", "") : null); } return bc.get(base); };
 const isAnc = (b) => git(["merge-base", "--is-ancestor", "origin/" + b, PROD]) !== null;
 const migInfo = (m) => { if (migProd.includes(m)) return `${m} : posée en prod (même nom)`; const suf = m.replace(/^\d+_/, ""); const alt = migProd.find((x) => x.endsWith("_" + suf)); return alt ? `${m} : posée en prod sous ${alt}` : `${m} : PAS en prod (numéro à redemander à A.mig)`; };
+const belegAnc = (b) => {
+  const cs = (git(["log", "--no-merges", "--format=%H", "-n", "40", "origin/" + b, "--", "src", "supabase"]) || "").split("\n").filter(Boolean);
+  for (const c of cs) {
+    const d = git(["show", "--format=", "--unified=0", c, "--", "src", "supabase"]) || ""; let cur = null;
+    for (const l of d.split("\n")) {
+      if (l.startsWith("+++ ")) { cur = l === "+++ /dev/null" ? null : l.slice(6); continue; }
+      if (!cur || /__tests__|\.test\./.test(cur) || !l.startsWith("+")) continue;
+      const t = l.slice(1).trim(); if (t.length < 25 || /^(\/\/|\/\*|\*|--)/.test(t) || !codeArtig(t)) continue;
+      const pf = (git(["show", `${PROD}:${cur}`]) || "").split("\n").map((x) => x.trim()); const i = pf.indexOf(t);
+      if (i >= 0) return `${cur}:${i + 1} (ligne du commit ${c.slice(0, 10)})`;
+    }
+  }
+  return null;
+};
 const rows = []; const cnt = { "EN PROD": 0, "AU 39": 0, "À REPRENDRE": 0, "pas de fonction": 0 }; const seen = new Map();
 for (const b of o) {
   const z = b.zeilen || [];
   if (!z.length) { const anc = isAnc(b.b); const v = anc ? "EN PROD" : "pas de fonction"; cnt[v]++;
-    rows.push([b.b, anc ? "tout le contenu de la branche" : "aucun commit propre (merges de trains seulement)", v, anc ? `tête @${b.tip} ancêtre de PROD @86cba9abef (git merge-base --is-ancestor)` : `tête @${b.tip}`, "—", "—", "—"]); continue; }
+    rows.push([b.b, anc ? "tout le contenu de la branche" : "aucun commit propre (merges de trains seulement)", v, anc ? `${belegAnc(b.b) || "aucune ligne de code d'app (bancs/notes seulement)"} @86cba9abef · tête @${b.tip} ancêtre de PROD (git merge-base --is-ancestor)` : `tête @${b.tip}`, "—", "—", "—"]); continue; }
   for (const x of z) {
     const fn = `${san(x.msg).slice(0, 160)} (${x.c.slice(0, 10)})`;
     const outil = (x.files || []).length && x.files.every((f) => f.startsWith("scripts/"));

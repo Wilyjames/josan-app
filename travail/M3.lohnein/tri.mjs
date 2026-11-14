@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 const REPO = "/home/user/josan-app";
 const PROD = "86cba9abef", T39 = "origin/a/train39b-1113";
+const codeArtig = (t) => !/^\{\/\*/.test(t) && /[=;{}()<>]|:\s*[^\s]/.test(t) && !/^[A-ZÀ-Üa-zà-ü«»'’,.\s-]{25,}$/.test(t) && (t.match(/[A-Za-zÀ-ü]+ [a-zà-ü]+ [a-zà-ü]+ [a-zà-ü]+ [a-zà-ü]+/) == null || /[=;{}()]/.test(t.slice(0, 30)));
 const git = (a) => { try { return execFileSync("git", a, { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); } catch { return null; } };
 const TRAINS = (git(["for-each-ref", "--format=%(refname)", "refs/remotes/origin/a/", "refs/remotes/origin/coord/", "refs/remotes/origin/v2-socle"]) || "").split("\n").filter((r) => /train|v2-socle/.test(r));
 const STOP = new Set(); for (const t of TRAINS) for (const c of (git(["rev-list", "--first-parent", "-n", "3000", t]) || "").split("\n")) if (c) STOP.add(c);
@@ -54,8 +55,8 @@ for (const b of branches) {
       const ps = new Set(p || []), ps39 = new Set(p39 || []);
       for (const x of live) {
         tot++;
-        if (ps.has(x)) { inP++; if (!beleg) beleg = `${f}:${p.indexOf(x) + 1}`; } else if (p && aehnlich(PROD + f, p, x, minus[f])) { inR++; if (!beleg) beleg = `${f}:${aehnlichZeile(PROD + f, p, x, minus[f])} (réécrit)`; } else fehlt[f] = (fehlt[f] || 0) + 1;
-        if (ps39.has(x)) { in39++; if (!beleg39) beleg39 = `${f}:${p39.indexOf(x) + 1}`; } else if (p39 && !ps.has(x) && aehnlich(T39 + f, p39, x, minus[f])) { in39++; if (!beleg39) beleg39 = `${f} (réécrit)`; } else if (ps.has(x)) in39++;
+        if (ps.has(x)) { inP++; if (!beleg && codeArtig(x)) beleg = `${f}:${p.indexOf(x) + 1}`; } else if (p && aehnlich(PROD + f, p, x, minus[f])) { inR++; if (!beleg) beleg = `${f}:${aehnlichZeile(PROD + f, p, x, minus[f])} (réécrit)`; } else fehlt[f] = (fehlt[f] || 0) + 1;
+        if (ps39.has(x)) { in39++; if (!beleg39 && codeArtig(x)) beleg39 = `${f}:${p39.indexOf(x) + 1}`; } else if (p39 && !ps.has(x) && aehnlich(T39 + f, p39, x, minus[f])) { in39++; if (!beleg39) beleg39 = `${f} (réécrit)`; } else if (ps.has(x)) in39++;
       }
     }
     if (!tot) { zeilen.push({ c, msg, art: "ersetzt", files: app }); continue; }
