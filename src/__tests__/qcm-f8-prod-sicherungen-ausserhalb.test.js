@@ -49,6 +49,7 @@ const SCHREIBER = [
   "scripts/dispo/kw41-42-ersetzen.mjs",
   "scripts/dispo/woche-ersetzen.mjs",
   "scripts/dispo/kw43-material-artikel.mjs",
+  "scripts/dispo/woche-ersetzen-tabellen.mjs",   // 14.11 : il écrivait sa sauvegarde et son rapport dans docs/AUTOPILOT/
 ];
 
 /** Die 32 Dateien, die am 30.10.2026 im Depot lagen. Als Teilmenge-Prüfung:

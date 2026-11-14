@@ -68,7 +68,7 @@
 //  n'est touché.
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname } from "node:path";
 import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
@@ -78,7 +78,9 @@ import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenV
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
 import { uid, clean } from "../../src/lib/format.js";
-import { historischGesperrt } from "../lib/historisch.mjs";
+import { historischGesperrt } from "../lib/historisch.mjs";   // QCM F8 (décision du propriétaire, 30.10.2026) : une sauvegarde de PRODUCTION se pose HORS du dépôt
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";
+import { sicherungsOrdnerFehlt } from "../lib/verlaufSecours.mjs";
 historischGesperrt("woche-ersetzen-tabellen");   // 14.11.2026 : fermé (écrivait state:eventlog en direct, l.351) — avant toute lecture. Même traitement que ses quatre frères de scripts/dispo (kw41-42-ersetzen, kw41-loeschen, kw42-name-korrigieren, kw43-material-artikel), fermés le 06.11.
 
 const APP_STATE = "public.app_state";
@@ -227,7 +229,7 @@ async function main() {
 
   //  SAUVEGARDE FICHIER, écrite puis relue.
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const sicherung = resolve(process.cwd(), `docs/AUTOPILOT/KW44-SAUVEGARDE-${weltKurz}-${ts}.json`);
+  const sicherung = sicherungZiel(`KW44-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt, jamais dans docs/AUTOPILOT/
   mkdirSync(dirname(sicherung), { recursive: true });
   writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, tag,
     kv: kvWoche ? { version: kvWoche.version, value: kvWoche.value } : null,
@@ -313,6 +315,7 @@ async function main() {
   console.log(`  AUCUNE cloche ne part de cette écriture ; l'envoi aux Mitarbeiter reste le bouton « Plan an alle senden » de l'Einsatzleiter.`);
 
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
+  { const fehlt = sicherungsOrdnerFehlt(); if (fehlt) { console.error(fehlt); process.exit(2); } }   // QCM F8 : sans JOSAN_SICHERUNG_DIR, refus AVANT toute écriture
 
   //  ⑥ LA PHOTO dans la base, relue, puis l'écriture.
   const photoKey = `${PHOTO_PREFIX}${ts}`;
@@ -361,7 +364,7 @@ async function main() {
   const sdNachher = jsonOderNull((await lesen(welt, "app:stammdaten") || {}).value);
   console.log(`  relu au serveur : ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels`);
   console.log(`  fiches mitarbeiter après : ${sdNachher && Array.isArray(sdNachher.mitarbeiter) ? sdNachher.mitarbeiter.length : "?"} (inchangé, l'outil n'y touche pas)`);
-  const rapport = resolve(process.cwd(), `docs/AUTOPILOT/KW44-ERSETZT-${weltKurz}-${ts}.json`);
+  const rapport = sicherungZiel(`KW44-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt, jamais dans docs/AUTOPILOT/
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, tag, photo: photoKey,
     vorher, nachher, kontrolle, entschieden, namen, verknuepft: aufgeloest.verknuepft, offen, matZu, matOffen, sids, vergleich,
     absenzen: ausKlassor.absenzen || [],
