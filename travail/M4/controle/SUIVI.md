@@ -836,3 +836,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 15:40Z — passe : P87 OUI M4 (fiche + poseur) ; main.jsx a écrivain H4 au 41 → fichier de lignes. m3/* inchangées, verrou tenu. Prochaine passe 15:52Z.
 
 ## 15:43Z — M3 de retour : lot A fermes 41/42 (shas figés à donner après recascade + rouges fermés), lot B dossiers allumage 43 à blanc (local, refusés à vérifier). CTRL lit travail/M3/fermes et allumage-43 à chaque passe.
+
+## 15:44Z — ferme 40 partagée (M4) : ASM-40 par le bas, M3 par le haut, sur 18dd8c5534 ; condition CTRL : commande de liste + md5 identiques avant tout paquet M3. A11Y : .tabbar contraste 2,40-2,64:1 → M4 (TROUS ou train).
