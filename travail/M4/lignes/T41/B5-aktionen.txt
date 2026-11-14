@@ -1,0 +1,26 @@
+# aktionen.js · train 41 · écrivain unique VERLAUF (M4) — 3 LIGNES, remplacement seul, 0 insertion.
+# Les 3 lignes sont IDENTIQUES sur le gel 39 @e0744362ca et sur origin/m4/train41-cand-v2-1114 @487e4dc281 (1486 lignes avant comme après).
+# À POSER APRÈS LES ÉMETTEURS (règle CTRL 12:04Z) : les 3 émetteurs sont déjà dans @487e4dc281.
+# Vérifié sur @487e4dc281 avec les 3 lignes posées : node --check OK ; les 3 bancs de la règle
+#   « un code meurt sans être déclaré historique, ou l'inverse » + « chaque code émis a son libellé »
+#   passent (29/29) ; les 59 fichiers de bancs qui touchent aktionen.js / AKTION_LABEL : 1205/1205 verts.
+# ATTENTION : sans la ligne 117 et la ligne 614, le candidat @487e4dc281 est ROUGE tout seul
+#   (nachweis_entfernt et kasten_neu_zugeordnet sont émis sans libellé).
+
+--- LIGNE 117   (P3 P33 · nachweis_entfernt (demande M3.ma-b, source 84d6e82f12) — émetteur déjà présent)
+ANCIEN:
+  nachweis_erzeugt: "Stundenzettel erzeugt",
+NOUVEAU:
+  nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
+
+--- LIGNE 614   (P3 P21 · kasten_neu_zugeordnet (demande M3.plan-a, source m2/a2-plan-14-1113 @117606bb42) — émetteur déjà présent)
+ANCIEN:
+  kasten_dupliziert: "Kasten dupliziert",
+NOUVEAU:
+  kasten_dupliziert: "Kasten dupliziert", kasten_neu_zugeordnet: "Kästen nach Duplikat neu zugeordnet",   // P3 P21 (FAUTE-A2-plan-14, AUS planung:duplikat_neu_zuordnen ; source m2/a2-plan-14-1113 @117606bb42)
+
+--- LIGNE 1062   (B5 = P1 P36 · urlaubkuerzung_entschieden + urlaubkuerzung_zurueckgenommen (demande M3.paiea39, source fbbcb2d95d) — émetteur src/modules/lohn/urlaubKuerzungRepository.js déjà présent)
+ANCIEN:
+  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag
+NOUVEAU:
+  vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
