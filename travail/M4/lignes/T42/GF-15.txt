@@ -1,0 +1,12 @@
+# GF-15 · train 42 · couloir C4 (M1.allumage) — ba-07 F3 : le bouton flottant Josan couvre « Fragen » de l'Assistent.
+# Mesure : banc .rouge de m1/ba-07-gf-1111 (src/modules/assistent/__tests__/ba07-03-josan-knopf-deckt-fragen.rouge.mjs).
+#   .jd-knopf (fixed, 56 px, styles.js:17961) recouvre le bouton « Fragen » de la barre collante .ja-gross .ja-eingabe
+#   à 1440x900 et à 820x1180. Sous 430 px le Knopf passe dans la barre du bas (styles.js:17979) : pas de recouvrement,
+#   c'est pourquoi la règle est bornée à min-width:431px.
+# Le correctif n'avait jamais été écrit : ces lignes sont de moi, pas d'une branche.
+# Numéro établi sur la tête du gel 39 @e2a4323d6e ; styles.js = 21440 lignes ; la ligne visée est unique et à la racine
+# (aucun @media englobant), donc le @media ajouté est valide et gagne, car il vient après dans la cascade.
+# 1 ligne REMPLACÉE, 0 insérée.
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles.js · 19229 · .ja-gross .ja-eingabe{border-top:1px solid var(--linie-weich);padding:var(--sp-3) 0 var(--sp-2)} · .ja-gross .ja-eingabe{border-top:1px solid var(--linie-weich);padding:var(--sp-3) 0 var(--sp-2)}@media (min-width:431px){.ja-gross .ja-eingabe{padding-right:calc(56px + var(--sp-4))}}   /* GF-15 (ba-07 F3) : la barre collante garde la place du bouton flottant Josan ; sous 431 px il est dans la barre du bas. */
