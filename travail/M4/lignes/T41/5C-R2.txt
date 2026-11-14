@@ -355,3 +355,6 @@ export { MonatView, MonatsAbschluss };   // T36 W2 : MonatView réexporté (banc
 #   essai (cand 41 + 5C-R2 + MonatView/monatSchalter/istStunden + E1/E2 + 7 lecteurs) : 49 tests rouges / 28 fichiers ;
 #   candidat 41 pur, mêmes fichiers (1062, sans les 4 nouveaux) : 49 tests rouges / 28 fichiers — IDENTIQUES (comm vide).
 #   Liste : 5C-R2/ROUGES-CAND41.txt. E1-monat 4/4, E2-monat, f2, gf06 : verts.
+# --- 17:10Z · remarque 4 yeux paiea39-r (…sju1, non bloquante) traitée : lecteur w3-pm-lohn l.44, la cellule « Ist h »
+#   n'accepte plus `[^\n]*` mais tout SAUF un montant (euro( · eur( · € · betrag · lohn) ; + 1 assertion « Ist h ne porte
+#   jamais un montant » (18 → 19 expect). Essai cand 41 : 7/7 ; mutant `{euro(1)}` dans la cellule Ist h → rouge.
