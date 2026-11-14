@@ -33,7 +33,7 @@ import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstan
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
+import { clean } from "../../lib/format.js"; import { uebergabePruefen } from "./ausgabeArt.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
@@ -912,7 +912,7 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund, geplantFuer = null, clientRequestId = null, uebergabe = null, ablageOrt = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     // 06.11.2026 · AUDIT-KOSTEN K12 — LA CLEF D'ENVOI, comme Kraftstoff, Unterkunft et Fuhrpark.
     // La seule garde était « même ligne que la DERNIÈRE, moins de 10 s » : un envoi rejoué
@@ -925,7 +925,7 @@ const kv = {
     if (schon) return schon;
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
-    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
+    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung"); const { ueb, ort, fehler: uebFehler } = uebergabePruefen({ typ, uebergabe, ablageOrt, fotoId }); if (uebFehler) throw new Error(uebFehler);   // HOTFIX ausgabe-art (Inhaber 13.11.) : persönlich = direkt ; abgelegt = depot + Ablageort + Foto (Pflicht) ; ohne Feld : die Zeile von heute
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
@@ -1009,7 +1009,7 @@ const kv = {
       // déjà parti. Une seule date, jamais dans le passé — une « planification »
       // rétroactive serait une écriture antidatée, pas un plan.
       geplantFuer: geplant,
-      uebergabeArt: clean(uebergabeArt) || "direkt",
+      uebergabeArt: ueb === "abgelegt" ? "depot" : ueb === "persoenlich" ? "direkt" : (clean(uebergabeArt) || "direkt"), ...(ueb ? { uebergabe: ueb } : {}), ...(ueb === "abgelegt" ? { ablageOrt: ort } : {}),   // HOTFIX ausgabe-art
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
       ts: new Date().toISOString(), ...(ruf ? { clientRequestId: ruf } : {}),   // K12
     };
@@ -1037,7 +1037,7 @@ const kv = {
       dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { typ, artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, empfaenger: neu.empfaenger, empfaengerId: neu.empfaengerId,
-        uebergabeArt: neu.uebergabeArt, zustand: neu.zustand,
+        uebergabeArt: neu.uebergabeArt, zustand: neu.zustand, ...(neu.uebergabe ? { uebergabe: neu.uebergabe } : {}), ...(neu.ablageOrt ? { ablageOrt: neu.ablageOrt } : {}),
         geplantFuer: neu.geplantFuer, notiz: neu.notiz } });
     if (typ === "ausgabe" && neu.empfaengerId)
       materialMelden(materialAusgegebenNotif(neu.empfaengerId, {

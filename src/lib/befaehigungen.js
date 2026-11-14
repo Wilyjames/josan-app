@@ -175,9 +175,9 @@ export function zusammenfuehren({ verwaltung, personalakte, fuhrpark, qualis, am
  *  fiche pour qui n'y est pas encore (reprise non jouée, monde de démo). */
 export function fuehrerscheineSicht(alt, verwaltung) {
   const aus = { ...(alt && typeof alt === "object" ? alt : {}) };
-  const doks = verwaltung && Array.isArray(verwaltung.maDokumente) ? verwaltung.maDokumente : [];
-  for (const d of doks) {
-    if (!aktiv(d) || d.typId !== FS_TYP_ID || !txt(d.mitarbeiterId)) continue;
+  const doks = verwaltung && Array.isArray(verwaltung.maDokumente) ? verwaltung.maDokumente : [], gesehen = new Set();
+  for (const d of doks) { // A3-lib-04 : la règle de l'écrivain (fuehrerscheinEinsetzen, fonction serveur) — `dok-fs-<maId>` gagne, sinon la PREMIÈRE pièce. Avant, la dernière gagnait : ce que le Fuhrpark écrivait restait invisible.
+    if (!aktiv(d) || d.typId !== FS_TYP_ID || !txt(d.mitarbeiterId) || (gesehen.has(d.mitarbeiterId) && d.id !== FS_DOK_PRAEFIX + d.mitarbeiterId) || !gesehen.add(d.mitarbeiterId)) continue;
     const f = d.fuehrerschein && typeof d.fuehrerschein === "object" ? d.fuehrerschein : {};
     const p = d.pruefung && d.pruefung.status === "geprueft" ? d.pruefung : null;
     aus[d.mitarbeiterId] = {
