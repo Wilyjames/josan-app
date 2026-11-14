@@ -34,7 +34,8 @@ import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
-import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
+import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
+import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
@@ -162,7 +163,7 @@ const kv = {
   },
 
   async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten,
-    stellvertretend = false, erfasstVon = null, gesteTs = null }) {
+    stellvertretend = false, erfasstVon = null, gesteTs = null, maId = null }) {
     // Le magasin est le point de passage unique — donc le dernier verrou.
     // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
     // passer par la commande : c'est exactement par là que le verrou
@@ -175,7 +176,7 @@ const kv = {
     // clef allemande que le banc A8 pèse.
     if (gFehler) throw new Error(tt(gFehler));
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKey(tag, name);
+    const k = wKeyFuerEintrag(conf2, tag, name, maId);   // A22
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
@@ -209,7 +210,7 @@ const kv = {
     const gedeckt = alt.gedeckt
       ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
       : alt.gedeckt;
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom
     // 03.09.2026 · R09/A13 — L'AUTEUR RÉEL, ET LUI SEUL, DANS LA CASE « QUI ».
     // Ce que cela remplace : `akteur: name` — le nom du SALARIÉ, quel que soit
     // le chemin. Une inscription faite par l'Einsatzleitung en procuration se
@@ -239,9 +240,9 @@ const kv = {
   // lauf500.familie02, n°246, n°192…) écrivent par ce magasin des semaines
   // historiques déjà finies — il est tenu, et voulu, comme un magasin.
   async wocheBestaetigen({ tag, name, faellige, alleSchichten,
-    stellvertretend = false, erfasstVon = null }) {
+    stellvertretend = false, erfasstVon = null, maId = null }) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKey(tag, name);
+    const k = wKeyFuerEintrag(conf2, tag, name, maId || maIdAusFaellige(faellige));   // A22
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
@@ -265,7 +266,7 @@ const kv = {
       ...Object.keys(schichten),
       ...(alleSchichten || []).map((s) => s.schichtKey),
     ])] };
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom
     if ((faellige || []).length)
       await spure({ aktion: "woche_bestaetigt",
         akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,
@@ -433,8 +434,8 @@ const _bestaetigungRepositoryRoh = {
    *  garderait la semaine verte alors que l'entrée v1 vient d'être retirée. */
   async zuruecknehmen(tag, name, grund) {
     const conf2 = await sGet(CONF2_KEY, {});
-    const k = wKey(tag, name);
-    if (!(k in conf2)) return;
+    const k = wKeySuchen(conf2, tag, name, null);   // A22 : l'entree peut vivre sous une cle par maId
+    if (!k || !(k in conf2)) return;
     // 23.09.2026 (Gate Sweep ⑤) — LA CONFIRMATION REPRISE DIT POURQUOI. Elle
     // remet la semaine d'un homme à « offen » : la Disposition le relance, la
     // paie cesse de compter ce qu'il avait confirmé. Le geste partait d'un
@@ -760,7 +761,7 @@ const _rueckRepositoryRoh = {
     const rueck = (all || []).find((r) => r.id === id && r.st === "validiert");
     if (!rueck || !week || !rueck.vorher) return null;
     const conf2 = await sGet(CONF2_KEY, {});
-    const k = wKey(rueck.tag, rueck.name);
+    const k = wKeySuchen(conf2, rueck.tag, rueck.name, null) || wKey(rueck.tag, rueck.name);   // A22
     const alt = conf2[k] || { schichten: {} };
     const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck); await monatGeschlossenSperre(week, wiederhergestellt);   // AUDIT2-1113 A2-gestes-03
     const ts = new Date().toISOString();
@@ -801,7 +802,7 @@ const _rueckRepositoryRoh = {
       if (fehler) throw new Error(fehler);
     }
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKey(rueck.tag, rueck.name);
+    const k = wKeySuchen(conf2, rueck.tag, rueck.name, null) || wKey(rueck.tag, rueck.name);   // A22
     const alt = conf2[k] || { schichten: {} };
     const alle = weekEinsaetze(week)
       // n°321 : même appariement que `rueck.js` — retour SAISI contre cellule.
@@ -956,7 +957,7 @@ const _rueckRepositoryRoh = {
       const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
       if (offen.has(dk)) continue;
       offen.add(dk);
-      const wk = wKey(k.tag, k.name);
+      const wk = wKeySuchen(neuConf2, k.tag, k.name, null) || wKey(k.tag, k.name);   // A22
       const alt = neuConf2[wk] || { schichten: {} };
       // ------------------------------------------------------------
       //  16.10.2026 · BUGS-947 S098-4 — LA BASCULE AUTOMATIQUE FAISAIT ROUGIR
