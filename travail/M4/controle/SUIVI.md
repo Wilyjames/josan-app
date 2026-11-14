@@ -932,3 +932,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 17:21Z — porte-rendu VERLAUF P52, reprises
 - VERLAUF porte-rendu P52 : REFUS ② (invocation courte, 4 fichiers non déclarés, écart de forme) et ⑤ (39 rouges sur 10080, non attribués). P52 déjà au 41 et contrôlé : PAS de seconde passe ; les 39 seront attribués par la ferme du gel 41. TROU d'outil signalé : ⑦ ne voit pas les clés client déclarées seulement dans une fiche (dokumente:korrektur_feld_recht) → diagnostic en lecture seule confié à VERLAUF.
 - Reprises écrites sur le bus (par les fenêtres) : ASM-40 @18cb69407, ASM-41-42 @1f5a94e7f, a2-droits @9f9b57217, A.mig @ad3674888 ; CTRL : controle/REPRISE-CTRL.md @800b5dce5.
+
+## 17:23Z — A18 écrit deux fois (alerte VERLAUF, vérifiée)
+- Le 42 @f4202bd99b porte A18 variante (B) par le squash f37b0824cd (a2-droits 2eb7146154, 11:58Z) : ablage.js l.1135 + import l.49, fiche dokumente-korrektur-feld-recht.md, banc a18-1114. Le 41 porte la (A) de VERLAUF (korrekturFeldRecht.js, même fiche, p52-feld). Décision M4 16:33Z : A18 = P52(2) au 41, VERLAUF seul écrivain.
+- Résolution donnée à ASM-41-42 (URGENT, avant la cascade) : forme du 41 gardée, (B) et son import sortent, fiche VERLAUF ; banc a18-1114 rejoué, remplacé par p52-feld clause par clause s'il juge (B). a2-droits corrige sa reprise. Rien ne change de train.
+- PERF : la mesure finale H9 au 43 n'a pas de ligne dans TRAIN-43 → M4. H7 = m4/t42-h7-base42-1114 @81b5f12acd.
+- SOCLE : feu pour rejouer audit-schirm-rendu sur 41 @de9ab99c9b.
