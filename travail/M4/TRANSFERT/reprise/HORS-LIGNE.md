@@ -84,3 +84,28 @@ Un seul vitest à la fois :
 `npx vitest run src/__tests__/t42-g6 src/__tests__/faul-hors-ligne src/__tests__/off-l-04-inline src/__tests__/profils-1111/off-f-01-rechtsseite-ueberschreibt-schale.rouge.test.js src/__tests__/zero-pr-off-f-01 src/__tests__/profils-1111/off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js src/__tests__/zero-pr-off-f-04 --reporter=dot`
 Attendu : 7 fichiers, 39/39 verts. Puis `npx vite build` : vert, `dist/index.html` sans renvoi à `/boot-wache.js`, `dist/sw.js` avec `vorratRepliPlanen`.
 Dernier état mesuré sur ma tête t42 (@286c97045d, sur le gel final) : 39/39 verts, build vert — 17:25Z.
+
+---
+
+## FINAL 18:05Z — gel de la fenêtre (ordre M4 18:03Z, « GEL HORS-LIGNE »)
+
+**Tout est poussé.** Vérifié sha par sha juste avant d'écrire cette section : local = origin pour les 3 branches, arbre de travail propre, aucune branche locale oubliée, aucun stash, aucun force-push, aucune PR.
+
+### Branches, telles qu'elles sont sur origin
+| branche | tête | contenu |
+|---|---|---|
+| `m4/t40-horsligne-1114` | @a2c34dfba4 | G1 + G2 + G3, sur le gel 39 final fe28c08b14 |
+| `m4/t41-horsligne-1114` | @a2c34dfba4 | aucun item au 41 ; branche volontairement vide, pour la cascade |
+| `m4/t42-horsligne-1114` | @286c97045d | G6 (n-1), sur le gel 39 final, via la t41 |
+
+### Rien en cours
+Aucun point d'arrêt : les 4 items du couloir (G1, G2, G3, G6) sont écrits, éprouvés rouge puis vert, rendus, et intégrés aux candidats d'assemblage (vérifié par contenu, l'intégration étant en squash). Dernière mesure sur la tête t42 : passe du couloir 7 fichiers / 39 essais verts, `vite build` vert, `dist/index.html` sans renvoi à `/boot-wache.js`, `dist/sw.js` avec le repli n-1. Aucun travail commencé et non fini, aucun fichier en attente d'écriture.
+
+### Messages non traités
+Aucun. Toutes les demandes reçues ont été traitées et rendues : les 4 items, ma part du quart 3A de la ferme de bancs (1801 fichiers, 11 rouges classés et routés), les 2 passes de doublons, la fiche de reprise, l'historique nettoyé, et l'outil `outils/m4/doublons-branches.py`. Dernier échange : la remarque sur les noms de modèles dans un fichier de suivi, tranchée PERMIS par M4 (DECISIONS @e95082db0) — rien à corriger.
+
+### Ce qui reste attendu, et de qui
+1. **ASM-41-42** — en fusionnant ma branche t42 dans un candidat qui porte déjà mon travail en squash, git annoncera un conflit sur `public/sw.js`, `public/_headers` et `vite.config.js` alors que le contenu est le même : **prendre ma version** (seule à porter G6) et **garder la ligne H8** de DIAG dans `vite.config.js`. Règle confirmée par M4 et par CTRL.
+2. **DIAG** — il lui manque seulement la fusion du gel final. Vérifié depuis notre base commune : il n'a changé ni `public/sw.js` ni `public/_headers`, et seulement sa ligne H8 dans `vite.config.js`. Aucun conflit entre nos deux couloirs.
+3. **Contrôles à l'écran** des 4 items : les gestes exacts sont au § 1, un par item. Ils n'ont pas été faits ici (une fenêtre n'ouvre ni le staging ni la prod).
+4. **De moi** : plus rien. Le couloir est vide de travail.
