@@ -1,6 +1,6 @@
 // ============================================================
 //  P47 (42) · M2.a2-droits, 14.11.2026 — TEAMLEITER ET PAIE : LECTURE SEULE
-//  (décision du propriétaire, 07:01Z), derrière read_from["rollen:teamleiter_lohn_lesen"].
+//  (décision du propriétaire, 07:01Z), derrière read_from["lohn:teamleiter_lesen"]="an" (la clé d'A11, 433690).
 //
 //  Règle : roles.js#ansichtenVon (ansichtenLive).
 //   ① AUS : le menu du Teamleiter est celui d'aujourd'hui (aucune vue de paie) ;
@@ -25,20 +25,25 @@ describe("P47 · Teamleiter, paie en lecture seule", () => {
     expect(lohnSichten("teamleiter")).toEqual([]);
   });
   it("② EIN : les 4 vues de la paie", () => {
-    karte({ [TL_LOHN_LESEN]: "ein" });
+    karte({ [TL_LOHN_LESEN]: "an" });
     expect(lohnSichten("teamleiter")).toEqual(["lohnauto", "lohnmonat", "lohn", "loehne"]);
   });
   it("③ EIN : aucun domaine d'écriture de la paie", () => {
-    karte({ [TL_LOHN_LESEN]: "ein" });
+    karte({ [TL_LOHN_LESEN]: "an" });
     for (const b of PAIE_DOMAINES) expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
   });
   it("④ EIN : les autres profils gardent leur menu", () => {
     const vorher = Object.fromEntries(ALLE_PROFILE.filter((p) => p !== "teamleiter").map((p) => [p, ansichtenVon(p)]));
-    karte({ [TL_LOHN_LESEN]: "ein" });
+    karte({ [TL_LOHN_LESEN]: "an" });
     for (const [p, l] of Object.entries(vorher)) expect(ansichtenVon(p), p).toEqual(l);
   });
+  it("⑥ la clé est celle d'A11, et « ein » ne l'allume pas", () => {
+    expect(TL_LOHN_LESEN).toBe("lohn:teamleiter_lesen");
+    karte({ [TL_LOHN_LESEN]: "ein" });
+    expect(lohnSichten("teamleiter")).toEqual([]);
+  });
   it("⑤ EIN + lohn-04 : « loehne » suit le droit de lire les taux", () => {
-    karte({ [TL_LOHN_LESEN]: "ein", "rollen:loehne_nur_saetze_lesen": "ein" });
+    karte({ [TL_LOHN_LESEN]: "an", "rollen:loehne_nur_saetze_lesen": "ein" });
     expect(lohnSichten("teamleiter")).toEqual(["lohnauto", "lohnmonat", "lohn"]);
   });
 });
