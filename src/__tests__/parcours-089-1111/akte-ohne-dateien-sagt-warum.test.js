@@ -1,4 +1,4 @@
-// ROUGE VOULU : après « Akte anlegen und Entwurf erzeugen », un profil qui a `akte` sans `dateien` (Lagerist « material », aussi statistiker, projektmanager, unterkunft, fahrgemeinschaft) lit « Keine Berechtigung für dieses Dokument » — à verdir par la correction dans src/modules/phasec/PhaseCSchirme.jsx (akteAnlegen, l. 311)
+// VERT depuis rev-phasec 1 (renommé .rouge.test.js → .test.js par M1.ba-10, 11.11, vert sur 32m) — constat d’origine : après « Akte anlegen und Entwurf erzeugen », un profil qui a `akte` sans `dateien` (Lagerist « material », aussi statistiker, projektmanager, unterkunft, fahrgemeinschaft) lit « Keine Berechtigung für dieses Dokument » — à verdir par la correction dans src/modules/phasec/PhaseCSchirme.jsx (akteAnlegen, l. 311)
 // ============================================================
 //  PARCOURS 089 (11.11.2026) — Material / Lager · Projekte.
 //

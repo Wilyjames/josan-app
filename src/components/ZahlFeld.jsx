@@ -38,6 +38,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
   const [lokal, setLokal] = useState(extern);
   const [fehler, setFehler] = useState("");
   const fokus = useRef(false);
+  const vorher = useRef(null);   // M1.ba-10 · E4 : la valeur (point décimal) au début de la saisie
   useEffect(() => { if (!fokus.current) { setLokal(extern); setFehler(""); } }, [extern]);   // mod-components 10 : une AUTRE valeur arrive du magasin (autre fiche, formulaire vidé, enregistrement) — le « Wert unverändert » d'avant ne la concerne plus
   const ereignis = (e, wert) => ({ ...e, target: { ...e.target, value: wert, name: e.target.name } });
   const punkt = (t) => { const r = zahlEingabeLesen(t, opt); return { ...r, p: r.wert === "" ? "" : r.wert == null ? null : String(r.wert) }; };
@@ -46,7 +47,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
       <input className={className || undefined} {...rest} type="text" inputMode="decimal" autoComplete="off" lang="de"
         value={lokal}
         aria-invalid={fehler ? "true" : undefined} title={fehler ? tt(fehler) : rest.title}
-        onFocus={(e) => { fokus.current = true; if (onFocus) onFocus(ereignis(e, punkt(lokal).p ?? "")); }}
+        onFocus={(e) => { fokus.current = true; vorher.current = punkt(lokal).p ?? ""; if (onFocus) onFocus(ereignis(e, punkt(lokal).p ?? "")); }}
         onChange={(e) => {
           const t = e.target.value;
           setLokal(t);
@@ -57,6 +58,14 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           // au lieu de garder sans le savoir le dernier préfixe lisible (« 100 » de « 1000 »).
           if (onGueltig) onGueltig(r.p !== null);
           if (r.p !== null) { if (onChange) onChange(ereignis(e, r.p)); if (onWert) onWert(r.p === "" ? null : r.wert); }
+          // M1.ba-10 · E4 (M2.audit-material, material.md:72) : une frappe HORS BORNES (nombre lisible, au-delà de
+          // min/max) ne laisse plus le parent sur le préfixe tapé en chemin (« 15 » au-dessus de max 10 gardait « 1 »,
+          // un chiffre faux) : il revient à la valeur d'avant la saisie — celle que le blur affichera (« Wert unverändert »).
+          // Une frappe ILLISIBLE (« 🚗 ») garde, elle, la dernière valeur valide (rev-mab3-1111-beleg-blur).
+          else if (vorher.current !== null && zahlEingabeLesen(t, { ...opt, min: null, max: null }).wert != null) {
+            if (onChange) onChange(ereignis(e, vorher.current));
+            if (onWert) onWert(vorher.current === "" ? null : Number(vorher.current));
+          }
         }}
         onBlur={(e) => {
           fokus.current = false;
@@ -65,6 +74,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
             // Illisible : la vérité reste celle du magasin — ET ON LE DIT.
             setFehler(r.fehler + " — Wert unverändert");
             setLokal(extern);
+            if (onGueltig) onGueltig(true);   // M1.ba-10 (transverse.md:66) : la valeur du magasin est rétablie — Speichern ne reste pas gris
             if (onBlur) onBlur(ereignis(e, String(zahlAusWert(kontrolliert ? value : defaultValue) ?? "")));
             return;
           }
