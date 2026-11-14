@@ -14,7 +14,7 @@ const MAT = lies("modules/maB3/MaterialMa.jsx"), B3CSS = lies("modules/maB3/ma-b
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}☰≡✱]/u;
 
 const koepfe = (q) => [...q.matchAll(/<Kopf n="([^"]*)"/g)].map((m) => m[1]);
-const n13 = (q) => { const k = koepfe(q); const ic = /const PFS_IC = \{([\s\S]*?)\n\};/.exec(q); return k.length === 14 && !!ic && k.every((n) => /^[a-z]+$/.test(n) && new RegExp("\\n  " + n + ": \"M").test(ic[1])) && /<span className="mx-pfs-n">\{PFS_IC\[n\] \? <PfIc d=\{PFS_IC\[n\]\} \/> : null\}<\/span>/.test(q); };
+const n13 = (q) => { const k = koepfe(q); const ic = /const PFS_IC = \{([\s\S]*?)\n\};/.exec(q); return k.length === 15 && !!ic && k.every((n) => /^[a-z]+$/.test(n) && new RegExp("\\n  " + n + ": \"M").test(ic[1])) && /<span className="mx-pfs-n">\{PFS_IC\[n\] \? <PfIc d=\{PFS_IC\[n\]\} \/> : null\}<\/span>/.test(q); };
 const LABELS = ["Rückgabe / Protokoll", "Panne melden", "Push ist aktiv", "Push aufs Handy", "Problem in der Unterkunft melden"];
 const zeileVon = (q, l) => q.split("\n").filter((z) => z.includes(l) && !z.trim().startsWith("//") && !/titel:/.test(z));
 const n14 = (q) => LABELS.every((l) => { const z = zeileVon(q, l); return z.length > 0 && z.every((x) => !EMOJI.test(x.slice(Math.max(0, x.indexOf(l) - 12), x.indexOf(l)))); });
@@ -24,7 +24,7 @@ const n42 = (m, c) => /<button className="mx-btn line mx-no" data-a="mtUeb" data
   && /\.maapp \.mx-mtu-a \.mx-btn\.mx-no\{color:var\(--st-gefahr\);background:var\(--st-gefahr-fl\);/.test(c);
 
 describe("Inventaire · Profil et Material", () => {
-  it("n°13 : 14 pastilles, chacune une icône au trait connue", () => { expect(n13(PROFIL)).toBe(true); });
+  it("n°13 : 15 pastilles (T41 P57-B : + pf-dok, ma:meine_dokumente), chacune une icône au trait connue", () => { expect(n13(PROFIL)).toBe(true); });
   it("n°14 : aucun emoji devant les quatre libellés", () => { expect(n14(PROFIL)).toBe(true); });
   it("n°25 : placeholder entier", () => { expect(n25(PROFIL)).toBe(true); });
   it("n°35 : « Datum wählen » droit dans le Profil", () => { expect(n35(STIL)).toBe(true); });

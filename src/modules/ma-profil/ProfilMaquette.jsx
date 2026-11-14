@@ -50,7 +50,7 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js";
-import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
+import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js"; import { MeineDokumente, AenderungMeldenKnopf, MaOhneAkte } from "../../ma/MaProfilDokumente.jsx"; import { meineDokumenteAn } from "./p57Schalter.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
@@ -99,8 +99,8 @@ const Kopf = ({ n, t, sub }) => (
       {sub ? <p>{sub}</p> : null}
     </span>
   </div>);
-
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, unterschriften = null}) {
+const DokKarte = ({ t, sub, children }) => <section className="mx-card mx-pfs" id="pf-dok" data-anker="mitarbeiter-meine-dokumente"><Kopf n="lohn" t={t} sub={sub} /><div className="mx-pfs-b">{children}</div></section>; const DokLeer = ({ children }) => <div className="mx-none">{children}</div>;   // T41 P57-B (ma:meine_dokumente)
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, onAenderungMelden = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -163,7 +163,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
-  if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
+  if (!me) return meineDokumenteAn() ? <div className="mx-page mx-prof-page"><MaOhneAkte toast={toast} nurLesen={nurLesen} passwortAendern={(pw) => supabase.auth.updateUser({ password: pw })} ui={uiRoh} setUi={setUi} /></div> : <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;   // T41 P57-B : sous ma:meine_dokumente EIN, le compte sans fiche garde son mot de passe et apprend quoi faire
 
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
@@ -407,7 +407,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>
       </div>
     </section>) : null;
-  const sLohn = (
+  const p57 = meineDokumenteAn(); const sDok = p57 && !viewAs ? <MeineDokumente key="dok" meId={me.id} verwaltung={verwMa ? verwMa.verw : null} onAnsehen={maAnsehen} Sec={DokKarte} Empty={DokLeer} /> : null; const sLohn = (   // T41 P57-B : « Meine Dokumente » (RPC de la session : jamais sous viewAs)
     <section className="mx-card mx-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung" key="lohn">
       <Kopf n="lohn" t="MEINE LOHNABRECHNUNGEN" />
       <div className="mx-pfs-b">
@@ -444,7 +444,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.pdT ? "true" : undefined} onInput={() => klar("pdT")} {...nurLesenFeld} />
           </label>
           {!nurLesen && <button className="mx-btn line sm2" onClick={saveTel}>{tt("Speichern")}</button>}
-        </div>
+        </div>{p57 && !nurLesen ? <AenderungMeldenKnopf onOeffnen={onAenderungMelden} /> : null}
       </div>
     </section>);
   const sNachw = (
@@ -754,8 +754,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (montée par App.jsx, passée ici) est une carte du Profil, AVANT le pied (Abmelden) ;
   // au bureau, en bas de la colonne de gauche (spalten.js). Elle venait après « Abmelden », seule et en pleine largeur.
   const sUnters = unterschriften ? <div className="mx-prof-unters" id="pf-unters" key="unters">{unterschriften}</div> : null;
-  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
-  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
+  const A = [sFoto, sFolgen, sLohn, sDok, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sDok ? [sLohn, sDok] : sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
   return (
     <>
       <style>{PROFIL_STIL}</style>
