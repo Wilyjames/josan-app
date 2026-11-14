@@ -106,7 +106,7 @@ const MA_GESTEN = [
 const DISPO_GESTEN = [
   { key: "state:wa", was: "WhatsApp « gesendet »", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "setWaState({...waState,[curKey]:new Date().toISOString()})" },
   { key: "state:conf", was: "WhatsApp Bestätigung v1", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "setConf(n);best.refresh();" },
-  { key: "state:conf2", was: "WhatsApp Tag zurücknehmen", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "await bestaetigungRepository.antwort({tag:week.tag,name:cur," },
+  { key: "state:conf2", was: "WhatsApp Tag zurücknehmen", view: "wa", bereich: "bestaetigung", datei: "src/legacy/App.jsx", anker: "await bestaetigungRepository.antwort({tag:week.tag,name:" },   // 14.11.2026 ANCRE RÉÉCRITE ET DÉCLARÉE (ASM-40) : P18 (vague 3 d App.jsx) écrit `name:mae?(…):cur` — l ancre s arrête avant le nom ; unique sur e0744362ca ET sur le candidat 40
   { key: "state:ist", was: "Zeiterfassung Ist", view: "durchfuehrung", bereich: "zeitbefund", datei: "src/modules/zeitbefund/components/Zeiterfassung.jsx", anker: "await zeitbefundRepository.istSetzen({ sid: z.sid" },
   { key: "state:durchfuehrung", was: "Zeiterfassung Durchführung", view: "durchfuehrung", bereich: "zeitbefund", datei: "src/modules/zeitbefund/components/Zeiterfassung.jsx", anker: "await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid" },
   { key: "state:anwesen", was: "Zeiterfassung Präsenz", view: "durchfuehrung", bereich: "zeitbefund", datei: "src/modules/zeitbefund/components/Zeiterfassung.jsx", anker: "await zeitbefundRepository.qualifizieren({ sid: z.sid" },

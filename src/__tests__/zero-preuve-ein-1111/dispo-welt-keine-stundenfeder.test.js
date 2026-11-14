@@ -130,6 +130,10 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
       "src/lib/baustelleCascade.js": 3,                  // darfKaskade : sonder.baustelle_ueberall_loeschen
+      // 14.11.2026 · AUDITÉE (ASM-40, train 40) : verdiktSetter.js (P18, M3.plan-b) — le seul « appel » trouvé est
+      // une CITATION en commentaire (l.5, `spiegelSchreiben("state:wa",n)`) ; le module n'écrit que par le
+      // `schreiben(key, …)` que son hôte lui passe, et aucun écran ne l'importe encore. Présent seulement là où P18 l'est.
+      ...(fs.existsSync(path.join(ROOT, "src/modules/bestaetigung/verdiktSetter.js")) ? { "src/modules/bestaetigung/verdiktSetter.js": 1 } : {}),
     });
   });
 });
