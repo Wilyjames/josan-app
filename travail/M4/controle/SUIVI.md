@@ -928,3 +928,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - M5 m5/t42-a9-1114 @c7c8fe7fa4 (base fe28c08b14) : 3 fichiers +53/-3, derrière fuhrpark:fuehrerschein_nur_lesen (AUS), E64 = 0, 0 expect retiré. CONFORME → 42.
 - Décisions M4 17:22Z : A5 option 1 (DIAG, au 41) ; noms → TROUS PURGE-NOMS (aucune copie neuve) ; I0-86-GESTES → TROUS ; P12 → M5 au 40 ; P31 → A11Y au 40 ; B14 → a2-droits + A.mig au 42 (source 9642d99804) ; Empfänger ① → RAPPELS (relecture DIAG) au 41 ; ln.sakra_aendern au 42 avec P48.
 - VERLAUF n°6 : sim5-postfach ⑥ rouge par 60cd4d69f2 (RAPPELS, changement voulu SCHICHT_OHNE_ZIEL) → RAPPELS, écrivain unique, au 41.
+
+## 17:21Z — porte-rendu VERLAUF P52, reprises
+- VERLAUF porte-rendu P52 : REFUS ② (invocation courte, 4 fichiers non déclarés, écart de forme) et ⑤ (39 rouges sur 10080, non attribués). P52 déjà au 41 et contrôlé : PAS de seconde passe ; les 39 seront attribués par la ferme du gel 41. TROU d'outil signalé : ⑦ ne voit pas les clés client déclarées seulement dans une fiche (dokumente:korrektur_feld_recht) → diagnostic en lecture seule confié à VERLAUF.
+- Reprises écrites sur le bus (par les fenêtres) : ASM-40 @18cb69407, ASM-41-42 @1f5a94e7f, a2-droits @9f9b57217, A.mig @ad3674888 ; CTRL : controle/REPRISE-CTRL.md @800b5dce5.
