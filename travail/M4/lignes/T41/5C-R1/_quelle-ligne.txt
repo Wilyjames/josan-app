@@ -1,0 +1,9 @@
+# 5C-R1 · la ligne de src/__tests__/_quelle.js — à poser AVEC le bloc App.jsx, pas avant.
+# La liste AUSGELAGERT dit ce qui a quitté App.jsx. Remplacement seul, 1 ligne.
+fichier : src/__tests__/_quelle.js
+ligne : 11
+ancienne ligne EXACTE (e0744362ca) :
+export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/ma/MaPlan.jsx", "src/modules/mitteilungen/MsgsView.jsx"];   // T36 : Stammdaten, puis MaPlan (train 36), puis MsgsView (W3, train 38)
+nouvelle ligne :
+export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/ma/MaPlan.jsx", "src/modules/mitteilungen/MsgsView.jsx", "src/modules/dateien/SpeicherView.jsx"];   // T36 : Stammdaten, puis MaPlan (train 36), puis MsgsView (W3, train 38), puis SpeicherView (W1, posé au train 41 par M4 VERLAUF)
+raison : SpeicherView rejoint la liste (union de ce que les trains 36, 38 et 41 ont sorti).
