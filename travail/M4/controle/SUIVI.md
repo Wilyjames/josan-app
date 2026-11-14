@@ -1087,3 +1087,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 41 @a7d49295c2 (recascade 40 @52899929ec + cerise hotfix p1) ; 42 @79373459bd (cascade 41 + F8 complet). 40 ⊂ 41 ⊂ 42 VÉRIFIÉ. E64 0 ; 1016 / 1038. Assertions retirées au 42 : 3 lignes = ⑦ du hotfix p1, remplacée et déclarée. CONFORME. Manque au 41/42 : hotfix p2 (5da007bdfd) et p3 (DECISIONS 18:56Z : cerise 40/41/42).
 - Rouge 42 PAS neuf : ma-schreiben-nur-regel ④ (433720 A20 redéfinit app_state_schreibbar : 4e corps) → A.mig : ACTE du 4e corps.
 - exclus3.txt n'existe ni au dépôt ni au bus (fichier local de M5 r-paie-39). Liste de référence E66 v3 : travail/M3/fermes/NAVIGATEUR-18dd8c5534.txt ; p057 écarté et NOMMÉ dans chaque RENDU de ferme.
+
+## 2026-11-14T19:15:29Z — passe 19:14Z (M6.CTRL) : verrou fahrzeug_notiz_eng
+- Hotfix partie 3 @90179ae500 EN PROD (M4 19:10:55Z, err24 0), verrou rendu. Cerises 90179ae500 aux 40/41/42 (après dbf7415f25, 5da007bdfd).
+- 40 @e4f0a1111d (P12 + hotfix p1 4d57afa948 + p2 e4f0a1111d) : E64 0, 1002, CONFORME.
+- M4 19:12Z (puh1) : ordre partie 3 → notiz_eng → n°7 staging seul → preuve (le propriétaire, compte MA de test) → n°7 prod → n°8. MT-06 reste au registre avec son état (fait). P50/P52 → M5 r-paie-39 (lecture seule, rapport hors dépôt). P53 PRÉSENT (M5 vérifié).
+- `fuhrpark:fahrzeug_notiz_eng` — 3 conditions : (1) captures nav37 12:02Z EIN (console 0, externes 0, 403 : 0, 56 passages) ; seul lecteur client de la table = kraftstoff/repository.js:2580 (colonnes FAHRZEUG_SPALTEN, sans notiz/daten), identique entre aaade41fde et le gel (seuls des imports ont changé) ; l'upsert fuhrpark/repository.js:1658 = mode « tables » inactif ; (2) clé absente de PLAN-2/PLAN-4 § 4 ; migration 20261113432910 posée en prod (log) ; garde = trigger trg_95 sur read_from ; (3) aucun autre geste (hotfix rendu). VERROU POSÉ.
