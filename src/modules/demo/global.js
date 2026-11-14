@@ -1072,15 +1072,23 @@ export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }
 //  n'a pas de valeur « planung » (data/repositories/planung.js, TEAM_STANDARD).
 //  La sperre ne lisait que la carte : une carte SANS « planung » passait, et la
 //  Globale Demo écrivait alors dans plan_woche, sans préfixe demo:.
-//  Ici : en mode équipe, une carte sans valeur de plan valide compte comme
-//  `planung = tables` — SAUF si `planung:globale_demo_kv` est AN (piste (a) :
-//  la démo garde alors son plan au KV). Hors mode équipe, le plan reste au KV
-//  (planungBackend) : rien ne change. Carte absente (null) : comme avant.
+//  SOUS SA PROPRE CLÉ `planung:globale_demo_sperre`, AUS PAR DÉFAUT (décision
+//  M5 du 14.11 12:32Z, voie b, règle 5 du propriétaire : tout comportement neuf
+//  derrière un AUS). AUS : la garde se tait et la démo s'allume comme
+//  aujourd'hui. AN : en mode équipe, une carte sans valeur de plan valide
+//  compte comme `planung = tables` — SAUF si `planung:globale_demo_kv` est AN
+//  (piste (a) : la démo garde alors son plan au KV, il n'y a donc rien à
+//  refuser). Hors mode équipe, le plan reste au KV (planungBackend) : rien ne
+//  change. Carte absente (null) : comme avant.
 // ============================================================
 import { istTeamModus as g13IstTeamModus } from "../../lib/storage.js";
+import { schalterAn as g13SchalterAn } from "../../data/backendFlag.js";
 const G13_PLAN_WERTE = ["kv", "dual", "tables"];
+export const G13_SPERRE_SCHALTER = "planung:globale_demo_sperre";
 export function g13PlanungKarte(readFrom) {
   if (!readFrom || typeof readFrom !== "object") return readFrom;
+  let sperre = false; try { sperre = g13SchalterAn(G13_SPERRE_SCHALTER) === true; } catch { sperre = false; }
+  if (!sperre) return readFrom;   // AUS par défaut : la garde se tait, la démo s'allume comme aujourd'hui.
   if (G13_PLAN_WERTE.includes(readFrom.planung)) return readFrom;
   if (readFrom["planung:globale_demo_kv"] === "an") return readFrom;
   let team = false; try { team = g13IstTeamModus() === true; } catch { team = false; }

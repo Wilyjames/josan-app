@@ -15,3 +15,24 @@ Décision M2 (12.11 14:30Z) : G13 (c). (b) sans AUS, (a) derrière cet interrupt
 - Banc : `src/__tests__/g13-1112/g13-globale-demo-plan.test.js` (7/7 ; ② et ③ rouges sans le patch).
 - Retour arrière : retirer la valeur (le cache se relit toutes les 5 minutes).
 - Allumage : M2 seul, staging d'abord.
+
+---
+
+## `planung:globale_demo_sperre` — la garde d'activation de la Globale Demo (AUS)
+
+Décision M5 du 14.11.2026 12:32Z (voie b), au titre de la règle du propriétaire : tout
+comportement neuf part derrière un AUS.
+
+| valeur | effet |
+|---|---|
+| **AUS (défaut, clé absente, autre valeur)** | la garde se tait. La Globale Demo s'allume comme aujourd'hui. La garde d'origine, elle, ne bouge pas : une carte qui dit `planung = tables` en clair reste refusée, comme avant G13. |
+| **AN** | en mode équipe, une carte `read_from` SANS valeur de plan valide compte comme `planung = tables`, et la garde refuse d'allumer la démo — sauf si `planung:globale_demo_kv` est AN, auquel cas le plan de la démo reste au KV et il n'y a rien à refuser. Hors mode équipe, rien ne change. Carte absente (`null`) : comme avant. |
+
+**Pourquoi une clé à part.** `planung:globale_demo_kv` dit où la démo écrit son plan ; cette
+clé-ci dit si la garde compte le défaut d'équipe. Les mettre sur la même clé ne marchait pas :
+sous AN, le plan de la démo est déjà au KV, donc la garde n'aurait jamais rien à refuser.
+
+**Allumage.** `planung:globale_demo_sperre = an`, après contrôle de l'écran
+Diagnose › Globale Demo (activation). Code : `src/modules/demo/global.js`,
+`g13PlanungKarte` et `G13_SPERRE_SCHALTER`. Banc : `src/__tests__/g13-1112/g13-globale-demo-plan.test.js`
+(cas ③ ④ ⑤ sous AN, cas ⑥ sous AUS).
