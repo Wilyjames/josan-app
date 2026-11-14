@@ -248,3 +248,37 @@ lauf4/sceaux-morts-aucun-de-plus ②, déjà rouge sur la base nue (mesuré pour
 t42 193/193, 2611 verts ; t40 116/116, 692 verts, banc du lot 6/6.
 eslint : 6 problèmes sur material, 3 sur maTeamB1+abwesenheit — exactement ceux du gel nu,
 vérifiés l'un après l'autre sur @fe28c08b14.
+
+## Train 42 · mesure des deux items du propriétaire (15:45Z)
+Items (DECISIONS-PROPRIETAIRE.md:34, QCM n°2 07:29Z) : « Mietmaterial : suivi simple du
+remboursement de la Kaution : OUI. Fin de Baustelle = clôture du projet. »
+
+- Kaution — DÉJÀ FAIT, EN PROD, rien à coder. Le QCM n°2 répondait à une question de la
+  passation du 10.11 déjà tranchée et livrée le 11.11 (décision bus …sisj point 2, …qs4m).
+  Existant : mieteKaution.js (kautionStand, kautionFehler, kautionOffenListe) ; porte
+  mieteKautionSetzen (repository.js:3477, pose et retrait avec motif) ; écran MaterialMiete.jsx
+  (case à Rückgabe bestätigen, saisie après coup, retrait, liste « Kaution offen » compte+total) ;
+  Postfach « Kaution zurückfordern » (materialPostfach.js:64) ; Kaution par semaine et au CSV
+  (materialWoche.js). Hors coûts, montants aux seuls profils mieteGeldSicht. Aucun interrupteur.
+  Preuve audit M4 : ORDRES-INBOX-A-1.md:21 « EN PROD » ; ORDRES-LOT-13.md:341.
+  Preuve au banc, rejouée sur ma branche : miete-entscheidung-ende-kaution.test.js +
+  miete-geldsicht-loescht-keine-nebenkosten.test.js → 2 fichiers, 26 cas, verts.
+
+- Fin de Baustelle = clôture du projet — TROU RÉEL. Aujourd'hui la fin vient de DEUX sources
+  (dernier jour planifié ; baustellenArchiv des Stammdaten). La clôture du projet n'est lue
+  nulle part : mieteEnde.js n'importe rien de modules/projekte et aucun des 5 appelants de
+  mieteEndeLeser ne lui passe les projets (MaterialMiete.jsx:53, MaterialModulKopf.jsx:32,
+  MaterialPostfach.jsx:24, materialWoche.js:389, materialPostfach.js par le leser reçu).
+  Or le projet a sa clôture : projekt.archiviert / archiviertAm / archiviertVon
+  (ProjekteBereich.jsx:343, réversible), et le lien est projekt.baustellen (projekte/logic.js:81).
+  Conséquence : un projet clôturé dont la Baustelle n'a pas été archivée à la main ne donne
+  jamais « Baustelle beendet » ; le Mietmaterial dehors et la Kaution offen ne remontent pas.
+  Forme proposée à M5 : 4e source dans mieteEnde.js, projektAbschlussTag(projekte, nom) ;
+  mieteEndeLeser(weeks, stammdaten, heute, projekte) avec 4e argument OPTIONNEL (sans lui,
+  comportement identique) ; la règle du 11.11 est gardée — le plan l'emporte tant qu'il porte
+  un jour ≥ aujourd'hui, sinon la PLUS ANCIENNE des trois dates connues ; les écrans lisent
+  les projets par le motif de la maison useQuery(["projekte"], projekteRepository.liste)
+  (PhaseCSchirme.jsx:130, AuditMappe.jsx:236, NachtraegeAbrechenbar.jsx:22) — donc AUCUNE
+  ligne d'App.jsx, aucun jeton. Interrupteur AUS : material:miete_ende_projekt_abschluss.
+  Question posée à M5 : « = clôture du projet » AJOUTE la 3e date (ma lecture) ou REMPLACE la
+  règle du 11.11 ? Je pars sur AJOUTER — remplacer défait une décision déjà adoptée et en prod.
