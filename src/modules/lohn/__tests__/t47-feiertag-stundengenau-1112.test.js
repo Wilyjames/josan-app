@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 const KARTE = vi.hoisted(() => ({ werte: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" })); vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" }));   // T40 B : la règle lit le lecteur pur
 import { normSd, zuschlaegeFuer, netMinutes } from "../../../lib/lohn.js";
 import { mindestJeTag, lohnSonderfallKey } from "../logic.js";
 

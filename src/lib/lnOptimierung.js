@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 

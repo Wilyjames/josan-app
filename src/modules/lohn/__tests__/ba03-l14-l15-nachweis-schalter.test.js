@@ -7,7 +7,7 @@
 import "../../../__tests__/_ln-konformitaet-aus.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true })); vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));   // T40 B (KS-05) : nachweis.js lit l'interrupteur dans schalterKarte, le même mock y est posé
 import { normSd, statusWirkung, netMinutes, lohnVoll } from "../../../lib/lohn.js";
 import { vertragWechsel } from "../../../lib/vertrag.js";
 import { nachweisMonat, kategorienAusDaten, NACHWEIS_ZUSCHLAG_VERTRAG_TAG_SCHALTER, NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER } from "../nachweis.js";

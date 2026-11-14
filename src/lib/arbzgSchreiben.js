@@ -131,10 +131,10 @@ export function arbzgAusnahmeVorgemerkt(v, wochenTag = null) { return !!v && vor
  */
 export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
   schalter = null, protokoll = null, recht = null, vorwoche = null, nachwoche = null, ausnahmenLesen = null, ausnahmeSchreiben = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)   // HOTFIX GF : `ausnahmenLesen(von, bis)` pour les bancs
-  const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
+  const an = schalter ? schalter(ARBZG_STRENG) : (await import("./schalterKarte.js")).schalterAn(ARBZG_STRENG);
   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
   const { verstoesse } = arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche });
-  if (!verstoesse.length) return null; const gf = schalter ? !!ausnahmenLesen && !!schalter(ARBZG_AUSNAHME_GF) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_AUSNAHME_GF);   /* un banc injecte schalter ET ausnahmenLesen ensemble : jamais de réseau */ if (gf) { try { await arbzgAusnahmenLaden(neu, { lesen: ausnahmenLesen }); } catch { erfasst = new Set(); } }   // HOTFIX GF : lecture impossible → aucune exception (la porte refuse comme avant)
+  if (!verstoesse.length) return null; const gf = schalter ? !!ausnahmenLesen && !!schalter(ARBZG_AUSNAHME_GF) : (await import("./schalterKarte.js")).schalterAn(ARBZG_AUSNAHME_GF);   /* un banc injecte schalter ET ausnahmenLesen ensemble : jamais de réseau */ if (gf) { try { await arbzgAusnahmenLaden(neu, { lesen: ausnahmenLesen }); } catch { erfasst = new Set(); } }   // HOTFIX GF : lecture impossible → aucune exception (la porte refuse comme avant)
   const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
   const von = text(akteur && akteur.name);
   const genommen = []; const erfasstGenommen = [];

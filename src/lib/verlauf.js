@@ -228,7 +228,7 @@ export function akteurErwarten(an = true) { AKTEUR_ERWARTET = !!an; }
 export function akteurWirdErwartet() { return AKTEUR_ERWARTET; }
 /** Appelée à chaque acteur qui porte un profil ; rend sa désinscription. */
 export function aufAkteur(f) { AKTEUR_HOERER.add(f); return () => AKTEUR_HOERER.delete(f); }
-export function verlaufAkteur() { return AKTEUR; }
+export function verlaufAkteur() { return AKTEUR; } import { akteurLeserSetzen } from "./akteurKarte.js"; akteurLeserSetzen(() => AKTEUR);   // T40 B : datevPersonalnr lit l'acteur sans tirer le journal
 
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)

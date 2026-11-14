@@ -20,7 +20,7 @@
 //  l'écriture ne ferait pas. AUS → `{ erlaubt: true }` sans rien lire.
 // ============================================================
 import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 import { hatRecht } from "../../lib/rechte.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
 

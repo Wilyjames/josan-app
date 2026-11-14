@@ -24,7 +24,7 @@ import { lohnStamm } from "./lohn.js";
 import { ausgeschiedenerStamm, austritte } from "./stammdaten.js";
 import { tt } from "../i18n.js";
 import { hatRecht } from "./rechte.js";
-import { verlaufAkteur } from "./verlauf.js";
+import { verlaufAkteur } from "./akteurKarte.js";   // T40 B : posé par verlauf.js
 
 /** Ce que le champ laisse entrer pendant la frappe : des chiffres, cinq au plus. */
 export function datevPnrEingabe(roh) {

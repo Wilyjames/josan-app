@@ -17,7 +17,7 @@
 //      qu'une note trop douce.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // mod-notation 1111 ① : le mois d'un point est celui de Berlin
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../data/backendFlag.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
 
 export const NOTE_START = 100;
 
