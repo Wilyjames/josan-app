@@ -69,3 +69,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 14.11 03:04Z FILE-38 v2 posée en prod (24) ; 03:05Z prod = coord/train-ecrans-5 @d1566eb86a (TRAIN 38, squash).
 | 14.11 03:24Z | migration 20261113433070 (D8 ①) | staging 03:23Z, prod 03:24Z | sondes v2 @038bb77873 conformes ; AUS |
 | 14.11 04:04Z | n°9 : lnp3 + ArbZG | prod 04:01Z @86cba9abef index-1P4MHl57.js | 432680 staging 03:59Z, prod 04:00Z ; anon 401 ; err24 staging 0 |
+| 14.11 04:44Z | migration 20261113433080 (D8 ②) | staging + prod 04:44Z | sondes v2 conformes ; AUS |
