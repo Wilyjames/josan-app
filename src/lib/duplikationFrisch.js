@@ -126,6 +126,22 @@ export function duplikatGespeichert(tag, bi, vorher, {
 //  il peut être appelé plus d'une fois (reprise de la file) : la dernière
 //  copie est celle qui est écrite.
 // ------------------------------------------------------------
+// FAUTE-A2-plan-14 — « KÄSTEN NEU ZUORDNEN ». Le cas « anders » laissait la
+// copie écrite et les magasins des Kästen suivants (LN, Durchführung, chat,
+// conf2…) à leur ancien rang. La copie a une identité : sa POSITION RÉELLE k
+// dans la semaine relue dit seule le décalage juste — tout ce qui est à k ou
+// après dans la semaine sans la copie avance d'un rang, c'est-à-dire le même
+// décalage qu'une duplication du Kasten k-1. Rend k (k >= 1), ou null si la
+// copie manque, est en double, ou est en tête (rien à quoi la rattacher).
+export function kopieStelle(woche, kennung) {
+  if (!kennung) return null;
+  const K = kastenKennungen(woche);
+  const treffer = K.reduce((a, k, i) => (k === kennung ? [...a, i] : a), []);
+  return treffer.length === 1 && treffer[0] >= 1 ? treffer[0] : null;
+}
+export const DUPLIKAT_NEU_ZUORDNEN = "planung:duplikat_neu_zuordnen";   // AUS par défaut (« an » pour allumer)
+export const DUPLIKAT_NEU_ZUORDNEN_FRAGE = "Die Kopie steht an einer anderen Stelle als angekündigt. Leistungsnachweise, Durchführungen, Fotos, Kontrollen, Chats und Bestätigungen der Kästen danach jetzt um eins nachrücken lassen?";
+
 export const DUPLIZIEREN_NICHT_GESPEICHERT = "Die Kopie konnte nicht gespeichert werden (keine Verbindung oder keine Berechtigung) — es wurde nichts dupliziert. Bitte neu laden und erneut versuchen.";
 
 export async function duplikatAnlegen(week, bi, pos, kopieBauen, {
@@ -156,7 +172,11 @@ export async function duplikatAnlegen(week, bi, pos, kopieBauen, {
   // Écrite — et telle qu'annoncée ? L'ancienne suite, plus CETTE copie à `pos`.
   const soll = vorher.slice(); soll.splice(pos, 0, kastenKennungen({ blocks: [kopie] })[0]);
   if (JSON.stringify(kastenKennungen(r.woche)) !== JSON.stringify(soll)) {
-    return { ok: false, grund: "anders", text: DUPLIKAT_NICHT_NACHGEZOGEN, woche: r.woche };
+    // FAUTE-A2-plan-14 : la copie a une identité (ses sids neufs). `stelle` dit
+    // où elle est VRAIMENT dans la semaine écrite (null : absente ou ambiguë),
+    // pour que l'écran puisse proposer « Kästen neu zuordnen » (AUS).
+    return { ok: false, grund: "anders", text: DUPLIKAT_NICHT_NACHGEZOGEN, woche: r.woche,
+      stelle: kopieStelle(r.woche, kastenKennungen({ blocks: [kopie] })[0]) };
   }
   return { ok: true, woche: r.woche };
 }
