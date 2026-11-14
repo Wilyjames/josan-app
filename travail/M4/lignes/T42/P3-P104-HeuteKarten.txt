@@ -1,0 +1,52 @@
+# T42 · P3 P104, part HeuteKarten.jsx · déposé par M3.ma-b pour J4 (écrivain unique du fichier)
+# Base : origin/m4/train39-gel-1114 @e0744362ca. Fichier : 158 lignes avant et après — aucune ligne insérée ni retirée.
+# Objet : ORDRES-LOT-16 l.188 (preuves-k4 ma-cablage-2-T1:37) « Panneau : mettre le focus dans le dialog et le
+# rendre au bouton à la fermeture » — PAS EN PROD, « jamais écrit (HeuteKarten.jsx:107 gère Échap, aucun focus) ».
+# Méthode : on réutilise sheetOeffnen (src/modules/ma-design/sheetFokus.js), déjà prouvé par
+# src/__tests__/mod-rev-ma-design-1111/sheet-fokus.test.js : une seule écoute d'Échap pour la vie de la feuille,
+# focus sur « Schließen » à l'ouverture, focus rendu à l'élément d'avant à la fermeture. L'écoute d'Échap faite à la
+# main (l.107-109) disparaît donc : c'est la même fonction, en mieux.
+# VÉRIFIÉ CHEZ MOI avant dépôt (fichier remis intact ensuite, rien poussé dans votre zone) :
+#   · 81 fichiers de bancs maHeute + ma-design : 329 verts, 1 sauté ;
+#   · eslint sur le fichier : propre (le premier jet lisait zuRef.current pendant le rendu — corrigé par un useEffect).
+# Aucune clé d'interrupteur : accessibilité pure, rien de neuf à l'écran.
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 5
+ancienne: import { useEffect, useState } from "react";
+nouvelle: import { useEffect, useRef, useState } from "react";
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 8
+ancienne: import { alleszurSchichtZeilen } from "../logic.js";
+nouvelle: import { alleszurSchichtZeilen } from "../logic.js"; import { sheetOeffnen } from "../../ma-design/sheetFokus.js";   // P104 : focus + Échap de la feuille, déjà prouvés (sheet-fokus.test.js)
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 105
+ancienne:   useEffect(() => {
+nouvelle:   const xRef = useRef(null), zuRef = useRef(null);   // P104 (ORDRES-LOT-16 l.188) : le focus entre dans le dialog et revient au bouton à la fermeture
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 106
+ancienne:     if (!offen || typeof document === "undefined") return undefined;
+nouvelle:   useEffect(() => { zuRef.current = () => setOffen(null); });   // la fermeture DU MOMENT, hors rendu (jamais l'ancienne fonction)
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 107
+ancienne:     const esc = (ev) => { if (ev.key === "Escape") setOffen(null); };
+nouvelle:   useEffect(() => {
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 108
+ancienne:     document.addEventListener("keydown", esc);
+nouvelle:     if (!offen || typeof document === "undefined") return undefined;
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 109
+ancienne:     return () => document.removeEventListener("keydown", esc);
+nouvelle:     return sheetOeffnen({ doc: document, zuRef, knopf: xRef.current });   // Échap ferme, le focus va sur « Schließen », puis revient au bouton d'avant
+
+fichier: src/modules/maHeute/components/HeuteKarten.jsx
+ligne: 129
+ancienne:             <button type="button" className="mc-r" data-anker="heute.panel.schliessen" onClick={() => setOffen(null)}>{tt("Schließen")}</button></div>
+nouvelle:             <button type="button" className="mc-r" data-anker="heute.panel.schliessen" ref={xRef} onClick={() => setOffen(null)}>{tt("Schließen")}</button></div>
