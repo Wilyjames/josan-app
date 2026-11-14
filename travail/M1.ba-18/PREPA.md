@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 15:40Z — ROUGE M4 dkol CORRIGE : UK-08 ne depend plus de select (41 @917e34d34b, audit-schirm-rendu 372/372 vert, couloir 172/1605). 42 : m5/t42-leerstand-1114 @a80044de93 (ST-14 + le correctif reporte), 174/1982 vert. J attends le contenu du 42 hors ST-14.
+ETAT 15:58Z — epingle sim5-t6u ⑨ recalee 2532 -> 2701 avec la preuve item par item (41 @fe04f7df21, 42 @5b278a9cba). verwaltung+unterkunft 292/2983 verts. J attends le contenu du 42 hors ST-14.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
