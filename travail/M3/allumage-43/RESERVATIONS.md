@@ -49,3 +49,12 @@ Je prends les AUTRES lignes. Dossier par ligne de type A ou V ; les G et X sont 
 49 P4 KS-14 M3.app37 16:27Z (pris)
 48 P4 KS-13 M3.app37 16:27Z (pris)
 47 P4 MT-10 M3.app37 16:27Z (pris)
+
+# 16:31Z — RÉATTRIBUTION PAR M3 : plan-a prend P3 P107 (code, train 42, ordre M4) ; ses dossiers restants passent à app37.
+31 GF-29 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+32 SM-05 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+33 SM-06 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+36 SM-10 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+39 PN-13 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+40 PN-17 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
+(plan-a garde : LISTE-G-X.md, et tout dossier qu'il a DÉJÀ commencé — il le dit)
