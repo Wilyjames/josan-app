@@ -81,7 +81,7 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 | 35 | smart.auftragsbuch_server = ein | Le carnet de commandes SMART est préparé par le serveur. | P | josan-gedaechtnis.md (renvoi) | — | — | D | L4 | **INTERDIT (M4, relayé M5 d0fj)** : les 3 gestes de levée ne sont pas faits — (1) sonde PT409 staging ET prod, (2) les 2 bancs, (3) ligne « LEVÉE » au registre. Ces 3 gestes sont inscrits au programme du 39. |
 | 36 | app_state.ma_schreiben_nur_regel = ein | Serveur : un MA n'écrit que selon la Schreibregel (trg_15 refuse déjà) ; personne ne perd rien aujourd'hui. | 38 (432530) | — | pglite ; rendu nav « MA écrit sa journée » (maregel @3a1ef46fd1) | MA Heute | D | L4 après P38 | rendu nav attendu (hzmw) |
 | 37 | verlauf:austritt_satz_maske = an | TL et QM ne voient plus le Stundenlohn d'un MA sorti dans le Verlauf. | 38 (432780) | — | pglite 9/9 ; austritt v5 @b076ce644b | Verlauf (TL, QM) | D | L4 après P38 | rendu nav attendu (1fgb) |
-| 38 | fuhrpark:fahrzeug_notiz_eng = an | 8 profils perdent la lecture REST directe de notiz/daten des véhicules ; l'écran ne change pas. | 38 (432910) | — | pglite 19 comptes ; notiz @c4b786cbf8 | Kraftstoff-Anfrage MA (liste + TÜV) | D | L4 après P38 | rendu nav attendu (t5py/8hp4) |
+| 38 | fuhrpark:fahrzeug_notiz_eng = an | 8 profils perdent la lecture REST directe de notiz/daten des véhicules ; l'écran ne change pas. | 38 (432910) | — | pglite 19 comptes ; notiz @c4b786cbf8 | Kraftstoff-Anfrage MA (liste + TÜV) | D | L4 après P38 | **INTERDIT (etat/M4 23:55Z)** ; rendu nav attendu (t5py/8hp4) |
 | 39 | lohn:abrechnung_nur_lohn = an | Seul le Lohn écrit le décompte (art « abrechnung ») d'un Zeitbefund. | P (431400) | lohn-abrechnung-nur-lohn.md | lohn-05 pglite (16 profils × 12 gestes) | Lohn › Zeitbefund | P | L5 | — |
 | 40 | buero:alter_monat_sperre = an | Le verrou Büro juge aussi l'ancien mois au serveur (le client le fait déjà) ; rien ne change à l'écran. | P (432280) | buero-alter-monat.md | banc de la fiche | aucun | P | L5 | le plus sûr de L5 : à faire en premier |
 | 41 | lohn:bestaetigt_ein_richter = an | La paie lit « bestätigt » avec les mêmes clés que le planning. | P (client) | lohn-bestaetigt-ein-richter.md | bestaetigt-zwei-richter-1112 | Lohn › Monat | P | L5 | preuve : personnes dont le montant change |
@@ -115,6 +115,9 @@ select p.role, count(*) as comptes from public.profiles p
 select public.geld_sicht_abgleichen();   -- attendu AVANT : "material": false, geaendert tout 0
 ```
 Le résultat de l.53 va au propriétaire avec la phrase à demander : « geld_sicht.material : ces profils (n comptes) ne reçoivent plus les montants de location ; l'écran ne change pas. On allume ? »
+
+## INTERDITS D'ALLUMAGE (etat/M4 tour 23:55Z)
+ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (l.38), josan.vorwarnen (l.45), rechnung.register_v5 (l.47, avant correctif 390). Plus smart.auftragsbuch_server (l.35, 3 gestes au 39). Avant chaque lot : relire cette liste ET le registre.
 
 ## CLÉS DE FICHE SANS CODE EN PROD — reconstruit (M4 6szn : la liste brute est perdue)
 Méthode : toutes les clés citées dans le titre des 258 fiches docs/schalter de a/train38-1113 @08b744651f (215 clés) ; une clé est « sans code en prod » si elle n'apparaît ni comme chaîne dans src (hors __tests__), ni dans supabase/migrations de la prod @51b741141d. Résultat : **23**. Les 7 de l'audit qui ont leur code client en prod (4 lohn:*, anschlaege, material, verwaltung) sont DÉJÀ aux lignes 9–11 et 41–44.
