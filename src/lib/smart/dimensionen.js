@@ -102,7 +102,7 @@ export const REGEL_DIMENSION = Object.freeze({
   // La conformité : non-conformités, documents, rapport critique
   // (`lib/audit/*`, le Compliance-Radar du concept v1 §7).
   nk_wirksamkeit_offen: DIMENSION.RADAR,
-  nk_frist_ueberschritten: DIMENSION.RADAR, nk_bewertung_offen: DIMENSION.RADAR,   // QCM E4
+  nk_frist_ueberschritten: DIMENSION.RADAR,
   dokument_auffaelligkeit: DIMENSION.RADAR,
   bericht_kritisch: DIMENSION.RADAR,
   // Produite par la chaîne de remplacement (concept v1 §6, SMART v1 §5).
@@ -146,5 +146,5 @@ export function dimensionZiel(id, erlaubt) {
  *  interrupteur (`SCHALTER_REGELN`, entscheidungen.js), hors de la table
  *  REGEL_DIMENSION qui ne nomme que les règles de la maison. */
 export const SCHALTER_REGEL_DIMENSION = Object.freeze({
-  kette_schritt_wartet: DIMENSION.KETTE,
+  kette_schritt_wartet: DIMENSION.KETTE, nk_bewertung_offen: DIMENSION.RADAR,   // P84 (T41) · QCM E4 : règle à interrupteur qm:nk_bewertung_offen
 });

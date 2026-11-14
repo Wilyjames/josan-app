@@ -184,7 +184,7 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   //  Schicht a venir (2). Ce n est pas une seconde file : c est ce qui monte
   //  en tete de LA file, pour ce profil, comme pour les quatre autres lignes
   //  du §9.
-  qm: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
+  qm: ["nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
     "nachweis_laeuft_ab", "einweisung_fehlt"],
 });
 
