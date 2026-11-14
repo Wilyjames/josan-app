@@ -18,8 +18,15 @@ Tout le reste passe par des LIGNES déposées sur le bus (E54) ou par un autre c
 - **Kit joué par le coordinateur** le 14.11 à 16:57Z, staging puis prod, dans l'ordre **01 → 02 → 03 → 05 → 04**, 0 erreur. Pourquoi cet ordre : `05 · 5.0` dit où vit `pg_stat_statements` (réponse : schéma `extensions`, 1.11), que `04 · 4.3` et `05 · 5.1/5.2` écrivent en dur.
   Chiffres : `travail/M4.perf/H10-KIT-CHIFFRES-staging.txt` et `-production.txt`.
 - **42 (correctifs) : verdicts rendus, un seul correctif retenu.** Détail complet et preuves : `travail/M4.perf/H10-42-CORRECTIFS.md`.
-- **État @sha** : banc du contrat sur `m4/t42-h10-1114@9489bf2f14` (un seul fichier neuf, aucune source touchée).
-- **Prochaine étape** : quand A.mig rend 433760, rejouer le banc **avec le feu de CTRL** — attendu 11/11 vert avec la migration, 11/11 rouge sans.
+- **État @sha** : banc du contrat né sur `m4/t42-h10-1114@9489bf2f14` (11 cas). **433760 est LIVRÉE** par A.mig
+  (`m4/t42-sql-h10-1114@11e43335e7`) et rejouée : 11/11 vert avec, 11/11 rouge sans.
+  Puis **décision M4 17:32Z (a)** : le `grant execute … to service_role` retiré par A.mig est REMIS, en forme
+  gardée, sur `m4/t42-h10-grant-1114@d417f384d7` — banc **12/12** (⑪ nomme `service_role` comme seul rôle
+  autorisé), en-tête de la migration corrigé (il justifiait le retrait par des droits par défaut qui n'existent
+  pas), et fiche du kit mise à jour (tableau des quatre gestes qui écrivent).
+  `db-manifest.mjs vergleich` : 0 écart avant comme après, aucun ajout au manifeste.
+- **Prochaine étape** : rien de PERF. Il reste la greffe de `m4/t42-h10-grant-1114` dans le 42 (ASM), puis les
+  gestes du coordinateur à la pose.
 - **Rouges connus** : aucun sur cet item.
 
 ### E52 — TRAIN-40 l.29 · 40 · PERF

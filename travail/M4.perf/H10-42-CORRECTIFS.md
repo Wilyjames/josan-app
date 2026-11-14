@@ -75,16 +75,28 @@ seraient effacées du radar au premier passage du cron (le 3 du mois, 04:17). D'
 `archiv.kv_familien_befunde`, sa table, comme 150320 s'est donné `speicher_befunde`.
 
 - **Banc, ROUGE d'abord** : `src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js`,
-  branche `m4/t42-h10-1114@9489bf2f14`. 11 cas : ⓪ la migration manque (message qui nomme
+  branche `m4/t42-h10-1114@9489bf2f14`. 12 cas : ⓪ la migration manque (message qui nomme
   le fichier) · ① table + RLS + ni anon ni authenticated · ② à blanc rien n'est écrit
   · ③ chaque famille relevée avec clés et octets, `regel='keine'`, `entscheidung='offen'`
   · ④ rejoué : aucun doublon, `erstmals_gesehen` inchangée · ⑤ une décision à la main
   survit · ⑥ une famille disparue passe `vorhanden=false` et n'est jamais effacée
   · ⑦ **`aufbewahrung_inventar()` ne touche pas ces lignes** · ⑧ jamais d'écriture dans
-  app_state · ⑨ le fichier n'a ni delete/truncate/drop · ⑩ aucun GRANT à anon/authenticated.
+  app_state · ⑨ le fichier n'a ni delete/truncate/drop · ⑩ aucun GRANT à anon/authenticated · ⑪ `service_role` est le SEUL rôle autorisé (ACL lue dans `pg_proc`).
 - **Les deux états sont vérifiés** : 11 rouges sans la migration ; 11 verts avec un corps
   candidat joué dans PGlite ; candidat retiré, 11 rouges à nouveau. Le contrat est donc
   satisfiable, ⑦ comprise.
+- **LIVRÉE.** A.mig a écrit 433760 sur `m4/t42-sql-h10-1114@11e43335e7` : corps à l'octet celui du modèle,
+  à une ligne près (le `grant execute … to service_role`, retirée au titre de « 0 GRANT »). Banc rejoué sur
+  sa branche : **11/11 vert** avec la migration, **11/11 rouge** sans.
+- **Décision M4 17:32Z : (a).** Le grant est REMIS, dans la forme gardée des trois sœurs, parce que la mesure
+  a montré que les droits par défaut ne le rattrapent pas : sans lui l'ACL vaut `{postgres=X/postgres}` et
+  `service_role` reçoit « permission denied for function » ; avec lui, `{postgres=X/postgres,service_role=X/postgres}`.
+  Dans tout le dépôt, les `alter default privileges` sur les fonctions ne font que RÉVOQUER (public, anon).
+  Corrigé par PERF sur `m4/t42-h10-grant-1114@d417f384d7` (le fichier reste celui d'A.mig ; l'en-tête portait
+  cette justification fausse, elle est remplacée par le fait mesuré pour que personne ne retire la ligne deux fois).
+  Banc : **12/12 vert** avec la ligne ; sans elle, **⑪ seule tombe** (11 verts). `db-manifest.mjs vergleich` :
+  **0 écart avant comme après**, donc aucun ajout au manifeste (la fonction est déjà déclarée entière sous
+  `funktion:`/`koerper:` dans `ausstehend`).
 - **Modèle pour A.mig** : `travail/M4.perf/433760-MODELE-pour-A.mig.sql` — un corps prouvé
   vert contre ce banc. Ce n'est PAS une migration : le numéro, l'en-tête, le nom, le
   ROLLBACK et l'ordre appartiennent à A.mig, et ce corps n'a été posé nulle part.
