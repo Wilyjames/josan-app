@@ -1187,3 +1187,36 @@ function blindRefus(key) {
 }
 /** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
 SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { const nein = (text) => { startSchirmSagt(text); throw new Error(text); }; if (!welten[umgebung]) nein(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; if (!String(welten.produktion.url || "").trim()) nein(`[${umgebung}] Adresse fehlt im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall auf die Produktion.`); /* 13.11 (s-rouges37) : adresse ABSENTE : refus qui NOMME la variable (avant : « ohne Host ») */ let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; nein(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); } /* le throw au chargement laisse l'écran de démarrage (#boot0, index.html) seul : il dit POURQUOI, sous l'ancre de public/boot-wache.js (qui n'ajoute alors pas son « Server nicht erreichbar ») */ function startSchirmSagt(text) { try { const d = typeof document !== "undefined" ? document : null; const b = d && d.getElementById ? d.getElementById("boot0") : null; if (!b || b.querySelector("[data-anker='boot.wache']")) return; const box = d.createElement("div"); box.setAttribute("role", "alert"); box.setAttribute("data-anker", "boot.wache"); box.setAttribute("data-grund", "umgebung"); box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px"); const t = d.createElement("div"); t.setAttribute("style", "font-weight:800;font-size:var(--fs-xl);margin-bottom:6px"); t.textContent = "Die App startet hier nicht"; const u = d.createElement("div"); u.setAttribute("style", "color:#9AA6B5"); u.textContent = text; box.appendChild(t); box.appendChild(u); (b.querySelector(".b0c") || b).appendChild(box); } catch { /* écran muet : l'erreur part quand même */ } }
+// L-REFUS-9 · ba04-7 (12.11.2026, fin de fichier : liens LAUF 4) — LE 403 ATTENDU NE PART PLUS, DERRIÈRE UN INTERRUPTEUR.
+// La première écriture d'une clé « à part » dont la ligne manque (lue absente, `erwartung.da === false`, pas lue en part)
+// part par REST (`insert … select("version")`) ; quand la session ne peut pas LIRE la ligne, le RETURNING tombe sur la
+// SELECT-Policy (et `app_state_einfuegen_nur_lesbar`) : 403 en console, puis K08.3b la rejoue par app_state_eigen_schreiben.
+// C'est CONNU d'avance : le serveur le dit (`app_state_lesbar(p_key)`, exec authenticated). Réponse `false` → la part
+// d'emblée, avec les mêmes marques que K08.3b. Réponse `true`, erreur, ou part refusée → le chemin d'avant.
+// INTERRUPTEUR `app_config.read_from["ecrire:direkt_part"] = "ein"` (docs/schalter/ecrire-direkt-part.md), AUS par
+// défaut : AUS, `set` rend la promesse MÊME de l'écriture d'avant (fonction non async, aucun appel de plus) — mot pour mot.
+const vorDirektPart = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = function setDirektPart(key, value, erwartung) {
+  if (!direktPartAn()) return vorDirektPart.call(this, key, value, erwartung);
+  return direktPartSet.call(this, key, value, erwartung);
+};
+function direktPartAn() {
+  try { return !!readFromKarteFn && (readFromKarteFn() || {})["ecrire:direkt_part"] === "ein"; } catch { return false; }
+}
+async function direktPartSet(key, value, erwartung) {
+  if (await direktUeberPart(key, erwartung)) {
+    try {
+      const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+      eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
+      return r;
+    } catch (e) { if (e && e.kollision) throw e; /* part refusée, réseau : le chemin d'avant juge */ }
+  }
+  return vorDirektPart.call(this, key, value, erwartung);
+}
+async function direktUeberPart(key, erwartung) {
+  try {
+    if (!eigenSchluessel(key) || !erwartung || erwartung.da !== false || eigenGelesen.hat(aktuellesKonto, key)) return false;
+    const { data, error } = await supabase.rpc("app_state_lesbar", { p_key: key });
+    return !error && data === false;
+  } catch { return false; }
+}
