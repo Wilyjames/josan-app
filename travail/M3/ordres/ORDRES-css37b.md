@@ -115,10 +115,10 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 |---|---|---|
 | h0qw | koepfe P2 + koepfe-direkt, réécrits sur 432400, numéro neuf | PAS EN PROD : m2/koepfe-direkt-1112@01aaed3445, m2/koepfe-mesure-1112@a05dca0217, m2/koepfe-schluessel-1112@5d4a47e3d6 ni en prod ni au 39 ; seule la P1 est en prod (supabase/migrations/20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql @86cba9abef) ; réécriture P2 « jamais écrite » (aucune branche trouvée) |
 | h0qw | AD-4 prorata (Verwaltung), éteint derrière une clé | PAS EN PROD : m2/verwaltung-ad4-prorata-1111@825dde3edb ; reste porté par m3/fix-verw-2-reste-39-1113@f2213a7a23, ni en prod ni au 39 |
-| h0qw | l-perf, après le hotfix index, ne garder que ce qui gagne | PAS EN PROD : a/l-perf-1111@3fadf21efd ni en prod ni au 39 ; mesure nav37 non trouvée |
+| h0qw | l-perf, après le hotfix index, ne garder que ce qui gagne | PAS EN PROD : a/l-perf-1111@3fadf21efd ni en prod ni au 39 ; aucun message après le verdict (aucune mesure nav37, aucun porteur nommé trouvé) |
 | h0qw | smart-ki-36, code monté, clé éteinte | DÉJÀ EN PROD : m2/smart-ki-36-1112@c96bad0c29 et m2/smart-ki-schalter-1112@16e092c2cf ancêtres de @86cba9abef |
 | h0qw | design-stamm5-refus, avec jeton App.jsx et contrôle visuel | PAS EN PROD : m3/design-stamm5-39-1113@568eb9e620 (livré, RENDU …4rov) ni en prod ni au 39 (halte) |
-| h0qw | mod-tutorial comme base du tutoriel 13 chapitres | PAS EN PROD : m3/tutorial-13-39-1113@58fdd91534 et a/mod-tutorial-1111@aa7ba1d191 ni en prod ni au 39 |
+| h0qw | mod-tutorial comme base du tutoriel 13 chapitres | PAS EN PROD : m3/tutorial-13-39-1113@58fdd91534 et a/mod-tutorial-1111@aa7ba1d191 ni en prod ni au 39 ; RENDU livré 20261113T222657Z, jamais monté |
 | h0qw | zero-g38 PDF (429880), 431360, 20261108990000 : pris SI A.mig montre un apport | PAS EN PROD : m2/zero-g38-pdf-1111@aa0d06acb9 ; preuve A.mig non trouvée sur le bus |
 | h0qw | « la vidéo » : à décrire par M3 avant verdict | réponse non trouvée sur le bus |
 
