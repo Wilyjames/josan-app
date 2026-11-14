@@ -5434,7 +5434,7 @@
    "tor": "fuhrparkAbzugRepository.ablehnen",
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:104",
    "eingabe": {
-    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis vt2609-erg-lauf4-bg2>",
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg2»>",
     "grund": "LAUF 4, essai : Bescheid an den Halter adressiert, kein Abzug",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -5520,7 +5520,7 @@
    "tor": "fuhrparkAbzugRepository.bestaetigen",
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:77",
    "eingabe": {
-    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis vt2609-erg-lauf4-bg1>",
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
     "monat": "2026-11",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -11546,7 +11546,7 @@
    "tor": "fuhrparkAbzugRepository.bestaetigen",
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:77",
    "eingabe": {
-    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis vt2609-erg-lauf4-bg4>",
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg4»>",
     "monat": "2026-11",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
