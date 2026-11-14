@@ -542,7 +542,7 @@ async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.
   if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
-    const e = new Error((code === "monat_geschlossen" && data.meldung) || PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);   // T14 : la phrase du serveur NOMME le mois
+    const e = new Error((code === "monat_geschlossen" && data.meldung) || PLAN_TABELLEN_REFUS[code] || (code === "woche_archiviert" ? WOCHE_ARCHIVIERT_TEXT : "") || `plan_woche_schreiben: ${code}`);   // T14 : la phrase du serveur NOMME le mois ; F3 : la semaine archivee a la sienne
     e.code = code;
     e.kaesten = (data && data.kaesten) || [];
     throw e;
@@ -640,7 +640,7 @@ async function listWeeksTables() { if (demoWeltOhneNetz()) return null; if (demo
   wurf(error, "plan_wochen (index)");
   const tags = (data || []).map((r) => r.tag).filter(Boolean);
   return tags.length ? tags : null; // même contrat que plan:index absent
-}
+} const WOCHE_ARCHIVIERT_TEXT = "Diese Woche ist archiviert und kann nicht mehr geschrieben werden."; export const WOCHE_ARCHIV_SCHALTER = "plan.woche_archivieren"; export function wocheArchivAn() { try { return !DEMO && istTeamModus() && _archivKarte()[WOCHE_ARCHIV_SCHALTER] === "ein"; } catch { return false; } } let _archivSatz = null; export function _wocheArchivFuerBank() { _archivSatz = null; } async function archivierteWochen() { if (!wocheArchivAn()) return null; if (_archivSatz && Date.now() - _archivSatz.t < 30000) return _archivSatz.p; const p = (async () => { const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) return null; const { data, error } = await supabase.from("plan_wochen").select("tag,deleted_at").not("deleted_at", "is", null); if (error) return null; return new Set((data || []).filter((r) => r && r.tag && r.deleted_at).map((r) => r.tag)); })().catch(() => null); _archivSatz = { t: Date.now(), p }; const s = await p; if (!s) _archivSatz = null; return s; } async function ohneArchiv(tags, leer = null) { if (!Array.isArray(tags) || !tags.length || !wocheArchivAn()) return tags; const s = await archivierteWochen(); if (!s || !s.size) return tags; const r = tags.filter((t) => !s.has(t)); return r.length ? r : leer; } async function archivKvSperre(tag, ausKv) { if (!ausKv || !wocheArchivAn()) return ausKv; const s = await archivierteWochen(); return s && s.has(tag) ? null : ausKv; } import { readFromKarte as _archivKarte } from "../backendFlag.js";   // 12.11 · M2 ARCHIV (20261111429970, read_from["plan.woche_archivieren"] = "ein", fiche docs/schalter/plan-woche-archivieren.md) : une semaine dont la ligne plan_wochen porte deleted_at ne revient ni par plan:index (listWeeks, writeIndex) ni par la copie KV (readWeek, wochenLesen). AUS (absent, autre valeur), DÉMO, hors équipe : rien ne change, aucune requête. Ligne neutre : planung.js est cité par numéro de ligne.
 
 // ============================================================
 //  10.09.2026 · VT10F-G1-003 — LA FRONTIÈRE NEGATIVE RIGHTS DU PLAN.
@@ -890,7 +890,7 @@ const _planungRepositoryRoh = {
   //  ainsi la retient par `planBasisUebernehmen`.
   async readWeek(tag, { basis = true } = {}) {
     if ((await planungBackendBereit()) !== "tables") {
-      const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
+      const w = await archivKvSperre(tag, await kv.readWeek(tag)); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
     }
@@ -899,7 +899,7 @@ const _planungRepositoryRoh = {
     const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
     const kvPanne = ausKv ? null : kvPanneFuer(tag); if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
-    const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
+    const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : await archivKvSperre(tag, ausKv);   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
@@ -1151,12 +1151,12 @@ const _planungRepositoryRoh = {
    *  ajoutées à la fin. */
   async listWeeks() {
     // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①) · R3.5.5 EXT-27 H3b : lue PENDANT l'attente (indexMitEntscheidung)
-    return indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() });
+    return ohneArchiv(await indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() }));   // 12.11 · M2 ARCHIV : sous EIN, sans les semaines archivées (l.643)
   },
 
   /** plan:index : écrit AUSSI en 'tables' — c'est lui qui porte les semaines
    *  vides (les tables ne les représentent pas) et l'ordre de navigation. */
-  async writeIndex(tags) { await kv.writeIndex(tags); },
+  async writeIndex(tags) { await kv.writeIndex(await ohneArchiv(tags, [])); },   // 12.11 · M2 ARCHIV : sous EIN, persistAll ne remet pas une semaine archivée dans plan:index (l.643)
 };
 // 17.09.2026 — LE PLAN PASSE PAR SA GARDE (lib/torwache.js). `writeWeek`
 // demandait deja le droit lui-meme (`planRechtFehler`, VT10F-G1-003) ; ses
@@ -1311,9 +1311,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
     try {
       const p = kvWerte["plan:week:" + tag];
       const ausKv = p ? unpackWeek(p) : null;
-      if (!tables) { if (basis) basisMerken(tag, ausKv); je.set(tag, ausKv); return; }
+      if (!tables) { const kvA = await archivKvSperre(tag, ausKv); if (basis) basisMerken(tag, kvA); je.set(tag, kvA); return; }
       const w = ausTab.get(tag);
-      const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
+      const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : await archivKvSperre(tag, ausKv);
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); }
