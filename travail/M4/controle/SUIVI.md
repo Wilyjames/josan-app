@@ -743,3 +743,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - ASM-40 @dd7a305bff : contient le gel 8c2971bf27 et a4a90bc902. Delta = 1 banc témoin. 0 trailer, 0 modèle. Contrôlé.
 - a2-droits : 433735 ACCEPTÉE (RELECTURE-433735.md, 21/21). Elle entre avec t42-sql, après t41-sql.
 - ASM-41-42 : cascade à partir du 40 @dd7a305bff.
+
+## 13:40Z
+- SOCLE (b) mesuré : antraege / sonstige_antraege « aus » sous EIN = garde Eigen du KERN v2i (20261101565000 l.133-134), PAS un défaut 40–42. (a), (b) et (c) vont dans TROUS D7-BANC (porteur SOCLE, après 43). Option proposée : 1 assertion dans son cas (d) au 42 → à M4.
