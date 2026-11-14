@@ -1,0 +1,110 @@
+// ============================================================
+//  LAUF 4 · P2 B9 (train 42) — CE QUI SORT DE L'APPAREIL DANS UN RAPPORT
+//  D'ERREUR : LES URL RELATIVES GARDENT LEURS PARAMÈTRES, ET UN JWT PASSE EN
+//  ENTIER.
+//
+//  LE REGISTRE (TRAIN-42.txt:33) :
+//    « P2 B9 | Jetons dans les erreurs : errorLog coupe aussi les URL relatives
+//      à paramètres et masque les JWT (eyJ…) »
+//  Relevé « JAMAIS FAIT » (travail/M3/couverture/lnp3.md:87).
+//
+//  CE QUE FAIT `fehlerBereinigen` AUJOURD'HUI (errorLog.js:117-129). Il nettoie
+//  un texte AVANT qu'il quitte l'appareil, et c'est le seul filtre : les trois
+//  champs envoyés au serveur (`kategorie`, `quelle`, `message`, dans `anServer`)
+//  passent tous par lui. Il coupe : les UUID, les adresses e-mail, les nombres
+//  de quatre chiffres et plus, et la query d'une URL.
+//
+//  LES DEUX TROUS.
+//
+//  ① LES URL RELATIVES. `URL_PARAM_RE` exige un schéma :
+//       /([a-z][a-z0-9+.-]*:\/\/[^\s?#]*)[?#][^\s]*/gi
+//     Le `://` est obligatoire. Or une application à page unique ne fabrique
+//     presque jamais d'URL absolue : ses appels sont `/rest/v1/…?apikey=…`,
+//     `/auth/v1/token?grant_type=…`, et c'est exactement ce que porte le message
+//     d'un `fetch` qui échoue. La partie qui compte — ce qui suit le `?` — part
+//     donc telle quelle.
+//
+//  ② LES JETONS. Rien ne masque un JWT. On pourrait croire que `ZAHL_RE`
+//     (quatre chiffres ou plus) en abîme assez pour le rendre inutile : non.
+//     Un JWT est du base64url, surtout des lettres ; des suites de quatre
+//     chiffres y sont rares. Il arrive donc au serveur quasiment entier — et un
+//     jeton entier, c'est une session que quelqu'un peut reprendre.
+//
+//  POURQUOI ÇA COMPTE PLUS QUE « UNE FUITE DE PLUS ». Ce fichier est écrit pour
+//  être le dernier filet : son en-tête dit « Nettoie un texte avant qu'il quitte
+//  l'appareil ». Un filet qui laisse passer précisément les deux choses qui
+//  ouvrent une porte — l'adresse appelée avec ses paramètres, et le jeton qui
+//  l'autorise — ne protège que ce qui n'avait pas besoin de l'être.
+//
+//  CE BANC EST ÉCRIT AVANT LE CORRECTIF ET DOIT ÊTRE ROUGE.
+//  Les essais « TÉMOIN » tiennent ce qui marche déjà et ne doit pas bouger.
+// ============================================================
+import { describe, expect, it } from "vitest";
+import { fehlerBereinigen } from "../../modules/diagnose/errorLog.js";
+
+//  Un JWT de forme réaliste, entièrement inventé (aucune donnée réelle).
+const JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhYmMiLCJyb2xlIjoiYW5vbiJ9.QmFuY1NpZ25hdHVyZU51ckZ1ZXJEZW5CYW5j";
+
+describe("B9 · ① les URL RELATIVES perdent aussi leurs paramètres", () => {
+  it("un appel REST relatif ne part pas avec sa query", () => {
+    const t = fehlerBereinigen("Failed to fetch /rest/v1/mitarbeiter?select=*&apikey=geheim123");
+    expect(t, "ce qui suit le ? ne doit pas sortir").not.toContain("apikey=");
+    expect(t, "ni la valeur").not.toContain("geheim123");
+    expect(t, "mais le chemin reste lisible — un rapport doit rester utile").toContain("/rest/v1/mitarbeiter");
+  });
+
+  it("le fragment relatif aussi (une route d'app peut porter un jeton)", () => {
+    const t = fehlerBereinigen("navigation /app/profil#token=geheim123 fehlgeschlagen");
+    expect(t).not.toContain("token=");
+    expect(t).not.toContain("geheim123");
+    expect(t, "le chemin reste").toContain("/app/profil");
+  });
+
+  it("TÉMOIN · une URL ABSOLUE est toujours coupée, exactement comme avant", () => {
+    const t = fehlerBereinigen("POST https://exemple.test/auth/v1/token?grant_type=password fehlgeschlagen");
+    expect(t).toContain("https://exemple.test/auth/v1/token");
+    expect(t).not.toContain("grant_type");
+  });
+
+  it("TÉMOIN · un texte SANS URL n'est pas mutilé par la règle neuve", () => {
+    //  Le piège d'un filtre trop large : « Wo ist die Schicht? Sie fehlt »
+    //  ne doit pas perdre sa fin sous prétexte qu'il y a un point d'interrogation.
+    const t = fehlerBereinigen("Wo ist die Schicht? Sie fehlt im Plan");
+    expect(t).toContain("Sie fehlt im Plan");
+  });
+});
+
+describe("B9 · ② un JWT est masqué", () => {
+  it("un jeton nu ne sort pas", () => {
+    const t = fehlerBereinigen(`Authorization Bearer ${JWT} abgelehnt`);
+    expect(t, "aucun morceau du jeton").not.toContain("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+    expect(t, "ni sa charge utile").not.toContain("eyJzdWIiOiJhYmMiLCJyb2xlIjoiYW5vbiJ9");
+    expect(t, "le reste du message survit").toContain("abgelehnt");
+  });
+
+  it("un jeton glissé dans une query relative ne sort pas non plus", () => {
+    const t = fehlerBereinigen(`GET /rest/v1/woche?access_token=${JWT}`);
+    expect(t).not.toContain("eyJ");
+  });
+
+  it("TÉMOIN · un mot qui commence par « eyJ » sans être un jeton reste lisible", () => {
+    //  Un masque qui mordrait sur n'importe quoi rendrait les rapports illisibles.
+    //  Un JWT a trois parties séparées par des points ; « eyJardin » n'en est pas un.
+    const t = fehlerBereinigen("eyJardin konnte nicht geladen werden");
+    expect(t).toContain("eyJardin");
+  });
+});
+
+describe("B9 · TÉMOINS — les nettoyages d'avant ne bougent pas", () => {
+  it("UUID, e-mail, nombres longs : inchangés", () => {
+    const t = fehlerBereinigen("ma 123e4567-e89b-42d3-a456-426614174000 kontakt a@b.test nr 123456");
+    expect(t).toContain("{uuid}");
+    expect(t).toContain("{email}");
+    expect(t).not.toContain("123456");
+  });
+
+  it("la coupe à la longueur maximale tient toujours", () => {
+    expect(fehlerBereinigen("x".repeat(500)).length).toBeLessThanOrEqual(300);
+    expect(fehlerBereinigen("x".repeat(500), 40).length).toBeLessThanOrEqual(40);
+  });
+});
