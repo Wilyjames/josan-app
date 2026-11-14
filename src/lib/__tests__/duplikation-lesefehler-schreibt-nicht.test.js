@@ -19,7 +19,8 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet, kontoWerteVergessen } from "../storage.js";
 import { _leseFehlerVergessen } from "../leseFehler.js";
 import { nachDuplikationReindexieren } from "../baustelleCascade.js";
-import { duplikationSchreiben } from "../duplikationSchreiben.js";
+import { duplikationSchreiben, DUPLIKAT_LESUNG_STRENG } from "../duplikationSchreiben.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";   // P97 · a2-droits ② : le durcissement est derrière une clé AUS ; ce banc mesure le comportement SOUS EIN
 
 const WOCHE = "2026-W45";
 let echt, server, fallen, schreibungen;
@@ -30,6 +31,7 @@ beforeEach(() => {
   _leseFehlerVergessen();
   kontoWerteVergessen();
   setDemo(false);
+  _readFromFuerBank({ [DUPLIKAT_LESUNG_STRENG]: "an" });   // P97 : sans la clé, l'app écrit comme avant (l'état de la prod)
   globalThis.window = globalThis.window || {};
   echt = globalThis.window.storage;
   server = {};

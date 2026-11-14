@@ -83,13 +83,27 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
     expect(kvWochenLesungen(), "la copie KV est relue, comme avant").toBeGreaterThan(0);
   });
 
-  it("EIN : la sauvegarde lit les tables SEULES — la copie KV n'est plus relue", async () => {
+  it("EIN, la semaine EST dans les tables : la copie KV n'est plus relue", async () => {
     await laden({ schalter: { "plan:schreiben_eine_lesung": "an" } });
     expect(P.planSchreibenEineLesungAn()).toBe(true);
+    const W2 = await import("../../lib/woche.js");
+    faux.antworten.plan_woche_lesen = { woche: W2.packWeek(woche()), gelesen: null };   // les tables RENDENT la semaine : c'est le seul cas où le KV se saute
     await P.planungRepository.readWeek(TAG).catch(() => {});   // même départ que le cas AUS : l'écran a lu, la base est posée
     kvGets.length = 0;
     await P.planungRepository.writeWeekZusammengefuehrt(TAG, woche()).catch(() => {});
     expect(kvWochenLesungen(), "plus de seconde lecture par pause de frappe").toBe(0);
+  });
+
+  it("EIN, mais la semaine n'est PAS dans les tables : la copie KV est lue quand même (relecture a2-droits ①)", async () => {
+    // Sans cette garde, les tables rendent null, la copie KV n'est pas lue, la
+    // base de la fusion devient null — et la sauvegarde suivante peut écraser
+    // la semaine que seul le KV portait. On ne saute donc la copie KV QUE si
+    // les tables ont vraiment rendu la semaine.
+    await laden({ schalter: { "plan:schreiben_eine_lesung": "an" } });
+    await P.planungRepository.readWeek(TAG).catch(() => {});
+    kvGets.length = 0;
+    await P.planungRepository.writeWeekZusammengefuehrt(TAG, woche()).catch(() => {});
+    expect(kvWochenLesungen(), "tables vides → la copie KV est lue, comme avant").toBeGreaterThan(0);
   });
 
   it("EIN : la lecture ORDINAIRE n'est pas touchée (chargement, écrans)", async () => {
