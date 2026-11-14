@@ -251,7 +251,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
     if (viewAs) return sperrHinweis();
-    if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
+    if (p1.length < 10) { markBad("pw1"); return toast(tt("Passwort: mindestens 10 Zeichen"), "warn"); }   // T-02b (M2.audit-transverse, 11.11) : le plancher de 10 d'AuthGate.jsx:974, aussi ici — M1.ba-01
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
     if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
     try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }

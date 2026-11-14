@@ -28,7 +28,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
@@ -44,7 +44,7 @@ import {
 import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js"; import { mitNetzWache } from "../netzWache.js";
 import { SCHWELLEN } from "../regeln.js";
-import { hatRecht } from "../../../lib/rechte.js";
+import { hatRecht } from "../../../lib/rechte.js"; import BautagebuchBuero from "../../bautagebuch/components/BautagebuchBuero.jsx";   // T48
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -265,7 +265,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
      mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
      (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
-    <div className="jt-tor rf-qm-doku" data-anker="dokumentation">
+    <div className="jt-tor rf-qm-doku" data-anker="dokumentation"><ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" />
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
@@ -426,7 +426,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
-
+      {kundenVariante && <BautagebuchBuero spanne={spanne} />}{/* T48 : les entrées du Bautagebuch et leurs cases « an Auftraggeber freigeben » (AUS : rien) */}
       {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
           versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
           se rouvre telle qu'elle est partie. */}

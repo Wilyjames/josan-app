@@ -31,3 +31,11 @@ Bancs repris : src/__tests__/parcours-083-1111/p083-4-postfach-liter-dezimalkomm
 
 ## Relance au premier plan (tête ca405315ac)
 `npx vitest run --maxWorkers=4 src/modules/dateien` + 99 bancs extérieurs lisant le domaine → exit 0 (142 fichiers, 2709 passés, 2 ignorés) ; `npx eslint src/modules/dateien/` → exit 0. Aucun rouge.
+
+## Complément — parcours 016 (chef de groupe 5)
+| id | gravité | fichier:ligne | entrée → obtenu → attendu |
+|---|---|---|---|
+| P016-F5 | majeure | BaustellenPostfach.jsx:360-363 + logic.js `lnPlanMarkeSetzen` | Teamleiter dépose un LN → dépôt réussi mais toast « Keine Berechtigung … Einsatztabelle » → aucune erreur ; la marque `ln = "X"` du plan n'est posée que si la porte `plan` l'accepte (aucun droit changé) |
+| P016-F3 | majeure | BaustellenPostfach.jsx:710 | déjà corrigé par REV 8 (`postfachStartKey`, ca405315ac) ; banc du parcours repris, vert |
+Bancs repris : src/__tests__/parcours-016-1111/postfach-ln-depot-fehler.test.js, postfach-start-kw.test.js.
+REV 12 (même famille que F5) : `addRechnung` (l.400), `delLn` (l.1051), `delRechnung` (l.1090) passent par `planSchreiben` — la marque du plan seulement pour qui peut l'écrire. Banc REV 12.

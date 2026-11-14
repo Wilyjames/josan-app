@@ -231,6 +231,36 @@ export function hausKonfliktSatz(konflikte = []) {
 /** La phrase de l'avertissement, une seule fois écrite : « B3 belegt
  *  2026-09-14–2026-09-18 · Max Mustermann ». Elle NOMME le lit, les nuits et
  *  la personne déjà là — un avertissement qui ne nomme rien ne sert à rien. */
+// ============================================================
+//  PR-dispo-c-09 (r28, 11.11.2026) — LA MAISON PLEINE SE DIT AU GESTE.
+//  `belegen` ne pesait que le lit NOMMÉ et les AUTRES maisons : trois
+//  séjours sur une maison d'une place passaient « Belegt ✓ ». Règle 15 :
+//  ALERTE, JAMAIS BLOCAGE — le séjour s'écrit, la phrase part avec lui.
+//  `platzBelegung` : le plus grand nombre de séjours DÉJÀ là une même nuit
+//  de la période du candidat (sans `bis` : 62 nuits, horizon de la phrase).
+// ============================================================
+export function platzBelegung(u, kandidat, { ausser = null } = {}) {
+  const von = tag(kandidat && kandidat.von);
+  if (!u || !von) return 0;
+  const bis = tag(kandidat.bis) || null;
+  const andere = ((u && u.belegungen) || []).filter((b) => b && b.id !== ausser && b.id !== (kandidat && kandidat.id)
+    && zeitraumUeberlappt(b.von, b.bis, von, bis || ""));
+  let max = 0;
+  const d = new Date(von + "T12:00:00Z");
+  for (let i = 0; i < 400; i++) {
+    const t = d.toISOString().slice(0, 10);
+    if (bis ? t > bis : i >= 62) break;
+    const n = andere.filter((b) => deckt(b, t)).length;
+    if (n > max) max = n;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return max;
+}
+export function platzWarnungText(u, schonDa = 0) {
+  const p = +(u && u.plaetze) || 0;
+  return p > 0 && schonDa >= p ? `Haus voll: ${schonDa + 1}/${p} Plätze in diesem Zeitraum` : "";
+}
+
 export function bettWarnungText(bett, konflikte = []) {
   if (!konflikte.length) return "";
   return konflikte
@@ -605,6 +635,19 @@ export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   // et c'est bien 0 qu'il faut dire, pas un montant qui déclenche une alerte
   // « ça coûte pour rien » sur un engagement qui n'a pas commencé.
   const mois = tag(datum).slice(0, 7);
+  // AUDIT 1111 · aup-uk-01 (M1.ba-06) — UN BAIL CLOS NE REND PAS LA MAIN À LA FICHE.
+  // Quand TOUS les baux de la maison sont clos (Storniert, ou Beendet avec un terme
+  // passé), aucun n'est actif : le repli lisait `u.kostenMonat` (fiche U4, sans terme)
+  // et le loyer courait sans fin — fausses dettes, faux Leerstand, Statistik gonflée.
+  // Les contrats font foi ; seul un « Beendet » SANS terme (ancien stock) garde le repli.
+  {
+    const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id));
+    const zu = (v) => vertragStorniert(v) || clean(v.status) === "Beendet";
+    if (eigene.length && eigene.every(zu) && !eigene.some((v) => !vertragStorniert(v) && !tag(v.bis))) {
+      const enden = eigene.filter((v) => !vertragStorniert(v)).map((v) => tag(v.bis));
+      if (!enden.length || enden.every((e) => e < tag(datum))) return 0;
+    }
+  }
   const ab = aktivAb(u);
   if (ab && mois < ab) return 0;
   // n°253 : le TERME vient de la même autorité que le montant.

@@ -275,7 +275,7 @@ export function gueltigerSchritt(schritte, ab, richtung = 1, sichtbar = () => tr
 //  une fois sur un écran pour un profil, il s'éteint ; la visite reste
 //  ouverte à tout moment par le bouton. Rien ne se lance de soi-même.
 // ------------------------------------------------------------
-export const ANGEBOTEN_SEITEN_KEY = "josan:tutorial:angeboten-seiten";
+import { ANGEBOTEN_SEITEN_KEY } from "./schluessel.js"; export { ANGEBOTEN_SEITEN_KEY };
 
 function angebotenLesen(speicher) {
   if (!speicher || typeof speicher.getItem !== "function") return null;

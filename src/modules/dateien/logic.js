@@ -25,9 +25,10 @@ import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleite
 import { sidFuer } from "../../lib/schichtId.js";
 import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";
 import { dayDate } from "../../lib/dates.js";
+import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
 import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2 · P016-F5
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -307,7 +308,7 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
       dateien: (Array.isArray(b.dateien) && b.dateien.length
         ? b.dateien : [b.dateiId]).filter(Boolean),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
-      maName: (anf && anf.name) || "", note: z.note || "",
+      maName: (anf && anf.name) || clean(b.erfasstVon) || "", note: z.note || "",   // AUDIT 1111 · aup-dt-01 (VT #124) : un Beleg déposé sans demande nomme qui l'a déposé
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
       herkunft: herkunftText(z), // qui a rattaché ce Beleg au chantier, et quand
     });
@@ -509,15 +510,79 @@ export async function dateiLaden(laden, fileId, online = true) {
   if (datei) return { datei, fehler: "" };
   return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
 }
-
-/** 016-F5 : la marque « ln = X » du plan n'est posée que si la porte du plan l'accepte (Teamleiter : non).
- *  Le dépôt du LN au Postfach suit la garde `dateien` ; le plan, sa propre porte. postfachLn lit state:ln,
- *  la marque n'est pas nécessaire à la lecture. Rend true si la marque est posée. */
+// ------------------------------------------------------------
+//  11.11.2026 · P016-F5 — UN DÉPÔT RÉUSSI NE CRIE PAS « KEINE BERECHTIGUNG ».
+//  Le dépôt d'un LN au Postfach pose aussi la marque `ln = "X"` sur les jours
+//  du plan. Le Teamleiter peut déposer (garde `dateien`) mais pas écrire le
+//  plan : `updateWeek` était refusé et l'écran affichait une erreur après un
+//  dépôt réussi. La marque n'est posée que si la porte du plan l'accepte ; le
+//  LN se lit de toute façon depuis state:ln (`postfachLn`). Aucun droit ne
+//  change : qui ne pouvait pas écrire le plan ne l'écrit toujours pas.
+// ------------------------------------------------------------
 export function lnPlanMarkeSetzen(updateWeek, z) {
   if (typeof updateWeek !== "function" || !z || schreibWacheFehler("plan", "lnMarke")) return false;
-  updateWeek(z.wi, (ww) => { const b = ww.blocks[z.bi]; if (!b) return; z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; }); });
+  updateWeek(z.wi, (ww) => {
+    const b = ww && ww.blocks && ww.blocks[z.bi]; if (!b) return;
+    (z.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].ln = "X"; });
+  });
   return true;
 }
+
+// P016-F5, même famille : la facture rattachée (`rechnr`, croix RE) et les
+// retraits LN/RE touchent aussi le plan. Même garde : le registre fait foi,
+// le plan ne reçoit la marque que de qui peut l'écrire.
+export function planSchreiben(updateWeek, wi, fn) {
+  if (typeof updateWeek !== "function" || schreibWacheFehler("plan", "postfachMarke")) return false;
+  updateWeek(wi, fn);
+  return true;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 13 (P023-F4) — LA PHRASE NOMME CE QUI EST OFFERT.
+//  « Dokument hinzufügen » filtrait ses choix par les droits, mais la phrase
+//  restait fixe : l'Einsatzleitung, qui ne reçoit que « Foto », lisait
+//  « Leistungsnachweis, Rechnung, Tankbeleg oder Foto … mit Einsatzzeitraum ».
+//  La phrase suit maintenant les choix ; le Zeitraum n'est annoncé que si une
+//  pièce offerte en demande un (la photo va au dossier ouvert, sans Zeitraum).
+//  Les quatre pièces → la phrase d'avant, mot pour mot.
+// ------------------------------------------------------------
+const HINZUFUEGEN_WORT = { ln: "Leistungsnachweis", rechnung: "Rechnung", tankbeleg: "Tankbeleg", foto: "Foto" };
+export function hinzufuegenSatz(typen, tt = (x) => x) {
+  const da = Object.keys(HINZUFUEGEN_WORT).filter((k) => Array.isArray(typen) && typen.includes(k));
+  if (!da.length) return "";
+  const worte = da.map((k) => tt(HINZUFUEGEN_WORT[k]));
+  const liste = worte.length > 1 ? `${worte.slice(0, -1).join(", ")} ${tt("oder")} ${worte[worte.length - 1]}` : worte[0];
+  const zeitraum = da.some((k) => k !== "foto");
+  return `${liste} ${tt("zu dieser Baustelle hinzufügen")}${zeitraum ? ` — ${tt("mit Einsatzzeitraum")}.` : "."}`;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 14 — LA VIGNETTE NE LIT SON FICHIER QU'EN ENTRANT EN VUE.
+//  MESURÉ : `FotoThumb` lisait `file:<id>` (l'image entière) dès son montage.
+//  Un Kasten de 40 photos + 12 à la corbeille (repliée) lançait 52 lectures à
+//  l'ouverture du dossier, alors que FOTOS est sa dernière section. La règle
+//  de la maison (`sichtBeobachten`, marge 300 px) déclenche la lecture à
+//  l'entrée en vue ; un `<details>` fermé n'est jamais « en vue ». Sans
+//  IntersectionObserver, lecture immédiate comme hier. Rend le nettoyage :
+//  après lui, rien n'est lu ni rendu (composant démonté).
+// ------------------------------------------------------------
+export function fotoBeiSichtLaden(el, fileId, laden, onDatei, { IO, marge = "300px" } = {}) {
+  let lebt = true;
+  const opt = IO === undefined ? { marge } : { marge, IO };
+  const ab = sichtBeobachten(el, () => {
+    if (!lebt) return;
+    dateiLaden(laden, fileId).then((r) => { if (lebt && onDatei) onDatei(r.datei); });
+  }, opt);
+  return () => { lebt = false; ab(); };
+}
+// Le clic sur une vignette : la pièce déjà lue s'ouvre telle quelle ; sinon on
+// la lit maintenant (avant REV 14, un clic avant la fin du chargement — ou sur
+// une pièce illisible — ne faisait rien et ne disait rien).
+export async function fotoOeffnen(datei, fileId, laden, online = true) {
+  if (datei) return { datei, fehler: "" };
+  return dateiLaden(laden, fileId, online);
+}
+
 // ------------------------------------------------------------
 //  11.11.2026 · BA-06 T1 — UN JOUR DÉJÀ GEPRÜFT NE FAIT PLUS ÉCHOUER LE DÉPÔT.
 //  La porte `lnHochladen` (ln/managementRepository.js, rev-ln P092-3) refuse

@@ -33,7 +33,7 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
-import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, betragVorschlag } from "./logic.js";
+import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, betragVorschlag, anfrageZeitpunkt } from "./logic.js";
 import {
   planFahrten, fahrtSchaetzen, verbrauchDesMitarbeiters, wochenTage, aktuelleWoche, FAHRT_MOTIVE,
   VERBRAUCH_SCHWELLE_STANDARD, SCHAETZ_WORT,
@@ -212,10 +212,11 @@ export function ausgabeTyp(a, klassen = {}) {
   return AUSGABE_TYP.OFFEN;
 }
 
+// BA-05 / K-01 : même autorité que la Buchhaltung (`anfrageZeitpunkt`), jamais `new Date("07.10.26")`.
 const tagDerAnfrage = (a) => {
-  const si = a && a.schichtInfo && a.schichtInfo.datum;
-  const d = new Date(si || (a && a.createdAt));
-  return isNaN(d) ? "" : berlinTag(d);
+  const z = anfrageZeitpunkt(a);
+  const d = z ? new Date(z) : null;
+  return !d || isNaN(d) ? "" : berlinTag(d);
 };
 
 /** La semaine du plan a laquelle une depense appartient : celle de sa
