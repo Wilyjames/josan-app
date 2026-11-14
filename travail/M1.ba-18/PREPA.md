@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 15:29Z — TRAIN 41 COMPLET (@9f71a691e3). TRAIN 42 : ST-14 moitie Uebersicht posee, m5/t42-leerstand-1114 @de97d7194b. Mesure : ma branche n ajoute AUCUN rouge (6 fichiers / 13 essais lauf4 des deux cotes, comme la base cad00277cf). J attends le contenu du 42 hors ST-14.
+ETAT 15:40Z — ROUGE M4 dkol CORRIGE : UK-08 ne depend plus de select (41 @917e34d34b, audit-schirm-rendu 372/372 vert, couloir 172/1605). 42 : m5/t42-leerstand-1114 @a80044de93 (ST-14 + le correctif reporte), 174/1982 vert. J attends le contenu du 42 hors ST-14.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
