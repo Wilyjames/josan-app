@@ -1,0 +1,31 @@
+# LIGNES A REMPLACER — item P3 P99, part styles.js · train 42
+# fenetre A11Y-TUTO (couloir C-CSS) · base : candidat du gel 39 @e0744362ca
+# REMPLACEMENT PUR, aucune insertion. 1 ligne pour l'instant. styles.js garde 21440 lignes.
+#
+# Defaut de l'enonce : « logo : translateY et @keyframes bootfloat inutile ».
+# Controle par commande : .boot-logo porte deja animation:none (l.94, 06.11), et
+# « bootfloat » n'apparait qu'UNE fois dans tout le depot — sa propre definition.
+# C'est donc du code mort, et le translateY du logo est deja eteint. Rien d'autre a
+# faire. On ne SUPPRIME pas la ligne (styles.js doit garder ses 21440 lignes : bancs
+# r35 ⑥ et r311) : on remplace son contenu par le commentaire qui dit pourquoi.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+src/styles.js | 103
+--- ancienne (telle quelle dans @e0744362ca) :
+@keyframes bootfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+--- nouvelle :
+/* 14.11.2026 · P3 P99 (A11Y-TUTO) : @keyframes bootfloat retire — code mort. .boot-logo porte animation:none depuis le 06.11 (l.94), aucune autre regle ne nommait bootfloat (grep : 1 seule occurrence, sa definition). Ligne gardee pour que styles.js reste a 21440 lignes. */
+--- fin
+#
+# LES 9 AUTRES DEFAUTS DE P99 ne sont PAS ici :
+# · « Eine Antwort wahlen » a 3,12:1 : DOUBLON, deja corrige dans la base le 08.11
+#   (src/styles/baustellenChat.js l.222-227, B.ma2 MJ-S2, meme chiffre, meme classe).
+#   Rien a faire, et ce n'etait ni styles.js ni kommZiele.css.
+# · .wis-kopf (styles.js l.13722, position:sticky;top:0) : la cause est trouvee, mais
+#   la valeur du decalage depend de la hauteur mesuree d'un fil a 3 niveaux. Attente mesure.
+# · toast >= 1440 sur la Zentrale, panneau de la cloche en paysage (667x375, 844x390),
+#   barre du bas a 568x320 et 600x960, icones de liste 40x40 a la souris, en-tete fil
+#   Abteilung a 320, cesure « Mitglie-der » a 320, nom tronque + toast sur la carte a
+#   320 : aucun selecteur ni seuil dans l'enonce, et les mesures (ORDRES-LOT-15/17/18)
+#   ne sont ni dans le bus ni dans le depot. nav37 doit donner selecteur, element
+#   recouvert et monde. On ne devine pas un selecteur CSS : ca fabrique de faux correctifs.
