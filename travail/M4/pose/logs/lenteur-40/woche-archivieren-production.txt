@@ -11,3 +11,7 @@ production 0.1 h : 0 lignes d'erreur (plafond 1000)
 production 0.25 h : 2 lignes d'erreur (plafond 1000)
    1 | warning | request completed | Session not found | api | #
    1 | info | Hook ran successfully | api
+production 0.3 h : 2 lignes d'erreur (plafond 1000)
+   1 | warning | request completed | Session not found | api | #
+   1 | info | Hook ran successfully | api
+plan_wochen deleted_at depuis 23:30:25Z (lu 23:36:20Z) : 23:31:11 ×2, 23:32:14 ×1, puis 0
