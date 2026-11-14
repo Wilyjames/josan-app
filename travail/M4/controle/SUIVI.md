@@ -121,7 +121,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P27 | 40 | M3 | M3.lohnein | PRÉVU | — | — | perf-plan-2 : une lecture de domaine du Verlauf réutilise la lecture e |
 | P3 P28 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF) |
 | P3 P29 | 40 | M3 | M3.ma-a | PRÉVU | — | — | Anträge et Tausch : un refus motivé ne se rouvre pas sans motif ; un T |
-| P3 P30 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | Team au téléphone : le geste Retour ferme le fil et reste dans Team |
+| P3 P30 | 40 | M4 | M4.RAPPELS | AU TRAIN 39 (déjà) | 11c9a7ccc3 ancêtre du candidat ; preuve banc p077-2 au rendu RAPPELS | 2026-11-14T10:40Z | Team au téléphone : le geste Retour ferme le fil et reste dans Team |
 | P3 P31 | 40 | M3 | M3.ma-b (fiche css37b, option b) ; contrôle visuel A11Y-TUTO | PRÉVU | — | — | Sonde « 15 fils × 390/820/1440 sans débordement » |
 | P3 P32 | 40 | M3 | M3.app37 | PRÉVU | — | — | Nachweis-Paket : dit la période réellement couverte ; case « alle Woch |
 | P3 P33 | 40 | M3 | M3.ma-b | PRÉVU | — | — | u-app3-e : MA « Tankbelege konnten nicht gelesen werden » au lieu du s |

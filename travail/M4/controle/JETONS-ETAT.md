@@ -36,6 +36,7 @@ Aucun tour n'est donné avant le message de M4 « gel 39 = <commit> ».
 | reçu | item | fenêtre | fichier(s) / lignes | train | note |
 |---|---|---|---|---|---|
 | 10:29Z | P3 P36 ★ | M4.A11Y-TUTO | styles.js l.14305 (1 l. remplacée) | 40 | fiche corrigée : la ligne n'est pas identique au gel |
+| 10:40Z | P3 P28 | M4.RAPPELS | App.jsx l.15296 (1 l.) | 40 | après GF-04 ; premier PRÊT |
 | 10:29Z | P3 P87 | M4.A11Y-TUTO | styles.js l.6 + l.21440 (2 l.) | 41 | App.jsx l.3086 non pris |
 
 ## Journal des tours

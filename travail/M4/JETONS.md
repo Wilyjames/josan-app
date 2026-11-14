@@ -3,7 +3,7 @@ Règle : une fenêtre à la fois par fichier ; on remplace des lignes, on n'en i
 
 ## Train 40 (dès le gel 39)
 - App.jsx + roles.js : 1 GF-04 (M5 C1a, menu GF, priorité du propriétaire, source m3/gf-profil-38-l6-1113-wip @97460a1211)
-- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P3 P18 (M3 plan-b) → 6 P3 P22 (M3 plan-b) → 7 P3 P33 (M3 ma-b, 8 lignes) → 8 P1 P15 part App.jsx (M3 rech) — P1 P12 et P1 P16 : déjà en prod/gel selon M3, pas de tour
+- App.jsx : 2 PN-14 (M5 C3a) → 3 FZ-06 (M5 C6a) → 4 KS-09 (M5 C5) → 5 P3 P18 (M3 plan-b) → 6 P3 P22 (M3 plan-b) → 7 P3 P33 (M3 ma-b, 8 lignes) → 8 P1 P15 part App.jsx (M3 rech) ; + P3 P28 (M4 RAPPELS, 1 l. App.jsx:15296, ajouté par CTRL 2026-11-14T10:40Z, règle premier PRÊT) — P1 P12 et P1 P16 : déjà en prod/gel selon M3, pas de tour
 - backup.js : 1 UK-01 (M5 C8) → 2 P3 P18 part backup.js (M3 plan-b, state:wa_ohne dans BACKUP_KEYS)
 
 ## Train 41 (après les couloirs)
