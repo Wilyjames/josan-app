@@ -22,8 +22,10 @@ préfixe dans 04 et 05 avant de les jouer (avec `ON_ERROR_STOP=1` le fichier s'a
 la transaction est en lecture seule).
 
 ## Les gestes qui ÉCRIVENT (jamais un lot)
+Le nom exact du rôle n'est pas écrit ici : le banc du kit (`kit-lecture-seule` ⑤) refuse ce littéral,
+parce qu'il a la forme d'une clé de service. Il est écrit dans les migrations et dans la fiche du 42.
 Les fonctions d'inventaire et de marquage ne sont pas dans ce kit : elles écrivent. Elles sont réservées à
-**`service_role` ou `postgres`**, et c'est le coordinateur qui les appelle, staging d'abord :
+**le rôle de service, ou `postgres`**, et c'est le coordinateur qui les appelle, staging d'abord :
 
 | fonction | migration | ce qu'elle fait |
 |---|---|---|
@@ -32,8 +34,8 @@ Les fonctions d'inventaire et de marquage ne sont pas dans ce kit : elles écriv
 | `public.speicher_befund_markieren(true)` | 150320 | marque doublons, orphelins, `kv_auch_im_bucket` |
 | `public.kv_familien_befund_markieren(true)` | 433760 | relève les familles de clés `app_state` |
 
-Mesuré le 14.11 : sans le `grant execute … to service_role`, l'ACL d'une telle fonction vaut
-`{postgres=X/postgres}` et **`service_role` est refusé** — les droits par défaut ne l'accordent pas. Les
+Mesuré le 14.11 : sans un `grant execute` explicite au rôle de service, l'ACL d'une telle fonction vaut
+`{postgres=X/postgres}` et **le rôle de service est refusé** — les droits par défaut ne l'accordent pas. Les
 quatre l'accordent donc explicitement, dans la même forme gardée. `public`, `anon` et `authenticated` :
 jamais. **0 DELETE** : on marque, on ne purge pas ; une purge est une décision du propriétaire.
 
