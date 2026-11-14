@@ -97,3 +97,8 @@ Conditions, à prouver par banc PGlite au train 40 (item 40-7) :
 ② renvoie seulement un boolean tiré du drapeau, aucune donnée de table : sortie vraie ou fausse selon read_from, et rien d'autre ;
 ③ anon ne peut toujours ni lire ni écrire dans monatsabschluss_verlauf et buero_abschluss_verlauf (select, insert, update, delete en anon : 42501, ou 0 ligne).
 Manifeste : l'exception et sa raison entrent dans supabase/baseline/manifest-abweichungen.json au commit 40-7 (après le gel, comme tout le code).
+
+## Ajouts M4 (09:55Z) : D5 au 40, P26 au 41
+- 40-3 432990 v2 (P08) : inchangée, avant 433100 ; interrupteur lohn:buero_ueberlappung_server AUS ; 20261031142900 NON reprise.
+- 40-9 432940 et 40-10 432950 (D5, hors ordre déclaré, md5 67660d7a / bd558c84) : posées après elles, 432960, 433070 et 433080 ; 0 objet commun. Bancs (côté M1/M3) : d4-bestaetigung-erinnerung, d5-39-432950, tour9-wa-ohne-kv-spiegel, tour10-t9-majeurs.
+- 41 : P26 = 433305 (miroir seul : dernier insert kv_zeilen_domaenen retiré, ligne de rollback correspondante retirée de l'en-tête) ; corps md5 432bd79d ; dry-run f39 : 2 passes OK, kv_spiegel_quellen OUI, kv_zeilen_domaenen 0 ligne.
