@@ -1,0 +1,15 @@
+# LIGNES A REMPLACER — item P3 P36 (« Gemeldet als » a 390 px) · train 40
+# fenetre A11Y-TUTO (couloir C-CSS) · base : candidat du gel 39 @e0744362ca
+# source : m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab
+# REMPLACEMENT PUR, aucune insertion. 1 ligne.
+#
+# NOTE : la fiche M3.css37b disait cette ligne « identique au candidat ». C'EST FAUX,
+# verifie par commande : le candidat n'a ni min-width:0 ni la borne calc(100vw - 118px).
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+src/styles.js | 14305
+--- ancienne (telle quelle dans @e0744362ca) :
+ overflow-wrap:break-word;max-width:min(22rem,80vw)}
+--- nouvelle :
+ overflow-wrap:break-word;min-width:0;max-width:min(22rem,80vw,calc(100vw - 118px))}
+--- fin

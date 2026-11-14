@@ -1,0 +1,32 @@
+# LIGNES A REMPLACER — AJOUT 40 : allumage 38 n°7 (fuhrpark:schaden_jedes_fahrzeug)
+# defaut a 390 px : le formulaire « Schaden / Unfall melden » s'affiche en 2 colonnes
+# et son titre se coupe en « Un-fall » (RENDU-p3 nav37 @a111dc885).
+# fenetre A11Y-TUTO · base : candidat du gel 39 @e0744362ca
+#
+# CAUSE (trouvee par commande ; ce n'est PAS styles.js) :
+#   src/modules/ma-profil/profilStil.js l.139, dans @media (min-width:360px) :
+#   .mx-prof-add devient une grille de 2 colonnes. SchadenMelden.jsx reutilise cette
+#   meme classe pour TOUT son formulaire (data-anker="fuhrpark-schaden-blatt"), donc
+#   a 390 px le formulaire entier est serre en 2 colonnes ; le titre <b> se retrouve
+#   dans une demi-colonne et la regle de cesure des <b> de l'app MA
+#   (src/styles/ma-app.js l.1059, hyphens auto) le coupe en « Un-fall ».
+#   La ligne 139 ne visait que la « ligne d'ajout » du profil : la feuille Schaden
+#   n'etait pas prevue. En la sortant de la grille, le titre retrouve toute la largeur
+#   et la cesure disparait : une seule ligne, sans toucher ma-app.js.
+#
+# ATTENTION — PAS POUR MOI, A ROUTER :
+#   profilStil.js est dans le couloir AUTH (src/modules/ma-profil/*, PLAN-2 § couloirs),
+#   ce n'est NI styles.js NI un fichier de mon couloir : je ne l'ecris pas.
+#   A confier a la fenetre AUTH par M4. Remplacement pur, aucune insertion, 1 ligne.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+src/modules/ma-profil/profilStil.js | 139
+--- ancienne (telle quelle dans @e0744362ca) :
+  .maapp .mx-prof-page .mx-prof-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+--- nouvelle :
+  .maapp .mx-prof-page .mx-prof-add:not([data-anker="fuhrpark-schaden-blatt"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+--- fin
+#
+# A CONTROLER (nav37) : MA > Profil > carte MEIN FAHRZEUG > « Schaden / Unfall melden »
+# a 390 px, clair et sombre : formulaire sur UNE colonne, titre « Schaden / Unfall
+# melden » sans cesure. Puis seulement, allumage n°7.
