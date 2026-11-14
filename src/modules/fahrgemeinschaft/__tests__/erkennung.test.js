@@ -10,7 +10,7 @@ const woche = (bloecke) => ({ tag: "10.08-16.08.26", monday: MONTAG, blocks: blo
 const block = (titel, von, personen) => ({
   addr: "", rechnr: "", titles: [titel, "", "", "", "", "", ""],
   days: [{ ...tagFelder, uhrzeit: `${von}-15:00` }, ...Array(6).fill({ ...tagFelder, uhrzeit: "" })],
-  pers: personen.map((n) => ({ perDay: [{ funktion: "100 SI", gemeldet: n, abgerechnet: n, auto: "" },
+  pers: personen.map((n) => ({ perDay: [{ funktion: "100 SI", gemeldet: n, abgerechnet: "", auto: "" },
     ...Array(6).fill({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })] })),
   mat: [],
 });

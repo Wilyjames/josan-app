@@ -551,7 +551,7 @@ describe("Bloc 17 — rueckzahlungsFaelle : les cinq cas de la mission", () => {
   const tage = (status = "") => Array.from({ length: 7 }, () => ({ uhrzeit: "07:00-15:00", kunde: "DB", anr: "A-1", status }));
   const woche = (status, name = "Lili") => ({ tag: TAG, monday: "10.08.2026", blocks: [{
     titles: ["Speyer Bf", "", "", "", "", "", ""], days: tage(status),
-    pers: [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "100 SI", gemeldet: name, abgerechnet: name, auto: "" })) }],
+    pers: [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "100 SI", gemeldet: name, abgerechnet: "", auto: "" })) }],
   }] });
   const anfrage = { id: "a1", name: "Lili", schichtId: `${TAG}_0_2_0`, status: "ausgezahlt", betragFreigegeben: 80 };
 
