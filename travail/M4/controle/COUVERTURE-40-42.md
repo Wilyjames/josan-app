@@ -396,3 +396,18 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 42 | l.21 P2 A18 | VERLAUF si trace (avec P52 part 2), sinon M5 couloir SQL à 16:40Z | à vérifier 16:40Z |
 | 42 | l.110 P4 VW-15, l.111 VW-16 | M5 / C9, sommé de lancer ou montrer la trace | à vérifier 16:40Z |
 | 42 | l.75 P3 P107 | M3 (plan-b, sinon plan-a) ; donnée prod → M4 par l'app | à vérifier 16:40Z |
+
+## Passe 2 (16:38Z) — corrections par commande
+| Train | Ligne | Porteur | État | Note |
+|---|---|---|---|---|
+| 41 | l.82 P3 P52 part 2 | VERLAUF | EN COURS : fahrzeug_dokument_angelegt + kanal senden à refaire sur 41 @7b3ddd1fdf ; adresseGeaendert déjà au 41 | « feld » : attend M4 (A)/(B) |
+| 42 | l.21 P2 A18 | VERLAUF | = P52(2) au 41 (même porte, même art, même droit) | ne s'écrit pas au 42 |
+| 41 | l.96 P3 P66 | LU (M3.lu) | DOUBLON de l.24 P1 P40 (même texte, même source feat/qcm-los-u1) ; DANS LE CANDIDAT 41 : 23c0ec49d5 (resturlaub.js, 33 l.) | un seul écrivain : LU |
+| 42 | l.79 P4 GF-05 | SQL / A.mig | 433790 dans m4/t42-sql-v2-1114 @89d92b94da (pas encore au 42) | entre avec le SQL 42 |
+| 43 | P2 A13 (433340), P2 E2 (433450) | — | ABSENTS du SQL 42 et du 42 : conforme (items du 43) | rien ne doit avancer |
+| 42 | l.8 P1 P54 b | M5 / LM | absent de cand42-v2 | RENDU M5 attendu |
+| 40 | AKTIONEN-DEMANDES (k1676 ② ferme 40 n°16) | VERLAUF | 0 ligne posée au 40 et au 41 | 40 d'abord, puis 41 |
+| 41 | P40 part supabase.js nicht_planbar | SOCLE-RESEAU | constat demandé 16:36Z | banc kv-nicht-planbar-bout-en-bout-pglite |
+| 41 | e2-stammdaten ×4 (= A8 voulu) | a2-droits | recapture DROITS-LIB demandée | — |
+| 41 | codeWiderspruch urlaubKuerzung.entscheiden | DIAG | à trancher au 41 | fiche écrite par M5 |
+| 40 | sim5-t6u (UK-01 8c110bc72a, épingle 2532) | M5 C8 (via M4) | rouge déclaré | ACTE avec ancres |
