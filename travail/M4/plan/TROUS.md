@@ -55,3 +55,9 @@ La feuille P87 src/styles/responsiveGesamtSchalter.js importe ../data/backendFla
 
 ## SWEEP-WRITER-PUR (16:41Z, M4)
 Élargir le Gate Sweep d'un cran, en suivant le writer pur appelé par la porte, rejugerait jusqu'à 125 portes sur 350 « ohne G0 », chacune avec sa fiche FAKTEN. Refusé au 41. À voir après 43.
+
+## PURGE-NOMS (17:19Z, M4, HAUTE)
+Un nom de personne figure dans environ 283 fichiers déjà en prod : 274 dans docs/AUTOPILOT, 3 dans scripts/v10, 7 bancs, 2 dans le monde vt2609. Aucun dans le code de l'app hors bancs. Ce lot est à part : il faut décider jusqu'où purger, et ce que deviennent les fixtures qui prouvent une faute de nommage. En attendant : aucune copie neuve.
+
+## I0-86-GESTES (17:19Z, M4)
+86 gestes du drehbuch nomment « I0 » comme les 2 de A5, mais ils ne sont pas dans la clause ⑦. Revue après 43.

@@ -37,7 +37,7 @@ Branche git `coord/bus-1111`. Clone-la à part :
    - travail/M4/fen/commun.txt ;
    - sa reprise travail/M4/TRANSFERT/reprise/<FENÊTRE>.md ;
    - la phrase : « Ton chef est M6. Tu lui parles par le bus sous le nom M6.<FENÊTRE>. CTRL s'appelle M6.CTRL. Les numéros de session écrits dans les vieux textes ne valent plus. Ne recommence rien : reprends depuis tes branches et ta reprise. »
-   Plafond : 15 sessions par compte (toi + CTRL + 13 = 15). ASM-40 libère sa place après le gel 40.
+   Plus de plafond de 15 sessions (le propriétaire l'a levé le 14.11 à 17:20Z). Tu peux ouvrir d'autres fenêtres si un couloir est trop chargé : pour LIGNES (E3, E4, E5), FEHLER (I1, I2, I4) et BANCS (A23, A24) du 42, qui n'ont pas de fenêtre, et pour une 2e ferme. Chaque fenêtre neuve a un rôle écrit, sinon elle est archivée. Tu le dis à M4.
 2. Chaque fenêtre neuve doit répondre « ACCUSÉ <FENÊTRE> » avec ses branches@sha. Ces shas doivent être les mêmes que dans sa reprise.
 3. Dès qu'un ACCUSÉ est conforme, écris à M4 : « REPRIS <FENÊTRE> ». M4 archive alors l'ancienne fenêtre. Avant ce message, l'ancienne continue : il n'y a jamais de trou.
 4. CTRL d'abord, puis ASM-41-42 et ASM-40 (chemin critique du gel 41), puis les autres.
