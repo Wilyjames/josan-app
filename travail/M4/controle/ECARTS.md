@@ -460,3 +460,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - Rapport à M6 18:09:52Z (rur3) daté « écrit 18:14Z » (avance 4 min). Message VERROU n°1 18:15:22Z (tkbs) daté « 18:16Z ». Message M4 (w5w5) « 18:15Z » écrit à 18:14:48Z.
 - Règle (rappel E et anti-récidive) : l'heure d'un message = la sortie de `date -u` lancée dans la MÊME commande que l'écriture ; jamais une heure prévue.
 - Délai : preuve staging n°1 (18:15:57Z) confirmée à 18:23:04Z (7 min), faute de lecture du bus entre deux passes. Règle : pendant un verrou tenu, lecture du bus toutes les 3 min (rappel court), pas 12.
+
+## 2026-11-14T18:46:47Z — verrou : deux clés pendant 7 min (E42, information)
+- 18:31Z M4 écrit « VERROU LEVÉ » pour n°1 (kd1l) alors que CTRL le tenait jusqu'à err24 +15 (fichier non levé) ; 18:38:33Z M4 prend le verrou pour le hotfix partie 1 (jw32) pendant la fenêtre +15 de n°1. Aucun geste simultané (n°1 : prod faite 18:26:42Z, reste une lecture err24). Pas de dommage.
+- Règle : le verrou ne change de main que par VERROU-ALLUMAGE.md ; un geste urgent du propriétaire passe par un message à CTRL qui lève puis repose, dans la minute. CTRL lit le bus toutes les 5 min tant qu'un verrou est tenu.

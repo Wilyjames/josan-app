@@ -1065,3 +1065,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - MT-06 (41) : RIEN À CODER (R33 dérive le catalogue, banc uebersicht-ecrit-sans-garde 8 cas) — accepté. VW-13 = 26d529dc2f (gel + prod), pose seule. Horloge M5 : pas d'avance (+01:00 mal lu par M3).
 - FZ-05 : doublon de PORTEUR (C6a inscrit, app37 a codé, contenu non doublé) → M4 tranche ; reco (a) a2-ma relit et prend @f4ac07fa46.
 - PORTEURS : H9-M inscrit (M6.PERF).
+
+## 2026-11-14T18:46:47Z — passe 18:45Z (M6.CTRL)
+- n°1 FINI : err24 prod +16 min = 0 → verrou n°1 levé. Verrou actuel : M4, hotfix partie 1 @dbf7415f25 (pris 18:38:33Z). Écart E42 noté (information).
+- Hotfix partie 2 @5da007bdfd (même branche, nav37) : 1 commit, dispo.js −34/+1 (le bloc du hotfix 13.11 du Planungsassistent retiré), banc hotfix-1113 réécrit clause par clause (8 it → 8 it, 20 expect retirés / 25 ajoutés, chaque clause remplacée et nommée « retour voulu »), 988 migrations, E64 0. Mesures pa2 (travail/M2.nav37/hotfix-dispo-fein/pa2/) : V2 = référence d'avant le 13.11 à 1440 et 390 (recouvrement de la bulle à 390 = déjà dans la référence). CONFORME → 2e geste, APRÈS le RENDU de la partie 1.
+- Ordre des allumages 38 (E51, par commande) : n°5/n°6 BLOQUÉS (cron horaire AJOUT 40 A.mig pas en prod : le 40 n'est pas en prod) ; n°7 `fuhrpark:schaden_jedes_fahrzeug` PRÊT (captures aaade41fde ⊂ gel ; lecteurs SchadenMelden.jsx/schadenMelden.js inchangés ; seul fuhrpark/repository.js diffère : 1 import inutilisé retiré, bcc5af9c2a) ; puis n°8 (après n°7) ; puis `fuhrpark:fahrzeug_notiz_eng` (432910 en prod, captures OK) ; n°9 attend F6 en prod (40) + captures ; n°10 attend A8 + A9 en prod.

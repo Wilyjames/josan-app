@@ -40,3 +40,7 @@ Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis F
 | 10:48:22Z | 6 | staging an | msg M4 |
 | 2026-11-14T10:49Z | 6 | CTRL : conditions 1 et 3 OK, condition 2 = écart au programme (n°6 avant n°5) → décision M4 | PROGRAMME-COMPLET.md l.170 |
 | 10:49:35Z | 6 | staging éteint (M4 choix b, programme à la lettre) ; allumages 38 du jour arrêtés à n°2, 3, 4 | msg M4 10:49Z |
+| 2026-11-14T18:13:25Z | 1 | M6.CTRL confirme les 3 conditions (captures cad00277cf valables sur fe28c08b14 : 9 fichiers identiques ; garde 432320 en prod ; rien en cours) | VERROU-ALLUMAGE + SUIVI @e450aac42a |
+| 18:15:30Z | 1 | STAGING an (M6) | travail/M6/allumages-38/n1-staging.txt, err24 0 |
+| 18:26:42Z | 1 | **PROD an (M6)** | n1-prod.txt : err24 prod 0 à +25 s et +16 min ; rollback value - clé |
+| 2026-11-14T18:46:47Z | 1 | verrou levé (M6.CTRL) | n°1 FINI |
