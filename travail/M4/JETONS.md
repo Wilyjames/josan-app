@@ -24,7 +24,10 @@ Dans un train : premier PRÊT, premier servi (branche verte sur le gel + liste d
 - App.jsx + roles.js (ensemble) : P3 P47 (M3 plan-b)
 
 ## Train 42 (ASM-41-42)
-- Tête : P029-3 (jamais écrit, décision M4 10:44Z)
+- P029-3 : RESTE au 41 (dans E5, bancs SOCLE G7/E5 + P029-3) — PAS en tête du 42 (règle des trains, CTRL 11:56Z).
+- App.jsx 42 (lignes déposées, toutes vérifiées contre e0744362ca) : F3 (l.2601 combinée avec P45 du 41) → P1 P49 → P1 P54 (l.290, 608, 11197, 11198, 14128) → GF-25 ; puis B10 → B13 → I4 → I1 quand déposés (absent = vague suivante).
+- styles.js 42 : GF-15 (l.17961, 17979) → GF-27 (l.4588) → GF-28 → ST-21 → ST-22 (l.4390). Aucune ligne commune.
+- HeuteKarten.jsx (P3 P104) : pas l'assembleuse — A11Y-TUTO (écrivain unique, J4) l'applique sur m4/t42-a11y-1114.
 - App.jsx : B10 → B13 → I4 puis I1 (M4) ; items M3/M5 selon leurs demandes
 - roles.js : A11 puis A12 (M4)
 
