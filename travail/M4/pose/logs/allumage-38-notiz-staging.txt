@@ -1,0 +1,10 @@
+allumage 38 « après » · read_from["fuhrpark:fahrzeug_notiz_eng"] = "an" (fiche l.41) · STAGING · M6 · verrou M6.CTRL nfhw (bus @bbea84c253)
+19:17:14Z AVANT  : v=null · md5(read_from)=9b7db885dc06815a4a28cc1e6f4956d3
+          relacl fahrzeuge : {postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}
+          notiz_remplie=47 · total=56 (comptes seuls)
+UPDATE  : update public.app_config set value = value || jsonb_build_object('fuhrpark:fahrzeug_notiz_eng','an') where key='read_from' → v=an
+APRÈS   : v=an · md5(read_from)=e16301ee8b762cacf3f18542a4da5ac5
+          relacl fahrzeuge : {postgres=arwdDxtm/postgres,authenticated=awdDxtm/postgres,service_role=arwdDxtm/postgres}  → SELECT table entière RETIRÉ pour authenticated (trg_95)
+          GRANT SELECT colonne pour authenticated : 16 colonnes ; colonnes SANS grant : notiz,daten  → conforme à la fiche
+19:17:23Z err24 staging 0,2 h : 0 erreur
+retour arrière : value - 'fuhrpark:fahrzeug_notiz_eng' (le trigger rend grant select on fahrzeuge to authenticated)
