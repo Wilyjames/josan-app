@@ -2705,7 +2705,7 @@ const kv = {
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
-    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(ablaufPrioritaetSetzen(lot.slice(i, i + ABLAUF_LOT_MAX)));   /* AV-23 : J-7 en « hoch » (ablaufPrioritaet.js) */ if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
+    lot.splice(0, lot.length, ...ablaufPrioritaetSetzen(lot));   /* AV-23 : J-7 en « hoch » (ablaufPrioritaet.js), posé sur le lot AVANT l'envoi : l'appel reste « await melde(lot.slice(…)) » que le Gate Sweep lit (banc perf-wp1) */ for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
     if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
