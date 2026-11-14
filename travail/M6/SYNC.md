@@ -160,3 +160,8 @@
 - PERF pzjn : cause f820bc97a4 (archivierteWochen en série). Lecture prod : woche_archivieren = an (CTRL f2mu se trompait), 0 semaine archivée.
 - Remède 1 (clé → aus) prêt, attend phrase propriétaire + FEU M4 + verrou. Remède 2 retour front prêt. Bissection depuis le 39 chez PERF (0jrt) avant 23:30Z.
 - Erreur E74 de mon RENDU hpf2 (22:59Z écrit pour 22:54Z) corrigée auprès de M4.
+
+## 23:02Z (date -u 23:01:59Z)
+- M4 hqao : rafale RPC du téléphone du propriétaire (kv_zeilen_setzen ×37 pour 4 lignes écrites) = boucle de réessai ; conflit avec sa propre écriture de 22:48.
+- Lecture code M6 → PERF (mtoi) : couche KV inchangée A→D sauf netzTot (AUS) ; piste echtzeitKarte (gel 39).
+- ERREUR E74 répétée : mtoi porte « 23:04Z », date -u = 23:01:59Z. Règle : lancer date -u AVANT de rédiger le corps.
