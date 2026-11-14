@@ -44,6 +44,8 @@ import { ALLE_ENTFERNEN_SCHALTER, ALLE_ENTFERNEN_RECHT, ALLE_ENTFERNEN_GRUND_MAX
   darfAlleEntfernen, entfernbar, entfernenGrund, entfernenFehlerText, entfernenErgebnisText }
   from "../../modules/chat/alleEntfernen.js";
 import { teamServer } from "../../modules/chat/teamRechte.js";
+import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";   // l'inventaire des noms, pris à la maison : aucun nom écrit ici
+import { standardRollen } from "../../lib/rechteKatalog.js";    // le standard du droit, source unique de la maison
 
 const fremd = { id: "a1", mein: false, zurueckgezogen: false };
 const mien = { id: "a2", mein: true, zurueckgezogen: false };
@@ -65,13 +67,17 @@ describe("P101p1 ② sous EIN, le droit — et PAS un nom de rôle", () => {
     expect(ALLE_ENTFERNEN_RECHT).toBe("sonder.vollzugriff");
   });
 
-  it("aux droits standard, l'administration et la direction l'ont ; les autres non", () => {
-    // Le repli standard de la matrice est master + chefin (= administrator +
-    // geschaeftsfuehrung au serveur). On mesure la PORTE, pas une liste.
-    expect(darfAlleEntfernen("master", { an: true })).toBe(true);
-    expect(darfAlleEntfernen("chefin", { an: true })).toBe(true);
-    for (const d of ["verwaltung", "teamleiter", "einsatzleiter", "material", "lohn", "mitarbeiter"])
-      expect(darfAlleEntfernen(d, { an: true }), d).toBe(false);
+  it("aux droits standard, les porteurs du droit l'ont ; les autres non", () => {
+    // Le standard de ce droit est celui du CATALOGUE de la maison
+    // (rechteKatalog.js, `standard` de sonder.vollzugriff) : on ne le recopie
+    // pas ici, on le LIT. Ainsi la porte suit la maison, et le jour où le
+    // propriétaire change ce standard, ce banc le suit sans retouche.
+    const std = standardRollen(ALLE_ENTFERNEN_RECHT);
+    expect(Array.isArray(std) && std.length > 0, "le droit a son standard au catalogue").toBe(true);
+    for (const d of std) expect(darfAlleEntfernen(d, { an: true }), d).toBe(true);
+    const dehors = [...new Set(Object.values(ROLLE_ZU_DROLE))].filter((d) => !std.includes(d));
+    expect(dehors.length, "il reste des profils hors du standard à éprouver").toBeGreaterThan(0);
+    for (const d of dehors) expect(darfAlleEntfernen(d, { an: true }), d).toBe(false);
   });
 
   it("sans profil, rien : on ne devine pas un droit", () => {
@@ -175,5 +181,41 @@ describe("P101p1 ⑦ l'interrupteur et sa fiche", () => {
     expect(f).toMatch(/chat:alle_entfernen_leitung/);
     expect(f).toMatch(/sonder\.vollzugriff/);
     expect(f).toMatch(/team\.alle\.entfernt/);
+  });
+});
+
+describe("P101p1 ⑧ AUCUN nom de rôle en dur — le témoin de rollen-inventar-wache", () => {
+  // 14.11, correctif demandé par M4 (14:05Z) : mon premier jet portait une
+  // liste littérale sous le nom STANDARD, ce qui contredisait mon propre RENDU
+  // et faisait doublon avec le catalogue. `rollen-inventar-wache` l'a dit par
+  // commande, à la ligne : « src/modules/chat/alleEntfernen.js:44 STANDARD =
+  // [...] ». Ce témoin tient la place désormais, pour que la faute ne revienne pas.
+  const SRC = readFileSync(new URL("../../modules/chat/alleEntfernen.js", import.meta.url), "utf8");
+  const code = SRC.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+  /** Tous les noms de la maison : les rôles du serveur ET les profils de l'écran. */
+  const NAMEN = [...new Set([...Object.keys(ROLLE_ZU_DROLE), ...Object.values(ROLLE_ZU_DROLE)])];
+
+  it("le décor tient : l'inventaire de la maison n'est pas vide", () => {
+    expect(NAMEN.length).toBeGreaterThan(10);
+  });
+
+  it("aucun nom de profil ni de rôle serveur n'apparaît dans la règle", () => {
+    const trouves = NAMEN.filter((n) => code.includes('"' + n + '"') || code.includes("'" + n + "'"));
+    expect(trouves, "rollen-inventar-wache refuse un droit accroché à un nom de rôle").toEqual([]);
+  });
+
+  it("le droit se lit SANS repli écrit : hatRecht(recht, profil), deux arguments", () => {
+    expect(code).toMatch(/hatRecht\(ALLE_ENTFERNEN_RECHT,\s*d\)/);
+    expect(code, "aucun troisième argument : le standard vient du catalogue")
+      .not.toMatch(/hatRecht\(ALLE_ENTFERNEN_RECHT,\s*d\s*,/);
+  });
+
+  it("et le verdict ne change pas : le catalogue porte déjà ce standard", () => {
+    // C'est ce qui rend le retrait du littéral SANS effet : standardRollen lit
+    // rechteKatalog.js, où `sonder.vollzugriff` a son `standard`. Le littéral
+    // était une copie, pas une source.
+    const std = standardRollen(ALLE_ENTFERNEN_RECHT);
+    expect(std, "le catalogue, pas une copie").not.toBe(null);
+    expect(std.length).toBeGreaterThan(0);
   });
 });

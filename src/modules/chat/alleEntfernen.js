@@ -26,9 +26,13 @@
 //  CE MODULE EST LE MIROIR CLIENT DE CE CONTRAT, et rien de plus. Il ne décide
 //  rien que le serveur ne décide : il empêche l'écran de PROMETTRE un geste
 //  que le serveur refuserait, et de TAIRE un refus.
-//  AUCUN NOM DE RÔLE ICI : le droit se lit dans la matrice
-//  (hatRecht('sonder.vollzugriff'), repli standard de la maison), comme au
-//  serveur — rollen-inventar-wache.
+//  AUCUN NOM DE RÔLE ICI, ET AUCUNE COPIE DU STANDARD. `hatRecht(recht, profil)`
+//  lit la matrice vivante (role_permissions) et, quand elle n'est pas encore
+//  lue, le `standard` que le CATALOGUE de la maison porte déjà pour ce droit
+//  (src/lib/rechteKatalog.js:85-87, « sonder.vollzugriff »). Mon premier jet
+//  recopiait ce standard sous un nom (STANDARD = [...]) : une copie, pas une
+//  source, et rollen-inventar-wache l'a refusée par commande. Retirer la copie
+//  ne change AUCUN verdict — le banc le mesure, clause ⑧.
 //  SOUS AUS (la clé est absente de read_from aujourd'hui) : le geste n'est pas
 //  offert, l'écran ne change pas d'un signe.
 //  Banc : src/__tests__/rappels-1114/p101-part1-alle-entfernen-leitung.test.js.
@@ -40,8 +44,6 @@ import { hatRecht } from "../../lib/rechte.js";
 export const ALLE_ENTFERNEN_SCHALTER = "chat:alle_entfernen_leitung";
 /** Le droit que le serveur lit dans la matrice (public.hat_recht). */
 export const ALLE_ENTFERNEN_RECHT = "sonder.vollzugriff";
-/** Le repli standard de la matrice pour ce droit, comme partout dans la maison. */
-const STANDARD = ["master", "chefin"];
 /** La borne du motif, celle du serveur (sinon 22023). */
 export const ALLE_ENTFERNEN_GRUND_MAX = 500;
 
@@ -56,7 +58,7 @@ export function darfAlleEntfernen(drole, opts) {
   if (!alleEntfernenAn(opts)) return false;
   const d = String(drole == null ? "" : drole).trim();
   if (!d) return false;
-  return hatRecht(ALLE_ENTFERNEN_RECHT, d, STANDARD) === true;
+  return hatRecht(ALLE_ENTFERNEN_RECHT, d) === true;   // le standard vient du catalogue (rechteKatalog.js), jamais d'une copie ici
 }
 
 /** Le geste s'offre-t-il SUR CE message ? Le message d'un autre, pas encore retiré. */

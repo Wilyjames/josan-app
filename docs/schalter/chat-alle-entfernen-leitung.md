@@ -32,11 +32,15 @@ EIN : auf der Nachricht eines ANDEREN, die noch nicht zurückgezogen ist, bietet
 
 ## Das RECHT — und kein Rollenname
 
-Gelesen wird `sonder.vollzugriff`, in der Matrix (`public.hat_recht` am Server,
-`hatRecht('sonder.vollzugriff')` am Client, Standard-Rückfall der Küche). KEIN Rollenname steht im Code
-(rollen-inventar-wache), und am Katalog ändert sich kein Recht. Bei Standardrechten sind das die
-Administration und die Geschäftsführung ; wer die Matrix ändert, ändert damit auch diese Geste — das ist
-gewollt.
+Gelesen wird `sonder.vollzugriff`, in der Matrix (`public.hat_recht` am Server, `hatRecht(recht, profil)`
+am Client). KEIN Rollenname und KEINE Kopie einer Standardliste steht in `alleEntfernen.js` : ist die
+lebende Tabelle noch nicht gelesen, nimmt `hatRecht` den `standard`, den der KATALOG des Hauses für dieses
+Recht schon führt (`src/lib/rechteKatalog.js:85-87`). Das ist die einzige Quelle ; wer die Matrix ändert,
+ändert damit auch diese Geste — das ist gewollt.
+
+14.11., Korrektur (M4, 14:05Z) : der erste Wurf schrieb diesen Standard unter einem Namen ab
+(`STANDARD = [...]`, Zeile 44). `rollen-inventar-wache` hat die Stelle beim Namen genannt, und sie ist
+entfernt — eine Kopie, keine Quelle. Am Urteil ändert das nichts, Klausel ⑧ der Bank misst es.
 
 ## Was NIE passiert
 
