@@ -231,7 +231,7 @@ describe("D11 ⑤ was „Notiz“ zählt, wird zitiert und nicht nachgepflegt", 
   });
   it("Kontakte werden eigens gezählt, nicht unter die Notizen gerechnet", () => {
     const z = notizZaehlung([zelleLesen(zeile(WA, 0, 0, "2026-10-26",
-      { kontakte: [{ name: "Herr Weber", telefon: "0170 1234567" }] }))]);
+      { kontakte: [{ name: "Testkontakt A", telefon: "000 0000000" }] }))]);
     expect(z).toMatchObject({ mitNotiz: 1, notizen: 0, kontakte: 1, felder: 1 });
   });
   it("ein Zusatz-Feld, das nicht „Notiz“ heisst, geht trotzdem nicht verloren", () => {
