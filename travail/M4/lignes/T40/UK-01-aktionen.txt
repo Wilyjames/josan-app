@@ -1,0 +1,36 @@
+# aktionen.js · train 40 · UK-01 — UNE LIGNE, remplacement pur, 0 insertion.
+# Écrivain unique du fichier : VERLAUF (M4). Déposé le 2026-11-14 à 16:47Z, sur ordre CTRL du 16:41Z
+# (arbitrage M4 : problem_in_bearbeitung et problem_erledigt vont au 40 AVEC UK-01, et le 41 garde sa ligne).
+#
+# Base : origin/m4/train40-cand-v2-1114 @52a0ddf0a8 — aktionen.js = 1486 lignes AVANT COMME APRÈS.
+# L'ancienne ligne a été relue sur cette tête : 1 seule occurrence dans tout le fichier.
+#
+# POURQUOI : les deux pas du MILIEU du problème d'Unterkunft étaient émis sans libellé — UK-01 (M5.C8,
+#   8c110bc72a) est au 40, donc ses deux clés y vont aussi. Émetteurs AU 40 :
+#   src/modules/unterkunft/repository.js:2560 (`unterkunftProblemUebernehmen`, statut in_bearbeitung) et
+#   :2579 (`unterkunftProblemErledigen`, Antwort Pflicht), domaene "unterkunft". Les deux bouts de la
+#   chaîne avaient leur libellé depuis longtemps : « Problem gemeldet » sur cette même ligne, « Problem
+#   wieder geöffnet » l.1019. Les mots viennent du statut du magasin : gemeldet → in_bearbeitung → erledigt.
+#
+# LE TEXTE NOUVEAU EST, AU CARACTÈRE, LA l.789 DU 41 @258c347561 (diff vide, vérifié par commande).
+#   C'est voulu, et c'est la consigne : la cascade 40 → 41 devient un non-événement au lieu d'un conflit.
+#   CONSÉQUENCE ASSUMÉE : le commentaire cite les émetteurs à leurs numéros DU 41 (:2594 et :2613) ;
+#   au 40 les mêmes portes sont à :2560 et :2579. Un texte identique vaut mieux qu'un numéro juste dans
+#   deux trains qui vont fusionner. NE PAS « corriger » ces numéros : la l.789 des deux trains doit rester
+#   octet pour octet la même.
+#
+# PREUVE : ROUGE d'abord sur @52a0ddf0a8 — k1676 ② « sans libellé : kasten_neu_zugeordnet,
+#   nachweis_entfernt, problem_erledigt, problem_in_bearbeitung ». VERT après (avec les deux autres
+#   lignes du lot) : src/modules/verlauf/__tests__/ = 19 fichiers, 229/229, ② ET ⑨ verts. node --check OK.
+#
+# LES DEUX AUTRES LIGNES DU 40 (l.117 nachweis_entfernt · P33, l.614 kasten_neu_zugeordnet · P21) NE SONT
+#   PAS ICI : aktionen.js n'a qu'un écrivain dans ce train, donc elles voyagent en commit —
+#   m4/t40-aktionen-1114 @72e6993fba (qui porte AUSSI cette l.789, à l'identique de ce fichier).
+#   Poser l'un ou l'autre donne le même fichier : le remplacement est idempotent.
+
+fichier: src/modules/verlauf/aktionen.js
+ligne: 789   (occurrences de l'ancienne ligne dans la base : 1)
+ancienne:
+  problem_gemeldet: "Problem gemeldet",
+nouvelle:
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
