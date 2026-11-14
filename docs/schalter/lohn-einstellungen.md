@@ -26,5 +26,5 @@ update public.app_config set value = value - 'lohn:einstellungen' where key = 'r
 - Relié : **A9 fz.ganzeSchicht** (`lnOptimierung.zuschlagStundenOpt`).
 - Prêt, en attente d'une ligne au porteur : **F1 minijob.grenze** (`minijobGrenze(sd, monat)` ; `nachweis.js` doit passer le mois — zone LM).
 - À relier par lignes au porteur : A5/A6/A11 (Stichtage, `lnAbgleich.js`), A14 mindest.tagMinuten et A15 LN-VMA (`lohn.js`), A12 Bundesland (pas de lecteur au gel).
-- **A8 (Nachtzuschlag-Deckel) n'est pas réglable** : c'est Q4, refusé par le propriétaire → ligne « Code fest ».
+- **A8 (Nachtzuschlag-Deckel) n’est pas réglable** : refusé par le propriétaire → ligne « Code fest ».
 - Banc : `src/modules/lohn/einstellungen/__tests__/lohnein-wirkung.test.js` (AUS identique sur un mois entier, EIN F1/A9).
