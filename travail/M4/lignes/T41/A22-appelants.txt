@@ -1,0 +1,56 @@
+# A22 · train 41 · APPELANTS — le maId jusqu'aux portes `antwort` et `wocheBestaetigen`.
+# Écrit par M1.allumage (couloir C4 + reprise plan-b), sur demande de M5 (…1r2q, 14:08Z).
+# Clé AUS : `ma:homonym_kein_namensrueckfall` (même clé que la greffe de la porte).
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# CE QUE J'AI MESURÉ D'ABORD — et c'est la moitié de la réponse.
+#
+# `bestaetigungRepository.antwort` a CINQ appelants vivants (hors bancs), et les CINQ
+# passent DÉJÀ le maId. Vérifié ligne par ligne sur la tête du gel 39 @48b0970094 :
+#   src/modules/bestaetigung/befehle.js:186   maId: einsatz.maId || null      (schichtBestaetigen)
+#   src/modules/bestaetigung/befehle.js:431   maId: einsatz.maId || null      (rückmeldung erfassen)
+#   src/legacy/App.jsx:5209                   maId:ma.id||null                (tausch)
+#   src/legacy/App.jsx:12920                  maId:(z.e&&z.e.maId)||null
+#   src/legacy/App.jsx:19882                  maId:e.maId||null
+# (QCM 30.10.2026 · E1 les avait déjà posés, pour la cloche `zuweisungStatusId`.)
+# => POUR `antwort` : AUCUNE LIGNE. Il n'y a rien à remplacer. Ce qui manquait était
+#    de l'autre côté — la signature kv `async antwort({ … })` l.164 ne DESTRUCTURAIT pas
+#    `maId`, si bien que l'implémentation ne pouvait pas s'en servir. C'est la greffe
+#    (m5/t41-plan-b-1114-r @c1353b6902) qui l'ajoute, pas un appelant.
+#
+# `bestaetigungRepository.wocheBestaetigen` a UN SEUL appelant vivant :
+#   src/modules/bestaetigung/befehle.js:225-228 (la commande « Ganze Woche »).
+# Il ne passe PAS de maId au premier niveau. Il passe `faellige`, dont chaque entrée
+# porte `maId` depuis hooks.js:132 (`maId: e.maId || null`). La greffe sait déjà le lire
+# (`maId || maIdAusFaellige(faellige)`), donc le geste marche SANS ces deux lignes.
+# Je les écris quand même, et voici pourquoi : la porte cesse alors de dépendre de la
+# FORME de `faellige`. Un appelant futur qui passerait une liste autrement bâtie
+# retomberait aujourd'hui, en silence, sur la clé par nom. Ici, le maId est dit.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# INERTE SOUS AUS, et c'est voulu.
+# Ces deux lignes ne lisent PAS l'interrupteur. Elles ne font que PORTER le maId
+# jusqu'à la porte. C'est la porte qui tranche : `wKeyFuerEintrag(...)` rend
+# `wKey(tag, name)` — la clé d'aujourd'hui — tant que `ma:homonym_kein_namensrueckfall`
+# n'est pas « an », maId présent ou non. Donc : sous AUS, zéro changement de comportement.
+#
+# DÉPENDANCE, À RESPECTER DANS L'ORDRE DE POSE :
+# `maIdAusFaellige` vient de `src/modules/bestaetigung/homonymSchluessel.js`, fichier NEUF
+# qui n'existe que sur m5/t41-plan-b-1114-r @c1353b6902. Ces deux lignes ne tiennent donc
+# QU'APRÈS la fusion de cette branche. Posées avant, l'import casse au chargement du module.
+#
+# NON TRAITÉ, exprès : `bestaetigungRepository.zuruecknehmen(tag, name, grund)`
+# (App.jsx:12825, dans `rueckName` l.12814 de WhatsAppExport). Cet appelant n'a QUE le nom —
+# il vient de la liste du plan, pas des Stammdaten ; lui fabriquer un maId demanderait une
+# lecture neuve, hors de ce lot. La greffe le couvre autrement, sans rien lui demander :
+# `wKeySuchen(...) || wKey(...)` retrouve l'entrée écrite sous une clé à maId en relisant le
+# `name` rangé DANS l'entrée. Même chose pour les deux chemins `rueck` et l'aiguillage de conflit.
+#
+# Numéros établis sur la tête du gel 39 @48b0970094 ; befehle.js = 441 lignes.
+# Les deux anciennes lignes sont uniques dans le fichier (grep -cxF = 1 chacune).
+# `maIdAusFaellige` et `homonymSchluessel` n'y figurent nulle part encore (grep = 0).
+# Banc qui les couvre : src/modules/bestaetigung/__tests__/ (série A22, sur la branche de la greffe).
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/modules/bestaetigung/befehle.js · 20 · import { bestaetigungRepository, rueckRepository } from "./repository.js"; · import { bestaetigungRepository, rueckRepository } from "./repository.js"; import { maIdAusFaellige } from "./homonymSchluessel.js";   /* A22 : la semaine porte le maId jusqu'a la porte, qui n'en fait rien tant que ma:homonym_kein_namensrueckfall est AUS */
+src/modules/bestaetigung/befehle.js · 226 ·       tag: week.tag, name, monday: week.monday, faellige, ·       tag: week.tag, name, monday: week.monday, faellige, maId: maIdAusFaellige(faellige),   /* A22 : dit le maId au lieu de laisser la porte le deviner dans faellige */
