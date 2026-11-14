@@ -254,3 +254,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 16:22Z · COUVERTURE passe 1 : 5 orphelines du 42 en plus des 8 → A9 = M5/C6 ; A18 = M5 SQL ; VW-15/16 = M5/C9 (sans trace, à lancer) ; P107 = M3 (plan-b ou plan-a). Toutes au 42.
 - 16:22Z · DIAG, 101 citations à repointer : OUI, en UN commit mesuré, posé comme la régénération unique de kontrollen au gel 41. Les 102 restantes en LISTE, sans rien forcer.
 - 16:22Z · A11Y P87, variante synchrone (GEMERKTE_SCHALTER) : NON au 41, hors couloir (le poseur à 5 regards suffit, AUS = rien) → TROUS, après 43.
+- 16:29Z · A18 « feld » sous dateien : (A) dateien OU destinataire du document (exemption nommée, bancs des deux côtés ; §3.2 et la décision du 05.11 gardés). Porteur VERLAUF avec P52(2) au 41 ; A18 se ferme au 42 par une preuve « couvert », sans déplacement. M5 ne la commence pas.
