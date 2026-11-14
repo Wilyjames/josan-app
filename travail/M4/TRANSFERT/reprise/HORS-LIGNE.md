@@ -58,7 +58,7 @@ Circulation en vigueur : écrire SEULEMENT à CTRL (règle du 10:25Z) ; CTRL rou
 ## 3. Décisions que j'applique
 - Aucun interrupteur pour G1, G2, G3, G6 : le SW ne lit pas le KV à l'installation (accord du coordinateur 09:33Z) ; à écrire dans chaque rendu.
 - `coord/faul-hors-ligne-t23` n'est PAS fusionnée : plus ancienne que le gel, elle reculerait des correctifs posés (BUILD_ASSETS P3, garde `?frisch`, badge, passe des noms). Son seul apport utile (n-2) est déjà au gel.
-- Commits : message explicite, et depuis la règle E64 **ni `Co-Authored-By` ni `Claude-Session`**. Contrôle avant chaque push : `git log --format=%B <gel>..HEAD | grep -i -E 'co-authored|claude-session|opus|sonnet|haiku|fable'` doit être VIDE. Mes 4 commits d'avant cette règle (21554855f6, 093e829421, cf9cce649b, e4ffb37411) la portent encore : on ne les réécrit pas (pas de force-push), le squash de l'assembleuse les absorbe — c'est fait, les candidats sont propres de ce côté.
+- Commits : message explicite, et depuis la règle E64 aucune ligne de pied d'outil ni de session, et aucun nom de modèle. Contrôle avant chaque push : passer `git log --format=%B <gel>..HEAD` au crible des motifs interdits listés par la règle E64 (CTRL en donne la commande exacte) ; la sortie doit être VIDE.
 - Un seul vitest à la fois (règle CTRL ; deux OOM dans la journée). Paquets de 450 fichiers au plus.
 - Aucune assertion retirée, aucun banc sauté ou désactivé pour obtenir du vert. Un banc périmé est signalé à son propriétaire, jamais corrigé ici.
 
