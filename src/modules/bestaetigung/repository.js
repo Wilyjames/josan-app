@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
+import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
@@ -953,6 +953,7 @@ const _rueckRepositoryRoh = {
     const neuConf2 = { ...conf2 };
     const neueFaelle = [];
     const notifs = [];
+    const geschrieben = new Set();   // P3 P48 : les statuts réellement écrits, pour la trace
     for (const k of konflikte) {
       const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
       if (offen.has(dk)) continue;
@@ -975,14 +976,19 @@ const _rueckRepositoryRoh = {
         .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
       const basis = materialisiereLegacy({ ...alt.schichten }, conf[wk], seine, wk in conf2);
+      //  P3 P48 (14.11.2026) : « abgelehnt » pour un jour STRICTEMENT à venir, sous
+      //  `abwesenheit:kollision_zukunft_abgelehnt` ; « pendeln » partout ailleurs, et
+      //  partout sous AUS. Le fall, la cloche et la trace disent le MÊME mot que l'entrée.
+      const st48 = abwesenheitStatusFuer(k, jetzt);
+      geschrieben.add(st48);
       neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
-        [k.schichtKey]: { st: "pendeln", ts, quelle: "app", grund: abwesenheitPendelnGrund(k) } } };
+        [k.schichtKey]: { st: st48, ts, quelle: "app", grund: abwesenheitGrundFuer(k, st48) } } };
       neueFaelle.push({
         id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
-        beschreibung: abwesenheitFallText(k), status: "offen",
+        beschreibung: abwesenheitFallText(k, st48), status: "offen",
         quelle: "abwesenheit", created_at: ts,
       });
-      notifs.push(abwesenheitNotif(k));
+      notifs.push(abwesenheitNotif(k, st48));
       { const maN = abwesenheitMaNotif(k); if (maN) notifs.push(maN); }   // AUD-D05-G2-007
     }
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
@@ -990,7 +996,7 @@ const _rueckRepositoryRoh = {
     await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
     // Changement de statut AUTOMATIQUE (vert → pendeln) : tracé comme tel.
     await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",
-      vorher: "bestaetigt", nachher: "pendeln",
+      vorher: "bestaetigt", nachher: [...geschrieben].sort().join("+") || "pendeln",   // P3 P48 : le vrai statut, pas « pendeln » en dur
       ref: { tag: week.tag },
       details: { anzahl: neueFaelle.length,
         betroffen: neueFaelle.map((f) => `${f.name} ${f.schichtKey}`) } });
