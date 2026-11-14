@@ -19,7 +19,7 @@
 import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useCallback, useEffect, useMemo, useState } from "react"; import { monatGeteiltProps } from "./monatGeteilt.js";   // P28 (lohn:monat_geteilt)
+import { useCallback, useEffect, useMemo, useState } from "react"; import { monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
@@ -2640,8 +2640,8 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
-  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat"); const [lohnMonat, setLohnMonat] = useState(null); const mGeteilt = monatGeteiltProps(lohnMonat, setLohnMonat);   // P28 (16-M1) : UN mois pour Monat, Nachweis, Büro, Klärung — AUS : {} (chaque onglet son mois)
-  const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
+  const [seg, setSegRoh] = useState(() => lohnSegmentStart(nurSuivi)); const setSeg = (x) => { setSegRoh(x); if (!nurSuivi) lohnSegmentMerken(x); }; /* P32 (16-K4) : le dernier segment, par appareil — AUS lohn:segment_merken = le défaut d'avant */ const [lohnMonat, setLohnMonat] = useState(null); const mGeteilt = monatGeteiltProps(lohnMonat, setLohnMonat);   // P28 (16-M1) : UN mois pour Monat, Nachweis, Büro, Klärung — AUS : {} (chaque onglet son mois)
+  const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSegRoh(tabZiel.tab); }   /* P32 : un lien n'est pas un choix — rien n'est retenu, et rien ne s'écrit pendant le rendu */   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
   // (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge/corrections).
