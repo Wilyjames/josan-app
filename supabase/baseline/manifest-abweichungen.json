@@ -1535,7 +1535,11 @@
       "spalte:e7_432970_zusatz.gesetzt_am",
       "spalte:e7_432970_zusatz.pfad",
       "tabelle:e7_432970_zusatz",
-      "trigger:app_config.trg_95_e7_notation_dispo_schalter"
+      "trigger:app_config.trg_95_e7_notation_dispo_schalter",
+      "index:e7_432970_zusatz_offen",
+      "spalte:e7_432970_zusatz.aufgehoben_am",
+      "spalte:e7_432970_zusatz.aufgehoben_von",
+      "spalte:e7_432970_zusatz.id"
     ],
     "20261113432980": [
       "funktion:app_state_notation_korrektur_recht()",

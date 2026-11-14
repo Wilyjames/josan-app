@@ -132,4 +132,37 @@ describe("E7 432970 · K26.7d + K26.7c : projection Dispo de state:notation, sou
     expect((await essai("material", "select * from public.e7_432970_zusatz")).code).toBe("42501");
     expect((await db.query("select klasse from public.tabellen_klassen where tabelle = 'e7_432970_zusatz'")).rows).toEqual([{ klasse: "system" }]);   // v2 (…0km4 a)
   });
+
+  it("v3 SANS DELETE (M4 13:20Z) : AUS marque les chemins (aufgehoben_am, journal), ne supprime aucune ligne ; une marque levée est ignorée ; aucune autre table touchée", async () => {
+    const zeilen = async () => (await db.query("select count(*)::int n, count(*) filter (where aufgehoben_am is null)::int offen from public.e7_432970_zusatz")).rows[0];
+    const tabellen = async () => {
+      const t = (await db.query(`select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+         where n.nspname = 'public' and c.relkind = 'r'
+           and c.relname not in ('e7_432970_zusatz', 'app_state_eigen_spec', 'app_config') and c.relname not like 'event\\_log%' order by 1`)).rows.map((r) => r.relname);   // event_log et ses partitions : le journal, attendu
+      const o = {};
+      for (const x of t) o[x] = (await db.query(`select count(*)::int n from public."${x}"`)).rows[0].n;
+      return o;
+    };
+    const spec = async () => JSON.stringify((await db.query("select spec from public.app_state_eigen_spec where grundschluessel = 'state:notation'")).rows[0].spec);
+    await schalter(false);
+    const vor = await zeilen(); const t0 = await tabellen(); const s0 = await spec();
+    const j0 = (await db.query("select count(*)::int n from public.event_log where typ = 'e7.notation_dispo.aufgehoben'")).rows[0].n;
+    await schalter(true);
+    const an1 = await zeilen();
+    const k = an1.offen;                                               // chemins AJOUTÉS (un chemin déjà présent avant n'en fait pas partie)
+    expect(k).toBeGreaterThan(0);
+    expect(an1.n).toBe(vor.n + k);
+    await schalter(false);
+    const aus1 = await zeilen();
+    expect(aus1).toEqual({ n: an1.n, offen: 0 });                       // rien supprimé, tout marqué
+    expect(await spec()).toBe(s0);                                      // la marque levée est ignorée : spec de départ
+    expect((await db.query("select count(*)::int n from public.event_log where typ = 'e7.notation_dispo.aufgehoben'")).rows[0].n).toBe(j0 + 1);
+    await schalter(true);
+    expect(await zeilen()).toEqual({ n: an1.n + k, offen: k });         // un nouvel AN : lignes neuves, l'historique reste
+    await schalter(false);
+    expect(await zeilen()).toEqual({ n: an1.n + k, offen: 0 });
+    expect(await spec()).toBe(s0);
+    expect(await tabellen()).toEqual(t0);                               // aucune autre table touchée
+    expect(fs.readFileSync(MIG, "utf8").replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\b/i);
+  });
 });
