@@ -1,0 +1,29 @@
+# P3-P60 (= P1 P45) · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source feat/qcm-m1 @42657836eb (RÉÉCRIT sur le gel)
+# REMPLACEMENT seul, 0 insertion. 4 lignes. Déposé par M3.ma-a (couloir C-MA-a). Clé ma:startpunkt_meldung, AUS.
+# Ligne 21750 : le gel attend la confirmation de l'écriture (rueckmeldung). L'avis ne part donc QUE si elle est tenue (r.ok) — la source l'envoyait sans attendre.
+# N3 (bestaetigung/absenz.js) n'est PAS de cet item : c'est P3 P48, couloir C-PLAN, et absenz.js est déjà au gel.
+
+--- LIGNE 102   (P60 W1I.3 : ses Bürotage confirmés, les siens seuls)
+ANCIEN:
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
+NOUVEAU:
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js";
+
+--- LIGNE 407   (P60 B9 : le point de départ changé se dit à Kraftstoff et à la Dispo)
+ANCIEN:
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
+NOUVEAU:
+import { startpunktGeaendertNotif, STARTPUNKT_SCHALTER } from "../modules/notifications/startpunktMeldung.js"; import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
+
+--- LIGNE 21281   (P60 W1I.3 : le bloc « Bestätigte Bürotage » dans MaStunden)
+ANCIEN:
+    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
+NOUVEAU:
+    <Sec n="☑" t="BESTÄTIGTE BÜROTAGE" sub="Deine bestätigten Bürotage — nur deine eigenen, nur das Datum."><div data-testid="ma-buerotage">{(()=>{const tage=eigeneBueroTage({buero:bueroU,maId:(maByName(sd,name)||{}).id});return tage.length?tage.map(t=>(<div key={t} className="drow"><span className="grow b">{dateLabel(new Date(t+"T06:00:00"))}</span></div>)):<Empty>{tt("Noch keine bestätigten Bürotage.")}</Empty>;})()}</div></Sec><Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
+
+--- LIGNE 21750   (P60 B9 : l'avis part quand l'écriture est tenue, sous interrupteur éteint)
+ANCIEN:
+          onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){rueckmeldung(updMe({start:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=me.start||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
+NOUVEAU:
+          onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){rueckmeldung(updMe({start:v}),"app:stammdaten").then(r=>{if(r.ok){toast(r.wartet?tt(WARTET_TEXT):tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));/* QCM B9 : l'écriture est TENUE (r.ok) — alors seulement l'avis part, à Kraftstoff et à la Dispo. Interrupteur ma:startpunkt_meldung, ÉTEINT. */try{if(kastenKarte(STARTPUNKT_SCHALTER)==="an"){const b9=startpunktGeaendertNotif({ma:me,zeit:new Date().toISOString()});if(b9.length)notificationsRepository.sendeAlle(b9).catch(err=>console.warn("[b9] startpunkt",err));}}catch(err){console.warn("[b9] startpunkt",err);}}else{try{e.target.value=me.start||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
+
