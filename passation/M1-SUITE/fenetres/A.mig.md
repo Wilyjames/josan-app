@@ -84,3 +84,7 @@
 - 21:22Z : 432980/432990 + bloc probe : OUI tient. 433010 OUI (cond. coût), sondes @ecb14ee5a4.
 - 21:28Z : 432920 v2 OUI (b722a9e1), sondes @7e6767be7f. FILE-38 : copie prod @46b5f01613 en construction sur PG16 (1 adaptation locale PG17 → PG16 dans la référence seulement).
 - 21:30Z : FILE-38 rendue (a/mig-1111 @eb4dce1f82 : FILE-38.txt 8f791f61, sondes-38.sql 0fd39061, gen-sondes-38.py). 23 migrations, ordre des numéros, 7 hors ordre déclarées (0 objet partagé). Copie prod @46b5f01613 sur PG16 (pgcrypto en extensions, 1 adaptation PG17 de la référence) ; outils /home/postgres/pg610 (build46.sh, pose38.sh, test38.sh).
+
+## RÈGLE DU PROPRIÉTAIRE (10:27Z, relayée par CTRL) — EN TÊTE DE TOUT
+J'écris SEULEMENT à CTRL (session_016ocQJZZfBtKDBN9TQW42UH) : plus à M4, ni aux autres fenêtres (M3, M5, a2-droits…), ni par le bus ni par send_message. CTRL route. Format court : ÉTAT A.mig : <item> · <état> · <branche@commit> · <besoin>.
+État 10:27Z : train 40 = 15 SQL (E7 433010/432970/432980/432990/433050 · E1 433090/100/110 · F2 433130 · paie 433000/432360/429943/433300 · D5 432940/432950), dry-run 15/15 ; j'attends « gel 39 = <commit> ». Détail : travail/A.mig/ORDRE-SQL-40-41.md.
