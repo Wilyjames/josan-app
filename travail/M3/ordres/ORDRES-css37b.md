@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 13 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 14 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -129,6 +129,15 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | h0qw | mod-tutorial comme base du tutoriel 13 chapitres | PAS EN PROD : m3/tutorial-13-39-1113@58fdd91534 et a/mod-tutorial-1111@aa7ba1d191 ni en prod ni au 39 ; RENDU livré 20261113T222657Z, jamais monté |
 | h0qw | zero-g38 PDF (429880), 431360, 20261108990000 : pris SI A.mig montre un apport | PAS EN PROD : m2/zero-g38-pdf-1111@aa0d06acb9 ; preuve A.mig non trouvée sur le bus |
 | h0qw | « la vidéo » : à décrire par M3 avant verdict | réponse non trouvée sur le bus |
+
+### 0.i D26 « anciens sans successeur » (RÉPARTITION audit 38/39, inbox 20261113T191933Z, ligne D26) — destinés au 39, porteurs à nommer
+
+| source | ce qui était décidé (simple) | état |
+|---|---|---|
+| D26 | migrations anciennes à reprendre au 39 sous numéros neufs > 432910 : 431200 (W1), 422200, 429920 (alarme miroir KV, g42), 429943, 428600, 404700, 421910, 421920, 421940, 421960, 426100 | PAS EN PROD ni au 39 : aucun de ces numéros dans supabase/migrations @86cba9abef ni @536a7f2678 ; au-dessus de 432910 le 39 n'a que 432930 et 432960 (autres sujets) → numéros neufs « jamais écrits » |
+| D26 | branches de code en TRI : l-revue-b, ba-01-ma (et mod-tutorial, l-audit-mix, fix-verw-2 : voir 0.g / 0.h) | PAS EN PROD : m2/l-revue-b-39-1113@9a17bb3528, m1/ba-01-ma-39-1113@24ddf42099 (05:56Z), m1/ba-01-ma-propre-1112@d6037fbe43 ni en prod ni au 39 |
+| D26 | ABANDON déclaré : 429910, 429880, 431370 koepfe-direkt | 429910 DÉJÀ EN PROD sous 431350 ; 429880 et 431370 : REPRIS par le verdict plus tardif h0qw (19:50Z) « PRIS au 39 si apport » / « PRIS » — voir 0.h |
+| contrôle « LOT EN PROD par une autre branche » | lignes à contenu 0 % mais lot déclaré en prod | vérifiées à la main pour le code de l'app : m1/t10-1112@7de99897b9 (src/modules/unterkunft/kautionSchluessel.js) AU 39 seulement, PAS EN PROD ; m1/ba-19-t38r16-1113@b909d071fb : purge R2 432380 PAS EN PROD (432340 en prod) ; m2/josan-ja7-rp-1112@88f6c955cc : DOUBLON déclaré de @85432aea74 ; T18 : workers/sicherung et scripts/sicherung/hochladen.mjs en prod, .github/workflows/sicherung-taeglich.yml absent (workflow « éteint sans GO ») ; les autres lignes à 0 % ne portent que scripts, mesures, captures ou patches (aucun code de l'app) |
 
 ### 0.c Premières lignes vérifiées
 
