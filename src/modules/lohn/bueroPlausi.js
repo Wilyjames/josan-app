@@ -26,7 +26,7 @@
 //  Bank fragen dieselbe Stelle.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { netMinutes, grundlohnAm } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js";
+import { netMinutes, grundlohnAm } from "../../lib/lohn.js"; import { algoOktAn, bueroUeberlappungAn, bueroEinsatzRueckfrageAn } from "../../lib/lohnSchalter1114.js"; import { gleicherName as p23GleicherName } from "../../lib/format.js"; import { dayDate as p23DayDate, isoDay as p23IsoDay } from "../../lib/dates.js";   // P1 P23
 
 /** Ab hier fragt der Schirm nach (ArbZG § 3 Satz 1: 8 h, verlängerbar auf 10 h). */
 export const BUERO_STUNDEN_RUECKFRAGE = 10;
@@ -75,8 +75,8 @@ export function bueroStundenGrenze(net) {
 /** Die Rückfragen vor dem Speichern. `alt` = lebende Einträge (`liste()`),
  *  `ohneId` = der Eintrag, der gerade korrigiert wird (zählt nicht doppelt).
  *  Rend `[{ code, text }]` — leer = nichts zu fragen. */
-export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null } = {}) {
-  const fragen = [];
+export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null, einsaetze = [], sd = null } = {}) {   // P1 P23 : `einsaetze`, `sd` pour W1D.3
+  const fragen = bueroEinsatzFrage(einsaetze, sd, maId, datum);   // P1 P23 (W1D.3, lohn:buero_einsatz_rueckfrage_1114 AUS) : [] sous AUS, comme avant
   const net = bueroNetto({ von, bis, stunden, datum });
   // P052-3 : ce que la porte refusera (0 h, au-delà de la borne) ne se demande pas — le refus vient tout de suite.
   if (!(net > 0) || net > BUERO_STUNDEN_MAX) return [];
@@ -148,4 +148,56 @@ export async function bueroOhneSatzVerweigern(liste, { frage = null, oeffne = nu
     if (ja && typeof oeffne === "function") oeffne(liste[0].ziel);
   } else if (typeof toast === "function") toast(tt("DATEV-Export — keine Datei") + ": " + details, "warn");
   return false;
+}
+
+// ============================================================
+//  14.11.2026 · P1 P23 (train 41, couloir LM) — QCM W1D.1 et W1D.3 du propriétaire
+//  (source feat/qcm-los-b2 @93dce2926d, reprise sur le gel ; le serveur = P08, 20261113432990).
+// ============================================================
+
+/** W1D.1 — la ligne VIVANTE de la même personne, le même jour, dont von/bis chevauche `kandidat`
+ *  (minuit comme dans `bueroRueckfragen`), sinon null. Sans von/bis (heures seules) : rien à chevaucher.
+ *  Le serveur (20261113432990) juge avec la même règle. */
+export function bueroUeberlappung(alt = [], { id = null, maId, datum, von = "", bis = "" } = {}) {
+  const a = minuten(von), b = minuten(bis);
+  if (a == null || b == null) return null;
+  const ende = b <= a ? b + 1440 : b;
+  return (alt || []).find((e) => {
+    if (!e || e.geloescht || (id != null && e.id === id) || e.maId !== maId || e.datum !== datum) return false;
+    const x = minuten(e.von), y = minuten(e.bis);
+    if (x == null || y == null) return false;
+    const yEnde = y <= x ? y + 1440 : y;
+    return a < yEnde && x < ende;
+  }) || null;
+}
+
+/** W1D.1 — sous lohn:buero_ueberlappung_server (AN), la porte ne pose pas un chevauchement (elle lève).
+ *  AUS : ne fait rien (la question « ueberlappung » de bueroRueckfragen reste, comme au gel). */
+export function bueroUeberlappungGrenze(alt, kandidat) {
+  if (!bueroUeberlappungAn()) return;
+  const u = bueroUeberlappung(alt, kandidat);
+  if (u) throw new Error(`${kandidat.von}–${kandidat.bis} ${tt("überschneidet sich mit")} ${u.von}–${u.bis} ${tt("am selben Tag")} — ${tt("nicht gebucht")}.`);
+}
+
+/** W1D.3 — les chantiers où la personne est planifiée le `datum` (storniert/ausfall ne compte pas,
+ *  comme `einsatzTageVon`). `einsaetze` = allEinsaetze, le nom vient des Stammdaten. */
+export function bueroEinsaetzeAmTag(einsaetze = [], sd = null, maId, datum) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  if (!ma || !ma.name || !datum) return [];
+  const out = new Set();
+  for (const e of einsaetze || []) {
+    if (!e || !p23GleicherName(e.name, ma.name)) continue;
+    if (e.wirk && !e.wirk.zaehlt) continue;
+    const d = e.date instanceof Date ? e.date : p23DayDate(e.monday, e.tag);
+    if (!d || isNaN(d) || p23IsoDay(d) !== String(datum).slice(0, 10)) continue;
+    out.add(String(e.baustelle || tt("Baustelle")));
+  }
+  return [...out];
+}
+
+/** W1D.3 — la question, sous lohn:buero_einsatz_rueckfrage_1114 (AN) ; AUS = [] (aucune question neuve). */
+export function bueroEinsatzFrage(einsaetze, sd, maId, datum) {
+  if (!bueroEinsatzRueckfrageAn()) return [];
+  const plan = bueroEinsaetzeAmTag(einsaetze, sd, maId, datum);
+  return plan.length ? [{ code: "einsatz", text: `${tt("Am selben Tag eingeplant")}: ${plan.join(", ")}. ${tt("Büro-Stunden trotzdem zusätzlich erfassen?")}` }] : [];
 }
