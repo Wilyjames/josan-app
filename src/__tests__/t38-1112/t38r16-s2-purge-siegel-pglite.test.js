@@ -115,9 +115,9 @@ describe("T38/R16 · R2 · la rétention S2 ne casse plus la chaîne", () => {
     expect(await pruefen()).toMatchObject({ bruch_seq: null });
   });
 
-  it("⑤ droits : audit_kette_siegel_inhalt et s2_aufbewahrung_purgen fermés à anon et authenticated (42501)", async () => {
+  it("⑤ droits : audit_kette_siegel_inhalt, audit_kette_purge_kopf et s2_aufbewahrung_purgen fermés à anon et authenticated (42501)", async () => {
     for (const rolle of ["anon", "authenticated"]) {
-      for (const sql of ["select public.audit_kette_siegel_inhalt('x', 0, 0)", "select public.s2_aufbewahrung_purgen(false, now())"]) {
+      for (const sql of ["select public.audit_kette_siegel_inhalt('x', 0, 0)", "select public.audit_kette_purge_kopf(now())", "select public.s2_aufbewahrung_purgen(false, now())"]) {
         await db.exec("begin");
         await db.exec(`set local role ${rolle}`);
         const c = await fehlerCode(db.query(sql));
