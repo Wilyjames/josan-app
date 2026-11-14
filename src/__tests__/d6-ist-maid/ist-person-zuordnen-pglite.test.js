@@ -7,8 +7,8 @@
 //   ② EIN : les profils sans le droit → 42501 ; anon → 42501 ; rien n'est écrit ;
 //   ③ EIN, Lohnmanager : A (sans personne) → X « hand », B (personne du plan) → confirmée
 //     « plan » : seuls maId et la marque « zugeordnet » bougent, version + 1, le miroir prend la personne, une trace par case ;
-//   ④ refus nommés, TOUT OU RIEN : case qui a déjà un maId, maId inconnu, mois clos, clé
-//     absente, doublon, entrée vide ; version périmée → 40001 ; rien n'est écrit ;
+//   ④ refus nommés, TOUT OU RIEN : case qui a déjà un maId, maId inconnu, cellule qui porte une
+//     AUTRE personne, mois clos, clé absente, doublon, entrée vide ; version périmée → 40001 ; rien n'est écrit ;
 //   ⑤ administrator et geschaeftsfuehrung passent aussi ; le droit est LU (donné au
 //     teamleiter → passe) ; semis : les trois rôles seulement ; un second passage ne rend
 //     pas un droit retiré ;
@@ -167,6 +167,7 @@ describe("D6 · ist_person_zuordnen : la porte serveur", { timeout: 600000 }, ()
       [[{ key: `${TAG}_0_0_9`, maId: ID_X }], `${TAG}_0_0_9 : fall_fehlt`],
       [[{ key: KA, maId: ID_X }, { key: KA, maId: ID_B }], `${KA} : hat_schon_person`],
       [[{ key: KA, maId: "" }], `${KA} : person_unbekannt`],
+      [[{ key: KB, maId: ID_X }], `${KB} : zelle_hat_andere_person`],   // la cellule (Bert) gagne : décision M4 14.11
     ];
     for (const [eintraege, motif] of faelle) {
       const r = await zuordnen(K.lohn, vor.version, eintraege);

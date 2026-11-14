@@ -21,7 +21,8 @@
 --    - state:ist relue VERROUILLÉE (FOR UPDATE) ; version <> p_version → 40001, rien n'est écrit ;
 --    - pour CHAQUE entrée, refus nommé (tout ou rien, 22023, rien n'est écrit) si : la case est
 --      absente, la case porte DÉJÀ un maId (on ne change jamais la personne d'une heure),
---      le maId est inconnu (kv_mitarbeiter_id nul), la date de la case est illisible, ou
+--      le maId est inconnu (kv_mitarbeiter_id nul), la CELLULE du plan porte une AUTRE personne
+--      (elle gagne toujours : décision M4 14.11), la date de la case est illisible, ou
 --      son mois de paie est clos (lohnmonat_geschlossen) ;
 --    - UNE écriture de state:ist (compare-and-swap sur la version) : SEULS maId et la marque
 --      « zugeordnet: true » sont ajoutés aux cases nommées (les écrivains de l'app gardent le maId
@@ -88,6 +89,7 @@ declare
   v_datum   date;
   v_fehler  text[] := array[]::text[];
   v_gesetzt jsonb := '[]'::jsonb;
+  v_zelle   uuid;
   g         jsonb;
 begin
   select c.value into v_rf from public.app_config c where c.key = 'read_from';
@@ -136,6 +138,13 @@ begin
     end if;
     if v_ma is null or public.kv_mitarbeiter_id(v_ma) is null then
       v_fehler := v_fehler || (v_key || ' : person_unbekannt');
+      continue;
+    end if;
+    -- la cellule du plan qui porte DÉJÀ une autre personne gagne (décision M4 14.11 04:43Z) :
+    -- refus nommé, la ligne reste à l'écran avec le conflit (même lecture que le miroir, kvs_ist_person)
+    v_zelle := (public.kvs_ist_person(v_key, v_fall - 'maId')).mid;
+    if v_zelle is not null and v_zelle is distinct from public.kv_mitarbeiter_id(v_ma) then
+      v_fehler := v_fehler || (v_key || ' : zelle_hat_andere_person');
       continue;
     end if;
     m := regexp_match(v_key, '^(.*)_(\d+)_(\d+)_(\d+)$');

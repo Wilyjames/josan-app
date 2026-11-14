@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 //  et son banc (reparatur-r7-ist-maid-pglite) exige les mêmes valeurs. Changer la règle ici
 //  sans la recopier là-bas fait rougir l'un des deux bancs.
 export const R7_REGEL_SHA256 = "6018131fdb9255610b340fae19ae5cf44b000e14fc4289f4c1a078efa7e9342d";
-export const IST_MAID_SHA256 = "a6969d05cf26f9b386b8fe6ebbc443f59f0cab005bc1cbb57e46fefb5484ad8a";
+export const IST_MAID_SHA256 = "0e25cc14235c6ed5b0e26bd54093510df706274725ae1037fe0c629485fe8281";   // D6 (14.11) : recalculée, OUI ÉCRIT M4 …k3kv ② (istMaId.js : marque zugeordnet, istMaIdWahl)
 export const R7_SQL_SHA256 = "ff3a8e43e56b7945cfbea451635b576614ceecada7423bba2da7278563c67b91";
 
 const SQL = readFileSync(new URL("../../docs/IST-MAID/r7-comptage-ist-maid-sur.sql", import.meta.url), "utf8");

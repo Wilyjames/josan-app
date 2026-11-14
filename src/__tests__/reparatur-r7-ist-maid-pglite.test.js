@@ -26,7 +26,7 @@ import { emptyBlock, packWeek } from "../lib/woche.js";
 //  ⑥ Les empreintes des fichiers de la règle, telles que coord/ist-maid (dernière synchronisation : relecture ist-maid, tour 2) les porte.
 //  Le même banc d'identité y vit (src/__tests__/r7-ist-maid-pglite.test.js) avec les mêmes valeurs.
 export const R7_REGEL_SHA256 = "6018131fdb9255610b340fae19ae5cf44b000e14fc4289f4c1a078efa7e9342d";
-export const IST_MAID_SHA256 = "a6969d05cf26f9b386b8fe6ebbc443f59f0cab005bc1cbb57e46fefb5484ad8a";
+export const IST_MAID_SHA256 = "0e25cc14235c6ed5b0e26bd54093510df706274725ae1037fe0c629485fe8281";   // D6 (14.11) : recalculée, OUI ÉCRIT M4 …k3kv ② (istMaId.js : marque zugeordnet, istMaIdWahl)
 export const R7_SQL_SHA256 = "ff3a8e43e56b7945cfbea451635b576614ceecada7423bba2da7278563c67b91";
 const MASTER = "00000000-0000-4000-8000-00000000d701";
 const AK = `--akteur=${MASTER}`;
