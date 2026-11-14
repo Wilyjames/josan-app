@@ -1,0 +1,3 @@
+##### production wa.sql (2 requêtes)
+-- [1] [{"woche_archivieren":"an","planung":"tables","kvs_praesenz":"tables","netz_tot":null,"md5":"5b81369d10bfe4673d4a643a93be4f94"}]
+-- [2] [{"wochen":11,"archiviert":0}]
