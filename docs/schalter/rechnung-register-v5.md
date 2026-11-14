@@ -41,6 +41,10 @@ Aucun droit ne change (`schreiben.erloes_zuordnung` comme avant). Aucune donnée
 - Charger UNE fois le vrai fichier en staging et lire le bilan : les noms d'onglets et la colonne « Nummer » en A doivent
   être reconnus ; vérifier que les colonnes des onglets Stornobearbeitung / Ersatz-Zuordnung sont bien lues (leur format
   exact n'était pas connu au banc : en-têtes supposés « Nummer »/« Storno-Nr. » et « Ersatz-Nr. »).
+  Mise à jour 13.11 22:20Z (en-têtes réels donnés par le propriétaire, aucune donnée) : Stornobearbeitung en-tête ligne 10
+  « Nr. | Datum | … | Ersatz 1 | Datum | Brutto (€) | Status | Ersatz 2 … » ; Ersatz-Zuordnung en-tête ligne 9
+  « Nr. | Storno-Nr. | … | Ersatz-Nr. 1 … Ersatz-Nr. 4 | … ». Lus par le banc (cas « VRAI classeur ») : « Storno-Nr. » passe
+  avant « Nr. » (n° de ligne), les quatre « Ersatz » sont gardés (ersatzNrs). Le chargement en staging reste à faire.
 - Le premier chargement v5 sur un registre de l'ancien format compte les colonnes nouvelles comme « unverändert ».
 
 ## Allumer
