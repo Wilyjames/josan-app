@@ -55,3 +55,34 @@ m4/t40-sql-v2-1114 3db04977de · m4/t41-sql-v2-1114 a2c21e0685 · m4/t42-sql-v2-
 - CTRL : contrôle H10 433760.
 - ASM-41-42 : recomposition du SQL 42 sur t42-sql-v2 @89d92b94da (+ P94, H10) ; acte c-eventlog (109) à relire.
 - ASM-40 : greffes 432951/NACH_32 et ACTE 433300.
+
+## FINAL 18:05Z (A.mig, ancienne fenêtre — GEL M4 18:03Z)
+### Branches (git ls-remote origin, 18:05Z ; toutes poussées, worktrees propres, aucune branche locale en avance)
+- a/mig-1111@5893dce5b7
+- m4/t40-acte-433000-1114@9cf87c31a6
+- m4/t40-acte-433300-1114@cd2bb8cdb9
+- m4/t40-d5-sql-jumeau-1114@aa9b0c0a2d
+- m4/t40-sql-v2-1114@3db04977de
+- m4/t41-etat-client-1114@cf02b466ae
+- m4/t41-sql-v2-1114@a2c21e0685
+- m4/t42-h10-grant-1114@3da009a60e
+- m4/t42-sql-b14-1114@68a748a8e6
+- m4/t42-sql-h10-1114@11e43335e7
+- m4/t42-sql-p94-1114@e8a19d20de
+- m4/t42-sql-v2-1114@89d92b94da
+(m4/t42-h10-grant-1114 appartient à PERF : 433760 avec le grant remis, décision M4 17:32Z.)
+### Geste en cours et point d'arrêt
+- AUCUN geste ouvert. Le dernier, 433000 / _welt.js (train 40), est FINI : m4/t40-acte-433000-1114@9cf87c31a6 (base 21fd57d120, 1 ligne dans src/__tests__/m2-s-droits/_welt.js = droits-fuites/_basis.js l.51). Mesure complète faite : 86 fichiers avant/après (table : travail/A.mig/mesure-welt-433000.md) ; seul t17 change (rouge → vert) ; lot4-dispo-gruppe-seit = assertion de temps sous charge (4/4 seul, avec et sans). CTRL : CONFORME 18:03Z, donné à ASM-40.
+### Prochaine étape (pour M6.A.mig)
+- Rien à écrire tant qu'aucun feu n'arrive. Suivre les relectures et greffes ci-dessous ; relire l'acte c-eventlog d'ASM-41-42 quand il arrive (compteur attendu : 109 au 42).
+### Numéros réservés pas écrits
+433640 (A13), 433750 (E2), 433770 (passation uebernommen). Écrits ce jour : 432951 (D5 jumelle), 433490 (P94), 433760 (H10), 433800 (KS-02). B14 serveur : couvert par 20261106120500, sans numéro (ligne NUMEROS).
+### Messages reçus non traités
+- Aucun. Tous les messages de CTRL et de M4 jusqu'à 18:03Z sont traités.
+### J'attends
+- a2-droits : relecture de P49 v4 (433315, m4/t42-sql-v2-1114@89d92b94da), puis paiea39-r via M4 ; KS-02 433800 attend avec elle. Ligne catalogue ln.sakra_aendern (texte envoyé, bus …171006Z-A_mig-M2_a2-droits-lq4s).
+- SOCLE-RESEAU : relecture du banc B14 m4/t42-sql-b14-1114@68a748a8e6.
+- ASM-41-42 : recomposition du SQL 42 sur t42-sql-v2 @89d92b94da + P94 @e8a19d20de + H10 (PERF @3da009a60e) ; acte c-eventlog (109) à relire par A.mig.
+- ASM-40 : greffes 432951 + NACH_32 @aa9b0c0a2d, ACTE 433300 @cd2bb8cdb9, _welt.js 433000 @9cf87c31a6.
+### Outils
+- travail/M4/outils-A.mig/ (et travail/A.mig/outils/locaux-1114/). Worktrees locaux de la fenêtre : à jeter, tout est sur origin.
