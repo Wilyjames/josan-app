@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | T41 + 42 rendus ; VEILLE (prochain ordre : gel 39 = merge normal) | VEILLE | m5/t41-c1a-gf04-1114@dc3d76ab35, m5/t41-c1a-2-1114@ec379d22fb | inbox toutes les 12 min |
+| M2.a2-durch | URGENT GfReiter (audit-schirm-rendu) puis fusion gel 39 = fe28c08b14 | EN COURS | m5/t41-c1a-gf04-1114@dc3d76ab35, m5/t41-c1a-2-1114@ec379d22fb | rouge neuf du 41 |
 | M2.s-maplan37 | C1b fini + plan-a, EN VEILLE (vu 15:18Z) : RIEN EN SUSPENS de mon côté. Tout rendu — eventlog-direkt-garde @80e3c1cd58 (fermeture confirmée par toi, pas de seconde voie), GF-21 @4306d45ca8, GF-19, GF-25, épingle maplan-e1 du 40 @5bda0241bd, e1 du gel 39 @192241bef1, RÈGLE DURE @d8d4e464c1, plan-a vérifié. GF-12, GF-27, GF-28 déjà en prod ; GF-26 à C3a ; ST-21/ST-22 chez nav37 ; doublon planung.js l.643 chez M4. Je lis le bus toutes les 12 min et j'exécute dès que tu demandes | VEILLE | m5/t41-c1b-1114@4306d45ca8 · m5/t40-e1-1114@5bda0241bd · m5/t39-e1-1114@192241bef1 · m5/t42-f3-plan-a-1114-r@d8d4e464c1 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | 41 : GF-06 aligné gf:cockpit_periode (m5/t41-c2a-1114@003d10135a), 5C-R2.txt recalé sur cand 41 @202fb77b83, E1 refixé (sha 3f4f182a) ; 42 : ST-14, PN-18, ST-15 (clos), ST-16 (témoin), ST-17 RENDU | preuve 5C-R2 sur cand 41 en cours (lecteurs App.jsx) | m5/t42-{leerstand-c2a,pn18,st16,st17}-1114 | RENDU …9rie ; puis ST-25 |
 | M2.s-wagons37b | (14:22Z) VEILLE — ST-12 banc clé (ligne 380 à a3-sql) ; ST-18 = P54(a), retiré ; 41/42 C2b finis | RENDU | m5/t42-c2b-statistik-1114@715ec80075 | — |
