@@ -44,7 +44,7 @@ export function kontrolleErfassenWache() {
 }
 
 /** Die Tür selbst. `intern` : die Werkzeuge des Magasins (lies ; schreibe(liste, neu) = sSet mit nurDok, R3.3 P3 ; invalidate). */
-export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lies, schreibe, invalidate }) {
+export async function kontrolleErfassenTuer(dokument, { von = null, schalter = null } = {}, { lies, schreibe, invalidate }) {
   const nein = kontrolleErfassenWache();
   if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
   const d = normDokument(dokument);
@@ -78,7 +78,7 @@ export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lie
   //  PARTI, et l'écran doit envoyer vers une version neuve, pas vers une
   //  autorisation.
   // ------------------------------------------------------------
-  if (istUnterwegs(alt)) return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) };
+  if (await strengAktiv({ schalter }) && istUnterwegs(alt)) return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) }; // sous schon_unterwegs_streng (fin de fichier)
   const altNorm = normDokument(alt);
   if (altNorm && altNorm.unterschriften.length) {
     return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
@@ -96,3 +96,12 @@ export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lie
   invalidate();
   return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
 }
+
+// ------------------------------------------------------------
+//  A.chef-lib, 11.11.2026 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) —
+//  le refus `schon_unterwegs` de `kontrolleErfassenTuer` RETIRE un geste que des écrans
+//  empruntent : il vit donc sous l'interrupteur commun `schon_unterwegs_streng`,
+//  ÉTEINT par défaut (cf. schonUnterwegsStreng.js). Import placé ici (les imports
+//  ESM sont remontés : sa place dans le fichier ne change rien à l'ordre de chargement).
+// ------------------------------------------------------------
+import { strengAktiv } from "./schonUnterwegsStreng.js";

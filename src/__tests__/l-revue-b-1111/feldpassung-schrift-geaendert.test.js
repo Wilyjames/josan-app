@@ -32,7 +32,21 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks()
 
 /** Le poste : une racine <html> avec ses attributs, et une police courante. */
 function welt() {
-  const wurzel = { dataset: {}, getAttribute: (n) => (n === "data-fs" ? wurzel._fs || null : null), _fs: null };
+  //  n°54 (11.11.2026) — LE FAUX <html> RÉPOND COMME LE VRAI. Dans le DOM,
+  //  `dataset.fsProzent` et `getAttribute("data-fs-prozent")` sont LE MÊME
+  //  magasin ; ce faux-ci ne servait que `data-fs` et rendait `null` pour les
+  //  deux autres. Depuis que la mécanique lit les trois réglages en attributs
+  //  (plus de repli `dataset || {}`, qui gardait un manque impossible), un faux
+  //  qui mentirait là-dessus rendrait VERT une mécanique morte. Les attentes
+  //  des quatre cas, elles, n'ont pas bougé d'une virgule.
+  const wurzel = {
+    dataset: {}, _fs: null,
+    getAttribute: (n) => {
+      if (n === "data-fs") return wurzel._fs || null;
+      const k = String(n).replace(/^data-/, "").replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      return k in wurzel.dataset ? String(wurzel.dataset[k]) : null;
+    },
+  };
   const etat = { fontSize: "14px", schrift: "X" };
   let lectures = 0;
   vi.stubGlobal("document", {
