@@ -98,3 +98,9 @@
   1. echtzeitKarte.js : `node scripts/echtzeit-karte.mjs`, puis `--check` (exit 0) + banc w2-datenschicht. À blanc sur @5e49d6b5d4 : « veraltet », attendu.
   2. v10.loi WORTLAUT : `node scripts/v10/loi/wortlaut-abdeckung.mjs` (écrit seulement docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md), puis banc v10.loi ③c.
   Ordre : kontrollen (DIAG) → carte → WORTLAUT → bancs verts → GEL.
+
+## 20:44Z
+- CTRL ix6i : tête 40 @e518edeb4f conforme ; I2/I4 → DIAG (avec I1), plan-b fait B9 seul. Conflit clos.
+- M3 : plan-b/lnp3 actives (B9 ; A23/A24). ma-a/ma-b attendent shas 41/42.
+- Ferme 40 chez ASM-40 (depuis 20:07Z). err24 prod 0,6 h : 0 erreur (4 info).
+- n°7 prod : attend preuve MA du propriétaire.
