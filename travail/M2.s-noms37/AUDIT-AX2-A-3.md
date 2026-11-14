@@ -1,4 +1,6 @@
 # AUDIT AX2-A-3 — M2.s-noms37 — axe 2 (par les ordres), LECTURE SEULE
+> NON LU (05:53Z, arrêt sur ordre M5 …ix4p) : les INFO et RENDU SANS tête @sha (jugés sur le sujet seulement) ; 2 points « à vérifier » (hotfix Kraftstoff 42501 branche non nommée ; @a8436271b5 introuvable) ; express « rech » (…tm7a). Passé à M2.chef-37 (…ww8y).
+
 Source : travail/M5/ax2/AX2-A-3.txt (590 messages : inbox/A 09:36Z 12.11 → 15:35Z 13.11, puis inbox/A.chef-lib 11.11 → 12.11). Prod = origin/coord/train-ecrans-5 @86cba9abef.
 Types : 101 DEMANDE, 20 VERDICT, 19 URGENT, 13 BLOQUE, 265 RENDU, 170 INFO, 2 ACK. Lus d'abord : URGENT, BLOQUE, DEMANDE, VERDICT ; RENDU/INFO par le sujet.
 Mis à jour : voir la dernière ligne « avancement ».
