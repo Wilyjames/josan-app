@@ -62,3 +62,13 @@ Bancs : un rouge par part avant le code.
 - Plus de jetons (M4, 11:20Z) : App.jsx, styles.js, roles.js, backup.js ne se touchent JAMAIS dans ma branche. Mes lignes vont dans travail/M4/lignes/T41/<item>.txt (fichier · n° · ancienne ligne exacte · nouvelle ligne), numérotées sur la tête du gel. Concerne MT-04 (verbrauch30), MT-06 (import + montage) et MT-09 (ancre data-anker="material"). MT-07 : rien à faire, déjà en prod.
 - verlauf/aktionen.js : pas écrit non plus ; ma ligne MT-06 est déjà dans travail/M4/AKTIONEN-DEMANDES.md.
 - Banc k4-material-qr-je-baustelle : si je le touche, repartir de la version de DIAG (noms purgés).
+
+## MT-05 mesuré sur la tête du gel @cad00277cf (12:04Z) — il en reste MOINS que prévu
+Déjà dans le gel, rien à écrire :
+- P034-02 : `mengeGanzFehler` est exporté (logic.js:148) et la règle y est écrite. MAIS il n'est appelé NULLE PART dans repository.js (0 appel) : la fonction existe sans portes. C'est la seule part qui reste de P034-02, et elle change un comportement → clé AUS `material:menge_ganz_pruefen` (ausgabe, transfert, rückgabe).
+- Colonne « Menge » du tableau Miete : déjà là (MaterialMiete.jsx:425 et :434), derrière la clé `mieteMengeSpalteAn()` (P064-03, AUS par défaut, mieteMengeSpalte.js:14). RIEN à faire.
+- Garde « Artikel wurde inzwischen gelöscht » : déjà là (repository.js:793). RIEN à faire.
+Reste à écrire pour MT-05 :
+1. P064-02, brouillon périmé : `MIETE_FEHLER.veraltet` absent de miete.js ; `stand` absent de `entwurfAus` (mieteGesten.js:27) ; aucun refus sur `geaendertAm` dans `mieteSpeichern` (repository.js:3293).
+2. Le formulaire Miete ne se montre pas quand un brouillon s'ouvre (pas de formRef / scrollIntoView dans MaterialMiete.jsx).
+3. P064-06, « zurücknehmen » nomme l'article, et le singulier « 1 offener Vorschlag » (MaterialVerfolgung.jsx:666-667 et :895, aujourd'hui au pluriel figé).
