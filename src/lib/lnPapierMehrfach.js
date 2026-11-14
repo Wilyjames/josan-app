@@ -143,3 +143,12 @@ export function lnPapierMehrfachText(r, tt = (s) => s) {
   const de = (iso) => String(iso || "").split("-").reverse().join(".");   // nav37b …yx8x : la date se lit en allemand (13.07.2026), pas en ISO
   return `${tt(LN_PAPIER_MEHRFACH_OK)} ${de(z.von)} – ${de(z.bis)} · ${n} ${n === 1 ? tt("Baustelle") : tt("Baustellen")}`;
 }
+
+/** Défaut du dialogue OUVERT DEPUIS UNE BOX (écran 07) : la box elle-même, de son 1er à son
+ *  dernier jour au plan (`box.von` → `box.bis`, ln/management.js). M4 …f29y (14.11 00:37Z) : le
+ *  Wortlaut (« régler pour chaque dépôt le Leistungszeitraum (jours, semaines ou mois) ») ne fixe
+ *  pas le défaut → la semaine de la box ; le LN-Manager élargit lui-même. null si la box n'a pas de jours. */
+export function lnPapierBoxZeitraum(box) {
+  const iso = (d) => (d instanceof Date ? (isNaN(d) ? "" : isoDay(d)) : String(d || "").slice(0, 10));
+  return box ? lnPapierZeitraum(iso(box.von), iso(box.bis)) : null;
+}

@@ -62,6 +62,8 @@ for (const [an, b, d] of MATRIX) {
         if (dialog) {
           expect(e.ziel, "une box avec une pastille « LN? » est visée (nav37b …yx8x)").toBeTruthy();
           expect(e.dateiDialog, "« Datei wählen » ouvre le sélecteur").toBe(true);
+          expect(e.toastWarten, "fin du dépôt (toast) dans les 60 s").toBe(true);
+          expect((e.toast || []).join(" "), "toast de succès du dépôt").toMatch(/Papier-LN hinzugefügt/);
           expect(e.hakenNach, "pastilles ✓ après le dépôt").toBeGreaterThan(e.hakenVor);
         }
       });

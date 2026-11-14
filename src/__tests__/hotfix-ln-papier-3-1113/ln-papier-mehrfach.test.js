@@ -218,7 +218,7 @@ describe("⑤ AUS : la porte d'hier ne change pas", () => {
 });
 
 describe("⑥ écran 07 : le hook dépose sur toutes les semaines de la période", () => {
-  it("lnPapierMehrfachHochladen : 3 semaines couvertes, le défaut du dialogue = les jours de la Baustelle", async () => {
+  it("lnPapierMehrfachHochladen : 3 semaines couvertes ; les jours de la Baustelle (repli du défaut : Postfach, box sans jours — titre réécrit 14.11, M4 …f29y)", async () => {
     const { useLnManagement } = await import("../../modules/ln/hooks.js");
     const { zielBefund } = await import("../../modules/dateien/logic.js");
     setVerlaufAkteur({ name: "LN lnb", drole: "lnb" });

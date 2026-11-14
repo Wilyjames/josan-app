@@ -52,7 +52,7 @@ const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "rendu-lnp3-1113-dist")));
 const BILDER = arg("bilder", "");
-const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+const warten = (ms) => new Promise((r) => setTimeout(r, ms)); const LN_OK_RE = "Papier-LN hinzugefügt|Papier-LN ist schon erfasst|Keine Baustelle im Leistungszeitraum|Leistungszeitraum unvollständig|Keine Berechtigung|nicht eingeschaltet";   // fin du dépôt : succès ou refus nommé (lib/lnPapierMehrfach.js)
 
 // Les valeurs EIN exactes, lues dans le code de la tête b003a4f881 (docs/ALLUMAGE-37/ALLUMAGE-37-VERIF.md).
 export const SCHLUESSEL = {
@@ -271,7 +271,7 @@ async function schirm(sitz, s) {
     const fc = await wahl;
     r.dateiDialog = !!fc;
     if (fc) await fc.setFiles({ name: "testdorf-ln.pdf", mimeType: "application/pdf", buffer: PDF }).catch((e) => { r.dateiFehler = String(e).slice(0, 200); });
-    await warten(5000);
+    r.toastWarten = await page.waitForFunction((re) => [...document.querySelectorAll(".toast, [role=status]")].some((x) => new RegExp(re).test(x.textContent || "")), LN_OK_RE, { timeout: 60000 }).then(() => true).catch(() => false); await warten(1500);   // M3.lnp3 …03wc : attendre la FIN du dépôt (toast « hinzugefügt / schon erfasst » ou erreur), plus 5 s fixes
     r.hakenNach = await haken(page, r.ziel && r.ziel.id);
     r.toast = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status]")].map((x) => (x.textContent || "").trim().slice(0, 120)).filter(Boolean));
     if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-nach-dem-hochladen${SUFFIX}.png`), fullPage: !!SUFFIX }).catch(() => {});

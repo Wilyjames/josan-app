@@ -31,7 +31,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierBoxZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -539,7 +539,7 @@ export default function LnManagementView(props) {
     setBoxZuordZiel(null);
   };
   // Source (c) : le LN-Manager uploade lui-même le LN de la box.
-  const lnUploadStart = (box) => { if (lnPapierAn && box) { const ws = (data && data.weeks) || []; const std = lnPapierStandardZeitraum(ws, zielBefundP3(ws, { name: box.title }).ziele); const iso = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10)); setP3Dialog({ box, von: (std && std.von) || iso(box.von), bis: (std && std.bis) || iso(box.bis) }); return; } uploadBox.current = box; fileInput.current && fileInput.current.click(); };   // HOTFIX LN-PAPIER phase 3 (AN, lnb/master/chefin) : d'abord le Leistungszeitraum de CE dépôt (défaut : les jours de la Baustelle) ; AUS : comme avant
+  const lnUploadStart = (box) => { if (lnPapierAn && box) { const ws = (data && data.weeks) || []; const std = lnPapierBoxZeitraum(box) || lnPapierStandardZeitraum(ws, zielBefundP3(ws, { name: box.title }).ziele); setP3Dialog({ box, von: (std && std.von) || "", bis: (std && std.bis) || "" }); return; } uploadBox.current = box; fileInput.current && fileInput.current.click(); };   // HOTFIX LN-PAPIER phase 3 (AN, lnb/master/chefin) : d'abord le Leistungszeitraum de CE dépôt (défaut : la box, M4 …f29y ; l'utilisateur élargit) ; AUS : comme avant
   const onFilePicked = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
@@ -1833,7 +1833,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
 // ============================================================
 //  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — LE DIALOGUE DU
 //  LEISTUNGSZEITRAUM. « Pour CHAQUE dépôt, il règle le Leistungszeitraum
-//  (von → bis) ». Défaut : les jours de la Baustelle. Ensuite seulement, le
+//  (von → bis) ». Défaut : la box ouverte (M4 …f29y). Ensuite seulement, le
 //  choix du fichier (photo ou PDF). Sous AN, pour lnb, master et chefin.
 // ============================================================
 function LnPapierZeitraumDialog({ dialog, onClose, onWaehlen }) {
