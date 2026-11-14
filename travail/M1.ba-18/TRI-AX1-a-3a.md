@@ -5,7 +5,9 @@ Aucune des 11 têtes n'est ancêtre de PROD, du 38 (@945914d17c) ni du 39.
 
 | branche | fonction (ce que ça fait) | verdict | preuve ou travail |
 |---|---|---|---|
-| a/u-app3-t34t45-1112 @343e98cd34 | T34 (faute-m3/ déplacé sous docs/) + merges de prod ; seul écart d'app : imports smart d'App.jsx l.225 | DÉJÀ | PROD src/legacy/App.jsx:225-227 porte les mêmes imports (JosanMarke, beifahrerFuer, kastenAnker) en forme plus récente (bandSieben, beifahrerPlanQuelleGeregelt via src/modules/assistent/arbzgRegelung.js) ; rien d'autre ne différerait |
+| a/u-app3-t34t45-1112 @343e98cd34 | T34 : CockpitMetier sous la Lage, KennzahlenSchirm sous l'Audit-Mappe, imports smart (remplacements seuls) | DÉJÀ | PROD src/legacy/App.jsx:225-227 (imports), :699 (KennzahlenSchirm), :5697 (CockpitMetier), :5712 |
+| a/u-app3-t34t45-1112 @343e98cd34 | T45 : droit de la page Kennzahlen lu par istAdmin au lieu d'un nom de rôle | REFUSÉ PROPRIÉTAIRE (T45) | rien à reprendre ; constat : PROD src/modules/kennzahlenSchirm/logik.js:25 porte déjà istAdmin |
+| a/u-app3-t34t45-1112 @343e98cd34 | T34/T45 : patchs et bancs en texte, faute-m3/ déplacé sous docs/, rapports | sans effet d'app | aucun fichier d'app |
 | a/rev-statistik-1111 @75a62f2988 | c-stat 03-09, P038-1/2/4/5 : Schicht pas encore payée = « Lohn vorläufig » au Cockpit, lacune à la Wirtschaft ; double tap Speichern = un toast ; onglets de période 44 px | DÉJÀ | PROD src/modules/statistik/wirtschaft.js:1476 (unbestaetigt + lohnZaehlt, plus large que la branche) ; src/modules/statistik/components/WirtschaftCockpit.jsx:150 (lohnPforteMarkiert + lohnZaehlt) ; src/modules/statistik/components/StatistikBereich.jsx:1495 (KostenTab exporté, + useWurzelMarke) ; la fusion ne change aucun autre fichier |
 | a/l-perf-1111 @3fadf21efd | C1b : le préchargement Kraftstoff part après `load` et au premier vrai repos (requestIdleCallback sans délai forcé), plus au démarrage | À REPRENDRE | absent de PROD et du 39 : src/lib/kraftstoffVorladen.js:5 lance encore `Promise.resolve().then(lade)` ; App.jsx:4352 garde `imLeerlauf(…, 4000)`. Travail : src/lib/imLeerlauf.js +17 (export `nachDemStart`), src/lib/kraftstoffVorladen.js +17/−1 (import + appel par nachDemStart) ; App.jsx non touché ; aucune clé, aucune migration ; bancs de la branche src/__tests__/l-perf-1111/c1b-kraftstoff-nach-bedienbar.test.js (absents de PROD) ; écran : démarrage des profils avec la vue fuel ; jeton src/lib (M4) |
 | a/l-perf-1111 @3fadf21efd | C4 : la veille de version (`installiereVersionswache`) s'installe après le chargement du document, garantie par la frist d'imLeerlauf | À REPRENDRE | absent de PROD et du 39 : src/main.jsx:172 appelle encore `installiereVersionswache()` au démarrage. Travail : src/lib/imLeerlauf.js +17 (export `nachDemLaden`), src/main.jsx +11/−1 (ligne 172 remplacée par `nachDemLaden(() => installiereVersionswache())`) ; aucune clé ; banc src/__tests__/l-perf-1111/c4-nach-dem-start.test.js ; jeton src/lib (M4) |
@@ -202,3 +204,22 @@ Aucune des 11 têtes n'est ancêtre de PROD, du 38 (@945914d17c) ni du 39.
 | a/lot-c-sid-1111 @0581e7386f | SchichtDetail : import neueTechnischeId en ligne 72 | DÉJÀ | PROD src/modules/einsatzsteuerung/components/SchichtDetail.jsx:72 |
 | a/lot-c-sid-1111 @0581e7386f | p077-2 eslint, _app.js eslint, WORTLAUT-ABDECKUNG, manifeste « ausstehend », bancs .rouge P025-F7/P032-4/P025-F4, banc P060-F4, komm-12 ④, s25/s36 | sans effet d'app | bancs, manifeste, lint seulement |
 | a/lot-c-sid-1111 @0581e7386f | les autres commits propres : RAPPORT / POINT D'ARRÊT / sauvegarde | sans effet d'app | rapports seuls |
+
+## Bilan (11 branches, 05:55Z)
+- DÉJÀ : 162 lignes (dont 4 « DÉJÀ (39) » rev-unterkunft, pas encore en PROD ; « forme neuve » / « déplacé » = le geste est en PROD sous une autre écriture ou dans un module sorti d'App.jsx).
+- À REPRENDRE : 13 fonctions, toutes petites sauf rev-chat K1-K3 et L1 :
+  1. l-perf C1b — préchargement Kraftstoff après le premier repos (src/lib, ≈35 l.)
+  2. l-perf C4 — Versionswache après le chargement (src/lib + main.jsx, ≈30 l.)
+  3. corr-g3 P064-02 — Miete : brouillon périmé refusé « veraltet » (material, 3 l., interrupteur AUS)
+  4. corr-g3 P064-06 — Verfolgung nomme l'article (1 l.)
+  5. corr-g3 Radar au singulier (1 l. + i18n)
+  6. rev-lib F16 — Audit-Mappe : jamais d'adresse e-mail comme personne (1 l.)
+  7. rev-chat K1-K3 — Alle Mitarbeiter / Gruppen : saisie gardée, id d'envoi neuf, fil relu (≈140 l., nouveau wiederLesen.js)
+  8. rev-chat S-KOMM-22 — message d'auteur supprimé compté non lu (1 l.)
+  9. rev-chat V-09 — Gesendet : « Ergebnis » au lieu de « Erledigt » (1 l.)
+  10. rev-chat V-04 — en-tête de fil 390 px (≈20 l.)
+  11. rev-chat V-03 — monde palette DEV (≈17 l., aucun effet en prod)
+  12. rev-chat L1 — ChatFil sans re-rendu à la frappe (≈180 l., même fichier que V-04)
+  13. u-app1 F5 lot D — affichage du refus/fusion de champ ; DÉPEND de src/lib/feldMerge.js (lot D) absent partout
+- Sans effet d'app : 21 lignes (rapports, bancs, lint).
+- REFUSÉ PROPRIÉTAIRE : 1 ligne (T45, a/u-app3-t34t45-1112). Aucune autre branche ne porte vidéo, AD-4, 030100, R1 unterkunft, kvs:lohnsaetze, Q1, Q4.
