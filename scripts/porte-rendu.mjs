@@ -251,8 +251,17 @@ if (lintJetzt.n == null || lintBasis.n == null) {
 // ---------------------------------------------------------------------------
 // ⑦ tout nouveau comportement a sa clé AUS, déclarée
 // ---------------------------------------------------------------------------
+// La porte et son banc portent des APPÂTS : des motifs interdits, et de fausses
+// clés d'interrupteur (« perf:tout_neuf », et la vraie clé de H4 citée en exemple).
+// Lus avec le reste, ils se dénonçaient eux-mêmes — ASM-40 l'a vu sur la t40 du
+// 14.11 : ⑦ réclamait une fiche pour les appâts du banc. Ces deux fichiers sont
+// donc écartés de ⑦ ET de ⑧, et la porte ÉCRIT combien de lignes elle a écartées.
+const SELBST = ["scripts/porte-rendu.mjs", "src/__tests__/perf-porte-1114/porte-rendu.test.js"];
+const selbstTeile = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", ...SELBST])
+  .split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+const selbstSet = new Set(selbstTeile);
 const diffText = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", "src", "scripts", "public"]);
-const zugefuegt = diffText.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).join("\n");
+const zugefuegt = diffText.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++") && !selbstSet.has(l)).join("\n");
 // Première version (14.11, corrigée le jour même) : elle prenait TOUTE chaîne en
 // « a.b » ou « a:b » — donc node:fs, 127.0.0.1, state:msgs, registry.npmjs.org:443,
 // cron.job_run_details… et réclamait une fiche d'interrupteur pour chacun. Une clé
@@ -315,7 +324,11 @@ const REFUS_PROP = [
 const SECRET = [
   { nom: "jeton JWT", re: /\beyJ[A-Za-z0-9_-]{20,}/ },
   { nom: "clé Supabase", re: /\bsb_(secret|publishable)_[A-Za-z0-9_-]{8,}/ },
-  { nom: "service_role", re: /service_role_key|SERVICE_ROLE_KEY/ },
+  // Le NOM d'une variable n'est pas un secret : un banc a le droit d'écrire
+  // SUPABASE_SERVICE_ROLE_KEY: "faux". Ce qui compte est une VALEUR assez longue
+  // pour être une vraie clé (≥ 20 caractères). Signalé par ASM-40 le 14.11 sur le
+  // banc du lanceur-piège, dont la valeur est le mot « faux ».
+  { nom: "valeur de service_role", re: /(service_role_key|SERVICE_ROLE_KEY)\s*[:=]\s*["'`][^"'`]{20,}["'`]/ },
   { nom: "URL postgres avec mot de passe", re: /postgres(ql)?:\/\/[^\s"'`]*:[^\s"'`@]+@/ },
   { nom: "identifiant de modèle", re: /\bclaude-(opus|sonnet|haiku|fable)-[0-9][0-9.-]*\b/i },
   { nom: "IBAN", re: /\bDE\d{2}[ ]?(\d{4}[ ]?){4}\d{2}\b/ },
@@ -325,15 +338,7 @@ const woerter = WOERTER && existsSync(WOERTER)
   ? readFileSync(WOERTER, "utf8").split("\n").map((w) => w.trim()).filter((w) => w.length > 2)
   : [];
 const fundeRefus = [], fundeSecret = [];
-// La porte et son banc PORTENT les motifs qu'elle cherche (« 030100 », « T45 »,
-// un faux JWT…) : lus avec le reste, ils se dénonçaient eux-mêmes. Ces deux
-// fichiers-là sont donc écartés de ce contrôle, et la porte le DIT dans son
-// rapport, pour que personne ne croie que tout a été lu.
-const SELBST = ["scripts/porte-rendu.mjs", "src/__tests__/perf-porte-1114/porte-rendu.test.js"];
-const selbstTeile = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", ...SELBST])
-  .split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
-const selbstSet = new Set(selbstTeile);
-const zeilen = zugefuegt.split("\n").filter((l) => !selbstSet.has(l));
+const zeilen = zugefuegt.split("\n");   // « soi-même » est déjà écarté plus haut
 for (const z of zeilen) {
   const t = z.slice(1);
   for (const r of REFUS_PROP) if (r.re.test(t)) fundeRefus.push(`${r.nom} : ${t.trim().slice(0, 110)}`);

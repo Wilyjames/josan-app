@@ -253,6 +253,35 @@ describe("la porte : les messages de commit et le train (E64, E59)", () => {
   });
 });
 
+describe("la porte : ses propres appâts ne comptent pas, et un nom de variable n'est pas un secret", () => {
+  it("㉓ le NOM SUPABASE_SERVICE_ROLE_KEY avec une valeur courte et factice passe ; une valeur longue est refusée", () => {
+    const court = neu0({ "src/main.jsx": 'const e = { SUPABASE_SERVICE_ROLE_KEY: "faux" };\n' });
+    const rc = porte(court.wo, ["--base", court.base, "--couloir", "PERF", "--ohne-build"]);
+    expect(rc.aus, "un nom de variable n'est pas un secret").not.toMatch(/service_role/);
+    const lang = neu0({ "src/main.jsx": `const e = { SUPABASE_SERVICE_ROLE_KEY: "${"a".repeat(42)}" };\n` });
+    const rl = porte(lang.wo, ["--base", lang.base, "--couloir", "PERF", "--ohne-build"]);
+    expect(rl.code, "une valeur assez longue pour être une vraie clé : REFUS").toBe(1);
+    expect(rl.aus).toMatch(/valeur de service_role/);
+  });
+
+  it("㉔ les appâts de la porte elle-même ne réclament ni fiche ni refus, et le rapport le DIT", () => {
+    // La porte est jouée sur un dépôt où SON banc contient « perf:tout_neuf » et
+    // des motifs interdits : ce sont des appâts, pas du code livré.
+    const appat = [
+      'const faux = \'export const MON_SCHALTER = "perf:tout_neuf";\';',
+      'const interdit = "030100";',
+    ].join("\n") + "\n";
+    const { wo, base } = neu0({
+      "src/__tests__/perf-porte-1114/porte-rendu.test.js": appat,
+      "src/lib/imLeerlauf.js": "export const a = 1;\nexport const b = 2;\n",
+    });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(r.aus, "aucune fiche réclamée pour un appât").not.toMatch(/perf:tout_neuf/);
+    expect(r.aus, "aucun refus pour un appât").not.toMatch(/REFUS\s+8\./);
+    expect(r.aus, "et la porte dit ce qu'elle a écarté").toMatch(/ligne\(s\) de la porte elle-même écartée\(s\)/);
+  });
+});
+
 describe("la porte : ce qu'elle ne sait PAS juger, elle le dit", () => {
   it("⑨ un couloir décrit en mots (FEHLER) : « NE SAIT PAS », jamais PASSE", () => {
     const { wo, base } = neu({ "src/modules/lohn/x.js": "export const x = 1;\n" });
