@@ -24,3 +24,13 @@
 - 5 Lit dans un mois clos : retrait accepté + cloche Verwaltung.
 - 6 Loyer au jour : à partir du 01.12.2026.
 - 7 IA Josan : allumée ; « c'est l'Admin qui peut couper » (pas la GF).
+
+## QCM n°2 du propriétaire (07:29Z) — décisions de la passation du 10.11
+- Mietmaterial, vue Buchhaltung pour la Lohnbuchhaltung : NON confirmé.
+- Personalbuch, montants : « Lohnbuchhaltung, Geschäftsführung, et ça doit remonter aux statistiques ». → droit de lecture des montants pour ces deux profils (ajout, serveur aussi) + les montants du Personalbuch alimentent la Statistik. NOUVEL ITEM (train 42).
+- Fuites F1–F4 (lot J) : « selon ton Vorschlag » → proposition M4 : fermer les quatre, dans l'ordre proposé par le lot J, staging d'abord, écran contrôlé avant (train 43).
+- Salarié sans fonction : NON PLANIFIABLE (remplace « = Helfer avec exemption » tranché le 11.11). Change qui est planifiable : à livrer derrière un interrupteur, compter d'abord les personnes sans fonction, avis à la Dispo. NOUVEL ITEM (train 42, allumage 43).
+- Chat de groupe, membre ré-ajouté : voit TOUT l'historique.
+- Mietmaterial : suivi simple du remboursement de la Kaution : OUI. Fin de Baustelle = clôture du projet. NOUVEAUX ITEMS (train 42).
+- Dokumentation, tables Verwaltung : masquer le médical (droit santé).
+- RESTE À POSER : statistiques D1, D3–D6 (texte d'origine pas encore retrouvé).

@@ -1,0 +1,24 @@
+# TROUS trouvés par le contrôle de couverture (M4, 14.11) — à placer dans le programme
+
+Contrôle : chaque branche / interrupteur des listes de l'audit cherché par son nom dans PLAN-1..4. Absents ci-dessous.
+Beaucoup sont des copies ou d'anciennes versions d'une branche déjà planifiée : il faut le PROUVER (même contenu : `git diff a b --stat`, ancêtre : `git merge-base --is-ancestor`), sinon l'ajouter.
+
+## A. M5 — branches finies absentes des plans (19)
+a/chef-uniques-magold-1111, a/g13-demo-1112, a/l-audit-lohn-2-1111, a/l-audit-lohn-3-1111, a/l-refus-7-1111, a/l-refus-9-1111, a/u-app1-lotc-fusion-1111, a/u-app3-fzteam-1112, m1/ba-01-eslint-profil-1112, m2/a2-partiels-mineures-1113, m2/audit-parcours-1111, m2/design-stamm5-refus-1112, m2/fautes-app-nw-1112, m2/filtre-nav-1112, m2/fix-plansperre-client-1111, m2/koepfe-schluessel-1112, m2/preuve-34-ensemble-1112, m2/zero-lohn-lib-1111, m4/r-paie-a7-39-1114
+
+## B. M5 — branches citées par des ordres, hors de tout découpage, jamais jugées (54)
+a/chef-uniques-t38-klassen-1112, a/chef-uniques-t38r16-36-1112, a/l-revue-a-1111, a/u-app1-material46-1111, a/zero-rouge-1112, m1/a2-gestes-drehbuch-38-1113, m1/a3-lib-38-1113, m1/audit-ba14-1112, m1/ba-01-edge-version-1112, m1/ba-01-ma-1111, m1/ba-01-ma-browser-1112, m1/ba-01-ma-propre-1112, m1/ba-02-t06-train35-1112, m1/ba-04-arbeitsunfall-36-1112, m1/ba-08-admin-1111, m1/ba-09-komm-1111, m1/ba-11-fz-1112, m1/ba-12-nach32-train35-1112, m1/ba-14-p099-garde-1112, m1/ba-14-p099b-garde-1112, m1/ba-15-g20-1112, m1/ba-15-t48-train35-1112, m2/a2-droits-a8-1114, m2/audit-flotte-1111, m2/audit-komm-1111, m2/audit-lohn-1111, m2/audit-material-1111, m2/audit-plan-1111, m2/audit-transverse-1111, m2/audit-unterkunft-projekte-1111, m2/audit-verwaltung-1111, m2/chef-preuves-1111, m2/chef-profils-2-1111, m2/css-wm-tage-leiste-1112, m2/fix-ein-tage-date-1111, m2/fix-harnais-p011-p081-1111, m2/fix-link-kopieren-garde-1111, m2/fix-p021-build-env-1111, m2/fix-p085-push-premisse-1111, m2/fuehrerschein-maske-1112, m2/koepfe-direkt-1112, m2/outil-nz0r-1112, m2/p-dispo-f-1111, m2/p-off-l-1111, m2/p-off-l-1112, m2/q6-je-konto-1112, m2/reste-partiel-1112, m2/s-wagons37b-1113, m2/schalter-fiches-1112, m2/verw-c-konflikt-1112, m2/wagon-p050-konto-1111, m2/zero-p081-1-banc-1111, m2/zero-preuve-gf-c-12-profils-1111
+(+ le patch a/R24-01-baustelleCascade-attend-a-l-f12.patch s'il existe comme fichier)
+
+## C. M4 — 2
+fix/cockpit-k10-kompass-name-lnf, sim5/essai-cloud-sonnet5
+
+## D. M3 — lots et branches de la découpe absents (22)
+m3/t36-w1-37-1113 (T36 W1 Speicher : LOT FINI, absent des 4 plans), m3/t36-w2-37-1113-wip, m3/t36-w2-38-1113-wip, m3/css-cibles-1111, m3/css-cibles-modules-1111, m3/t46-1112, m3/t50-38-voie-i-1113, m3/d13-sim5-39-1114, m3/d15-rendu-39-1113, m3/paie-39-d13-1113-wip, m3/paie-rouges-38-1113, m3/t28-37-1113, m3/t28-38-1113, m3/t31-37-1113, coord/essai-train-ma-5, coord/h3-gate-gf1, coord/hotfix-schicht-mi5-t23, coord/l4-k2-rejeu, coord/preuves-mae, coord/refonte-fix-a3, coord/refonte-fix-b3, coord/train21-wip
+Détail des fonctions : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/bus/travail/M3/tri/TRI-lnp3.md, TRI-lohnein.md, TRI-t40e5.md (lignes « À REPRENDRE »).
+
+## E. Interrupteurs de la section F absents des plans
+anschlaege:nur_besetzte_rollen (clé de fiche sans code en prod) ; à confirmer « déjà allumés / à défaut an » : e42_40, ln:unterschrift_server, push:abo_erinnerung, bestaetigung:erinnerung_ep_server, app_state_ma_schalter, app_state_matrix_schalter.
+
+## F. Décisions de la passation du 10.11 jamais posées au propriétaire
+Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch ?) ; fuites F1–F4 lot J (bascule profil par profil) ; statistiques D1, D3–D6 ; historique de groupe d'un membre ré-ajouté ; « sans fonction = Helfer » à confirmer.
