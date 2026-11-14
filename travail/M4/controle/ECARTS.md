@@ -106,3 +106,6 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## Note 12:29Z — défaut EN PROD signalé par DIAG (p068)
 - preuves-1111/p068-azk-ungueltig : rouge en prod 86cba9abef AUSSI. AZK-Korrektur « 7:30 » : bouton non grisé, et la valeur 7 est bookée. Ce n'est pas une régression du gel. Une décision de M4 est nécessaire : quel couloir et quel train (pas de déplacement hors programme sans M4).
+
+## E74-bis — CTRL, heure écrite sans date -u · 12:32:29Z
+- Dans 6 messages envoyés vers 12:32Z (RAPPELS, a2-droits, SOCLE, nav37, ASM-40, VERLAUF), j'ai écrit « 12:34Z » sans avoir lancé date -u ; date -u donnait 12:32Z. C'est une récidive d'E74. Correction : l'heure de ces messages est 12:32Z. Règle durcie : chaque groupe de messages commence par un appel à date -u dans le même bloc de commandes, et je recopie cette heure telle quelle.
