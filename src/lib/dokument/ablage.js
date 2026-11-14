@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
-import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
+import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; import { schalterAn as a18SchalterAn } from "../schalterKarte.js"; /* A18 (42) : read_from["dokumente:korrektur_feld_recht"], AUS = comme avant ; fiche docs/schalter/dokumente-korrektur-feld-recht.md */ // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -1132,7 +1132,7 @@ const _ablageRoh = {
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
     }
-    if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
+    if (a === KORREKTUR_ANFRAGE_ART.MANAGER || (a === KORREKTUR_ANFRAGE_ART.FELD && a18SchalterAn("dokumente:korrektur_feld_recht"))) {   // A18 (42) : EIN, la demande « feld » d'un PROFIL de bureau est jugée sous « dateien » comme celle du manager ; « mitarbeiter » n'est pas un profil (torwache.js) → la garde se tait, le terrain garde sa porte ; « kunde » et « papier » ne bougent pas. AUS : comme avant.
       // 05.11.2026 — `wache("korrekturAnfordern")` rendait TOUJOURS null : la porte
       // est dans `ohneWache` (pour les demandes « feld », « kunde », « papier » de
       // ceux qui ont REÇU le document). La demande du MANAGER est jugée sous
