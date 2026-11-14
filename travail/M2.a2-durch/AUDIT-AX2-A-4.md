@@ -1,5 +1,10 @@
 # AUDIT AX2-A-4 — M2.a2-durch (lecture seule, ordre M5 …ti5c)
 
+> **ÉTAT À 05:52Z (poussé en l'état, ordre M5 …qjbc).** Les 590 messages ont tous un verdict.
+> - LU un par un : les 70 ordres (section 1) et les 38 messages sans tête (section 2, verdict HORS CODE ou prouvé à la main).
+> - PAS LU un par un : les 482 autres RENDU/INFO (section 2). Leur verdict est mécanique : tête annoncée ancêtre de 86cba9abef, ou part de ses lignes propres présentes (méthode ci-dessous). Seuls le sujet et les têtes ont été lus, pas le corps.
+> - Pas fait : la branche qui porte 53 têtes absentes (« branche » manque dans la preuve de ces lignes) ; une 2e relecture des lignes EN PARTIE.
+
 - Liste : travail/M5/ax2/AX2-A-4.txt (590 messages : A.chef-train 521, A.chef-lib 56, A.chef-qualite 13 ; 11 et 12.11).
 - Référence PROD : origin/coord/train-ecrans-5 @86cba9abef. Aucune lecture de staging ni de prod : seulement git.
 - Méthode, par message : la tête annoncée (champ refs, sinon le « @sha » du sujet, sinon les 3 premiers « @sha » du corps).
