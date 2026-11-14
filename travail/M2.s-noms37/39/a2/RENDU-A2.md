@@ -16,3 +16,12 @@ Branche m2/a2-stamm-39-1114 @966de9f385 (base a/train39b-1113 @d420a94717), 2 co
 ## Reste
 - Passe écran par nav37 / nav37b (master, Stammdaten, 390 et 1440, clair et sombre) : « kleber » de ces 3 sections doit tomber à 0 ; à 1440 rien ne doit bouger. Point à regarder : la dernière cellule vide des 13 lignes « Nachweis (fest) » porte data-lbl="" (bande vide possible dans la carte).
 - + les 186 bancs navigateur.
+
+## Après la fusion du 39 (chef-37 …he5q) — 14.11 03:50Z
+- Tête m2/a2-stamm-39-1114 @a485d738d5 = 966de9f385 + merge a/train39b-1113 @bfb0ff2e17 (fusion PROPRE, 0 marqueur ; StammdatenSchirm.jsx inchangé côté train ; diff bfb0..a485 = mes 2 fichiers seuls ; App.jsx 22520, styles.js 21440, roles.js 1901 ; 0 signature).
+- Lecteurs complets bfb0 → a485 : 1636 (md5 4d22a8cf, a2m-lecteurs.txt) ; propres 1449 (a2m-propres.txt), joués 1449/1449 (liste = joués), dist factice refait, piège v2, tentatives sortantes 0 ×5. Tests 14 366 : 14 347 verts, 16 rouges, 3 sautés.
+- Rouges (11 fichiers), chacun rejoué SEUL sur a485 ET sur bfb0 :
+  PRÉEXISTANTS (mêmes comptes sur bfb0) : sim5-a18-rechnungsausgang-v3-import (1), sim5-geld-meldung (1), lauf4/kontrollen ①⑦, lauf4/leser-anker-poser ⑬, lauf4/leser-anker ①③, lauf4/liens ⑦ (1, était 3 sur d420), lauf4/sceaux-morts ②, n297 ⑫, diagnose/praefixliste (1).
+  ATTENDUS : t36/e1 ① et t36/e2 (4 cas master) — verts sur bfb0, rouges sur a485 = mon changement de DOM ; fixtures NON régénérées (au montage).
+  NEUF : 0.
+- nav37 joue l'écran et les 186 nav sur @a485d738d5 (…jtd2).
