@@ -7,7 +7,7 @@ Mis à jour : 14.11 08:56Z
 | M2.s-maplan37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M4.r-paie-39 | C2a : PREPA écrite (12 items + 2), GF-14 déjà en prod | RENDU (prépa) | coord/bus-1111@c173063fe travail/M4.r-paie-39/PREPA.md | gel du 39 ; réponse aux 4 questions de PREPA |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M2.chef-37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
+| M2.chef-37 | C3a : PREPA écrite (8 items, travail/M2.chef-37/PREPA.md) ; PN-14 prouvé (F1–F6 manquent en prod) | EN COURS | — | commit du gel du 39 ; jeton App.jsx 6 l. (PN-14) ; porteur de src/lib pour PN-15 ; accord statistik pour PN-19 |
 | M1.liaison-m3 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-serveur-2 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |

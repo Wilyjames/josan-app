@@ -1,0 +1,15 @@
+# PREPA — M2.chef-37, couloir C3a Projekte (ba-04)
+14.11, relu contre la prod coord/train-ecrans-5 @86cba9abef. Aucun code écrit (attente du gel du 39).
+
+| item | train | source @tête | conflit avec la prod | fichiers | taille | note |
+|---|---|---|---|---|---|---|
+| PN-14 | 40 | a/u-app3-t51w1-1112 @4d9eb12055 | aucun (merge-tree propre) | App.jsx 6 lignes (remplacées), ProjekteBereich.jsx 2 lignes | P | PREUVE : EinsatzProjektChip, ProjektFacette, einsatzProjekt, wochenplanProjekte = 0 référence dans App.jsx prod → F1–F6 manquent encore. Les 4 fichiers projekte sont en prod à l'octet. ProjekteBereich.jsx a bougé en prod (26/26) : je repose les 2 lignes à la main. Besoin : jeton App.jsx (6 lignes). |
+| PN-01 | 41 | m1/ba-04-chantier-1111 @0e9e7fe4dd (19 commits) | 3 fichiers : LvLosePanel.jsx, LvWaechter.jsx, ProjekteBereich.jsx | projekte/components, feldWert.js (nouveau) | M | ProjekteBereich.jsx touché aussi par PN-14 : je fais PN-14 d'abord. |
+| PN-02 | 41 | idem | idem (LvLosePanel.jsx) | projekte/repository.js, lvNachtragTuer.js, lvGesendet.js, lvLose.js | M | — |
+| PN-03 | 41 | idem | non pour export.js, logic.js, nachtrag.js | projekte/* | M | — |
+| PN-04 | 41 | idem | LvWaechter.jsx | projekte/components | P | — |
+| PN-05 | 41 | idem | non | projekte, dokumentation/buecher/projekte.js | P | buecher/projekte.js hors de projekte/** : 3 lignes. |
+| PN-15 | 39+ (sinon 41) | m2/l-audit-mix-39-1113 @5a4ef097dc (branche mixte, 386 commits) | branche : 4 conflits sans lien (registres, rechte-saat, t36, manifest) ; mes 3 fichiers : aucun | lib/adresseUmbenennen.js (+30/−6), lib/baustellen-adresse.js (+40/−2), lib/navigation/adresse.js (+18/−7) | P | Je prends seulement ces 3 fichiers et leurs tests, pas la branche. src/lib est hors C3 : qui porte ? VW-14 (C9) en dépend. |
+| PN-19 | 42 | jamais écrit | — | projekte, statistik | M | statistik est la zone de C2a/C2b : besoin d'accord pour les lignes statistik. |
+
+Hors couloir, non pris : PN-06 (Lohnbuch, abschluss, durchfuehrung) est sur la même branche ba-04 → zone paie.
