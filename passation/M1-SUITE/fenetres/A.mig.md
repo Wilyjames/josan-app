@@ -64,6 +64,7 @@
 - 14.11 02:59Z : D8 lot ③ réduit = 433080 (push_nicht_stoeren_lage) @756bec20c9, sondes @84c8f95a84 ; lot ② + reste du ③ = ABANDON proposé (fonctions mortes).
 - 14.11 03:07Z : TRAIN 38 EN PROD (03:04Z, APRÈS 0). a/d8-1114 a fusionné la prod @b5bea5fe63. Abandons D8 acceptés.
 - 14.11 03:08Z : buero_tag_nicht_doppelt sortie de l'étape 3 (garde morte, 3e constat, décision propriétaire) ; GO étape 6 demandé.
+- 14.11 03:22Z : sondes 433070 v2 / 433080 v2 @038bb77873 (CR) ; GO étape 6 reçu.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
