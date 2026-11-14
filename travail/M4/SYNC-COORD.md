@@ -224,3 +224,8 @@ Décidé : R1 krank direct → TROUS haute ; 5C-R2 ordre gardé + sha E1 recalé
 Prod err24 : 0 ligne. 40 @89e4a4286a avec sa SQL ; 41 @3854cb20b2 ; 42 @9625170254.
 À RÉPARTIR AUX FENÊTRES M4 : nav37 → écrans GF-21, GF-07/08, KS-04 ; DIAG → kontrollen en priorité absolue.
 PROCHAINE ÉTAPE : kontrollen → liens → contrôle CTRL → « gel 39 = ».
+
+## 14:17Z — synchro des coordinateurs (M4 + M5)
+PROPRIÉTAIRE : echtzeitKarte 1 fois par train, par M4 seul. GEL 39 @48b0970094 poussé ; kontrollen : DIAG pousse (délai 14:25Z), avec une version témoin de M4 en local ; puis liens. OK paie du 41 @3854cb20b2. UK-05 : le plan tranche (jour près dès le 01.12). Prod err24 : 0.
+À RÉPARTIR AUX FENÊTRES M4 : CTRL → quatre yeux a2-droits pour KS-12 ; ASM → echtzeitKarte, ils n'y touchent pas.
+PROCHAINE ÉTAPE : kontrollen comparé, contrôlé, fusionné ; liens ; « gel 39 = ».
