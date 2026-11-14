@@ -187,3 +187,7 @@
 ## 23:37Z (date -u 23:36:49Z)
 - +15 extinction : err24 0 ; plan_wochen deleted_at tari après 23:32:14Z. Extinction tient.
 - M4 hjbi : clic Wochenplan = ~18 paires kv_zeilen_lesen/kv_tabellen_lesen en série (~14 s). PERF cherche (00:05Z). Écrivain proposé SOCLE-RESEAU (tpf0), pré-alerté en lecture seule (6qzc).
+
+## 23:47Z (date -u 23:47Z)
+- Propriétaire « Corrige en hotfix » : OUI M4 (h1oy), SOCLE-RESEAU écrit m4/hotfix-1114-lecture-serie (lecture groupée seule). M4 93vs : p_keys absentes des journaux ; 18 clés de domaines zeilen ; partie (2) seulement si prouvée.
+- Ma faute : « 1115 » dans 6qzc → corrigé (bdb). nav37 pré-alertée. hotfix-uk @78957eb079 accepté, pas de pose.
