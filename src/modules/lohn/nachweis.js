@@ -34,7 +34,7 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../lib/schalterKarte.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet", NACHWEIS_ZUSCHLAG_VERTRAG_TAG_SCHALTER = "lohn:nachweis_zuschlag_vertrag_tag", NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER = "lohn:nachweis_feiertag_unbezahlte_schicht", NACHWEIS_PAUSE_GELEBT_SCHALTER = "lohn:nachweis_pause_gelebt";   /* L19 (M1.ba-03) : la Pause imprimée = durée VÉCUE − net, comme netMinutes ; la nuit du changement d heure ne donne plus −0,5 h */ const nwSpanne = (von, bis, d, alt) => { const a = nwParseHM(von), b = nwParseHM(bis); const s0 = d && a != null ? minutenSeitBasis(d, 0, a) : null, e0 = d && b != null ? minutenSeitBasis(d, b <= a ? 1 : 0, b) : null; return s0 != null && e0 != null && e0 > s0 ? e0 - s0 : alt; };   /* M1.ba-03 11.11.2026 : L14 / L15 (audit M2 lohn.md), interrupteurs AUS (paie), docs/schalter/lohn-ba03-l14-l15.md */ const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { grundlohnLinie } from "./grundlohnVersionen.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { lohngruppeZeile, azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { algoOktAn, nachweisEigeneZeilenAn } from "../../lib/lohnSchalter1114.js"; import { grundlohnLinie } from "./grundlohnVersionen.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { lohngruppeZeile, azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -409,7 +409,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std, datum: z.datum, satz: z.satz })));
   const kategorieBezahlt = katLohn.stunden;
 
-  // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées).
+  const eigeneZeilen = nachweisEigeneZeilenAn(), katLinien = eigeneZeilen ? Object.values(katLohn.je).reduce((s, k) => s + (k.bezahlt ? +k.summe || 0 : 0), 0) : 0;   // P1 P22 (lohn:nachweis_eigene_zeilen_1114, AUS) : l'argent des lignes de catégorie PAYÉES sort du Grundlohn ; AUS = 0, Grundlohn = TOUTES les heures payées comme avant
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
   // R02 (03.09.2026) — L'EURO DU GRUNDLOHN SE CALCULAIT SUR L'AFFICHAGE.
   // Mesuré : 06:45–15:20 moins 30 min de pause = 485 min nettes, 18,00 €/h.
@@ -507,10 +507,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
-    grundlohn: grundlohnLinie({ sd, ma, zeilen, stunden: grundStunden, satz: grundsatz,   // m11 (07.11) : `versionen` quand le mois porte deux taux
-      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) }),
+    grundlohn: grundlohnLinie({ sd, ma, zeilen: eigeneZeilen ? zeilen.filter((z) => z && z.art === "einsatz") : zeilen, stunden: eigeneZeilen ? einsatzStd : grundStunden, satz: grundsatz,   // m11 (07.11) : `versionen` quand le mois porte deux taux · P1 P22 (AN) : les heures des Einsätze seules
+      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag - katLinien) }),   // P1 P22 : AN = sans les catégories (elles ont leur ligne), le total ne bouge pas ; AUS = − 0
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
-    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
+    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn) ; P1 P22 (AN) : leurs lignes, HORS du Grundlohn
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
     // BEFUND LNS-005 — LA LIGNE VMA, ET D'OÙ ELLE VIENT.
     //  · régime « auszahlung » et la paie fournie (`vmaAusLohn`) : c'est SON
@@ -632,7 +632,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
-  lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
+  lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + katLinien + zulagenSumme);   // P1 P22 : AUS = + 0
   // LNS-005 : le total ne dit qu'un montant que la paie VERSE (« hinweis » en sort).
   // 22.10, ordre de Proprietaire (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
   // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).
