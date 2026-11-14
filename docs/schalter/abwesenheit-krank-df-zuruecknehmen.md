@@ -28,3 +28,6 @@ Porte elle-même : `ba03-ba04-8-krank-df-zuruecknehmen.test.js` (déjà au gel).
 
 ## Écran à vérifier (local, clé EIN)
 Durchführung : constater « nicht durchgeführt — Krank gemeldet », puis « ↩ Feststellung zurücknehmen » ; Anträge (Verwaltung) : la Krankmeldung est « storniert ».
+
+## 1 geste = 1 avis (T41)
+Avec `durchfuehrung:krank_zurueck_melden` (H3) aussi EIN, le retour à « offen » suit ce seul chemin : H3 ne sonne pas en plus. Banc `src/modules/durchfuehrung/__tests__/ba04-1-geste-1-avis.test.js`.
