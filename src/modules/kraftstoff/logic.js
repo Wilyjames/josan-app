@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -931,13 +931,13 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     const seitWort = seit ? berlinDatum(seit) : null;
     if (a.maId) {
       soll.push(key);
-      meldungen.push({
+      meldungen.push(mitVollHinweis(beleg, {   // KS-08 · 10-K4 : la Freigabe entièrement compensée se dit
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
         text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
         ziel: { tab: "antr", bereich: "kraftstoff" },
-      });
+      }));
     }
     // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
     if (stufe.tage >= 14) {
@@ -2235,9 +2235,12 @@ export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
   // Ne rien accorder, c'est « ablehnen » (avec son motif) ; 0 € voulu = des jours, montant 0.
   if (!fahrtenFreigegeben.length) return "Mindestens eine Fahrt freigeben — sonst bitte ablehnen.";
   const nachId = new Map(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f]));
+  const gesehen = new Set();   // BA-05 F-04 (NON COUVERT n°12 de M2) : un jour n'est payé qu'une fois, comme au dépôt
   for (const f of fahrtenFreigegeben) {
     const v = f && nachId.get(clean(f.schichtId));
     if (!v) return "Freigegebene Fahrt gehört nicht zu dieser Anfrage.";
+    if (gesehen.has(v.schichtId)) return "Freigegebene Fahrten: jeder Tag nur einmal.";
+    gesehen.add(v.schichtId);
     const w = +f.wege;
     if (!Number.isInteger(w) || w < 1) return "Freigegebene Fahrten: Anzahl muss mindestens 1 sein.";
     if (w > v.wege) return "Mehr Fahrten freigegeben als beantragt.";
