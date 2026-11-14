@@ -1,7 +1,7 @@
 # AUDIT AX2-A-7 — M2.s-droits37 (liste travail/M5/ax2/AX2-A-7.txt, 590 messages : inbox A.mig 323, A.u-app1 70, A.u-app2 66, A.u-styles 38, A.t32 21, A.u-app3 17, autres 55)
-Mis à jour : 14.11 05:28Z. LECTURE SEULE. Preuve EN PROD = fichier dans origin/coord/train-ecrans-5 @86cba9abef.
-État : DEMANDE/URGENT/VERDICT/BLOQUE lus ; INFO/RENDU en cours
-Compte : A = 137 lignes, B = 63 lignes, C = 9 lignes de conduite. Lignes A+B qui commencent par EN PROD : 125 ; par PAS EN PROD : 74 (les autres : ANNULÉ, ou mixtes, dites dans la ligne).
+Mis à jour : 14.11 05:34Z. LECTURE SEULE. Preuve EN PROD = fichier dans origin/coord/train-ecrans-5 @86cba9abef.
+État : A, B, C faits ; D (fautes INFO/RENDU) écrite
+Compte : A = 137 lignes, B = 89 lignes, C = 16 lignes de conduite. Lignes A+B qui commencent par EN PROD : 133 ; par PAS EN PROD : 84 (les autres : ANNULÉ, ou mixtes, dites dans la ligne).
 
 ## Méthode
 - A. Migrations : chaque numéro 4xxxxx cité dans un SUJET = un ordre (relire, numéroter, poser). Statut : fichier du même numéro dans supabase/migrations de @86cba9abef ; sinon même nom sous un autre numéro (renumérotée) ; sinon la ou les branches qui portent le fichier (index des 3270 têtes) ; sinon l'histoire git.
@@ -216,6 +216,32 @@ Compte : A = 137 lignes, B = 63 lignes, C = 9 lignes de conduite. Lignes A+B qui
 | i2a5, 0j06, xmdd (3) | 11.11 10:48Z | coordinateur (A) | u-app2 @4f40f5414e sorti du 31 (mq2-urlaub-escape ③) ; App.jsx lu en texte par 771 bancs : lecteurs sur l'arbre fusionné | PAS EN PROD : aucune preuve relevée pour mq2-urlaub-escape ③ |
 | f1tr (1) | 11.11 13:31Z | défaut (M2) | FAUTE P055-F3 : passer objekt:"Antrag" dans App.jsx | PAS EN PROD : « objekt: "Antrag" » absent de src/ @86cba9abef ; part texte sur a/rev-durchfuehrung-1111 @74b50e79c4 |
 | prfh, h6g1, rs3c (3) | 11.11 11:39Z | coordinateur (A) + défaut (M2) | styles.js : lecteurs de u-styles-n4 @df9a00b525 ; FAUTE P051-F6 libellé coupé à 390 px | PAS EN PROD : aucune preuve relevée pour la règle P051-F6 dans src/styles.js |
+| 3jm0, v4b9 (2) | 13.11 | lot (M2.s-lib37) | demande …yn9u caduque (A2 refusé) ; A2' rendu @a83815d7d6 | voir ligne yn9u (432750 EN PROD) |
+| waog (1) | 13.11 | coordinateur (M4) | relecture prioritaire du hotfix exception ArbZG GF | EN PROD : 20261113432610 et 432650 (voir ligne kvga…) |
+| 8wo6, k4os, xcdv, tass (4) | 13.11 | coordinateur (M4, M1.ba-24) | FILE-38 : staging 24/24, pose en prod | EN PROD : train 38 = prod @d1566eb86a, contenue dans @86cba9abef (voir ligne cogf) |
+| d9zj, vinw, vs1q (3) | 13.11 | audit (M1.a3-sql) | E7 : vérif 701/702, A5/g24 couvert par G25 + g4b, RENDU 5 migrations sous AUS | PAS EN PROD : e7 sur m1/e7-qcm-1113 (voir ligne 6ov4…) ; G25 + g4b : EN PROD selon le message, preuve fichier non relevée → PAS EN PROD (aucune preuve relevée) |
+| 83a5 (1) | 14.11 | lot (M3.lnp3) | B3 ArbZG : demandes gelées par la HALTE | PAS EN PROD (voir ligne v9qz…) |
+| 22nv, rufb, edz3, lny9 (4) | 11.11 | défaut (F22b, plusieurs) | F22b : bancs à rerouter ; App.jsx:406 posée @efa6d60d99 ; NachfassMarke | EN PROD : src/__tests__/audit-f22b-eslint-config-bancs.test.js vert sur @86cba9abef |
+| uifr (1) | 11.11 | défaut (M2.p-gf-f) | P019-F7 seed.sql:160-162 : l'écriture de la GF dans la matrice des droits aboutit | PAS EN PROD : aucune preuve relevée (supabase/seed.sql:160-162 = role_permissions administrator rechte.write) |
+| 0efg, 0jfa, lrwh (3) | 11.11 | défaut (M2.chef-serveur, -2) | hotfix-0611 ④ banc daté (semaine figée devenue passée) ; schicht-sichtbarkeit 0≠3 au 29.02.2028 | PAS EN PROD : aucune preuve relevée (correctif @728df24421) |
+| 4915 (1) | 11.11 | audit (M2.chef-profils-b) | interrupteurs EIN : 0 régression sur 21 profils | compte rendu, pas un ordre |
+| egh2, rabv, z478, wrhp, thha, 6pvk, d6lg, hmis, 65bb, zmit, jm7l, zqui (12) | 11.11 | coordinateur (A, A.file) | mesures de la FILE du train 32/32b (wagons propres, conflits, lecteurs) | compte rendu de train 32 (ancien) ; P098-8 (6pvk) : EN PROD selon le banc s'il existe — preuve non relevée → PAS EN PROD (aucune preuve relevée) |
+| or90, 504s, vlc5, lfdd (4) | 11.11 | coordinateur (A.chef-lib), audit (M2.inv-chef) | inventaire ZÉRO : 36 rouges en prod 59df7dbdb8, 23 corrigés sur branche, 8 libres | PAS EN PROD : rouges encore en prod (voir ligne kh22) |
+| yufm (1) | 12.11 | coordinateur (A.chef-lib) | T40 : pas d'élargissement ; RPC sous AUS ; edge + cron à A | EN PROD : supabase/migrations/20261112402140_t40_ks_schaetzung_glocke_server.sql ; edge + cron : PAS EN PROD (aucune preuve relevée) |
+| qrd6, yh6p, ppxl (3) | 11.11 | défaut (M2.v17, A.l-p083) | P083-F1 / P083-W2 : verdict seulement au train qui fond lot C et a/l-p083 | voir lignes D (P083-F1, P083-W2) |
+| 7jlq, icfo (2) | 11.11 | défaut (M1.c-zeit) | épingle fehler71 ③ : App.jsx passe {vorher:…} à abwesenheitTor.entscheiden | voir ligne D (PR-gf-c-15) |
+| hpib, jge8, p0co (3) | 11.11 | coordinateur (A.chef-lib) | P032-4 : lnTagGedeckt(…, { planX, dokumente, sid }) appelé par App.jsx | EN PROD : src/legacy/App.jsx:12353 appelle lnTagGedeckt avec sid |
+| pcuz (1) | 11.11 | coordinateur (A.chef-lib) | lot-c × 32g : backendFlag union ; files.js:203 = prod | PAS EN PROD : aucune preuve relevée |
+| 970n (1) | 11.11 | coordinateur (A.chef-lib) | P100-10 × 050-F8 : papierkorbLesbar en lib, GlobalSearch.jsx au propriétaire des components | EN PROD : src/components/GlobalSearch.jsx:29 (prop papierkorbLesbar) |
+| 77mi (1) | 11.11 | coordinateur (A.chef-lib) | p002-5 lot G : fondre a/lot-g-p002-5-verdict-1111 @8c5e3f901e | PAS EN PROD : aucune preuve relevée |
+| zgry (1) | 11.11 | défaut (M1.ba-01) | BA09-G7b = V-19 : reste la ligne App.jsx BA01-APP-1 (onBrett) | PAS EN PROD : « onBrett » absent de src/legacy/App.jsx @86cba9abef |
+| y3kn, x0tj (2) | 11.11 | coordinateur (A.chef-train) | p095-f3 sorti du 33, retour au 34 avec correctif ; p030-5 : correctif lib seul | voir lignes a495 (EN PROD) et 7eb0 (PAS EN PROD) |
+| trtv, qkhk, tns0, jdu0, 1npn (5) | 11.11 | audit (A.chef-uniques, M2.chef-preuves) | rouges team p027/p047/p067 corrigés par zero-nav @25bb519e03 | PAS EN PROD : aucune preuve relevée (bancs navigateur, non joués) |
+| x4iv, be96, jarm, 9ped, aduf (5) | 12.11 | audit (A.chef-uniques) | MaPlan : analyse, jetons App.jsx, rouge import push.js, 21/21 NAV | EN PROD : src/modules/ma/MaPlan.jsx (voir ligne azsr…) |
+| gf4h (1) | 12.11 | lot (M2.smart-f4) | design-stamm-5 touche E1/E2 de T36 | PAS EN PROD : aucune preuve relevée |
+| bddh, u96w (2) | 11.11 | défaut (A.l-revue-a, A.l-f19) | PR-ma-c-01 côté echtzeitAbgleich.js ; S-INDEX-08 wochenLesen({ werfen }) | EN PROD : src/__tests__/l-f19-1111/s-index-08-wochenlesen-werfen.test.js:22 vert sur @86cba9abef ; PR-ma-c-01 : voir ligne D |
+| faqm, r8ex (2) | 12.11 | audit (A.chef-uniques) | wagon b : correctif lib ; fzteam OK l.3470 | fzteam : PAS EN PROD (voir ligne genq…) |
+| 15ko (1) | 11.11 | défaut (M2.p-dispo-f) | PR-dispo-f-04 encore rouge sur a/u-styles-1111 | voir ligne D (PR-dispo-f-04) |
 
 ## C. Ordres de conduite
 | source | date | qui l'a donné | ce qui était demandé | statut |
@@ -229,3 +255,10 @@ Compte : A = 137 lignes, B = 63 lignes, C = 9 lignes de conduite. Lignes A+B qui
 | li0h (1) | 13.11 13:59Z | coordinateur (M4) | jumelles sur le compte M4 : finir l'étape, fiche, PASSÉ, arrêt | ORDRE DE CONDUITE, pas de livrable en prod |
 | krdu (1) | 13.11 18:23Z | propriétaire (relayé par M4) | ARRÊT IMMÉDIAT de toute lecture répétée de la PROD (lenteur de l'app) | ORDRE DE CONDUITE, pas de livrable en prod |
 | 2r59, 91kj (2) | 14.11 04:48Z | propriétaire (relayé par M4) | HALTE puis STOP TOTAL : aucun allumage, aucune pose, seul l'audit | ORDRE DE CONDUITE, pas de livrable en prod |
+| huhv, mwmb, 5dl7, v518, tlmx, fozi (6) | 12.11–13.11 | propriétaire (relayé par M2, M4) | PASSATION : M2 puis M4 coordinateur en chef ; A = M4 | ORDRE DE CONDUITE, pas de livrable en prod |
+| y58n, cy6j, suf6, mfkd, 4qwc (5) | 12.11–13.11 | coordinateur (M2, M4) | annonces de prod (ed7fbec01e, train 36 @ee18deeb2c, train 37 @3bba51ba4b, 46b5f01613) | information, pas un ordre ; ces têtes sont des ancêtres de @86cba9abef (non vérifié ici un par un) |
+| wiag, f3rk (2) | 13.11–14.11 | coordinateur (M4) | erratum lenteur ; TOUR HALTE : jetons gelés, lots d'audit | information |
+| i77n (1) | 13.11 | lot (M2.s-droits37) | copie : D3 option A demandée à M4 | voir ligne h48f (PAS EN PROD) |
+| 0xk4, 0gxg (2) | 12.11 | audit (M1.ba-04) | plan it.fails C v2 et périmètre | voir les lignes A des migrations 418570/418580/418590/418620 |
+| w7tb, rtb2, b77o (3) | 11.11–12.11 | coordinateur (A.chef-lib, A.u-roles) | plages de numéros de migration ; roles.js sans ligne pour le lot J | information |
+| v9ju, tzhx, s7uw, 4w9k, hg0u, 5a6f, tanr, 0ona, kia1, ih1f, 6f91, 9sux, 38qx, uvqa, kcel, tdy3, ejwx, xg5a, d5gv, jzcy, ljcu, tc5k, 18il (23) | 12.11 14:29Z | coordinateur (M2.chef-serveur-2) | FILTRE NAVIGATEUR étendu aux sous-processus (m2/filtre-nav-1112 @f020af9521) : refaire le tri avant tout vitest | ORDRE DE CONDUITE (outil de banc) ; pas de livrable app |
