@@ -187,7 +187,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // si des changements attendent, puis appelle onHome — la deconnexion reste reelle (banc ci-dessous).
     expect(APP).toMatch(/className="side-out" onClick=\{(?:onHome|abmelden)\}>\{I\.logout\}/);    // tiroir Dispo
     expect(APP).toMatch(/const abmelden=async\(\)=>\{[\s\S]{0,900}?onHome&&onHome\(\);\s*\};/);
-    expect(APP).toMatch(/className="mbt" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
+    expect(APP).toMatch(/className="mbt" data-anker="schale-abmelden" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
     // …et leurs deux montages n'ont qu'un seul acte possible : la déconnexion.
     expect((APP.match(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/g) || []).length).toBe(3);
   });
