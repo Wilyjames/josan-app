@@ -67,3 +67,6 @@ Types : **A** = allumage de clé ; **G** = geste (staging/prod, propriétaire ou
 - UK-11 : « 43 → 41 » : item déplacé au 41 (C8) ; vérifier qu'il est bien dans TRAIN-41.
 
 | + | GF-05 (433790) | droit GF : rejouer le fichier à l'allumage, APRÈS B5 = 433310 (ex-433060, ne plus poser 433060) posée et interrupteur B5 « an » (A.mig 11:55Z) | — | G | B5 433310 (41) posé + allumé | — | à préparer |
+
+## Bloc « APRÈS 43 » — blob = aus (décision propriétaire 07:03Z ; M4 12:18:49Z)
+E3 est CODÉ au 42, INERTE (aucune clé <domaine>:blob posée). Allumages read_from["<domaine>:blob"] = aus : APRÈS le 43 seulement, un domaine à la fois, petit domaine sans paie d'abord, comparaison bloc/lignes AVANT chaque domaine, verrou CTRL, captures nav37. E4 (copie AZK en lignes + KERN) n'est pas un blob aus : reste au 42.

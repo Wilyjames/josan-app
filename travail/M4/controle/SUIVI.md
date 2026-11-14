@@ -550,3 +550,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - DATENCENTER 42 : B10 = lignes T42/B10.txt (l.2962, l.17966, vérifiées) ; P3 P123 part App.jsx COUVERTE par B10 (E72) ; banc à venir T42/B10-banc.test.js.
 - RAPPELS 42 : B17 DÉCIDÉ (a) (masque seulement pour qui ne décide pas ce type ; AUS) ; P106 part 1 @7467e061d5, part 2 → TROUS P106-KARTEN ; P100 m-R1 COUVERT ; G4 au 42 sous AUS ; P101 parts 2-3 = A21 (client gruppen.js à RAPPELS), part 1 → M4.
 - Allumages 38 : n°1, n°7, notiz = captures OK sur cad00277cf → après pose du 39.
+- 12:18:49Z : E3 / E4 RESTENT au 42 (M4 12:15Z) ; E3 inerte ; allumages blob=aus dans le bloc APRÈS 43 (ALLUMAGES-43). A16 validé sous condition (banc LN/Material + quatre yeux a2-droits). Gel 39 restants : liens (RAPPELS), rollen (a2-droits m4/t39-rollen-1114), t36 e1 ×2 (M3), v10.loi (DIAG m4/t39-loi-1114).
