@@ -27,31 +27,31 @@ import { waGesendet } from "../../modules/einsatzsteuerung/planSenden.js";
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const PS = readFileSync(new URL("../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 
-const SD = { mitarbeiter: [{ id: "ma-1", name: "Marek Wolf", telefon: "+49 170 0000000" }] };
+const SD = { mitarbeiter: [{ id: "ma-1", name: "MA-A Test", telefon: "+49 170 0000000" }] };
 const WEEK = {
   tag: "2026-W47", monday: "2026-11-16",
-  blocks: [{ baustelle: "Baustelle A", personen: [{ name: "Marek Wolf", maId: "ma-1" }],
+  blocks: [{ baustelle: "Baustelle A", personen: [{ name: "MA-A Test", maId: "ma-1" }],
              tage: [{ von: "07:00", bis: "16:00" }, {}, {}, {}, {}, {}, {}] }],
 };
-const EINS = [{ id: "2026-W47_0_0_0", name: "Marek Wolf", maId: "ma-1", bi: 0, tag: 0, pi: 0,
+const EINS = [{ id: "2026-W47_0_0_0", name: "MA-A Test", maId: "ma-1", bi: 0, tag: 0, pi: 0,
                 baustelle: "Baustelle A", von: "07:00", bis: "16:00" }];
 
 describe("P90 · m-ws — sous EIN, une écriture concurrente n'est pas écrasée", () => {
   it("① LE COMPORTEMENT : une heure posée entre le rendu et l'écriture SURVIT", async () => {
     //  La carte du RENDU ne connaît qu'une cellule. Entre-temps (temps réel,
     //  second onglet), une AUTRE cellule reçoit son heure dans le magasin.
-    const auRendu = { "2026-W46_marek wolf": "2026-11-09T08:00:00.000Z" };
-    let magasin = { ...auRendu, "2026-W45_ali": "2026-11-02T08:00:00.000Z" };   // ← l'écriture d'à côté
+    const auRendu = { "2026-W46_ma-a test": "2026-11-09T08:00:00.000Z" };
+    let magasin = { ...auRendu, "2026-W45_ma-c test": "2026-11-02T08:00:00.000Z" };   // ← l'écriture d'à côté
     const ok = await waGesendet({
-      week: WEEK, eins: EINS, name: "Marek Wolf", stammdaten: SD,
+      week: WEEK, eins: EINS, name: "MA-A Test", stammdaten: SD,
       waState: auRendu,                                   // la copie périmée
       setWaState: async (v) => { magasin = typeof v === "function" ? v(magasin) : v; return true; },
       setWaOhne: async (fn) => { fn({}); return true; },
     });
     expect(ok).toBe(true);
-    expect(magasin["2026-W45_ali"], "l'heure d'à côté n'a pas été effacée")
+    expect(magasin["2026-W45_ma-c test"], "l'heure d'à côté n'a pas été effacée")
       .toBe("2026-11-02T08:00:00.000Z");
-    expect(magasin["2026-W46_marek wolf"], "ni l'ancienne")
+    expect(magasin["2026-W46_ma-a test"], "ni l'ancienne")
       .toBe("2026-11-09T08:00:00.000Z");
     expect(Object.keys(magasin).some((k) => k.startsWith("2026-W47")), "et la neuve est posée").toBe(true);
   });

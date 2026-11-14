@@ -68,10 +68,10 @@ describe("P90 · m-a — le défaut est constaté, le correctif attend un arbitr
   });
 
   it("④ la fonction pure du correctif fait bien le travail attendu (hors écran)", () => {
-    const karte = { "2026-W47_marek wolf": "2026-11-10T08:00:00.000Z" };
-    const r = karteUmhaengen(karte, "Marek Wolf", "Marek Wolff");
+    const karte = { "2026-W47_ma-a test": "2026-11-10T08:00:00.000Z" };
+    const r = karteUmhaengen(karte, "MA-A Test", "MA-A2 Test");
     expect(r.zahl, "une clef déplacée").toBe(1);
-    expect(r.karte["2026-W47_marek wolff"], "l'heure suit le nom neuf").toBe("2026-11-10T08:00:00.000Z");
+    expect(r.karte["2026-W47_ma-a2 test"], "l'heure suit le nom neuf").toBe("2026-11-10T08:00:00.000Z");
   });
 
   it("⑤ la voie SYNCHRONE garde p.wa — rien ne s'écrit entre le calcul et l'écriture", () => {

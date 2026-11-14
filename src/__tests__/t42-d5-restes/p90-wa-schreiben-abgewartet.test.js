@@ -20,19 +20,19 @@ import { waGesendet } from "../../modules/einsatzsteuerung/planSenden.js";
 const PS = readFileSync(new URL("../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 
-const SD = { mitarbeiter: [{ id: "ma-1", name: "Marek Wolf", telefon: "+49 170 0000000" }] };
+const SD = { mitarbeiter: [{ id: "ma-1", name: "MA-A Test", telefon: "+49 170 0000000" }] };
 const WEEK = {
   tag: "2026-W47", monday: "2026-11-16",
-  blocks: [{ baustelle: "Baustelle A", personen: [{ name: "Marek Wolf", maId: "ma-1" }],
+  blocks: [{ baustelle: "Baustelle A", personen: [{ name: "MA-A Test", maId: "ma-1" }],
              tage: [{ von: "07:00", bis: "16:00" }, {}, {}, {}, {}, {}, {}] }],
 };
 
 describe("P90 · l'écriture de state:wa est attendue, et son refus se voit", () => {
   it("① un refus d'écriture de state:wa rend FALSE (il n'est pas avalé)", async () => {
-    const eins = [{ id: "2026-W47_0_0_0", name: "Marek Wolf", maId: "ma-1", bi: 0, tag: 0, pi: 0,
+    const eins = [{ id: "2026-W47_0_0_0", name: "MA-A Test", maId: "ma-1", bi: 0, tag: 0, pi: 0,
                     baustelle: "Baustelle A", von: "07:00", bis: "16:00" }];
     const r = await waGesendet({
-      week: WEEK, eins, name: "Marek Wolf", stammdaten: SD, waState: {},
+      week: WEEK, eins, name: "MA-A Test", stammdaten: SD, waState: {},
       setWaState: async () => false,            // le magasin refuse
       setWaOhne: async (fn) => { fn({}); return true; },
     });
@@ -40,10 +40,10 @@ describe("P90 · l'écriture de state:wa est attendue, et son refus se voit", ()
   });
 
   it("② et un succès rend TRUE", async () => {
-    const eins = [{ id: "2026-W47_0_0_0", name: "Marek Wolf", maId: "ma-1", bi: 0, tag: 0, pi: 0,
+    const eins = [{ id: "2026-W47_0_0_0", name: "MA-A Test", maId: "ma-1", bi: 0, tag: 0, pi: 0,
                     baustelle: "Baustelle A", von: "07:00", bis: "16:00" }];
     const r = await waGesendet({
-      week: WEEK, eins, name: "Marek Wolf", stammdaten: SD, waState: {},
+      week: WEEK, eins, name: "MA-A Test", stammdaten: SD, waState: {},
       setWaState: async () => true,
       setWaOhne: async (fn) => { fn({}); return true; },
     });

@@ -46,7 +46,7 @@ import { wochenplanListe } from "../../modules/bestaetigung/wochenplanBestaetige
 import { sKey, schnappschuss, wochenStatus, nichtBestaetigbareTage } from "../../modules/bestaetigung/logic.js";
 import { rueckwirkendFehler } from "../../modules/bestaetigung/versionierung.js";
 
-const MA = "Bertil Bornemann";
+const MA = "MA-A Test";
 const MAPLAN = readFileSync(new URL("../../modules/ma/MaPlan.jsx", import.meta.url), "utf8");
 
 //  Semaine du lundi 03.08.26. Deux Schichten « offen » pour le même MA :
