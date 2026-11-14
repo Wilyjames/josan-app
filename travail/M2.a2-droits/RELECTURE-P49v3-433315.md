@@ -36,3 +36,34 @@ Remarque sans blocage : une version ancienne dont le gueltigAb est illisible est
 
 ## Verdict
 **REFUSÉE en l'état.** Le resserrement v3 est juste sur les cinq règles. Mais il reste un chemin où le master, et même lohn, retire une version d'un mois clos : le renommage de la ligne. Correction : quelques lignes et un témoin. Je relis la v4 dès qu'elle est rendue.
+
+---
+# v4 — m4/t42-sql-v2-1114 @89d92b94da, 15:33Z — **ACCEPTÉE**
+Diff P49 seul (1 commit, au-dessus de KS-02 c81c2ed75c) : SQL +20 lignes, banc +25, manifeste +1 (trg_17_…_garde_neu). 0 DELETE, 0 trailer.
+
+## Lecture ligne à ligne
+- La fonction, juste après la sortie service_role/migrations : `tg_op='UPDATE' and old.key is distinct from new.key` → 42501 lohneinstellungen_schluessel. Le refus vient AVANT l'exception master, donc le master est refusé aussi. **OK**
+- trg_17 : BEFORE UPDATE, when `new.key in (…) or old.key in (…)`. Il voit le renommage dans les deux sens, réel ↔ demo compris. **OK**
+- trg_17_…_garde_neu : BEFORE INSERT, when `new.key in (…)`. OLD n'existe pas pour un INSERT, comme dans le modèle 20261106150400. **OK**
+- Sonde dokumente : angleichen ne recopie que les déclencheurs ROW BEFORE UPDATE, donc `_neu` (INSERT seul) n'a pas de sonde, et le manifeste reste cohérent. **OK**
+- Le chemin v3 (forme, mois clos, dispense master) est inchangé.
+
+## Bancs (piège v2)
+- v4 : `vitest run src/__tests__/p49/p49-lohneinstellungen-garde-pglite.test.js` → **14/14**, tentatives sortantes : 0.
+- Contre-épreuve, migration v3 (1d96520adb) avec le banc v4 → **1 rouge, le témoin de renommage**, 13 verts.
+
+## Recherche d'autres contournements (sondes jetables, pglite, sous le piège, 0 sortante)
+| chemin | master | lohn |
+|---|---|---|
+| renommer la clé gardée vers une autre clé | 42501 schluessel | 42501 schluessel |
+| la même chose, en changeant key ET value | 42501 schluessel | 42501 schluessel |
+| renommer réel → demo:state:lohneinstellungen | 42501 schluessel | 42501 schluessel |
+| INSERT d'une clé neuve inconnue (state:p49_x) | 42501 (matrice, en amont) | 42501 (matrice) |
+| renommer une clé visible (state:lohnfreigabe) VERS la clé gardée, absente | 42501 schluessel | 42501 schluessel |
+| la même chose avec key + value | 42501 schluessel | 42501 schluessel |
+| DELETE de la ligne (sonde v3) | 0 ligne (RLS) | 0 ligne |
+
+À la fin, la version du mois clos (2026-10) est toujours sous sa clé.
+
+## Verdict
+**ACCEPTÉE.** Je n'ai trouvé aucun autre chemin où le master, ou lohn, toucherait une version d'un mois clos.
