@@ -60,9 +60,9 @@ describe("R3.1.1 — responsive-gesamt hängt am Ende von styles.js", () => {
 
 describe("(a) die Schrift wächst mit dem grossen Bildschirm", () => {
   it("drei Stufen : 1,1 ab 1 600 px, 1,2 ab 1 920 px, 1,3 ab 2 400 px", () => {
-    expect(R).toMatch(/min-width:1600px\)\{:root\{--gross-faktor:1\.1\}/);
-    expect(R).toMatch(/min-width:1920px\)\{:root\{--gross-faktor:1\.2\}/);
-    expect(R).toMatch(/min-width:2400px\)\{:root\{--gross-faktor:1\.3\}/);
+    expect(R).toMatch(/min-width:1600px\)\{html\[data-r311\]\{--gross-faktor:1\.1\}/);
+    expect(R).toMatch(/min-width:1920px\)\{html\[data-r311\]\{--gross-faktor:1\.2\}/);
+    expect(R).toMatch(/min-width:2400px\)\{html\[data-r311\]\{--gross-faktor:1\.3\}/);
   });
 
   it("alle elf Stufen und die drei Menübreiten werden auf body neu gesetzt, auf ganze Pixel gerundet", () => {
@@ -74,8 +74,8 @@ describe("(a) die Schrift wächst mit dem grossen Bildschirm", () => {
   });
 
   it("breite Datentabellen wachsen mit dem HALBEN Faktor (1,05 / 1,1 / 1,15)", () => {
-    expect(R).toMatch(/min-width:1920px\)\{:root\{--tabellen-faktor:1\.1\}/);
-    expect(R).toContain(":is(.table-scroll,.tbl-wrap,.matrix-scroll){");
+    expect(R).toMatch(/min-width:1920px\)\{html\[data-r311\]\{--tabellen-faktor:1\.1\}/);
+    expect(R).toContain("html[data-r311] :is(.table-scroll,.tbl-wrap,.matrix-scroll){");
     expect(R).toContain("--fs-md:round(calc(var(--fsb-md) * var(--tabellen-faktor)),1px)");
   });
 
@@ -87,29 +87,29 @@ describe("(a) die Schrift wächst mit dem grossen Bildschirm", () => {
 describe("(b)-(e) die gemessenen Befunde", () => {
   it("(b) Heute im Einsatz : EINE Grid für die Liste, jede Zeile ein Subgrid (keine Spur je Zeile)", () => {
     const block = R.slice(R.indexOf("@container cockheute"), R.indexOf("/* ---- fin (b)"));
-    expect(block).toContain(".sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid");
+    expect(block).toContain("html[data-r311] .sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid");
     expect(block).toMatch(/grid-template-columns:max-content minmax\(0,14em\) max-content minmax\(0,11em\) repeat\(4,max-content\)/);
     expect(block).toContain("justify-content:start");
   });
 
   it("(b) die acht Kacheln des Cockpits : 4 + 4, ab 1 800 px eine Reihe", () => {
-    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}');
-    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}');
+    expect(R).toContain('html[data-r311] [data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}');
+    expect(R).toContain('html[data-r311] [data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}');
   });
 
   it("(c) Kosten-Inventar stapelt nach der Breite der Tabelle (Container), die festen Spuren bleiben fest", () => {
-    expect(R).toContain(".ki-tabelle{container-type:inline-size;container-name:kitab}");
-    expect(R).toMatch(/@container kitab \(max-width:839px\)\{\s*\.ki-kopf\{display:none\}/);
+    expect(R).toContain("html[data-r311] .ki-tabelle{container-type:inline-size;container-name:kitab}");
+    expect(R).toMatch(/@container kitab \(max-width:839px\)\{\s*html\[data-r311\] \.ki-kopf\{display:none\}/);
     const gross = R.slice(R.indexOf(".ki-kopf,.ki-zeile{grid-template-columns:minmax(calc("), R.indexOf("@container kitab"));
     expect(gross).not.toMatch(/\bauto\b/);
   });
 
   it("(c) Chips im Fliesstext sind inline-block, ohne das hidden-Attribut zu brechen", () => {
-    expect(R).toContain(".kf-chip:not(:where([hidden])),.wchip:not(:where([hidden])){display:inline-block}");
+    expect(R).toContain("html[data-r311] .kf-chip:not(:where([hidden])),html[data-r311] .wchip:not(:where([hidden])){display:inline-block}");
   });
 
   it("(c) Wochenplan am Telefon : die Schicht-Tür hat ihre eigene volle Zeile", () => {
-    expect(R).toMatch(/max-width:620px\)\{\s*\.wm-band-tun>\.wm-schicht-tuer\{flex:1 1 100%\}/);
+    expect(R).toMatch(/max-width:620px\)\{\s*html\[data-r311\] \.wm-band-tun>\.wm-schicht-tuer\{flex:1 1 100%\}/);
   });
 
   it("(d2) 44 px am Touch-Gerät auch über 620 px", () => {
@@ -121,7 +121,43 @@ describe("(b)-(e) die gemessenen Befunde", () => {
   });
 
   it("(e) keine Waise in der MA-Welt : drei Umschalter-Felder in einer Reihe, vier Zähler als 2 × 2", () => {
-    expect(R).toContain(".maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}");
-    expect(R).toMatch(/max-width:519px\)\{\s*\.maapp \.ma-mat-stats:has\(>:nth-child\(4\):last-child\)\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+    expect(R).toContain("html[data-r311] .maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}");
+    expect(R).toMatch(/max-width:519px\)\{\s*html\[data-r311\] \.maapp \.ma-mat-stats:has\(>:nth-child\(4\):last-child\)\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+  });
+});
+
+//  14.11.2026 · rouge neuf du 41 (nav37, hotfix-kraft-css-1111/ma-eingang-css) :
+//  la feuille entrait dans le gabarit SANS interrupteur. Chaque règle porte
+//  maintenant html[data-r311], et un seul module pose l'attribut, sous la clé.
+//  Ces trois cas ferment la porte : aucune règle ne peut fuir sous AUS.
+describe("R3.1.1 — l'interrupteur de la feuille", () => {
+  it("chaque règle de la feuille est portée par html[data-r311]", () => {
+    const sansCommentaires = R.replace(/\/\*[\s\S]*?\*\//g, "");
+    const fautes = [];
+    for (const ligne of sansCommentaires.split("\n")) {
+      const t = ligne.trim();
+      if (!t || t.startsWith("@") || t === "}" || !t.includes("{")) continue;
+      const tete = t.slice(0, t.indexOf("{"));
+      for (const sel of tete.split(/,(?![^(]*\))/)) {
+        const u = sel.trim();
+        if (u && !u.startsWith("html[data-r311]")) fautes.push(u);
+      }
+    }
+    expect(fautes, "règles sans portail").toEqual([]);
+  });
+  it("les règles internes aux @media et @container le portent aussi", () => {
+    const sansCommentaires = R.replace(/\/\*[\s\S]*?\*\//g, "");
+    const internes = sansCommentaires.match(/@(?:media|container)[^{]*\{([^@{][^{]*)\{/g) || [];
+    expect(internes.length, "règles sur la ligne de leur at-rule").toBeGreaterThan(0);
+    for (const m of internes) expect(m, m).toContain("html[data-r311]");
+  });
+  it("un seul poseur, sous la clé, et AUS par défaut", async () => {
+    const S = await import("../styles/responsiveGesamtSchalter.js");
+    expect(S.R311_SCHALTER).toBe("ui:responsive_gesamt");
+    expect(S.R311_ATTR).toBe("data-r311");
+    expect(S.responsiveGesamtAn()).toBe(false);                      // rien de chargé = AUS
+    const racine = { attrs: {}, hasAttribute(n) { return n in this.attrs; }, setAttribute(n, v) { this.attrs[n] = v; } };
+    expect(S.responsiveGesamtEinsetzen({ documentElement: racine })).toBe(false);
+    expect(racine.attrs, "sous AUS, aucun attribut posé").toEqual({});
   });
 });
