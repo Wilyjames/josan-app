@@ -17,7 +17,7 @@ import { meldePlanbarkeit } from "./planbarkeitMelder.js";   // T40 B : témoin 
 import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
 import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { weekEinsaetze, geplanteSchicht } from "./woche.js"; import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "./arbzg.js";   // FAUTE-A2-plan-09
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geoNaehe.js";
 import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
@@ -34,8 +34,8 @@ import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATR
 // ligne, et il n'existe toujours qu'UNE implementation.
 export { expiredCerts } from "../modules/einsatzsteuerung/logic.js";
 
-/** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos). */
-export function arbzgMap(week) {
+/** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos ; avec `nacht`, « Nacht > 8h »). */
+export function arbzgMap(week, { nacht = false } = {}) {   // FAUTE-A2-plan-09 : `nacht` = planung:arbzg_nacht, lu par l'appelant (AUS : carte inchangée)
   const out = {}; if (!week) return out;
   // n°177 — une Schicht ANNULÉE ne contraint plus le repos. `ruheVerstoesse`
   // triait depuis toujours (« Storniert / Ausfall unbezahlt zählen nirgends ») ;
@@ -127,6 +127,15 @@ export function arbzgMap(week) {
     Object.entries(perDay).forEach(([d, mins]) => {
       if (mins > 600) { const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
     });
+    if (nacht === true) {   // FAUTE-A2-plan-09 : journée de nuit (> 2 h entre 23 et 6 h) de plus de huit heures — un avertissement, la moyenne se juge à la porte
+      const nachtJeTag = {};
+      dienst.forEach((x) => { nachtJeTag[x.tag] = (nachtJeTag[x.tag] || 0) + nachtMinutenImDienst(week.monday, x.tag, x.s, x.en); });
+      Object.entries(perDay).forEach(([d, mins]) => {
+        if (mins > ARBZG_NACHT_MINUTEN.regel && mins <= 600 && (nachtJeTag[d] || 0) > ARBZG_NACHT_MINUTEN.nachtarbeit) {
+          const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes("Nacht > 8h")) out[k].push("Nacht > 8h");
+        }
+      });
+    }
     const seg = [...dienst].sort((a, b) => a.s - b.s);
     //  DEFAUT 29 (route par le lot L16) — LE REPOS SE COMPTE DEPUIS LA
     //  DERNIERE FIN, PAS DEPUIS LA FIN DU VOISIN DANS LA LISTE.
