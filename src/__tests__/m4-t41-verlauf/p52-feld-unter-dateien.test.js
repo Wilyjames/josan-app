@@ -116,4 +116,30 @@ describe("P52(2) = A18 · la demande « feld » sous « dateien », avec l'exemp
     expect(!!(r && r.refus && /berechtigung/i.test(JSON.stringify(r.refus)))).toBe(true);
     expect(await entscheidungen()).toEqual([]);
   });
+
+  // ----------------------------------------------------------
+  //  14.11.2026 17:30Z — CLAUSE REPRISE DU BANC a18-1114 ⑤ (« EIN : kunde ne
+  //  bouge pas »), pour que RIEN ne soit perdu quand la variante (B) du 42 sort
+  //  à la cascade 41 → 42 (décision M4 du 17:25Z : c'est la forme (A) qui reste).
+  //
+  //  Elle dit ce que le correctif NE fait pas : seul l'`art` « feld » entre sous
+  //  « dateien ». `kunde` et `papier` restent DÉLIBÉRÉMENT hors du juge — la
+  //  question « faut-il les juger aussi ? » est ouverte et nommée ailleurs
+  //  (gs0-la-garde-ecartee-ne-juge-rien, propriétaire `lib`), et ce banc ne la
+  //  tranche pas. Deux profils, pour que la clause MORDE : `teamleiter`, qui
+  //  TIENT « dateien » (c'est le profil de la clause d'origine), et
+  //  `statistiker`, qui ne le tient PAS — celui-là serait refusé si « kunde »
+  //  était jugé, et c'est ce qui rend la mesure concluante.
+  // ----------------------------------------------------------
+  it("⑧ ALLUMÉ : l'art « kunde » ne bouge pas — ni pour qui tient « dateien », ni pour qui ne l'a pas", async () => {
+    for (const [name, drole] of [["Theo Teamleiter", "teamleiter"], [DRITTER, "statistiker"]]) {
+      await legen();
+      setVerlaufAkteur({ name, drole });
+      const r = await dokumentAblage.korrekturAnfordern("p52-dok-1", {
+        von: name, art: "kunde", grund: "Der Kunde will eine Korrektur", schalter: true,
+      });
+      expect(r.refus && r.refus.code, `kunde jugé sous « dateien » pour ${drole}`).not.toBe("keine_berechtigung");
+      expect(JSON.stringify(r.refus || {}), `kunde refusé pour un droit, ${drole}`).not.toMatch(/berechtigung/i);
+    }
+  });
 });
