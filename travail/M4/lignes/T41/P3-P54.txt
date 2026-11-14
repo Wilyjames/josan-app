@@ -1,0 +1,15 @@
+# P3-P54 · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source a/u-app1-adrfelder-1111 @bfd3fd892d
+# REMPLACEMENT seul, 0 insertion (App.jsx reste à 22520 lignes).
+
+--- LIGNE 34
+ANCIEN:
+import { baustellenAdresse } from "../lib/baustellen-adresse.js";
+NOUVEAU:
+import { baustellenAdresse, adressSchluessel } from "../lib/baustellen-adresse.js";
+
+--- LIGNE 8772
+ANCIEN:
+    logEreignis(eintrag).catch(()=>{});const umzug=setStammdaten&&darfBaustellenAdresseBearbeiten(drole)&&adresseNachUmbenennen({adrBuch:data.stammdaten&&data.stammdaten.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(umzug){setStammdaten({...data.stammdaten,baustellenAdr:umzug.adrBuch});logEreignis({domaene:"stammdaten",aktion:umzug.kopiert?"baustellen_adresse_kopiert":"baustellen_adresse_verschoben",ref:umzug.neu,vorher:umzug.alt,nachher:umzug.neu,details:{adresse:umzug.adresse}}).catch(()=>{});}};   // W1-h 06-H1 : l'adresse suit le nom au blur
+NOUVEAU:
+    logEreignis(eintrag).catch(()=>{});const umzug=setStammdaten&&darfBaustellenAdresseBearbeiten(drole)&&adresseNachUmbenennen({adrBuch:data.stammdaten&&data.stammdaten.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(umzug){const fb0=(data.stammdaten&&data.stammdaten.baustellenAdrFelder)||{},ka=adressSchluessel(data.stammdaten,umzug.alt),kn=adressSchluessel({...data.stammdaten,baustellenAdr:umzug.adrBuch},umzug.neu),mitFeldern=!!fb0[ka]&&!fb0[kn]&&ka!==kn,fb={...fb0};if(mitFeldern){fb[kn]=fb0[ka];if(!umzug.kopiert)delete fb[ka];}   /* aup-pj-01 (A.chef-lib b067ba4b55) : lat/lon/geprueft suivent le nom, avec le texte — même garde W3 */ setStammdaten({...data.stammdaten,baustellenAdr:umzug.adrBuch,...(mitFeldern?{baustellenAdrFelder:fb}:{})});logEreignis({domaene:"stammdaten",aktion:umzug.kopiert?"baustellen_adresse_kopiert":"baustellen_adresse_verschoben",ref:umzug.neu,vorher:umzug.alt,nachher:umzug.neu,details:{adresse:umzug.adresse}}).catch(()=>{});}};   // W1-h 06-H1 : l'adresse suit le nom au blur
+
