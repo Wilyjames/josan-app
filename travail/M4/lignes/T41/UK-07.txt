@@ -1,0 +1,33 @@
+UK-07 · lignes hors couloir (C8 Unterkunft → App.jsx)
+Base de numérotation : gel 39 candidat @cad00277cf
+Auteur : M1.ba-18 · 14.11.2026
+Règle : on REMPLACE la ligne, on n'insère pas.
+
+--------------------------------------------------------------------
+fichier : src/legacy/App.jsx
+n°      : 6041
+--------------------------------------------------------------------
+ancienne ligne (exacte) :
+          kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
+
+nouvelle ligne :
+          kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}} schreibRechte={data.stammdaten.schreibrechte||null}/>}
+
+--------------------------------------------------------------------
+POURQUOI
+  Audit 08-B8. Le cockpit UnterkunftBereich ne recevait PAS la surcharge
+  d'écriture rangée dans les Stammdaten, donc aucun de ses onglets ne
+  l'avait. La décision de la direction (« Unterkunft : seulement la
+  Verwaltung ») s'affichait dans les Stammdaten et ne fermait aucun bouton.
+  FahrgemeinschaftBereich, juste en dessous (l.6046), la reçoit déjà de la
+  même façon : `schreibRechte={data.stammdaten.schreibrechte||null}`.
+
+SANS EFFET TANT QUE L'INTERRUPTEUR EST AUS
+  Le cockpit filtre la prop par `ukSchreibRechte()` (AUS → null). Poser
+  cette ligne seule ne change donc RIEN à l'écran ; le refus neuf
+  n'apparaît qu'avec unterkunft:schreibrechte = "an".
+
+INTERRUPTEUR : unterkunft:schreibrechte (AUS au départ)
+ÉCRAN À CONTRÔLER : Unterkunft → tous les onglets, bouton « Haus zuordnen »
+BANC : src/modules/unterkunft/__tests__/uk07-schreibrechte-bis-zu-den-reitern.test.jsx
+BRANCHE : m5/t41-c8-unterkunft-1114

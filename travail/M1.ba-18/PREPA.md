@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-Ordre : M5 …4eiu (programme validé 08:55Z). AUCUN CODE avant le commit du gel du 39. Réf. PROD @86cba9abef, 39 @bfb0ff2e17 (gel non donné : à refaire sur le gel).
+ETAT 14:40Z — UK-07 LIVRE (branche m5/t41-c8-unterkunft-1114 @dfab240fb9). Couloir vert 169 fichiers / 1580 essais. Reste : UK-10, UK-05, puis train 42 (Leerstand).
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
