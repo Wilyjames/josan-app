@@ -1580,6 +1580,9 @@
     ],
     "20261113433270": [
       "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433650": [
+      "koerper:app_state_ma_verborgen(p_key text)"
     ]
   },
   "jamais": {
