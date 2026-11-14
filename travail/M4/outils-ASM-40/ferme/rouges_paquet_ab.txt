@@ -1,0 +1,2 @@
+src/__tests__/v10.loi.test.js
+src/__tests__/w2-datenschicht.test.js

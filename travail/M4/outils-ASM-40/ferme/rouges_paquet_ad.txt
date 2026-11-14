@@ -1,0 +1,11 @@
+src/__tests__/lauf4/banc-kraftstoff-erinnern-veraltet.test.js
+src/__tests__/lauf4/banc-kraftstoff-erinnern-zweites-onglet.test.js
+src/__tests__/lauf4/g-reihe-vie-de-l-objet.test.js
+src/__tests__/lauf4/invariant-refus-motif-plein.test.js
+src/__tests__/lauf4/kontrollen-motif.test.js
+src/__tests__/lauf4/kontrollen.test.js
+src/__tests__/lauf4/leser-anker-poser.test.js
+src/__tests__/lauf4/lesung-portes.test.js
+src/__tests__/lauf4/liens.test.js
+src/__tests__/lauf4/rueckweg-im-passage.test.js
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js

@@ -1,0 +1,4 @@
+src/__tests__/corr-verwaltung-1111/r29a-funktionsliste-basis-und-refus.test.js
+src/__tests__/css-planung-1111/planung-lesbar.test.js
+src/__tests__/ext-domaenen/f2-planung-kanaele-pglite.test.js
+src/__tests__/ext-f2/f2-unterkunft-16-pglite.test.js

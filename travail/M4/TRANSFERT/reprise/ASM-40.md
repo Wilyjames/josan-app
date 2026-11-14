@@ -33,3 +33,35 @@ Neufs du 40, bisectés : ma-schreiben-nur-regel ④ → 6dec298e86/433300, ACTE 
 FLAKY : lot4-dispo-gruppe-seit (chrono, marge environ 5 %, vert en prod). S'il est rouge à la ferme : 3 rejeux seuls, donner les 3 chronos à CTRL.
 « À classer » restants : AUCUN des 8 de l'ancienne passe ciblée (5 verts seuls, 2 bisectés, 1 flaky). Restent à jouer seuls : smart-ziele44/ziele-44-browser, hotfix-ecrans-bureau (navigateurs probables : à passer par le filtre E66 v3 d'abord).
 Ne jamais régénérer echtzeitKarte / kontrollen / v10.loi / pins : echtzeitKarte une fois par train, par M4 seul, dernier commit avant le gel.
+
+## FINAL 18:25Z — GEL ASM-40 (ordre M4 18:22Z)
+### Branches d'origin (toutes alignées sur le local, git status propre, aucune branche locale non poussée)
+- m4/train40-cand-v2-1114 @52899929ec ← TÊTE DU 40
+- m4/train40-cand-1114 @4d6fb12fe5 (abandonnée, intacte) · main @96c9acc95a (non touché)
+### Commits posés depuis la reprise de 17:17Z (sur ea65521fc4)
+- 21fd57d120 ACTE 433300 (= cd2bb8cdb9 A.mig) : ma-schreiben-nur-regel 25/25
+- 8d89d9d126 P31 (= af93901a4f A11Y) : banc NAVIGATEUR → nav37, non joué sous vitest ; absent de NAVIGATEUR-18dd8c5534.txt (signalé, transmis à A11Y)
+- d740a4a03d J5 (= 33d61506ae) : treize-chapitres seul 21/21
+- 52899929ec ACTE 433000 (= 9cf87c31a6 A.mig, _welt.js 1 ligne) : t17-preuve-ein-profils seul 7/7, src/__tests__/m2-s-droits/ entier 21/21
+Tous : E64 vide, sortantes 0. Dernière RENDU-tête envoyée à CTRL : 8d89d9d126 → À ENVOYER par M6.ASM-40 : d740a4a03d puis 52899929ec (je l'envoie avant de partir).
+### Geste en cours / point d'arrêt
+Aucun geste à moitié : fermes n°1 et n°2 FINIES, J5 et ACTE 433000 poussés. Aucun vitest en cours.
+### Ferme 40 (18dd8c5534) — part ASM-40 FINIE
+- n°1 rejoué E66 v3 + env -u des 6 : 496/496 verts (dat-dateien-perf vert).
+- n°2 rejoué idem : 497/499. Rouges : v10.loi, w2-datenschicht (déclarés au 40).
+- n°3 : 0 rouge neuf (accepté CTRL). n°4 : 487/498. Groupes A (rouges en prod) et B (rouges au gel 39) classés ; groupe C = effet de l'arbre figé (3 fiches FAKTEN venues du gel 39, 88723899cf) : VERT sur la tête du 40 (fehlendeFakten = 0).
+- lot4-dispo-gruppe-seit (n°5) : seul, 3/3 VERTS (S-KOMM-31 avant→après : 31.6→9.0, 35.9→13.2, 22.2→8.3 ms). FLAKY sous charge (mesure A.mig).
+- Outils et résumés : travail/M4/outils-ASM-40/ (scripts, listes de paquets, filtrées v3, rouges, RESUMES.md ; journaux bruts NON publiés).
+### Rouges connus du 40 (sur 52899929ec)
+Déclarés ouverts : kontrollen ① (DIAG au gel) · v10.loi ③c (M4 au gel) · w2-datenschicht (à fermer par M4) · sim5-t6u ⑨ (M5.C8, ancre repository.js 2532 → 2599). Plus les rouges historiques lauf4 : leser-anker-poser ⑬, liens ⑦, sceaux-morts ② (aussi rouges en prod), liens ⑧ (rouge au gel 39).
+Fermés aujourd'hui : e1-maplan ③, n462 ⑧, k1676 ②, ma-schreiben ④, t17 einfuegen-nur-lesbar.
+### Feux reçus non posés
+Aucun.
+### Messages non traités
+Aucun. Dernier CTRL : 18:03Z (ACTE 433000, posé). Dernier M4 : 18:22Z (GEL).
+### Règles et attentes à transmettre
+- E64 (M4 18:22Z) : m4/t40-a11y-1114 entre UNIQUEMENT par squash (21876073a5 et 785a192d4a portent des lignes interdites).
+- 1 vitest à la fois (CTRL). Builds de contrôle : avec les adresses FACTICES du hook (.claude/hooks/session-start.sh), sinon dist/ porte l'adresse réelle.
+- echtzeitKarte : une fois par train, par M4 seul, dernier commit avant le gel 40.
+- Historique de session : export refusé par la garde de permissions de ma session (attend le propriétaire) ; la substance est ici.
+- Attentes : CTRL vérifie d740a4a03d + 52899929ec ; M4/DIAG régénèrent kontrollen / v10.loi au gel ; M5.C8 l'ACTE sim5-t6u.

@@ -1,0 +1,1 @@
+PROPRE ASM-40 : 18:25Z — git status propre, 0 branche locale non poussée. Tête du 40 = m4/train40-cand-v2-1114 @52899929ec. Ferme : part ASM-40 finie (n°1, 2, 3, 4). Aucun geste en cours, aucun feu reçu non posé. Reprise et FINAL : travail/M4/TRANSFERT/reprise/ASM-40.md. Outils : travail/M4/outils-ASM-40/.
