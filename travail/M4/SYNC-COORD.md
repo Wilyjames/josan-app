@@ -210,3 +210,10 @@ GEL 39 poussé = @1d36fd43c5 (echtzeitKarte.js régénéré une fois, avec l'acc
 Prod err24 : 0 ligne.
 Réponses du propriétaire (13:35Z) : verdienst_je_person du teamleiter VOULU (on le laisse) ; echtzeitKarte.js une fois au gel 39.
 PROCHAINE ÉTAPE : push de ba04-8 après le OK paie ; fusion de kontrollen sur le verdict de SOCLE ; liens ; gel figé.
+
+## 13:56Z — synchro des coordinateurs (M4 + M5)
+GEL 39 : poussé @1d36fd43c5. Local @48b0970094 (+ ba04-8, CTRL CONFORME), en attente du OK paie de paiea39-r. Fermeture : ba04-8 → kontrollen corrigé (DIAG) → liens régénéré en dernier (RAPPELS) → CTRL → gel figé.
+Décidé (DECISIONS 13:54–13:55Z) : GF-04 oui (onglets de gfcockpit) ; G4 forme (b) ; H7 = 42 (correction de mon 13:28Z), C9 n'importe pas akteNoetig.js ; H9 ⑦ oui, H9-C1..C6 → TROUS ; ordre SQL du 41 recadré (cascade 40 d'abord) ; echtzeitKarte jamais sur les candidats (rouge déclaré, question au propriétaire).
+Prod err24 : 0 ligne.
+À RÉPARTIR AUX FENÊTRES M4 : envoyé à CTRL (DIAG, PERF, VERLAUF, RAPPELS, nav37, SOCLE) et directement à ASM-41-42 (ordre SQL).
+PROCHAINE ÉTAPE : OK paie de ba04-8 → push du gel ; kontrollen corrigé ; liens régénéré ; gel figé.
