@@ -15,11 +15,11 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | **ALLUMÉ EN PROD 10:47:18Z** (staging 10:44:01Z ; err24 prod 0 ; rollback : value - 'app_state.ma_schreiben_nur_regel') |
 | 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | STAGING 10:47:30Z (calcul ② : 216 vérifiés, 22 orphelins, 0 erreur) ; **PROD BLOQUÉE (M4)** : aucune tâche planifiée ne recalcule la marque → AJOUT 40 A.mig : cron.schedule horaire sur app_state_datei_waisen_berechnen ; attend cette migration en prod |
 | 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 ; **PROGRAMME-COMPLET l.170 (L38-D) : « APRÈS datei_waise_eng »** ; garde SQL : 431440 posée | STAGING 10:48:22Z puis ÉTEINT 10:49:35Z ; M4 choix (b) : attend n°5 → ordre : cron 40 (A.mig) → n°5 prod → n°6 |
-| 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | **NON PRÊT** : RENDU-p3 nav37 @a111dc885, 1 défaut 390 (formulaire 2 colonnes, « Un-fall ») → AJOUT 40 A11Y-TUTO (styles.js au jeton), puis nouvelle capture nav37 (M4 10:44Z) |
+| 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | **CAPTURES OK** (nav37 12:02Z, bus travail/M2.nav37/s38-38/gel-aaade41fde/ : 1 colonne, « Unfall » entier, 390 clair/sombre EIN, 0 défaut ; correctif profilStil.js dans le gel ; aaade41fde..cad00277cf ne touche ni profilStil ni notiz = preuve valable). Allumage PROD : APRÈS la pose du 39, verrou CTRL, une à la fois |
 | 8 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | idem rang 6 ; après schaden_jedes_fahrzeug | captures OK (p3, 0 défaut, garde serveur) ; attend n°7 allumé (ordre PLAN-4, M4 10:44Z) |
 | 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + F6 en prod (VERLAUF, train 40) — TRANCHÉ M4 09:51Z (P41 complète ensuite, pas requis) |
 | 10 | `fuhrpark:fuehrerschein_tl_el` | PLAN-2 § 4 rang 8 : A8 (41) et A9 (42, M5 Fuhrpark) en prod | attend : captures + A8 + A9 en prod |
-| après | `fuhrpark:fahrzeug_notiz_eng` | 403 sous EIN (banc 9/11) | attend : correctif M5 C6a (train 40) + captures |
+| après | `fuhrpark:fahrzeug_notiz_eng` | 403 sous EIN (banc 9/11) | **CAPTURES OK** (nav37 12:02Z, EIN : console 0, externes 0, 403 : 0, 56 passages) ; correctif dans le gel 39 ; allumage après la pose du 39, verrou CTRL |
 
 Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis Fuhrpark Schaden (7 → 8), puis ceux qui attendent un item d'un train.
 
