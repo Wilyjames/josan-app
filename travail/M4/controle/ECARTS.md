@@ -392,3 +392,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:20Z — 41 : A22 = greffe c1353b6902 + banc 98714b4671 (aucune ligne befehle) ; MT-09 ligne+re-signe ANKER même commit ; P61 @3dc9d41216 net (avec P67 59740e37d5, sans merges gel) ; DIAG registre 5b72662b70 + l1b b0ae5e39f4 conformes → ASM. 5 rouges neufs registre (rechnung, urlaubKuerzung×3, unterkunft.problemMelden) → M4.
 
 ## 15:22Z — 5(a) nav37 : reco CTRL « import dynamique » RÉFUTÉE par mesure RAPPELS (esbuild : iife inline le dynamique ; define DEV=false → EXIT 0). Nouvelle reco à M4 : define dans les 7 bancs (nav37) au 41. 5(b) P87 au 41 et 5(c) J3/P36 au 40 → A11Y-TUTO (porteur). e2-stammdaten : vert gel/40, rouge 41 ; bisection CTRL en fond (be84q1db0).
+
+## 15:25Z — 40 @1f7cd7d9f9 = 84b3aef6dc + merge gel fe28c08b14 (0 trailer, 0 migration) ; 41 @08d738bcb1 (p72), 42 @2228bc08f4 conformes. M4 : 5(a) (i) define DEV=false 7 bancs au 41 par nav37 ; 5 rouges registre → M5 (rechnung 41, urlaubKuerzung 42, unterkunft 41). banc-spielen:3033 : témoin gardé si vert au gel.
