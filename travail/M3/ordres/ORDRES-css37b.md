@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 20 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 21 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -130,7 +130,7 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | source | ce qui était décidé (simple) | état |
 |---|---|---|
 | h0qw | koepfe P2 + koepfe-direkt, réécrits sur 432400, numéro neuf | PAS EN PROD : m2/koepfe-direkt-1112@01aaed3445, m2/koepfe-mesure-1112@a05dca0217, m2/koepfe-schluessel-1112@5d4a47e3d6 ni en prod ni au 39 ; seule la P1 est en prod (supabase/migrations/20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql @86cba9abef) ; réécriture P2 « jamais écrite » (aucune branche trouvée) |
-| h0qw | AD-4 prorata (Verwaltung), éteint derrière une clé | PAS EN PROD : m2/verwaltung-ad4-prorata-1111@825dde3edb ; reste porté par m3/fix-verw-2-reste-39-1113@f2213a7a23, ni en prod ni au 39 |
+| h0qw | AD-4 prorata (Verwaltung), éteint derrière une clé | PAS EN PROD : m2/verwaltung-ad4-prorata-1111@825dde3edb. MAIS l'ordre du propriétaire de 04:46Z (inbox/M2.chef-37/20261114T044632Z) le range parmi les exceptions déjà refusées par lui (« l'Urlaub au prorata (AD-4, lohn:urlaub_anteilig) ») : NE PAS reprendre |
 | h0qw | l-perf, après le hotfix index, ne garder que ce qui gagne | PAS EN PROD : a/l-perf-1111@3fadf21efd ni en prod ni au 39 ; aucun message après le verdict (aucune mesure nav37, aucun porteur nommé trouvé) |
 | h0qw | smart-ki-36, code monté, clé éteinte | DÉJÀ EN PROD : m2/smart-ki-36-1112@c96bad0c29 et m2/smart-ki-schalter-1112@16e092c2cf ancêtres de @86cba9abef |
 | h0qw | design-stamm5-refus, avec jeton App.jsx et contrôle visuel | PAS EN PROD : m3/design-stamm5-39-1113@568eb9e620 (livré, RENDU …4rov) ni en prod ni au 39 (halte) |
@@ -187,6 +187,21 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | 20261114T042947Z-M3_gf38-M2_chef-37-aqo3 | gf38 L6 (travail en cours) | wip : voir ORDRES-gf38 / VERIF-paiea39 (12 PAS EN PROD) ; non recompté ici |
 | 20261113T213600Z-M3_app37-M2_chef-37-7zoa | D13 = ordres Lohn QCM 11.11 | PAS EN PROD (voir 0.a) |
 | 20261113T080252Z-M3_app37-M2_chef-37-wfug | T28 | PAS EN PROD (mon lot, halte) |
+
+### 0.m V2 — DEMANDE / URGENT / BLOQUE sans réponse dans mes 23 boîtes (70 ; 44 hors routine) — lignes produit vérifiées
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| inbox/M2.chef-37/20261114T044632Z (URGENT M4, ordre du propriétaire 04:46Z) | TOUT doit retourner en prod : plus de verdict « LAISSÉ », seulement DÉJÀ (preuve) ou REPRIS ; exceptions écrites : la vidéo, Urlaub au prorata (AD-4, lohn:urlaub_anteilig), 030100, T45, R1 unterkunft / kvs:lohnsaetze / Q1 / Q4 | consigne en cours ; appliquée ici : AD-4 sorti des REPRIS (0.h) ; T45 confirmé abandonné (0.j) |
+| inbox/M2.a2-droits/20261114T040827Z (M5, réponse du propriétaire) | D6 : écran de rattachement, concept court avant tout code | PAS EN PROD (voir 0.e) |
+| inbox/M2.chef-36/20261112T234850Z | train 36 : ba-02 (t06/p015) et T04 absents | DÉJÀ EN PROD : m1/ba-02-t06-1112@c328204190 et m1/ba-12-t04-t37-1112@d1b9158369 ancêtres de @86cba9abef |
+| inbox/M2.chef-37/20261113T093741Z (BLOQUE) | wagon a2-durch-fix hors du 37 | DÉJÀ EN PROD : m2/a2-durch-fix-1113@80cf833881 ancêtre de @86cba9abef |
+| inbox/M2.chef-37/20261113T075143Z (BLOQUE) | Josan L06+L07 pas vert pour le 37 → 38 ? | AU 39 : m3/josan-g3-38-1113@df757e4e47 (11726733ea dans l'historique de @536a7f2678), PAS EN PROD |
+| inbox/M2.chef-37/20261113T200446Z, 201344Z | D5 : planSenden sous clé ; épingle d4 6→8 | PAS EN PROD ni au 39 : m1/ba-22-d5-39-1113@a25007278a (halte) ; questions sans réponse lue |
+| inbox/M2.audit-lib/20261112T230345Z | lohn-04 (+fzteam2) : conflit rechte-saat avec smart-ki | AU 39 : m2/fix-lohn-04-1112@e3959c8da8 et a/u-app3-fzteam2-1112@e88cab1776, PAS EN PROD |
+| inbox/M2.chef-37/20261113T071914Z | 030100 OUI (a) ; inscrire tous les lots rendus dans WAGONS | 030100 : exception du propriétaire (laissée) ; fichier présent au dépôt @86cba9abef (0.e) |
+| inbox/M2.chef-37/20261113T080252Z | W2 MonatView : au 38 ou après t28 ? | répondu par M3 (INFO 20261113T080500Z « W2 au 38 ») ; pas recompté |
+| les autres (SIGNAL-UEBERGABE, RELÈVE, TRANSFERT, parts de suite, points d'étape, hotfix déjà en prod 89ccf69722 / 3df81ebcd3 / da87c48200, mesures CSS du chef-preuves) | routine ou déjà traité en 0.d | rien à monter |
 
 ### 0.c Premières lignes vérifiées
 
