@@ -163,3 +163,23 @@ ce qui pouvait écraser un Verbrauch. Le semis reçoit sa propre porte, appelée
   (le semis est `ohneWache`, comme la migration des Anschläge : personne ne clique).
 - verlauf/aktionen.js : déjà demandé dans travail/M4/AKTIONEN-DEMANDES.md (material_stammdaten_gesaet).
 - i18n : à mesurer (le wagon touche src/i18n.js de 10 lignes, mais pour d'autres lots aussi).
+
+## MT-06 — MESURÉ (14:30Z) : RIEN À CODER, et la ligne de Verlauf est RETIRÉE
+Le wagon l4c-d3 (15.10) donne au semis du catalogue sa propre porte, appelée une fois au démarrage,
+parce que `uebersicht` — une LECTRICE déclarée `nurLesen` — écrivait `state:material` hors de la
+file. Ce défaut n'existe plus : **R33 du 27.10, PLUS RÉCENT que le wagon**, a rendu le catalogue
+DÉRIVÉ dans `norm`/`mitStammdaten` (repository.js:126 et 279-288). `uebersicht` n'écrit plus rien.
+Le banc `src/__tests__/bugs947/l06/uebersicht-ecrit-sans-garde.test.js` le FIXE :
+- ③ le corps d'`uebersicht` n'écrit plus — ni `sSet(`, ni `sSeriell(` ;
+- ⑥ ouvrir l'écran = 0 écriture, sous TOUT acteur (material, master, qm, teamleiter, …), et
+  `MEM[MATERIAL_KEY]` reste `undefined` ;
+- ⑧ une VRAIE geste sur un article du catalogue le persiste — **lui seul**.
+Poser la porte du wagon écrirait les 15 articles du catalogue au magasin au démarrage : ⑧ deviendrait
+faux. C'est donc une RÉGRESSION d'une décision mesurée, pas un rattrapage. Même règle qu'en MT-01 et
+MT-03 : on garde le juge du gel.
+Conséquences :
+1. MT-06 ne demande AUCUN code, AUCUNE clé, et AUCUNE ligne déposée dans App.jsx — la ligne que
+   j'avais préparée (l.1517 du gel) ne doit PAS être posée.
+2. La ligne de Verlauf `material_stammdaten_gesaet` que j'avais demandée dans
+   travail/M4/AKTIONEN-DEMANDES.md est RETIRÉE : elle dirait un acte qui n'a plus lieu.
+3. Reste à décider par M4 : MT-06 sort-il du 41 (comme MT-07), ou garde-t-on la trace de la mesure ?
