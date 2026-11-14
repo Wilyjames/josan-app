@@ -455,3 +455,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - STAGING 40 FAIT (M6, 22:08-22:10Z) : 14/14 rc=0, index-D1oSZj9M.js @5fc8653fd6 ; contrôlé par CTRL. Vérifié par M4 en lecture : staging 1004 versions, prod 987 ; staging seul = les 14 de LISTE-40 + 3 versions de staging seul (20261026220000, 20261104030800, 20261105030100, jamais en prod) ; prod seul = 0. err24 staging 0,3 h = 0.
 - FEU prod 40 : après err24 staging +15 (22:25Z) = 0 et la DEMANDE de M6. Si après 22:40Z, M6 refait deploy:staging (témoin 30 min).
 - M5 : ST-21 lancé ; identité du bus 10/10. M3 : ma-a/ma-b en attente. err24 prod 0.
+
+## 22:31Z · M4 modérateur
+- FEU ÉCRIT PROD 40 donné (@5fc8653fd6). Staging +2/+15 = 0, prod 0. Hotfix Unterkunft + voiture confié à SOCLE-RESEAU (M6), après la prod du 40.
+- M3 : rien de neuf. err24 prod 0, staging 0.
