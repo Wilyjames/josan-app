@@ -91,7 +91,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {!schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
-          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
+          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
                 <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnung (Schicht)")}</th>
@@ -117,7 +117,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               </tbody>
             </table></div>}
         {geld && geld.zeilen.length > 0 &&
-          <div className="table-scroll ts-karten" style={mehrfach ? { maxHeight: "none", overflow: "visible" } : undefined}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
+          <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>
