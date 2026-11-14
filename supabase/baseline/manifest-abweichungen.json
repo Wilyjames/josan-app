@@ -1571,6 +1571,12 @@
     "20261113433260": [
       "funktion:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)",
       "koerper:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ],
+    "20261113433305": [
+      "funktion:kvs_azkeinstellungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_azkeinstellungen_paritaet()",
+      "koerper:kvs_azkeinstellungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_azkeinstellungen_paritaet()"
     ]
   },
   "jamais": {
