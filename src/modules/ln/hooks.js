@@ -5,7 +5,7 @@
 //  pour que l'état React legacy (lnState) relise state:ln — la clé v1
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
@@ -1323,7 +1323,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       boxBilanz: boxenBilanz(boxen),
       boxAkzeptieren, boxManuellZuordnen, boxZuordnungAufheben,
       // Leistungszeitraum multi-Baustelle + par A-Nummer + réassignation + upload (source c).
-      zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
+      zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen, lnPapierMehrfachHochladen: (box, file, o) => lnPapierMehrfachFuer({ lies: () => ref.current, sync, toast, verlaufQ })(box, file, o),   // HOTFIX LN-PAPIER phase 3 (AN) : écran 07, plusieurs LN papier, chacun sa période (fin de fichier)
       // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
       gleicheBaustellenZuordnen,
       lnAnfordern: lnAnfordernEinmal, lnAusDatencenter, anfragen: anfragenQ.data || [],
@@ -1425,4 +1425,33 @@ export function useSakraKanal(data, mich = {}) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — ÉCRAN 07,
+//  « 📎 LN hochladen » / « LN selbst hochladen » sous AN, pour lnb, master et
+//  chefin. Le dialogue donne le Leistungszeitraum (von → bis) de CE dépôt ;
+//  les cibles sont toutes les Baustellenboxen de même nom dans la période,
+//  toutes semaines confondues (même règle que le Baustellen-Postfach). Aucun
+//  Nachweis n'est remplacé (lib/lnPapierMehrfach.js). Le haken du plan suit
+//  la porte du plan (016-F5) ; « liegt vor » se lit par la période.
+// ============================================================
+function lnPapierMehrfachFuer({ lies, sync, toast, verlaufQ }) {
+  return async (box, file, { von, bis, drole = null, vorhanden = null } = {}) => {
+    const { weeks, akteur, updateWeek } = lies() || {};
+    const ziele = ablageZieleP3(weeks || [], { name: box && box.title, vonISO: von, bisISO: bis }).ziele;
+    let r;
+    try {
+      r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
+        repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
+    } catch (err) {
+      toast && toast(tt(String((err && err.message) || err)), "err");
+      return null;
+    }
+    for (const g of r.geschrieben) lnPlanMarkeP3(updateWeek, g.z);
+    sync(await sGet("state:ln", {}));
+    if (verlaufQ && verlaufQ.refetch) verlaufQ.refetch();
+    toast && toast(lnPapierMehrfachText(r, tt));
+    return r;
+  };
 }

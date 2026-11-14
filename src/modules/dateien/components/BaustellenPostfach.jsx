@@ -15,7 +15,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
@@ -291,8 +291,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   // courante. « — alle — » = ne pas filtrer sur ce critère.
   const [zielName, setZielName] = useState((kasten && kasten.title) || "");
   const [zielAnr, setZielAnr] = useState((kasten && kasten.anrs && kasten.anrs.length === 1) ? kasten.anrs[0] : "");
-  const [von, setVon] = useState(isoOf(ersterTag));
-  const [bis, setBis] = useState(isoOf(letzterTag));
+  const p3Std = useMemo(() => (canLn && lnPapierMehrfachGilt(drole) && kasten && kasten.title) ? lnPapierStandardZeitraum(weeks || [], zielBefundP3(weeks || [], { name: kasten.title }).ziele) : null, []); const [von, setVon] = useState(p3Std ? p3Std.von : isoOf(ersterTag));   // eslint-disable-line react-hooks/exhaustive-deps -- HOTFIX LN-PAPIER phase 3 (AN) : défaut = les jours de la Baustelle, lu une fois (key={kasten.key})
+  const [bis, setBis] = useState(p3Std ? p3Std.bis : isoOf(letzterTag));
   const [nr, setNr] = useState("");
   const [betrag, setBetrag] = useState("");
   const [note, setNote] = useState("");
@@ -328,7 +328,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn");   // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
+    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn"); if (lnPapierMehrfachGilt(drole)) return postfachLnMehrfach({ file, vorhanden, ziele, von: vD_iso, bis: bD_iso, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone });   /* HOTFIX LN-PAPIER phase 3 (13.11, AN, lnb/master/chefin) : un dépôt de PLUS, jamais un remplacement (fin de fichier) */ // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
     setBusy(true);
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
     // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
@@ -1695,6 +1695,29 @@ async function postfachLnOhnePlantag({ file, kasten, zielName, von, bis, akteur,
     return r;
   } catch (e) {
     toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — PLUSIEURS LN
+//  PAPIER SUR LA MÊME BAUSTELLE. Appelé par `addLn` (AktionenPanel) sous AN,
+//  pour lnb/master/chefin. Le Leistungszeitraum (von → bis) du panneau est
+//  celui de CE dépôt ; aucun Nachweis existant n'est remplacé, la question
+//  « ersetzen » ne se pose pas (lib/lnPapierMehrfach.js).
+// ============================================================
+async function postfachLnMehrfach({ file, vorhanden, ziele, von, bis, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone }) {
+  setBusy(true);
+  try {
+    const r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
+      repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
+    for (const g of r.geschrieben) lnPlanMarkeSetzen(updateWeek, g.z);   // 016-F5 : la marque suit la porte du plan
+    if (setLnState) setLnState(await sGet("state:ln", {}));
+    toast && toast(lnPapierMehrfachText(r, tt));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${tt(e.message)}` : ""), "err");
     return null;
   } finally { setBusy(false); }
 }
