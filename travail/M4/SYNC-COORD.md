@@ -286,3 +286,9 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 - Gel 41 : ba04 OK paie → posé avec les 3 FAKTEN (2c6b9074e4, 4a6fe76925). Les 6 rouges lauf4 viennent du générateur kontrollen à 0 jour : B12 innocent.
 - Ferme 40 : croisement atteint ; 5 rouges neufs M3, tous routés (2 P18 → ASM-40, aktionen → VERLAUF, ancre UK-01 → C8, setPaket → LM).
 - Prod 39 : verrou en attente (1440 px, 8 px non attribués, nav37).
+
+## 17:07Z — M4
+- err24 0.6 h : même 401 passager de 16:38:07Z (pas de nouveau).
+- 41 @a8a77b8ead : ba04-8 VERT → le blocage paie est levé. Dernier verrou du générateur kontrollen : la fiche zuruecksetzen, à refaire sans noms (M5).
+- Prod 39 : le build « gel » de nav37 était le candidat 40 (52a0ddf0a8) → toutes ses captures sont rejouées sur fe28c08b14 seul. Pas de verrou.
+- H10 : kit joué (staging, prod), chiffres au bus. P94 serveur au SQL 42.
