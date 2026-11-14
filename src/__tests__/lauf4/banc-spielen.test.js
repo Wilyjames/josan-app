@@ -3030,9 +3030,27 @@ describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
     // Mon adaptateur en ferme quatre, le sien ferme le cinquième, et NI L'UN NI
     // L'AUTRE SEUL NE LES FERME TOUS. Le jour où son correctif est au socle,
     // cette liste tombe à vide et le témoin le dira.
-    expect(deposes).toEqual([
-      "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
-    ]);
+    //
+    // 14.11.2026 · CE JOUR EST ARRIVÉ, ET C'EST MESURÉ, PAS DÉDUIT (DIAG, sur
+    // ordre de M4 ; candidat 41 @08d738bcb1). La liste est VIDE : le correctif
+    // D1 est au 41, et le cinquième geste — celui qui ne porte que `basis`,
+    // donc coupé en `sondage` avant tout adaptateur — reçoit enfin le refus
+    // qu'il ATTEND au lieu de voir son enveloppe rangée sous un identifiant
+    // fabriqué.
+    //
+    // ET CE VIDE N'EST PAS UN BANC QUI S'EST TU, ce qui est le seul vrai
+    // danger d'un témoin vide. Mesuré au même endroit, par un compteur
+    // jetable posé puis retiré : 21 gestes de sende/sendeAlle trouvés au
+    // Drehbuch, 11 jouables (10 sans args, inchangé), et ces 11 écrivent
+    // SEIZE avis NEUFS — tous avec destinataire — contre ZÉRO sans. La porte
+    // tourne donc toujours et écrit toujours ; ce qui a disparu, et seul, est
+    // le dépôt sans destinataire. La garde de non-vacuité d'au-dessus
+    // (`gs.length > 15`) tient l'autre moitié de cette preuve.
+    //
+    // CE QUE LE TÉMOIN DIT MAINTENANT, et il dit PLUS qu'avant : aucun geste
+    // de sende/sendeAlle ne dépose un objet sans destinataire. Si l'un
+    // revient, ce tableau le NOMMERA (la liste, pas le compte).
+    expect(deposes).toEqual([]);
   });
 });
 
