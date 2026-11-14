@@ -1,0 +1,11 @@
+src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js
+src/__tests__/lauf4/banc-doublon.test.js
+src/__tests__/lauf4/kontrollen.test.js
+src/__tests__/lauf4/liens.test.js
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
+src/__tests__/m2-ketten-500-1112/ketten-einmal-vorher-pglite.test.js
+src/__tests__/sim5-verlauf-spanne-appelants.test.js
+src/__tests__/v10.loi.test.js
+src/__tests__/w2-datenschicht.test.js
+src/modules/abschluss/__tests__/k3-17-abschluss-dialoge-ehrlich.test.jsx
+src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js

@@ -1,0 +1,4 @@
+src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
+src/__tests__/preuves-1111/p068-kosten-tausender.test.js
+src/__tests__/parcours-068-1111/kosten-tausender.test.js
+src/__tests__/allumage-37-rendu/notiz-rendu-browser.test.js
