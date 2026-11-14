@@ -390,3 +390,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 20:06Z · M4 modérateur
 - TRAIN 40 (passe 7 de CTRL) : 53/56 dans le candidat ; P15/P20 et P19 contrôlés, cueillis par ASM-40 ; 0 absent, 0 sans porteur. GEL vers 21:15Z, staging vers 21:30Z, prod vers 22:10Z (après captures nav37 + FEU M4). Plan DÉCIDÉ.
 - err24 0.
+
+## 20:18Z · M4 modérateur
+- P50 lancé en READ ONLY (32/32) : 6 paramètres diffèrent ; lisible relu sans nom ; sorties hors dépôt. M6 : diff 180320/433130 joint (aucun DELETE ajouté). M3 : lots plan-b/lnp3 reçus, désarchivage à 20:30Z.
+- GEL 40 : P15+P19 attendus vers 20:25Z (ASM-40).
+- err24 0.
