@@ -41,3 +41,12 @@ b) gemeinsam/postfachLogik.js (15, Postfach) : C-PLAN selon PLAN-5, mais le Post
 c) lib/befehle.metier.js (26) est un fichier partagé de PLAN-4 (« une ligne à la fois, en fin de couloir, par le porteur SQL » ; PN-07 y touche aussi). C-QM écrit la ligne 26 en fin de couloir, après PN-07 ou avant, ordre par M4.
 d) ma/lnZiel.js (33) est en zone C-MA (src/modules/ma*) : C-LN le demande à C-MA par le bus (copie M3), ou C-MA porte la moitié de 33. Proposé : C-LN porte 33 entier, C-MA prête le fichier.
 e) Les 3 clés `abschluss:*` : allumage au 43 avec le plan paie (PLAN-5 §108) ; echtzeitKarte.js non touché (régénéré au gel).
+
+## 4. Décisions M3 (09:36Z)
+- a) Accepté : ketten → C-KOMM ; anforderungen + gemeinsam → C-PLAN ; erfahrung → C-QM.
+- b) gemeinsam/postfachLogik.js (15, Postfach) → C-KOMM (M3.komm), porteur unique.
+- C-PLAN R5 → M3.plan-b : 16, 17, 29, 30 (plan-a est déjà chargé).
+- c) lib/befehle.metier.js (26) : C-QM (gf38) écrit sa ligne en fin de couloir ; ordre avec PN-07 : M4 tranche.
+- d) ma/lnZiel.js (33) : C-LN (lnp3) porte 33 entier, C-MA (ma-a) prête le fichier par le bus.
+- e) 3 clés abschluss:* : AUS, allumage par M4 au 43 ; echtzeitKarte.js jamais touché.
+- PhaseCSchirme.jsx : C-QM (31/32) d'abord, C-LN (P74) ensuite, sur le même fichier.
