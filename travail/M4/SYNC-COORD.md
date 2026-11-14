@@ -241,3 +241,7 @@ PROCHAINE ÉTAPE : liens → contrôle complet → « gel 39 = » → staging �
 ## 15:16Z — POSE 39 : STAGING POSÉ
 GEL 39 FIGÉ = fe28c08b14 (CTRL 15:14Z). Staging : 10 migrations rc=0, registre complet ; front deploy:staging rc=0 (garde OK, témoin index-B38gCppZ.js), curl 200 ; err24 staging 0.
 PROCHAINE ÉTAPE : captures nav37 à 0 défaut → verrou CTRL → prod (10 migrations, deploy, sondes, err24) → allumages 38 un par un.
+
+## 15:17Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = fe28c08b14 figé ; STAGING posé (migrations 10/10, front, err24 0). Prod : captures nav37 + verrou CTRL. A22 : pas de ligne (droit élargi sinon), greffe seule. MT-09 + re-signature dans un même commit. Prod err24 : 0.
+PROCHAINE ÉTAPE : verrou → prod → allumages 38.
