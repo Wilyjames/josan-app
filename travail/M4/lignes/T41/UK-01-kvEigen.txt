@@ -1,0 +1,23 @@
+UK-01 (T03 v2) — kvEigen.js : le Mitarbeiter ne lit que SES signalements Unterkunft
+Couloir C8 Unterkunft (fenetre M1.ba-18) · depose le 2026-11-14 12:00Z
+Pour a2-droits (M4), seul ecrivain de src/lib/kvEigen.js — VERDICT M5 …4tur
+Base : origin/m4/train39-gel-1114 @aaade41fde · source m1/ba-18-t03-v2-1113 @f70bdbf473
+Interrupteur : unterkunft:meldung_status (AUS) · migration 20261113432590 (deja au 39)
+
+POURQUOI : "state:unterkunft_probleme" porte les signalements Unterkunft du
+Mitarbeiter (ecran « Meine Meldungen »). Dans EIGEN_SCHLUESSEL, cette cle dit
+que le MA ne lit QUE ses propres lignes. Sans elle, l ecran MA lit tout ou ne
+lit rien. La garde serveur correspondante est la migration 20261113432590.
+Elle va de pair avec backup.js l.279 (travail/M4/lignes/T40/UK-01.txt).
+
+UN SEUL REMPLACEMENT, aucune insertion. La cle s ajoute en fin de ligne.
+
+fichier : src/lib/kvEigen.js
+ligne   : 38
+ancienne:
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
+nouvelle:
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // 12.11.2026 — Unterkunft : le MA ne lit que ses signalements (20261113432590)
+
+NOTE : l interrupteur unterkunft:meldung_status est AUS. La cle en plus dans
+EIGEN_SCHLUESSEL ne change rien tant que personne n ecrit "state:unterkunft_probleme".
