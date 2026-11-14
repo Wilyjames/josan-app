@@ -544,3 +544,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Vérifiés (base / 0 jeton / 0 migration / 0 attribution) : t40-h10 @7f51094e07 ; t41-diag @13f4fec212 (B12 2/2, conforme (a)) ; t41-datencenter @f6e8646999 (J1 + P80).
 - train41-cand / train42-cand encore sur l'ancien train40-cand @4d6fb12fe5 → ASM-41-42 : v2 en squash.
 - PERF : OUI --ausnahme/--wegen ; --e64-depuis ; lignes ETAT-CIBLE → lignes/T41/H4-etat-cible.txt, H6-etat-cible.txt ; kraftstoffVorladen.js → M4 corrige PLAN-2 § 1.
+
+## 12:13:17Z (CTRL)
+- SOCLE 41 : G7 COUVERT (lot G au gel depuis 1b6858e66e ; 12 fichiers / 119 verts), E5 COUVERT (couloir SOCLE), P029-3 COUVERT au gel (StammdatenSchirm.jsx l.211/323/1134/1176 ; p019 3/3 ; parcours-029 navigateur 1/1).
+- DATENCENTER 42 : B10 = lignes T42/B10.txt (l.2962, l.17966, vérifiées) ; P3 P123 part App.jsx COUVERTE par B10 (E72) ; banc à venir T42/B10-banc.test.js.
+- RAPPELS 42 : B17 DÉCIDÉ (a) (masque seulement pour qui ne décide pas ce type ; AUS) ; P106 part 1 @7467e061d5, part 2 → TROUS P106-KARTEN ; P100 m-R1 COUVERT ; G4 au 42 sous AUS ; P101 parts 2-3 = A21 (client gruppen.js à RAPPELS), part 1 → M4.
+- Allumages 38 : n°1, n°7, notiz = captures OK sur cad00277cf → après pose du 39.
