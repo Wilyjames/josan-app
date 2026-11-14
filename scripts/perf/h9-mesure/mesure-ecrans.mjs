@@ -41,12 +41,21 @@ import { weltBauen, KONTEN, PASSWORT } from "../../r33/boot-bank/welt.mjs";
 import { PgRest } from "../../r33/boot-bank/pgrest.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+/** Toutes les valeurs d'un drapeau RÉPÉTÉ (même leçon que la porte du rendu). */
+const viele = (n) => { const a = []; for (let i = 0; i < process.argv.length; i++) { if (process.argv[i] !== n) continue; for (let j = i + 1; j < process.argv.length && !process.argv[j].startsWith("--"); j++) a.push(process.argv[j]); } return a; };
 const flag = (n) => process.argv.includes("--" + n);
 const CPU = Number(arg("cpu", 4));
 const TIRAGES = Math.max(1, Number(arg("tirages", 1)));
 const ROLLE = arg("rolle", "master");
 const ECRANS = String(arg("ecrans", "verlauf,diagnose,dokumente")).split(",").filter(Boolean);
 const TELEFON = flag("telefon");   // 390x844 : le départ du salarié se mesure au téléphone, pas au bureau
+// --schalter cle=an : pose un interrupteur dans read_from du monde de banc (MESURE SEULE).
+// --statik <motif> : note l'INSTANT où un fichier statique dont le nom contient <motif>
+//   est demandé — c'est ainsi qu'on voit quand part un chunk (maKatalog, par exemple).
+// --ma-tap <onglet> : tape cet onglet dès que la barre est debout, et mesure jusqu'au calme.
+const SCHALTER = viele("--schalter");
+const STATIK_MOTIF = arg("statik", null);
+const MA_TAP = arg("ma-tap", null);
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-h9-dist")));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
@@ -80,11 +89,13 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) kaputt("dist", DIST + " absen
 
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm", ".map": "application/json" };
 let statik = { n: 0, b: 0, karten: 0, kartenB: 0 };
+let statikZeiten = [];
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
   const corps = fs.readFileSync(f);
+  if (STATIK_MOTIF && path.basename(f).includes(STATIK_MOTIF)) statikZeiten.push({ f: path.basename(f), t: Date.now() });
   const karte = path.extname(f) === ".map";
   statik = { n: statik.n + 1, b: statik.b + corps.length, karten: statik.karten + (karte ? 1 : 0), kartenB: statik.kartenB + (karte ? corps.length : 0) };
   res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "cache-control": "no-store" });
@@ -99,6 +110,13 @@ try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s) })); 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const konto = KONTEN.find((k) => k.drole === ROLLE);
 if (!konto) { await db.close(); kaputt("compte", "aucun compte de rôle " + ROLLE + " dans le monde de banc"); }
+if (SCHALTER.length) {
+  // MESURE SEULEMENT, dans le monde de banc local : jamais le staging, jamais la prod.
+  const karte = {};
+  for (const s of SCHALTER) { const i = s.indexOf("="); if (i > 0) karte[s.slice(0, i)] = s.slice(i + 1); }
+  await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [JSON.stringify(karte)]);
+  console.error("[monde] interrupteurs posés pour la mesure : " + JSON.stringify(karte));
+}
 const rest = new PgRest(db, nutzer);
 
 const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
@@ -159,7 +177,7 @@ async function tirage(nr) {
   const erg = { nr, ecrans: {} };
   try {
     // ---------- G1-011 : démarrage À FROID jusqu'au menu ----------
-    anfragen = [];
+    anfragen = []; statikZeiten = [];
     await page.goto(APP, { waitUntil: "load" });
     await page.waitForSelector("input[type=email]", { timeout: 120000 });
     // L'écran d'accueil a DEUX mondes (AuthGate.jsx l.1163) : « Mitarbeiter » et
@@ -178,6 +196,21 @@ async function tirage(nr) {
     await ruhe(1500, 60000);
     const lt0 = await page.evaluate(() => window.__lt.reduce((s, e) => s + e[1], 0));
     erg.ecrans["dispo-froid"] = { ms: menuMs, calmeMs: Date.now() - t0 - 1500, ...summe(anfragen), ltMs: lt0, ...(await dom()) };
+    // L'INSTANT du chunk guetté, compté depuis le clic de connexion.
+    if (STATIK_MOTIF) {
+      const z = statikZeiten.filter((x) => x.t >= t0);
+      erg.statikMs = z.length ? Math.min(...z.map((x) => x.t)) - t0 : null;
+      erg.statikFichiers = [...new Set(z.map((x) => x.f))].slice(0, 4);
+    }
+
+    // ---------- le tap d'un onglet dès que la barre est debout (coût du report) ----------
+    if (MA_TAP) {
+      const vor = await page.evaluate(() => ({ t: performance.now(), lt: window.__lt.length }));
+      await page.evaluate((i) => { const b = document.querySelector(`[data-anker="ma-tab-${i}"]`); if (b) { b.click(); return; } window.history.pushState({}, "", "/ma/" + i); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); }, MA_TAP);
+      const letzte = await ruhe();
+      const lt = await page.evaluate((n2) => window.__lt.slice(n2), vor.lt);
+      erg.ecrans["tap-" + MA_TAP] = { ms: Math.max(0, Math.round(letzte - vor.t)), ...summe(anfragen), ltMs: lt.reduce((s, e) => s + e[1], 0), ...(await dom()) };
+    }
 
     // ---------- les écrans de l'audit ----------
     for (const v of ECRANS) {
@@ -219,7 +252,12 @@ await browser.close(); server.close(); await db.close();
 const bons = tirages.filter((t) => !t.gebrochen);
 if (!bons.length) kaputt("parcours", "aucun tirage n'est allé au bout — rien à écrire");
 
-const NOMS = ["dispo-froid", ...ECRANS];
+if (STATIK_MOTIF) {
+  const z = bons.map((t) => t.statikMs).filter((x) => x != null);
+  console.error(`instant du statique « ${STATIK_MOTIF} » depuis le clic de connexion : ` +
+    (z.length ? `médiane ${med(z)} ms (${Math.min(...z)}–${Math.max(...z)}, ${z.length} tirage(s)) · ${(bons.find((t) => t.statikFichiers && t.statikFichiers.length) || {}).statikFichiers || ""}` : "JAMAIS demandé"));
+}
+const NOMS = ["dispo-froid", ...(MA_TAP ? ["tap-" + MA_TAP] : []), ...ECRANS];
 const lignes = NOMS.map((v) => {
   const l = bons.map((t) => t.ecrans[v]).filter((e) => e && !e.fehlt);
   if (!l.length) return { ecran: v, tirages: 0 };

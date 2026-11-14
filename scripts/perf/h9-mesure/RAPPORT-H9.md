@@ -98,6 +98,39 @@ léger ; c'est le bureau qui tire les 8 Mo.
   « PERF.csv à remesurer » que le coordinateur demandait le 06.11 visait le staging ;
   il reste à faire par qui a le droit de l'ouvrir.
 
+## Le chiffre demandé : `maSteht` — la coque ou l'App ? (14.11, 5 tirages par état)
+
+nav37 avait mesuré « cadence identique AUS/EIN, +76 ms sur maKatalog ». Mesuré ici au
+téléphone, CPU ×4, dans le monde de banc, avec la ligne du bus T41/H4 appliquée en local
+(sans elle le lecteur d'interrupteur n'est pas posé et la clé **ne peut pas être allumée**
+du tout) et `read_from = {"perf:ma_heute_wartet":"an"}` posé dans le monde :
+
+| état | `maKatalog-*.js` part | barre debout | tap « Heute » | tâches longues du tap |
+|---|---|---|---|---|
+| **A · AUS** (aujourd'hui) | **566 ms** (225–713) | 2465 ms | 693 ms | 281 ms |
+| **B · EIN, attend la COQUE** (code actuel) | **2043 ms** (1770–2160) | 2327 ms | 732 ms | 307 ms |
+| **C · EIN, attend l'APP** (variante, non commitée) | **2189 ms** (1950–2812) | 2457 ms | 870 ms | 373 ms |
+
+Trois choses, et elles tranchent la question :
+
+1. **La clé fait bien quelque chose : +1477 ms de report** (566 → 2043), pas +76 ms. Si
+   une mesure montre +76 ms, c'est que la coque se peint presque tout de suite sur cette
+   machine (pas de ralentissement CPU, monde léger) **ou que la clé n'était pas vraiment
+   allumée** — sans la ligne du bus, `perfSchalterAn` rend toujours `false`. Le contrôle
+   est simple : en EIN, `maKatalog-*.js` doit partir APRÈS la barre d'onglets.
+2. **Le report ne coûte rien à l'utilisateur** : taper « Heute » dès que la barre est
+   debout prend 693 ms en AUS et 732 ms en EIN — les plages se recouvrent (664–842 contre
+   591–809). Le chunk est là quand le doigt arrive.
+3. **Attendre l'APP ne vaut pas le prix.** C gagne 146 ms de report en plus (2189 contre
+   2043) et fait payer **+138 ms au premier tap** (870 contre 732) avec plus de tâches
+   longues (373 contre 307 ms). **La coque est la bonne ancre** : `maSteht` doit rester
+   sur `[data-anker="ma-tabbar"]`. La variante C n'est pas commitée, et je recommande de
+   ne pas la coder.
+
+La barre d'onglets, elle, est debout au même instant dans les trois états (2327–2465 ms,
+du bruit) : cette clé **n'accélère pas le démarrage**, elle rend la ligne et le CPU à la
+vague de démarrage. C'est tout ce qu'elle promet, et c'est tout ce que je lui fais dire.
+
 ## Refaire la mesure
 
     node scripts/perf/h9-mesure/mesure-ecrans.mjs --neu-bauen --tirages 5 \
@@ -106,3 +139,12 @@ léger ; c'est le bureau qui tire les 8 Mo.
       --ecrans "" --tirages 5 --csv scripts/perf/h9-mesure/PERF-salarie.csv
 
 Code 0 = mesure faite · 2 = banc cassé, et alors **aucun chiffre n'est écrit**.
+
+Pour refaire la comparaison coque/App : appliquer la ligne du bus `T41/H4.txt` à
+`src/data/backendFlag.js` (sans elle la clé ne peut pas être allumée), puis
+
+    node scripts/perf/h9-mesure/mesure-ecrans.mjs --neu-bauen --dist /tmp/h9-coque \
+      --rolle mitarbeiter --telefon --ecrans "" --statik maKatalog --ma-tap heute --tirages 5
+    # … puis le même avec --schalter perf:ma_heute_wartet=an
+
+`--schalter` ne pose l'interrupteur que dans le monde de banc local, pour la mesure.
