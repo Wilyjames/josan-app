@@ -1586,6 +1586,12 @@
     ],
     "20261113433270": [
       "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433310": [
+      "funktion:urlaubkuerzung_garde()",
+      "koerper:urlaubkuerzung_garde()",
+      "trigger:app_state.trg_17_urlaubkuerzung_garde",
+      "trigger:dokumente_wache_probe.probe_trg_17_urlaubkuerzung_garde"
     ]
   },
   "jamais": {
