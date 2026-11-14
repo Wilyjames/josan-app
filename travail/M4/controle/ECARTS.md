@@ -78,3 +78,4 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## E67 — 11:48Z — RAPPELS : récidive E64
 3 commits poussés APRÈS l'heure de E64 sur m4/t41-rappels-1114 (97a68341a2, 98af411c07, d65e7e69f7) portent Co-Authored-By + Claude-Session (pas d'identifiant de modèle). Traitement : pas de réécriture, le squash des assembleuses retire ; RAPPELS prévenu (contrôle grep avant push). Règle → ANTI-RECIDIVE.
+| — | 2026-11-14T11:50Z | CONTRÔLE candidat gel 39 = e2a4323d6e : +1 fusion (cron 433160, m4/t39-cron-waisen-1114 @b68dae4c1f) = 2 fichiers (migration + banc t39-cron) ; couverture 39 inchangée (cov.mjs, ajout seul) ; anteilig 0 ; 0 jeton ; 0 attribution e0744362ca..gel. | conforme (prouvé) |
