@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 03:22Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 03:38Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,8 +6,6 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
-| 63 | 03:22Z | M2.chef-serveur-2 (clone M5) | PASSÉ du 38 fait, LIBRE. Son lot prévu depuis 21:22Z : chunk-plan (borne 140, pas de hausse), train 39 | je lui dis de COMMENCER la mesure chunk-plan (plan + mesure, aucun fichier gardé sans jeton) ; dis NON si tu as plus urgent pour lui | inbox/M5 …vvue |
-| 64 | 03:22Z | M1.allumage (clone M5) | L2 refaite sur d1566eb86a : SQL prêt pour 4 clés ; contrôle visuel nav37b ~03:45Z | après le visuel « défauts vus : 0 » : ta décision d'allumer L2 (staging puis prod) | inbox/M5 …09pi |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -41,3 +39,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - 02:37Z : 433070 (D8 étape 3 ①) @df80cc1961 : OUI de s-droits37 (relecture tiers, 1605 lecteurs, 0 rouge neuf, ETAT-CIBLE corrigé) ; n°57 clos. Reste à A.mig : sondes avant/après.
 - 02:49Z–02:55Z (M4 …wf6t, …5ouq) : pose du 38 arrêtée sur écarts de sondes ; staging lancé trop tôt (faute déclarée), réparé, 24/24 ; prod intacte et prête (AVANT v3 : 0 écart) ; attend « BON 38 ».
 - 03:06Z (M4 …mj8i) : TRAIN 38 EN PROD 03:05Z @d1566eb86a (24 migrations, 0 écart ; commit unique) ; nouvelle base de tout ; chef-37 merge la prod dans le 39 ; D8 lots ② ③ abandonnés (fonctions mortes) ; 433080 à relire par s-droits37 ; M1.allumage : L2 sur d1566eb86a ; n°9 visé 04:00Z.
+- 03:24Z et tour 03:33Z (M4 …07xw, …klkn) : 433070 POSÉE (staging puis prod, clé éteinte) ; t03 v2 au 39 (432590 dans la file du 39) ; src/lib reste pur : lohn.js et lohnMineurs.js sans backendFlag, ordre T40, D1, D14 ; 433090 à relire par s-droits37 après 433080 ; n°63 chunk-plan d'accord ; n°64 L2 sur « L2 PRÊT » ; n°9 à 03:58Z.
