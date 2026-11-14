@@ -5,12 +5,15 @@
 //  ③ dialogA11y : {} sous AUS ; rôle, aria-modal, nom, tabIndex sous EIN ;
 //  ④ le focus entre dans la fenêtre à l'ouverture, sauf si un champ l'a déjà ;
 //  ⑤ Tab et Maj+Tab tournent dans la fenêtre.
-//  ① (chaque `.modal` a le rôle dialog) et ② (chaque « × » a un nom) arrivent
-//  avec le commit des 11 composants : une assertion ne vient jamais sans son
-//  correctif, et aucune n'est retirée.
+//  ① chaque `.modal` des modules et composants a le rôle dialog ;
+//  ② chaque bouton « × » (.m-x) porte un nom accessible.
+//  ① et ② lisent la SOURCE : ils tiennent sous AUS comme sous EIN, puisque les
+//  attributs viennent de dialogA11y (vide sous AUS) et les aria-label sont fixes.
 //  App.jsx (fichier de remplacements, lignes déposées dans le bus) est hors de ce banc.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
 
 // Le même chargement que le banc de gemeinsam/barrierefrei.js : l'interrupteur est
 // lu au module, donc on le pose AVANT d'importer dialogFokus.js.
@@ -28,6 +31,68 @@ async function lade(an) {
   return import("../dialogFokus.js");
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+const RACINE = path.resolve(__dirname, "../../..");
+function jsx(dir, out = []) {
+  for (const n of readdirSync(dir)) {
+    const p = path.join(dir, n);
+    if (n === "__tests__" || n === "node_modules") continue;
+    if (statSync(p).isDirectory()) jsx(p, out); else if (/\.jsx$/.test(n)) out.push(p);
+  }
+  return out;
+}
+const DATEIEN = [...jsx(path.join(RACINE, "src/modules")), ...jsx(path.join(RACINE, "src/components"))];
+const rel = (p) => path.relative(RACINE, p);
+
+//  Deux fichiers de J1 ne sont pas ecrits par cette fenetre (un fichier, un seul
+//  ecrivain) : DatencenterView.jsx est a la fenetre DATENCENTER, MaPlan.jsx a
+//  M3.plan-b (M4, 14.11). Leurs lignes leur ont ete transmises. Tant qu'elles ne
+//  sont pas posees, ces deux fichiers restent en attente ICI, nommes un par un.
+//  La regle du banc n'est pas affaiblie : tout AUTRE fichier doit etre propre, et
+//  une faute neuve dans ces deux-la (une ligne non listee) fait rougir aussi.
+//  Quand les deux fenetres ont pose, la liste se vide et les attentes disparaissent
+//  sans toucher aux assertions.
+const EN_ATTENTE = [
+  // DATENCENTER : 2 fenetres (842, 887) et leurs 2 boutons « × » (846, 891)
+  "src/modules/datencenter/components/DatencenterView.jsx:842",
+  "src/modules/datencenter/components/DatencenterView.jsx:846",
+  "src/modules/datencenter/components/DatencenterView.jsx:887",
+  "src/modules/datencenter/components/DatencenterView.jsx:891",
+  // M3.plan-b : 2 fenetres (762, 778) et leurs 2 boutons « × » (763, 780)
+  "src/modules/ma/MaPlan.jsx:762",
+  "src/modules/ma/MaPlan.jsx:763",
+  "src/modules/ma/MaPlan.jsx:778",
+  "src/modules/ma/MaPlan.jsx:780",
+];
+const reste = (fautes) => fautes.filter((f) => !EN_ATTENTE.includes(f));
+
+describe("T31 \u00b7 fen\u00eatres et boutons \u00d7 accessibles (source)", () => {
+  it("\u2460 chaque `.modal` a le r\u00f4le dialog (sur elle ou sur son fond, 2 lignes au-dessus)", () => {
+    const fautes = [];
+    for (const f of DATEIEN) {
+      const L = readFileSync(f, "utf8").split("\n");
+      L.forEach((s, i) => {
+        if (!/<div className="modal(?: [^"]*)?"/.test(s)) return;
+        const fenster = [L[i - 2] || "", L[i - 1] || "", s, L[i + 1] || ""].join(" ");
+        if (!/role="dialog"|dialogA11y\(/.test(fenster)) fautes.push(`${rel(f)}:${i + 1}`);
+      });
+    }
+    expect(reste(fautes)).toEqual([]);
+  });
+  it("\u2461 chaque bouton \u00ab \u00d7 \u00bb (.m-x) porte un nom (aria-label)", () => {
+    const fautes = [];
+    for (const f of DATEIEN) {
+      readFileSync(f, "utf8").split("\n").forEach((s, i) => {
+        for (const m of s.matchAll(/<button className="m-x"[^>]*>/g)) if (!/aria-label=/.test(m[0])) fautes.push(`${rel(f)}:${i + 1}`);
+      });
+    }
+    expect(reste(fautes)).toEqual([]);
+  });
+  it("\u2460\u2461 l'attente ne couvre QUE les deux fichiers d'autres fen\u00eatres", () => {
+    expect(EN_ATTENTE.every((f) => /^src\/modules\/(datencenter\/components\/DatencenterView|ma\/MaPlan)\.jsx:\d+$/.test(f))).toBe(true);
+    expect(EN_ATTENTE.length).toBeLessThanOrEqual(8);
+  });
+});
 
 describe("T31 · dialogA11y et l'interrupteur ui:barrierefrei", () => {
   it("③ AUS (standard) : dialogA11y ne rend aucun attribut", async () => {
