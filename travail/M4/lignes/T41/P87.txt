@@ -1,0 +1,37 @@
+# LIGNES A REMPLACER — item P3 P87 (grand ecran 1600/1920/2400 + tactile) · train 41
+# fenetre A11Y-TUTO (couloir C-CSS) · base : candidat du gel 39 @e0744362ca
+# source : fix/r31-css-responsive-gesamt @8e376e27a5
+# REMPLACEMENT PUR, aucune insertion. 2 lignes. styles.js garde 21440 lignes.
+#
+# POURQUOI PAS LES LIGNES DE LA FICHE (l.6 et l.21440) : le banc r35, VERT au gel,
+# epingle les deux. r35 ⑥ (l.100) exige que la ligne 6 corresponde a une regex ANCREE
+# (aucun import de plus n'y tient) et que la derniere ligne non vide soit exactement
+# « `+TABLET_CSS+QUALITAET_CSS; ». Les lignes de la fiche cassaient donc r35.
+# Decision M4 (11:26Z) : TABLET+QUALITAET gardent le dernier mot. Les deux lignes
+# ci-dessous le respectent et ne touchent rien d'epingle :
+#   l.7    = la ligne ou les imports neufs se posent depuis B-04 v2, parce que la
+#            ligne 6 est epinglee. L'import vient AVANT le commentaire « // B-04 v2 »,
+#            sinon il est commente (verifie : le banc tombe en ReferenceError).
+#   l.21439 = la ligne VIDE juste avant la fermeture du gabarit. La feuille entre donc
+#            a la fin du gabarit, juste avant TABLET+QUALITAET.
+# ESSAYE EN LOCAL, les deux ensemble : r311 15 verts ET r35 7 verts, EXIT 0.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+src/styles.js | 7
+--- ancienne (telle quelle dans @e0744362ca) :
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+--- nouvelle :
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; import { CSS_RESPONSIVE_GESAMT } from "./styles/responsive-gesamt.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+--- fin
+#
+src/styles.js | 21439
+--- ancienne (telle quelle dans @e0744362ca) : LIGNE VIDE (aucun caractere)
+--- nouvelle :
+${CSS_RESPONSIVE_GESAMT}
+--- fin
+#
+# Feuille et banc : m4/t41-a11y-1114 (src/styles/responsive-gesamt.js neuf 282 l.,
+# src/__tests__/r311-responsive-gesamt.test.js neuf). Tant que ces 2 lignes ne sont
+# pas appliquees, r311 a 1 rouge sur 15 (l'assertion d'inclusion) : c'est voulu.
+# Non repris de la source : styles.js l.3086 (commentaire seul), App.jsx l.920 (le 39
+# l'a deja reecrite dans le meme sens), BaustellenPostfach (deja en prod).
