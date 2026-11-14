@@ -375,9 +375,18 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
   // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
   const altBetreffe = eigene.filter((n) => istAlteEinsatzRef(n.ref)).map((n) => String(n.ref).slice(0, 3) + String(n.betreff || "").split(" — ")[0]);
+  // GF-26 (14.11.2026) : l'ancienne ref porte le RANG de la ligne, qui n'appartient à personne.
+  // Elle ne doit bloquer QUE son propre homme : on garde, avec elle, l'objet du Nachtrag
+  // (début du Betreff : jour · chantier · nom). Sans objet, on bloque comme avant.
+  const altObjekt = new Map(eigene.filter((n) => istAlteEinsatzRef(n.ref))
+    .map((n) => [String(n.ref), String(n.betreff || "").split(" — ")[0]]));
   const out = [];
   const mach = (ref, typ, betreff, menge, einheit, betrag, detail, alt = null) => {
-    if (schon.has(ref) || (alt && schon.has(alt))) return;
+    if (schon.has(ref)) return;
+    if (alt && schon.has(alt)) {
+      const objekt = altObjekt.get(String(alt));
+      if (!objekt || objekt === String(betreff).split(" — ")[0]) return;   // le même homme, ou un Nachtrag sans objet
+    }
     if (alt && altBetreffe.includes(String(alt).slice(0, 3) + String(betreff).split(" — ")[0])) return;
     out.push({ ref, typ, typLabel: NACHTRAG_TYP[typ], betreff, menge: R2(menge), einheit,
       betrag: R2(betrag), detail: detail || "" });
