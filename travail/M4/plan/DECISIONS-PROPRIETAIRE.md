@@ -119,3 +119,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - src/lib/fehlerKlartext.js (traduction de 23505) → a2-droits ;
   - lohn.js:1093 (homonymes) reste à RAPPELS P100 m-S3b : un comportement = un écrivain. A22 ne le touche pas.
 - 12:12Z · E75 (3) acte de registre c-eventlog au 42 (trg_15_a21_teamchat_garde, trg_17_lohneinstellungen_garde) : fait par ASM-41-42 dans le candidat 42, en ajout pur, avec relecture d'A.mig. Aucune assertion retirée.
+- 12:15Z · SOCLE E3 / E4 : la décision du propriétaire de 07:03Z (« Blob aus = OUI, EN DERNIER, après le 43, un domaine à la fois ») porte sur l'ALLUMAGE de read_from["<domaine>:blob"] = aus. Le programme du 42, validé ensuite (08:55Z), porte le CODE. Les deux tiennent sans déplacement :
+  - E3 (mécanisme ZEILE-C + liste de validation kv_blob_aus_hindernis) est codé au 42, INERTE. Aucune clé <domaine>:blob n'est posée par le train.
+  - Les allumages « blob = aus » s'inscrivent dans un bloc « APRÈS 43 » d'ALLUMAGES : un domaine à la fois, petit domaine sans paie d'abord, comparaison bloc/lignes avant chacun.
+  - E4 (copie serveur AZK-Einstellungen en lignes + inscription au KERN) n'est pas un « blob aus ». Il reste au 42, comme prévu.
+  - SOCLE code E3 et E4 au 42.
+- 12:15Z · A.mig A16 (433610) : VALIDÉ sous condition. Un banc prouve que sous AN, schreiben.ln et schreiben.material ne touchent QUE leurs colonnes (la garde de colonnes refuse le reste). Quatre yeux droits par a2-droits. Sans ce banc, l'exception REST n'entre pas.
