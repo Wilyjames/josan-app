@@ -28,3 +28,7 @@
 | E66 | bancs navigateur lancés dans un vitest ordinaire | toute passe de bancs (quart, ferme, porte) écarte par liste explicite les fichiers « NAVIGATEUR / nav37 seuls » et les rend à nav37 ; la liste écartée est écrite dans le RENDU |
 | piège storage.js (SOCLE) | 20 bancs doublent storage.js par vi.mock : un export NEUF lu par backendFlag.js sur storage.js les casse tous | l'état neuf va dans un module-feuille de src/data (patron netzTot.js) ; storage.js ne fait que lire |
 | piège schalterAnGemerkt (SOCLE) | lire un interrupteur par schalterAnGemerkt lance ladeKonfig() asynchrone : état qui reste d'un banc à l'autre | dans un chemin chaud : la question pure d'abord, l'interrupteur seulement si elle dit oui |
+
+- E67 (récidive E64) : avant CHAQUE push, `git log -1 --format=%B | grep -ciE "co-authored|claude-session"` doit rendre 0. Le harnais ajoute ces lignes : les retirer à la main du message.
+- DIAG B12 (règle n°159, src/lib/verlauf.js:317) : le journal nomme LA PERSONNE. Deux rouges VOULUS (banc/pruefer.mjs:124-128) montrent un rôle inscrit au journal. Toute addition à la table NAMEN de scripts/v10/lauf4/namen-rollen.mjs est vérifiée contre ces deux rouges (ex. « Fuhrpark-Manager » rendrait l'un d'eux vert sans bruit).
+- Clé client (read_from / schalterAn, sans migration) : fiche docs/schalter seule, JAMAIS de ligne ETAT-CIBLE.json (M4 11:46Z). Clé serveur lue par une migration : fiche + ETAT-CIBLE.
