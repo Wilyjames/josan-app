@@ -9,6 +9,7 @@ import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement as h } from "react";
+import { appMitMsgsView } from "../../../__tests__/t36/appMitMsgsView.js";
 
 const { alleKanalZustand, alleSendenSchritt, alleKanalKopf, alleKanalText } = await import("../alleKanal.js");
 const { default: AlleMitarbeiterKanal } = await import("../components/AlleMitarbeiterKanal.jsx");
@@ -88,7 +89,7 @@ describe("team-alle-offen · il ne DIFFUSE toujours pas", () => {
     // Un compte terrain n'est pas un profil Dispo : aucun thème, donc aucune diffusion.
     expect(themenVon("mitarbeiter")).toEqual([]);
     // Et le bouton reste gardé par `allTopics`, dans la vue de la Disposition seulement.
-    const app = lies("../../../legacy/App.jsx");
+    const app = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
     expect(app).toMatch(/\{allTopics&&<button className="btn-ghost sm" onClick=\{broadcast\}>\{tt\("📢 An ALLE"\)\}<\/button>\}/);
     expect(app).toMatch(/const allTopics=allowed\.length===Object\.keys\(TOPICS\)\.length;/);
   });
