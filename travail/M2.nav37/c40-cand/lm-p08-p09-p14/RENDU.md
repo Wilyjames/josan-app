@@ -5,3 +5,10 @@ Console : 0 ligne ; requêtes hors localhost : 0 ; aucun débordement horizontal
 Défauts vus : 0 sur les écrans atteints.
 
 NB 12:40Z : les PNG de ce dossier ont été retirés (ils montraient des noms fictifs de la graine : colonne « Von » du Datencenter, sélecteur Lohn). Gardés en local ; mesures.json reste.
+
+## 12:50Z — P09 Nachweis et Büro atteints (chemin de CTRL : LohnBereich)
+Profil lohn de la graine, vue « Lohn & Gehalt » › onglet « Lohn (automatisch) » (sinon c'est l'écran Lohnabrechnungen) › barre `.lohn-bar .seg2` : « Nachweis » (3e bouton) et « Büro » (4e). Candidat 40 v2 @5ac1e98bc5, 390/1440 × clair/sombre = 8 captures locales, 0 sortie, console 0, pas de débordement horizontal de la page (scrollWidth = largeur).
+- Nachweis 390 : Stundenzettel – Zusammenstellung, boutons, sélecteurs Mitarbeiter/Monat, champ AZK : lisibles, rien de coupé hors rangées d'onglets.
+- Büro 1440 sombre : carte Rechnungsausgang, tableau Büro-Personal complet, lisible.
+- Les rangées d'onglets (Lohn-Monat / Nachweis / Büro…) défilent à l'horizontale à 390 (« Bü » coupé au bord) : comportement de rangée défilante, pas de débordement de page.
+Défauts vus : 0. PNG non déposés (ils montrent des noms et adresses de la graine) ; gardés en local.
