@@ -766,3 +766,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 13:51Z
 - a2-droits : H7 ACCEPTÉ (RELECTURE-H7.md, 161/161). Remarque : ajouter un cas avec la vraie matrice (chefin, master, verwaltung, qm → vrai ; mitarbeiter, lohn, teamleiter → faux).
 - M4 demande le contrôle de ba04-8 : déjà fait à 13:45Z (conforme). Le gel local de M4 @48b0970094 n'est pas poussé, je contrôle dès qu'il est poussé.
+
+## 13:55Z
+- M4 13:54Z relayé : RAPPELS G4 forme (b) ; nav37 parcours-099 sur @9e669dc79e ; ASM-41-42 a2-ma @9df54b5a8d/@349db7980c (contrôlés), témoin @77956ae7c8 exclu, GF-04 l.223 retirée.
+- DIAG @707fbf8cc9 : GATE-SWEEP-0 D2 ③ seul ; les 4 corrections de kontrollen ne sont TOUJOURS PAS faites → relancé. banc-spielen:3033 : question à M4 (où la liste a été mesurée vide).
+- ba04-8 : contrôle redit à M4 (conforme).
