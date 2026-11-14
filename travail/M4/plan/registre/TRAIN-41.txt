@@ -84,7 +84,7 @@ P3 P53 | Ancres de test manquantes (Kasten nommer, konto-passwort, ma-profil-fot
 P3 P54 | Baustelle renommée dans le Wochenplan : coordonnées vérifiées et adresse du Kasten suivent — partagé Stammdaten | 41 | jeton seul | —
 P3 P55 | MA-Anträge : « Zurückziehen » d'une demande ouverte ; motif du refus/Rückfrage lu + « Antworten » ouvre le fil ; « Bis » ≥ « Von » ; formulaire Urlaub téléchargé dans l'app installée | 41 | C-MA (+ jeton) | —
 P3 P56 | AU nachreichen : le MA dépose l'AU de sa Krankmeldung ; cloche « AU eingegangen » ; une AU posée n'est jamais remplacée | 41 | C-MA (+ jeton) | —
-P3 P57 | Profil MA : mot de passe en allemand ; compte sans fiche ≠ impasse ; « Änderung melden » ; erreurs photo/fichier nommées ; Lohnabrechnungen et Unterweisungen gardées 5 min ; pas de lecture d | 41 | C-MA (+ jeton) | —
+P3 P57 | Profil MA : mot de passe en allemand ; compte sans fiche ≠ impasse ; « Änderung melden » ; erreurs photo/fichier nommées ; Lohnabrechnungen et Unterweisungen gardées 5 min ; pas de lecture d | 41 | C-MA (+ jeton) | —   [M4 15:28Z : la part « gardées 5 min » est livrée par H7 au 42 (même objet, doublon du registre) ; P57-B ne touche pas ces deux fichiers]
 P3 P58 | Coque salarié : catalogue « Heute » attend l'écran prêt ; parts lues avec la ligne (teilVorab) ; barre d'onglets fixée en bas, 7 boutons ≥ 48 px | 41 | C-MA | —
 P3 P59 | App MA allégée : carte « Heute » et prochaine mission au démarrage ; saisies hors ligne de plus de 7 jours retenues jusqu'à confirmation | 41 | C-MA (+ jeton) | —
 P3 P60 | MA : point de départ changé → cloche Kraftstoff et Dispo ; bloc « Bestätigte Bürotage » | 41 | C-MA (+ jeton) | —
