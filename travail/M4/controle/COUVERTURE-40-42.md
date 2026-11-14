@@ -402,7 +402,7 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 |---|---|---|---|---|
 | 41 | l.82 P3 P52 part 2 | VERLAUF | EN COURS : fahrzeug_dokument_angelegt + kanal senden à refaire sur 41 @7b3ddd1fdf ; adresseGeaendert déjà au 41 | « feld » : attend M4 (A)/(B) |
 | 42 | l.21 P2 A18 | VERLAUF | = P52(2) au 41 (même porte, même art, même droit) | ne s'écrit pas au 42 |
-| 41 | l.96 P3 P66 | LU (M3.lu) | DOUBLON de l.24 P1 P40 (même texte, même source feat/qcm-los-u1) ; DANS LE CANDIDAT 41 : 23c0ec49d5 (resturlaub.js, 33 l.) | un seul écrivain : LU |
+| 41 | l.96 P3 P66 | — | CORRIGÉ M4 16:41Z : PAS un doublon — P1 P40 = le code au 41 (23c0ec49d5), P66 = son allumage au 43 (TRAIN-43, CORRECTIONS n°28–29) | — |
 | 42 | l.79 P4 GF-05 | SQL / A.mig | 433790 dans m4/t42-sql-v2-1114 @89d92b94da (pas encore au 42) | entre avec le SQL 42 |
 | 43 | P2 A13 (433340), P2 E2 (433450) | — | ABSENTS du SQL 42 et du 42 : conforme (items du 43) | rien ne doit avancer |
 | 42 | l.8 P1 P54 b | M5 / LM | absent de cand42-v2 | RENDU M5 attendu |
@@ -485,3 +485,7 @@ LIMITE DE LA PASSE 1 : une ligne posée par cherry-pick sans son ID dans le mess
 | 42 | 48 | P2 I1 | contenu 4/158 = 3% | e033ecc896 |
 | 42 | 49 | P2 I2 | contenu 9/478 = 2% | 12e5634f06 |
 Vérifiés à la main au 40 : C1 réécrit (AuthGate.jsx l.604), F6 renuméroté (402100), H2 (f820bc97a4). ALERTE : T40 l.28 H10 absent → PERF. 41/42 < 50 % : à vérifier à la main (SQL renuméroté/réécrit possible), passe 3.
+| 40 | l.28 P2 H10 | PERF | DANS LE CANDIDAT 40 pour la part mesure (scripts/perf/hygiene-lecture/ ×5 + banc kit-lecture-seule) ; part pose (pose-hygiene.mjs, coordinateur seulement) → décision M4 | — |
+| 41 | P3 P76 | M3.lnp3 | RENDU ceea07c9c5 contrôlé → ASM (push après OUI a2-droits) | 3 rouges de base → diag A11Y |
+| 42 | n°55 P101 client (8720ebe878) | RAPPELS | contenu 68/68 au 42 ; 433740 dans t42-sql-v2 | — |
+| 40/41 | GF-21, PN-08, KS-04 (libellés aktionen) | VERLAUF | à poser avec leur émetteur, même train | — |
