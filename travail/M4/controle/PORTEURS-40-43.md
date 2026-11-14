@@ -10,7 +10,7 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 |---|---|---|
 | P1 P03 | 39 (ajout ; sinon tête du 40 si le banc | Paquet paie D14 en un wagon (P03a–P03e), toutes les règles d |
 | P2 D10 | 39–41 | Pose des numéros < 433080 après 433070/433080 (432920, 43297 |
-| P2 B8 | 40 | Client « Schicht nach dem Versand » juge comme le serveur | |
+| P2 B8 | 40 | Client « Schicht nach dem Versand » juge comme le serveur | COUVERT par P3 P25 (plan-b, repris par M5 jusqu’à 16:30Z) — voir ligne 114 (M4 12:46Z) |
 | P2 C6 | 41 | Mot de passe : 10 caractères minimum (PasswordModal, MaProfi |
 | P2 F9 | 41 | Remise à zéro des tableaux : le Verlauf compte les domaines  |
 | P4 SM-15 | 41 | Bande Josan « chic » : filet d'or, une ligne par phrase au b |
