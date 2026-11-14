@@ -15,5 +15,5 @@ Mis à jour : 14.11 08:56Z
 | M2.s-droits37 | (11:48Z) T40 : P19 (client M3, SQL A.mig), P24 (clé OUI) ; T41 : FZ-08+FZ-09 (App.jsx → lignes/T41/FZ-08-FZ-09.txt, jamais dans la branche), P65, P84–P86 ; FZ-14 retrait demandé — PREPA faite | EN COURS (prépa) | — | acte de gel + commit DÉFINITIF du gel 39 ; branche client P19 (M3) ; commit A.mig SQL E7 ; liste des 12 lignes E5 |
 | M1.ba-22 | T40 geste 38 n°1 : défaut visuel nav37 corrigé (marge + forme de bouton), 11:48Z | RENDU | m5/t40-aenderung-geste-1114@3a5cfbd8dd | recontrôle nav sous EIN ; commit du gel 39 pour le 41 |
 | M1.ba-18 | 11:59Z · UK-01 pret a partir : backup.js par lignes/T40/UK-01.txt, kvEigen.js l.38 sur ma branche (VERDICT …34rb) ; UK-11-verwaltung.txt remis a C9 | EN COURS | — | gel DEFINITIF du 39 |
-| M2.s-noms37 | TRAVAIL C (lint du gel 39) | RENDU | m5/t39-rouges-1114@bcc5af9c2a | décision M4 : Parsing error pré-existant + ModulBereiche fast-refresh ; ensuite C9 P3 P57 |
+| M2.s-noms37 | C9 : PREPA 41 (VW-02..06, VW-18) | RENDU | PREPA.md poussée ; m5/t39-rouges-1114@bcc5af9c2a | le gel DÉFINITIF ; qui prend les 14 fichiers hors couloir de VW-05 ; 2 décisions du travail C |
 | M1.a3-sql | PREPA écrite (GF-11, FZ-03, ST-12, UK-09, GF-05) — travail/M1.a3-sql/PREPA.md | EN COURS | — | commit du gel définitif du 39 ; décision M4 sur FZ-03 (27.10 « GF à tort » contre F94) |
