@@ -738,3 +738,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - A.mig : t40-sql 28aed5a3d5, t41 8e204b3cb8, t42 47e640c5c3 inchangées. 432590 pas encore posée.
 - Bloc SYNC 13:29Z, contrôlé par commande (base, 0 trailer, 0 modèle, 0 migration, 0 DELETE) : KS-07 banc acbbe0e5c5 (lignes T41/KS-07.txt présentes), ST-02 091b7917a5, m5/t41-material b2a180bacd, P85 b3e1059131, UK-08 d5258e1c2b, P25 ce7065b35f, aud-d16 cce0c3c37b → passés à ASM-41-42 après la cascade 40.
 - Verrou allumage : aucun allumage en cours ; CTRL tient le verrou.
+
+## 13:36Z
+- ASM-40 @dd7a305bff : contient le gel 8c2971bf27 et a4a90bc902. Delta = 1 banc témoin. 0 trailer, 0 modèle. Contrôlé.
+- a2-droits : 433735 ACCEPTÉE (RELECTURE-433735.md, 21/21). Elle entre avec t42-sql, après t41-sql.
+- ASM-41-42 : cascade à partir du 40 @dd7a305bff.
