@@ -1105,6 +1105,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "d8:ohne_zuweisungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/d8-ohne-zuweisungen.md",
+   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "kraftstoff:anfrage_korrektur",
    "prod": null,
    "staging": null,
