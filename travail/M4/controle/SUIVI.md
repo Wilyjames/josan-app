@@ -521,10 +521,14 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 | `app_state.datei_waise_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.fileindex_dispo_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.ma_schreiben_nur_regel` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
-| `fuhrpark:fahrzeug_notiz_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `fuhrpark:fahrzeug_notiz_eng` | AUS | BLOQUÉ | DÉFAUT 403 sous EIN (banc notiz-rendu-browser 9/11) → correctif M5 C6a au 40 ; puis contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `fuhrpark:fuehrerschein_tl_el` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `fuhrpark:schaden_jedes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `ma_wochen_index` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `planung:archivierte_woche_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `uebernahme:rueckgabe_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+
+État du contrôle visuel 38 : bancs navigateur nav37 2486/2494 verts (RESULTAT-nav37.md), AUCUNE capture → captures des 11 interrupteurs commandées à nav37 après C1 (2026-11-14T09:44Z).
+
+| AJ 38-notiz | 40 (nouveau) | M5 | M5 C6a (M1.a2-ma) | PRÉVU | décision M4 09:42Z | 2026-11-14T09:44Z | corriger fuhrpark:fahrzeug_notiz_eng 403 sous EIN |
