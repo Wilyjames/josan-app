@@ -266,7 +266,7 @@ export const AKTION_LABEL = {
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
   // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
-  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert", lohn_einstellung_gesetzt: "Lohn-Einstellung gespeichert",   // 14.11.2026 · k1676 ② — l'émetteur lohn/einstellungen/repository.js:55 est au 42 sans libellé. Wortlaut REPRIS d'une source existante, rien d'inventé : le frère de la même famille « gültig ab » append-only est juste à gauche, et l'écran dit « Lohn-Einstellungen » (LohnEinstellungen.jsx:87) et « Gespeichert » (l.79). REMPLACER JAMAIS INSERER (l.1368)
   azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
