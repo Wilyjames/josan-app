@@ -4,7 +4,7 @@
 // (src/modules/lohn/__tests__/audit-1111/l25-…). DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
 import { karteOder } from "../leser.js";
 import { IST_FOLGT_PERSON_SCHALTER, istGehoertZu } from "../adapter.js";
 import { lohnVoll } from "../../../lib/lohn.js";

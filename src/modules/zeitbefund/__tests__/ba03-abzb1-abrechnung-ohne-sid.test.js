@@ -4,7 +4,7 @@
 // n'a pas de sid. Interrupteur AUS `zeitbefund:abrechnung_ohne_sid`. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
 import { karteOder } from "../leser.js";
 import { ABRECHNUNG_OHNE_SID_SCHALTER } from "../adapter.js";
 import { lohnVoll } from "../../../lib/lohn.js";

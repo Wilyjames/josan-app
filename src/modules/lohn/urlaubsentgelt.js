@@ -28,7 +28,7 @@
 import { lohnVoll, grundlohnAm } from "../../lib/lohn.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 /** M1.ba-03 · L17 (audit M2 lohn.md), interrupteur AUS : la moyenne des 13 semaines ne compte que le PAYÉ
  *  (§ 11 BUrlG, Arbeitsverdienst) — une Schicht `lohnZaehltNicht` (non payée) en sort. Fiche docs/schalter/lohn-ba03-l17.md. */
 export const URLAUBSENTGELT_NUR_BEZAHLT_SCHALTER = "lohn:urlaubsentgelt_nur_bezahlt";
