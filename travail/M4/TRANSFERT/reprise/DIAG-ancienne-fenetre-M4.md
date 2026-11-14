@@ -207,3 +207,88 @@ nommée** (`unterkunftEntscheidungRepository.beides`). Un compte sans porte nomm
   RAPPELS et ce couloir doit le RELIRE** (deuxième feu M4).
 - **B3** l'ancre `krank-df` (§6).
 - **la purge des noms** dans 283 fichiers — lot à part, M4.
+
+---
+
+# FINAL 18:26Z
+
+GEL DIAG reçu de M4 à 18:22Z. **Rien de neuf écrit depuis.** Tout est poussé ; mon arbre de travail est
+à 0 fichier sale. Les shas ci-dessous sont relevés sur **origin** (`git ls-remote`) à 18:23Z, pas de
+mémoire.
+
+## Branches, telles qu'origin les porte
+
+| branche | sha d'origin | contenu | état au 41/42 |
+|---|---|---|---|
+| `m4/t41-uk-suite-1114` | `872d26e4d483c7c0bd7e04cf24a986118a5dae95` | uk (a) bloc `grund` + banc neuf ; uk (b) 303 → 305 | CONFORME (CTRL 17:20Z), posé par ASM |
+| `m4/t41-a5-idempotenz-1114` | `7ff78affff72f88e0ed6c666170fea5647b676d0` | A5 : IDEMPOTENCE retirée de 2 gestes du 30.11, à la source | CONFORME (CTRL 17:37Z), posé par ASM |
+| `m4/t41-gs0d2-role-1114` | `a7babc69ad86ed920fbd32d6056c7f3dd36c991e` | A4 : l'attente nomme le RÔLE | au 41 (contenu identique) |
+| `m4/t41-befunde46-1114` | `44598824b9fa7509dae8a3431d710a33a0725f0e` | befunde-01 ⑧ : 46 portes, la porte nommée | au 41 |
+| `m4/t41-r355-octets-1114` | `d3d3d53c709d9d267948e851b1720955eebb6ed5` | r355 ③ : la copie évaluée suit aussi `../` | au 41 |
+| `m4/t41-fakten-bc-1114` | `39f9877ca6aace1cca695f5cb7adf2f13512f771` | FAKTEN (B) et (C) | au 41 |
+| `m4/t41-kontrollen-b12-1114` | `501f877d28237323237740e10deb511c84fe13f5` | recascade : gel 39 + B12 | absorbée (0 en avance) |
+| `m4/t41-spielen-1114` | `f26c0df5f2bbe48dc2dd2a9b37eeeb7e0ab2d030` | banc-spielen 3033 : le vide est MESURÉ | au 41 |
+| `m4/t41-registre-1114` | `b0ae5e39f42d2acf8c4c43accd82d75cacb23d0b` | gate-sweep.json régénéré + l1b | au 41 |
+| `m4/t41-diag-1114` | `ec6d92d53fe4074d2171be09646841c6130539d3` | B12 (1/2, 2/2), E66, K1, H8, 5C-R4, `nurUnterSpiegel` | au 41 par cerises (`72db9cb3be`, `dff8750d38`, `98b08a5b5b`, `505a658c8a`, `ef7531a740`) |
+| `m4/t41-transfert-reprise-diag-1114` | `8b2b014d06894eb02bcfb6c55c6cce30617e1316` | cette page + le verlauf nettoyé | hors train, passation |
+
+**Jamais créée** : `m4/t41-recalage-101-1114`. Le feu n'est jamais venu (il attendait la fiche rechnung).
+
+## Point d'arrêt
+
+Le dernier geste de code est A5 (`7ff78affff`, un commit, `konversion-1-7` 8/8). Depuis, je n'ai fait que
+des **relectures tierces** (aucun commit de code) et des dépôts de dossier sur le bus. Les deux relectures
+sont écrites en entier dans `travail/M4/TRANSFERT/relectures/` : `F8-A-DIAG.md` (verdict **NON en l'état**,
+le défaut des six consommateurs ; M4 a retenu le remède 2) et `CLE6-DIAG.md` (verdict **OUI**, avec la
+dette de l'import statique). Rien n'est en cours, rien n'est à moitié écrit.
+
+## Prochaine étape, pour M6.DIAG
+
+1. **K1 — la régénération au gel du 41.** SANS FEU à cette heure, et **bloquée en amont par une seule
+   porte** : `erzeugeKontrollen()` rend `{tage:{}}` tant que `rechnungRepository.zuruecksetzen` n'a pas sa
+   fiche (M5). Mesuré encore à 18:19Z : `fehlendeFakten = ["rechnungRepository.zuruecksetzen"]`. L'ordre est
+   une dépendance, pas une préférence : **fiches → jours → LESEPLAN-P5.json + gate-sweep.json → liens**.
+   Tant que ce vide dure, `invariant-refus-motif-plein` et `kontrollen-motif` restent rouges avec « le
+   générateur doit vraiment avoir tourné » — ce rouge tombe avec la fiche, pas avec du code.
+2. **Les 101 citations** : répétition à blanc faite (124 → 48 échecs distincts, zéro régression), tableau
+   2 A / 42 B / 58 C. Le brouillon est mort avec ma session : **à reconstruire** avec
+   `scripts/v10/lauf4/recalage-par-motif.mjs` sur la tête du moment, puis UN commit mesuré avec
+   `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/RECALAGE-102.md` dedans. Avertissement mesuré :
+   `kontrollen.test.js ⑦` ne peut pas verdir par ces recalages — il lit les jours COMMITTÉS.
+3. **Relecture du correctif F8 de M6.VERLAUF** (remède 2 + la ligne `h3Unsicher` + clause ⑧) : la condition
+   est écrite dans `relectures/F8-A-DIAG.md` §3, avec le mutant qui explique pourquoi le banc actuel ne la voit pas.
+4. **B9** : tranché par CTRL, **M3.plan-b écrit, M6.DIAG relit**. Pour mémoire : rien de B9 n'existait dans
+   mon registre, et je l'ai dit plutôt que de l'inventer.
+
+## Items que M4 garde dans ce couloir (18:22Z)
+
+**K1** (ci-dessus), **K2**, **K3**, **FEHLER I1/I2/I4**. Je dois être franche : de K2 et K3 mon registre ne
+porte que des commits des 6–7.11 (trains 23/24, clos), et de **FEHLER I1/I2/I4 je n'ai AUCUNE ligne** — ni
+message, ni commit, ni fichier. Si ces lignes sont vivantes, elles sont au registre TRAIN-42/43 et non chez
+moi : les lire là, pas ici. Je ne complète pas de mémoire.
+
+## Messages non traités
+
+**Aucun.** Ma file est vide : la dernière lecture (18:23Z) ne portait que le GEL. Les deux derniers ordres
+de CTRL (relectures (A) et clé ⑥) sont faits et déposés ; CTRL étant en GEL depuis 18:03Z, les verdicts
+sont passés par M4 pour M6.CTRL.
+
+## Attentes (ce qui bloque, et chez qui)
+
+| ce qui attend | chez qui |
+|---|---|
+| la fiche `rechnungRepository.zuruecksetzen` (débloque A1/A3, les jours, puis le plan au gel) | M5 |
+| le feu pour la régénération unique `gate-sweep.json` + `LESEPLAN-P5.json` | M6.CTRL |
+| le feu et la tête finale pour les 101 citations | M6.CTRL |
+| le correctif F8 (remède 2) à relire | M6.VERLAUF |
+| le trou **rot N1** de `urlaubKuerzungRepository.entscheiden` (la décision ne sonne aucune cloche au Mitarbeiter) | attribution M4 |
+| l'ancre `durchfuehrung.krank-df-zuruecknehmen`, 8 citations, absente de la prod, présente au gel 39 | ba04-8 / P03c |
+| la purge des noms dans 283 fichiers (B12 reste le texte du plan ; le monde garde ses noms) | lot à part, M4 |
+| les 8 gestes non verts HORS du trou I0-86-GESTES (5 « ohne I3 », 3 « rot I1 ») | M4 |
+
+## Outils laissés au bus
+
+`travail/M4/outils-DIAG/` : 16 outils + LISEZMOI, chacun avec SON PIÈGE écrit. En particulier
+`sonde-postfach-128.mjs` et `sonde-postfach-128-carte.mjs` (mesurer le périmètre d'une retouche et d'une
+clé), `mutants-f8.sh` et `mutants.sh` (deux bancs de mutation, avec ce que leurs mutants VERTS signifient),
+`sonde-generateur.mjs` (lire `bericht` avant d'accuser du code), `patch-uk.py` (patcher une fiche à l'octet).
