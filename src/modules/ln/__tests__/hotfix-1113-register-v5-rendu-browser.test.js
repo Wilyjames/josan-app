@@ -55,6 +55,7 @@ for (const [b, d] of MATRIX) {
           expect(e.fremd, "sorties").toEqual([]);
           expect(maengel(e), `défauts vus (${nr}, ${b}, ${d ? "sombre" : "clair"}, ${ein ? "EIN" : "AUS"})`).toEqual(LEER);
           if (/^[ab]-/.test(nr)) expect(e.zeichen, `bloc erloes-mehrfach ${ein ? "présent" : "absent"}`).toBe(ein ? 1 : 0);
+          if (ein && /^[ab]-/.test(nr)) expect(e.innen, "n°6 : aucune boîte à défilement interne qui cache des cartes").toEqual([]);
         });
       }
     });

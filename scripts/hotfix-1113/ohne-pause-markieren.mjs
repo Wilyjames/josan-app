@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // HOTFIX 13.11 (propriétaire) — marquer « ohne Pause » les postes 12 h d'une semaine du plan.
 // À BLANC PAR DÉFAUT, AUCUN RÉSEAU : l'outil lit la réponse de plan_woche_lesen (fichier JSON), pose le marqueur
-// dans la cellule horaire des Kästen choisis (« 06:00-18:00 » → « 06:00-18:00 ohne Pause ») et imprime ce qui change.
+// dans la cellule horaire des Kästen choisis (« 06:00-18:00 » → « 06:00-18:00 P0 » ; P0 et non « ohne Pause » : le texte long est coupé dans le champ Uhrzeit, visuel nav37 …a4xr) et imprime ce qui change.
 // Avec --sortie <fichier>, il écrit les arguments de plan_woche_schreiben_zeile ({ p_tag, p_woche, p_gelesen }) :
 // le coordinateur les envoie par le chemin de l'app (même RPC que l'import), staging puis prod. Il ne se connecte jamais.
 // Usage : node scripts/hotfix-1113/ohne-pause-markieren.mjs <lesen.json> [--titel KORIDOR] [--sortie args.json]
 import fs from "node:fs";
 
-export const MARKE = "ohne Pause";
+export const MARKE = "P0";   // « 06:00-18:00 P0 » tient dans le champ Uhrzeit (390 et 1440) ; « ohne Pause » reste lu par la paie et l'écran
 export const ZWOELF = new Set(["06:00-18:00", "18:00-06:00"]);
 const sauber = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 const istMarkiert = (u) => /(?:^|[\s(,;/])(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+)\s*\)?\s*$/i.test(sauber(u));
