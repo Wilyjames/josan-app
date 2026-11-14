@@ -1,0 +1,36 @@
+# Diff du corps de public.s2_aufbewahrung_purgen : 20261103180320 (posée en prod) contre 20261113433130 (train 40, F2)
+# Mesuré par M6 le 2026-11-14 vers 20:09Z sur m4/train40-cand-v2-1114 @5e49d6b5d4 (extraction : de « function public.s2_aufbewahrung_purgen » à la fin du fichier)
+# Lignes delete/drop table : 4 dans 180320, 4 dans 433130 → AUCUN DELETE ni DROP ajouté.
+# Seul ajout : déclaration de 4 variables + bloc « T38/R16 R2 » (INSERT d'un maillon « purge » dans audit_kette), conforme à l'en-tête.
+# La fin de 180320 (cron.schedule, autovacuum de eventlog_archiv_marken) n'est pas rejouée par 433130 : rien de retiré en prod.
+
+19a20
+>   v_vorher text; v_inhalt text; v_bis_id bigint; v_siegel_nach bigint;   -- T38/R16 R2
+85a87,98
+>   -- T38/R16 R2 : des événements ont quitté event_log → un maillon « purge » nomme la limite et scelle le reste
+>   if p_anwenden and (jsonb_array_length(v_partitionen) > 0 or v_default > 0)
+>      and (public.db_pflichten_an() or exists (select 1 from public.audit_kette)) then
+>     perform pg_advisory_xact_lock(hashtext('t38_r10_audit_kette'));
+>     select k.hash, k.seq into v_vorher, v_siegel_nach from public.audit_kette k order by k.seq desc limit 1;
+>     v_vorher := coalesce(v_vorher, 'T38-R10-ANFANG');
+>     select coalesce(max(e.id), 0) into v_bis_id from public.event_log e;
+>     v_inhalt := public.audit_kette_siegel_inhalt(public.audit_kette_purge_kopf(v_grenze), v_bis_id, coalesce(v_siegel_nach, 0));
+>     insert into public.audit_kette (event_id, event_am, inhalt_hash, vorher_hash, hash, art)
+>     values (v_bis_id, v_grenze, v_inhalt, v_vorher, public.audit_kette_glied(v_vorher, v_inhalt, v_bis_id, v_grenze), 'purge');
+>   end if;
+> 
+94,97d106
+< revoke all on function public.s2_aufbewahrung_purgen(boolean, timestamptz) from public, anon, authenticated, service_role;
+< 
+< -- ② monatlich ; cron.schedule ersetzt einen Auftrag desselben Namens.
+< select cron.schedule('s2-aufbewahrung', '23 3 2 * *', 'select public.s2_aufbewahrung_purgen()');
+99,105c108
+< do $s2$
+< begin
+<   if to_regclass('public.eventlog_archiv_marken') is not null then
+<     alter table public.eventlog_archiv_marken
+<       set (autovacuum_vacuum_scale_factor = 0.02, autovacuum_vacuum_threshold = 1000);
+<   end if;
+< end $s2$;
+---
+> revoke all on function public.s2_aufbewahrung_purgen(boolean, timestamptz) from public, anon, authenticated, service_role;
