@@ -5,7 +5,7 @@ Mis à jour : 14.11 08:56Z
 |---|---|---|---|---|
 | M2.a2-durch | C1a : PREPA + décisions M5 …1cjp intégrées ; GF-04 @97460a1211 sans conflit sur le candidat @e80fdb44ef ; 1er jeton App.jsx+roles.js au gel définitif | EN COURS | — | commit définitif du gel du 39 |
 | M2.s-maplan37 | C1b : PREPA écrite (5 items, travail/M2.s-maplan37/PREPA.md) ; GF-12 déjà en prod (retrait proposé) ; GF-26 est dans projekte/logic.js (→ C3 ?) ; GF-25 bloqué (texte de l'ordre du 24.10 introuvable) | EN COURS | — | commit du gel du 39 ; OUI sur 2 interrupteurs (GF-19, GF-21) ; ordre logic.js GF-07 → GF-19 → GF-20 → GF-21 ; texte de l'ordre du 24.10 |
-| M4.r-paie-39 | C2a : PREPA écrite (12 items + 2), GF-14 déjà en prod | RENDU (prépa) | coord/bus-1111@c173063fe travail/M4.r-paie-39/PREPA.md | gel du 39 ; réponse aux 4 questions de PREPA |
+| M4.r-paie-39 | C2a : PREPA + carte des conflits sur gel candidat @e80fdb44ef ; GfCockpit remis à C1a | RENDU (prépa) | coord/bus-1111 travail/M4.r-paie-39/PREPA.md | gel 39 définitif ; décisions M4 (ST-03/04, D1/D3–D6, GF-14) |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-37 | C3a : PREPA écrite (8 items, travail/M2.chef-37/PREPA.md) ; PN-14 prouvé (F1–F6 manquent en prod) | EN COURS | — | commit du gel du 39 ; jeton App.jsx 6 l. (PN-14) ; porteur de src/lib pour PN-15 ; accord statistik pour PN-19 |
 | M1.liaison-m3 | C3b : PREPA écrite (PN-07…PN-11, PN-20 ; travail/M1.liaison-m3/PREPA.md) ; aucun item déjà en prod ; 0 migration, 0 jeton | EN COURS | — | commit du gel du 39 ; OUI sur 3 interrupteurs ; lignes partagées aktionen.js/befehle.metier.js → M1.a3-sql |
