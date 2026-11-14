@@ -15,3 +15,16 @@ PAS FAIT : il faut une notification qui arrive pendant la session (NotificationB
 Notification insérée pendant la session (monde local), toast `.nbell-ruf[data-anker="schale-glocke-ruf"]` : `position:absolute`, z-index 44, rectangle x=780 y=57 300×54 px.
 Recouvre, sous lui : la rangée d'onglets `nav.zentrale-glieder` de `section[data-anker="zentrale.kommunikation"]` — les boutons `button[data-anker="zentrale.kommunikation.antr"].zentrale-glied` et `button[data-anker="zentrale.kommunikation.abwesenheiten"].zentrale-glied.an` (onglet actif) ; à droite le bord de `div.content`. Capture : png/ein-a11y-toast-zentrale-1440-hell.png.
 Limites : à 1920 le toast n'est pas apparu dans la fenêtre d'attente de 40 s (aucune mesure à 1920) ; l'écran « dispo » de départ non plus (da:false) — non mesurés, pas de conclusion.
+
+(NB : le dossier png/ a été retiré, les captures montraient un prénom fictif ; mesures.json et mesures-toast.json restent. Le toast 1440 : voir texte ci-dessus.)
+
+## .wis-kopf / fil — Wirtschaft (view « defizit », candidat 40 v2 @5ac1e98bc5, local, 0 sortie) — mesures-wis.json
+| largeur | `.nav-faden` | `.wis-kopf` |
+|---|---|---|
+| 320×640 | x0 y61, 320×55, position static ; deux éléments seulement : « ‹ Controlling » (bouton 44 px) | x22 y256, 276×320, **static** (top:0 z:3 mais pas sticky) |
+| 390×844 | 390×55, static ; « ‹ Controlling » 44 px | x22 y256, 346×288, static |
+| 1440×900 | 0×0 (le fil n'occupe aucune place dans ce layout) ; liens « ‹ Controlling » 0 px, « Controlling » 24 px | x306 y203, 1108×226, **sticky top:0 z:3** |
+Chevauchement fil/kopf : 0 px aux trois largeurs, et après défilement de 400 px (le fil ne bouge pas : static ; le kopf n'est sticky qu'à 1440).
+Constat : dans cette vue le fil n'a que DEUX niveaux (« Controlling › Wirtschaft », affiché « ‹ Controlling »), pas trois ; je n'ai pas trouvé de vue où le fil a 3 niveaux dans ma graine locale.
+## Abteilung à 320 (MA › Team › Abteilungen › première rangée)
+Ouvre le fil « Disposition » : l'en-tête montre « Disposition / Allgemein » sans le mot « Mitglieder » — la coupure « Mitglie-der » n'est PAS reproduite (aucun élément contenant « Mitglie » dans la page, docScroll 320 = pas de débordement). Elle vient d'un autre écran (en-tête d'un groupe avec compteur de membres ?) — dis-moi lequel.
