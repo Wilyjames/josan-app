@@ -187,3 +187,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - SOCLE acte d7-schreib-zeile @063ff0d2e8 : identité SOCLE@bus, 1 fichier +23/−4, 0 trailer, contient fbe11b76e0. Commit séparé du client E4 (pas d'amend, car pas de force-push) : accepté, l'assembleur prend la branche en bloc. E64 : 1 commit avec trailer après 11:30Z sur la branche, ddab98f425 (11:37Z) → l'assembleur l'écrase.
 - m4/t39-kontrollen-1114 (@88723899cf) EST chez origin à 13:28Z. SOCLE le disait absent à 13:25Z → relancé pour son verdict.
 - M4 13:26Z : la carte MA Heute est hors programme, elle va dans TROUS K-CHAT-2 après 43 (forme (c), porteur RAPPELS).
+
+## 13:33Z — contrôle GEL 39 @8c2971bf27 (annoncé par M4 à 13:30Z) : CONFORME, par commande
+- Il contient 2e374e8ba3 et le banc VERLAUF 055d0426d1. Delta = 1 fichier de test, 0 source, 0 migration.
+- 0 trailer sur e0744362ca..gel, 0 modèle, anteilig 0, cov hors DANS = 13 (inchangé).
+- Banc t39-verlauf rejoué dans un worktree jetable : 3/3 verts.
+- NUMEROS contre les migrations du gel : aucune migration nouvelle depuis 2e374e8ba3, donc le résultat est celui du contrôle précédent (conforme).
+- A.mig 433735 @55ab8a5c30 (t42-sql) : suite de 47e640c5c3, 2 fichiers (migration + banc), 0 DELETE, 0 trailer. NUMEROS la porte. Quatre yeux a2-droits demandés.
