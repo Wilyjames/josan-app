@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, AUSNAHME_ZEUGEN, AUSNAHME_AUS_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -3777,3 +3777,34 @@ async function anfrageKorrigierenRoh({ anfrageId, maId, eingabe = {}, akteur = n
 }
 /** HOTFIX TANK (C) : la correction, dans la MÊME file que state:fuelreq (comme kraftstoffRepository), à la fin du fichier pour ne décaler aucune ligne citée. */
 export const kraftstoffKorrektur = seriellesRepository(FUELREQ_KEY, { anfrageKorrigieren: anfrageKorrigierenRoh }, { versuche: 2, wache: torWache("kraftstoff") });
+/** KS-04 (C5, train 41) — L'EXCEPTION DU TANKMANAGER (source t10-tank-rueckzahlung @20e016a407), à la fin du fichier
+ *  pour ne décaler aucune ligne citée, dans la MÊME file que state:fuelreq. INTERRUPTEUR kraftstoff:rueckzahlung_ausnahme,
+ *  STANDARD AUS : la porte refuse avant toute lecture. Une exception accordée n'a AUCUN chemin de retour (question ouverte).
+ *  La troisième sortie de la créance : posée SUR elle (status « ausnahme »), une créance ouverte est REPRISE, pas doublée ;
+ *  motif Pflicht ; même serrure de rôle et même verrou de mois que réclamer et solder ; cloche aux témoins et à l'homme
+ *  (sur l'id de la créance : elle REMPLACE l'avis kritisch « zurückzahlen ») ; Verlauf par changement. */
+async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGrund = null, bearbeiter, rolle = null, schreibRechte = null } = {}) {
+  if (!ausnahmeAn()) throw new Error(AUSNAHME_AUS_TEXT);
+  const rfAG = entscheidungsRechtFehler(rolle, schreibRechte); if (rfAG) throw new Error(rfAG);
+  const gfAG = ausnahmeGrundFehler(grund); if (gfAG) throw new Error(gfAG);
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const aAG = (S.anfragen || []).find((x) => x.id === anfrageId) || null;   // sans l'Anfrage, pas de mois : on refuse
+  if (!aAG) throw new Error("Anfrage nicht gefunden");
+  await monatsTor(monatDerAnfrage(aAG));
+  const basis = ausnahmeBasis(S.rueckzahlungen, anfrageId);
+  const neu = ausnahmeEintrag({ basis, anfrageId, maId: aAG.maId || null, maName: aAG.name || aAG.maName || aAG.maId || null,
+    betrag: aAG.betragFreigegeben != null ? +aAG.betragFreigegeben : betragDerAnfrage(aAG), forderungGrund, grund, wer: bearbeiter || null });
+  if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
+  await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: ausnahmeSetzen(S.rueckzahlungen, neu, basis) });
+  for (const drolle of AUSNAHME_ZEUGEN) {   // un id par destinataire : une cloche partagée se marquerait lue chez les autres
+    await melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme:" + anfrageId + ":" + drolle,
+      titel: "Tank-Rückzahlung: Ausnahme genehmigt", text: `${neu.maName || neu.maId} · ${euro(neu.betrag.toFixed(2))} — ${neu.ausnahmeGrund}`, ziel: { view: "fuel" } });
+  }
+  if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung", prioritaet: "normal", id: "ks-rueckzahlung:" + anfrageId,
+    titel: "Keine Rückzahlung nötig", text: `${euro(neu.betrag.toFixed(2))} — ${neu.ausnahmeGrund}. Der Kraftstoff-Manager hat eine Ausnahme genehmigt.`,
+    ziel: { tab: "antr", bereich: "kraftstoff" } });
+  await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_ausnahme_gewaehrt", ref: neu.id, vorher: (basis && basis.status) || null, nachher: AUSNAHME_STATUS,
+    grund: neu.ausnahmeGrund, details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag), anfrage: neu.anfrageId || null, forderung: neu.grund, wer: neu.ausnahmeWer } });
+  return neu;
+}
+export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh }, { versuche: 2, wache: torWache("kraftstoff") });

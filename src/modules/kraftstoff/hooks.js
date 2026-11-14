@@ -12,7 +12,7 @@ import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository, kraftstoffKorrektur } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
@@ -257,7 +257,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
