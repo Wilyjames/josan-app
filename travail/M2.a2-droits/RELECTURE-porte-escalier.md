@@ -25,3 +25,16 @@ Sommet relu : m4/t42-porte-escalier-1114 @92937498ab. Diff utile : 850f0d4ca0..9
 
 ## Verdict
 **À REVOIR.** Le principe est sain et le comportement par défaut (sans --gel) est inchangé, mais les défauts ①②③ assouplissent la porte. Il faut trois corrections d'une ligne chacune, plus trois bancs témoins (gel introuvable, suppression, marque d'un autre couloir).
+
+---
+# v2 — @1667b3d8b4, 14:21Z — **ACCEPTÉE**
+Diff : 850f0d4ca0..1667b3d8b4, 3 fichiers, aucun fichier d'app, 0 trailer.
+Banc v2 sous le piège : **40/40**, tentatives sortantes : 0. ESLint 0.
+Porte v1 (92937498ab) + bancs v2 → **4 rouges exactement** : ㉕, ㉕bis, ㉖, ㉗. Les témoins mordent.
+
+Mes rejeux, dans un dépôt jetable, avec le script du sommet :
+- ① `--gel deadbeefnope` → code 2, message « introuvable ». `--gel HEAD` (pas un ancêtre de la base) → code 2. Un vrai gel → ② PASSE.
+- ② un banc marqué, né après le gel, supprimé → ② **REFUS**.
+- ③ src/__tests__/m3-perf-lohn-1114/… → ② **REFUS**.
+
+Remarque sans blocage : imGel lit `${GEL}:…` et non gelSha. C'est équivalent, puisque GEL a été vérifié juste avant.
