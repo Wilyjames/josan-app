@@ -29,7 +29,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt, ttSatz } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
@@ -1670,7 +1670,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
 // ============================================================
 //  ⑤ Ereignisse (Panne / Unfall / Wartung / TÜV) — CRUD + Anhang
 // ============================================================
-function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "" }) { const bgAn = bussgeldAbzugAn();   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
+function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" }) { const bgAn = bussgeldAbzugAn(); const rfAn = gf11ReparaturFreigabeAn();   /* GF-11 */   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -1875,16 +1875,16 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "" }) { const bgA
                       </label>
                       <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneSchaetzen(e)}>
                         💶 {tt("Kosten schätzen")}</button></>}
-                    {e.panneStatus === "geschaetzt" && <>
+                    {(e.panneStatus === "geschaetzt" || (rfAn && e.panneStatus === "abgelehnt")) && <>{rfAn && <ReparaturFreigabe e={e} drole={drole} akteur={akteur} panneAktion={panneAktion} />}
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
                       {e.rechnungDateiId &&
                         <LeseKnopf className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</LeseKnopf>}
                       <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-panne-leitung" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
                         ➡ {tt("Rechnung an die Leitung senden")}</button></>}
-                    {e.panneStatus === "an_leitung" && <>
+                    {(e.panneStatus === "an_leitung" || (rfAn && e.panneStatus === "freigegeben")) && <>
                       {e.rechnungDateiId &&
                         <LeseKnopf className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Rechnung ansehen")}</LeseKnopf>}
-                      <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button></>}
+                      {rfAn ? <ReparaturFreigabe e={e} drole={drole} akteur={akteur} panneAktion={panneAktion} /> : <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button>}</>}   {/* GF-11 (09-H2) : Freigabe der GF, „Erledigt“ erst danach — AUS : comme avant */}
                   </div>);
                 })()}
               </div>
@@ -2325,7 +2325,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
     case "fzfuehrerschein": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-fuehrerschein" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} drole={drole} /></div>;
     case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
-    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} mitarbeiter={ma} akteur={akteur} />;
+    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} mitarbeiter={ma} akteur={akteur} drole={drole} />;
     case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
