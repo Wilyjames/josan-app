@@ -102,4 +102,4 @@ Méthode : un marqueur de contenu par item (fonction, clé ou texte propre à la
 | 192 | P4 VW-02 | ABSENT du candidat, LIVRÉ seulement @m3/fix-verw-2-reste-39-1113@f2213a7a23 (vieille branche du 39, source du plan) ; **pas dans m5/t41-c9-1114** |
 | 194 | P4 VW-04 | **JAMAIS FAIT** (K26.7e / notfallkontakt.js dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
 | 195 | P4 VW-05 | **JAMAIS FAIT** (rufSaat / envoiRuf de l4c-d3 dans aucune branche ; m5/t41-c9-1114 ne l'a pas) |
-Bilan corrigé : PRÉSENT 50 (P78 passe en présent) · ABSENT du candidat mais LIVRÉ 8 (P74, P75, GF-20, GF-21, PN-08, KS-04, KS-12, UK-05) + VW-02 (vieille branche) · JAMAIS FAIT 8 (P71, SM-04 bande, SM-15, ST-04, MT-06, UK-07, VW-04, VW-05) · NON PROUVÉ 1 (VW-03).
+Bilan corrigé (66) : PRÉSENT 49 (P78 n'est plus partiel ; SM-04 reste présent pour la clé, sa part « bande » est JAMAIS FAITE ; UK-10 à confirmer) · ABSENT 16 = LIVRÉ ailleurs 9 (P74, P75, GF-20, GF-21, PN-08, KS-04, KS-12, UK-05 ; VW-02 sur une vieille branche du 39) + JAMAIS FAIT 7 (P71, SM-15, ST-04, MT-06, UK-07, VW-04, VW-05) · NON PROUVÉ 1 (VW-03).
