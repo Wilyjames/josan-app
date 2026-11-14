@@ -16,3 +16,4 @@ Mesure M4 : mêmes fichiers joués sur la prod (86cba9abef), l'ancienne tête (c
 Build : vert.
 - 12:49Z : rollen-inventar-wache fermé au gel (m4/t39-rollen-1114 @158a2eebc2, quatre yeux SOCLE, 13/13). Gel = @cb0202b0ba.
 - 12:58Z : a1-stamm-konten-404 fermé au gel (nav37 @f4b69218c2, 3/3). Gel = @e5aa6faa42.
+- 13:02Z : t36 e1 ×2 fermés au gel (M5 s-maplan37 @192241bef1, fixtures régénérées, t36 39/39). Gel = @2e374e8ba3.
