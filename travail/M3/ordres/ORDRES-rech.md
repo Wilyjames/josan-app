@@ -1,6 +1,6 @@
 # ORDRES — rech (audit axe 2, par les ordres) · PROD @86cba9abef · lecture seule
 
-Rendus : (1) 6 branches, 41 défauts ; (2) GESAMT-K4 G1…G45 : EN PROD 23 (dont G23 partiel), NON VÉRIFIÉ 22. (3) Bereiche 01–20 hoch : 46 défauts, EN PROD 27, NON VÉRIFIÉ 19. (4) lot-* : 108 identifiants AUD, EN PROD 107 (104 avec marque dans le code), PAS EN PROD 1 (AUD-D17-009 retiré du lot). (5) mittel/klein de 19 rapports : 184, EN PROD 71, NON VÉRIFIÉ 113. Non couvert : mittel/klein des 21 rapports à autre format (02 sans B-numéro…, 04, 07, 12, 22–25, 27–40).
+Rendus : (1) 6 branches, 41 défauts ; (2) GESAMT-K4 G1…G45 : EN PROD 23 (dont G23 partiel), NON VÉRIFIÉ 22. (3) Bereiche 01–20 hoch : 46 défauts, EN PROD 27, NON VÉRIFIÉ 19. (4) lot-* : 108 identifiants AUD, EN PROD 107 (104 avec marque dans le code), PAS EN PROD 1 (AUD-D17-009 retiré du lot). (5) mittel/klein de 19 rapports : 184, EN PROD 71, NON VÉRIFIÉ 113. Non couvert : mittel/klein des 21 rapports à autre format (rapports 04 07 12 22 23 24 25 27 28 29 30 31 32 33 34 35 36 37 38 39 40 ; leurs hoch sont couverts par GESAMT-K4 et la liste K3).
 NON COUVERT (bloqué : limite d'usage hebdomadaire du compte atteinte, reprise 17.11 19:00 Berlin) : audit/business-01…40, business-gesamt, business-gesamt-k4, business-0911, audit/lot-* (15 branches de correctifs).
 Note : pour ecrans-0911, fix-p13, hotfix-start, integration, aucune .md de rapport dans leurs commits ; source = message de commit (branche:commit).
 
