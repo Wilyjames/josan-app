@@ -499,3 +499,10 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Hotfix-uk recadré rendu @78957eb079 : revert 8 commits, témoin 7/7 avec mutations. Pas de pose ; le test ira en cerise 41/42.
 - Hotfix lecture en série : socle-reseau a établi le mécanisme (une paire = get unitaire zeilen puis tables), mais pas encore la boucle. M4 : les 18 clés sont de domaines zeilen, pas plan:week. Méthode donnée : une pile par clé au banc. OUI au correctif en 2 parties.
 - M3 et M5 : en veille.
+
+## 23:57Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 0 erreur (des info et des warnings de connexion).
+- Archiv-raus : lancé puis ANNULÉ par le propriétaire (23:52Z) → APRES-43.
+- Hotfix lecture en série : piste M4, praesenz → invalidation du chat (echtzeitKarte l.201) → boucles sérielles chat:konv (chat/repository.js). Attente de la preuve au banc (socle-reseau).
+- M5 (ackg) a raison : si le hotfix touche echtzeitKarte, la correction doit aller dans le GÉNÉRATEUR, ou dans sa règle. Sinon, la régénération du gel 42 l'écraserait. Consigne transmise à M6.
+- M3 et M5 : en veille.
