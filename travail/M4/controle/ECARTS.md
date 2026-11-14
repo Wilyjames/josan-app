@@ -224,3 +224,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - ÉCART DE TRAIN : M4 a dit « fusion au 41 : H7 puis C9 », mais la branche s'appelle t42 et la ligne est dans lignes/T42/H7.txt. 850f0d4ca0 n'est pas dans le candidat 41 → M4 tranche 41 ou 42.
 - Point à trancher : scripts/porte-rendu.mjs + couloirs.json, PERF a assoupli SA porte (option --gel + marques de couloir ; 35 cas, 3 témoins de refus). Changer une porte commune exige l'accord de M4.
 - MaSchlank.jsx (04-16, c7cb9b63dd) est aussi dans le lot : ce n'est pas un des « 4 fichiers de code » annoncés, mais il était déjà rendu à 12:34Z.
+
+## 13:42Z
+- ASM-40 @c379df9428 : contient le gel 1d36fd43c5 et dd7a305bff. echtzeitKarte.js = celle du gel à l'octet, 0 trailer.
+- CONFIRMÉ par commande : `node scripts/echtzeit-karte.mjs --check` dans un worktree jetable du 40 → exit 1, la carte est PÉRIMÉE sur le 40. Il lui manque state:unterkunft_probleme (UK-01) et state:wa_ohne (P18 D5), d'après ASM-40. Le 41 et le 42 le seront aussi. → décision M4 : qui régénère, avec quel accord. L'accord du propriétaire de 13:35Z ne visait que le gel.
+- ASM-40 aveu : il a lancé le générateur sans --check (réécriture), puis l'a remis par checkout, rien commis. Vérifié : la carte du 40 = celle du gel. Pas d'écart durable. Règle à retenir : toujours --check pour lire.
+- SOCLE corrige son verdict : ③ audit.domaene « app » → « ln », confirmé (l.69-71). ① et ② revérifiés avec la règle « remonter l'identifiant » : ils tiennent.
