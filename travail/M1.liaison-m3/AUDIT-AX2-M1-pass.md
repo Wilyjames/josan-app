@@ -1,6 +1,9 @@
 # AUDIT AX2-M1-pass — ordres de la passation M1 et des relèves (passation/M1-SUITE, passation/M1-M3, m1/releve-*, a/releve-*)
 Écrit par M1.liaison-m3 (clone M5). LECTURE SEULE. Prod = origin/coord/train-ecrans-5 @86cba9abef ; 39 = origin/a/train39b-1113 @536a7f2678. Version : 14.11 05:56Z.
 
+> **ÉTAT À 05:57Z (arrêt sur ordre M5 …tt5p) : poussé en l'état.** LU : toutes les sources listées en Méthode, et tous les sha cités. NON FAIT : (a) les lignes « PAS EN PROD » à 50–89 % (36 sha) ne sont pas jugées une à une (squash partiel ou ligne modifiée après coup possible) ; (b) les ordres SANS sha des 30 fiches fenetres/ (attentes, questions) ne sont pas tous en section 2 : seuls ceux de TOUT-POUR-A et PROGRAMME-ALLUMAGE y sont ; (c) l'état réel des interrupteurs en base n'est pas lu (HALTE) ; (d) les prompts-1111/*.txt de a/releve-chef-lib-1111 ne sont pas lus (consignes, pas des ordres datés).
+
+
 ## Méthode (reproductible)
 - Sources lues en entier : 43 fichiers (1784 lignes) de passation/M1-SUITE et passation/M1-M3 ; m1/releve-m1-1111 @851132460d (RELEVE-M1, ETAT-M1, ANNUAIRE-M1, TETES-0955Z) ; a/releve-chef-lib-1111 @26acce4c56, a/releve-chef-qualite-1111 @8ab1c63163, a/releve-chef-train-1111 @2089268c3b, a/releve-chef-uniques-1111 @d4c7719e6c (RELEVE-A.*.md, 962 lignes).
 - Chaque « branche @sha » citée = un ordre ou un lot (894 citations, 602 sha hors commits du bus). Pour chaque sha : (1) ancêtre de la prod ? (git merge-base --is-ancestor) ; (2) sinon, lignes de code ajoutées (diff merge-base..sha, sans .md/.txt/.json/.csv/.log) cherchées mot pour mot dans les fichiers de la prod et du 39 : ≥ 90 % = posé par squash ou reprise (le 38 a été posé par squash) ; (3) sinon PAS EN PROD, avec la branche et les pourcentages prod / 39.
