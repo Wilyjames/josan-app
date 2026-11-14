@@ -29,7 +29,7 @@
 //  Wächter-Zeile). Bis dahin antwortet die Tür « nicht_angemeldet » und chat
 //  liest den Blob — der Schalter ist gefahrlos schon setzbar.
 // ============================================================
-import { liesZeile } from "../data/backendFlag.js";
+import { liesZeile } from "../data/backendFlag.js"; import { blobAus } from "../data/blobAus.js";   // E3 : « blob aus » vient d'un module-feuille, PAS d'un export neuf de backendFlag.js — 141 bancs doublent backendFlag (ANTI-RECIDIVE piege 1)
 import { ZEILEN_DOMAENEN } from "./schreibZeile.js";
 
 /** Lese-Domänen ohne Eintrag in ZEILEN_DOMAENEN : chat (Schlüssel chat:konv:<id>) ;
@@ -56,7 +56,17 @@ export function liesZeileDomaene(key) {
 /** Die Domäne, wenn DIESER Browser den Schlüssel aus den Zeilen lesen soll ; sonst null. */
 export function liesZeileFuer(key) {
   const d = liesZeileDomaene(key);
-  try { return d && liesZeile(d) ? d : null; } catch { return null; }
+  try { return d && (liesZeile(d) || blobAus(d)) ? d : null; } catch { return null; }
+}
+
+/** K1-BAU-ZEILE-C : Blob aus für die Domäne des Schlüssels (Hinweis der Karte) — dann NIE der Blob. */
+export function blobAusFuer(key) {
+  const d = liesZeileDomaene(key);
+  try { return !!d && blobAus(d); } catch { return false; }
+}
+/** Der sichtbare Lesefehler bei Blob aus (storage.js sGet meldet ihn, lib/leseFehler.js). */
+export function zeileFehlt(key, grund) {
+  return Object.assign(new Error("Zeilen von " + key + " unvollständig (Blob aus" + (grund ? ", " + grund : "") + ") — der eingefrorene Blob wird nicht gelesen"), { code: "ZEILE_FEHLT", grund: grund || null });
 }
 
 // 04.11.2026 · AUD-D20-G5-002 (Business-Audit) — « nicht_angemeldet » et « aus » sont des réponses de DOMAINE (migration
@@ -96,6 +106,9 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
         try { text = JSON.stringify(JSON.parse(z.value)); } catch { continue; }   // die Schreibweise des Browsers (wie JSON.stringify den Blob schreibt)
         aus.set(z.key, { value: text, version: z.version == null ? null : Number(z.version), am: z.am || null, da: true, quelle: "zeilen" });
         messung.zeilen += 1;
+      } else if (z.quelle === "fehler") {   // ZEILE-C : Blob aus und eine Lücke — sichtbar, nie der Blob
+        aus.set(z.key, { fehler: zeileFehlt(z.key, z.grund) });
+        messung.fehler += 1;
       } else {
         messung.blob += 1;
         const g = String(z.grund || "blob");
@@ -111,7 +124,9 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
     if (kandidat(key)) {
       const m = await lesen([key], sig);
       const r = m && m.get(key);
+      if (r && r.fehler) throw r.fehler;
       if (r) { merken(key, r); return r; }
+      if (!m && blobAusFuer(key)) throw zeileFehlt(key, "tuer");   // ZEILE-C : die Tür antwortet nicht — nie der eingefrorene Blob
     }
     return get0.call(this, key, frisch, opts);
   };
@@ -121,6 +136,8 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
       const liste = Array.isArray(keys) ? keys : [];
       const zk = liste.filter(kandidat).slice(0, 60);
       const m = zk.length ? await lesen(zk, sig) : null;
+      if (!m && zk.some(blobAusFuer)) throw zeileFehlt(zk.find(blobAusFuer), "tuer");
+      if (m) for (const r of m.values()) if (r && r.fehler) throw r.fehler;
       if (!m || !m.size) return viele0.call(this, keys, opts);
       const rest = liste.filter((k) => !m.has(k));
       const aus = rest.length ? { ...((await viele0.call(this, rest, opts)) || {}) } : {};
