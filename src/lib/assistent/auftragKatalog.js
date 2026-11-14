@@ -220,7 +220,7 @@ function zielVon(l) {
     //  das zeigt » : le plan ne montre ni l'un ni l'autre. La grammaire lit ces
     //  deux objets ; ils ont leur écran (le profil sans la vue reçoit le refus
     //  de `go`, pas le plan à la place).
-    tankbeleg: "fuel", urlaub: "abwesenheiten",
+    tankbeleg: "fuel", urlaub: "abwesenheiten", krank: "abwesenheiten",   // G3 : « krank » n'est lu que sous zusatz ["antrag"]
   };
   return nach[l.objekt] || "plan";
 }
@@ -250,7 +250,7 @@ export function zuAuftrag(lesart, opt = {}) {
   //  VERBE et son OBJET ; ce qui lui manque se dit ensuite, champ par champ.
   //  (Un seul ordre du catalogue porte un `braucht`, et son verbe n'est partagé
   //  avec aucun autre : la reconnaissance ne devient donc pas ambiguë.)
-  const treffer = ORDNUNG.find((o) => o.verben.includes(l.verb)
+  const treffer = [...ORDNUNG, ...ZUSATZ_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz))].find((o) => o.verben.includes(l.verb)   // G3 : les ordres ajoutés seulement sur demande
     && (!o.objekte || o.objekte.includes(l.objekt)));
   if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
 
@@ -285,3 +285,36 @@ export const auftragTitel = (id) => {
   const o = ORDNUNG.find((x) => x.id === txt(id));
   return o ? o.titel : null;
 };
+
+// ============================================================
+//  G3 · 12.11.2026 — DEUX DEMANDES DU MITARBEITER DE PLUS, SUR DEMANDE SEULEMENT.
+//  Même forme que `urlaub-beantragen` (niveau « zeigen », porte `gehZu` vers le
+//  formulaire de la maison ; la personne envoie elle-même). Elles ne sont lues
+//  que si l'appelant le demande (`zuAuftrag(l, { zusatz: ["antrag"] })`, avec
+//  `lesen(t, { zusatz: ["antrag"] })`) : sans cela, le catalogue est celui d'hier
+//  et `AUFTRAG_IDS` ne change pas. L'hôte le demande derrière `josan.antrag_arten`.
+// ============================================================
+export const ZUSATZ_ORDNUNG = Object.freeze([
+  {
+    id: "krank-melden", zusatz: "antrag",
+    verben: ["melde", "krank"],
+    objekte: ["krank"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Krankmeldung senden",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", modal: "krank" },
+        "Die Krankmeldung öffnen; abgeschickt wird erst dort, mit deinem Ja"),
+    ],
+  },
+  {
+    id: "material-anfragen", zusatz: "antrag",
+    verben: ["brauche"],
+    objekte: ["material"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Material anfragen",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", modal: "sonstige" },
+        "Einen Sonstigen Antrag für Material öffnen; abgeschickt wird erst dort, mit deinem Ja"),
+    ],
+  },
+]);
