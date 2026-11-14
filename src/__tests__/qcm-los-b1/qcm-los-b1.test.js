@@ -70,7 +70,7 @@ describe("QCM B5 · unbezahlte Abwesenheit und 7. Krankheitswoche", () => {
   });
   it("der Lohn-Monat zeigt beide Hinweise", () => {
     const lb = lies("src/modules/lohn/components/LohnBereich.jsx");
-    expect(lb).toContain("<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />");   // réécriture déclarée 12.11 (m2/fix-conges-1111) : B5 reçoit aussi le compte Urlaub de la Verwaltung
+    expect(lb).toContain("<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />");   // réécriture déclarée 13.11 (B5, m3/b5-entscheidung-39-1113) : B5 reçoit aussi le profil et le toast (décision du Lohnmanager, clé AUS) ; avant : 12.11 (m2/fix-conges-1111) le compte Urlaub
     const c = lies("src/modules/lohn/components/AbwesenheitHinweise.jsx");
     expect(c).toContain("krankAbSiebterWoche({ antraege: antraege || [], monat, heute: h })");
     expect(c).toContain("urlaubKuerzungUnbezahlt({ antraege, name: ma.name, jahr, anspruch })");
