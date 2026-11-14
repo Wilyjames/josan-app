@@ -195,7 +195,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 H6 | 41 | M4 | M4.lohn-pause | PRÉVU | — | — | Démarrage salarié : catalogue « Heute » attendu (wennMaSteht) ; parts  |
 | P2 H8 | 41 | M4 | M4.sakra-team | PRÉVU | — | — | Diagnose : registres servis sans les champs inutiles (plugin de build) |
 | P2 I3 | 41 | M4 | M4.s-lib37 | PRÉVU | — | — | sGetPraefix / sGetViele signalent leurs erreurs de lecture (famille pl |
-| P2 J1 | 41 (part App.jsx par le jeton, le reste | M4 | M4.nav37b | PRÉVU | — | — | T31 : fenêtres et boutons « fermer » utilisables au clavier et au lect |
+| P2 J1 | 41 (part App.jsx par le jeton, le reste | M4 | M4.nav37b + part MaPlan → M3.plan-b (après P18, 41) | PRÉVU | — | — | T31 : fenêtres et boutons « fermer » utilisables au clavier et au lect |
 | P2 K1 | 41 | M4 | M4.sakra-team | PRÉVU | — | — | Gate Sweep : chaque contrôle « nicht gespielt » dit pourquoi ; garde ㉒ |
 | P2 L4 | 41 | M4 | M4.plan-update | PRÉVU | — | — | Rappel d'échéance des tâches envoyé tout seul une fois par jour |
 | P3 P37 | 41 | M3 | ? | PRÉVU | — | — | Wochenplan dispo-saldo : grille sans hauteur bornée (plus de poignée . |
@@ -510,3 +510,21 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | AJ R10 | 43 (ajout) | M4 | ? | PRÉVU | — | — | porte e42_40 (lire état prod d'abord) |
 | AJ UK-12 | 41 (ajout) | M5 | ? | PRÉVU | — | — | déjà en prod : retirer du 41 après contrôle visuel |
 | AJ chunkplan-39 | 39 (ajout E22) | M4 | M4.PERF (fichier) / M2.chef-serveur-2 (auteur) | AU TRAIN | m2/chef-serveur-2-chunkplan-39-1114 @26563862fb dans 0a05ed208b | 2026-11-14T09:39Z | groupe « demodata » chunk-plan.mjs |
+
+## Train 38 (en prod depuis d1566eb86a) — allumages en attente
+
+Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24/24, ANON 0, SANS_CLASSE 0, APP_STATE 102/102). Contrôle visuel CSS 38 (nav-regel 1-264) NON prouvé → demandé à nav37.
+
+| clé | état prod | état suivi | condition | date UTC |
+|---|---|---|---|---|
+| `abwesenheit:aenderung_nach_genehmigung` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `app_state.datei_waise_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `app_state.fileindex_dispo_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `app_state.ma_schreiben_nur_regel` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `fuhrpark:fahrzeug_notiz_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `fuhrpark:fuehrerschein_tl_el` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `fuhrpark:schaden_jedes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `fuhrpark:schaden_nur_eigenes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `ma_wochen_index` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `planung:archivierte_woche_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
+| `uebernahme:rueckgabe_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
