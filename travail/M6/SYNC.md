@@ -22,3 +22,10 @@
 - ACCUSÉS reçus : CTRL (conforme aux têtes d'origin ; il attend REPRIS pour écrire), ASM-41-42, ASM-40, A.mig, a2-droits (à recompléter : VERLAUF LU + origin). DIAG et SOCLE-RESEAU : ACK des sessions archivées, nuls.
 - EN COURS : avant chaque REPRIS, j'attends « VERLAUF LU » + la confirmation de CTRL que l'ancienne est propre (tout poussé).
 - À TRANCHER (M4) : proposition M3 (5 fenêtres libres porteuses des JAMAIS FAITS, même train).
+
+## 2026-11-14 18:00Z
+- FAIT : protocole § 12 adopté. PRÊT × 13 envoyé à M4 (…odrf). CTRL : « VERLAUF LU » demandé, puis PRÊT CTRL.
+- VU : PROD 39 faite par M4 à 17:49Z (index-B38gCppZ.js, 030100 seule absente, err24 0). À moi après REPRIS CTRL : allumages 38 un par un + mn8 (feu M4 DECISIONS 17:51Z).
+- FAIT : err24 production 0,6 h = 0 erreur.
+- CTRL (17:53Z) : 40 @8d89d9d126, 41 @3807f82b82, 42 @c807054c9b. Recascade 40 → 41 → 42 en retard. ASM-41-42 ancienne pas propre (outils-ferme). Passe 6 de couverture : résultat avant 18:40Z.
+- À TRANCHER (M4) : fenêtres libres de M3 (échéance 18:05Z) ; FEHLER I1/I2/I4 → DIAG (reco).
