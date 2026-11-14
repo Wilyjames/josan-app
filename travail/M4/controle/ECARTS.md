@@ -246,3 +246,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - RAPPELS liens v2 @371953d73f (m4/t39-liens-1114-v2) : sur 8c2971bf27, avec kontrollen 88723899cf fusionné (51ad2d73e8). Delta propre = 2 artefacts (LIENS-LAUF-4.json, LIENS-PLAN.json), 0 trailer. merge-tree avec le gel 1d36fd43c5 : 0 conflit ; avec ba04-8 c6d43e3407 : 0 conflit. Bancs 695/697 selon RAPPELS.
 - RISQUE D'ORDRE : liens est généré sur kontrollen NON corrigé (③ recht "dateien", domaene "app") et SANS ba04-8, qui touche durchfuehrung/repository.js. Si la correction de DIAG ou ba04-8 change les portes ou les gestes, les deux artefacts seront périmés. Reco : ba04-8 puis kontrollen corrigé au gel, puis liens régénéré EN DERNIER sur ce gel, rejoué par liens.test.js.
 - ASM-40 @9dcb87cf19 : suite de c379df9428, F6 seul (planung.js + banc), 0 trailer.
+
+## 13:47Z — kontrollen @8f006db6c7 (DIAG)
+- Suite de 88723899cf, 3 fichiers, 0 trailer. Les 2 recalages sont posés (300→303, 562→565) ; ③ domaene → "ln" est fait.
+- PAS ENCORE FAIT, vérifié par commande : ③ recht.bereich est toujours "dateien" (le code juge sur "ln") ; les citations ① « l.80 » / « l.83-87 » et ④ « l.478 » sont inchangées ; ③(b) zweifel l.455 aussi. Renvoyé à DIAG (DÉCIDÉ CTRL, correction de son propre livrable signalée par les quatre yeux).
+- liens ⑨ (DIAG) : option (b), liens régénéré EN DERNIER sur le gel final par RAPPELS. DIAG ne touche pas la table.
+- 41 (DIAG @2f7b0a55c2) : le pin l1b-faul-vorladen.test.js:138 doit être recalé (groupe optionnel registerProjektionPlugin) → jeton M4.
