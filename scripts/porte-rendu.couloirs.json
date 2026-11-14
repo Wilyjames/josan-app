@@ -77,7 +77,7 @@
         "scripts/porte-rendu.mjs",
         "scripts/porte-rendu.couloirs.json"
       ],
-      "marques": ["perf-", "/perf/", "porte-rendu"]
+      "marques": ["perf-", "perf/", "porte-rendu"]
     },
     "DATENCENTER": {
       "zones": [

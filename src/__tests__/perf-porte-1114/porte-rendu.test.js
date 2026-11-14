@@ -468,7 +468,7 @@ describe("la porte en ESCALIER : le banc et la fiche que CE couloir a écrits", 
   // reconnaît. Les témoins ci-dessous prouvent qu'elle ne reconnaît QUE celui-là.
 
   /** gel → (t41 : crée les fichiers) → (t42 : les modifie). Rend les trois refs. */
-  function escalier(neufs, aenderung) {
+  function escalier(neufs, aenderung, loeschen = []) {
     const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
     mkdirSync(path.join(wo, "scripts"), { recursive: true });
     cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
@@ -482,6 +482,7 @@ describe("la porte en ESCALIER : le banc et la fiche que CE couloir a écrits", 
     for (const [f, txt] of Object.entries(neufs)) { mkdirSync(path.join(wo, path.dirname(f)), { recursive: true }); writeFileSync(path.join(wo, f), txt); }
     const base = c("t41 : le couloir crée son banc");
     for (const [f, txt] of Object.entries(aenderung)) { mkdirSync(path.join(wo, path.dirname(f)), { recursive: true }); writeFileSync(path.join(wo, f), txt); }
+    for (const f of loeschen) rmSync(path.join(wo, f), { force: true });
     c("t42 : son auteur le corrige");
     return { wo, gel, base };
   }
@@ -532,5 +533,48 @@ describe("la porte en ESCALIER : le banc et la fiche que CE couloir a écrits", 
     const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
     expect(r.code, "un banc qui existait au gel appartient à son auteur").toBe(1);
     expect(r.aus).toMatch(/modifié, pas créé/);
+  });
+  // ---- v2 : les trois trous trouvés par a2-droits le 14.11, chacun borné ----
+
+  it("㉕ --gel introuvable : la porte NE JUGE PAS (code 2), elle ne laisse pas tout passer", () => {
+    const f = "src/__tests__/perf-h6-1114/h6-tabbar.test.js";
+    const { wo, base } = escalier({ [f]: "// t41\n" }, { [f]: "// t41\n// corrigé\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", "d0d0d0d0d0"]);
+    expect(r.code, "un gel qu'on ne peut pas lire n'est pas un gel").toBe(2);
+    expect(r.aus).toMatch(/--gel « d0d0d0d0d0 » est introuvable/);
+    expect(r.aus, "et elle dit pourquoi elle s'arrête").toMatch(/ne juge pas/);
+  });
+
+  it("㉕bis --gel qui n'est PAS un ancêtre de la base : code 2 aussi", () => {
+    const f = "src/__tests__/perf-h6-1114/h6-tabbar.test.js";
+    const { wo, base } = escalier({ [f]: "// t41\n" }, { [f]: "// t41\n// corrigé\n" });
+    const tete = git(wo, "rev-parse", "HEAD").trim();   // descendant de la base, donc pas un ancêtre
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", tete]);
+    expect(r.code).toBe(2);
+    expect(r.aus).toMatch(/n'est PAS un ancêtre de la base/);
+  });
+
+  it("㉖ un banc marqué, né après le gel puis SUPPRIMÉ : REFUS — retirer n'est pas corriger", () => {
+    const f = "src/__tests__/perf-h6-1114/h6-tabbar.test.js";
+    const { wo, gel, base } = escalier({ [f]: "// t41\n" }, {}, [f]);
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.code, "une suppression de banc passe par quatre yeux, toujours").toBe(1);
+    expect(r.aus).toMatch(/modifié, pas créé/);
+  });
+
+  it("㉗ la marque ne vaut qu'au DÉBUT d'un segment : m3-perf-lohn-1114 n'est pas à PERF", () => {
+    const f = "src/__tests__/m3-perf-lohn-1114/lohn.test.js";
+    const { wo, gel, base } = escalier({ [f]: "// t41, fenêtre M3\n" }, { [f]: "// retouché par PERF\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.code, "« perf- » en milieu de nom n'est pas la marque de PERF").toBe(1);
+    expect(r.aus).toMatch(/pas né après le gel sous une marque de PERF/);
+  });
+
+  it("㉘ et la marque vraie marche toujours : perf-h6-1114/ passe", () => {
+    const f = "src/__tests__/perf-h6-1114/h6-tabbar.test.js";
+    const { wo, gel, base } = escalier({ [f]: "// t41\n" }, { [f]: "// t41\n// six onglets\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--gel", gel]);
+    expect(r.aus).toMatch(/PASSE\s+2\. les fichiers touchés/);
+    expect(r.aus).toMatch(/nés après le gel/);
   });
 });

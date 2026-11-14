@@ -162,11 +162,32 @@ const NEBEN = ["src/__tests__/**", "docs/schalter/**", "docs/**"];
 // PAS au gel et (2) porte la marque du couloir dans son chemin est traité comme
 // NEUF, même modifié : c'est le couloir qui l'a écrit. Sans `--gel`, rien ne change
 // — la porte reste stricte et le dit.
+// v2 (relecture a2-droits du 14.11) : la v1 laissait passer ② dans TROIS cas, et
+// chacun est bordé ici par un témoin.
+//  ① un `--gel` introuvable rendait `imGel` toujours faux, donc TOUT banc marqué
+//     passait. Un gel qu'on ne peut pas lire n'est pas un gel : la porte s'arrête
+//     en code 2 (« je ne sais pas ») au lieu de juger sur du vide. Et il doit être
+//     un ANCÊTRE de la base, sinon « né après le gel » ne veut rien dire.
+//  ② un banc marqué, né après le gel puis SUPPRIMÉ, passait comme « modifié par
+//     son auteur ». Retirer un banc n'est pas le corriger : seul `M` compte.
+//  ③ « perf- » était cherché comme sous-chaîne, donc src/__tests__/m3-perf-lohn-1114/…
+//     passait pour PERF. Une marque ne vaut qu'au DÉBUT d'un segment de chemin.
 const GEL = opt("--gel");
 const MARQUES = COUL.marques || [];
+if (GEL) {
+  let gelSha = null;
+  try { gelSha = sh("git", ["rev-parse", "--verify", `${GEL}^{commit}`], { stdio: "pipe" }).trim(); }
+  catch { console.error(`porte-rendu : --gel « ${GEL} » est introuvable dans ce dépôt. Un gel qu'on ne peut pas lire ne peut pas servir de référence : la porte ne juge pas.`); process.exit(2); }
+  try { sh("git", ["merge-base", "--is-ancestor", gelSha, BASE], { stdio: "pipe" }); }
+  catch { console.error(`porte-rendu : --gel « ${GEL} » (${gelSha.slice(0, 10)}) n'est PAS un ancêtre de la base ${BASE}. « Né après le gel » n'aurait alors aucun sens : la porte ne juge pas.`); process.exit(2); }
+}
+/** Une marque ne vaut qu'au début d'un segment : « perf- » prend perf-h6-1114/,
+ *  pas m3-perf-lohn-1114/. */
+const markePasst = (f, m) => new RegExp("(^|/)" + m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(f);
 const imGel = (f) => { try { sh("git", ["cat-file", "-e", `${GEL}:${f}`], { stdio: "pipe" }); return true; } catch { return false; } };
-/** Un banc/fiche né APRÈS le gel et marqué par ce couloir : il est à lui. */
-const eigenesNeben = (f) => !!GEL && MARQUES.length > 0 && MARQUES.some((m) => f.includes(m)) && !imGel(f);
+/** Un banc/fiche MODIFIÉ (ni ajouté ni retiré), né APRÈS le gel et marqué par ce
+ *  couloir : il est à lui. Une SUPPRESSION n'est pas une correction. */
+const eigenesNeben = (f, stand) => !!GEL && stand === "M" && MARQUES.length > 0 && MARQUES.some((m) => markePasst(f, m)) && !imGel(f);
 const draussen = [], fremd = [], erlaubt = [], eigen = [];
 for (const { datei, stand } of dateien) {
   if (inZonen(datei, COUL.zones || [])) continue;
@@ -176,7 +197,7 @@ for (const { datei, stand } of dateien) {
   if (inZonen(datei, KARTE.jeton) || inZonen(datei, KARTE.jamais) || (!migrOk && inZonen(datei, KARTE.migrations))) continue;  // déjà dit en ③
   if (inZonen(datei, NEBEN)) {
     if (stand === "A") continue;
-    if (eigenesNeben(datei)) { eigen.push(datei); continue; }
+    if (eigenesNeben(datei, stand)) { eigen.push(datei); continue; }
     fremd.push(`${datei} (modifié, pas créé${GEL ? `, et pas né après le gel sous une marque de ${COULOIR}` : " — donne --gel <ref> si c'est ce couloir qui l'a écrit"})`);
     continue;
   }
