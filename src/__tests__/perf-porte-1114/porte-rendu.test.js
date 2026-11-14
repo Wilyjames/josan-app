@@ -156,6 +156,23 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     expect(r.aus, "la VRAIE clé, elle, est réclamée").toMatch(/perf:start_nach_laden \(clé client\) → absente/);
   });
 
+  it("⑦quater un mot d'interrupteur SANS aucune clé lisible : « NE SAIT PAS », jamais un vert muet", () => {
+    // Diagnostic ⑦ (VERLAUF, 14.11) : 99 lectures neuves sur 109 invisibles au 41.
+    // schalterWort est vrai dès qu'un MOT d'interrupteur paraît, mais une clé n'est
+    // reconnue qu'à sa PLACE (*_SCHALTER = "littéral", schalterAn("littéral")…).
+    // Une clé passée par une VARIABLE laissait donc l'ensemble des clés VIDE : rien
+    // à reprocher, donc fehlt vide, donc PASSE — la porte disait oui sans avoir rien lu.
+    const { wo, base } = neu0({ "src/lib/imLeerlauf.js": [
+      'import { DOMAENE } from "./domaene.js";',
+      "export const an = () => schalterAn(DOMAENE);",
+      "",
+    ].join("\n") });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(r.aus, "vert muet : la porte a dit PASSE sans avoir lu une seule clé").not.toMatch(/PASSE\s+7\./);
+    expect(r.aus, "elle doit dire qu'elle ne sait pas").toMatch(/NE SAIT PAS\s+7\./);
+    expect(r.aus, "et nommer la raison, pas seulement se taire").toMatch(/aucune clé n'a pu être lue/);
+  });
+
   it("⑧ un banc qui EXISTE et qu'on modifie : la porte ne tranche pas seule", () => {
     const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
     mkdirSync(path.join(wo, "scripts"), { recursive: true });
