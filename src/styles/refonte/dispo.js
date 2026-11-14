@@ -319,14 +319,11 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .pa2-satz>.pa2-satz-feld{min-height:40px;box-sizing:border-box}
 .dispo-plan .pa2-satz>.pa2-btn{min-height:40px;padding:0 16px;border:1px solid var(--rfa-linie,var(--linie));border-radius:10px;background:var(--rfa-karte,var(--flaeche));color:var(--rfa-tinte,var(--tinte));font-size:14px;font-weight:600}
 .dispo-plan .pa2-satz>.pa2-btn:disabled{opacity:1;color:var(--rfa-leise,var(--tx-muted));background:var(--rfa-papier,var(--flaeche-tief))}
-.dispo-plan .geld-banner.reihe{padding:16px 20px;gap:10px 12px;flex-wrap:wrap;align-items:center;overflow:visible}
-.dispo-plan .geld-banner.reihe>b{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--rfa-tinte,var(--tinte))}
-.dispo-plan .geld-banner.reihe>.k2-in{min-height:40px}
+/* 14.11.2026 · RETOUR VOULU PAR LE PROPRIÉTAIRE (capture de la Dispo du bureau) : les lignes « .geld-banner.reihe » (Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Plan senden, Reihenfolge…) reprennent leur aspect d'avant le hotfix du 13.11 (styles.js .geld-banner.reihe) : les trois règles de marge, de taille d'étiquette et de champ ont été retirées d'ici. */
 @media (max-width:620px){
  .dispo-plan .pa2:not(.pa2-zeile){padding:16px}
  .dispo-plan .pa2-balken>li{grid-template-columns:minmax(0,1fr) 8ch}
  .dispo-plan .pa2-balken-b{grid-column:1 / -1;grid-row:2}
- .dispo-plan .geld-banner.reihe{padding:12px 16px}
 }
 /* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Deux règles, bornées à .dispo-plan :
    ① la bulle flottante de l'app (« J ») couvrait le coin bas-droit du corps et les « … h » des dernières lignes :
