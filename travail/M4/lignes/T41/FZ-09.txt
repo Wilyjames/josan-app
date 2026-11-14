@@ -1,0 +1,33 @@
+# FZ-09 (train 41, C6b) — LIGNES À REMPLACER dans src/legacy/App.jsx — M2.s-droits37
+# base : gel 39 @f09c18d6d6 APRÈS pose de T41/FZ-08.txt ; 4 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
+# ORDRE : poser T41/FZ-08.txt D'ABORD. Les « anciennes » l.468 et l.20188 ci-dessous sont les NOUVELLES de FZ-08.txt.
+# source : fix/k3-fg-ma @7677639ae4 (App.jsx l.468, 20188, 20189, 20335), + interrupteur fahrgemeinschaft:handfahrten_ma (read_from, "an" = EIN ; AUS par défaut : pas de lecture du Handweg, phrase « keiner » d'hier à sa place).
+# bancs qui vont avec : branche m5/t41-c6b-1114 @7a074629e0 (k3-fg-ma-07b01-handweg-in-der-ma-karte, fz09-app-schalter-aus) ; fiche docs/schalter/fahrgemeinschaft-handfahrten-ma.md.
+# vérifié à blanc sur @f09c18d6d6 + branche + FZ-08.txt + ce fichier : 8 bancs FZ-08/FZ-09 29/29 verts (avant le banc App AUS) ; 160 bancs voisins (fahrgemeinschaft/repository, logic, MaFahrzeugPanel, MaFahrgemeinschaftPanel, 22520) 2032/2032 verts ; tentatives 0.
+# schalterAn est déjà importé dans App.jsx (l.289) ; FAHRG_QK et fahrgemeinschaftRepository sont exportés par fahrgemeinschaft/repository.js.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne (blocs ci-dessous, une ligne chacun)
+
+src/legacy/App.jsx | 468
+--- ANCIENNE (exacte)
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
++++ NOUVELLE
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER, fahrgemeinschaftRepository, FAHRG_QK } from "../modules/fahrgemeinschaft/repository.js"; import { meineHandFahrten } from "../modules/fahrgemeinschaft/meineFahrten.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
+
+src/legacy/App.jsx | 20188
+--- ANCIENNE (exacte)
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const meldAn=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:meldAn&&!!clean(name)});const meineFg=meldAn?meineFgMeldungen(fgMeldQ.data||[],{maName:name}):[]; /* BA-05 AB-11 : mes signalements, relus — FZ-08 : seulement sous Schalter ma:meine_meldungen EIN (AUS = rien de plus, aucune lecture) */
++++ NOUVELLE
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const handAn=(()=>{try{return schalterAn("fahrgemeinschaft:handfahrten_ma");}catch{return false;}})();const handQ=useQuery({queryKey:FAHRG_QK,queryFn:()=>fahrgemeinschaftRepository.liste(),enabled:handAn});const meldAn=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:meldAn&&!!clean(name)});const meineFg=meldAn?meineFgMeldungen(fgMeldQ.data||[],{maName:name}):[]; /* BA-05 AB-11 : mes signalements, relus — FZ-08 : seulement sous Schalter ma:meine_meldungen EIN (AUS = rien de plus, aucune lecture) */   /* 07-B-01 (FZ-09) : le Handweg « Fahrten » (le serveur ne livre au MA que les SIENNES, 20261029180700), seulement sous Schalter fahrgemeinschaft:handfahrten_ma EIN */
+
+src/legacy/App.jsx | 20189
+--- ANCIENNE (exacte)
+  const heuteIso=isoDay(new Date());
++++ NOUVELLE
+  const heuteIso=isoDay(new Date());const hand=(handAn&&!fgQ.isLoading)?meineHandFahrten(handQ.data,{maId:me?.id,name},heuteIso):[];
+
+src/legacy/App.jsx | 20335
+--- ANCIENNE (exacte)
+      :<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
++++ NOUVELLE
+      :(handAn?null:<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}{hand.map(f=><div key={"h"+f.id} className="kf-item blau" data-testid="ma-fg-handfahrt"><div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b><span className="grow"/><span className="kf-chip blau">{f.binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div><div className="uk-fakten" style={{marginTop:6}}>{f.abfahrtZeit&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit}</span>}{f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}</div></div>)}{handAn&&!fgQ.isLoading&&!handQ.isLoading&&!meine.length&&!hand.length&&<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
