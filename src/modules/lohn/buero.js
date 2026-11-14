@@ -230,8 +230,7 @@ const _roh = {
     // question est posée à l'UNIQUE autorité (`freigabeSperre`), pas rejouée ici.
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(datum).slice(0, 7), mitarbeiterId: maId });
-    if (sperre) throw new Error(sperre);
-    if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von, bis })) throw new Error(bueroKeineStundenText({ von, bis }));   // 11.11.2026 · ENTSCHEID (G), Schalter lohn:entscheide_1111_beginn_ende (AUS = wie heute) : Beginn = Ende wird ABGELEHNT — auch mit getippter Stundenzahl (bueroPlausi.js)
+    if (sperre) throw new Error(sperre); if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von, bis })) throw new Error(bueroKeineStundenText({ von, bis }));   // 11.11.2026 · ENTSCHEID (G), Schalter lohn:entscheide_1111_beginn_ende (AUS = wie heute) : Beginn = Ende wird ABGELEHNT — auch mit getippter Stundenzahl (bueroPlausi.js)
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
@@ -421,8 +420,7 @@ const _roh = {
       if (sperre) throw new Error(sperre);
     }
     const neuVon = von != null ? von : e.von;
-    const neuBis = bis != null ? bis : e.bis;
-    if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von: neuVon, bis: neuBis })) throw new Error(bueroKeineStundenText({ von: neuVon, bis: neuBis }));   // 11.11.2026 · ENTSCHEID (G), Schalter AUS = wie heute : keine Korrektur hinterlässt Beginn = Ende
+    const neuBis = bis != null ? bis : e.bis; if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von: neuVon, bis: neuBis })) throw new Error(bueroKeineStundenText({ von: neuVon, bis: neuBis }));   // 11.11.2026 · ENTSCHEID (G), Schalter AUS = wie heute : keine Korrektur hinterlässt Beginn = Ende
     const uhr = (x) => String(x || ""), uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis)) && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis))), stundenGetippt = stunden != null && stunden !== "" && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert); const net = stundenGetippt   /* P052-1 (interrupteur lohn:buero_korrektur_uhr, AUS) : l'écran préremplit « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre recopié ne prime plus — les heures suivent l'horaire ; une Std. TAPÉE (différente de l'ancienne) reste prioritaire */
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
