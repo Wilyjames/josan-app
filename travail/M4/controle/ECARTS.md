@@ -357,3 +357,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - GF-06 (b) smart:bilanz_luecke (M4 14:35Z) : 0 conflit sur 41, smart 30/30 299/299 → ASM après A22. Fichier de lignes à corriger par déposant (relais M4→M5).
 - Rouges de base 42 : p72-d1-20 ④ ; sim5-t6u-cascade-16 ⑨ (UK famille M5.C8) → M4.
 - RAPPELS : basculer témoin m-S3b ⑤.
+
+## 14:39Z — témoin m-S3b ⑤ @6ee7990687 CONFORME (1 fichier, retourné, 0 assertion retirée, 16/16 sur 42+commit) → ASM au 42.
