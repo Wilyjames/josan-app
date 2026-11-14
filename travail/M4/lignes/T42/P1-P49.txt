@@ -1,0 +1,10 @@
+# P1 P49 (Lohn-Einstellungen, liaison au calcul) · train 42 · couloir LE-b · M3.paiea39 · branche m3/t42-le-b-1114
+# Remplacement pur (aucune insertion) ; numéro lu sur le candidat e0744362ca.
+# Interrupteur : lohn:einstellungen (valeur_ein « ein », AUS par défaut). AUS : alle() rend [] sans rien lire → le calcul garde ses constantes à l'octet.
+# Pourquoi : la liste des versions doit arriver au calcul dès le démarrage (comme konditionenAnwenden juste avant), pas seulement à l'ouverture de l'écran Lohn-Einstellungen.
+fichier : src/legacy/App.jsx
+ligne : 1626
+ancienne ligne EXACTE :
+    konditionenAnwenden(lohnKonditionen);
+nouvelle ligne :
+    konditionenAnwenden(lohnKonditionen); import("../modules/lohn/einstellungen/repository.js").then((m) => m.lohnEinstellungenRepository.alle()).catch(() => {});   // P1 P49 (lohn:einstellungen, AUS = rien lu) : les versions des Lohn-Einstellungen arrivent au calcul dès le démarrage
