@@ -517,7 +517,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 | clé | état prod | état suivi | condition | date UTC |
 |---|---|---|---|---|
-| `abwesenheit:aenderung_nach_genehmigung` | AUS | BLOQUÉ | correctif = AJOUT du 40 chez M5 (couloir C9 proposé, bus …3vht) ; App.jsx:20023 par jeton ; chatsZeilen.js par RAPPELS | 2026-11-14T09:41Z |
+| `abwesenheit:aenderung_nach_genehmigung` | AUS | BLOQUÉ | correctif = AJOUT du 40 chez M5 M1.ba-22 (m5/t40-aenderung-geste-1114) ; App.jsx:20023 par jeton ; chatsZeilen.js par RAPPELS | 2026-11-14T09:41Z |
 | `app_state.datei_waise_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.fileindex_dispo_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.ma_schreiben_nur_regel` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |

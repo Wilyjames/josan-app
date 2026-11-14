@@ -27,11 +27,13 @@ Aucun tour n'est donné avant le message de M4 « gel 39 = <commit> ».
 | 09:44Z | P3 P46 | M3.plan-b | App.jsx | 41 | oui (règle générale 09:55Z) |
 | 09:44Z | P3 P47 | M3.plan-b | App.jsx, **roles.js** | 41 | oui (règle générale 09:55Z ; roles.js autorisé au 41) |
 | 09:45Z | P3 P48 | M3.plan-b | App.jsx | 41 | oui (règle générale 09:55Z) |
-| 09:44Z | P1 P39 | M3.lu | App.jsx | 41 | oui (règle générale 09:55Z) |
-| 09:44Z | P1 P41 | M3.lu | App.jsx | 41 | oui (règle générale 09:55Z) |
-| 09:45Z | P1 P42 | M3.lu | App.jsx, styles.js | 41 | oui (règle générale 09:55Z) |
-| 09:45Z | P1 P45 | M3.lu | App.jsx | 41 | oui (règle générale ; ≠ P3 P45 plan-a) |
+| 10:21Z | P1 P39 (réduit : 18-K4/02-M5 ; 02-M6 = P3 P67 ma-a) | M3.lu | App.jsx | 41 | oui (règle générale 09:55Z) |
+| 09:44Z | ~~P1 P41~~ ANNULÉ 2026-11-14T10:29Z → M3.ma-a | M3.lu | App.jsx | 41 | oui (règle générale 09:55Z) |
+| 09:45Z | ~~P1 P42~~ ANNULÉ 2026-11-14T10:29Z → M3.ma-a | M3.lu | App.jsx, styles.js | 41 | oui (règle générale 09:55Z) |
+| 09:45Z | ~~P1 P45~~ ANNULÉ 2026-11-14T10:29Z → M3.ma-a | M3.lu | App.jsx | 41 | oui (règle générale ; ≠ P3 P45 plan-a) |
 
 ## Journal des tours
 | date UTC | fichier | train | de → à | preuve |
 |---|---|---|---|---|
+| 10:21Z | P1 P37 | M3.lu | App.jsx | 41 | oui (règle générale) |
+| 10:21Z | P3 P55, P56, P60 | M3.ma-a | App.jsx (+ styles.js pour P55) | 41 | oui (ex-lu) |
