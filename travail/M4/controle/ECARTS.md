@@ -308,3 +308,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Banc ba04-8 rejoué dans un worktree jetable : 5/5.
 - NUMEROS : aucune migration nouvelle, donc conforme. Pas d'annonce « gel 39 = » (il reste kontrollen et liens).
 - M4 14:02Z : DIAG arrête tout jusqu'aux 4 corrections de kontrollen. Si elles ne sont pas poussées à 14:12Z, M4 reprend la fiche lui-même.
+
+## 14:04Z
+- A.mig, read_from « verlauf » remise : t40 @3db04977de, t41 @a2c21e0685, t42 @eb6096c930. ETAT-CIBLE seul, « verlauf » ×1, 0 doublon, 0 trailer. Contrôlé.
+- ASM-40, acte c-eventlog @18dd8c5534 : 1 fichier, 103→104 avec trg_19b nommé + 1 expect par nom (46→47), 0 trailer. Contrôlé. Nouvelle tête 40 pour la recascade.
+- RAPPELS P101 part 1 @008cd24a8b (42) : 6 fichiers, 0 migration, 0 trailer. POINT : alleEntfernen.js écrit `const STANDARD = ["master", "chefin"]` (repli de matrice), alors que le RENDU dit « aucun nom de rôle écrit ». Rejeu de rollen-inventar-wache demandé, avec la justification.
+- VERLAUF AB-98 : lignes/T41/AB-98-aktionen.txt (l.1213 « Kraftstoff-Buchung storniert » + l.789 libellés problem_in_bearbeitung / problem_erledigt, émetteurs déjà au 41). PN-07-aktionen.txt prêt : son émetteur est entré avec c3b.
+- PERF porte-escalier : le sommet est @92937498ab (et non a9b6a0ce72) ; diff utile 850f0d4ca0..92937498ab.
