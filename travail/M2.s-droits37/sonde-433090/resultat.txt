@@ -1,0 +1,1 @@
+[sonde 433090] {"AUS/AUS":{"version":"ok","loeschen":"ok"},"zu AN / ohne AUS":{"version":"42501","loeschen":"42501"},"zu AN / ohne AN":{"version":"ok","loeschen":"42501"}}
