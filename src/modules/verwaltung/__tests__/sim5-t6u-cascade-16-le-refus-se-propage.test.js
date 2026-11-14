@@ -232,8 +232,8 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
     // posée après Material. Les deux ancres de ce banc tiennent : celle de
     // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;
-    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. Mesuré le 26.10 : la façade a glissé de 19 lignes encore, exactement ; l.1098 est au-dessus et ne bouge pas. — VW-05 · part 3 (14.11.2026, train 42, l4c-d3 @19d69730c2) : +175 lignes, TOUTES EN FIN DE FICHIER (le journal d'intentions de la cascade de l'Austritt : KASKADE_ART_AUSTRITT, AUSTRITT_ZWEIGE, les quatre gestes et la reprise) ; dans le corps, 16 lignes s'allongent et pas une ne s'insère — les ancres citées de ces bancs sont toutes AU-DESSUS et n'ont pas bougé d'un caractère. Mesure 4122.
-    expect(V.length).toBe(4122);
+    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. Mesuré le 26.10 : la façade a glissé de 19 lignes encore, exactement ; l.1098 est au-dessus et ne bouge pas.
+    expect(V.length).toBe(3947);
     // Train 12 (24.10 soir) : epingle recalee sur l'arbre fondu — 
     // unterkunft/repository.js porte le fil rearme du 24.10 (fonte deux
     // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
