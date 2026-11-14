@@ -275,7 +275,7 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
     // LAUF 4 · ma-erreichbarkeit (tour 2, bloquant 2) : `me` passe par meineFiche — le maId de la
     // SESSION d'abord, mais JAMAIS sous viewAs : la vue empruntée retombe sur maByName(nom), comme la porte.
     expect(APP, "et la vue MA résout ce nom par maByName, comme la porte (viewAs : pas de maId de session)")
-      .toContain("const me=meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id);");
+      .toContain("const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);");   // D5 (39) : recalé sur la forme sous la clé mae:client
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
       .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
