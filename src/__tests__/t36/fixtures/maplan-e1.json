@@ -1,5 +1,5 @@
 {
- "sha": "cc1fbed5397b2f5cae5818b89bb1edc98ddf868d9cd019a4a9ff98da42ad87fc",
+ "sha": "02e64ee43e6af0d36ccad4c991165efdbd6436de6b91335b948a8798ba4e7087",
  "zeilen": 727,
  "aufloesung": {
   "BST_SPERRE": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx#SPERRE",
@@ -47,6 +47,7 @@
   "dateLabel": "src/lib/dates.js#dateLabel",
   "dateiEntfernen": "src/lib/files.js#dateiEntfernen",
   "dayDate": "src/lib/dates.js#dayDate",
+  "dialogA11y": "src/lib/dialogFokus.js#dialogA11y",
   "document": "global",
   "downloadText": "src/lib/files.js#downloadText",
   "durchfuehrungRepository": "src/modules/durchfuehrung/repository.js#durchfuehrungRepository",
