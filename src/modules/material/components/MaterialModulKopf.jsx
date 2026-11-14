@@ -43,7 +43,11 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
         { text: tt("QR-Verfolgung"), onClick: () => setSeg("verfolgung"), art: "ghost", anker: "material.kopf-qr" },
       ]} />
     <ModulBereiche anker="material" bereiche={MAT_BEREICHE} aktiv={bereichVonSeg(MAT_BEREICHE, seg, "planung")} onWahl={setSeg}
-      reiterLabel={MAT_REITER_LABEL} zahlen={{ planung: knapp + pruef, lager: unterMindest, miete: mieteFaellig }} />
+      reiterLabel={MAT_REITER_LABEL} zahlen={{ planung: knapp + pruef, lager: unterMindest, miete: mieteFaellig }}
+      /* G4 (P100, décision M4 du 14.11) : la pastille dit la SOMME des n, et le clic ouvre le premier seg qui a n > 0.
+         « planung » additionne deux onglets — les Engpässe sont sur `woche`, les Rückgaben à prüfen sur `ar` — d'où la liste ORDONNÉE.
+         Sous la clé AUS (`ui:bereich_pastille_ziel`, portée par ModulBereiche), cette prop n'est pas lue : `zahlen` reste le compte d'aujourd'hui. */
+      zahlReiter={{ planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] }} />
     <SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
       platzhalter={tt("Material, Baustelle, Standort oder Artikel suchen")} kurz={tt("Material durchsuchen")} />
     {/* 11.11.2026 · HOTFIX-FLOTTE point 4 — LE RÉCAPITULATIF DE LA SEMAINE.
