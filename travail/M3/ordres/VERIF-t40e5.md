@@ -4,7 +4,7 @@ Références : PROD = origin/coord/train-ecrans-5 @86cba9abef ; 39 = origin/a/tr
 Verdicts : **EN PROD** (preuve fichier:ligne @86cba9abef) / **AU 39** (preuve dans a/train39b-1113) / **PAS EN PROD** (branche@tête, sinon « jamais écrit »). Une valeur d'interrupteur ou une mesure en prod n'est pas lisible ici : la ligne le dit, et juge seulement le code.
 Partage (M3 05:52Z) : gf38 est relu par paiea39 ; ce fichier ne traite que les NON VÉRIFIÉ d’ORDRES-rech.md — §1 les hoch, §3 les mittel et klein, au fil de l’eau. Aucun nom, aucun montant.
 
-Bilan (07:15Z au plus tard, fini à 06:2xZ) : **167 / 167** lignes NON VÉRIFIÉ d'ORDRES-rech.md relues (la ligne 3 est l'en-tête du fichier, pas un défaut). **EN PROD 74** (dont partiels, marqués « (partiel) » ou « (code de la bascule) ») · **AU 39 0** · **PAS EN PROD 90** · **MESURE, non tranchable par git 3** (05-H2, 08-B6, 19-K3). Lignes « attend la décision du propriétaire » : 12-3, 01-B7, 02-M4, 08-B5, 14-M3, 21-F5, 26-F6 (code non écrit, décision d'abord).
+Bilan (fini à 06:17Z, échéance 07:15Z) : **167 / 167** lignes NON VÉRIFIÉ d'ORDRES-rech.md relues (la ligne 3 est l'en-tête du fichier, pas un défaut). **EN PROD 74** (dont partiels, marqués « (partiel) » ou « (code de la bascule) ») · **AU 39 0** · **PAS EN PROD 90** · **MESURE, non tranchable par git 3** (05-H2, 08-B6, 19-K3). Lignes « attend la décision du propriétaire » : 12-3, 01-B7, 02-M4, 08-B5, 14-M3, 21-F5, 26-F6 (code non écrit, décision d'abord).
 
 ## 1. ORDRES-rech.md — lignes NON VÉRIFIÉ de gravité hoch (relues dans le code)
 
