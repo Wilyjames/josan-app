@@ -17,6 +17,7 @@
 // ============================================================
 import { ANFORDERUNG_TYP } from "../../anforderungen/index.js";
 import { FLUSS_ZIEL, antwortVorOrtAn } from "../../anforderungen/fuerDichAnsicht.js";   // FAUTE-A2-partiels-09 : antwortVorOrtAn
+import { p106An } from "./p106Schalter.js";   // P106 : le bouton d'un dokument_anfordern vers Profil
 
 const s = (x) => (typeof x === "string" ? x.trim() : "");
 
@@ -52,7 +53,19 @@ const ziel = (label, tab, pri = true) => ({ label, ziel: tab, pri });
 const antwort = (label, a, pri) => ({ label, antwort: a, pri });
 
 /** Une Anforderung brute (team_fuer_dich_lesen.offen[i]) → carte de chat. */
-export function anforderungKarte(a) {
+//  P106 (14.11.2026) — UNE DEMANDE DE DOCUMENT SANS AUCUNE PORTE. `dokument_anfordern`
+//  est l'un des deux types du serveur (migration 270100) sans entrée dans ANFORDERUNG_TYP :
+//  il a bien son Abteilung (HEIM_ABTEILUNG, ci-dessus, F08 du 11.11) et le titre du
+//  serveur, donc une carte EST peinte — mais `t.fluss` est null, donc `tab` est null,
+//  donc la dernière branche ci-dessous ne pose AUCUN bouton. Le Mitarbeiter lisait
+//  « envoie ce document » sans rien pour le faire : l'envers de la doctrine de la maison
+//  (« sans handler, pas de bouton » — un écran qui demande sans porte est pire encore).
+//  La cible n'est pas à inventer, elle est DÉJÀ TRANCHÉE ailleurs :
+//  anforderungen/fuerDichAnsicht.js l.40 — « TRANCHÉ D1 : Dokument senden → Profil
+//  (Meine Nachweise) » — et le libellé existe (KARTEN_TEXT.nachweise). On ne déplace pas
+//  la carte de fil pour autant : son Abteilung reste « einsatzleitung » (arbitrage CTRL
+//  du 18:01Z), parce qu'un déplacement de fil est une autre décision.
+export function anforderungKarte(a, opts) {
   if (!a || !a.id || !(ANFORDERUNG_TYP[a.typ] || (HEIM_ABTEILUNG[a.typ] && s(a.titel)))) return null;   // F08 : erinnerung / dokument_anfordern → titre du serveur
   const t = ANFORDERUNG_TYP[a.typ] || { ma: s(a.titel), fluss: null };
   const d = a.details && typeof a.details === "object" ? a.details : {};
@@ -68,6 +81,7 @@ export function anforderungKarte(a) {
   else if (a.typ === "ln_anfordern") knoepfe = [ziel(KARTEN_TEXT.ln, "plan")];
   else if (a.typ === "aushang_lesebestaetigung") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gelesen, { ja: true }, true), ziel(KARTEN_TEXT.aushangOeffnen, "chat")] : [ziel(KARTEN_TEXT.gelesen, "chat")];   // FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, « Gelesen & verstanden » répond sur place ; le lien reste à côté
   else if (a.typ === "wochenplan_senden") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gesehen, { ja: true }, true), ziel(KARTEN_TEXT.plan, "plan")] : [ziel(KARTEN_TEXT.plan, "plan")];   // OUI M1 …4q8n : sous EIN, « Gesehen » répond sur place ; le lien Plan reste
+  else if (a.typ === "dokument_anfordern" && !tab && p106An(opts)) knoepfe = [ziel(KARTEN_TEXT.nachweise, "profil")];   // P106 : la cible tranchée en D1, et rien d'autre ne change
   else if (a.typ !== "checkliste" && tab) knoepfe = [ziel(t.ma, tab)];
   return {
     id: a.id, quelle: "anforderung", art: a.typ,
@@ -112,6 +126,35 @@ export function rueckgabeKarte(p) {
     punkte: [], erledigtePunkte: [],
     knoepfe: [ziel(KARTEN_TEXT.zurueck, "material"), { label: KARTEN_TEXT.abholen, vorlage: KARTEN_TEXT.abholen + ": " + (s(p.name) || "Material"), pri: false }],
   };
+}
+
+//  P106 (14.11.2026) — LES CARTES RÜCKGABE, DEPUIS LA LECTURE QUI EXISTE DÉJÀ.
+//  `rueckgabeKarte` était écrite depuis le 07.11 et personne ne l'appelait. La
+//  donnée n'est pas sur la position : la date de retour est posée par la
+//  Materialwirtschaft SUR LA SORTIE (`bewegung.typ === "ausgabe"`,
+//  `rueckgabeBis`), et l'écran du MA la lit déjà exactement ainsi —
+//  `src/modules/maB3/MaterialMa.jsx:57-59` (MT-04). On REPREND cette lecture,
+//  on n'en écrit pas une seconde : même règle, même source, même résultat.
+//  L'id de la carte : la position n'en a pas (meinMaterial rend `artikelId` et
+//  `baustelle`, material/logic.js:2930), donc la carte prend la clef de la
+//  position elle-même, `<artikelId>|<baustelle>` — c'est la clef interne de
+//  `meinMaterial` (l.2869), stable et unique par position. Rien n'est inventé
+//  pour l'œil du Mitarbeiter : la carte montre le nom de l'article et la VRAIE
+//  date de la sortie.
+/** Les cartes Rückgabe d'un Mitarbeiter : ses positions « noch bei mir » qui portent une date de retour.
+ *  `mein` = meinMaterialOhneUnterwegs(...) ; `bewegungen` = les mouvements lus par le même appel. */
+export function rueckgabeKartenAus(mein, bewegungen, maName, opts) {
+  if (!p106An(opts)) return [];
+  const wer = s(maName).toLowerCase();
+  if (!wer) return [];
+  const letzte = [...(bewegungen || [])].reverse();
+  return (mein || []).map((m) => {
+    if (!m || !m.artikelId) return null;
+    const frist = letzte.find((b) => b && b.typ === "ausgabe" && b.artikelId === m.artikelId
+      && (s(b.baustelle) || "—") === m.baustelle && s(b.rueckgabeBis)
+      && s(b.empfaenger).toLowerCase() === wer);
+    return frist ? rueckgabeKarte({ id: m.artikelId + "|" + m.baustelle, name: m.name, rueckgabeBis: frist.rueckgabeBis }) : null;
+  }).filter(Boolean);
 }
 
 /** Des Nachweise demandés → carte (Profil). */

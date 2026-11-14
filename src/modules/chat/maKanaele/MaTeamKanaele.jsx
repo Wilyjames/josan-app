@@ -17,7 +17,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt as ttStd } from "../../../i18n.js";
-import { SAKRA_KANAL_TEXT, zeigtSakraKanal } from "./kanaele.js";
+import { SAKRA_KANAL_TEXT, sakraKanalHinweis, zeigtSakraKanal } from "./kanaele.js";   // P106 : la phrase passe par sa règle (AUS = celle d'aujourd'hui)
 import TeamGruppen from "../components/TeamGruppen.jsx";
 import SakraKanal from "../../ln/components/SakraKanal.jsx";
 import { gruppenServer as hausServer } from "../gruppen.js";
@@ -90,7 +90,7 @@ export default function MaTeamKanaele({ data, name, me, toast, nurLesen = false,
           <div className="modal mtk-fenster" role="dialog" aria-modal="true" aria-label={tt(SAKRA_KANAL_TEXT.titel)} data-anker="team.ma.sakra-kanal.fenster">
             <div className="modal-h"><b>{tt(SAKRA_KANAL_TEXT.titel)}</b>
               <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={() => setSakraOffen(false)}>×</button></div>
-            <p className="mtk-hinweis">🔒 <span>{tt(SAKRA_KANAL_TEXT.hinweis)}</span></p>
+            <p className="mtk-hinweis">🔒 <span>{tt(sakraKanalHinweis())}</span></p>
             <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
           </div>
         </div>

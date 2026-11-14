@@ -16,7 +16,10 @@ import { useEffect, useState } from "react";
 import { tt as ttStd } from "../../../i18n.js";
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { nichtkonformitaetenRepository, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js";
-import { anforderungKarte, erklaerungKarte, kartenFuerFaden, checklisteKnopf } from "./todoKarten.js";
+import { anforderungKarte, erklaerungKarte, kartenFuerFaden, checklisteKnopf, rueckgabeKartenAus } from "./todoKarten.js";
+import { materialRepository } from "../../material/repository.js";   // P106 : la même lecture que l'écran Material du MA
+import { meinMaterialOhneUnterwegs } from "../../material/logic.js";   // P106 : LA règle unique des positions « noch bei mir »
+import { p106An } from "./p106Schalter.js";
 
 const STIL_ID = "ma-todo-karten-stil";
 const CSS = `
@@ -43,7 +46,8 @@ function stilEinsetzen() {
 }
 
 export default function MaTodoKarten({ konvId = null, abteilung = null, me = null, name = "", onZiel = null, onVorlage = null, toast = null,
-  nurLesen = false, tt = ttStd, repo = anforderungenRepository, nkRepo = nichtkonformitaetenRepository, anfang = null }) {
+  nurLesen = false, tt = ttStd, repo = anforderungenRepository, nkRepo = nichtkonformitaetenRepository,
+  matRepo = materialRepository, p106 = undefined, anfang = null }) {
   const [karten, setKarten] = useState(anfang);
   const [haken, setHaken] = useState({});
   const [laeuft, setLaeuft] = useState("");
@@ -56,12 +60,21 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
     if (nurLesen) return undefined;   // rien à lire au nom d'un autre
     let tot = false;
     const a = Promise.resolve().then(() => repo.fuerDich())
-      .then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
+      .then((l) => (Array.isArray(l && l.offen) ? l.offen.map((x) => anforderungKarte(x, { an: p106 })) : []), () => []);   // P106 : l'état de la clé est PASSÉ — `map(anforderungKarte)` aurait donné l'index en 2e argument
     const n = Promise.resolve().then(() => nkRepo.liste())
       .then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
-    Promise.all([a, n]).then(([x, y]) => { if (!tot) setKarten([...x, ...y].filter(Boolean)); });
+    //  P106 : la troisième source, les positions « noch bei mir » qui portent une
+    //  date de retour. Sous AUS, aucune lecture n'est même tentée — l'écran
+    //  d'aujourd'hui, octet pour octet, et pas une requête de plus.
+    const m = p106An({ an: p106 })
+      ? Promise.resolve().then(() => matRepo.uebersicht())
+        .then((u) => rueckgabeKartenAus(
+          meinMaterialOhneUnterwegs((u && u.inventar) || [], (u && u.bewegungen) || [], meName, meId),
+          (u && u.bewegungen) || [], meName, { an: p106 }), () => [])
+      : Promise.resolve([]);
+    Promise.all([a, n, m]).then(([x, y, z]) => { if (!tot) setKarten([...x, ...y, ...z].filter(Boolean)); });
     return () => { tot = true; };
-  }, [repo, nkRepo, meId, meName, nachlauf, nurLesen]);
+  }, [repo, nkRepo, matRepo, p106, meId, meName, nachlauf, nurLesen]);
 
   const hier = kartenFuerFaden(karten, { konvId, abteilung });
   // Nur-Ansicht (= viewAs) : team_fuer_dich_lesen lit le compte CONNECTÉ, pas le
