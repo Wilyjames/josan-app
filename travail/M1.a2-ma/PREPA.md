@@ -20,3 +20,4 @@
 - FZ-02 (12:24Z) : RENDU m5/t41-fz02-1114@2fe11adfe9 — K1/K4/K5/K6 derrière fuhrpark:fz02_fristen_glocken ; pas de ligne ETAT-CIBLE (gardes serveur seules)
 - P64 fuhrpark (12:25Z) : RENDU m5/t41-c6a-1114@c7b497c163 (meineMeldungen.js + banc, tels quels de a95340ab13)
 - FZ-12 (12:26Z) : NON codé — gel GS-0 D3 corrige à l'écran ; banc ② fige le dépôt par décision M4 → retrait proposé. FZ-11 : banc lit App.jsx, va avec la ligne chez l'assembleuse
+- FZ-04 (12:31Z) : RENDU m5/t41-c6a-1114@95d627bde6 (F-02 sous fuhrpark:fz04_tuev_grenzen, F-03 sans clé, F-04 au gel)
