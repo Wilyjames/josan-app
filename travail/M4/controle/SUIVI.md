@@ -868,3 +868,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 16:59Z : nav37 attribue 1440 px à navFadenCibles.css (J3, 16f79f256e) — OR ce fichier est ABSENT de fe28c08b14 et 16f79f256e n'en est pas ancêtre : build « gel » de nav37 contenait du 40 → shas exigés, rejeu sur fe28c08b14 ; condition 1 non tenue. A11Y : 5 bancs (t2a-e3, team-ma-t2a, S06, a2-speicher, n171) ; ladewache ⑦ → RAPPELS. a2-droits : vollzugriff au 40, reparatur_freigeben catalogue au 41 (GF-11 433297). DIAG befunde46 44598824b9 contrôlé.
 - 17:01Z : nav37 confirme build « gel » ba04-8 = 52a0ddf0a8 (40) → rejeu TOUTES captures sur fe28c08b14 seul (rev-parse + hash index.js), ordre M4. J3 voulu au 40. vollzugriff 8c50aedc34 : relecture tierce CTRL = OUI → ASM-40. e1-maplan : (a') fixture du gel 88fe949c + rueck P18 (683d de 02e54cf5e4 ne correspond à aucun arbre). n462 ⑧ poussé f92a1f1d33. P94 serveur : OUI M4, A.mig prépare. 3 rouges neufs du 40 → bisection ASM-40.
 - 17:02Z : 41 poussé @a8a77b8ead (P76, P52(1), merge 40 72a6214b7c 235/235, ba04 865b1f45ec+a8a77b8ead → ba04-8 VERT, bloquant levé). FAKTEN uk + C-LN-a partiel en local. 4a6fe76925 NON posé (rôles → noms Drehbuch dans kontrollen.mjs) → M5 rebase via M4 ; c'est la dernière fiche qui bloque le générateur. P52 5bis = 1968193bf6 + 6532afa4a8 (ef40cd176c supersédé). VERLAUF 19 → 12 verts / 7 rouges ; woche-ersetzen-tabellen.mjs (d5f7997080, M3.plan-a) = 2 rouges → M4/M3.
+
+## 17:04Z — RENDU ASM-40 17:02Z vérifié par commande
+- 40 = m4/train40-cand-v2-1114 @ea65521fc4 : 3 commits sur d98b227071 (f92a1f1d33 n462, 959f3fe0c0 e1-maplan (a'), ea65521fc4 vollzugriff). 5 fichiers, +32/-6.
+- E64 = 0 · migrations 1002 = 1002 (aucune neuve) · DELETE = 0.
+- Fixture t36/fixtures/maplan-e1.json = au caractère celle de fe28c08b14 (cmp OK).
+- 1 assertion retirée (n462, ancienne forme useMemo) : remplacée par 2 assertions (forme P18 + repli AUS mot pour mot). Conforme.
+- DÉCIDÉ : 40 @ea65521fc4 accepté. Recascade 40 → 41 due après RENDU-STOP ASM-41-42.
