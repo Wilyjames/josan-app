@@ -13,7 +13,7 @@ function team(sperreVon) {
   const e = zeileNr("uk:ukVon&&effektiveZelle(pd).name?ukVon(");
   const b = { addr: "", titles: [], pers: [{ perDay: [{ gemeldet: "Dorian Hellmann", funktion: "SIPO" }] }, { perDay: [{ gemeldet: "Milan Alder", funktion: "SIPO" }] }, { perDay: [{ funktion: "SAKRA" }] }] };
   return ausfuehren(APP.slice(a, e + 1).join("\n") + "\nreturn team;", { b, d: 0, bi: 0, clean, funktionKurz: (f) => f, effektiveZelle: (pd) => ({ name: clean(pd.gemeldet), maId: null }), isX: () => false,
-    bestVon: null, ukVon: null, sperreVon, dayDate, week: { monday: "2026-11-09" } });
+    bestVon: null, ngVon: null, ukVon: null, sperreVon,   /* D5 (39) : ngVon (lot ma-erreichbarkeit, null hors PlanEdit EIN) */ dayDate, week: { monday: "2026-11-09" } });
 }
 describe("A.u-prep1 · 026-4 — la carte du Wochenplan sait qui est gesperrt", () => {
   it("chaque membre porte le motif de la porte pour CE jour (ou null) ; une place sans nom n'est pas jugée", () => {
