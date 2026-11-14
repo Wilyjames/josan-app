@@ -264,7 +264,7 @@ async function schirm(sitz, s) {
     if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-danach.png`) }).catch(() => {});
     await page.keyboard.press("Escape").catch(() => {});
   }
-  const nVorSonde = sitz.rest_log.length;   // les appels de la sonde ne comptent pas dans le jugement « REST en erreur neuf »
+  const nVorSonde = sitz.rest_log.length; const kVorSonde = sitz.konsole.length;   // les appels de la sonde ne comptent pas dans le jugement « REST en erreur neuf », ni sa console (A8 : son refus VOULU sous EIN, 403, s'écrit en console)
   if (s.sonde && SATZ === "notiz") {
     // appel DIRECT au serveur (double), avec la session du profil : la liste (sans notiz) et la colonne notiz.
     r.sonde = await page.evaluate(async (fake) => {
@@ -294,7 +294,7 @@ async function schirm(sitz, s) {
       return { rpcStatus: rpc.status, rpcZeile: /rendu-a2e-satz/.test(rt), rpcLohn: lohn(rt), direktStatus: dir.status, direktN: dn, direktLohn: lohn(dt) };
     }, FAKE).catch((e) => ({ fehler: String(e).slice(0, 200) }));
   }
-  r.konsole = sitz.konsole.slice(k0); r.fremd = sitz.fremd.slice(f0);
+  r.konsole = sitz.konsole.slice(k0, kVorSonde); r.sondeKonsole = sitz.konsole.slice(kVorSonde); r.fremd = sitz.fremd.slice(f0);   // A8 : console de l'écran seule ; celle de la sonde à part, non jugée
   // journal REST de l'écran, à partir de l'ouverture de la session (le chargement compte : l'app lit au démarrage).
   r.rest = sitz.rest_log.slice(0, nVorSonde);
   r.restFehler = [...new Set(r.rest.filter((x) => x.status >= 400).map((x) => x.m + " " + x.pfad + " " + x.status))];
