@@ -10,6 +10,10 @@ import { tuevDatumLesen } from "./logic.js"; import { schalterAn } from "../../d
 /** FZ-04 (train 41) : les bornes F-02 derrière read_from["fuhrpark:fz04_tuev_grenzen"] = "an" ; AUS (défaut, carte illisible) = comme avant. */
 export const FZ04_TUEV_GRENZEN_SCHALTER = "fuhrpark:fz04_tuev_grenzen";
 export function fz04TuevGrenzenAn() { try { return schalterAn(FZ04_TUEV_GRENZEN_SCHALTER); } catch { return false; } }
+/** FZ-05 (train 42) : le nouveau TÜV porte la clef de son envoi (`clientRequestId`) sous read_from["fuhrpark:tuev_neu_ruf"] = "an" ;
+ *  AUS (défaut, carte illisible) = l'appel d'avant, sans clef. Fiche docs/schalter/fuhrpark-tuev-neu-ruf.md. */
+export const FZ05_TUEV_NEU_RUF_SCHALTER = "fuhrpark:tuev_neu_ruf";
+export function fz05TuevNeuRufAn() { try { return schalterAn(FZ05_TUEV_NEU_RUF_SCHALTER); } catch { return false; } }
 // ============================================================
 //  30.10.2026 · K3-FUHRPARK-M (Business-Audit 09-M5) — TÜV & WARTUNG WAR EINE
 //  SACKGASSE. Die TÜV-Glocke führt auf `fzwartung` ; dort sagte die Lesebox
@@ -41,8 +45,11 @@ export async function tuevNeuEintragen(fp, f, text, toast, now = new Date()) {
   }
   try {
     await fp.speichern({ ...f, tuevBis: iso });
+    // FZ-05 : la MÊME saisie (même véhicule, même date de TÜV, même jour) porte la MÊME clef — un double clic ou un
+    // rejeu de la file hors ligne rend l'Ereignis déjà écrit (`gleicherRuf` de ereignisSpeichern) ; AUS : sans clef, comme avant.
+    const ruf = fz05TuevNeuRufAn() ? { clientRequestId: `tuev-neu:${f.id}:${iso}:${heute}` } : {};
     await fp.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: berlinTag(now),
-      beschreibung: `Neuer TÜV eingetragen — gültig bis ${berlinDatum(iso)}` });   // REV-FUHRPARK 3 (11.11.2026, F13) : TT.MM.JJJJ, plus l'ISO brut
+      beschreibung: `Neuer TÜV eingetragen — gültig bis ${berlinDatum(iso)}`, ...ruf });   // REV-FUHRPARK 3 (11.11.2026, F13) : TT.MM.JJJJ, plus l'ISO brut
     toast && toast("✓ " + tt("Neuer TÜV eingetragen"));
     return iso;
   } catch (e) {
