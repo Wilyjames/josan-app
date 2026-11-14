@@ -1,7 +1,15 @@
 # ============================================================
-#  AVANT LA POSE — UNE VERIFICATION QUI N'EST PAS LA MIENNE
+#  VERIFICATION FAITE — LA POSE EST LIBRE
 #
-#  M4 doit s'assurer que les deux cles `fahrgemeinschaft:handfahrten_ma` et
+#  M4 a verifie en lecture le 14.11 a 19:34Z : AUCUNE cle fahrgemeinschaft:*
+#  ni ma:meine_meldungen dans app_config.read_from, ni en staging ni en prod
+#  (relaye par M5, message …jj48, 19:41Z). Les deux cles sont donc a AUS
+#  partout : poser cette ligne ne reveille aucun comportement.
+#  Le pourquoi de la verification est garde ci-dessous, pour la memoire.
+# ------------------------------------------------------------
+#  CE QUI ETAIT A VERIFIER, ET POURQUOI
+#
+#  Il fallait s'assurer que les deux cles `fahrgemeinschaft:handfahrten_ma` et
 #  `ma:meine_meldungen` ne sont NULLE PART a « an » (staging ET prod).
 #
 #  Pourquoi : aujourd'hui les trois appels levent un ReferenceError que les
