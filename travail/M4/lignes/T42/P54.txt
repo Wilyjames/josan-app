@@ -1,0 +1,15 @@
+# Lignes T42 · P1 P54 (a) · fenêtre M3.app37 (couloir LM) · branche m3/t42-lm-1114 @ec34c007b8
+# Fichier : src/legacy/App.jsx · numéros au candidat e0744362ca · on REMPLACE, on n'insère jamais (3 lignes).
+# Prérequis : src/lib/lohnWocheSchaetzung.js (dans m3/t42-lm-1114). Banc : src/__tests__/p54-1114/wochen-lohn-schaetzung.test.js.
+
+== src/legacy/App.jsx · ligne 290
+ANCIENNE: import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
+NOUVELLE: import { wochenLohnSchaetzung } from "../lib/lohnWocheSchaetzung.js"; import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
+
+== src/legacy/App.jsx · ligne 11197
+ANCIENNE:       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
+NOUVELLE:       const lohnS=wochenLohnSchaetzung(data.stammdaten,EV,(x)=>dayDate(week.monday,x.tag),(x)=>befundKarteHier.istFuer(x));   // P1 P54 (a) : l'ÜZ estimée comme la paie (lohn:uez_je_tag ; AUS = l'expression d'avant) — lib/lohnWocheSchaetzung.js
+
+== src/legacy/App.jsx · ligne 11198
+ANCIENNE:         {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x),{schaetzung:true}).total,0);   // AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas
+NOUVELLE:         /* AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas */
