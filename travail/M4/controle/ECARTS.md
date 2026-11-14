@@ -282,3 +282,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - VERLAUF (lecture seule) : DISPO_ALLOW.chefin passe de 67 à 70 au candidat 41 (gfaufgaben, gfkontrolle, gfsteuerung), par c75ff7fa67 GF-04 roles.js l.223. M4 a DÉCIDÉ à 13:54Z « l.223 retirée » → la ligne déjà posée au 41 doit revenir à celle du gel (nouveau commit, pas de revert de l'historique). ASM-41-42.
 - gate-sweep konfigSetzen : la porte a glissé de la l.677 à la l.682, le registre gate-sweep.json est périmé (pas une porte perdue) → DIAG régénère au 41, après le gel.
 - eventlog-direkt-garde : scripts/dispo/woche-ersetzen-tabellen.mjs (d5f7997080, M3.plan-a) n'est pas classé → porteur M5 (reprise M3) via M4.
+
+## 13:57Z — décisions M4 13:55Z relayées
+- H7 = TRAIN 42. rechteProfil abandonné : validé. porte-rendu.mjs + couloirs.json : branche SÉPARÉE, quatre yeux a2-droits. CONSTAT : la branche H7 @16318ff8d3 porte encore 3 fichiers porte-rendu (scripts/porte-rendu.mjs, couloirs.json, banc de la porte) → PERF les sort de H7 par un nouveau commit et les met sur une branche à part. Banc matrice prod @16318ff8d3 : 1 fichier, 0 trailer, contrôlé.
+- H9 ⑦ OUI ; maSteht : la coque reste l'ancre ; H9-C1..C6 → TROUS (C1 priorité haute).
+- echtzeitKarte : NON sur les candidats ; w2-datenschicht est un rouge DÉCLARÉ sur 40/41/42 ; il bloque la pose du 40, pas sa formation ; question posée au propriétaire par M4.
+- Ordre SQL 41 : ma reco est retenue (cascade 40 → recascade avec la SQL 40 → t41-sql @68404700f8 en apport net → rejeu w4-reihenfolge).
+- DIAG l1b-faul-vorladen:138 : OUI au seul groupe optionnel.
+- SOCLE (d), AB-122, dette de citations, résidu mn8 → TROUS. ajout41 = K-CHAT-2, hors train. 27b C1 accepté. verlauf.ein_lesen : la ligne porte le n° 433260 (VERLAUF corrige mon « null ») → OUI.
