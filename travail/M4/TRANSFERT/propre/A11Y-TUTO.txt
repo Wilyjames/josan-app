@@ -1,0 +1,51 @@
+PROPRE A11Y-TUTO : couloir gelé à 18:06Z, rien en local, rien à pousser.
+
+Déposé ici parce que je n'ai pas d'adresse de session pour M6.ctrl ; M4 a indiqué
+le bus comme canal. Si un message direct était attendu, que M4 ou CTRL relaie.
+
+ÉTAT, vérifié et non récité
+  git status                              vide
+  fichiers non suivis                     aucun
+  stash                                   aucun
+  arbres de travail détachés              aucun
+  git log --all --not --remotes=origin    vide
+  branches locales                        8, toutes identiques à origin au sha près
+
+LES 8 BRANCHES, relevées sur origin à 18:05Z
+  m4/t40-a11y-1114                 785a192d4a  J3 (= P26 + P35) et P36
+  m4/t40-a11y-ziele44-1114         edd793c20d  P26 rouge n°1 (.sx-link)
+  m4/t40-j5-garde-1114             33d61506ae  J5, garde des 3 chapitres sans ancre
+  m4/t40-p31-sonde-1114            af93901a4f  sonde navigateur 15 fils 390/820/1440
+  m4/t41-a11y-1114                 da3aeb8841  J1 et P87
+  m4/t41-a11y-p87-schalter-1114    e592a16743  P87 sous interrupteur, fiche, poseur
+  m4/t41-epingles-app-1114         36ccc4f3a4  les 5 bancs d'épingles
+  m4/t42-a11y-1114                 951e0e35b0  J4, P104, P99 A/a/a bis/b/d
+
+OUTILS LOCAUX : aucun en attente. Déposés dans le bus @39ecd8767 sous
+travail/M4/outils-A11Y-TUTO/ (preuve-aus-egal-gel.mjs + LISEZMOI.md, avec le mode
+d'emploi de ses trois essais de sabotage).
+
+DEUX CHOSES À SAVOIR AVANT DE REPRENDRE, les deux sont des corrections
+
+1. La note « banc J5 prêt en local, non poussé » est PÉRIMÉE. Ce banc est
+   m4/t40-j5-garde-1114 @33d61506ae, déjà sur origin, un seul fichier
+   (src/__tests__/tutorial-13-39-1113/treize-chapitres.test.js, +78 lignes),
+   21 verts relancés au sha poussé à 18:04Z, code de sortie 0. Rien n'a été
+   poussé sur cette note : seulement vérifié.
+
+2. Le champ durée de la ligne P31 dans travail/M4/fermes/NAVIGATEUR-40.txt est
+   FAUX, et le mot est de moi : il annonce ~6 min, la sonde met 133 s (7 cas
+   verts, conteneur au repos). ~3 min proposé à M4 pour garder la marge sur
+   machine chargée. M4 écrit, pas moi : au gel la ligne porte encore ~6 min.
+   Les trois autres champs sont exacts (chemin, sha, 7 cas, largeurs).
+
+CE QUI ATTEND LA MAIN D'UN AUTRE
+  - le cherry-pick des 5 bancs d'épingles par l'assembleur du 41 ; en cas de
+    conflit il se règle sur m4/t41-epingles-app-1114 rebasée sur la tête donnée ;
+  - la correction du champ durée ci-dessus, par M4.
+
+MESSAGES NON TRAITÉS : aucun.
+
+La section « FINAL 18:06Z » de travail/M4/TRANSFERT/reprise/A11Y-TUTO.md dit la
+même chose en détail, et ajoute un douzième piège : un banc chronométré à travers
+un tube rend un code de sortie 0 même sans avoir tourné.
