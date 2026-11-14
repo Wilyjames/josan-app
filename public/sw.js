@@ -175,6 +175,16 @@ const VORRAT_BUDGET_MS = 60000;
 // de la page attendent. Un passage incomplet est repris au plus tôt VORRAT_PAUSE_MS plus tard.
 const VORRAT_VERZUG_MS = 8000;
 const VORRAT_PAUSE_MS = 60000;
+// n-1 (G6, train 42) : REPLI si aucun GET de même origine n'arrive après l'activation.
+// Le vorrat part normalement au premier `fetch` de la page (vorratAnstossen). Une fenêtre déjà
+// chargée — sa page vient du cache HTTP, ses appels suivants vont à Supabase — peut ne plus
+// jamais demander de GET de même origine à CE worker : le vorrat ne partirait jamais. Passé
+// VORRAT_REPLI_MS sans un tel GET, `activate` le pousse lui-même.
+// Pourquoi hors du waitUntil d'`activate` : tant qu'il n'est pas résolu, les fetch de la page
+// attendent (même raison que m-3). Le repli est donc AU MIEUX — si le navigateur arrête le
+// worker avant l'échéance, rien n'est perdu : le prochain `fetch` reprend le travail.
+const VORRAT_REPLI_MS = 20000;
+let sahGleicheHerkunft = false;   // un GET de même origine a-t-il été servi depuis l'activation ?
 
 /** Décision pure — le vorrat peut-il partir ? */
 function vorratErlaubt(nav) {
@@ -222,6 +232,13 @@ function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzu
   return vorratLauf;
 }
 
+/** n-1 — pousse le vorrat si la page n'a demandé aucun GET de même origine. */
+function vorratRepliPlanen({ repliMs = VORRAT_REPLI_MS, anstossen = vorratAnstossen, sah = () => sahGleicheHerkunft } = {}) {
+  return new Promise((r) => setTimeout(r, repliMs))
+    .then(() => (sah() ? null : anstossen({ waitUntil() {} })))   // pas d'événement à prolonger : repli au mieux
+    .catch(() => null);   // m-1 : un repli qui lève ne fait jamais tomber le worker
+}
+
 // Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
 // Le marqueur distingue une vraie mise à jour de la toute première
 // installation, afin de ne recharger automatiquement que les fenêtres qui
@@ -256,6 +273,8 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await beschneideCache();
   seitLetztemSchnitt = 0;
   await self.clients.claim();
+  sahGleicheHerkunft = false;
+  try { vorratRepliPlanen(); } catch { /* n-1 : jamais au prix de l'activation */ }   // NON attendu : un waitUntil non résolu ferait attendre les fetch de la page
 
   // 14.10.2026, Proprietaire : « quand on fait un update pendant que quelqu'un
   // travaille, ça le déconnecte ». `client.navigate` rechargeait CHAQUE fenêtre
@@ -425,6 +444,7 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
+  sahGleicheHerkunft = true;   // n-1 : la page parle à ce worker, le repli d'`activate` n'a plus à pousser
   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
   // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était
   // tombé DANS le commentaire de la ligne précédente et ne tournait pas.
