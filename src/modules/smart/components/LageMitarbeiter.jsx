@@ -48,6 +48,7 @@ import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarte
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
+import { smartSchalterAn, SMART_SCHALTER } from "../schalter.js";   // SM-14
 import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
 
 const MAX_PUNKTE = 3;
@@ -162,7 +163,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
     nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
-  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
+  // SM-14 : sans Schicht, le titre de la liste ne redit plus « Für dich » — le bloc FuerDichPlatz (plus bas) porte ce nom. AUS : le libellé d'aujourd'hui.
+  const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : (smartSchalterAn(SMART_SCHALTER.FUER_DICH_EINMAL) ? "Jetzt zu tun" : "Für dich")) : "Jetzt zu tun";
   const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>

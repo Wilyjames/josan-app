@@ -24,6 +24,11 @@ export const SMART_SCHALTER = Object.freeze({
   KEIN_MODELL: "smart.kein_modell",
   // Cibles tactiles ≥ 44 px de la Lage et du Josan Assistant (repris de M3 W5c, …sfz9).
   ZIELE_44: "smart.ziele_44",
+  // SM-14 (14.11.2026) : sans Schicht, « Heute » affichait DEUX fois « Für dich » — le titre de
+  // la liste à faire (LageMitarbeiter) et le bloc des Anforderungen (FuerDichPlatz). AN : le titre
+  // de la liste redevient « Jetzt zu tun », celui qu'elle porte déjà quand les sources manquent,
+  // et « Für dich » ne nomme plus que le bloc. Ordre écrit : ORDRES-LOT-16, PREUVE-ma-cablage-T2.
+  FUER_DICH_EINMAL: "smart.fuer_dich_einmal",
 });
 
 let leser = null;
