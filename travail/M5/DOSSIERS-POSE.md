@@ -11,20 +11,20 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
 ## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
 ## DÉPLOIEMENT n°6 : POSÉ EN PROD 01:04Z (14.11) @9af8019d5b (rech cartes 390 @89205b1387, clé éteinte + lohn-pause écran @62ecc34f0e). Vérifié par M5 : 4220..9af8 = 0 signature, 0 auteur « Claude », 22520/21440/1901.
-## DÉPLOIEMENT n°7 (02:00Z ; dossier complet 01:50Z) — contrôle M5 de 01:32Z
-Base : 9af8019d5b. Les 3 têtes : sur 9af8, 0 auteur « Claude », 0 signature, 22520/21440/1901 (vérifié).
+## DÉPLOIEMENT n°7 (02:00Z) — contrôle M5 de 01:47Z
+Base : 9af8019d5b. Têtes inchangées par ls-remote ; sur 9af8, 0 auteur « Claude », 0 signature, 22520/21440/1901.
 | hotfix | branche @tête | pièces | verdict M5 |
 |---|---|---|---|
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @68692a6372 (tête neuve après le rendu) | rendu nav37b 01:19Z sur bb71 : 10/10, défauts vus : 0 | à dire par la fenêtre : 6869 = bb71 + merge de 9af8 seulement ? BON écrit sur 6869 |
-| rech Storno | m3/rech-v5-storno-39-1113 @e1f61f145c | aucun écran | MANQUE : BON (~01:45Z) |
-| bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @090e5722f5 | — | MANQUE : rendu nav (~02:15Z) → n°8 si trop tard |
-n°8 : lnp3 m3/ln-papier-mehrfach-37-1113 @da84c5d783 (nav relancée après redémarrage de nav37b, ~01:55Z) ; ArbZG @9790e0352a.
-APRÈS le n°7 : allumage rechnung.register_v5 ; marquage KW47 + allumage lohn:ohne_pause_schicht.
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @68692a6372 | ACCEPTÉ par M4 01:34Z (= bb71 rendu « défauts vus : 0 » + merge 9af8, vérifié par diff) | COMPLET |
+| rech Storno | m3/rech-v5-storno-39-1113 @e1f61f145c | aucun écran ; BON attendu avant 01:55Z | voir le bus : BON vu ou non à 01:47Z (ligne ci-dessous) |
+n°8 : bande Zentrale m4/hotfix-zentrale-390-1114 @090e5722f5 ; lnp3 @da84c5d783 ; ArbZG @9790e0352a : après la nav du 38.
+ALLUMÉ par M4 à 01:33Z (staging puis prod) : lohn:ohne_pause_schicht. Aucun poste n'est marqué « P0 » : rien ne change encore. Le marquage KW47 = QUESTION AU PROPRIÉTAIRE (il l'écrit dans l'app, ou M4 le fait).
+APRÈS le n°7 : allumage rechnung.register_v5.
 ## TRAIN 38 (pose par UN commit de M4) — 01:32Z
 a/train38-1113 @f5698fe663 = 772a + 1 commit (acte de registre c-eventlog 101 → 102, OUI M4 01:18Z ; WORTLAUT recompilé ; 2 fichiers, aucun écran). Vérifié par M5 : 0 auteur « Claude », 0 signature, 22520/21440/1901.
 SUITE node : 8/8 FINIE (01:28Z). t03 v2 de ba-18 complet (node 7270/7270, nav 515/515). 
-NAV-REGEL 527 sur f5698 : nav37 lignes 1-264 (en tête de sa file) ; nav37b lignes 265-527 APRÈS ausgabe-art, lnp3 et la bande Zentrale (donc tard).
-MANQUE : nav-regel ; BON de chef-serveur-2. RISQUE D'HEURE : la moitié de nav37b passe après 3 rendus de hotfix ; le BON de 02:30Z glisse.
+NAV-REGEL 527 sur f5698 : nav37 lignes 1-264 (en tête) ; nav37b lignes 265-527 EN COURS SEULE depuis 01:37Z (le 38 prime, M4 01:34Z), rendu ~02:20Z.
+MANQUE : 2 rendus nav ; BON de chef-serveur-2 (~02:30Z). Puis M4 : file v2 (24 migrations) staging puis prod, commit unique, déploiement.
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (A8 : le 403 venait du banc, à confirmer par nav37), josan.vorwarnen, planung:arbzg_streng.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
