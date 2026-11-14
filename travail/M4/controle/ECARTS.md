@@ -411,3 +411,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:32Z — M4 15:33Z : fileindex → VERLAUF (saisi), demo-welt-netz → SOCLE-RESEAU (saisi), rollenlisten P68 → LZ M5 (via M4) ; P67 au 41 banc renommé par ASM (m4/t41-p67-1114) ; règle siPose PERMANENTE (it simple après pose) → ASM pour P61 ; seuil disque ASM 5 Go.
 
 ## 15:33Z — recascade 40→41 ARRÊTÉE (ASM, merge --abort). A) kontrollen.mjs + 3 drehbuch : conflit noms/rôles — mesure CTRL : gel n ajoute aucun nom (220 = e0744362ca = 48b0 = fe28 ; 41 = 145 grâce à B12). Reco : DIAG résout (contenu gel + substitution B12). NOTE : noms présents en prod/gel depuis avant M4 → signaler au propriétaire. B) durchfuehrung/repository.js : H3 krankZurueckMelden (41) vs ba04-8 (gel) = 2 avis pour 1 geste → reco une règle par clé, porteur ba04 (M5). Décisions M4 attendues.
+
+## 15:34Z — M4 OUI A (DIAG résout kontrollen/drehbuch : gel + B12, branche m4/t41-kontrollen-b12-1114) et B (1 geste = 1 avis, ba04 M5 au 41). DIAG saisi, ASM informé ; recascade attend.
