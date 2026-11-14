@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
+import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -1811,7 +1811,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     if (v2 && minijob) continue;
     if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
-    const a = mindestAufstockung(jeTag[tag]);
+    const a = mindestAufstockung(jeTag[tag], { mindestMin: lohnEinstellungWert("mindest.tagMinuten", tag, MINDEST_TAG_MINUTEN) });   // P1 P49 · A14 : le plancher réglé « gültig ab » au jour ; AUS = 480
     if (!a) continue;
     tage.push({ tag, ...a });
     minuten += a.minuten; eur += a.eur;
