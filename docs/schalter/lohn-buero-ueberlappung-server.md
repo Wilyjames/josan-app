@@ -31,3 +31,6 @@ Contrôle à l'écran (local seulement) : Lohn → Büro-Stunden, saisir 08:00�
 update public.app_config set value = value || '{"lohn:buero_ueberlappung_server":"an"}'::jsonb where key = 'read_from' returning value->>'lohn:buero_ueberlappung_server' as v;   -- AN
 update public.app_config set value = value - 'lohn:buero_ueberlappung_server' where key = 'read_from';                                                                       -- retour
 ```
+
+## Côté app (P1 P23, train 41)
+La même clé allume aussi le refus côté app : `bueroUeberlappungGrenze` dans `src/modules/lohn/bueroPlausi.js`, appelée par buero.js (eintragen, wiederherstellen, bearbeiten) et par BueroTab.jsx. Sur AUS, l app pose la question « ueberlappung » comme avant. Banc : `p23-buero-ueberlappung-und-einsatz-frage`.
