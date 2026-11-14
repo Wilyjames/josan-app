@@ -311,14 +311,11 @@ ${alle(".kf-item", "padding:12px 14px")}
 @media (pointer:fine){
  .dispo-plan .wchip>.linkbtn{min-height:0;min-width:0;display:inline;padding:0 2px;font-size:inherit;line-height:inherit;vertical-align:baseline}
 }
-/* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Deux règles, bornées à .dispo-plan :
-   ① la bulle flottante de l'app (« J ») couvrait le coin bas-droit du corps et les « … h » des dernières lignes :
-      le corps défilant garde 72 px libres en bas (≥ 621 px), la dernière ligne remonte au-dessus de la bulle ;
+/* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Une règle restante, bornée à .dispo-plan :
+   ① RETIRÉ le 14.11 (décision M4 18:45Z : le propriétaire veut le panneau aussi mince que la référence) : le corps défilant ne garde plus
+      72 px libres en bas à ≥ 621 px ;
    ② sous 431 px la ligne passe en colonne, et « .pa2-was » (flex: 1 1 12ch) y prenait 12ch de HAUTEUR : un grand
       vide avant la note jaune du bloc « Frei geworden ». En colonne, la phrase prend sa hauteur, rien de plus. */
-@media screen and (min-width:621px){
- .dispo-plan .pa2-koerper{padding-bottom:72px}
-}
 @media (max-width:430px){
  .dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}
 }

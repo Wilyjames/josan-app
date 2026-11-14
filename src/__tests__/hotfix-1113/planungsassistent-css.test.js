@@ -44,8 +44,7 @@ describe("Hotfix 14.11 · le Planungsassistent et les lignes de la Dispo reprenn
   it("⑧ le bloc du 13.11 n'existe plus ; le hotfix 2 (bulle, ligne « Frei geworden ») reste seul sous sa borne", () => {
     expect(css).not.toContain("HOTFIX PROPRIÉTAIRE (capture 17:20Z)");
     expect(css).toContain("HOTFIX 2 (nav37");
-    expect(css).toContain(".dispo-plan .pa2-koerper{padding-bottom:72px}");
-    expect(css).toContain(".dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}");
+        expect(css).toContain(".dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}");
   });
   it("⑨ pastilles « … Antworten » : le .linkbtn dans une .wchip ne force plus 44 px à la souris (pastille à la taille de « 26× überfällig »), le doigt garde sa cible", () => {
     expect(css).toMatch(/@media \(pointer:fine\)\{\s*\.dispo-plan \.wchip>\.linkbtn\{[^}]*min-height:0/);
