@@ -18,7 +18,7 @@ Lecture : `src/modules/abwesenheit/luSchalter.js` (`luAn`). Règle : `src/module
 | Verlauf `urlaub_jahreswechsel` | genommen seul | ancien et nouveau report, plus le reste de l'an passé |
 
 Aucune porte d'écriture nouvelle : le bouton « pour tous » appelle `urlaubJahrUebernehmen`, compte après compte (idempotent). Aucune migration.
-Écrans MA (App.jsx MaStunden, maDesign2 Stunden) : non touchés. Ils lisent sans le droit du contrat, donc l'affichage d'aujourd'hui, jusqu'au passage écrit.
+Écrans MA (App.jsx MaStunden, maDesign2 Stunden) — T41 VW-18 (PLAN-4 n°15) : sous la même clé, ils lisent le compte par `urlaubMaKonto` (src/modules/verwaltung/urlaubMaAnzeige.js), avec le droit du contrat et les faits, comme la liste de la Verwaltung ; le titre porte l'année du compte montré (un compte sans poche ne dit plus « Urlaubsanspruch 2026 » en 2027). AUS : la lecture d'aujourd'hui, mot pour mot. Lignes App.jsx : travail/M4/lignes/T41/VW-18.txt ; banc `src/modules/verwaltung/__tests__/vw18-ma-titel-jahr.test.js`.
 
 ## Bascule et retour arrière (M4)
 ```sql

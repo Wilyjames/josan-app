@@ -227,6 +227,7 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
 // ------------------------------------------------------------
 //  Q22, MOITIE ECRAN — L'ECRAN DU SALARIE LIT UN SEUL COMPTE
 // ------------------------------------------------------------
+const HILFE = readFileSync(new URL("../modules/verwaltung/urlaubMaAnzeige.js", import.meta.url), "utf8");   // T41 VW-18
 describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () => {
   const bloc = () => {
     const i = APP.indexOf("const kontoRoh=(vwMa.urlaubKonto||{})");
@@ -242,8 +243,9 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("la poche est repliée UNE fois, en lecture, et tout le bloc lit ce compte-là", () => {
-    expect(bloc()).toContain("const anzJ=urlaubKontoAnzeige(kontoRoh,now);");
-    expect(bloc()).toContain("const konto=anzJ.konto;");
+    // T41 VW-18 : le repli passe par l'aide urlaubMaKonto (verwaltung/urlaubMaAnzeige.js), UNE fois ; AUS = urlaubKontoAnzeige(kontoRoh, now) dedans.
+    expect(bloc()).toContain("const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
+    expect(HILFE).toContain("urlaubKontoAnzeige(roh, d)");
     // Le « Genommen » affiche ne peut plus venir d'un autre compte que le
     // « Rest » juste dessous : c'est la contradiction que le tableau de la
     // Verwaltung vient de perdre.
@@ -253,10 +255,12 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("l'année affichée suit le chiffre affiché", () => {
-    expect(bloc()).toContain("const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());");
+    // T41 VW-18 : `yr` vient de urlaubMaKonto ; AUS = la formule d'avant, mot pour mot, dans l'aide.
+    expect(HILFE).toContain("anzJ.uebernommen ? d.getFullYear() : (roh.jahr || d.getFullYear())");
   });
 
   it("la règle vient du module — l'écran ne la recopie pas", () => {
     expect(APP).toMatch(/import \{[^}]*urlaubKontoAnzeige[^}]*\} from "\.\.\/modules\/verwaltung\/logic\.js"/);
+    expect(APP).toContain('import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";');
   });
 });
