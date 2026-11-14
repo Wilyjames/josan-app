@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 22 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 23 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -217,6 +217,18 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | travail/M2.s-lohn04/PASSATION.md | C6 « bestätigt ein Richter » : 4 bis (1049 bancs) interrompu, à rejouer | code DÉJÀ EN PROD (clé `bestaetigt_ein_richter` dans 5 fichiers src @86cba9abef) ; preuve 4 bis jamais rejouée |
 | travail/M2.s-ki37/PASSATION.md | s-ki37 : code fini, manque la preuve finale | AU 39 : m2/s-ki37-1113@3af1091e43 ; PAS EN PROD |
 | travail/M2.nav37, nav37b, s-*37, a2-*, t34-a | listes de bancs, journaux, rendus navigateur | INTERMÉDIAIRE : aucun code de l'app |
+
+### 0.o V2 — ordres du propriétaire cités dans mes 23 boîtes (complément de 0.f)
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| inbox/M2.chef-37/20261113T223038Z-M3_paiea39-M2_chef-37-b72x (RENDU D1, lot ACCEPTÉ 14af4c53c ; verdict chef-39 « 8 clés OUI ») | D1 lohn-mineurs : 7 règles de paie, chacune sous sa clé AUS (wartezeit_krank_baustelle, buero_fixgehalt_unbezahlt, uez_je_tag, grundlohn_je_satz, vertrag_verlauf_nachtrag, glocken_nur_lohn, …) ; Urlaub au prorata SORTI (« Non, c'est à enlever ») | PAS EN PROD ni au 39 : m3/d1-lohn-mineurs-39-1113@734d02c181 ; src/lib/lohnMineurs.js absent de @86cba9abef et @536a7f2678. Le retrait du prorata est conforme |
+| inbox/M2.chef-37/20261113T070851Z-M3-M2_chef-37-l7ym | LN : aucun LN « vorbereitet » sauf commande ; le LN-Manager peut toujours téléverser le papier, plusieurs fois, avec sa période | DÉJÀ EN PROD : src/lib/lnPapier.js et src/lib/lnPapierMehrfach.js @86cba9abef (interrupteurs, état en base non lu) |
+| inbox/M2.a2-durch/20261114T013422Z-M4-M2_a2-durch-j2wv | « P0 / ohne Pause » : lohn:ohne_pause_schicht | ALLUMÉ en prod 01:33Z selon M4 (état en base non relu) ; code en prod depuis n°6 |
+| inbox/M2.chef-37/20261114T020546Z-M4-M2_chef-37-4a0x | Rechnungsausgang v5 allumé après « charger une fois le vrai fichier » | code DÉJÀ EN PROD (0.f) ; questions (a) onglet 2025, (b) Stornobearbeitung : réponse « laisse les factures de 2025 » → m3/rech-2025-39-1114@e8902c0214 AU 39, PAS EN PROD |
+| inbox/M2.chef-37/20261114T041421Z-M3-M2_chef-37-hfea | « profil GF restructuré » | AU 39 : m3/gf-profil-38-l5-1113@5839139f7c (6d65918217), PAS EN PROD |
+| inbox/M2.chef-37/20261113T055903Z-A_mig-M2_chef-37-ixut | « les classes vont dans LA MÊME migration que les tables » (T38/R16) | DÉJÀ EN PROD : supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql @86cba9abef ; la purge R2 432380 reste PAS EN PROD (0.i) |
+| inbox/M2.a2-droits/20261113T225433Z, 224339Z | D6 : « à qui va l'heure », « paie par l'app, jamais par SQL », « le Lohnmanager » | PAS EN PROD (0.e / 0.n) |
 
 ### 0.c Premières lignes vérifiées
 
