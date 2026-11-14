@@ -45,7 +45,7 @@ import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustMaF
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js";   // BA-05 : les interrupteurs material_* lisent le `schalterAn` deja importe plus haut
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler, stueckRestFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -835,7 +835,7 @@ const kv = {
   },
 
   /** Édition rapide d'un seul champ (Bestand/Mindest/Preis) depuis la table. */
-  async inventarFeld(id, feld, wert) {
+  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
     if (!["bestand", "mindest", "preis"].includes(feld)) throw new Error("Unbekanntes Feld");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
@@ -1253,7 +1253,7 @@ const kv = {
    *  refus, ou réception partielle documentée ». Le refus et le reliquat d'une
    *  réception partielle REVIENNENT au Lager par un mouvement compensatoire ;
    *  l'écriture d'origine reste, marquée — un statut ne disparaît pas. */
-  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName } = {}) {
+  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName, restFehlt = false } = {}) {
     if (!["voll", "teilweise", "abgelehnt"].includes(annahme)) throw new Error("Unbekannte Annahme");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
@@ -1332,7 +1332,7 @@ const kv = {
     // transferts déjà en base avant ce jour — la contre-écriture jumelle.
     // Une seule autorité, partagée avec `fehlschlagVerbuchen` (cf. l.130).
     const vonBs = transferQuelle(alt, S.bewegungen);
-    const strittig = zurueck > 0 && !!vonBs;
+    const strittig = zurueck > 0 && !!vonBs; const fehltRest = fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }); if (fehltRest) neu.empfangRestFehlt = true; // DÉCISION M1 « Teilannahme fehlt » (AUS)
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — l'unité refusée rentre AUSSI à son registre
@@ -1340,10 +1340,10 @@ const kv = {
       // S42 : sauf s'il ne rentre pas au Lager du tout — la marchandise d'un
       // transfert en litige n'est pas au comptoir, elle ne peut pas y être
       // « defekt » ; son état reste lu sur `empfangZustand` et sur la contre-sortie.
-      zustand: (!strittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
+      zustand: (fehltRest || (!strittig && (zs === "defekt" || zs === "beschaedigt"))) ? "defekt" : "einsatzbereit",
       notiz: (annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`)
-        + kappung + (strittig ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : ""),
-      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
+        + kappung + (strittig ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : "") + (fehltRest ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
+      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme", ...(fehltRest ? { fehltLautMa: true } : {}),
       annahmeVon: id, ts,
     } : null;
     const zurueckAufQuelle = strittig ? {
@@ -1374,7 +1374,7 @@ const kv = {
         maengel: neu.empfangMaengel, fotoId: neu.empfangFotoId,
         // S42 : où part le reliquat — au comptoir, ou en litige sur la source.
         strittigAuf: strittig ? vonBs : null,
-        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null },
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null, fehltLautMa: fehltRest || null },
       daten: { ...neu, rueck: rueck ? { ...rueck } : null,
         strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
     // P004-02 : interrupteur material:uebergabe_tuer (standard AUS → chemin d'aujourd'hui, byte-gleich). EIN : la porte
@@ -1390,7 +1390,7 @@ const kv = {
     // le Lager lisait « bestaetigt · 4 » là où le Mitarbeiter avait tout refusé.
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck,
-      notiz: annahme === "voll" ? null : neu.empfangNotiz,
+      notiz: annahme === "voll" ? null : neu.empfangNotiz, restFehlt: fehltRest,
       baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
     await logEreignis({ domaene: "material",
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
@@ -1402,7 +1402,7 @@ const kv = {
         // S42 : le Verlauf dit AUSSI où le reliquat est parti. « ins Lager »
         // et « strittig auf A » ne sont pas la même histoire pour le stock.
         strittigAuf: strittig ? vonBs : null,
-        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null } });
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null, fehltLautMa: fehltRest || null } });
     return neu;
   },
 
@@ -2381,7 +2381,7 @@ const kv = {
     if (altRueck && !altRueck.transferId && !altStrittig) {
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       if (altRueck.zustand !== "defekt" && (zahl(altRueck.menge) || 0) > standJetzt.imLager) // 27.10.2026 · audit n°10 — idem
-        throw new Error("Diese Menge ist nicht im Lager verfügbar");
+        throw new Error("Diese Menge ist nicht im Lager verfügbar"); if (altRueck.fehltLautMa && (zahl(altRueck.menge) || 0) > standJetzt.defekt) throw new Error("Diese Menge ist nicht im Lager verfügbar"); // « fehlt » déjà tranché par le Lager : ne se retire plus
     }
     // BA-05 · B3 (AUDIT-MAT) : le reliquat se PLAFONNE à ce que cette sortie a
     // encore dehors (règle du n°312, mesure de `ausgabeStornieren`). Corriger en
@@ -2403,14 +2403,14 @@ const kv = {
         || clean((S.bewegungen.find((b) => b.transferId && b.transferId === alt.transferId
           && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle))
       : "";
-    const korrStrittig = !!korrVonBs && zurueck > 0;
+    const korrStrittig = !!korrVonBs && zurueck > 0; const korrFehlt = !!alt.empfangRestFehlt && annahme === "teilweise" && !korrStrittig; // DÉCISION M1 « Teilannahme fehlt » : le reliquat manquant le reste à la correction
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — idem à la correction
-      zustand: (!korrStrittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
+      zustand: (korrFehlt || (!korrStrittig && (zs === "defekt" || zs === "beschaedigt"))) ? "defekt" : "einsatzbereit",
       notiz: `Annahme korrigiert — ${clean(grund)}`
-        + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : ""),
-      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
+        + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : "") + (korrFehlt ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
+      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme", ...(korrFehlt ? { fehltLautMa: true } : {}),
       annahmeVon: bewegungId, ts } : null;
     const strittigNeu = korrStrittig ? {
       id: uid(), artikelId: alt.artikelId, typ: "ausgabe", menge: zurueck,
@@ -2898,7 +2898,7 @@ const _materialRepositoryRoh = {
   // BUGS-947 · S178-2 — la facade passe les options, sinon la garde ne voit
   // jamais le role (meme defaut que celui trouve sur ausgabeStornieren).
   async inventarSpeichern(a, opt) { return kv.inventarSpeichern(a, opt); },
-  async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
+  async inventarFeld(id, feld, wert, opt) { return kv.inventarFeld(id, feld, wert, opt); },
   async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
   // 30.09.2026 · F1 (update 12, Wortlaut 219) — la consommation confirmée et
@@ -3732,4 +3732,23 @@ function materialFassungPruefen(alt, artikel) {
 }
 function materialFassungWeiter(alt) {
   return materialFassungAn() ? { fassung: fassungVon(alt) + 1 } : {};
+}
+
+// BA-05 · posé EN FIN DE FICHIER : le drehbuch du Gate Sweep cite ce fichier par
+// numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+/** BA-05 · interrupteur du droit de `inventarFeld` (AUS par défaut). */
+export const INVENTARFELD_RECHT_SCHALTER = "material_inventarfeld_recht";
+function inventarFeldRechtAn() { try { return schalterAn(INVENTARFELD_RECHT_SCHALTER); } catch { return false; } }
+// BA-05 · 12.11.2026, DÉCISION M1 « Teilannahme fehlt » — le Lager ne croit jamais rentrée une
+// pièce qui manque. AUS (défaut) = cahier §8 actuel : le reliquat rentre au Lager. AN : le reliquat
+// qu'un MA déclare MANQUANT (case `restFehlt` ou motif « fehlt ») rentre GESPERRT (`zustand: defekt`,
+// hors disponible) jusqu'à ce que le Lager tranche (`defektErledigen` : repariert = wiedergefunden,
+// verschrottet = verloren). Fiche : docs/schalter/material-teilannahme-fehlt.md.
+export const TEILANNAHME_FEHLT_SCHALTER = "material_teilannahme_fehlt";
+export const TEILANNAHME_FEHLT_MOTIV = /\bfehl(t|en|end|ende)\b/i;
+function teilannahmeFehltAn() { try { return schalterAn(TEILANNAHME_FEHLT_SCHALTER); } catch { return false; } }
+function fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }) {
+  // DÉCISION M1 (interrupteur AUS) : un reliquat déclaré MANQUANT d'une sortie DU LAGER rentre gesperrt.
+  return annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
+    && (restFehlt === true || TEILANNAHME_FEHLT_MOTIV.test(clean(notiz)));
 }
