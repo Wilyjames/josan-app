@@ -838,3 +838,5 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 15:43Z — M3 de retour : lot A fermes 41/42 (shas figés à donner après recascade + rouges fermés), lot B dossiers allumage 43 à blanc (local, refusés à vérifier). CTRL lit travail/M3/fermes et allumage-43 à chaque passe.
 
 ## 15:44Z — ferme 40 partagée (M4) : ASM-40 par le bas, M3 par le haut, sur 18dd8c5534 ; condition CTRL : commande de liste + md5 identiques avant tout paquet M3. A11Y : .tabbar contraste 2,40-2,64:1 → M4 (TROUS ou train).
+
+## 15:46Z — liste ferme 40 vérifiée (8197 lignes, md5 6f7b4a32…) → M4 pour M3. .tabbar → TROUS (M4). Buchung déjà OK 14:05Z → VERLAUF.
