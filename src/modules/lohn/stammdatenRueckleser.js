@@ -13,10 +13,10 @@ import { mindestStammdatenLesen } from "./mindestGrund.js";
  *  `pruefe(sdFrisch)` → true si la valeur voulue est bien là. `lesen` : injection de banc. */
 export async function stammdatenRueckpruefen(schreiben, pruefe, { lesen = mindestStammdatenLesen } = {}) {
   try { await schreiben; } catch { return "verloren"; }
-  let frisch = null;
+  let frisch;
   try { frisch = await lesen(); } catch { frisch = null; }
   if (!frisch || typeof frisch !== "object") return "unpruefbar";
-  let ok = false;
+  let ok;
   try { ok = !!pruefe(frisch); } catch { ok = false; }
   return ok ? "ok" : "verloren";
 }
