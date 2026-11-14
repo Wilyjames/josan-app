@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 7 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 8 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -87,6 +87,23 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M2/20261112T172546Z-M2_chef-serveur-2-M2-8pq6.md | permis TL/EL : classe et validité seules | DÉJÀ EN PROD : m2/fuehrerschein-tl-el-1112@d8072e3415 ancêtre de @86cba9abef ; migration 20261113432600 (interrupteur, état en base non lu) |
 | inbox/M5/20261114T040435Z-M4-M5-9h4b.md point 2 | D6 : rattacher les heures sans nom par l'app | PAS EN PROD (voir 0.e) |
 | inbox/A/20261111T202043Z-M2-A-dvxj.md | QCM Lohn 11.11, points 2 et 6 | PAS EN PROD (voir 0.a) |
+
+### 0.g Lignes « CODE sans verdict » vérifiées à la main (suite)
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| 20261112T133640Z-M1_ba-14-M2-wu5u (RENDU 35) | supabase.js : plus de repli codé vers la prod | DÉJÀ EN PROD (par contenu) : src/supabase.js:37-38 @86cba9abef ; les branches a/off-l-03-lib-1112@1bf1659c11 et m1/ba-14-supabase-repli-1112@0a34d925ab ne sont pas ancêtres (repris autrement) |
+| 20261112T082046Z RENDU lohn-l-01 | chemin Lohn : lire les Einsätze par la source paie (cache par data) | PAS EN PROD : m2/zero-lohn-l-01-1112@cac6f0c1a8 ; src/modules/lohn/lohnMonatQuelle.js:53 @86cba9abef lit encore `allEinsaetze(data)` ; aucun verdict lu |
+| 20261112T141011Z-A_chef-lib-M2-jbzm (T25) | Diagnose : question avant de lever les verrous de mois | PAS EN PROD (client) : m2/t25-monat-zu-1112@38488fad31 ; src/modules/diagnose/sperrenRueckfrage.js absent de @86cba9abef. La migration 20261112431310 (v2) EST en prod |
+| 20261112T073057Z-M2_reste-partiel-M1-p61q | plan : envoi strict après Versand (nachVersandStreng) | PAS EN PROD : m2/fix-nach-versand-client-1111@6578e2aa0a ; src/modules/einsatzsteuerung/nachVersandStreng.js absent de @86cba9abef ; aucun verdict lu |
+| 20261112T124320Z-A_chef-lib-M2-b708 (W1 v2 OUI) | Verlauf : page brute serveur + verlaufTabelle | PAS EN PROD : a/w1-verlauf-lib-1112@3600fbe41b (OUI) ni en prod ni au 39 ; migration 20261112431200 absente |
+| 20261113T201303Z-M2_chef-37-M3_lnp3-644h | fix-verw-2 reste (AV-08/16/19/20/22/23) | PAS EN PROD : m3/fix-verw-2-reste-39-1113@f2213a7a23 ni en prod ni au 39 (lot du 39, halte) |
+| 20261112T174513Z-M2_fautes-serveur-M2-63py | koepfe direkt | ABANDONNÉ par son auteur (« NON proposé », gain 3 à 6 %) : m2/koepfe-direkt-1112@01aaed3445 |
+| 20261112T091106Z-…-27x1 (archivage semaine) | archiver la semaine | DÉJÀ EN PROD : supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql @86cba9abef ; 429970 sortie (doublon) |
+| 20261113T080252Z-M3_app37-M2_chef-37-wfug | T28 (sources vides, GF cockpit) | PAS EN PROD : m3/t28-39-1114@96ccacf84f (mon lot, livré sous halte) ; partie App.jsx jamais écrite |
+| 20261114T044944Z-M2_s-droits37-M5-73j7 | D8 colonne « affecté » | PAS EN PROD : a/d8-1114@0c43792ded (halte) |
+| m3/sicht-38-ui, m3/t31-t32-reste-38, m3/gf-profil-38-l6-1113-wip | bancs visuels / travail en cours | INTERMÉDIAIRE : bancs de contrôle, rien à monter (wip : voir ORDRES-gf38) |
+| m2/s-lohn04-paie-1113@60fd119355, m3/paie-rouges-38-1113@9a72ad28b3, m2/fautes-app-nw-1112, m2/preuve-34-ensemble-1112, m1/ba-04-chantier(-2)-1111, m2/zero-g10-verlauf-maske-1111, m2/s-lib37-waise-brouillon-1113, m3/t36-w1-37-1113 | divers | NON VÉRIFIÉ À LA MAIN : mesure par contenu PAS EN PROD ou PARTIEL, à reprendre |
 
 ### 0.c Premières lignes vérifiées
 
