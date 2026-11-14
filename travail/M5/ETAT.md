@@ -13,7 +13,7 @@ Mis à jour : 14.11 08:56Z
 | M2.chef-serveur-2 | KS-05 accepté par M4 ; rejeu 1085 bancs sur le candidat train39-gel@e0744362ca | EN COURS | m4/t39-ks05-1114@69b46df1b9 | résultat à M5 ~10:50Z ; puis gel 39 définitif + JETON KS-09 |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | T40 : P19, P24 (C-QM repris) ; T41 : FZ-08, FZ-09, P65, P84–P86 ; FZ-14 retrait demandé — PREPA faite (travail/M2.s-droits37/PREPA.md) | EN COURS (prépa) | — | commit DÉFINITIF du gel 39 ; numéros M4 pour les 5 migrations de P19 ; OUI sur entscheidungen:quelle_label |
-| M1.ba-22 | T40 ajout « Änderung beantragen » (MA, Team › Gesendet) : code fait sur candidat gel @e0744362ca, bancs voisins en cours (10:38Z) ; C7 : PREPA prête | EN COURS | m5/t40-aenderung-geste-1114@c258ad1106 | commit définitif du gel du 39 (rebase) |
+| M1.ba-22 | T40 ajout « Änderung beantragen » (MA, Team › Gesendet) sur candidat gel @e0744362ca ; C7 : PREPA prête | RENDU | m5/t40-aenderung-geste-1114@c258ad1106 | commit définitif du gel du 39 (rebase), contrôle visuel nav |
 | M1.ba-18 | 10:38Z · UK-12 : DÉJÀ EN PROD par le code (preuve PREPA.md) ; captures 390/1280 en local : demande …df5t à M2.nav37 (avant la règle …am0p), reprise par M5 | EN COURS | — | captures de M2.nav37 ; gel DÉFINITIF du 39 puis jeton backup.js à M5 (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a3-sql | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
