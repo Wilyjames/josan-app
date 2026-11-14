@@ -28,6 +28,8 @@
 --   drop trigger if exists trg_96_b15_notation_stellungnahme on public.app_config;
 --   drop function if exists public.b15_notation_stellungnahme_folgen(), public.b15_notation_stellungnahme_schalten(boolean);
 --   drop table if exists public.b15_433620_zusatz;
+-- v2 (14.11, suit 432970 v3 SANS DELETE, M4 13:20Z) : ancre et lecteurs sur « aufgehoben_am is null » ; l'inscription
+--   dans e7_432970_zusatz passe par l'index des lignes ouvertes.
 -- Banc : src/__tests__/t42-sql/b15-notation-ohne-stellungnahme-pglite.test.js.
 -- =============================================================================
 
@@ -86,7 +88,7 @@ begin
     if v_e7an then
       -- K26.7d est AN : les chemins restent, E7 les retirera à son retour AUS.
       insert into public.e7_432970_zusatz (pfad)
-        select b.pfad from public.b15_433620_zusatz b where b.aktiv on conflict (pfad) do nothing;
+        select b.pfad from public.b15_433620_zusatz b where b.aktiv on conflict (pfad) where aufgehoben_am is null do nothing;   -- 432970 v3 : index des lignes ouvertes
     elsif v_i is not null then
       v_ohne := jsonb_set(v_ohne, array[v_i::text, 'pfade'], coalesce((
         select jsonb_agg(y order by n) from jsonb_array_elements(v_ohne -> v_i -> 'pfade') with ordinality as u(y, n)
@@ -136,20 +138,20 @@ declare
     if v_i is not null then
       v_ohne := jsonb_set(v_ohne, array[v_i::text, 'pfade'], coalesce((
         select jsonb_agg(y order by n) from jsonb_array_elements(v_ohne -> v_i -> 'pfade') with ordinality as u(y, n)
-         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y)), '[]'::jsonb));$a$;
+         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y and z.aufgehoben_am is null)), '[]'::jsonb));$a$;
   v_neu text := $n$  else
     -- 433620 B15 : read_from["notation:dispo_ohne_stellungnahme"] = "an" → les deux chemins K26.7c restent et passent à B15.
     if coalesce((select c.value ->> 'notation:dispo_ohne_stellungnahme' from public.app_config c where c.key = 'read_from'), '') = 'an'
        and to_regclass('public.b15_433620_zusatz') is not null then
       insert into public.b15_433620_zusatz (pfad, aktiv)
         select z.pfad, true from public.e7_432970_zusatz z
-         where z.pfad in ('["stellungnahmen", "*", "text"]'::jsonb, '["stellungnahmen", "*", "schuldfrage", "*", "begruendung"]'::jsonb)
+         where z.aufgehoben_am is null and z.pfad in ('["stellungnahmen", "*", "text"]'::jsonb, '["stellungnahmen", "*", "schuldfrage", "*", "begruendung"]'::jsonb)
         on conflict (pfad) do update set aktiv = true, gesetzt_am = now();
     end if;
     if v_i is not null then
       v_ohne := jsonb_set(v_ohne, array[v_i::text, 'pfade'], coalesce((
         select jsonb_agg(y order by n) from jsonb_array_elements(v_ohne -> v_i -> 'pfade') with ordinality as u(y, n)
-         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y
+         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y and z.aufgehoben_am is null
                              and not (coalesce((select c.value ->> 'notation:dispo_ohne_stellungnahme' from public.app_config c where c.key = 'read_from'), '') = 'an'
                                       and u.y in ('["stellungnahmen", "*", "text"]'::jsonb, '["stellungnahmen", "*", "schuldfrage", "*", "begruendung"]'::jsonb)))), '[]'::jsonb));$n$;
   v_n int;
