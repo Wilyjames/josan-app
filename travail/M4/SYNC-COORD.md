@@ -396,7 +396,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - GEL 40 : P15+P19 attendus vers 20:25Z (ASM-40).
 - err24 0.
 
-## 20:28Z · M4 modérateur
+## 20:27Z · M4 modérateur
 - GEL 40 étape 1 faite : P15 + P19 posés, tête @e518edeb4f (contrôle CTRL en cours). Suite : ferme différentielle vers 20:55Z. nav37 : 60 captures, 0 défaut sur l'arbre déployé 90179ae500.
 - VW-03 : pas de couplage à n°26 (DÉCIDÉ). M5 : GESTES-43 en cours. M3 : plan-b/lnp3 à 20:30Z.
 - err24 0.
