@@ -97,7 +97,7 @@ export default function LnwVorbereitung({
   planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
-  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
+  lnZeitraum = null, onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
@@ -113,10 +113,10 @@ export default function LnwVorbereitung({
     const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
-      akte, baustelleKey, kopf, sd: stammdaten || null, // LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App
+      akte, baustelleKey, kopf, sd: stammdaten || null, lnZeitraum, // LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App · HOTFIX LN-ZEITRAUM 11.11 : la découpe du réglage de la Baustelle, la même que le planFolger
     }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
   }, [kunde, einsaetze, ist, befund, personalnummern, material,
-    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten]);
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten, lnZeitraum]);
 
   // ============================================================
   //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.

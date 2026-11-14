@@ -191,7 +191,7 @@ export const DOKUMENT_REFUS = {
   schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
   kein_sakra_auf_den_schichten:
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
-  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.", freigabe_vor_unterschrift: "Erst nach der Freigabe durch das LN-Management wird unterschrieben — diese Fassung ist noch ein Entwurf.", ohne_zuordnung: "Erst zuordnen: ohne Baustelle und Leistungszeitraum wird ein Leistungsnachweis nicht angenommen.",   // P76 · QCM K10.6b, K10.3b (sous dokument:unterschrift_nach_freigabe, ln:annehmen_nach_zuordnung)
   nicht_freigegeben:     "Diese Fassung ist noch nicht zur Unterschrift freigegeben.",   // AUD-D08-401 (04.11.2026)
   vor_der_leistung:      "Vor dem ersten Tag des Leistungszeitraums wird der Leistungsnachweis nicht unterschrieben.",   // AUD-D08-420 (04.11.2026)
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
@@ -595,7 +595,7 @@ export function normDokument(d) {
   return {
     id: txt(d.id),
     wurzel: txt(d.wurzel) || txt(d.id),
-    vorgaenger: txt(d.vorgaenger) || null,
+    vorgaenger: txt(d.vorgaenger) || null, ...(txt(d.folgeVon) ? { folgeVon: txt(d.folgeVon) } : {}),   // P75 · QCM D4 : der Folge-LN zeigt auf die signierte Fassung (folgeLn.js) ; nur wenn gesetzt (AUS ln:folge_ln : nie gesetzt)
     version: Number(d.version) > 0 ? Number(d.version) : 1,
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
@@ -1068,7 +1068,7 @@ export function inhaltSpur(dok) {
  *  La version de départ n'est PAS modifiée (F4 : « toute régénération crée une
  *  version neuve reliée, jamais une réécriture »).
  */
-export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null } = {}) {
+export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null, freigabeMitnehmen = true } = {}) {   // P76 · QCM K10.16b : `freigabeMitnehmen: false` (ablage.js, AN dokument:freigabe_je_fassung) — la Freigabe ne passe plus à vN+1
   const d = normDokument(dok);
   if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
   if (!txt(id)) return { refus: refus("kein_feldname") };
@@ -1151,7 +1151,7 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
   const frei = letzteFreigabe(d);
-  if (frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {
+  if (freigabeMitnehmen && frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
     const text = `Freigabe übernommen aus v${d.version}`;
     neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
     neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];

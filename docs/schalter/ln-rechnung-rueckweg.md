@@ -20,3 +20,17 @@ LN-Management › Rechnung zuordnen, quand le plan refuse (semaine absente, mois
 
 ## Retour arrière
 Retirer la valeur. Allumage par M4 seul, staging d'abord.
+
+## Correctif du 14.11.2026 — le motif est obligatoire (Gate Sweep ⑤)
+Le registre du train 41 a rougi `rechnungRepository.zuruecksetzen` sur ⑤ « MISSING REASON ».
+La porte écrivait sans réclamer de motif, alors que ses deux sœurs du même magasin,
+`ablehnen` et `aufheben`, le réclament depuis toujours (`Grund ist Pflicht`). Le Verlauf
+recevait donc `grund: ""` : un retour arrière muet, illisible six mois plus tard.
+
+Corrigé : `if (!clean(grund)) throw new Error("Grund ist Pflicht");`, en tête de la porte.
+**Rien ne se ferme qui était ouvert** — le seul appelant vivant donne déjà un motif
+(`rechnungInsPlan.js` : « Plan nicht gespeichert: … »). Un appel direct sans motif, qui
+passait en silence, est désormais refusé avant toute écriture.
+
+Banc : `src/__tests__/t41-ln-a-1114/p40-rechnung-zuordnung-rueckweg.test.js`, cas ④ et ⑤
+(④ rouge avant le correctif : la porte acceptait et écrivait).

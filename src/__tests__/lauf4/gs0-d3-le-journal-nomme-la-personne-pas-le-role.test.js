@@ -75,15 +75,24 @@ describe("LAUF 4 · GS-0 · D3 ④ le journal nomme la personne, pas le rôle", 
     expect(e.akteur).not.toBe("Fuhrpark-Manager");
   });
 
-  it("② LE DÉFAUT, reproduit : avec le rôle, le journal perd la personne alors que la session la connaît", async () => {
+  // ② RETOURNÉ PAR M4 VERLAUF (14.11.2026, train 42, F4 — décision de M4 à 12:39Z,
+  //  comme P52 l'a fait pour ① du témoin voisin). Ce test TENAIT le défaut ouvert
+  //  exprès : « le rôle gagne sur la session parce qu'il RESSEMBLE à un nom, n°159
+  //  inopérant ». F4 le ferme à la PORTE : `fahrzeugDokumentAnlegen` ne dicte plus
+  //  `akteur` (fuhrpark/repository.js:1181), donc la mention du dossier ne peut
+  //  plus occuper la colonne de la personne. Rien n'est perdu : elle reste sur la
+  //  fiche et dans `details.wer`, et c'est l'acteur de session qui est nommé.
+  //  Aucune assertion retirée : les deux phrases sont gardées et dites dans
+  //  l'autre sens, et la troisième vérifie que le poste est toujours au dossier.
+  it("② LE DÉFAUT EST FERMÉ : même avec le poste dicté, la personne de session est nommée, et le poste reste dans details.wer", async () => {
     await fuhrparkRepository.fahrzeugDokumentAnlegen({
       fahrzeugId: "fz-gs0", art: "versicherung", titel: "Versicherung",
       dateiId: "file-gs0-b", dateiName: "vers.pdf", wer: "Fuhrpark-Manager", rolle: "fuhrpark",
     });
     const e = await ligneDuDepot();
-    // le rôle gagne sur la session parce qu'il RESSEMBLE à un nom (n°159 inopérant)
-    expect(e.akteur).toBe("Fuhrpark-Manager");
-    expect(e.akteur).not.toBe(PERSONNE.name);
+    expect(e.akteur).toBe(PERSONNE.name);
+    expect(e.akteur).not.toBe("Fuhrpark-Manager");
+    expect(e.details && e.details.wer, "le poste n'est pas perdu : il reste la mention du dossier").toBe("Fuhrpark-Manager");
   });
 
   it("③ sans `wer` du tout, la maison retombe sur la personne de session (n°159)", async () => {

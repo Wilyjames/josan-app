@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
-import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
+import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
@@ -98,7 +98,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
       // 07.11 « ln-nur-bestaetigt » : une Schicht refusée (future, non confirmée, pas finie, Ausfall) ne reçoit pas
       // de PREMIER dépôt ; une pièce déjà là se corrige toujours.
       if (eintrag && eintrag.grund && !eintrag.rec) throw new Error(LN_GRUND[eintrag.grund] || "Leistungsnachweis nicht möglich");
-      const files = Array.isArray(file) ? file.filter(Boolean) : [file]; await nurPdfPruefen(files); /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
+      const files = await lnFotosAlsPdf(Array.isArray(file) ? file.filter(Boolean) : [file]); await nurPdfPruefen(files); /* P75 · QCM D9 : sous AN ln:foto_pdf, une photo devient PDF avant la MÊME Prüfung ; AUS : la liste telle quelle */ /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
       const dateien = [];
       for (const f of files) {
         const pf = await prepFile(f, 1600);

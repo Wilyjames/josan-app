@@ -93,7 +93,7 @@ describe("ⓑ `LnPostfach` — meme le SCAN d un Nachweis papier est en PDF", ()
     expect(i, "l entree du Nachweis papier existe toujours").toBeGreaterThan(0);
     const bloc = POSTFACH.slice(POSTFACH.lastIndexOf("<input", i), i);
     expect(bloc, "plus d `image/*` : un scan se convertit en PDF d abord").not.toContain("image/*");
-    expect(bloc).toContain("accept={PDF_ACCEPT}");
+    expect(bloc).toContain("accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT}");   // P75 · QCM D9 (14.11.2026, réécriture déclarée) : sous AUS ln:foto_pdf, PDF_ACCEPT seul ; LN_FOTO_ACCEPT sans image/*
   });
 
   it("le format est juge AVANT `prepFile` — donc avant que le scan soit range", () => {

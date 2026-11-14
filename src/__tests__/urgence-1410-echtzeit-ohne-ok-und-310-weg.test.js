@@ -89,8 +89,22 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
   });
 
   it("SOURCE : HALTEGRUENDE sans « sitzung », la cause gardée par BEKANNTE_GRUENDE", () => {
-    expect(SPEICHER).toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
-    expect(SPEICHER).toContain('const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"])');
+    // 14.11.2026 (train 41, M4.SOCLE-RESEAU, item G5) — L'ÉPINGLE LIT LES DEUX ENSEMBLES, ELLE NE LES RECOPIE PLUS.
+    // G5 ajoute « veraltet » aux deux (interrupteur offline:ausstand_verfall, AUS) : l'épingle au caractère
+    // devenait rouge alors que RIEN de ce que dit le titre n'avait bougé. Ce que ce banc garde, et qui vit
+    // toujours : « sitzung » est ABSENT de HALTEGRUENDE (une session morte ne retient pas l'écriture) et
+    // PRÉSENT dans BEKANNTE_GRUENDE (le motif est alors gardé tel quel au lieu de devenir « netz »). La
+    // troisième chaîne reste épinglée au caractère. Un ensemble qui disparaît ou change de nom reste ROUGE.
+    const satz = (nom) => {
+      const m = new RegExp(`const ${nom}=new Set\\(\\[([^\\]]*)\\]\\)`).exec(SPEICHER);
+      expect(m, nom + " introuvable dans storage.js").toBeTruthy();
+      return m[1].split(",").map((x) => x.trim().replace(/^"|"$/g, ""));
+    };
+    const halte = satz("HALTEGRUENDE"), bekannt = satz("BEKANNTE_GRUENDE");
+    expect(halte, "HALTEGRUENDE retient kollision et verweigert").toEqual(expect.arrayContaining(["kollision", "verweigert"]));
+    expect(halte, "« sitzung » ne retient PAS l'écriture").not.toContain("sitzung");
+    expect(bekannt, "« sitzung » est un motif connu, gardé tel quel").toContain("sitzung");
+    expect(bekannt, "tout ce qui retient est aussi connu (sinon le motif deviendrait « netz »)").toEqual(expect.arrayContaining(halte));
     expect(SPEICHER).toContain('grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"');
   });
 });
