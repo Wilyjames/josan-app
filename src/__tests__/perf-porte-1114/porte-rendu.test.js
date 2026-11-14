@@ -194,7 +194,7 @@ describe("la porte : les messages de commit et le train (E64, E59)", () => {
     for (const [botschaft, muster] of [
       [`H4\n\nCo-Authored-By: Claude <noreply@anthropic.com>`, /Co-Authored-By/i],
       [`H4\n\nClaude-Session: https://claude.ai/code/session_x`, /Claude-Session|session/i],
-      [`H4 — relu par ${["Op", "us"].join("")} 5`, /nom de modèle/],
+      [`H4 — relu par ${["Op", "us"].join("")} 5`, /identifiant de modèle/],
       [`H4\n\n🤖 Generated with Claude Code`, /Generated with/i],
     ]) {
       const { wo, base } = depotMitBotschaft(botschaft);
@@ -202,6 +202,35 @@ describe("la porte : les messages de commit et le train (E64, E59)", () => {
       expect(r.code, botschaft.slice(0, 40)).toBe(1);
       expect(r.aus, botschaft.slice(0, 40)).toMatch(muster);
       expect(r.aus).toMatch(/REFUS\s+9\./);
+    }
+  });
+
+  it("⑭bis un message qui PARLE de la règle n'est pas un message qui la viole", () => {
+    // Mon commit 153f746809 décrivait le contrôle ⑨ et citait les mots interdits
+    // dans une phrase : la porte l'a refusé. Un pied d'attribution est un trailer
+    // git (début de ligne, « Clé: valeur »), pas un mot au milieu d'un texte.
+    const prose = [
+      "porte-rendu : deux contrôles de plus",
+      "",
+      "Une branche dont un message porte « Co-Authored-By », « Claude-Session » ou",
+      "« Generated with » est refusée. Un nom de modèle non plus n'y a sa place.",
+    ].join("\n");
+    const { wo, base } = depotMitBotschaft(prose);
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+    expect(r.aus, "une phrase qui explique la règle passe").toMatch(/PASSE\s+9\. messages de commit/);
+  });
+
+  it("⑭ter mais le VRAI pied, en début de ligne, est toujours refusé", () => {
+    for (const [botschaft, muster] of [
+      ["H4\n\nCo-Authored-By: Quelquun <x@y>", /Co-Authored-By/i],
+      ["H4\n\nClaude-Session: https://exemple.invalid/x", /Claude-Session/i],
+      ["H4\n\n🤖 Generated with un outil", /Generated with/i],
+      [`H4 — relu sur ${["Op", "us"].join("")} 5`, /identifiant de modèle/],
+    ]) {
+      const { wo, base } = depotMitBotschaft(botschaft);
+      const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+      expect(r.code, botschaft.slice(0, 30)).toBe(1);
+      expect(r.aus, botschaft.slice(0, 30)).toMatch(muster);
     }
   });
 
