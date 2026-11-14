@@ -43,7 +43,18 @@ const RACINE = process.cwd();
 const ARG = process.argv.slice(2);
 const opt = (n, d = null) => { const i = ARG.indexOf(n); return i >= 0 && ARG[i + 1] && !ARG[i + 1].startsWith("--") ? ARG[i + 1] : d; };
 const flag = (n) => ARG.includes(n);
-const viele = (n) => { const i = ARG.indexOf(n); if (i < 0) return []; const a = []; for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]); return a; };
+/** Toutes les valeurs d'un drapeau, y compris quand il est RÉPÉTÉ.
+ *  Première version (14.11) : elle ne lisait que la PREMIÈRE occurrence
+ *  (ARG.indexOf), donc « --ausnahme a --ausnahme b » perdait b en silence —
+ *  trouvé par ASM-40 le jour même, sur deux exceptions dont une seule passait. */
+const viele = (n) => {
+  const a = [];
+  for (let i = 0; i < ARG.length; i++) {
+    if (ARG[i] !== n) continue;
+    for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]);
+  }
+  return a;
+};
 
 const BASE = opt("--base");
 const COULOIR = opt("--couloir");
@@ -385,12 +396,22 @@ if (E64_SEIT) {
   } else e64Text = ` · --e64-depuis « ${E64_SEIT} » n'est ni un commit ni une date : contrôle fait depuis la base`;
 }
 const botschaften = sh("git", ["log", "--format=%H%x00%cI%x00%B%x00", `${e64Von}..${kopf}`]).split("\u0000\n").filter(Boolean);
+// UNE LIGNE D'ATTRIBUTION EST UNE LIGNE, PAS UN MOT. Première version (14.11) :
+// elle cherchait les mots n'importe où, et refusait donc le commit qui EXPLIQUE la
+// règle (« une branche dont un message porte « Co-Authored-By »… ») — mon propre
+// commit 153f746809, refusé pour avoir décrit le contrôle. Un pied d'attribution
+// est toujours un « trailer » git : en début de ligne, « Clé: valeur ». De même un
+// nom de modèle interdit est un IDENTIFIANT (claude-opus-5, « Opus 5 »), pas le mot
+// « opus » dans une phrase. Le lien de session, lui, reste refusé partout : une
+// URL de session n'a aucune raison d'être dans un message, même citée.
 const VERBOTEN_IM_COMMIT = [
-  { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
-  { nom: "ligne « Claude-Session »", re: /claude-session/i },
+  { nom: "ligne d'attribution « Co-Authored-By »", re: /^[ \t]*co-?authored-?by[ \t]*:/im },
+  { nom: "ligne « Claude-Session »", re: /^[ \t]*claude-session[ \t]*:/im },
   { nom: "lien de session claude.ai", re: /claude\.ai\/code\/session/i },
-  { nom: "nom de modèle", re: /\b(opus|sonnet|haiku|fable)\b/i },
-  { nom: "mention « Generated with »", re: /generated with/i },
+  { nom: "identifiant de modèle", re: /\bclaude-(opus|sonnet|haiku|fable)-[0-9]|\b(opus|sonnet|haiku|fable)[ \t]+[0-9]/i },
+  // l'emoji du pied est permis devant, mais pas un guillemet : « \S? » laissait
+  // passer « « Generated with » » dans une phrase (trouvé au banc ⑭bis).
+  { nom: "pied « Generated with »", re: /^[ \t]*(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}][ \t]*)?generated with/imu },
 ];
 const schlechteCommits = [];
 let uebersprungen = 0;

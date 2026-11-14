@@ -194,7 +194,7 @@ describe("la porte : les messages de commit et le train (E64, E59)", () => {
     for (const [botschaft, muster] of [
       [`H4\n\nCo-Authored-By: Claude <noreply@anthropic.com>`, /Co-Authored-By/i],
       [`H4\n\nClaude-Session: https://claude.ai/code/session_x`, /Claude-Session|session/i],
-      [`H4 — relu par ${["Op", "us"].join("")} 5`, /nom de modèle/],
+      [`H4 — relu par ${["Op", "us"].join("")} 5`, /identifiant de modèle/],
       [`H4\n\n🤖 Generated with Claude Code`, /Generated with/i],
     ]) {
       const { wo, base } = depotMitBotschaft(botschaft);
@@ -202,6 +202,35 @@ describe("la porte : les messages de commit et le train (E64, E59)", () => {
       expect(r.code, botschaft.slice(0, 40)).toBe(1);
       expect(r.aus, botschaft.slice(0, 40)).toMatch(muster);
       expect(r.aus).toMatch(/REFUS\s+9\./);
+    }
+  });
+
+  it("⑭bis un message qui PARLE de la règle n'est pas un message qui la viole", () => {
+    // Mon commit 153f746809 décrivait le contrôle ⑨ et citait les mots interdits
+    // dans une phrase : la porte l'a refusé. Un pied d'attribution est un trailer
+    // git (début de ligne, « Clé: valeur »), pas un mot au milieu d'un texte.
+    const prose = [
+      "porte-rendu : deux contrôles de plus",
+      "",
+      "Une branche dont un message porte « Co-Authored-By », « Claude-Session » ou",
+      "« Generated with » est refusée. Un nom de modèle non plus n'y a sa place.",
+    ].join("\n");
+    const { wo, base } = depotMitBotschaft(prose);
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+    expect(r.aus, "une phrase qui explique la règle passe").toMatch(/PASSE\s+9\. messages de commit/);
+  });
+
+  it("⑭ter mais le VRAI pied, en début de ligne, est toujours refusé", () => {
+    for (const [botschaft, muster] of [
+      ["H4\n\nCo-Authored-By: Quelquun <x@y>", /Co-Authored-By/i],
+      ["H4\n\nClaude-Session: https://exemple.invalid/x", /Claude-Session/i],
+      ["H4\n\n🤖 Generated with un outil", /Generated with/i],
+      [`H4 — relu sur ${["Op", "us"].join("")} 5`, /identifiant de modèle/],
+    ]) {
+      const { wo, base } = depotMitBotschaft(botschaft);
+      const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+      expect(r.code, botschaft.slice(0, 30)).toBe(1);
+      expect(r.aus, botschaft.slice(0, 30)).toMatch(muster);
     }
   });
 
@@ -349,6 +378,22 @@ describe("la porte : les deux soupapes (exception accordée, borne E64)", () => 
     const mit = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", borne]);
     expect(mit.aus, "avec la borne, seul l'après est lu").toMatch(/PASSE\s+9\. messages de commit/);
     expect(mit.aus, "et la borne est écrite").toMatch(new RegExp(`seuls les commits après ${borne.slice(0, 10)}`));
+  });
+
+  it("⑳bis --ausnahme RÉPÉTÉ garde TOUTES ses valeurs (et --bancs aussi)", () => {
+    // Trouvé par ASM-40 le 14.11 : « --ausnahme a --ausnahme b » ne gardait que a,
+    // et b restait refusé en silence.
+    const { wo, base } = neu0({
+      "scripts/profils-1111/lanceur-sur.sh": "#!/usr/bin/env bash\necho x\n",
+      "scripts/profils-1111/proxy-piege.mjs": "export const x = 1;\n",
+    });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh",
+      "--ausnahme", "scripts/profils-1111/proxy-piege.mjs",
+      "--wegen", "E52, décision M4"]);
+    expect(r.aus, "les DEUX sont accordées").toMatch(/EXCEPTION ACCORDÉE pour scripts\/profils-1111\/lanceur-sur\.sh, scripts\/profils-1111\/proxy-piege\.mjs/);
+    expect(r.aus, "et plus aucun hors-couloir").not.toMatch(/hors couloir PERF/);
+    expect(r.aus).toMatch(/PASSE\s+2\. les fichiers touchés/);
   });
 
   it("㉑bis --e64-depuis accepte une DATE, et c'est ce qu'il faut entre deux branches parallèles", () => {
