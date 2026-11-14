@@ -22,11 +22,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "einsatzleiter",
@@ -146,7 +146,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste",
+   "text": "Einsatzleitung : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -174,11 +174,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "statistiker",
@@ -231,7 +231,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.vorbereiten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.vorbereiten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -269,11 +269,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Camille Perrin"
+     "ersatz": "Mitarbeiter 3"
     },
     "von": null,
     "drole": "chefin",
@@ -292,7 +292,7 @@
      },
      {
       "was": "état final",
-      "wert": "le contexte porte le remplaçant du second onglet (Camille Perrin) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Emre Kaya) ne tient plus"
+      "wert": "le contexte porte le remplaçant du second onglet (Mitarbeiter 3) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Mitarbeiter 2) ne tient plus"
      }
     ]
    },
@@ -327,7 +327,7 @@
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:744"
      },
-     "endzustand": "le contexte porte le remplaçant du second onglet (Camille Perrin) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Emre Kaya) ne tient plus"
+     "endzustand": "le contexte porte le remplaçant du second onglet (Mitarbeiter 3) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Mitarbeiter 2) ne tient plus"
     }
    ],
    "deckt": [
@@ -340,7 +340,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.vorbereiten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.vorbereiten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -376,7 +376,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -522,7 +522,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste",
+   "text": "Einsatzleitung : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -555,7 +555,7 @@
     "beschreibung": "PSA (Gehörschutz) fehlte bei zwei Mitarbeitern während der Kontrolle.",
     "von": null,
     "drole": "mitarbeiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -651,7 +651,7 @@
     "beschreibung": "second onglet, même constat",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
     }
@@ -719,7 +719,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -943,7 +943,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.sofortmassnahme : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.sofortmassnahme : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -979,7 +979,7 @@
     "text": "second onglet : autre mesure immédiate",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
     }
@@ -1043,7 +1043,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.sofortmassnahme depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.sofortmassnahme depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1197,7 +1197,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
+   "text": "Einsatzleitung : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1271,7 +1271,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1304,7 +1304,7 @@
    "torOrt": "src/lib/ketten/repository.js:833",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "gf",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
@@ -1321,7 +1321,7 @@
      },
      {
       "was": "état final",
-      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+      "wert": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Geschäftsführung) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que porte le dossier"
      }
     ]
    },
@@ -1356,7 +1356,7 @@
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
-     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
+     "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Geschäftsführung) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que porte le dossier"
     }
    ],
    "deckt": [
@@ -1369,7 +1369,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -1597,7 +1597,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1634,7 +1634,7 @@
     "wesentlich": true,
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
     }
@@ -1698,7 +1698,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1855,7 +1855,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
+   "text": "Einsatzleitung : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1932,7 +1932,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -1968,7 +1968,7 @@
     "schritte": [
      "bestaetigung_anfordern"
     ],
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
@@ -1985,7 +1985,7 @@
      },
      {
       "was": "état final",
-      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+      "wert": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Teamleitung (rang supérieur) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que le dossier porte"
      }
     ]
    },
@@ -2020,7 +2020,7 @@
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:802"
      },
-     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
+     "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Teamleitung (rang supérieur) ; celle de Einsatzleitung reste au Verlauf mais n'est plus celle que le dossier porte"
     }
    ],
    "deckt": [
@@ -2033,7 +2033,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2178,7 +2178,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Jonas Weber ni pour le Teamleiter"
+     "erwartung": "N0 : la porte n'adresse aucune cloche EN SON PROPRE NOM, celle de bestaetigung_anfordern part de l'exécuteur fuehreBestaetigung (notificationsRepository.sende vers ma:<ersatzMaId>), pas de schrittAusfuehren elle-même ; sans destinataire DANS la porte, aucun avis n'est dû ici, ni pour Mitarbeiter 1 ni pour le Teamleiter"
     }
    ],
    "deckt": [
@@ -2196,7 +2196,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
+   "text": "Einsatzleitung : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2277,7 +2277,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2311,7 +2311,7 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
@@ -2380,7 +2380,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2514,7 +2514,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
+     "erwartung": "N0 : comme schrittAusfuehren, la porte n'adresse elle-même aucune cloche ; celle de l'étape part de l'exécuteur, pas d'ici, ni Mitarbeiter 1 ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
     }
    ],
    "deckt": [
@@ -2533,7 +2533,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
+   "text": "Einsatzleitung : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittWiederholen#kontrolle",
@@ -2596,7 +2596,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
    ],
@@ -2623,7 +2623,7 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
@@ -2680,7 +2680,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
    ]
@@ -2726,7 +2726,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Handlungsketten » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Handlungsketten » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -2795,7 +2795,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ],
@@ -2873,7 +2873,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.freigeben : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.freigeben : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -2962,7 +2962,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittAusfuehren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittAusfuehren : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3040,7 +3040,7 @@
     "spielbar": false,
     "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ],
@@ -3119,7 +3119,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittZurueckziehen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.schrittZurueckziehen : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3201,7 +3201,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.starten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.starten : refus",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -3237,11 +3237,11 @@
      "block": 0,
      "tag": 2,
      "pi": 0,
-     "abwesender": "Jonas Weber",
+     "abwesender": "Mitarbeiter 1",
      "baustelle": "VT2609-B01",
      "datum": "2026-12-02",
      "funktion": "100 SI",
-     "ersatz": "Emre Kaya"
+     "ersatz": "Mitarbeiter 2"
     },
     "von": null,
     "drole": "einsatzleiter",
@@ -3294,7 +3294,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.vorbereiten : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente kettenRepository.vorbereiten : refus",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3352,7 +3352,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Handlungsketten » à Marek Wolf",
+   "text": "Le Master rend le droit « Handlungsketten » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3437,7 +3437,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)",
+   "text": "Einsatzleitung tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3567,7 +3567,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : schrittZurueckziehen ne pose aucune cloche EN SON PROPRE NOM, elle retire celle que fuehreBestaetigung avait posée (notificationsRepository.zurueckziehen), elle n'en adresse aucune de plus ; ni Jonas Weber ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
+     "erwartung": "N0 : schrittZurueckziehen ne pose aucune cloche EN SON PROPRE NOM, elle retire celle que fuehreBestaetigung avait posée (notificationsRepository.zurueckziehen), elle n'en adresse aucune de plus ; ni Mitarbeiter 1 ni le Teamleiter ne reçoivent d'avis DE CETTE PORTE"
     },
     {
      "porte": "kettenRepository.schrittZurueckziehen",
@@ -3604,7 +3604,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste",
+   "text": "Einsatzleitung : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3691,7 +3691,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente kettenRepository.schrittZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3726,7 +3726,7 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
     "grund": "second onglet, même retrait",
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "drole": "teamleiter",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
@@ -3795,7 +3795,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.schrittZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -3821,7 +3821,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "grund": ""
    },
@@ -3863,7 +3863,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
+   "text": "Einsatzleitung tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -3889,7 +3889,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "rolle": "statistiker",
     "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique",
     "basis": {
@@ -3942,7 +3942,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -3976,7 +3976,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<même id>",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "rolle": "lohn",
     "grund": "Deuxième onglet, lecture périmée",
     "_zweitesOnglet": {
@@ -4046,7 +4046,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -4116,7 +4116,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
+   "text": "Einsatzleitung tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
   },
   {
    "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
@@ -4230,7 +4230,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
+     "erwartung": "N0 : abbrechen ne décide rien pour autrui ; aucune cloche ne part, ni Mitarbeiter 1 (l'absent), ni Mitarbeiter 2 (le remplaçant), ni le Teamleiter ne reçoivent d'avis de l'abandon"
     },
     {
      "porte": "kettenRepository.abbrechen",
@@ -4268,7 +4268,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
+   "text": "Einsatzleitung : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
    "nach": [
     "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle"
    ],
@@ -4338,7 +4338,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
    ],
@@ -4365,7 +4365,7 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "second onglet, même abandon",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "gf",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
@@ -4422,7 +4422,7 @@
     "spielbar": false,
     "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
    ]
@@ -4796,7 +4796,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf défait nichtkonformitaetenRepository.erfassen par nichtkonformitaetenRepository.massnahmeZurueckziehen : l'état d'avant revient",
+   "text": "Einsatzleitung défait nichtkonformitaetenRepository.erfassen par nichtkonformitaetenRepository.massnahmeZurueckziehen : l'état d'avant revient",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -4862,7 +4862,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
+   "text": "Einsatzleitung défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
    "rezept": {
     "schirm": "plan",
     "anker": [

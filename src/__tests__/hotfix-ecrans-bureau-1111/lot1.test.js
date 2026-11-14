@@ -45,3 +45,13 @@ describe("HOTFIX-ECRANS bureau · lot 2 (tablettes : fil d'Ariane, bandeau Resso
       expect(tactile).toContain(sel);
   });
 });
+
+describe("HOTFIX-ECRANS bureau · lot 3 (champs 38-40 px, petits gestes de modules)", () => {
+  it("les champs .inp et les petits gestes passent à 44 px au doigt, jamais à la souris", () => {
+    const i = BUERO_ECRANS_CSS.indexOf("@media (pointer:coarse){");
+    const fin = BUERO_ECRANS_CSS.indexOf("\n}\n", i);
+    const tactile = BUERO_ECRANS_CSS.slice(i, fin);
+    expect(tactile).toContain("html .shell .main :is(input.inp,select.inp,input.inp.cell,input.inp.w-betrag){min-height:var(--tap,44px)}");
+    expect(tactile).toContain(".ca-btn.ca-sm,.qmu-btn,.btn-dark.sm");
+  });
+});

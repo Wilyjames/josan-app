@@ -88,7 +88,7 @@ export function bauePushPayload(n: { id: string; titel?: string; text?: string |
   return {
     titel: n.titel || "Josan Cockpit",
     text: n.text || "",
-    url: "/?notif=" + n.id,
+    url: "/?notif=" + encodeURIComponent(String(n.id)),   // AUDIT komm N2 (11.11) : un id né d'un nom de Baustelle garde « + & # » — encodé, il se relit tel quel (tieflinkLesen)
     id: n.id,
     prioritaet: n.prioritaet || "info",
     tag: "josan-" + n.id,
@@ -183,7 +183,7 @@ export function sammelPayload(zeilen: SammelZeile[]) {
   return {
     titel: zeilen.length + " neue Benachrichtigungen",
     text: titel.slice(0, 3).join(" · ") + (titel.length > 3 ? " …" : ""),
-    url: "/?notif=" + id,
+    url: "/?notif=" + encodeURIComponent(String(id)),   // AUDIT komm N2 (11.11) : idem
     id,
     prioritaet: wichtig ? "wichtig" : "info",
     tag: "josan-sammel",
