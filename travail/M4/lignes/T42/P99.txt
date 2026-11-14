@@ -95,3 +95,24 @@ src/styles.js | 20674
 #   320 : aucun selecteur ni seuil dans l'enonce, et les mesures (ORDRES-LOT-15/17/18)
 #   ne sont ni dans le bus ni dans le depot. nav37 doit donner selecteur, element
 #   recouvert et monde. On ne devine pas un selecteur CSS : ca fabrique de faux correctifs.
+#
+# ================================================================
+# .wis-kopf — MESURE, RIEN A CHANGER, AUCUNE LIGNE POSEE
+# nav37, 14.11 12:40Z (travail/M2.nav37/a11y-p99/MESURES.md + mesures-wis.json),
+# sur le candidat 40 v2 : dans Wirtschaft le fil .nav-faden fait DEUX niveaux
+# (55 px a 320 et a 390, en static ; 0x0 a 1440). .wis-kopf est static a 320 et
+# 390, et sticky top:0 a 1440. Chevauchement fil / kopf : 0 px aux trois largeurs,
+# et encore 0 apres un defilement de 400 px. Le fil a TROIS niveaux de la PREUVE
+# (preuves-refonte-reste:PREUVE-refonte-reste-T1.md:21) ne se retrouve pas.
+# Decide par CTRL/M4 le 14.11 a 12:40Z : NON REPRODUIT, sans source. La l.13722
+# (position:sticky;top:0) reste telle quelle. Mecanisme garde ici pour memoire, si
+# un fil a trois niveaux apparait un jour : le fil est lui-meme sticky top:0 avec
+# z-index:20 (refonte/kopf.js l.95) et .wis-kopf est sticky top:0 avec z-index:3,
+# donc il passerait SOUS le fil ; il faudrait alors une variable de hauteur du fil
+# (motif du depot : top:var(--x-kopf-oben,0px)), que CSS seul ne peut pas calculer.
+#
+# « Mitglie-der » a 320 — NON REPRODUIT aussi (meme mesure, Disposition / Allgemein,
+# aucun debordement). La ligne .tg-chip-u (hyphens:manual) est DEJA commitee dans
+# m4/t42-a11y-1114 @4f2c7bfc86 : elle n'est pas dans ce fichier (baustellenChat.js
+# n'est pas un fichier a jeton). Question posee a CTRL : la garder ou la retirer.
+# ================================================================
