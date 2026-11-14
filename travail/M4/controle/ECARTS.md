@@ -342,3 +342,6 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - porte v2 → TRAIN 40 (ASM-40). RISQUE ÉVITÉ : la branche @1667b3d8b4 porte H4/KS-15, H6 (train 41), E52, C2 → consigne : apport net des 3 fichiers porte seuls (164+/4-), rien d'autre ne change de train.
 - DIAG ec6d92d53f → 41 en cherry-pick seul (2 fichiers, 0 trailer, 0 conflit sur 2b204b130e), après SQL t41.
 - Gel 39 : M4 a fusionné kontrollen en local @db9e585574, rejeu en cours ; sha final attendu.
+
+## 14:26Z — 40 @84b3aef6dc : porte v2 CONFORME par commande
+- 1 commit sur 18dd8c5534, 3 fichiers identiques à 1667b3d8b4, 164+/4-, 0 trailer/modèle ; ASM : 40/40, c-eventlog 8/8 à 104. H4/H6/E52/C2 dehors.
