@@ -1,0 +1,3 @@
+D8 k00 : design.klassen-existieren (64f0ff30) et c-eventlog ⑤ (98 vs 97, c3db3a69) : seuls sur df80cc1961 et sur le parent 4220f6b695 = MÊMES messages → PRÉEXISTANTS (base de a/d8-1114, pas 433070)
+D8 k01 : t12-etat-cible = le rouge déjà trouvé, CORRIGÉ @df80cc1961 (10/10 chez moi).
+D8 k01 : lauf4/liens ⑦ (e15c8684) et lauf4/sceaux-morts ② (77b438bd) : seuls sur df80cc1961 et sur le parent 4220f6b695 = MÊMES messages, mêmes empreintes que sur la prod 46b5f01613 → PRÉEXISTANTS
