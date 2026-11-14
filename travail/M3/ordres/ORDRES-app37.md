@@ -1,4 +1,4 @@
-# ORDRES-app37 · AUDIT AXE 2 (par les ordres) · v2.1 (recentrage M4 05:28Z) · 14.11 06:00Z (60 ordres lus à la main)
+# ORDRES-app37 · AUDIT AXE 2 (par les ordres) · v2.2 (recentrage M4 05:28Z) · 14.11 06:10Z
 
 Lecture seule. PROD = origin/coord/train-ecrans-5 @86cba9abef. 39 = origin/a/train39b-1113 @e62014b12c. Aucun nom, aucun montant.
 **Sources** (travail/M3/ordres/SOURCES-app37-v2.txt) : les boîtes des FENÊTRES inbox/M3.* (38 boîtes, 621 messages) et les .md de travail/M3.*. inbox/M3 et les passations sont lues par M4 ; elles sont retirées de ce fichier.
@@ -170,7 +170,24 @@ Lecture seule. PROD = origin/coord/train-ecrans-5 @86cba9abef. 39 = origin/a/tra
 | m3/t46-37-1113@c936d7721f | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
 | m3/tutorial-13-39-1113@58fdd91534 | PAS EN PROD : contenu dans le 39 @e62014b12c |
 
-## 4. Tableau complet des ordres des fenêtres (trié par date)
+
+## 4. Points ouverts écrits dans travail/M3.* (.md)
+
+| source (fichier) | qui | ce qui était demandé / promis | EN PROD ou PAS EN PROD | preuve |
+|---|---|---|---|---|
+| travail/M3.gf38/PLAN.md | propriétaire (demande du 13.11) | profil Geschäftsführung : Aufgabenblick, résumé, contrôle par Abteilung (L1–L6) | PAS EN PROD | m3/gf-profil-38-1113@dd8a57159c, -l5-1113@5839139f7c (migrations 20261113432570, 432620 ni prod ni 39), -l6-1113-wip@980f30a712 |
+| travail/M3.gf38/PLAN.md | propriétaire | libellés DE « à valider propriétaire » | NON PROUVÉ | pas de trace de validation dans les sources lues |
+| travail/M3.josan37/g3-ecrans.md | règle du propriétaire 16:54Z | L07 Josan G3, josan.antrag_arten (écrans inchangés, contrôle visuel nav37) | PAS EN PROD, dans le 39 | m3/josan-g3-38-1113@df757e4e47 contenu dans e62014b12c |
+| travail/M3.paieB39/PLAN.md | audit (ligne D2) | acte n°560 du Wortlaut (D2), seulement sur coord/lohn-ouverts | PAS EN PROD | coord/lohn-ouverts@cfc21c8bb1 : 11 fichiers propres hors prod et hors 39 |
+| travail/M3.paiea39/RENDU-D1.md | coordinateur (A.mig) | migration L-D7, v2 réservée 20261113433000 (retrait sans AUS) | PAS EN PROD | 20261113433000 absente de la prod et du 39 ; portée par m4/r-paie-ld7-39-1113 |
+| travail/M3.paiea39/RENDU-D1.md | paiea39 | B5 : retrait sec en wip 3e4916fc11, non fusionné | PAS EN PROD | 3e4916fc11 ni ancêtre de la prod ni du 39 ; branche m3/wip-b5-kuerzung-1113 (2 fichiers) |
+| travail/M3.paiea39/RENDU-B5.md | paiea39 | B5 étape 2 (konto.kuerzungen), après le wagon 16 | PAS EN PROD : jamais écrit | migration 20261113433140 réservée (A.mig …s8qg), aucun code ; le wagon 16 (m3/av02-38-1113@3238ef5132) est contenu dans le 39 |
+| travail/M3.tuto37/rendu-tuto13.md | tuto37 | RESTE : src/lib/tutorial/seiten.js (visites ma:plan, ma:heute, ln, lohnmonat) non revu | PAS EN PROD : jamais écrit | tuto13 lui-même : m3/tutorial-13-39-1113@58fdd91534 contenu dans le 39 |
+| travail/M3.t40e5/l5-scripts/LISEZMOI.md | ordre B1 du propriétaire (04:39Z) | script de lecture L5 (comparaison read_from, détail nominatif privé) | PAS DE FONCTION (outil hors app) | fichiers sous travail/M3.t40e5/l5-scripts sur le bus ; T40 e5 lui-même PAS EN PROD : m3/t40-e5-39-1113@7600c78db4 |
+| travail/M3.css37b/*.md (17) | css37b | demandes nav et rendus de T28, T31, T32, lot H, hotfix planung, 38 | voir §3 | T28 et T31 PAS EN PROD ; T32 et lot H dans le 39 ; hotfix planung DÉJÀ EN PROD (m3/hotfix-planungsassistent-css-1113@140c716938 ancêtre) |
+| travail/M3.app37/lohn-einstellungen-konzept.md | propriétaire via M4 | concept d'écran Lohn-Einstellungen | PAS EN PROD : jamais écrit (concept seulement, HALTE) | migration 20261113433150 réservée, aucun code |
+
+## 5. Tableau complet des ordres des fenêtres (trié par date)
 
 | source (id) | ce qui était demandé | statut |
 |---|---|---|
