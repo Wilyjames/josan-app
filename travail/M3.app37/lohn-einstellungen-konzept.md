@@ -91,7 +91,7 @@ Ce qui n'est pas daté aujourd'hui passe dans `lohn_einstellungen` :
 |---|---|---|---|---|---|
 | A1 | Zuschläge Nacht / Sonntag / Feiertag / Samstag (T1-1..4) | 25 % 22–06 / 50 % / 125 % / 20 % aus | sd.zuschlaege (daté) | éditeur existant ZuschlagSaetze, dans le cadre | §3b EStG : warnung au-delà des bornes steuerfrei |
 | A2 | Versions LN injectées (T1-5) | NZ 23–06 25 %, SZ 50 %, FZ 100 %, ÜZ 25 % > 8 h | lnZuschlagVersionen | lecture + Verlauf ; option « nicht mehr einspielen » datée | — |
-| A3 | **FZ : une seule source** (T1-3, T1-17) | à TRANCHER : 125 ou 100 | lohn_einstellungen `zuschlag.fz_prozent` | Ändern | voir §5-1 |
+| A3 | **FZ : écart 125 / 100 montré** (T1-3, T1-17) | inchangé : ZUSCHLAG_DEF 125, versions LN et Nachweis 100, comme aujourd'hui | — | lecture seule, avec un bandeau « Abweichung » | DÉCISION DU PROPRIÉTAIRE (§5-1) |
 | A4 | ÜZ Referenz (T1-6) | 8 h | par règle | éditeur existant | 0 < h ≤ 10 |
 | A5 | Base des Zuschläge sans Zusatz, dès (T1-9) | 2026-09-01 | lohn_einstellungen | Ändern (date) | mois clos refusés |
 | A6 | Ausfall bezahlt : Zuschläge (T1-10) | konfig false ; Stichtag 2026-10-01 | lohn_einstellungen (konfig + Stichtag) | Ändern | — |
@@ -100,12 +100,12 @@ Ce qui n'est pas daté aujourd'hui passe dans `lohn_einstellungen` :
 | A9 | FZ toute la Schicht (T1-13) | an ; interrupteur lohn:feiertag_stundengenau | lohn_einstellungen | schalter | — |
 | A10 | Werkstudent sans Zulagen (T1-14) | an | lohn_einstellungen | schalter | warnung égalité de traitement |
 | A11 | Pause dans les Zuschläge, dès (T1-15) | lnAbgleichAb | lohn_einstellungen | date | — |
-| A12 | Feiertage, Bundesland (T1-16) | liste 2026 + Hessen calculé | sd.feiertage + lohn_einstellungen `feiertage.bundesland` | éditeur FeiertageListe + choix du Land | — |
+| A12 | Feiertage, Bundesland (T1-16) | liste 2026 + Hessen calculé, inchangé | sd.feiertage | éditeur FeiertageListe ; Land en lecture seule « Hessen (Code fest) » | DÉCISION DU PROPRIÉTAIRE (§5-5) |
 | A13 | Funktionszusätze (T1-18) | sd.funktionsZusaetze / par personne | lohn_stundensaetze (daté) | éditeur existant KonditionenGueltigAb | — |
 | A14 | Aufstockung 8 h / jour (T1-19) | 480 min, chantier seulement, pas Minijob | lohn_einstellungen | minuten + périmètre | bloquant si < 0 ; warnung « tous les jours » |
 | A15 | VMA (T1-20..22) | 14 € hinweis / LN 8 € dès 8 h / Außendienst 8 € | lohn_vma_regeln (daté) + lohn_einstellungen pour LN_VMA | éditeur existant + Ändern | warnung Pauschale steuerfrei |
 | A16 | AZK Auszahlung (T1-23) | dès 2026-11-01 ; 3 interrupteurs | déjà daté | éditeur existant AzkAuszahlungFelder | — |
-| A17 | Taux du Nachweis (T1-17) | {uez 25, nz 25, sz 50, fz 100} | **supprimé comme paramètre** : lu depuis A1/A3 | lecture seule | fin de l'incohérence |
+| A17 | Taux du Nachweis (T1-17) | {uez 25, nz 25, sz 50, fz 100}, inchangé | sd.nachweisSaetze | éditeur existant (Konditionen), avec le bandeau d'écart de A3 | suite selon §5-1 |
 | A18 | EUR_PRO_STUNDE_MAX, troncature % (T1-7, T1-8) | 100 €/h ; 1 décimale | code fixe | lecture seule « Code fest » | — |
 | A19 | VITE_LOHN_REVUE_LIB (T1-24) | variable de build | — | lecture seule, avec la mention « Build » | — |
 
@@ -135,8 +135,8 @@ Ce qui n'est pas daté aujourd'hui passe dans `lohn_einstellungen` :
 - E5 : arrondi 0,01 h, azkImKontoAb (T2-20, T2-21). Lecture seule, et une date.
 
 ### F. Minijob, Mindestlohn, Midijob
-- F1 : Minijob-Grenze 603 € (T2-23). **Valeur datée** (nouveau). Le reste va à l'AZK (interrupteur). Warnung si la valeur diffère de la valeur légale saisie en F2.
-- F2 : Mindestlohn légal (T2-22). **Nouveau** paramètre daté, sans défaut : vide = aucun contrôle, comme aujourd'hui. S'il est rempli, un contrôle « Stundensatz < Mindestlohn » s'affiche dans la Vorschau et dans la Klärung, en simple alerte, sans changer d'argent.
+- F1 : Minijob-Grenze 603 € (T2-23). Valeur affichée ; sa datation dépend du §5-7. Le reste va à l'AZK (interrupteur).
+- F2 : Mindestlohn légal (T2-22). Absent aujourd'hui : la ligne « nicht im Code » est affichée. Ajout éventuel selon le §5-4.
 - F3 : Midijob (T2-24). Hors périmètre : la ligne « nicht berechnet » est affichée.
 
 ### G. Rundung, Konfig, Abzüge
@@ -158,14 +158,20 @@ Ce qui n'est pas daté aujourd'hui passe dans `lohn_einstellungen` :
 | LE-2 | écran en lecture seule (toutes les lignes, sources, Verlauf) | bancs écran + nav 390/1440 clair/sombre, rôles master/chefin/lohn/teamleiter |
 | LE-3 | section A modifiable + Vorschau | banc Vorschau = recalcul réel ; banc mois clos refusé au serveur ; banc garde légale |
 | LE-4 | sections B à G modifiables | idem, par section |
-| LE-5 | H (Stichtage, interrupteurs) en écriture master | décision M4 + propriétaire d'abord |
+| LE-5 | H (Stichtage, interrupteurs) en écriture | seulement après la décision du propriétaire (§5-2) |
 
 src/lib : un jeton par fichier via M4, revue s-lib37. App.jsx : aucun changement nécessaire (l'écran vit dans src/modules/lohn).
 
-## 5. À trancher par le propriétaire avant LE-3
+## 5. Décisions du propriétaire (le concept ne choisit rien)
 
-1. **FZ : 125 % ou 100 % ?** Aujourd'hui le calcul utilise 100 % (versions LN) dès 2026-09-01, et l'écran affiche 125. Proposition : défaut = 100 % (ce qui est payé aujourd'hui), avec le libellé corrigé.
-2. **Stichtage :** les ouvrir à l'écriture, ou les laisser en lecture seule ? Proposition : lecture seule, et master seulement plus tard.
-3. **Défauts probablement contraires à la loi** (Krank Vollzeit seul, Urlaub TZ 12 j, TZ/Werkstudent sans Zulagen) : le concept les AFFICHE avec une warnung, sans les changer. Changer le défaut = changer la paie : c'est une décision à part.
-4. **Pfändungsfreigrenze et Mindestlohn :** alerte seule (proposé) ou blocage ?
-5. **Bundesland :** un seul Land pour l'entreprise (proposé), ou un Land par chantier ?
+Tant qu'il n'y a pas de décision, l'écran montre l'écart avec un bandeau « Entscheidung offen », et le calcul garde le comportement d'aujourd'hui.
+
+1. **FZ :** ZUSCHLAG_DEF et l'écran Konditionen disent 125 %. Les versions LN, dès 2026-09-01, et le Nachweis disent 100 %. Faut-il une seule source, et à quelle valeur ?
+2. **Stichtage (~15 `sd.*Ab`) :** faut-il les ouvrir à l'écriture (qui, avec quelle garde) ou les laisser en lecture seule ?
+3. **Défauts probablement contraires à la loi :** Krank payé = Vollzeit seulement ; Urlaub Teilzeit 12 j fixes ; Teilzeit / Werkstudent sans Zulagen. L'écran les AFFICHE avec une warnung, sans rien changer. Changer un défaut, c'est changer la paie.
+4. **Absents du code :** Mindestlohn légal, Midijob, Pfändungsfreigrenze. Faut-il les ajouter ? Si oui : alerte seule ou blocage ?
+5. **Bundesland :** Hessen est en dur. Faut-il un Land pour l'entreprise, un Land par chantier, ou garder Hessen ?
+6. **Pausen :** les paliers sont écrits 3 fois. SCHICHTMODELL_PAUSEN permet 12 h sans pause. Les gardes ArbZG du §3-B doivent-elles être bloquantes ?
+7. **Minijob-Grenze :** la valeur actuelle (603) n'est pas datée. Faut-il la dater à partir de quand ?
+
+Note : les gardes légales du §3 (« bloquant » / « warnung ») sont des PROPOSITIONS de forme. Leur niveau final dépend aussi des points 3, 4 et 6.
