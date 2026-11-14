@@ -194,3 +194,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Banc t39-verlauf rejoué dans un worktree jetable : 3/3 verts.
 - NUMEROS contre les migrations du gel : aucune migration nouvelle depuis 2e374e8ba3, donc le résultat est celui du contrôle précédent (conforme).
 - A.mig 433735 @55ab8a5c30 (t42-sql) : suite de 47e640c5c3, 2 fichiers (migration + banc), 0 DELETE, 0 trailer. NUMEROS la porte. Quatre yeux a2-droits demandés.
+
+## 13:35Z — contrôle 432590 (A.mig, m4/t40-sql-v2-1114 @38e8cb5c0d)
+- Suite de 28aed5a3d5. 9 fichiers, 1 seule migration (432590). md5 7834f9f3, identique à la source m1/ba-18-t03-v2 @5beb0fe3f2. DELETE hors commentaire : 0. 0 trailer, 0 modèle.
+- Bancs : uk-droits-16 passe de 51 à 58 expect ; kv-eigen-adapter reste à 29 et zurueck-entscheide à 77. Les listes sont seulement étendues (UK_PROBLEME_1112), aucune assertion retirée.
+- Rouge zurueck-auf-27-10-entscheide ③ : rejoué sur 28aed5a3d5 SANS 432590 (worktree jetable) → 1 échec sur 10, ③. C'est un ROUGE DE BASE, il ne vient pas de 432590. Porteur à désigner par M4.
+- Rouge w4-kv-eigen-adapter ⑥ : il attend la ligne client kvEigen UK-01 (EIGEN_SCHLUESSEL + state:unterkunft_probleme), qui entre avec 432590.
+- Quatre yeux a2-droits demandés.
