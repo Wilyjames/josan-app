@@ -29,6 +29,7 @@ import http from "node:http";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
+import { PNG } from "pngjs";   // sonde n°4 : lire un pixel des captures
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 
@@ -291,6 +292,27 @@ async function schirm(sitz, s) {
       return { tag: el.tagName, cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || "").slice(0, 70), anker: el.getAttribute("data-anker"), pos: c.position, z: c.zIndex, op: c.opacity, bg: c.backgroundColor, bgi: c.backgroundImage.slice(0, 100), bf: c.backdropFilter, fi: c.filter, mix: c.mixBlendMode, iso: c.isolation, before: pseudo(el, "::before"), after: pseudo(el, "::after") }; }) })) };
   }, s.zeichen);
   if (SONDE && s.zeichen) r.sondeBild = await page.evaluate((q) => { const e = document.querySelector(q); return e ? { op: getComputedStyle(e).opacity, a: document.getAnimations().filter((x) => x.effect && x.effect.target && (x.effect.target === e || x.effect.target.contains(e) || e.contains(x.effect.target))).map((x) => (x.animationName || "?") + "@" + Math.round(x.currentTime || 0) + "/" + x.playState + "/" + x.effect.target.tagName + "." + String(x.effect.target.className || "").slice(0, 30)) } : null; }, s.zeichen);   // juste avant la capture
+  if (SONDE && s.zeichen) {   // sonde n°4 (nav37 …wcl3, OUI M4) : fenêtre seule vs fullPage, animations avant/après, fond relu après la capture, fullPage transitions figées
+    try {
+      const ort = await page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.left + 40), yFenster: Math.round(b.top + b.height / 2), ySeite: Math.round(b.top + window.scrollY + b.height / 2) }; }, s.zeichen);
+      const px = (buf, x, y) => { const im = PNG.sync.read(buf); if (x >= im.width || y >= im.height) return "hors " + im.width + "x" + im.height; const i = (im.width * y + x) << 2; return [im.data[i], im.data[i + 1], im.data[i + 2]].join(","); };
+      const anim = () => page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const kette = []; for (let x = e; x; x = x.parentElement) kette.push(x);
+        return document.getAnimations().filter((a) => a.effect && kette.includes(a.effect.target)).map((a) => a.constructor.name + ":" + (a.transitionProperty || a.animationName || "?") + "@" + Math.round(a.currentTime || 0) + "/" + a.playState + "/" + a.effect.target.tagName + "." + String(a.effect.target.className || "").slice(0, 24)); }, s.zeichen);
+      const fond = () => page.evaluate((q) => new Promise((ok) => requestAnimationFrame(() => { const e = document.querySelector(q); ok(e ? getComputedStyle(e).backgroundColor : null); })), s.zeichen);
+      const v = {}; v.ort = ort; v.animVor = await anim(); v.fondVor = await fond();
+      if (ort) {
+        v.pxFenster = px(await page.screenshot({ fullPage: false }), ort.x, ort.yFenster);
+        v.animNachFenster = await anim(); v.fondNachFenster = await fond();
+        v.pxSeite = px(await page.screenshot({ fullPage: true }), ort.x, ort.ySeite);
+        v.animNachSeite = await anim(); v.fondNachSeite = await fond();
+        const st = await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
+        v.pxSeiteStarr = px(await page.screenshot({ fullPage: true }), ort.x, ort.ySeite);
+        await st.evaluate((n) => n.remove());
+        v.hoehe = await page.evaluate(() => ({ seite: document.documentElement.scrollHeight, fenster: window.innerHeight }));
+      }
+      r.sondeVier = v;
+    } catch (e) { r.sondeVier = "Fehler: " + String(e).slice(0, 200); }
+  }
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}${SUFFIX}.png`), fullPage: SUFFIX ? true : false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
     await klick(page, s.danach.klick); await warten(2000);
