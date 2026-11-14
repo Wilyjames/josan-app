@@ -9,7 +9,8 @@
 //
 //  Usage :
 //    node scripts/porte-rendu.mjs --base <ref> --couloir PERF [--item H4] \
-//         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>]
+//         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>] \
+//         [--registre <TRAIN-N.txt>] [--woerter <fichier>]
 //
 //  Les huit contrôles de ZERO-ERREUR § 3 :
 //    ① la base est bien un ANCÊTRE de la branche ;
@@ -19,7 +20,9 @@
 //    ⑤ les bancs de l'item ET de leurs importeurs sont verts, SOUS LE PIÈGE ;
 //    ⑥ lint : aucune erreur NEUVE (comparé à la base) ;
 //    ⑦ tout nouveau comportement a sa clé AUS, déclarée (docs/schalter + ETAT-CIBLE.json) ;
-//    ⑧ grep : refus du propriétaire, secrets, identifiants de modèle, données de paie = 0.
+//    ⑧ grep : refus du propriétaire, secrets, identifiants de modèle, données de paie = 0 ;
+//    ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64) ;
+//    ⑩ rien hors du train : une migration ou l'item absents du registre du train (E59).
 //
 //  CE QUE LA PORTE NE SAIT PAS FAIRE, et qu'elle DIT au lieu de le taire :
 //   · les couloirs décrits en mots (FEHLER, les modales d'A11Y) : elle refuse de juger ;
@@ -46,6 +49,7 @@ const COULOIR = opt("--couloir");
 const ITEM = opt("--item", "(non nommé)");
 const BANCS = viele("--bancs");
 const WOERTER = opt("--woerter");
+const REGISTRE = opt("--registre");
 const OHNE_BUILD = flag("--ohne-build");
 const JSON_AUS = opt("--json");
 
@@ -58,8 +62,26 @@ const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: RACINE, enco
 const stumm = (cmd, args, opts = {}) => { try { return { ok: true, aus: sh(cmd, args, { stdio: ["ignore", "pipe", "pipe"], ...opts }) }; } catch (e) { return { ok: false, aus: `${e.stdout || ""}${e.stderr || ""}`, code: e.status }; } };
 
 const befunde = [];
-const sagen = (nr, name, stand, text, dazu = {}) => { befunde.push({ nr, name, stand, text, ...dazu }); };
+const sagen = (nr, name, stand, text, dazu = {}) => { befunde.push({ nr, name, stand, text, ...dazu }); process.stderr.write(`  … ${nr}. ${name} : ${stand}\n`); };
 const REFUS = "REFUS", PASSE = "PASSE", UNKLAR = "NE SAIT PAS";
+
+/** Écrit le rapport et sort. Appelée à la fin — et plus tôt si la branche n'est
+ *  même pas posée sur la base : sans ancêtre commun, `git diff base...tête` n'a
+ *  aucun sens (« no merge base ») et tout ce qui suit serait du bruit.
+ *  Trouvé le 14.11 par le banc ⑤ de la porte elle-même : elle plantait au lieu
+ *  de rendre son REFUS. */
+function schluss(kopfText, dateienZahl) {
+  const refusL = befunde.filter((b) => b.stand === REFUS);
+  const unklarL = befunde.filter((b) => b.stand === UNKLAR);
+  const breit = (s) => (s === PASSE ? "PASSE     " : s === REFUS ? "REFUS     " : "NE SAIT PAS");
+  console.log(`\nPORTE DU RENDU — couloir ${COULOIR}, item ${ITEM}`);
+  console.log(`${kopfText} · ${dateienZahl} fichier(s)\n`);
+  for (const b of befunde) console.log(`  ${breit(b.stand)} ${b.nr}. ${b.name}\n   ${b.text}\n`);
+  const v = refusL.length ? "REFUS" : unklarL.length ? "NE SAIT PAS" : "PASSE";
+  console.log(`VERDICT : ${v}${refusL.length ? ` — ${refusL.length} refus` : ""}${unklarL.length ? ` — ${unklarL.length} point(s) que la porte ne sait pas juger (à quatre yeux)` : ""}`);
+  if (JSON_AUS) writeFileSync(JSON_AUS, JSON.stringify({ couloir: COULOIR, item: ITEM, base: BASE_SHA, befunde, verdikt: v }, null, 1));
+  process.exit(refusL.length ? 1 : unklarL.length ? 2 : 0);
+}
 
 // ---------------------------------------------------------------------------
 // La carte des couloirs (copie du plan ; voir le fichier .json).
@@ -92,6 +114,7 @@ const ahn = stumm("git", ["merge-base", "--is-ancestor", BASE_SHA, kopf]);
 sagen(1, "la base est un ancêtre de la branche", ahn.ok ? PASSE : REFUS,
   ahn.ok ? `${BASE_SHA.slice(0, 10)} → ${kopf.slice(0, 10)}`
          : `${BASE_SHA.slice(0, 10)} n'est PAS un ancêtre de ${kopf.slice(0, 10)} : la branche n'est pas posée sur le candidat.`);
+if (!ahn.ok) schluss(`${BASE_SHA.slice(0, 10)} ↮ ${kopf.slice(0, 10)}`, 0);   // rien d'autre n'est lisible : on rend le refus tout de suite
 
 // ---------------------------------------------------------------------------
 // ② et ③ les fichiers touchés
@@ -146,18 +169,25 @@ if (OHNE_BUILD) {
 // ⑤ les bancs de l'item ET de leurs importeurs, SOUS LE PIÈGE
 // ---------------------------------------------------------------------------
 const PIEGE = "scripts/profils-1111/lanceur-sur.sh";
-/** Les bancs qui importent (même indirectement) un des fichiers touchés. */
+/** Les bancs qui citent un des fichiers touchés, par son NOM COMPLET et à une
+ *  place de chemin (après une apostrophe, un guillemet ou un « / »).
+ *
+ *  Première version (14.11, corrigée le jour même) : elle cherchait aussi le nom
+ *  SANS extension, donc « main » pour src/main.jsx — et tout banc qui contient le
+ *  mot « main » quelque part était pris. Mesuré sur la t41 de PERF : 1287 bancs au
+ *  lieu de 28, c'est-à-dire presque toute la suite ; la porte ne rendait plus la
+ *  main. Le nom complet, à une place de chemin, donne la bonne liste. */
 function importeure(ziele) {
   const treffer = new Set();
-  const basen = new Set();
-  for (const z of ziele) { basen.add(path.basename(z)); basen.add(path.basename(z, path.extname(z))); }
+  const muster = ziele.map((z) => new RegExp("[\"'`/]" + path.basename(z).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  if (!muster.length) return [];
   const gehen = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { gehen(p); continue; }
       if (!/\.test\.(js|jsx|mjs)$/.test(e.name)) continue;
       const t = readFileSync(p, "utf8");
-      for (const b of basen) if (b.length > 3 && t.includes(b)) { treffer.add(path.relative(RACINE, p)); break; }
+      if (muster.some((m) => m.test(t))) treffer.add(path.relative(RACINE, p));
     }
   };
   const wurzel = path.join(RACINE, "src/__tests__");
@@ -173,6 +203,7 @@ if (!zuSpielen.length) {
   sagen(5, "les bancs de l'item et de leurs importeurs sont verts, sous le piège", REFUS,
     `le lanceur-piège ${PIEGE} n'est pas dans cette branche (il vit sur origin/m2/piege-proxys-1112 @497c453ffc, item E52) : « 0 sortant » ne peut pas être tenu. ${zuSpielen.length} banc(s) à jouer : ${zuSpielen.slice(0, 12).join(" ")}${zuSpielen.length > 12 ? " …" : ""}`);
 } else {
+  process.stderr.write(`  … ⑤ ${zuSpielen.length} banc(s) sous le piège, cela peut prendre plusieurs minutes\n`);
   const r = stumm("env", ["-u", "CHROME_PATH", "-u", "VITE_SUPABASE_URL", "-u", "VITE_SUPABASE_ANON_KEY",
     PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"]);
   const zeile = (r.aus.match(/^\s*Tests\s+.*$/m) || [""])[0].trim();
@@ -271,15 +302,61 @@ sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", a
   alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
 
 // ---------------------------------------------------------------------------
+// ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64)
+//    Un commit poussé ne se réécrit pas (pas de force-push) : ce contrôle garde
+//    la branche AVANT la fusion, c'est le seul moment où cela se corrige.
+// ---------------------------------------------------------------------------
+const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${BASE_SHA}..${kopf}`]).split("\u0000\n").filter(Boolean);
+const VERBOTEN_IM_COMMIT = [
+  { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
+  { nom: "ligne « Claude-Session »", re: /claude-session/i },
+  { nom: "lien de session claude.ai", re: /claude\.ai\/code\/session/i },
+  { nom: "nom de modèle", re: /\b(opus|sonnet|haiku|fable)\b/i },
+  { nom: "mention « Generated with »", re: /generated with/i },
+];
+const schlechteCommits = [];
+for (const b of botschaften) {
+  const [sha, text = ""] = b.split("\u0000");
+  for (const v of VERBOTEN_IM_COMMIT) {
+    const m = text.match(v.re);
+    if (m) schlechteCommits.push(`${sha.slice(0, 10)} : ${v.nom} (« ${m[0]} »)`);
+  }
+}
+sagen(9, "messages de commit : ni attribution, ni nom de modèle", schlechteCommits.length ? REFUS : PASSE,
+  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") : `${botschaften.length} message(s) de commit, rien d'interdit`);
+
+// ---------------------------------------------------------------------------
+// ⑩ rien hors du train (E59) : une migration ou l'item doivent être AU REGISTRE.
+//    Le registre vit dans le bus (travail/M4/plan/registre/TRAIN-N.txt) : il est
+//    donné par --registre. Sans lui, la porte ne juge pas — elle ne passe pas.
+// ---------------------------------------------------------------------------
+if (!REGISTRE) {
+  sagen(10, "rien hors du train : migration et item au registre", UNKLAR,
+    "aucun --registre <TRAIN-N.txt> donné : la porte NE PEUT PAS dire si l'item et les migrations sont du train. Donne-le.");
+} else if (!existsSync(REGISTRE)) {
+  sagen(10, "rien hors du train : migration et item au registre", UNKLAR, `registre introuvable : ${REGISTRE}`);
+} else {
+  const reg = readFileSync(REGISTRE, "utf8");
+  const fehlt = [];
+  // l'item : son nom doit apparaître au registre (H4, A23, KS-15 …)
+  if (ITEM && ITEM !== "(non nommé)") {
+    const teile = ITEM.split(/[\s+,·]+/).map((s) => s.trim()).filter((s) => /^[A-Z]+[0-9-]*[0-9]$/.test(s));
+    for (const teil of teile) {
+      if (!new RegExp(`(^|[^A-Za-z0-9-])${teil.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9-]|$)`, "m").test(reg)) fehlt.push(`item ${teil} absent du registre`);
+    }
+  } else {
+    fehlt.push("aucun --item nommé : impossible de le chercher au registre");
+  }
+  // chaque migration touchée : son numéro de version doit apparaître au registre
+  for (const f of migr) {
+    const v = (path.basename(f).match(/^(\d{8,})/) || [])[1];
+    if (!v || !reg.includes(v)) fehlt.push(`migration ${path.basename(f)} absente du registre`);
+  }
+  sagen(10, "rien hors du train : migration et item au registre", fehlt.length ? REFUS : PASSE,
+    fehlt.length ? fehlt.join(" ; ") : `item ${ITEM} et ${migr.length} migration(s) : au registre ${path.basename(REGISTRE)}`);
+}
+
+// ---------------------------------------------------------------------------
 //  Le verdict
 // ---------------------------------------------------------------------------
-const refus = befunde.filter((b) => b.stand === REFUS);
-const unklar = befunde.filter((b) => b.stand === UNKLAR);
-const breit = (s) => (s === PASSE ? "PASSE     " : s === REFUS ? "REFUS     " : "NE SAIT PAS");
-console.log(`\nPORTE DU RENDU — couloir ${COULOIR}, item ${ITEM}`);
-console.log(`base ${BASE_SHA.slice(0, 10)} → branche ${kopf.slice(0, 10)} · ${dateien.length} fichier(s)\n`);
-for (const b of befunde) console.log(`  ${breit(b.stand)} ${b.nr}. ${b.name}\n   ${b.text}\n`);
-const verdikt = refus.length ? "REFUS" : unklar.length ? "NE SAIT PAS" : "PASSE";
-console.log(`VERDICT : ${verdikt}${refus.length ? ` — ${refus.length} refus` : ""}${unklar.length ? ` — ${unklar.length} point(s) que la porte ne sait pas juger (à quatre yeux)` : ""}`);
-if (JSON_AUS) writeFileSync(JSON_AUS, JSON.stringify({ couloir: COULOIR, item: ITEM, base: BASE_SHA, kopf, dateien, befunde, verdikt }, null, 1));
-process.exit(refus.length ? 1 : unklar.length ? 2 : 0);
+schluss(`base ${BASE_SHA.slice(0, 10)} → branche ${kopf.slice(0, 10)}`, dateien.length);
