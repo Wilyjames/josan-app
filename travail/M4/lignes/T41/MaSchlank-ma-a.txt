@@ -1,0 +1,102 @@
+# src/ma/MaSchlank.jsx — lignes de M3.ma-a pour M4 PERF (écrivain unique)
+# Base : origin/m4/train39-gel-1114 @e0744362ca (fichier de 74 lignes).
+# TROIS items du train 41, en UN fichier : P3 P57 part B (04-16), P3 P58 (W2-k 36-10), P3 P59 (QCM MSK.A).
+# REMPLACEMENT seul, 0 insertion : 11 lignes remplacées. Trois d'entre elles portent plusieurs lignes de code (\n dans la nouvelle ligne) — c'est voulu, les numéros des lignes suivantes ne bougent donc pas.
+# Sources : fix/k3-ma-dokumente @c0c59ef82c (P57-B) ; perf/k3-ma-schale @6aa4d886b1 (P58) ; feat/qcm-m2 @f7c48f8e4c (P59).
+# Prouvé par M3.ma-a : appliquées sur le gel, src/ma + qcm + ma-design verts, et les 3 clauses d'écran en it.skip repassent au vert (détail dans mon message).
+# Prérequis déjà posés de mon côté (branche m3/t41-ma-a-1114) : maSchale.js#heuteKarteLesen (P59) et modules/einsatzsteuerung/maHeuteKarte.js (écriture, clé ma:heute_karte AUS).
+# Rien ici n'allume quoi que ce soit : sans la clé, heuteKarteLesen ne trouve aucune carte et `karte` vaut null.
+
+--- LIGNE 30   (P59 MSK.A : la coque lit la carte)
+ANCIEN:
+import { MA_REITER, MA_START_REITER, schaleFuer } from "./maSchale.js";
+NOUVEAU:
+import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen } from "./maSchale.js";   // P59 MSK.A : le côté LECTURE de la carte « Heute », dans le même chunk (maSchale.js n'importe rien)
+
+--- LIGNE 33   (P59 MSK.A : le jour d'aujourd'hui, sans import)
+ANCIEN:
+const App = faul(ladeApp);
+NOUVEAU:
+const App = faul(ladeApp);   /* P59 MSK.A — le jour d'aujourd'hui, calculé ICI : ce fichier ne doit rien importer de `src/` (sinon le chunk `geteilt` revient, F4). Même calcul que lib/dates.js#isoDay, sur l'horloge du téléphone (MSP.2 : les téléphones sont à l'heure allemande). */ const heuteIso=(d=new Date())=>{const p=(n)=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;};
+
+--- LIGNE 37   (P58 36-10 : la barre de la coque se tient comme celle de l'app)
+ANCIEN:
+  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
+NOUVEAU:
+  nav: { position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 520, display: "flex", background: "rgba(255,255,255,.92)", borderTop: `1px solid ${C.line}`, zIndex: 30, paddingBottom: "env(safe-area-inset-bottom)", fontFamily: "var(--jf)" },   // P58 W2-k 36-10 : la même place que la barre de l'app (styles.js l.804-806) — en bas, fixe, 7 boutons égaux, ≤ 520 px
+
+--- LIGNE 38   (P58 36-10 : des boutons qui ne défilent plus et ne se coupent plus)
+ANCIEN:
+  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
+NOUVEAU:
+  knopf: { flex: "1 1 0", minWidth: 0, minHeight: 48, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "9px 0 8px", border: 0, background: "none", font: "inherit", fontSize: 11, fontWeight: 800, color: C.slate, cursor: "pointer", overflow: "hidden" },   // P58 : 7 boutons égaux, ≥ 48 px, symbole au-dessus du mot, « Profil » jamais coupé
+
+--- LIGNE 39   (P58 + P59 : l'état choisi, la place du symbole, le mot, et les cinq règles de la carte)
+ANCIEN:
+  an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
+NOUVEAU:
+  an: { color: C.primDeep },   // P58 : plus de trait sous l'onglet — la barre du bas de l'app n'en a pas
+  symbol: { width: 22, height: 22, flex: "0 0 auto" },   // P58 : une place vide de la taille du symbole (les symboles vivent dans App.jsx)
+  wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  karte: { padding: "16px", fontFamily: "var(--jf)", color: C.ink },   // P59 MSK.A
+  kTitel: { fontSize: "var(--fs-sm)", opacity: 0.7, marginBottom: 4 },
+  kOrt: { fontWeight: 600, fontSize: "var(--fs-lg)" },
+  kZeit: { fontVariantNumeric: "tabular-nums" },
+  kNaechste: { marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.line}` },
+
+--- LIGNE 46   (P57-B 04-16 : l'onglet choisi, sans écran vide)
+ANCIEN:
+  const [voll, setVoll] = useState(!schale);
+NOUVEAU:
+  const [voll, setVoll] = useState(!schale);   /* P57 04-16 (K3) : le tap sur un onglet ne vide plus l'écran — la coque RESTE, l'onglet dit qu'il s'ouvre, et l'App prend la main dès que son code est là (au plus tard comme avant). */ const [gewaehlt, setGewaehlt] = useState(null);
+
+--- LIGNE 58   (P57-B 04-16 : on ne vide plus l'écran au tap)
+ANCIEN:
+    setVoll(true);
+NOUVEAU:
+    setGewaehlt(id);   // P57 04-16 : l'App s'ouvre quand son code est chargé (l'effet plus haut), la coque reste visible jusque-là
+
+--- LIGNE 60   (P57-B 04-16 : l'onglet choisi se peint tout de suite)
+ANCIEN:
+  const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
+NOUVEAU:
+  const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;   // P57 04-16 : l'onglet choisi l'emporte sur l'adresse
+
+--- LIGNE 61   (P59 MSK.A : la carte, lue pour ce compte et ce jour)
+ANCIEN:
+  const name = (account && (account.name || account.anzeigename)) || "";
+NOUVEAU:
+  const name = (account && (account.name || account.anzeigename)) || "";
+  const karte = jetzt === MA_START_REITER ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso() }) : null;   // P59 MSK.A : seulement sur « Heute », et seulement si elle nomme CE compte et CE jour
+
+--- LIGNE 68   (P58 36-10 : symbole au-dessus du mot, le mot coupé proprement)
+ANCIEN:
+            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
+NOUVEAU:
+            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}><span aria-hidden="true" style={S.symbol} /><span style={S.wort}>{tt(wort)}</span></button>
+
+--- LIGNE 71   (P59 MSK.A : la carte « Heute » et la prochaine mission · P57-B 04-16 : « Wird geöffnet … »)
+ANCIEN:
+      <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>
+NOUVEAU:
+      {karte ? (
+        <div style={S.karte} data-testid="ma-schlank-heute">
+          <div style={S.kTitel}>{tt("Heute")}</div>
+          {karte.heute ? (
+            <div data-testid="ma-schlank-heute-zeile">
+              <div style={S.kOrt}>{karte.heute.ort}</div>
+              {karte.heute.zeit ? <div style={S.kZeit}>{karte.heute.zeit}</div> : null}
+            </div>
+          ) : <div>{tt("Heute kein Einsatz.")}</div>}
+          {karte.naechste ? (
+            <div style={S.kNaechste} data-testid="ma-schlank-naechste">
+              <div style={S.kTitel}>{tt("Nächste Schicht")}</div>
+              <div style={S.kOrt}>{karte.naechste.ort}</div>
+              <div style={S.kZeit}>{karte.naechste.tag}{karte.naechste.zeit ? " · " + karte.naechste.zeit : ""}</div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {gewaehlt ? <div role="status" aria-live="polite" data-testid="ma-schlank-oeffnet" style={{ padding: "12px 16px", color: C.ink }}>{tt("Wird geöffnet …")}</div> : null}
+      <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>
+
