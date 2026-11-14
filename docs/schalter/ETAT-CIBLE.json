@@ -5,6 +5,16 @@
  "confirme_par_A": false,
  "eintraege": [
   {
+   "quelle": "read_from",
+   "cle": "ma:heute_karte",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma.heute_karte.md",
+   "migration": null,
+   "bemerkung": "QCM MSK.A (P3 P59, train 41, M3.ma-a) — carte « Heute » du démarrage allégé. Clé CLIENT : lue par App.jsx (readFromKarte), aucune migration. AUS = rien n'est posé sur le téléphone, la coque montre ce qu'elle montrait avant."
+  },
+  {
    "quelle": "c15",
    "cle": "e16",
    "prod": false,
