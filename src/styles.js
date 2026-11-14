@@ -4,7 +4,7 @@
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
-export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; import { CSS_RESPONSIVE_GESAMT } from "./styles/responsive-gesamt.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
 // commentaires). main.jsx n'en voulait que la couleur C, et l'importait
@@ -21436,5 +21436,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .plan-toolbar>.btn-ghost{padding-left:8px;padding-right:8px}
 }
 /* ---- fin WORTLAUT 517 ---- */
-
+${CSS_RESPONSIVE_GESAMT}
 `+TABLET_CSS+QUALITAET_CSS;
