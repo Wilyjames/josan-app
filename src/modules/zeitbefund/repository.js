@@ -1062,6 +1062,41 @@ const _roh = {
       version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE du relevé de K12 — `abweichung: ["<meldungen>",
+    //  "state:zeitbefunde"]`, DEUX magasins, et TROIS cloches de plus) —
+    //  LE MÊME NACHTRAG, REJOUÉ, NE S'ÉCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : un double clic ou un rejeu de file posait un SECOND
+    //  décompte sur le mois clos — même catégorie, même texte, mêmes minutes,
+    //  même motif — et renvoyait les TROIS cloches à ceux qui regardent un
+    //  mois que le Steuerberater a peut-être déjà reçu. Le dernier décompte
+    //  commande : le second, identique, ne changeait RIEN et faisait croire à
+    //  un second acte tardif.
+    //
+    //  POURQUOI LA PORTE NE POUVAIT PAS LE VOIR : elle FABRIQUE l'identité de
+    //  son ouvrage — `rid()` à chaque appel — et la `version` se dérive du
+    //  COMPTE des entrées. C'est le défaut du paquet 1 (`-E01` → `-E02`) sous
+    //  sa troisième forme. Une porte qui fabrique l'identité de son ouvrage ne
+    //  peut jamais reconnaître son ouvrage : elle doit le reconnaître à son
+    //  CONTENU.
+    //
+    //  ET CE QUE LA GARDE NE FERME PAS, parce que la maison l'a écrit juste
+    //  au-dessus : « LE CHEMIN DE RETOUR est un second Nachtrag : le dernier
+    //  décompte en vigueur commande (append-only, garde n°158), et le premier
+    //  reste lu ». Un second Nachtrag DÉLIBÉRÉ — d'autres minutes, un autre
+    //  motif — s'ajoute comme avant. Et un décompte REPRIS
+    //  (`zurueckgenommen`) ne compte plus : le reposer est un acte neuf. Le
+    //  banc épingle les trois cas.
+    const gleich = (x) => x && x.feld === "abrechnung" && !x.zurueckgenommen
+      && clean(x.kategorie) === clean(kategorie) && clean(x.text) === clean(text)
+      && x.minuten === abr && x.vorschlagMinuten === vor
+      && x.satzCentProStunde === satz
+      && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
+      && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
+      && (x.nachtrag && x.nachtrag.monat) === monat;
+    const schon = vorhanden.find(gleich);
+    if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.korrekturen = [...z.korrekturen, eintrag];
