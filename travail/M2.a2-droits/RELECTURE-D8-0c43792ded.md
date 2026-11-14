@@ -33,3 +33,18 @@ Base de comparaison : le candidat de gel e0744362ca.
 
 ## Verdict provisoire
 433090 v2, 433100 et 433110 : ACCEPTABLES pour une pose sous AUS (comportement d'aujourd'hui sous AUS, bancs verts, 0 sortante), sous réserve des lecteurs k00…k05. M-1 est à trancher avant l'allumage de d8:arbzg_zeilen.
+
+## Lecteurs k00…k05 (12:19Z) — 1639 fichiers propres, piège v2, tentatives sortantes : 0 sur les 6 tranches
+- k00 299/300 : ext19 dokumente-schrumpf-wache ④ (temps 152 ms > 150) → **vert rejoué seul** (charge).
+- k01 296/300 : lauf4 leser-anker-poser ⑬, liens ⑦, sceaux-morts ② → **rouges AUSSI sur la base e0744362ca** (la base a même 4 rouges de plus dans liens) ; lot-f datei-kopf ④ → vert rejoué seul.
+- k02 299/300 : rechte/c15-anon-tuer-zu (hook 20 s dépassé) → vert rejoué seul.
+- k03 300/300.
+- k04 299/300 : **src/lib/__tests__/t37b-arbzg-server-frei-pglite.test.js → ROUGE PROPRE À D8**, vert sur la base. Rejoué seul, il reste rouge.
+  Cause : le monde « sans correctif » du banc (welt({mitFix:false})) saute 20261112402180 (et 432650). Or 20261113433110_d8_arbzg_schicht_zeilen.sql crée un déclencheur WHEN public.arbzg_tor_faellig(), fonction créée par 402180 → « function public.arbzg_tor_faellig() does not exist ».
+  En prod, 402180 est posé avant 433110 : pas de risque à la pose. Mais le banc est rouge et ce n'est pas à moi de monter une borne. Deux corrections possibles, au choix d'A.mig :
+  (a) dans t37b, sauter aussi 433110 dans le monde sans correctif (même règle que pour 432650, « qui le reprend ») ;
+  (b) dans 433110, une garde d'ordre (« raise si arbzg_tor_faellig absente ») qui dit la dépendance, plus (a).
+- k05 137/139 : tutorial-moteur-monde-chapitres, p2.phasec-rendu → verts rejoués seuls (charge).
+
+## Verdict final
+433090 v2, 433100 et 433110 : ACCEPTABLES pour une pose sous AUS, **APRÈS correction du banc t37b** (seul rouge dû à D8 ; dépendance 433110 → 402180). M-1 (le Wochenplan sous josan.intern n'est jamais jugé) reste à trancher avant l'allumage de d8:arbzg_zeilen. L'ordre d'allumage de 433090 (d8:ohne_zuweisungen d'abord) est obligatoire.
