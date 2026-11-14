@@ -10,7 +10,7 @@
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 const KARTE = vi.hoisted(() => ({ werte: {} }));
-vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" }));
+vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" })); vi.mock("../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.werte[k] === "an" }));   // T40 B (KS-05) : lohn.js lit l'interrupteur dans schalterKarte
 import { normSd, netMinutes, statusWirkung } from "../../lib/lohn.js";
 import { setBestaetigungsTor, weekEinsaetze, schnappschuss, fingerprint } from "../../lib/woche.js";
 import { dayDate } from "../../lib/dates.js";

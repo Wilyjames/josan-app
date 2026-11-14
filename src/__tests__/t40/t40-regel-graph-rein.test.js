@@ -32,6 +32,10 @@ const VERBOTEN = [
 // (« …; import { x } from "…"; ») pour ne pas décaler les lignes citées (verdict chef-lib-a 0wqo). Aussi les
 // imports DYNAMIQUES à chemin littéral (import("…")) : l'edge les chargerait à l'exécution.
 const RE = /(?:^|[;{}()\s])(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|(?:^|[;{}()\s])import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm;
+// KS-05 (gel du 39, M2.chef-serveur-2) : UNE coupe DÉCLARÉE d'un import DYNAMIQUE. azkAuszahlungSetzen (écriture d'un réglage de
+// paie par la Lohnbuchhaltung) charge stammdatenRueckleser.js À L'APPEL pour relire app:stammdaten (L21, « paie 3 » 9a0852cf4b) :
+// chemin d'ÉCRITURE, jamais pris par la règle carburant ; l'edge ne l'appelle pas. La forme exacte est vérifiée plus bas.
+const GESCHNITTEN = ["src/modules/lohn/azkAuszahlungRegel.js → ./stammdatenRueckleser.js"];
 
 /** Le graphe statique : { module → [modules importés] } et les imports non relatifs (npm). */
 function graph(wurzeln) {
@@ -42,7 +46,7 @@ function graph(wurzeln) {
     const text = fs.readFileSync(f, "utf8");
     for (const m of text.matchAll(RE)) {
       const sp = m[1] || m[2] || m[3];
-      if (!sp.startsWith(".")) { npm.push(`${f} → ${sp}`); continue; }
+      if (!sp.startsWith(".")) { npm.push(`${f} → ${sp}`); continue; }   if (m[3] && GESCHNITTEN.includes(`${f} → ${sp}`)) continue;   // coupe DÉCLARÉE (KS-05 au gel du 39), voir le banc ci-dessous
       let ziel = path.relative(".", path.resolve(path.dirname(f), sp));
       if (!/\.(m?js|jsx|json)$/.test(ziel)) ziel += ".js";
       kanten.get(f).push(ziel);
@@ -77,6 +81,11 @@ describe("T40 voie (B) · le graphe de la règle est pur", () => {
     expect(arbzg.match(/import\("\.\/verlauf\.js"\)/g)).toHaveLength(1);
     expect(arbzg).toMatch(/const log = protokoll \|\| \(await import\("\.\/verlauf\.js"\)\)\.logEreignis;/);
     expect(npm.sort()).toEqual([]);
+    const azk = fs.readFileSync("src/modules/lohn/azkAuszahlungRegel.js", "utf8");   // la coupe déclarée : SEULEMENT dynamique, SEULEMENT dans azkAuszahlungSetzen
+    expect(azk.match(/stammdatenRueckleser\.js/g)).toHaveLength(1);
+    expect(azk.match(/import\("\.\/stammdatenRueckleser\.js"\)/g)).toHaveLength(1);
+    expect(azk).not.toMatch(/from\s*["']\.\/stammdatenRueckleser\.js["']/);
+    expect(azk).toMatch(/return import\("\.\/stammdatenRueckleser\.js"\)\.then\(\(\{ geprueftSchreiben \}\) => geprueftSchreiben\(schreiben, \(f\) => azkAuszahlungEinstellungen\(f\)\[feld\] === wert/);
   });
 
   it("les lecteurs injectés (schalterKarte.js, akteurKarte.js, planbarkeitMelder.js) sont PURS : ils n'importent rien", () => {
