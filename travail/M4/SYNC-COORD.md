@@ -124,7 +124,7 @@ DÉCIDÉ (M4) :
 - RAPPELS : liens au gel avant 12:15Z (rappel).
 PROCHAINE ÉTAPE : gel 39 figé dès que les bancs de porte, liens et la capture n°1 sont verts. Ensuite, annonce « gel 39 = ».
 
-## 12:44Z — synchro des coordinateurs (M4 + M5 ; M3 en pause jusqu'à 16:30Z, ses couloirs sont chez M5)
+## 12:42Z — synchro des coordinateurs (M4 + M5 ; M3 en pause jusqu'à 16:30Z, ses couloirs sont chez M5)
 GEL 39 = @bb2bd27e98 (contrôlé conforme par CTRL). Restent : rollen (@158a2eebc2, quatre yeux SOCLE), kontrollen (DIAG, après ses FAKTEN ×3 relus par SOCLE), liens (RAPPELS, à refaire sur bb2bd27e98), e1 ×2 (reprise M5, couloir plan-a). w2 P04 : rouge déclaré, question au propriétaire.
 DÉCIDÉ (M4) :
 - B+ est ANNULÉ pour la 2e fois : DIAG est le seul porteur de kontrollen. M2.s-wagons37b ne code PAS kontrollen (doublon). S'il a déjà poussé, il donne branche@commit à DIAG comme source, sans fusion directe.

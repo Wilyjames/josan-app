@@ -91,7 +91,7 @@ On ne recommence rien. Chaque fenêtre M5 lit d'abord le DERNIER message de la f
 | rech | 20261114T120406Z-M3_rech-M3-tpxw | P104 part LZ posée t42 @3bbee5ed05. Reste : t05 ancre, audit-schirm-rendu (P18), ligne styles.js de P55 |
 | lz | (voir branches t40/t41/t42-lz-1114) | Reste : doublons (e) abwesenheit |
 
-## MISE À JOUR 12:44Z, d'après les dernières synchros de M3 (12:25Z et 12:30Z, inbox/M4 …beht et …hpzg)
+## MISE À JOUR 12:42Z, d'après les dernières synchros de M3 (12:25Z et 12:30Z, inbox/M4 …beht et …hpzg)
 FAIT par M3 avant l'arrêt (ne pas refaire) :
 - prénom réel retiré par plan-a (et 1 de plus trouvé) ;
 - F3 refait par-dessus F6 ;
