@@ -9,11 +9,15 @@
 # À DÉPOSER AVEC ce bloc (dossier 5C-R2/) :
 #   · bancs E1/E2 : src/__tests__/t36/e1-monat-gleicher-text.test.js, e2-monat-gleiches-dom.test.jsx,
 #     fixtures src/__tests__/t36/fixtures/monat-e1.json, monat-e2.json (celles de la source : vertes sur le gel, contrôlé) ;
-#   · 6 lecteurs qui suivent MonatView (chemins : 5C-R2/lecteurs/CHEMINS.txt) — réécritures DÉCLARÉES de la source,
-#     même nombre d'expect (37, 50, 20, 12, 40, 18 : comptés avant/après) ;
+#   · 7 lecteurs qui suivent MonatView (chemins : 5C-R2/lecteurs/CHEMINS.txt) — 6 réécritures DÉCLARÉES de la source
+#     (37, 50, 20, 12, 40, 18 expect, comptés avant/après) + audit1011-monatspfeile-mit-grund (né après la source, 6 → 6 expect) ;
 #   · la ligne de src/__tests__/_quelle.js ci-dessous (elle REMPLACE celle de 5C-R1 : union SpeicherView + MonatView).
 # AVEC 5C-R1 et ce bloc posés, dans un arbre d'essai sur cad00277cf : e1/e2 monat, e1/e2 speicher, w1-t603 et les
-#   6 lecteurs = 11 fichiers, 81/81 verts (piège v2, tentatives sortantes : 0).
+#   6 lecteurs = 11 fichiers, 81/81 verts (piège v2, tentatives sortantes : 0). Lecteurs d'App.jsx (860 fichiers) :
+#   851 verts ; 5 rouges IDENTIQUES sur la base (leser-anker, t36 e1-maplan, e1/e2-stammdaten, w2-datenschicht) ;
+#   audit1011-monatspfeile rouge → réécrit (7e lecteur), 3/3 vert ; 3 rouges SPEICHER (fileindex-loeschwege,
+#   doku-d123/a2-speicher-woche, n171-belegt) : ils lisent SpeicherView dans App.jsx → à suivre avec 5C-R1 (M4).
+#   MonatView.jsx : m5/t41-c2a-1114 @5e1e0d6b71.
 # NON PRIS (règle du propriétaire) : docs/AUTOPILOT/** de la source (LIENS-LAUF-4, WORTLAUT, ANKER-*, JOUBAR-TABELLE…).
 
 --- src/__tests__/_quelle.js · ligne 11 (remplacement seul, APRÈS 5C-R1)
