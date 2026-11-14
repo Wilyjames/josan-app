@@ -183,3 +183,20 @@ Conséquences :
 2. La ligne de Verlauf `material_stammdaten_gesaet` que j'avais demandée dans
    travail/M4/AKTIONEN-DEMANDES.md est RETIRÉE : elle dirait un acte qui n'a plus lieu.
 3. Reste à décider par M4 : MT-06 sort-il du 41 (comme MT-07), ou garde-t-on la trace de la mesure ?
+
+## MT-09 — fini (14:58Z). AUCUN commit de code : ligne déposée dans travail/M4/lignes/T41/MT-09.txt
+La racine de l'écran Material (App.jsx l.15613 du gel @8c2971bf27) porte `data-anker="matverfolgung"`,
+LE MÊME NOM que la racine de la QR-Zentrale (MaterialVerfolgung.jsx:830). C'est la collision que
+MT-09 répare : une racine se pose avec le nom de sa vue (BilanzSchirm.jsx:39, les 16 écrans P5).
+LA LIGNE NE VOYAGE PAS SEULE : il faut, dans le MÊME commit,
+`node scripts/v10/lauf4/leser-anker.mjs --resigner --lots kontrolle` (script officiel, 1 décision
+`material` passée de « ancre à poser » à « resolu » dans ANKER-LECTEUR-KONTROLLE.json).
+Essai à blanc (worktree détaché jetable, supprimé depuis) :
+base nue 11 fichiers / 21 cas rouges dans src/__tests__/lauf4 · la ligne seule 13 / 25 ·
+la ligne + la re-signature 11 / 21, EXACTEMENT les mêmes fichiers que la base nue.
+Les 18 bancs qui citent `matverfolgung` : 18/18, 291 cas verts avec la ligne.
+
+## État du couloir C7 au 41 (14:58Z)
+MT-01 ✓ · MT-02 ✓ (banc seul) · MT-03 ✓ · MT-05 ✓ · MT-06 ✓ (rien à coder) · MT-07 (rien, déjà en
+prod) · MT-08 ✓ · MT-09 ✓ (ligne déposée). RESTE : MT-04 (ba-05-suite, taille G).
+42 : G4 ✓ (m5/t42-material-1114 @8e8c52daa3). Reste Mietmaterial Kaution + fin de Baustelle.
