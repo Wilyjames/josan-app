@@ -520,3 +520,8 @@ src/modules/statistik/__tests__/c-stat-09-perioden-tabs-daumenbreit.test.jsx
 src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js
 src/modules/verwaltung/__tests__/helfer-standard-meldung-10.test.js
 src/modules/zeitbefund/__tests__/z5-le-jour-vient-de-l-hote.test.js
+src/__tests__/hotfix-1113/sicht/planungsassistent-sicht-browser.test.js
+src/__tests__/hotfix-1311-quelle-dokumente/quelle-dokumente-browser.test.js
+src/__tests__/hotfix-tank-1113/tank-rendu-browser.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js

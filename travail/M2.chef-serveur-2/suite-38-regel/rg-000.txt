@@ -1051,3 +1051,13 @@ src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx
 src/__tests__/fix-tank/meine-unterschriften-profil.test.js
 src/__tests__/fix-tank/profil-switch-ziel.test.js
 src/__tests__/fix-tank/saat-material-fuhrpark.test.js
+src/__tests__/hotfix-1113/planungsassistent-css-2.test.js
+src/__tests__/hotfix-1113/planungsassistent-css.test.js
+src/__tests__/hotfix-credit-1113/anmeldung-glow-rahmen.test.jsx
+src/__tests__/hotfix-credit-1113/dz-leiste-fondu.test.js
+src/__tests__/hotfix-lohn-ohne-pause-markieren-1113.test.js
+src/__tests__/hotfix-tank-1113/hotfix-tank-ecran.test.jsx
+src/__tests__/hotfix-tank-1113/hotfix-tank-porte.test.js
+src/__tests__/hotfix-tank-1113/hotfix-tank-server-pglite.test.js
+src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5.test.js
