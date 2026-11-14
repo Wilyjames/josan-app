@@ -39,6 +39,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { leererZeitbefund, zeitbefundId, quelleVon,
   PRAESENZ_STATUS } from "./logic.js";
 import { abrechnungVon } from "./abrechnung.js";
+import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 /** La clé de `state:anwesen` ET de `state:ist` — la MÊME, et c'est `e.id`
  *  (lib/woche.js l. 620). Une seule forme, écrite une seule fois : le n°323 a
@@ -240,8 +241,20 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //  l'état de DÉPLACEMENT du téléphone (`FAHRT_STATUS`) : il n'entre donc
   //  PAS dans `praesenz` — il part dans `fahrt`, sous son propre nom.
   //  Voir `praesenzBrancheVon` (plus haut) pour ce que ce trou coûtait.
-  zb.praesenz = praesenzBrancheVon(A[k]);
-  zb.fahrt = fahrtBrancheVon(A[k]);
+  if (schichtFahrtNachtragAn()) {   // T41 P1 P19 ① (zeit:schicht_fahrt_nachtrag) — AUS : la lecture d'aujourd'hui, inchangée
+    zb.praesenz = praesenzBrancheVon(A[k]);
+    zb.fahrt = fahrtBrancheVon(A[k]);
+  } else {
+    // AUS : le geste d'aujourd'hui, mot pour mot (le banc befunde-04 le cite).
+    const aw = anwesenLesen(A[k]);
+    if (aw && aw.st) {
+      zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
+        ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+    } else {
+      zb.praesenz = { status: "offen", grund: null, quelle: null,
+        ts: null, name: null, alsText: false };
+    }
+  }
 
   // ④ LES HEURES RÉELLES — `state:ist`. `abgleich` (le `st` du magasin) et
   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
