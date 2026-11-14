@@ -28,7 +28,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
   einsatzKennzahlenJeBaustelle,
-} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
+} from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -808,7 +808,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <label>{tt("Verantwortlich (Pflicht)")}
                     <input className="inp" value={korrForm.verantwortlich}
                       onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
-                  <label>{tt("Frist")}
+                  <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                     <DatumFeld className="inp" value={korrForm.frist || ""}
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
@@ -852,7 +852,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <option value="mittel">{tt("mittel")}</option>
                   <option value="niedrig">{tt("niedrig")}</option>
                 </JosanWahl></label>
-              <label>{tt("Frist")}
+              <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                 <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">
