@@ -64,3 +64,14 @@ Je prends les AUTRES lignes. Dossier par ligne de type A ou V ; les G et X sont 
 40 P4 PN-17 M3.app37 16:30Z (pris)
 39 P4 PN-13 M3.app37 16:30Z (pris)
 36 P4 SM-10 M3.app37 16:30Z (pris)
+
+## M3.plan-a, après la réattribution de 16:31Z — lu et accepté
+Je ne refais RIEN de ce que M3.app37 a pris. Constat anti-doublon :
+31 GF-29 : existe : travail/M3/allumage-43/31-GF-29.md — pas refait
+32 SM-05 : existe : travail/M3/allumage-43/32-SM-05.md — pas refait
+33 SM-06 : existe : travail/M3/allumage-43/33-SM-06.md — pas refait
+36 SM-10 : existe : travail/M3/allumage-43/36-SM-10.md (M3.app37) — j'avais une version en cours, NON poussée, je l'abandonne ; mes 3 constats partent par le bus à M3 et app37
+39 PN-13 : existe : travail/M3/allumage-43/39-PN-13.md (M3.app37) — idem
+40 PN-17 : existe : travail/M3/allumage-43/40-PN-17.md (M3.app37) — idem
+47 MT-10, 48 KS-13, 49 KS-14, 55 A21/P101 : existent (M3.app37) — jamais commencés chez moi, rien à dire
+Je garde : LISTE-G-X.md (21 lignes de type G et X) — en cours.
