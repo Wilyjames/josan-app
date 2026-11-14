@@ -1,0 +1,44 @@
+# KS-09 (train 40, C5) — LIGNES À REMPLACER dans src/legacy/App.jsx — M2.chef-serveur-2
+# base : candidat du gel 39 @365f49b72a ; 6 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
+# source : a/u-app3-e-1111, commits 62464913ed (① lecture tombée dite, PlanEdit/Fuel/MaGrosseWarnung) et 90d3e9485d (④ ZertPflege demande avant de supprimer).
+# bancs qui vont avec (sur m5/t40-ks-09-1114) : u-app3-e-1111/lesefehler-statt-leere-liste, zertpflege-nachweis-loeschen-frage + transposition 8dbea0042a (modul-liste-9, b3-qualis).
+# vérifié à blanc sur @365f49b72a (11:33Z) : ces 6 lignes + les bancs → 5 fichiers, 65 tests verts, tentatives 0.
+# libellé Verlauf nachweis_entfernt : déjà dans AKTIONEN-DEMANDES.md (P3 P33), pas ici.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne (blocs ci-dessous, une ligne chacun)
+
+src/legacy/App.jsx | 7530
+--- ANCIENNE (exacte)
+  const tbZuordnung=tbZuordnungQ.data||{};
++++ NOUVELLE
+  const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
+
+src/legacy/App.jsx | 12201
+--- ANCIENNE (exacte)
+  return(<div className="dispo-plan" data-anker="plan">
++++ NOUVELLE
+  return(<div className="dispo-plan" data-anker="plan">{planLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="plan.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {planLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("die Anzeige ist unvollständig.")}</div>}
+
+src/legacy/App.jsx | 15039
+--- ANCIENNE (exacte)
+  return(<div data-anker="fuel" className="rf-kraft">
++++ NOUVELLE
+  const kfLeseFehler=[["Fahrgemeinschaften",fgKfQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);return(<div data-anker="fuel" className="rf-kraft">{kfLeseFehler.length>0&&<div className="hint warn" role="alert" data-anker="fuel.lesefehler">⚠ {tt("Konnte nicht gelesen werden")}: {kfLeseFehler.map(x=>tt(x)).join(" · ")} — {tt("Konflikte und Zuordnungen sind unvollständig.")}</div>}
+
+src/legacy/App.jsx | 17664
+--- ANCIENNE (exacte)
+        {!q.ausDokument&&<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})
++++ NOUVELLE
+        {!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt",ref:{id:q.id,maId},vorher:{name:q.name||"",ablauf:q.ablauf||""},nachher:null}).catch(()=>{});}}>{tt("×")}</button>}</div>);})   /* Wagon e ④ : une question, puis une trace (domaine stammdaten) */
+
+src/legacy/App.jsx | 19521
+--- ANCIENNE (exacte)
+  if(!lnFehlt.length&&!belege.length)return null;if(kompakt)return <MaLnZeile lnFehlt={lnFehlt} belege={belege} onLn={onLn} onBeleg={onBeleg}/>;
++++ NOUVELLE
+  const fqFehler=!!fq.isError;if(!lnFehlt.length&&!belege.length&&!fqFehler)return null;if(kompakt&&!fqFehler)return <MaLnZeile lnFehlt={lnFehlt} belege={belege} onLn={onLn} onBeleg={onBeleg}/>;
+
+src/legacy/App.jsx | 19526
+--- ANCIENNE (exacte)
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}
++++ NOUVELLE
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}{fqFehler&&<div data-anker="ma-warnung.lesefehler">⚠ <b>{tt("Tankbelege konnten nicht gelesen werden")}</b> — {tt("ob ein Beleg fehlt, ist gerade unbekannt.")}</div>}
