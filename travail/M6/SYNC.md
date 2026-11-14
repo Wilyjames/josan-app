@@ -58,3 +58,10 @@
 - ORDRE DES GESTES : levée du verrou n°1 → hotfix Dispo (geste de M4, contrôlé conforme par CTRL @dbf7415f25) → allumages 38 suivants → liste DATENCENTER (staging, contrôlée par CTRL d'abord).
 - EN ATTENTE : FINAL de DIAG, ASM-41-42, ASM-40 et RAPPELS ; nav37 après le hotfix.
 - À TRANCHER : FZ-05 (M4 a déjà tranché (a) dans e3q2 : a2-ma prend @f4ac07fa46).
+
+## 2026-11-14 18:50Z
+- FAIT : REPRIS DIAG, RAPPELS, ASM-40, ASM-41-42 (…e2wr) → 13 sur 14. Il reste nav37 : après la partie 2 du hotfix.
+- FAIT : allumage 38 n°1 terminé (contrôle à +16 min = 0 erreur). Hotfix Dispo partie 1 en prod par M4 (18:39Z).
+- ORDRE DES GESTES (CTRL) : hotfix p2 → n°7 → n°8 → notiz. n°5 et n°6 sont bloqués par le cron du 40.
+- M4 (2hk8) : les écarts du 39 sont voulus ; H9 est une cible au 42 ; captures sur l'arbre déployé ; MT-06 et ST-04 sans objet.
+- err24 production 0,6 h : 0 erreur.
