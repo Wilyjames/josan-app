@@ -3,3 +3,4 @@
 |---|---|---|---|---|---|
 | 41 | P3 P82 | M3.ln-b | auditmappe_rahmen | "Rahmen der Audit-Mappe festgelegt" (après auditmappe_wiederhergestellt ; source m2/audit-parcours-2-1111 @6f766ad568) | — |
 | 40 | P3 P33 | M3.ma-b | nachweis_entfernt | Qualifikationsnachweis gelöscht | — (source 84d6e82f12, AKTION_LABEL, 2 lignes : commentaire + clé) |
+| 41 | P3 P55 | M3.ma-a | antrag_zurueckgezogen | "Antrag vom Mitarbeiter zurückgezogen" (commentaire « K3-MA-AU-2 · 02-M1 : der MA zieht seinen offenen Antrag zurück » ; source fix/k3-ma-antraege @f46eb0af62) | — |
