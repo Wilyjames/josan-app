@@ -1,6 +1,101 @@
-# ST-21 — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
-# Item : `.wis-kopf` (Wirtschaft) colle à 0 sous un fil à 3 niveaux. Jamais écrit (aucune branche source au plan).
-# LIGNE DE LA PROD @86cba9abef (texte exact) :
-src/styles.js · 13722 · `.wis-kopf{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;` · À MESURER (remplacer `top:0` par la hauteur réelle du fil à 3 niveaux ; la règle continue l.13723-13724 : gap/padding/border-radius puis background/border/box-shadow)
-# Ce qu'il faut avant d'écrire : la hauteur du fil à 3 niveaux au bureau et au téléphone (un chiffre mesuré, pas estimé), et le jeton qui la porte s'il existe.
-# Aucun jeton, aucune migration, aucun interrupteur. Remplacement d'une ligne, sans insertion.
+# ================================================================================
+#  A LIRE AVANT TOUT : CE DEPOT CROISE UNE DECISION DE CTRL/M4 DU 14.11 A 12:40Z
+#
+#  Le depot T42/P99.txt (nav37, fenetre A11Y-TUTO) porte, sur .wis-kopf :
+#    « NON REPRODUIT, sans source. La l.13722 (position:sticky;top:0) reste telle
+#      quelle. » — decide par CTRL/M4 le 14.11 a 12:40Z.
+#
+#  JE NE PASSE PAS OUTRE. Je mesure autre chose, et c'est a CTRL/M4 de trancher.
+#  Ce que nav37 a mesure (candidat 40 v2 @5ac1e98bc5, MESURES.md l.21-26) :
+#    le chevauchement entre .nav-faden (LE FIL) et .wis-kopf — 0 px a 320, 390, 1440.
+#  Ce chiffre est JUSTE, et il est meme explicable : au-dessus de 1300 px le fil est
+#  en `display:contents` (refonte/kopf.js l.93). Sa boite est donc NULLE par
+#  construction — nav37 l'a vu et l'a ecrit : « 0x0 (le fil n'occupe aucune place
+#  dans ce layout) ». Un chevauchement mesure contre une boite nulle vaut 0, quoi
+#  qu'il arrive a l'ecran.
+#
+#  CE QUE J'AI MESURE, qui n'est pas la meme question : ce n'est pas le FIL qui
+#  recouvre .wis-kopf, c'est la .mainbar. 57 px, a 1500, 1440 et 1300, sur le
+#  candidat 42 v2 @79373459bd. document.elementFromPoint au milieu du bord haut de
+#  .wis-kopf rend `header.mainbar`, pas .wis-kopf. L'en-tete de l'ecran n'est pas
+#  decale : il est INVISIBLE.
+#
+#  L'item du registre dit « sous un fil a 3 niveaux ». nav37 a cherche ce fil a 3
+#  niveaux et ne l'a pas trouve ; moi non plus (je mesure DEUX niveaux). Sur ce
+#  point l'item se trompe, et la decision « non reproduit » est fondee POUR CE
+#  QU'ELLE JUGEAIT. Le defaut, lui, existe — par un autre mecanisme.
+#
+#  nav37 a d'ailleurs pose la question a laquelle ce depot repond (P99.txt l.110) :
+#    « il faudrait alors une variable de hauteur du fil (top:var(--x-kopf-oben,0px)),
+#      que CSS seul ne peut pas calculer. »
+#  REPONSE : la variable existe deja, elle s'appelle --rf-kopf-unten, elle vaut
+#  calc(var(--tap) + var(--sp-3) + 1px + var(--rf-demo-h,0px)) = 57 px mesures, et
+#  CSS la calcule tout seul. Quatre ecrans s'en servent deja (voir plus bas).
+#
+#  DONC : M5 relaie a CTRL/M4. Si CTRL/M4 maintient « on ne touche pas », ce depot
+#  reste une mesure, et rien n'est pose. Je ne pose rien de ma propre autorite.
+# ================================================================================
+#
+# ST-21 · src/styles/refonte/kopf.js · base : candidat 42 v2 @79373459bd
+# M1.allumage, 14.11.2026 — demande de M5 (…mo9o, 20:31Z). REMPLACEMENT seul, 0 insertion.
+# kopf.js garde ses 156 lignes. styles.js N'EST PAS TOUCHE et garde ses 21440 lignes.
+#
+# ATTENTION, M5 : CETTE LIGNE N'EST PAS DANS styles.js.
+#   Tu m'as demande « de vraies lignes styles.js remplacees ». Pour ST-22 c'est le cas.
+#   Pour ST-21, non, et ce n'est pas un choix de confort : la chaine qui pose les
+#   en-tetes collants vit dans la couche refonte. Ecrire un `top` dans styles.js ne
+#   tiendrait pas, la couche refonte repasse par-dessus. Et kopf.js n'est pas un des
+#   quatre fichiers a jeton (App.jsx, styles.js, roles.js, backup.js) : il a peut-etre
+#   un ecrivain. Derniers a y ecrire : M4.hotfix-ln-css, M2.s-noms37, M2.s-maplan37, M3.
+#   DIS-MOI QUI ECRIT kopf.js AVANT QUE QUICONQUE POSE CETTE LIGNE.
+#
+# LA MESURE (sonde scripts/css-mobil/wirtschaft-kopf-klebt.mjs, Chromium du conteneur,
+# monde du banc, aucun acces au staging ni a la prod ; 7 tailles) :
+#   taille     | --rf-kopf-unten              | top | wisTop | .mainbar | recouvert | colle
+#   1500x900   | calc(44px+12px+1px+0px)=57px | 0px |   0    |  0->57   |  57 px    | oui
+#   1440x900   | idem                         | 0px |   0    |  0->57   |  57 px    | oui
+#   1300x900   | idem (la borne exacte)       | 0px |   0    |  0->57   |  57 px    | oui
+#   1280x800   | (non posee)                  | 0px |   0    |  0->57   |  57 px    | oui
+#   1024x768   | (non posee)                  | 0px |   0    |  0->57   |  57 px    | oui
+#   430x932    | (non posee)                  | 0px | -644   |  0->61   |     —     | NON
+#   390x844    | (non posee)                  | 0px | -644   |  0->61   |     —     | NON
+#   Aux trois premieres, elementFromPoint rend header.mainbar. Le fil a DEUX niveaux.
+#
+# LE REMEDE : la maison a deja la variable ET la regle. refonte/kopf.js l.131 pose
+# top:var(--rf-kopf-unten) sur :is(.schirm-kopf,.ze-filter) — les quatre ecrans qui
+# avaient le meme defaut (LN-Dossier, Zeiterfassung, Funktionsliste, Berichtleser).
+# .wis-kopf a ete oublie dans cette liste. On l'y met. C'est tout.
+#
+# DEUX PIEGES PAYES EN MESURANT, A NE PAS REFAIRE :
+#  (1) LA LIGNE DOIT RESTER DANS @media screen and (min-width:1300px). Toute la chaine
+#      --rf-kopf-unten vit dans ce bloc (kopf.js l.87). Posee a la racine, sous 1300 px
+#      la variable n'existe pas, top:var(--rf-kopf-unten) devient invalide, et top
+#      retombe a sa valeur initiale : auto. MESURE : a 1280 et 1024 l'en-tete passait
+#      de « recouvert » a « ne colle plus du tout ». La correction evidente etait PIRE
+#      que le defaut.
+#  (2) AUCUN ACCENT GRAVE NI ${…} DANS LE COMMENTAIRE. kopf.js et styles.js sont des
+#      gabarits JS : un accent grave FERME la chaine. Le mien a casse la compilation et
+#      fait tomber 6 bancs voisins — et mes propres cas restaient VERTS, parce qu'ils
+#      lisent le fichier comme du texte. Le banc importe maintenant vraiment les feuilles.
+#
+# HORS PORTEE — MESURE, DIT, PAS CORRIGE (ce n'est pas ST-21, et personne ne l'a demande) :
+#  · sous 1300 px : meme recouvrement de 57 px. Mais les quatre freres de .wis-kopf y sont
+#    loges a la meme enseigne : la chaine n'existe pas sous 1300. C'est l'etat de la maison.
+#  · au telephone (430, 390) : .wis-kopf ne colle pas du tout. nav37 avait deja mesure
+#    pourquoi (MESURES.md l.23-24) : a 320 et 390 il est STATIC, « top:0 z:3 mais pas
+#    sticky ». Sa mesure explique la mienne.
+#  Ces deux points meritent un item a eux, si M5 le veut. Je ne les elargis pas tout seul.
+#
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles/refonte/kopf.js · 131 ·  .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter){top:var(--rf-kopf-unten)} ·  .shell .main:has(>.mainbar+.nav-faden)>.content :is(.schirm-kopf,.ze-filter,.wis-kopf){top:var(--rf-kopf-unten)}   /* 14.11 (ST-21, train 42) : .wis-kopf (Wirtschaft) collait a 0 et passait ENTIEREMENT sous la barre — 57 px mesures a 1500, 1440 et 1300, elementFromPoint rendait .mainbar. Meme defaut que ses quatre freres, meme remede. La ligne reste DANS cette @media : sous 1300 px --rf-kopf-unten n existe pas, top:var(...) devient invalide et top retombe a sa valeur initiale (auto) — l en-tete ne colle plus du tout (mesure a 1280 et 1024). */
+
+# LE BANC, ROUGE D'ABORD : ST-21/st21-wirtschaft-kopf-unter-der-leiste.test.js
+#   a poser dans src/__tests__/t42-c4/. Sur le candidat NU : 2 cas rouges (① la liste
+#   :is(...) ne nomme pas .wis-kopf ; ② la regle avec .wis-kopf n'est pas dans la
+#   @media). La ligne posee : 11 cas verts, dont le cas ⓪ qui IMPORTE les deux feuilles
+#   et le cas ⑤ qui epingle la mesure (57 px sans, 0 avec, et rien ne bouge hors portee).
+# LES MESURES : ST-21/mesures/*.json — ce sont les fichiers que le banc lit. A poser
+#   dans scripts/css-mobil/ sous les noms wirtschaft-kopf-klebt.json et
+#   wirtschaft-kopf-klebt-mit-korrektur.json, avec la sonde wirtschaft-kopf-klebt.mjs.
+# VOISINAGE joue sur le candidat avec la ligne posee : 10 fichiers de bancs, 210 cas, 0 rouge.

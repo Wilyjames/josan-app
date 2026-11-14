@@ -1,0 +1,29 @@
+ST-22 — CE QU'IL Y A DANS CE DOSSIER
+
+1. ../ST-22.txt — la ligne (styles.js l.3345), la mesure, et le croisement : AUCUN autre
+   depot ne touche cette ligne. GF-28 touche 3337, 2888 et 5060, et conclut « rien a
+   changer » aux trois.
+
+2. st22-stat-ziele-bureau.test.js — le banc. A poser dans src/__tests__/t42-c4/.
+   Candidat NU : 1 rouge. Ligne posee : 5 verts.
+
+3. stat-ziele-bureau.mjs — la sonde. A poser dans scripts/css-mobil/. Sondes-garde en
+   tete, chromium de ../lib/playwright-garde.mjs, aucun executablePath.
+   Lancement : voir ../ST-21/_lire-moi.txt, meme commande avec ce script.
+
+4. mesures/ — les deux JSON que le banc lit.
+     stat-ziele-bureau.json                nominal       : 45 boutons a 33,4 px (vue rentab)
+     stat-ziele-bureau-mit-korrektur.json  avec la ligne : 0
+
+LES CHIFFRES A RETENIR : 45 boutons, 33,4 px, tous dans la vue Rentabilitat, tous de la
+meme sorte (.btn.ghost). 0 dans les trois autres vues. 0 sous 24 px partout.
+Et, du recensement avant/apres : la ligne deplace ces 45 boutons et RIEN d'autre —
+statzuord (200 cibles), statkosten (9) et defizit (36) sont identiques au pixel.
+
+DEUX COMPTES A NE PAS CONFONDRE, parce que je me suis trompe sur les deux :
+ · les SORTES de boutons fautifs : 1 (.btn.ghost). Mon compteur ne sortait que celui-la,
+   et j'ai failli ecrire « une seule cible » dans ce depot.
+ · les BOUTONS reellement sous le seuil : 45. C'est ce chiffre qui repond a l'item,
+   qui dit « les boutons » au pluriel — il avait raison.
+ · et, avant cela, mon premier jet comptait 58 cibles en incluant la coque : 57 d'entre
+   elles etaient la barre du haut et les pastilles de Zentrale, voulues a 34 et 40 px.

@@ -1,0 +1,34 @@
+ST-21 — CE QU'IL Y A DANS CE DOSSIER, ET DANS QUEL ORDRE LE LIRE
+
+1. ../ST-21.txt — LIS L'ENCADRE DU HAUT EN PREMIER. Ce depot croise une decision de
+   CTRL/M4 du 14.11 a 12:40Z (« NON REPRODUIT, sans source ») prise sur la mesure de
+   nav37. Je ne passe pas outre : je mesure une autre chose (la .mainbar, pas le fil)
+   et je rends la main a CTRL/M4. Si CTRL/M4 maintient, rien n'est pose.
+
+2. st21-wirtschaft-kopf-unter-der-leiste.test.js — le banc. A poser dans
+   src/__tests__/t42-c4/. Candidat NU : 2 rouges. Ligne posee : 11 verts.
+
+3. wirtschaft-kopf-klebt.mjs — la sonde. A poser dans scripts/css-mobil/.
+   Elle commence par l'import des sondes-garde et prend chromium de
+   ../lib/playwright-garde.mjs : aucun executablePath, aucune sortie vers un
+   Supabase reel (0 tentative mesuree).
+   Lancement :
+     SONDE=scripts/css-mobil/wirtschaft-kopf-klebt.mjs SONDE_ARGS="@BASIS /tmp/x.json" \
+       bash scripts/profils-1111/lanceur-sur.sh node node_modules/vitest/vitest.mjs run \
+       src/__tests__/sondes-garde/sonde-lauf.test.js
+   Variante temoin : ajouter « mit-korrektur » a la fin de SONDE_ARGS.
+
+4. mesures/ — les deux JSON que le banc lit comme temoins. A poser dans
+   scripts/css-mobil/ sous les memes noms.
+     wirtschaft-kopf-klebt.json               nominal        : 3 rouges / 3 tailles >= 1300
+     wirtschaft-kopf-klebt-mit-korrektur.json avec la ligne  : 0 rouge
+
+LE CHIFFRE A RETENIR : 57 px de recouvrement, a 1500, 1440 et 1300. C'est exactement
+--rf-kopf-unten = calc(var(--tap) + var(--sp-3) + 1px + var(--rf-demo-h,0px)). La maison
+avait deja la variable et la regle ; .wis-kopf avait seulement ete oublie dans la liste.
+
+CE QUI N'EST PAS CORRIGE ICI, ET QUI EST MESURE :
+ · sous 1300 px, meme recouvrement de 57 px — mais les quatre freres de .wis-kopf
+   (.schirm-kopf, .ze-filter) y sont loges a la meme enseigne. C'est l'etat de la maison.
+ · au telephone, .wis-kopf ne colle pas du tout : nav37 a mesure qu'il y est STATIC.
+Ces deux points meritent un item a eux. Je ne les elargis pas sans ordre.

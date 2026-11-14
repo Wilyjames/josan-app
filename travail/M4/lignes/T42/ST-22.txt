@@ -1,6 +1,68 @@
-# ST-22 (= c-stat 08) — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
-# Item : au bureau, les boutons de la Statistik tombent à 35 px (cible tactile). Source : banc .rouge sur a/rev-statistik-1111 @75a62f2988 ; correctif styles.js jamais écrit.
-# ÉTAT : je n'ai PAS de ligne exacte à donner. Le plan (PLAN-4 ST-22) ne cite aucun numéro, et le banc .rouge nomme l'écran, pas la règle CSS.
-# Ce qu'il faut avant d'écrire : le nom du banc .rouge et la règle qu'il mesure (sélecteur + ligne), ou une remesure au bureau (1440) qui nomme les boutons sous 44 px.
-# Repère utile en prod @86cba9abef : src/styles.js:4390 `.btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}` — mais cette ligne est DANS le `@media(max-width:640px)` ouvert l.4388, donc elle ne joue qu'au téléphone. Au bureau, aucune garde de 44 px n'a été trouvée pour ces boutons.
-# Aucun jeton, aucune migration, aucun interrupteur. Remplacement d'une ligne, sans insertion.
+# ST-22 (= c-stat 08) · src/styles.js · base : candidat 42 v2 @79373459bd
+# M1.allumage, 14.11.2026 — demande de M5 (…mo9o, 20:31Z).
+# REMPLACEMENT seul, 0 insertion. styles.js garde ses 21440 lignes (verifie).
+# Remplace le depot du 14.11 11:35Z (M2.s-maplan37), qui disait en toutes lettres
+# « je n'ai PAS de ligne exacte a donner » et demandait une remesure au bureau.
+# LA VOICI.
+#
+# CROISEMENT AVEC UN AUTRE DEPOT : aucun. T42/GF-28.txt touche styles.js 3337, 2888 et
+# 5060, et conclut « RIEN A CHANGER » aux trois. La l.3345 n'est citee par aucun depot
+# de T41 ni de T42. P99.txt parle de .wis-kopf, pas de .stk .btn.ghost.
+#
+# LA MESURE (sonde scripts/css-mobil/stat-ziele-bureau.mjs, Chromium du conteneur,
+# monde du banc, aucun acces au staging ni a la prod) : les quatre vues de la Statistik
+# (rentab, statzuord, statkosten, defizit), aux deux largeurs de bureau.
+#   vue        | 1440x900           | 1280x800           | la sorte
+#   rentab     | 45 boutons < 44 px | 45 boutons < 44 px | .btn.ghost, 33,4 px
+#   statzuord  | 0                  | 0                  | —
+#   statkosten | 0                  | 0                  | —
+#   defizit    | 0                  | 0                  | —
+#   Aucune cible sous 24 px (le plancher legal, WCAG 2.5.8) nulle part.
+#   Les 45 sont le bouton qui ouvre l'origine d'un montant, StatistikBereich.jsx l.989
+#   ({wert} ▸), repete sur chaque ligne du tableau. min-height 0, padding 7/7, police 12 px.
+#
+# TROIS CHIFFRES DE L'ITEM CORRIGES, parce qu'on les a mesures :
+#  · c'est 33,4 px, pas 35 ;
+#  · « les boutons » est juste — il y en a 45 — mais ils sont tous dans UN tableau d'UNE vue ;
+#  · la coque (barre du haut, pastilles de Zentrale, cloche, loupe, Tutorial) a bien des
+#    cibles de 34 et 40 px, mais ce sont des choix ECRITS de la maison (refonte/kopf.js :
+#    width:40px;height:40px) et elle est partagee par tous les ecrans. La compter ferait de
+#    ST-22 un chantier de coque. Mon premier jet de sonde donnait 58 « cibles » : 57 de coque,
+#    1 de l'ecran. Corrige. La coque est relevee a part, dans le champ `schale` de la sonde :
+#    rien n'est cache, rien n'est compte.
+#
+# LA CAUSE, par lecture : la garde existe mais elle est enfermee au telephone.
+#   styles.js l.4390 : .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
+#   est DANS @media(max-width:640px), ouvert l.4388. Au-dessus de 640 px, rien ne tient
+#   ces boutons. La ligne ci-dessous ne touche PAS cette garde : elle reste ou elle est.
+#
+# CE QUE LA LIGNE DEPLACE, mesure et non suppose (recensement de TOUTES les cibles de
+# l'ecran, avant et apres, pas seulement les fautives) :
+#   rentab     : les 45 passent de 33,4 a 44 px ; total de cibles 67 -> 67 (rien
+#                n'apparait, rien ne disparait) ; celui qui etait deja a 44 y reste.
+#   statzuord  : 200 cibles, AUCUN deplacement.
+#   statkosten :   9 cibles, AUCUN deplacement.
+#   defizit    :  36 cibles, AUCUN deplacement.
+#   Autrement dit : la ligne touche les 45 boutons fautifs et rien d'autre.
+#
+# PAS D'ACCENT GRAVE NI DE ${…} DANS LE COMMENTAIRE POSE : styles.js est un gabarit JS,
+# un accent grave FERME la chaine. Paye sur ST-21 : 6 bancs voisins tombes a la compilation.
+#
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles.js · 3345 · .stk .btn.ghost{background:transparent;border-color:${C.line};color:var(--tx-muted)} · .stk .btn.ghost{background:transparent;border-color:${C.line};color:var(--tx-muted);min-height:44px}/* ST-22 (c-stat 08, train 42) : au bureau ces boutons tombaient a 33,4 px — 45 d entre eux dans la vue Rentabilitat (StatistikBereich.jsx l.989, le bouton qui ouvre l origine d un montant), min-height 0. La garde de 44 px de la l.4390 est enfermee dans @media(max-width:640px) : muette au bureau. Mesure avant/apres : les 45 passent a 44 px, et RIEN d autre ne bouge (statzuord 200 cibles, statkosten 9, defizit 36 : identiques). */
+
+# LE BANC, ROUGE D'ABORD : ST-22/st22-stat-ziele-bureau.test.js
+#   a poser dans src/__tests__/t42-c4/. Sur le candidat NU : 1 cas rouge (① la regle ne
+#   porte pas min-height:44px). La ligne posee : 5 cas verts, dont le cas ⑤ qui epingle la
+#   mesure (45 boutons a 33,4 sans la ligne, 0 avec) et compare les deux recensements.
+# LES MESURES : ST-22/mesures/*.json — les fichiers que le banc lit. A poser dans
+#   scripts/css-mobil/ sous les noms stat-ziele-bureau.json et
+#   stat-ziele-bureau-mit-korrektur.json, avec la sonde stat-ziele-bureau.mjs.
+# VOISINAGE joue sur le candidat avec la ligne posee : 10 fichiers de bancs, 210 cas, 0 rouge.
+#
+# UN CHOIX QUI N'EST PAS LE MIEN : le seuil au bureau. 44 px est la clause 228 de la maison,
+# ecrite pour le telephone. Au bureau, le plancher legal est 24 px (WCAG 2.5.8), et il est
+# deja tenu partout. Poser 44 px au bureau est donc un choix de confort, pas une obligation.
+# Je l'ai pris parce que l'item le demande et que la maison ne connait qu'un seuil. Si M5 ou
+# CTRL prefere 24 px, ou rien du tout au bureau, la mesure est la pour en juger.
