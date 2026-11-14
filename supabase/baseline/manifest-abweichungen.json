@@ -1540,6 +1540,16 @@
     "20261113432950": [
       "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
       "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
+    ],
+    "20261113433220": [
+      "funktion:g38_eine_fiche_ein_konto_ein()",
+      "funktion:g38_eine_fiche_ein_konto_trg()",
+      "funktion:g38_konto_geoeffnet(p_id uuid)",
+      "koerper:app_state_profil_akte_belegt(p_profil uuid)",
+      "koerper:g38_eine_fiche_ein_konto_ein()",
+      "koerper:g38_eine_fiche_ein_konto_trg()",
+      "koerper:g38_konto_geoeffnet(p_id uuid)",
+      "trigger:profiles.trg_08_g38_eine_fiche_ein_konto"
     ]
   },
   "jamais": {
