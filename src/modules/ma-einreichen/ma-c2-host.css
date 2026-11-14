@@ -99,3 +99,10 @@
 /* Audit 11.11 — Vorschuss : le champ Betrag prend toute la largeur, le « € » reste collé à sa droite (avant : champ étroit, « € » flottant à côté). */
 .maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag){display:flex;align-items:center;gap:var(--sp-2)}
 .maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag)>input{flex:1 1 auto;min-width:0}
+/* T40 (ajout M4) — « Änderung beantragen » dans la feuille Gesendet : le geste vient de
+   l'écran Anträge, où `.btn-ghost` a sa forme ; la palette MA ne connaît pas cette classe,
+   le bouton se lisait donc comme du texte nu collé au bord (capture nav37 p1-m5). Sa ligne
+   `.mx-sub` lui rend la marge de la carte ; ici il reprend la forme d'un bouton de la palette. */
+.maapp .ma-c2-hote .mx-sub-aenderung{flex-direction:column;gap:var(--sp-2)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost{align-self:flex-start;min-height:var(--mx-ziel);padding:0 var(--sp-4);border:calc(var(--sp-1)/4) solid var(--linie);border-radius:var(--sp-3);background:transparent;color:var(--tx-body)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost:disabled{opacity:.5}
