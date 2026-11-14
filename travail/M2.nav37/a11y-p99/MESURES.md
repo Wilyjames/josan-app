@@ -10,3 +10,8 @@ Sélecteur : `[data-anker="schale-glocke-panel"]`, classe `.nbell-panel` (styles
 - teamapp (monde propre) : non distingué dans ma graine locale ; le profil teamleiter y ouvre la même coque `.shell`. À mesurer si le monde teamapp est à part (dis-moi son point d'entrée).
 ## ① Toast « Neue Benachrichtigung » ≥ 1440 dans la Zentrale
 PAS FAIT : il faut une notification qui arrive pendant la session (NotificationBell, `.nbell-ruf`, 9 s). Je l'ajoute à la harness ; résultat dans le prochain état. Constat de code seul (non mesuré) : `.nbell-ruf` est en `position:absolute` au bureau.
+
+## ① MESURÉ — toast « Neue Benachrichtigung », Zentrale 1440×900 clair (candidat 40 v2)
+Notification insérée pendant la session (monde local), toast `.nbell-ruf[data-anker="schale-glocke-ruf"]` : `position:absolute`, z-index 44, rectangle x=780 y=57 300×54 px.
+Recouvre, sous lui : la rangée d'onglets `nav.zentrale-glieder` de `section[data-anker="zentrale.kommunikation"]` — les boutons `button[data-anker="zentrale.kommunikation.antr"].zentrale-glied` et `button[data-anker="zentrale.kommunikation.abwesenheiten"].zentrale-glied.an` (onglet actif) ; à droite le bord de `div.content`. Capture : png/ein-a11y-toast-zentrale-1440-hell.png.
+Limites : à 1920 le toast n'est pas apparu dans la fenêtre d'attente de 40 s (aucune mesure à 1920) ; l'écran « dispo » de départ non plus (da:false) — non mesurés, pas de conclusion.
