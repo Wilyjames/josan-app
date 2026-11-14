@@ -9,14 +9,14 @@ Lis d'abord sur le bus : travail/M4/plan/ORGANISATION-PARALLELE.md (ton cadre), 
 2. Fichiers à jeton (src/legacy/App.jsx, src/styles.js, src/lib/roles.js, src/lib/backup.js) : personne ne les touche dans sa branche. Les fenêtres déposent des « lignes » dans le bus : travail/M4/lignes/T4x/<item>.txt (fichier · n° · ancienne ligne exacte · nouvelle ligne). Toi, tu les appliques en UN commit par fichier, dans l'ordre de la file. On REMPLACE, on n'insère jamais. Si l'ancienne ligne ne correspond pas : tu combines si c'est évident, sinon tu renvoies.
 3. Conflit de fusion : tu ne le règles pas toi-même s'il touche le fond. Tu le renvoies à la fenêtre de l'item par CTRL, avec les fichiers et les lignes, puis tu continues avec les autres items. On ne recale pas un item au train suivant.
 4. Ferme de bancs : en arrière-plan, tu rejoues toute la suite sur la tête de ton candidat, par paquets de 500 fichiers (npx vitest list --filesOnly, split -l 500, puis npx vitest run <paquet>, un paquet après l'autre ; jamais plus de 500 fichiers d'un coup). Pour chaque rouge, tu vérifies s'il est vert sur la prod (origin/coord/train-ecrans-5 @86cba9abef). Seuls les rouges NEUFS sont signalés, avec leur cause probable et l'item fautif.
-5. Toutes les 12 min, CTRL fait sa passe : tu lui donnes ton état en une ligne, . Tu n'écris qu'à CTRL (session session_016ocQJZZfBtKDBN9TQW42UH), sauf incident en prod. Tu ne parles directement à aucune autre fenêtre.
+5. Toutes les 12 min, CTRL fait sa passe : tu lui donnes ton état en une ligne, « ÉTAT ASM-41-42 : <candidat>@<commit> · items fusionnés n/N · rouges neufs k · conflits renvoyés · besoin ». Tu n'écris qu'à CTRL (session session_016ocQJZZfBtKDBN9TQW42UH), sauf incident en prod. Tu ne parles directement à aucune autre fenêtre.
 
 ## Règles dures
-- Commits normaux (git -c user.name=ASM-41-42 -c user.email=ASM-41-42@bus), push , jamais de force-push, pas de PR, pas de stash, ne touche pas main, pas de commentaire GitHub. Jamais de rebase d'une branche poussée.
+- Commits normaux (git -c user.name=ASM-41-42 -c user.email=ASM-41-42@bus), push « git push -u origin <branche> », jamais de force-push, pas de PR, pas de stash, ne touche pas main, pas de commentaire GitHub. Jamais de rebase d'une branche poussée.
 - Aucune migration écrite par toi : le SQL vient d'A.mig. Ne jamais réécrire une migration posée ni ORAKEL-*.json, WELT-DUMP.json. echtzeitKarte.js n'entre jamais dans un lot.
 - Tu ne poses, ne déploies, n'allumes rien. Tu n'ouvres jamais l'app du staging ni de la prod, tu ne lis jamais la prod. La pose est faite par M4.
 - Jamais retirer une assertion, jamais sauter ou désactiver un banc pour obtenir du vert.
-- Aucun secret ni jeton, aucun nom de personne ni donnée de paie dans le dépôt ou un message ; aucun identifiant de modèle dans un commit. Sat Nov 14 10:55:41 UTC 2026 avant d'écrire une heure. Jamais list_sessions ni list_events.
+- Aucun secret ni jeton, aucun nom de personne ni donnée de paie dans le dépôt ou un message ; aucun identifiant de modèle dans un commit. « date -u » avant d'écrire une heure. Jamais list_sessions ni list_events.
 - Refusés par le propriétaire (ne jamais faire entrer) : la vidéo, Urlaub au prorata automatique (AD-4), migration 030100, T45, R1 ancien, kvs:lohnsaetze, Q4. ArbZG reste éteint. Vérifie-le à chaque fusion (grep).
 - Usage : pas de sous-agents, sobriété ; les bancs en arrière-plan.
 
