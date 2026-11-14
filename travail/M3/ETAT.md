@@ -16,5 +16,5 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 | M3.komm | C-KOMM | P3 P28, P30, P34 | P3 P49, P69–P72 | LECTURE DU PLAN | — | commit du gel |
 | M3.lnp3 | C-LN-a LN | — | P3 P52 (2), P74–P79 | PRÊT (plan lu, 10 sources vérifiées : têtes = plan, 0 AD-4) | — | commit du gel ; à trancher par M3/M4 : P74 touche src/lib/lnZeitraum.js (339 l.), checkliste.js, lnwPlanEingaben.js, PhaseCSchirme.jsx hors zone C-LN ; P79 déjà en prod (ln:ordre_* W1–W7, lnOrdre.js, ln-ordre.css) : quel « reste » ? ; P52 (2) : ablage.js partagé avec P15 (LZ) |
 | M3.ln-b | C-LN-b Dokumente/Audit/Datencenter | — | P3 P80–P83 | LECTURE DU PLAN | — | commit du gel |
-| M3.gf38 | C-QM | P3 P19, P24 | P3 P65, P84–P86 | LECTURE DU PLAN | — | commit du gel |
+| M3.gf38 | C-QM | P3 P19, P24 | P3 P65, P84–P86 | PRÊT (plan lu, 7 sources vérifiées : têtes = plan, hors 39, 0 AD-4 ; P19 porte 5 migrations → SQL à M4) | — | commit du gel |
 | M3.css37b | C-CSS | P3 P26, P31, P35, P36 | P3 P87 | LECTURE DU PLAN | — | commit du gel |
