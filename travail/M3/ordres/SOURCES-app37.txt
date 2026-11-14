@@ -1,0 +1,1 @@
+bus coord/bus-1111 : inbox/M3* (toutes les adresses M3.*), passation/M3, passation/M1-M3, travail/M3.* , etat/M3.md (historique git), registre/jetons.md (lignes M3)

@@ -1,0 +1,1 @@
+bus coord/bus-1111 : inbox/M2* (toutes les adresses M2.*), passation/M2-chef-37, passation/M2-vers-M1, travail/M2.* , travail/chef-38, travail/chef-39, registre/jetons.md (lignes M2)
