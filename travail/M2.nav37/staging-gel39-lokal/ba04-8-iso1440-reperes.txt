@@ -1,0 +1,16 @@
+1 gel iso-df mainbar [ 36, 69 ] faden [ 0, 0 ] content [ 105, 2282.2 ] erstSec 105 df 501 banner [110,12] docH 2387
+1 gel iso-abw mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1524.6 ] erstSec 57 df null banner null docH 1582
+1 gel iso-plan mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 3291.8 ] erstSec 57 df null banner null docH 3349
+1 gel iso-koord mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1890.5 ] erstSec 57 df null banner null docH 1947
+1 prod iso-df mainbar [ 44, 69 ] faden [ 0, 0 ] content [ 113, 2282.2 ] erstSec 113 df 509 banner [118,12] docH 2395
+1 prod iso-abw mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1524.6 ] erstSec 57 df null banner null docH 1582
+1 prod iso-plan mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 3291.8 ] erstSec 57 df null banner null docH 3349
+1 prod iso-koord mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1890.5 ] erstSec 57 df null banner null docH 1947
+2 gel iso-df mainbar [ 36, 69 ] faden [ 0, 0 ] content [ 105, 2282.2 ] erstSec 105 df 501 banner [110,12] docH 2387
+2 gel iso-abw mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1524.6 ] erstSec 57 df null banner null docH 1582
+2 gel iso-plan mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 3291.8 ] erstSec 57 df null banner null docH 3349
+2 gel iso-koord mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1890.5 ] erstSec 57 df null banner null docH 1947
+2 prod iso-df mainbar [ 44, 69 ] faden [ 0, 0 ] content [ 113, 2282.2 ] erstSec 113 df 509 banner [118,12] docH 2395
+2 prod iso-abw mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1524.6 ] erstSec 57 df null banner null docH 1582
+2 prod iso-plan mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 3291.8 ] erstSec 57 df null banner null docH 3349
+2 prod iso-koord mainbar [ 0, 57 ] faden [ 0, 0 ] content [ 57, 1890.5 ] erstSec 57 df null banner null docH 1947
