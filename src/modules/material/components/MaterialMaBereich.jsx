@@ -22,6 +22,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // vieillisse pas en six endroits différents » (roles.js l. 400-402) —
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
+import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « Der Rest fehlt » n'existe que sous sa clé (AUS), dont le magasin est l'autorité
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
@@ -259,6 +260,13 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <span>{tt("Angenommen")}: <ZahlFeld className="inp cell r w-menge" min="1" max={Math.min(draussen,Number(b.menge)-1)}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
               <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,draussen-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
+              {/* BA-05 · MT-04, la cloche `restFehlt` du plan : le wagon la juge déjà côté porte, aucun écran ne la posait.
+                  Sous sa clé AUS (repository.js) elle n'est pas rendue du tout : l'écran d'aujourd'hui ne bouge pas.
+                  EIN : le MA dit que le reliquat MANQUE, sans avoir à écrire le mot dans le motif. */}
+              {teilannahmeFehltAn()&&<label className="lbl" data-anker="material-ma-rest-fehlt">
+                <input type="checkbox" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} checked={!!uebergabeDetails[b.id]?.restFehlt}
+                  onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),restFehlt:e.target.checked}}))} />
+                {" "}{tt("Der Rest fehlt — nicht ins Lager zurück")}</label>}
             </div>}
             {/* n°291 : la phrase qui NOMME l'obligation vivait DANS le bloc
                 `teil` — la branche REFUS ne la lisait jamais. Le motif est
@@ -343,7 +351,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   // banc n291 ⑨ se révise alors expressément, pas en silence.
                   // Le verrou du magasin reste l'autorité dans les deux cas.
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
-                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
+                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten,restFehlt:!!d.restFehlt});   /* BA-05 · la case ; sous AUS la porte ne la lit pas */
                     // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS
                     // DE FEUILLE : ce toast est LA SEULE phrase que l'homme lit
                     // sur le reliquat. « der Rest geht zurück » ne dit pas OÙ, et

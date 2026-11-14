@@ -3746,7 +3746,7 @@ function inventarFeldRechtAn() { try { return schalterAn(INVENTARFELD_RECHT_SCHA
 // verschrottet = verloren). Fiche : docs/schalter/material-teilannahme-fehlt.md.
 export const TEILANNAHME_FEHLT_SCHALTER = "material_teilannahme_fehlt";
 export const TEILANNAHME_FEHLT_MOTIV = /\bfehl(t|en|end|ende)\b/i;
-function teilannahmeFehltAn() { try { return schalterAn(TEILANNAHME_FEHLT_SCHALTER); } catch { return false; } }
+export function teilannahmeFehltAn() { try { return schalterAn(TEILANNAHME_FEHLT_SCHALTER); } catch { return false; } }   // lu aussi par l'ecran du MA (la case « Der Rest fehlt »)
 function fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }) {
   // DÉCISION M1 (interrupteur AUS) : un reliquat déclaré MANQUANT d'une sortie DU LAGER rentre gesperrt.
   return annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
