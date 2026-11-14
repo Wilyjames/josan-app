@@ -53,7 +53,7 @@ import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, 
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -100,7 +100,7 @@ const erstStation = (tickets) => {
   return "";
 };
 
-import { LEER, ALS_LISTE as alsListeRein, LISTEN, norm as fuelreqNorm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
+import { ALS_LISTE as alsListeRein, norm as fuelreqNorm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
 //   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 // 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
 // L'étalement `{...LEER, ...(s||{})}` ne remplaçait une collection que si elle
