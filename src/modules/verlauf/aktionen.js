@@ -112,7 +112,7 @@ export const AKTION_LABEL = {
   lohn_freigegeben: "Lohn freigegeben",
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
-  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
+  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
   nachweis_erzeugt: "Stundenzettel erzeugt", nachweis_entfernt: "Qualifikationsnachweis gelöscht",   // P3 P33 (wagon e ④, 12.11.2026 ; source 84d6e82f12) : la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
@@ -266,7 +266,7 @@ export const AKTION_LABEL = {
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
   // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
-  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert", lohn_einstellung_gesetzt: "Lohn-Einstellung gespeichert",   // 14.11.2026 · k1676 ② — l'émetteur lohn/einstellungen/repository.js:55 est au 42 sans libellé. Wortlaut REPRIS d'une source existante, rien d'inventé : le frère de la même famille « gültig ab » append-only est juste à gauche, et l'écran dit « Lohn-Einstellungen » (LohnEinstellungen.jsx:87) et « Gespeichert » (l.79). REMPLACER JAMAIS INSERER (l.1368)
   azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
