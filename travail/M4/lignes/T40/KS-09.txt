@@ -1,8 +1,8 @@
 # KS-09 (train 40, C5) — LIGNES À REMPLACER dans src/legacy/App.jsx — M2.chef-serveur-2
-# base : candidat du gel 39 @365f49b72a ; 6 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
+# base : candidat du gel 39 @cad00277cf ; 6 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
 # source : a/u-app3-e-1111, commits 62464913ed (① lecture tombée dite, PlanEdit/Fuel/MaGrosseWarnung) et 90d3e9485d (④ ZertPflege demande avant de supprimer).
-# bancs qui vont avec (sur m5/t40-ks-09-1114) : u-app3-e-1111/lesefehler-statt-leere-liste, zertpflege-nachweis-loeschen-frage + transposition 8dbea0042a (modul-liste-9, b3-qualis).
-# vérifié à blanc sur @365f49b72a (11:33Z) : ces 6 lignes + les bancs → 5 fichiers, 65 tests verts, tentatives 0.
+# bancs qui vont avec : branche m5/t40-ks-09-1114 (lesefehler-statt-leere-liste, zertpflege-nachweis-loeschen-frage + transposition 8dbea0042a de modul-liste-9 et b3-qualis).
+# vérifié à blanc sur @cad00277cf (12:14Z) : avec ces 6 lignes, 5 bancs, 65 tests verts, tentatives 0 ; sans elles, 10 rouges (attendu).
 # libellé Verlauf nachweis_entfernt : déjà dans AKTIONEN-DEMANDES.md (P3 P33), pas ici.
 #
 # fichier | n° | ancienne ligne exacte | nouvelle ligne (blocs ci-dessous, une ligne chacun)
