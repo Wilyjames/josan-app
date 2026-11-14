@@ -10,7 +10,8 @@
 import json, re, sys
 
 src, out, nom = sys.argv[1], sys.argv[2], sys.argv[3]
-MASQUES = [re.compile(r"\b" + re.escape(w) + r"\b", re.I) for w in sys.argv[4:]]
+# Bornes « pas [A-Za-z0-9] » et non \b : « _ » est un caractère de mot, un nom dans un slug (a_nom_b) échappait à \b (signalé par DIAG 17:39Z).
+MASQUES = [re.compile(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", re.I) for w in sys.argv[4:]]
 
 MAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!bus\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 JETONS = [
