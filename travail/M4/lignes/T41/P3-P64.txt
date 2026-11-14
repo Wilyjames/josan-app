@@ -1,0 +1,33 @@
+# T41 · P3 P64 (AB-11 / AB2-0, « Meine Meldungen ») · déposé par M3.ma-b · base @e0744362ca
+# 6 lignes REMPLACÉES (commit 88f77daa3e), aucune insertion. ATTENTION : deux anciennes lignes ne sont PAS uniques dans le fichier — le n° de ligne fait foi.
+# Dépend de : fuhrpark/meineMeldungen.js (M5 C6a) et fahrgemeinschaft/meineMeldungen.js (= FZ-08 de M2.s-droits37) ; echtzeitKarte.js EXCLU.
+
+fichier: src/legacy/App.jsx
+ligne: 438   (cette ancienne ligne apparaît aussi aux lignes nulle part ailleurs)
+ancienne: import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+nouvelle: import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js"; import { meineMeldungen } from "../modules/fuhrpark/meineMeldungen.js";
+
+fichier: src/legacy/App.jsx
+ligne: 468   (cette ancienne ligne apparaît aussi aux lignes nulle part ailleurs)
+ancienne: import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js";
+nouvelle: import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
+
+fichier: src/legacy/App.jsx
+ligne: 20188   (cette ancienne ligne apparaît aussi aux lignes 7501)
+ancienne:   const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+nouvelle:   const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:!!clean(name)});const meineFg=meineFgMeldungen(fgMeldQ.data||[],{maName:name}); /* BA-05 AB-11 : mes signalements, relus */
+
+fichier: src/legacy/App.jsx
+ligne: 20336   (cette ancienne ligne apparaît aussi aux lignes nulle part ailleurs)
+ancienne:   </Sec>);
+nouvelle:   {meineFg.length?<div data-anker="fg-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineFg.map(x=><div key={x.id} className="hint" data-id={x.id}>⚠ {tt(x.art)}{x.text?" · "+x.text:""} — <b>{tt(x.status)}</b></div>)}</div>:null}</Sec>);
+
+fichier: src/legacy/App.jsx
+ligne: 20340   (cette ancienne ligne apparaît aussi aux lignes nulle part ailleurs)
+ancienne:   const fp=useFuhrpark();
+nouvelle:   const fp=useFuhrpark();const meineMeld=meineMeldungen(fp,{maId:me?.id||null,maName:me?.name||""}); /* BA-05 AB2-0 : mes pannes et demandes, même source que la fiche */
+
+fichier: src/legacy/App.jsx
+ligne: 20450   (cette ancienne ligne apparaît aussi aux lignes 6452, 6464, 13530, 15330, 18058)
+ancienne:     </Sec>}
+nouvelle:     {!fp.laedt&&!fp.fehler&&(meineMeld.pannen.length||meineMeld.anfragen.length)?<div data-anker="fuhrpark-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineMeld.pannen.map(x=><div key={"p"+x.id} className="hint" data-id={x.id}>⚠ {tt("Panne")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.beschreibung?" · "+x.beschreibung:""} — <b>{tt(x.status)}</b></div>)}{meineMeld.anfragen.map(x=><div key={"a"+x.id} className="hint" data-id={x.id}>🙋 {tt("Fahrzeug-Anfrage")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.grund?" · "+x.grund:""} — <b>{tt(x.status)}</b>{x.antwort?<> · {x.antwort}</>:null}</div>)}</div>:null}</Sec>}
