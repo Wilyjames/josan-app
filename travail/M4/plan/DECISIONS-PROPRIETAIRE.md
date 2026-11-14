@@ -172,7 +172,7 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - un remarquage est un nouvel INSERT, ou un UPDATE qui remet null, au choix d'A.mig, avec un banc.
   Banc : retour sans DELETE, aucune autre table touchée, le lecteur ignore la marque levée. Quatre yeux : a2-droits. Même règle pour tout RÜCKWEG (cf. P49).
 - 13:17Z · PERF t40 ⑦ : OUI. Le t40 n'apporte aucun comportement d'app : kit SQL H10 en lecture seule et jamais joué en prod, scripts de banc E52, porte.
-- 13:20Z · Balayage DELETE des migrations neuves (CTRL, E81) :
+- 13:19Z · Balayage DELETE des migrations neuves (CTRL, E81) :
   - 432970 (41, E7 K26, table technique neuve e7_432970_zusatz) : refaite SANS DELETE, même traitement qu'433660 (marque + UPDATE, lecteurs « is null », banc, quatre yeux a2-droits). Elle n'entre pas avant.
   - 433010 (rechte_setzen, DELETE dans role_permissions) et 433130 (s2_aufbewahrung_purgen) : LAISSÉES. Ce n'est pas un DELETE neuf : c'est un corps déjà en prod, recopié À L'IDENTIQUE (20261028030000 ; 20261103180320, rétention légale S2), sans changement de comportement. Condition : CTRL prouve par diff que le corps est identique à celui de la prod. Toute différence = refus.
   - Règle générale : une migration neuve n'AJOUTE aucun DELETE. Un DELETE déjà en prod dans une fonction reprise à l'identique n'est pas un geste neuf.
