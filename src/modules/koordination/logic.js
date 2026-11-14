@@ -1699,12 +1699,12 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"), ...((d.nichtGemessen === true && ez.schichten == null) ? { haupt: NICHT_GEMESSEN_KACHEL } : {}),   // GF-07 K23.16 (gf:kachel_nicht_gemessen, AUS = comme avant) : nicht gemessen ≠ 0
     metriken: [
-      { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
+      { label: "nicht bestätigt", wert: (d.nichtGemessen === true && ez.unbestaetigt == null) ? NICHT_GEMESSEN_KACHEL : num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },   // GF-07 K23.16 : un compteur vide n'est pas une levée d'alerte
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
     ],
-    farbe: chip(num(ez.unbestaetigt)),
+    farbe: (d.nichtGemessen === true && ez.unbestaetigt == null) ? "grau" : chip(num(ez.unbestaetigt)),
   });
 
   const kf = d.kraftstoff || {};
@@ -2316,3 +2316,17 @@ function lvKachel(lv) {
   };
 }
 
+// ============================================================
+//  GF-07 · COCKPIT-TEST K23.16 (train 41, C1a ; source fix/cockpit-k23-kachel-luecke @2892a16e9c,
+//  réécrit sur la tête du jour) — « UN COMPTEUR VIDE N'EST PAS UNE LEVÉE D'ALERTE QUAND LA MESURE
+//  MANQUE ». Derrière read_from["gf:kachel_nicht_gemessen"] = "an" (AUS par défaut) : sous AUS,
+//  `abteilungsKacheln` ne reçoit jamais `nichtGemessen: true` et rend exactement ce qu'il rendait.
+//  Sous « an », une Kachel dont le chiffre n'a pas été lu dit « nicht gemessen », en gris, au lieu
+//  d'un 0 vert. Le mot est celui que la Gesamtlage écrit déjà. Déclaré en fin de fichier (lignes
+//  citées par les registres), lu plus haut à l'appel (`const` levée à l'appel, pas à la déclaration).
+// ============================================================
+export const NICHT_GEMESSEN_KACHEL = "nicht gemessen";
+export const KACHEL_NICHT_GEMESSEN_SCHALTER = "gf:kachel_nicht_gemessen";
+// Kacheln dont le chiffre principal est de l'argent : sous « an », elles se taisent quand l'argent
+// n'a pas été mesuré (`geldFehler`), comme la Gesamtlage.
+export const KACHEL_GELD_ROLLEN = Object.freeze(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);
