@@ -223,6 +223,15 @@ const VORAB = [
   [/\bQuotaExceededError\b|exceeded the quota/i, GERAET_VOLL],
 ];
 const vorabSatz = (roh) => { for (const [muster, satz] of VORAB) if (muster.test(roh)) return satz; return null; };
+// A22 (42) · 14.11.2026 — 23505 n'est pas toujours un doublon. G38 (20261113433220) refuse un second
+// compte pour une même Personalakte : errcode 23505, hint « akte_hat_konto », message allemand exact.
+// Le hint (ou le message) passe AVANT le code : sinon « Diesen Eintrag gibt es schon », et la personne
+// ne sait pas qu'il faut d'abord lâcher ou supprimer l'autre compte.
+const AKTE_HAT_KONTO = "Diese Personalakte hat bereits ein aktives Konto — erst jenes Konto lösen oder löschen.";
+const HINT_SATZ = Object.freeze({ akte_hat_konto: AKTE_HAT_KONTO });
+VORAB.push([/\bakte_hat_konto\b|Personalakte hat bereits ein aktives Konto/i, AKTE_HAT_KONTO]);
+/** Satz aus `e.hint` (Postgres HINT, vom Server gesetzt), sonst `null`. */
+const hintSatz = (e) => { const h = e && typeof e === "object" && typeof e.hint === "string" ? e.hint.trim() : ""; return h && Object.prototype.hasOwnProperty.call(HINT_SATZ, h) ? HINT_SATZ[h] : null; };
 
 // Französisch (RAISE-Texte) und Englisch, die keine Regel nennt.
 // 11.11. (mod-lib T5) : `\b` sieht einen Akzentbuchstaben nicht als Wortzeichen — « clé non admise », « écriture refusé » kamen französisch heraus.
@@ -284,7 +293,7 @@ export function fehlerKlartext(e) {
   if (typeof e !== "string" && roh === "[object Object]") return roh;
   const kopf = deutscherKopf(roh);
   const rest = ohnePraefix(kopf ? roh.slice(roh.indexOf(": ") + 2) : roh);
-  const satz = vorabSatz(roh) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
+  const satz = vorabSatz(roh) || hintSatz(e) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
   if (!satz) {
     // Nur ein Funktionspräfix vor einem deutschen Satz : das Präfix fällt weg.
     if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, ohneSchluessel(rest));
