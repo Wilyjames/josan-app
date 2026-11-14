@@ -1,6 +1,6 @@
 # AUDIT AX2-A-7 — M2.s-droits37 (liste travail/M5/ax2/AX2-A-7.txt, 590 messages : inbox A.mig 323, A.u-app1 70, A.u-app2 66, A.u-styles 38, A.t32 21, A.u-app3 17, autres 55)
-Mis à jour : 14.11 05:36Z. LECTURE SEULE. Preuve EN PROD = fichier dans origin/coord/train-ecrans-5 @86cba9abef.
-État : 590/590 messages cités ; preuves affinées
+Mis à jour : 14.11 05:49Z. LECTURE SEULE. Preuve EN PROD = fichier dans origin/coord/train-ecrans-5 @86cba9abef.
+État : RENDU 05:5xZ. Lu : 590/590 messages (sujets tous ; corps lus pour DEMANDE/URGENT/VERDICT/BLOQUE et les fautes à preuve). NON LU en entier : le corps des INFO/RENDU de conduite et des mesures de train (C et lignes « compte rendu ») ; preuves faibles signalées « banc qui cite » / « banc présent, non rejoué » / « aucune preuve relevée ».
 Compte : A = 137 lignes, B = 90 lignes, C = 16 lignes de conduite. Lignes A+B qui commencent par EN PROD : 143 ; par PAS EN PROD : 87 (les autres : ANNULÉ, ou mixtes, dites dans la ligne).
 
 ## Méthode
