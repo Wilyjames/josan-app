@@ -34,3 +34,4 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 (14 clones ACTIFS sur 14 à 21:13Z ; à cloner : a2-droits, quand une place se libère)
 
 - 04:59Z HALTE : 12 fenêtres à l'audit (voir TRI-OUBLIS et AUDIT-ORDRES) ; s-droits37 et ba-22 rendent avant 05:45Z, puis passent en réserve.
+| paiea39-r | session_013TyqLHo2ZKpyYM2hdHAVHW |
