@@ -696,3 +696,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:12Z
 - 433735 : OUI de M4 (même item A22, même clé). Conditions : banc à 2 homonymes rouge d'abord + quatre yeux a2-droits. Transmis à A.mig. Ordre A.mig : 432590 → E3/ST-12 → 433735 → A14/P101 v2 → A16.
+
+## 13:13Z
+- cand40 @e90755a8e5 vérifié (gel 2e374e8ba3, P04–P07, R2 voie b ; 0 trailer, anteilig 0 ; t12 6/6). Tête passée à ASM-41-42 pour la cascade 40 → 41. Reste au 40 : FZ-06 sous clé (M5), 432590 + kvEigen UK-01, épingle e1-maplan.
