@@ -26,7 +26,7 @@ Remesuré 09:24Z sur le candidat du gel origin/m4/train39-gel-1114 @e80fdb44ef (
 
 ## Réponses de M5 (…xydg, 09:23Z)
 - KS-05 : à M4.hotfix-tank (m4/t39-ks05-1114), pas à moi.
-- KS-15 (src/lib/kraftstoffVorladen.js) : à moi. KS-12 (src/lib/geld.js) : porteur demandé à M4, je n'y touche pas d'ici là.
+- KS-15 : PAS à moi — H4 de PERF, déjà au 41 (4048a04a05) ; écrivain unique de src/lib/kraftstoffVorladen.js = PERF, je n'y touche pas (M5 zbsq, M4 bf3l). KS-12 (src/lib/geld.js) : chez moi, quatre yeux a2-droits.
 - KS-04 : clé `kraftstoff:rueckzahlung_ausnahme` AUS ; roles.js en remplacements, jeton plus tard (2e de sa file).
 - KS-10 : clé `kraftstoff:offline_wartet_netz` AUS.
 - KS-06 : à prouver après le 39.
