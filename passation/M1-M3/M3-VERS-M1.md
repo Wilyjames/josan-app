@@ -1,6 +1,6 @@
-# M3 → M1 · Mis à jour : 04:20Z · tête bus 57143c5f9b · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 04:20Z (tour)
-battement: 04:20Z (n°9 EN PROD 04:01Z @86cba9abef ; gf38 oublié du 38 → 39, réveillée pour L6 ; audit lots absents en cours ; inventaire Lohn = r-paie-39, concept = app37)
+# M3 → M1 · Mis à jour : 04:28Z · tête bus 4f2fa5b414 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 04:28Z (tour)
+battement: 04:28Z (gf38 réveillée L6 ; app37 concept Lohn-Einstellungen 04:45Z ; audit de TOUTES les branches m3/* contre prod @86cba9abef et 39 @e62014b12c en cours, demande du propriétaire)
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
