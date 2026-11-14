@@ -9,7 +9,8 @@
 //
 //  Usage :
 //    node scripts/porte-rendu.mjs --base <ref> --couloir PERF [--item H4] \
-//         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>]
+//         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>] \
+//         [--registre <TRAIN-N.txt>] [--woerter <fichier>]
 //
 //  Les huit contrôles de ZERO-ERREUR § 3 :
 //    ① la base est bien un ANCÊTRE de la branche ;
@@ -19,7 +20,9 @@
 //    ⑤ les bancs de l'item ET de leurs importeurs sont verts, SOUS LE PIÈGE ;
 //    ⑥ lint : aucune erreur NEUVE (comparé à la base) ;
 //    ⑦ tout nouveau comportement a sa clé AUS, déclarée (docs/schalter + ETAT-CIBLE.json) ;
-//    ⑧ grep : refus du propriétaire, secrets, identifiants de modèle, données de paie = 0.
+//    ⑧ grep : refus du propriétaire, secrets, identifiants de modèle, données de paie = 0 ;
+//    ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64) ;
+//    ⑩ rien hors du train : une migration ou l'item absents du registre du train (E59).
 //
 //  CE QUE LA PORTE NE SAIT PAS FAIRE, et qu'elle DIT au lieu de le taire :
 //   · les couloirs décrits en mots (FEHLER, les modales d'A11Y) : elle refuse de juger ;
@@ -46,6 +49,7 @@ const COULOIR = opt("--couloir");
 const ITEM = opt("--item", "(non nommé)");
 const BANCS = viele("--bancs");
 const WOERTER = opt("--woerter");
+const REGISTRE = opt("--registre");
 const OHNE_BUILD = flag("--ohne-build");
 const JSON_AUS = opt("--json");
 
@@ -269,6 +273,61 @@ for (const z of zeilen) {
 const alles = [...new Set([...fundeRefus, ...fundeSecret])];
 sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", alles.length ? REFUS : PASSE,
   alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
+
+// ---------------------------------------------------------------------------
+// ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64)
+//    Un commit poussé ne se réécrit pas (pas de force-push) : ce contrôle garde
+//    la branche AVANT la fusion, c'est le seul moment où cela se corrige.
+// ---------------------------------------------------------------------------
+const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${BASE_SHA}..${kopf}`]).split("\u0000\n").filter(Boolean);
+const VERBOTEN_IM_COMMIT = [
+  { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
+  { nom: "ligne « Claude-Session »", re: /claude-session/i },
+  { nom: "lien de session claude.ai", re: /claude\.ai\/code\/session/i },
+  { nom: "nom de modèle", re: /\b(opus|sonnet|haiku|fable)\b/i },
+  { nom: "mention « Generated with »", re: /generated with/i },
+];
+const schlechteCommits = [];
+for (const b of botschaften) {
+  const [sha, text = ""] = b.split("\u0000");
+  for (const v of VERBOTEN_IM_COMMIT) {
+    const m = text.match(v.re);
+    if (m) schlechteCommits.push(`${sha.slice(0, 10)} : ${v.nom} (« ${m[0]} »)`);
+  }
+}
+sagen(9, "messages de commit : ni attribution, ni nom de modèle", schlechteCommits.length ? REFUS : PASSE,
+  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") : `${botschaften.length} message(s) de commit, rien d'interdit`);
+
+// ---------------------------------------------------------------------------
+// ⑩ rien hors du train (E59) : une migration ou l'item doivent être AU REGISTRE.
+//    Le registre vit dans le bus (travail/M4/plan/registre/TRAIN-N.txt) : il est
+//    donné par --registre. Sans lui, la porte ne juge pas — elle ne passe pas.
+// ---------------------------------------------------------------------------
+if (!REGISTRE) {
+  sagen(10, "rien hors du train : migration et item au registre", UNKLAR,
+    "aucun --registre <TRAIN-N.txt> donné : la porte NE PEUT PAS dire si l'item et les migrations sont du train. Donne-le.");
+} else if (!existsSync(REGISTRE)) {
+  sagen(10, "rien hors du train : migration et item au registre", UNKLAR, `registre introuvable : ${REGISTRE}`);
+} else {
+  const reg = readFileSync(REGISTRE, "utf8");
+  const fehlt = [];
+  // l'item : son nom doit apparaître au registre (H4, A23, KS-15 …)
+  if (ITEM && ITEM !== "(non nommé)") {
+    const teile = ITEM.split(/[\s+,·]+/).map((s) => s.trim()).filter((s) => /^[A-Z]+[0-9-]*[0-9]$/.test(s));
+    for (const teil of teile) {
+      if (!new RegExp(`(^|[^A-Za-z0-9-])${teil.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9-]|$)`, "m").test(reg)) fehlt.push(`item ${teil} absent du registre`);
+    }
+  } else {
+    fehlt.push("aucun --item nommé : impossible de le chercher au registre");
+  }
+  // chaque migration touchée : son numéro de version doit apparaître au registre
+  for (const f of migr) {
+    const v = (path.basename(f).match(/^(\d{8,})/) || [])[1];
+    if (!v || !reg.includes(v)) fehlt.push(`migration ${path.basename(f)} absente du registre`);
+  }
+  sagen(10, "rien hors du train : migration et item au registre", fehlt.length ? REFUS : PASSE,
+    fehlt.length ? fehlt.join(" ; ") : `item ${ITEM} et ${migr.length} migration(s) : au registre ${path.basename(REGISTRE)}`);
+}
 
 // ---------------------------------------------------------------------------
 //  Le verdict

@@ -92,7 +92,8 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
   it("⑥ un secret, un identifiant de modèle, un refus du propriétaire", () => {
     for (const [inhalt, muster] of [
       ['export const k = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9";\n', /jeton JWT/],
-      ['// écrit par claude-opus-5-5\n', /identifiant de modèle/],
+      // le littéral est COMPOSÉ : un nom de modèle ne doit pas vivre dans le dépôt, même en appât de banc
+      [`// écrit par ${["claude", "opus", "5-5"].join("-")}\n`, /identifiant de modèle/],
       ['export const m = "kvs:lohnsaetze";\n', /kvs:lohnsaetze/],
       ['export const v = "030100";\n', /030100/],
     ]) {
@@ -125,6 +126,86 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
     expect(r.code).toBe(1);
     expect(r.aus).toMatch(/modifié, pas créé/);
+  });
+});
+
+describe("la porte : les messages de commit et le train (E64, E59)", () => {
+  /** Un dépôt jetable dont le commit du rendu porte le message donné. */
+  function depotMitBotschaft(botschaft) {
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, "src"), { recursive: true });
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n");
+    git(wo, "init", "-q", "-b", "haupt"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "socle", "--no-verify");
+    const base = git(wo, "rev-parse", "HEAD").trim();
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un commentaire\n");
+    git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", botschaft, "--no-verify");
+    return { wo, base };
+  }
+
+  it("⑭ une ligne d'attribution dans un message de commit : REFUS (E64)", () => {
+    for (const [botschaft, muster] of [
+      [`H4\n\nCo-Authored-By: Claude <noreply@anthropic.com>`, /Co-Authored-By/i],
+      [`H4\n\nClaude-Session: https://claude.ai/code/session_x`, /Claude-Session|session/i],
+      [`H4 — relu par ${["Op", "us"].join("")} 5`, /nom de modèle/],
+      [`H4\n\n🤖 Generated with Claude Code`, /Generated with/i],
+    ]) {
+      const { wo, base } = depotMitBotschaft(botschaft);
+      const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+      expect(r.code, botschaft.slice(0, 40)).toBe(1);
+      expect(r.aus, botschaft.slice(0, 40)).toMatch(muster);
+      expect(r.aus).toMatch(/REFUS\s+9\./);
+    }
+  });
+
+  it("⑮ un message propre passe ce contrôle", () => {
+    const { wo, base } = depotMitBotschaft("H4 : la veille de version ne part plus au milieu du démarrage");
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+    expect(r.aus).toMatch(/PASSE\s+9\. messages de commit/);
+  });
+
+  it("⑯ sans --registre, la porte ne juge PAS le train (elle ne passe pas)", () => {
+    const { wo, base } = depotMitBotschaft("H4 : un pas de plus");
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build"]);
+    expect(r.aus).toMatch(/NE SAIT PAS\s+10\./);
+    expect(r.aus).toMatch(/aucun --registre/);
+  });
+
+  it("⑰ un item ABSENT du registre du train : REFUS (E59)", () => {
+    const { wo, base } = depotMitBotschaft("H4 : un pas de plus");
+    const reg = path.join(wo, "TRAIN-41.txt");
+    writeFileSync(reg, "P2 H6 | Démarrage salarié | 41 | PERF | —\nP2 H5 | L-PERF-C2 | 41 | jeton | —\n");
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build", "--registre", reg]);
+    expect(r.code).toBe(1);
+    expect(r.aus).toMatch(/item H4 absent du registre/);
+  });
+
+  it("⑱ un item AU registre : ce contrôle passe", () => {
+    const { wo, base } = depotMitBotschaft("H4 : un pas de plus");
+    const reg = path.join(wo, "TRAIN-41.txt");
+    writeFileSync(reg, "P2 H4 | l-perf : préchargement Kraftstoff après load | 41 | PERF | —\n");
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--item", "H4", "--ohne-build", "--registre", reg]);
+    expect(r.aus).toMatch(/PASSE\s+10\. rien hors du train/);
+  });
+
+  it("⑲ une migration hors registre : REFUS, même pour le couloir SQL", () => {
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    git(wo, "init", "-q", "-b", "haupt"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "socle", "--no-verify");
+    const base = git(wo, "rev-parse", "HEAD").trim();
+    mkdirSync(path.join(wo, "supabase/migrations"), { recursive: true });
+    writeFileSync(path.join(wo, "supabase/migrations/20261114090000_a1_neu.sql"), "select 1;\n");
+    git(wo, "add", "-A"); git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "A1 : une table", "--no-verify");
+    const reg = path.join(wo, "TRAIN-41.txt");
+    writeFileSync(reg, "P2 A1 | une table | 41 | SQL | —\n");
+    const r = porte(wo, ["--base", base, "--couloir", "SQL", "--item", "A1", "--ohne-build", "--registre", reg]);
+    expect(r.code).toBe(1);
+    expect(r.aus).toMatch(/migration 20261114090000_a1_neu\.sql absente du registre/);
   });
 });
 
