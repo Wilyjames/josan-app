@@ -635,3 +635,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - DATENCENTER luecke-g21 : garde « ne rien insérer » au lieu du nombre 118 (son banc, plus fort). Accepté. Têtes t41 @3541c7fc51, t42-b5 @c4f12956eb, t42-b4 @c8d54bd282 → ASM-41-42.
 - a2-droits A16 : verdict sur l'ancienne tête ; il relit A16 + 433615 ensemble sur @f5859cd9a3.
 - a1-stamm-konten-404 : banc périmé (7 define VITE_* manquants), prouvé vert 3/3 avec les define → M4 nomme le porteur (reco : nav37).
+
+## 12:55Z
+- luecke-g21 : mutation par CTRL (arbre jetable, supprimé). Insertion G21 de l'appel PDF → rouge ; insertion G21 de l'import → rouge ; ligne étrangère en tête → vert. Décision M4 attendue ; ASM-41-42 ne prend pas DATENCENTER t41/t42 avant.
+- RAPPELS t42 @d5656a3b46 (A21 client + B17) : conforme → ASM-41-42. Allumage A21 inscrit dans ALLUMAGES-43 (client d'abord).
+- M4 12:53Z : nav37 porte a1banc (m4/t39-a1banc-1114 depuis cb0202b0ba). Reprise M3 = 8 fenêtres M5 (travail/M5/REPRISE-M3.md) ; e1 du gel → M2.s-maplan37 ; quatre yeux paie → M5.paiea39-r.

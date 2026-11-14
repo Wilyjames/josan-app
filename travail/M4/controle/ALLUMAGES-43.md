@@ -60,6 +60,7 @@ Types : **A** = allumage de clé ; **G** = geste (staging/prod, propriétaire ou
 | 52 | P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | `geld_sicht.material` (état à relire) | X | items porteurs en prod (train 39–42) | — | à préparer |
 | 53 | P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | — | G | items porteurs en prod (train 39–42) | — | à préparer |
 | 54 | P47 / A11 | Teamleiter : les 6 droits d'écriture (geste) AVEC l'allumage de `lohn:teamleiter_lesen` ; A11 : `lohn.betraege_lesen` EXCLU (M4 12:35Z, validé) | `lohn:teamleiter_lesen` + geste des 6 droits | G | P47 et A11 en prod (42) ; verrou CTRL | avant ET après, par l'écran des droits, JAMAIS en SQL | à préparer |
+| 55 | P2 A21 / P3 P101 | Chat d'équipe : id préfixé par le compte (client RAPPELS @8720ebe878) + garde serveur 433740 et limite de débit | `chat:teamchat_id_drossel` | A | ORDRE OBLIGATOIRE : le CLIENT en prod d'abord, PUIS la clé ; staging avant prod (dans l'autre sens, le serveur refuse tous les envois du chat d'équipe) ; verrou CTRL | envoi d'un message d'équipe AUS puis AN, 390/1440 | à préparer (inscrit 12:55Z) |
 
 ## Remarques CTRL
 - Lignes tronquées dans le registre (« … ») : relire la ligne complète dans PLAN-1..4 avant l'allumage.
