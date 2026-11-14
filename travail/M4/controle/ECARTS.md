@@ -350,3 +350,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - GF-04 @dc3d76ab35 : delta 38f5802b12..dc3d76ab35 0 conflit sur 41, 5 fichiers, 0 trailer. PIÈGE : le 41 porte déjà 8 lignes App.jsx GF-04 (6e8e11bffe) ; fichier réécrit = 3 → les 5 autres REMISES au gel. Essai delta seul = 2 rouges gf38-l6-menu (attendus, lignes manquantes) ; exigé koordination 92/92 après lignes.
 - A22 : 2 remplacements befehle.js → ASM.
 - GF-06 : aucune fiche préexistante (fiche créée dans 954304855c) → règle M4 = ligne du registre → smart:bilanz_luecken ; posé = smart:bilanz_luecke. Reco (a) envoyée à M4. GF-06 bloqué jusqu à décision.
+
+## 14:36Z — 42 et GF-06
+- 42 @3288c4f57e CONFORME (3 commits, 0 trailer/modèle/migration, 41 ancêtre).
+- H7 RETENU par ASM (bancs H7 rouges sur 42 : matrice-prod ③, profil ②, boot ⑨ témoin) → renvoyé à PERF, base 3288c4f57e ; H7 reste au 42.
+- GF-06 (b) smart:bilanz_luecke (M4 14:35Z) : 0 conflit sur 41, smart 30/30 299/299 → ASM après A22. Fichier de lignes à corriger par déposant (relais M4→M5).
+- Rouges de base 42 : p72-d1-20 ④ ; sim5-t6u-cascade-16 ⑨ (UK famille M5.C8) → M4.
+- RAPPELS : basculer témoin m-S3b ⑤.
