@@ -245,3 +245,7 @@ PROCHAINE ÉTAPE : captures nav37 à 0 défaut → verrou CTRL → prod (10 migr
 ## 15:17Z — synchro des coordinateurs (M4 + M5)
 GEL 39 = fe28c08b14 figé ; STAGING posé (migrations 10/10, front, err24 0). Prod : captures nav37 + verrou CTRL. A22 : pas de ligne (droit élargi sinon), greffe seule. MT-09 + re-signature dans un même commit. Prod err24 : 0.
 PROCHAINE ÉTAPE : verrou → prod → allumages 38.
+
+## 15:30Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = fe28c08b14 ; staging posé ; prod en attente de nav37 (comparaison locale gel/prod) et du verrou CTRL. 40 @1f7cd7d9f9 a le gel. Décidé : P26 sans clé (hotfix du registre) ; P57-B câblé dans ProfilMaquette ; doublon P57/H7 → H7 seul ; 5(a) define DEV dans les 7 bancs ; documents générés régénérés au gel de chaque train. Prod err24 : 0 erreur (1 ligne info).
+PROCHAINE ÉTAPE : verrou → prod 39 ; 16:20Z RETOUR-M3 (M5) ; 16:30Z décision du retour de M3.
