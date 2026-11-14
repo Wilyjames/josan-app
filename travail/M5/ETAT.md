@@ -5,7 +5,7 @@ Mis à jour : 14.11 08:56Z
 |---|---|---|---|---|
 | M2.a2-durch | GF-04 RENDU, GF-07 RENDU (logic.js passé à GF-19) ; GF-08 | EN COURS | m5/t41-c1a-1114@34d4d0e716 | M4 : registre des clés d’écran (t12 refuse) |
 | M2.s-maplan37 | C1b (vu 12:24Z) : GF-25 (42) FINI, poussé et JOUÉ — m5/t41-c1b-1114 @efebe0113b, 945 verts / 1 rouge (garde d'environnement parcours-015, n'importe aucun module de l'app). GF-27 DÉJÀ EN PROD (699c00f6bd), 3e retrait après GF-12 et GF-28. GF-19 et GF-21 prêts à écrire (PREPA-GF19.md, PREPA-GF21.md) : j'attends le RENDU de GF-07 par M2.a2-durch. ST-21 et ST-22 demandent une mesure à l'écran | EN COURS | m5/t41-c1b-1114@efebe0113b | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
-| M4.r-paie-39 | C2a 41 : P35 RENDU ; suite GF-06 (statistik), GF-10/ST-06, ST-02, 5C-R2, F2 | P35 RENDU, GF-06 EN COURS | m5/t41-c2a-1114@4400086823 | gel 39 = commit à fusionner quand il tombe |
+| M4.r-paie-39 | C2a 41 : P35 RENDU, GF-06 RENDU (statistik + lignes App.jsx T41/GF-06.txt) ; suite GF-10/ST-06 | P35, GF-06 RENDU ; GF-10 EN COURS | m5/t41-c2a-1114@6e8c90ba00 | gel 39 = commit à fusionner ; part smart de GF-06 sans porteur |
 | M2.s-wagons37b | (12:30Z) 41 C2b : ST-10, ST-11 faits ; en cours ST-24 (puis 08, 07, 12) | EN COURS | m5/t41-c2b-statistik-1114@433d265b52 | — |
 | M2.chef-37 | C3a (12:32Z) : banc PN-14 rendu (ROUGE voulu tant que P3-P22 n'est pas posé) ; R3 rendu ; PN-14 couvert par P3 P22 | RENDU banc PN-14 + R3 | m5/t40-pn-14-1114@bf6277502b, m5/t41-r3-1114@0d820ea24d | rien ; j'enchaîne PN-01..05 |
 | M1.liaison-m3 | C3b : PN-11 RENDU ; PN-09 en cours (puis PN-10, PN-07, PN-08) | EN COURS | m5/t41-c3b-1114@a7196aa92e | — |

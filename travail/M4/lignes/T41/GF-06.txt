@@ -1,0 +1,30 @@
+# GF-06 (41) · part App.jsx : le saut Quartal (Wochenplan) → Quartalsbilanz (Statistik), derrière read_from["statistik.quartal_sprung"] (AUS = rien ne change)
+# base cad00277cf (gel candidat) · App.jsx 22520 lignes inchangé · REMPLACER, jamais insérer · 4 lignes
+# source fix/luecken-statistik e897795485 (6 lignes) ; AUS AJOUTÉ (la source n'en avait pas). periodeSchreiben et stammSchalterAn existent déjà.
+# NON repris ici : la ligne Gesamt-Zeitraum de MonatView (12613) → elle ira dans statistik/MonatView.jsx avec 5C-R2 ; l'import quartalLabel (l.38) avec elle.
+# branche du couloir : m5/t41-c2a-1114 (periodeSchritt @df5d308b8c). GfCockpit.jsx : C1a.
+# bancs : App.jsx avec ces 4 lignes, 633 lecteurs (piège v2, tentatives sortantes : 0) : 628 verts, 5 fichiers / 10 tests rouges IDENTIQUES sur la base cad00277cf (leser-anker, t36 e1/e2 x3, w2-datenschicht). Fiche : docs/schalter/statistik-quartal-sprung.md @6e8c90ba00
+
+src/legacy/App.jsx | 584
+--- ANCIENNE (exacte)
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
++++ NOUVELLE
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; const quartalSprungAn=()=>{try{return stammSchalterAn("statistik.quartal_sprung");}catch{return false;}};   // GF-06 (train 41) : le saut Quartal → Quartalsbilanz, AUS par défaut
+
+src/legacy/App.jsx | 5731
+--- ANCIENNE (exacte)
+        {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
++++ NOUVELLE
+        {view==="quartal"&&<QuartalView data={data} zurQuartalsbilanz={allow.includes("rentab")&&quartalSprungAn()?()=>{periodeSchreiben((()=>{try{return sessionStorage;}catch{return null;}})(),"quartal");go("rentab");}:null} openWeek={(i)=>{setWi(i);go("plan");}}
+
+src/legacy/App.jsx | 12680
+--- ANCIENNE (exacte)
+function QuartalView({data,openWeek,anlegen}){
++++ NOUVELLE
+function QuartalView({data,openWeek,anlegen,zurQuartalsbilanz=null}){   // K4 · Audit 27 : « Quartal » se trouve ici — le saut vers la Quartalsbilanz (Statistik), pour qui a `rentab`
+
+src/legacy/App.jsx | 12727
+--- ANCIENNE (exacte)
+      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
++++ NOUVELLE
+      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>{zurQuartalsbilanz&&<button className="btn-ghost sm" data-anker="quartal.zur-quartalsbilanz" onClick={zurQuartalsbilanz}>📊 {tt("Quartalsbilanz")}</button>}
