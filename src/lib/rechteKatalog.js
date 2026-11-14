@@ -119,7 +119,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.verwaltung_rueckweg", "Personal & Kosten", "Verwaltung: Rückweg in die Akte", "Holt ein entferntes Stück in die Personalakte zurück.", ["master", "chefin", "verwaltung"]],
     ["sonder.zeit_abrechnen", "Lohn", "Zeiten abrechnen", "Rechnet erfasste Zeiten für den Lohn ab.", ["lohn", "chefin", "master"]],
-    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]],
+    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]], ["sonder.arbzg_regelung", "Planung", "Arbeitszeitregelung ein- und ausschalten", "Schaltet die Arbeitszeitregelung (ArbZG-Prüfung) im Wochenplan an oder aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Jede Änderung steht im Verlauf. Prüft der Server.", ["chefin", "master"]],   // HOTFIX 13.11 (20261113432680)
     ["sonder.ist_freigabe", "Lohn", "Ist-Zeiten freigeben (Zeiterfassung)", "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.", ["lohn", "chefin", "master", "lnb"]],
     ["sonder.korrektur_gesehen", "Lohn", "Zeitkorrektur als gesehen markieren", "Markiert eine Zeitkorrektur als gesehen.", ["chefin", "teamleiter", "master"]],
     ["sonder.chat_alle_abteilungen", "Kommunikation", "Post aller Abteilungen lesen", "Liest die Abteilungs-Postfächer aller Abteilungen.", ["master", "chefin"]],
@@ -168,7 +168,7 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
-  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme",
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
   "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz", "sonder.josan_ki",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit

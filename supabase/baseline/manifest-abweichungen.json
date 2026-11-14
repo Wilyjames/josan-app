@@ -1434,6 +1434,10 @@
       "funktion:app_state_ma_schreib_urteil(p_key text)",
       "koerper:app_state_ma_schreib_urteil(p_key text)",
       "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261113432680": [
+      "funktion:arbzg_regelung_setzen(p_an boolean)",
+      "koerper:arbzg_regelung_setzen(p_an boolean)"
     ]
   },
   "jamais": {
