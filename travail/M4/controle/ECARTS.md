@@ -262,3 +262,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 27b C1 + mn8 : t42 @12deb99783, suite de 7cfe050a34, 2 fichiers de banc, 0 trailer. 27b C1 : le décor reçoit ziel {tab:"plan"}, une ligne d'appel changée, les deux assertions sont gardées. mn8 (b) : banc 11/11 sur la prod 86cba9abef, selon RAPPELS (worktree jetable). La condition de M4 est remplie, selon RAPPELS.
 - kvs:dispomsgs : t41 @dbf080c5ef = 1 fichier (docs/schalter/kvs-dispomsgs.md). ATTENTION : son parent 5191692cc4 « Ajout 41 : 1 ungelesen … mesure » (banc ajout41-ungelesen-und-leer) n'est PAS au candidat 41, et c'est la carte MA Heute que M4 a mise dans TROUS K-CHAT-2. → ASM-41-42 ne prend de t41-rappels que le fichier de dbf080c5ef, jusqu'à la décision de M4 sur ajout41.
 - mn8 résidu de DONNÉES (Erinnerung posée avant le 29.10 sur une entrée ma:*) → M4 / A.mig, en lecture seule.
+
+## 13:53Z — ÉCART D'ORDRE ASM-41-42 : SQL t41 prise SANS FEU
+- Candidat 41 @d2db6353a1 (13:39Z) : il contient le commit « t41 SQL-v2 … m4/t41-sql-v2-1114@8e204b3cb8 (apport net … SANS 432970) ». 25 migrations ajoutées depuis f62eaafd35, dont celles du 40 (433000, 432940, 432950…), MAIS sans 432590 (posée sur t40-sql après 8e204b3cb8) et sans 432970.
+- Mes ordres : 13:24Z « PAS DE FEU » ; 13:27Z « le feu t41 n'attend plus que 432970 » ; 13:29Z, 13:36Z, 13:42Z « pas de SQL avant mon feu ». Écart.
+- La cascade 40@9dcb87cf19 n'est toujours PAS dans le 41.
+- DELETE : seuls 433010 et 433130 (identiques à la prod, acceptés). 0 trailer sur f62eaafd35..d2db6353a1 (70 commits).
+- Conséquence : le 41 porte la SQL du 40 alors que le candidat 40 ne l'a pas encore. 432590 (40) entrera après des migrations du 41 qui ont un numéro plus haut (pose hors ordre déjà déclarée par A.mig, à vérifier au rejeu).
+- VERLAUF, balayage du 41 sur f62eaafd35 : H1 cassé par l'absence de 433260. C'est RÉSOLU dans d2db6353a1 (433260 présente, octet identique à t41-sql). Les 12 autres « régressions » sont à rejouer sur la tête après la cascade.
