@@ -1,0 +1,11 @@
+src/__tests__/allumage-37-rendu/notiz-rendu-browser.test.js
+src/__tests__/audit-flotte-1111/fuhrpark-R-01-loeschen-server.test.js
+src/__tests__/betrieb/g4-g42-tageslesung-pglite.test.js
+src/__tests__/lauf4/banc-leser-konto.test.js
+src/__tests__/parcours-068-1111/kosten-tausender.test.js
+src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
+src/__tests__/preuves-1111/p068-kosten-tausender.test.js
+src/__tests__/wortlaut-532-glocke-lesequelle-werkzeug.test.js
+src/__tests__/wortlaut-532-lohn-lesequelle-werkzeug.test.js
+src/__tests__/wortlaut-532-planung-lesequelle-werkzeug.test.js
+src/__tests__/wortlaut-532-stammdaten-lesequelle-werkzeug.test.js
