@@ -17,7 +17,7 @@ import { IST_KEY, ohnePersonListe, personenZuordnen, zuordnenSichtbar } from "..
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const GRUND = { mehrdeutig: "mehrere Fiches mit diesem Namen", keine_fiche: "keine Fiche mit diesem Namen", kein_name: "kein Name in der Zelle" };
 
-export async function ohnePersonLaden() {
+async function ohnePersonLaden() {   // non exportée : react-refresh (un fichier de composant n'exporte que des composants)
   const ist = (await sGet(IST_KEY, {})) || {};
   const stammdaten = (await sGet("app:stammdaten", {})) || {};
   const tags = [...new Set(Object.keys(ist).map((k) => istSchluesselTeile(k)).filter(Boolean).map((o) => o.weekTag))];
@@ -99,7 +99,8 @@ export default function IstOhnePerson({ drole = null, karte = null, toast = null
               </div>
             ) : null}
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-              <button type="button" className="btn-prim" data-anker="ze-ohne-person-zuordnen" disabled={laeuft || !gewaehlt.length} onClick={zuordnen}>
+              <button type="button" className="btn-prim" data-anker="ze-ohne-person-zuordnen" disabled={laeuft || !gewaehlt.length}
+                title={laeuft ? tt("Wird gespeichert …") : !gewaehlt.length ? tt("Keine Zeile gewählt — erst eine Person wählen.") : ""} onClick={zuordnen}>
                 {tt("Zuordnen")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}
               </button>
               {meldung ? <span role="status">{meldung}</span> : null}
