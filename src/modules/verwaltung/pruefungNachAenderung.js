@@ -10,7 +10,7 @@
 //  Absent ou toute autre valeur : AUS, la prod à l'octet (aucun champ écrit,
 //  aucun champ lu). Fiche : docs/schalter/verwaltung-pruefung-nach-aenderung.md
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const PRUEFUNG_NACH_AENDERUNG_SCHALTER = "verwaltung:pruefung_nach_aenderung";
 

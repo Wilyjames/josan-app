@@ -43,13 +43,13 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
 // elle ne deplace pas un seul chiffre.
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
-import { NAEHE_BONUS } from "../../lib/geo.js";
+import { NAEHE_BONUS } from "../../lib/geoNaehe.js";
 import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
 // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
-import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
+import { schalterAn } from "../../lib/schalterKarte.js";   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`

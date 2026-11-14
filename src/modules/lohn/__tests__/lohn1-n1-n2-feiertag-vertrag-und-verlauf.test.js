@@ -3,7 +3,7 @@
 // N2 : `kategorienVerlauf` ne découvrait pas les fériés CALCULÉS (la liste de la maison s'arrête à 2026).
 import { describe, it, expect, beforeEach, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: {} }));
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true })); vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));   // T40 B : nachweis lit le lecteur pur
 const { normSd } = await import("../../../lib/lohn.js");
 const { kategorienAusDaten, kategorienVerlauf, NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER, NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER } = await import("../nachweis.js");
 

@@ -22,7 +22,7 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: true }));
-vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });
+vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; }); vi.mock("../../lib/schalterKarte.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });   // T40 B : nachweisFestsatz lit le lecteur pur
 import { normSd, statusWirkung, geldLinie } from "../../lib/lohn.js";
 import { nachweisMonat } from "../../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../../modules/lohn/logic.js";

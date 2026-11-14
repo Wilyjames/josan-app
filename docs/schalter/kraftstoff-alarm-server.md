@@ -41,3 +41,38 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
   - « une fois » forcé à `where true` : ② rouge ;
   - AUS forcé à `or true` : ③ et ④ rouges.
 - Preuve par profil : non. La fonction est réservée à service_role.
+
+## 6. L'exécutant serveur : edge `ks-schaetz-waechter` (T40 étape 5, M3.t40e5, 13.11.2026)
+> **Clé inchangée : `read_from["kraftstoff:alarm_server"]`, AUS par défaut.** Sous AUS, rien ne change : l'edge lit la carte, rend `{"aus":true}` et ne lit rien d'autre.
+> **Déploiement : M4 seulement, staging d'abord. Jamais par le lot.** Rien n'est déployé.
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/functions/ks-schaetz-waechter/kern.js` | La porte. Lit `read_from` d'abord. Sous AN : les sources, puis `schaetzLauf.js`, puis la rpc `ks_schaetz_glocken_fuehren`. Une source manque → rien d'écrit. |
+| `supabase/functions/ks-schaetz-waechter/serverQuellen.js` | Les 8 sources, relues selon le MÊME interrupteur que l'app, avec les normaliseurs de l'app importés tels quels. |
+| `supabase/functions/ks-schaetz-waechter/kvQuelle.js` | Lit une clé KV comme l'app : la porte `kv_tabellen_lesen` si `read_from["kvs:<d>"]` vaut dual/tables (même `leseModusFuer`), sinon app_state. |
+| `supabase/functions/ks-schaetz-waechter/index.ts` | Deno. POST seulement, clé service seulement (sinon 401). Pas d'horloge ni de HMAC : c'est l'étape 6. |
+
+**Normaliseurs extraits en modules purs** (OUI M4 …zv0x ; lignes remplacées chez le porteur, nombre de lignes inchangé) :
+- `src/modules/kraftstoff/fuelreqRein.js` : norm, leitstand, verbrauchRegeln, rueckzahlung*, et la projection fahrzeuges de `kraftstoff/repository.js` ;
+- `src/modules/fuhrpark/fuhrparkRein.js` : norm de `fuhrpark/repository.js` ;
+- `src/modules/kraftstoff/schaetzNahe.js` : `nahe` de `schaetzQuellen.js`.
+
+**Les interrupteurs de la règle** : la règle lit des interrupteurs PENDANT le calcul (`schalterKarte.js` : vertrag, `lohn:ohne_pause_schicht`, einsatzsteuerung…). L'edge pose `schalterLeserSetzen(() => carte)`, avec la carte lue à CETTE exécution. Sans cela, tout serait AUS côté serveur : par exemple 660 min au lieu de 720 pour un poste « ohne Pause » quand `lohn:ohne_pause_schicht` est allumé, ce qui est le cas en prod. Banc : `ks-schaetz-waechter-tor-pglite` ⑥.
+
+**Différences DÉCLARÉES avec l'écran** :
+1. `read_from.planung = tables` (et planung absente, qui vaut « tables » par TEAM_STANDARD) **n'est pas branché**. Il faudrait la porte `plan_wochen_lesen` et `tabellenAbgleichen`, qui écrit. La source « weeks » lève, donc **rien n'est écrit**. kv et dual sont branchés (le KV reste la vérité).
+2. Sans compte (clé service), la porte `kv_tabellen_lesen` refuse la clé (`verweigert`, mesuré sur PGlite). L'edge lit alors app_state, qui reste l'écrivain.
+3. Aucune écriture de rapprochement côté serveur (`fichenAbgleichen`, `tabellenAbgleichen`). Le serveur ne lit pas `state:lohnsaetze` : les taux ne touchent ni mitarbeiter ni preis, et le banc le prouve.
+4. Une lecture tombée lève (pas de miroir local) : la source manque, donc rien n'est écrit.
+5. **À vérifier par M4 avant le déploiement** : quatre modules du graphe lisent des drapeaux de build (`import.meta.env.VITE_LOHN_REVUE_LIB`, `VITE_DATUM_STRENG`, `VITE_VERTRAG_KOMMA`, `VITE_RECHTE_*`). Dans Deno, ils valent AUS. Aucun n'est posé dans le dépôt. Si le build de prod en pose un à « an », l'edge et l'écran diffèrent sur ce point.
+
+**Ordre pour allumer** : migration 402140 posée → étape 6 (pg_cron + HMAC, migration réservée 20261113431430, OUI M4) → déploiement par M4 (staging, puis prod) → FAUTE VerbrauchWoche.jsx:236 → AN au staging, puis en prod.
+
+**Bancs** (sous le piège, 0 sortie) :
+- `ks-schaetz-waechter-gleich-pglite` 7/7 : les 8 sources de l'edge = schaetzQuellen (portes de l'écran) sur le même monde PGlite, sous 4 cartes. Même lot de bout en bout. 1 cloche, puis 1 après deux passages. AUS = la carte seule. La paie n'entre pas. planung=tables lève.
+- `ks-schaetz-waechter-kv-gleich-pglite` 9/9 et `ks-schaetz-waechter-tor-pglite` 6/6.
+- `ks-normaliseurs-gleich` 15/15 : avant et après le remplacement des lignes chez les porteurs.
+- `t40-regel-graph-rein` : le graphe de l'edge est pur.
+
+Mutants tués : 5 sur 5 (porte AN « ≠ aus », bereit ignoré, listeFuerAnfrage retirée, leitstandAus retiré, garde planung=tables retirée).

@@ -13,13 +13,13 @@
 //  notes, charge, disponibilités) sont passées en argument au lieu d'être
 //  capturées par la fermeture du composant.
 // ============================================================
-import { meldePlanbarkeit } from "./sentinelle.js";
+import { meldePlanbarkeit } from "./planbarkeitMelder.js";   // T40 B : témoin injecté (sentinelle.js le pose)
 import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
 import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
-import { naehe, NAEHE_BONUS } from "./geo.js";
+import { naehe, NAEHE_BONUS } from "./geoNaehe.js";
 import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
 import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15

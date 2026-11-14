@@ -12,7 +12,7 @@
 //  AN  : le Minijob a le plancher comme les autres, aux mêmes conditions (jour ≥ 09.11.2026, Schicht
 //        de chantier, ni Ausfall ni Sonderfall ni décompte du Lohnmanager).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const MINIJOB_BAUSTELLE_MINDEST_SCHALTER = "lohn:minijob_baustelle_mindest";
 var MINIJOB_BAUSTELLE_MINDEST;   // undefined = la carte app_config ; true/false = forcé par un banc

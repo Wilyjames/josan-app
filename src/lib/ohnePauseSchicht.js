@@ -1,5 +1,5 @@
 // HOTFIX 13.11 (propriétaire) · POSTE « OHNE PAUSE » — fichier neuf (relecture M2.s-lib37 : 0 ligne insérée dans lnOptimierung.js).
-import { clean } from "./format.js"; import { planPauseAus } from "./lnOptimierung.js"; import { schalterAn } from "../data/backendFlag.js";
+import { clean } from "./format.js"; import { planPauseAus } from "./lnOptimierung.js"; import { schalterAn } from "./schalterKarte.js";
 // ---------- HOTFIX 13.11 (propriétaire) · POSTE « OHNE PAUSE » ----------
 //  « Dans le Lohn, les postes de 12 h « ohne Pause » sont comptés SANS déduction de pause. »
 //  Le marqueur est porté par le POSTE, dans le champ que le plan a déjà : la cellule horaire du Kasten

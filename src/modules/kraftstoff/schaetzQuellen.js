@@ -23,20 +23,20 @@ import { kraftstoffRepository } from "./repository.js";
 import { distanzRepository } from "../einsatzsteuerung/repository.js";
 import { unterkunftRepository } from "../unterkunft/repository.js";
 
-const TAG = 86400000;
+import { nahe } from "./schaetzNahe.js"; export { nahe };   // T40 e5 : déplacé (pur), partagé avec l'edge
 
-/** Les tags de l'index dont la semaine finit entre heute−21 j et heute+7 j (un tag illisible est gardé). */
-export function nahe(idx, heuteIsoTag) {
-  const h = Date.parse(`${heuteIsoTag}T12:00:00Z`);
-  const vu = new Set(), aus = [];
-  for (const t of idx || []) {
-    if (vu.has(t)) continue;
-    vu.add(t);
-    const e = tagEnde(t);
-    if (!e || (e.getTime() >= h - 21 * TAG && e.getTime() <= h + 7 * TAG)) aus.push(t);
-  }
-  return aus;
-}
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
+//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
 
 export function schaetzQuellen(heuteIsoTag) {
   let sd = null;
