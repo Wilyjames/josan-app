@@ -14,15 +14,15 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°7 : POSÉ EN PROD 01:49Z (14.11) @1c3b16b892 (ausgabe-art @68692a6372, 0 migration). Vérifié par M5 : 9af8..1c3b = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 01:50Z : material:ausgabe_ablage_foto (staging puis prod).
 ## DÉPLOIEMENT n°8 : POSÉ EN PROD 02:03Z (14.11) @41551759f5 (rech Storno @e1f61f145c, aucun écran). Vérifié par M5 : 1c3b..4155 = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 02:05Z : rechnung.register_v5 (staging puis prod ; contrôle du vrai classeur fait EN LOCAL par M4 : 742 lignes = ancien lecteur, 126 Stornos, 0 doublon).
 RÉSERVE rech : l'onglet « 2025 » n'est lu par AUCUN des deux lecteurs (en-têtes non reconnus, sauté en silence) : pas une régression, mais un MANQUE → lot au 39 (M3.rech ; il lui faut les en-têtes seuls de cet onglet, donnés par M4).
-## DÉPLOIEMENT n°9 (M4 part à 03:58Z avec ce qui a BON + « défauts vus : 0 » ; le reste au n°10) — contrôle M5 de 03:38Z
-Base : d1566eb86a (train 38 posé). Les 2 têtes ci-dessous : sur d156, 0 auteur « Claude », 0 signature, 22520/21440/1901.
-| hotfix | branche @tête | pièces | manque |
+## DÉPLOIEMENT n°9 (départ 03:58Z ; le reste au n°10 ~04:30Z) — contrôle M5 de 03:54Z
+Base : d1566eb86a. Têtes : sur d156, 0 auteur « Claude », 0 signature, 22520/21440/1901.
+| hotfix | branche @tête | pièces | verdict M5 |
 |---|---|---|---|
-| bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @5a94fd196f (merge de la prod fait) | rendu sur 090e : défauts vus : 1 (halo clair) | halo corrigé ? ; re-rendu « défauts vus : 0 » sur 5a94 ; BON |
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @51675a6977 (merge de la prod fait) | rendu sur da84 : 64/72, 8 rouges = doublon du banc | banc corrigé ; re-rendu ; 4 bis ; BON |
-| ArbZG | m4/hotfix-arbzg-schalter-1113 @f8205fc7f0 (tête neuve ; sur d156, 0 auteur « Claude », 0 signature, 22520/21440/1901) | + migration 432680, sondes prêtes | BON ; rendu nav du bloc Stammdaten |
-## TRAIN 39 (chef M2.chef-37 ; pose par UN commit de M4) — 03:22Z
-a/train39b-1113 @bfb0ff2e17 : contient la prod d1566eb86a (38 posé). Part du 39 : 146 commits, 0 auteur « Claude », 0 signature ; 22520/21440/1901. L'histoire porte encore les 31 commits « Claude » du 38 d'origine : pose par commit unique, comme le 38.
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @51675a6977 | lot 88/88, 4 bis 0 rouge neuf ; rendu nav37b 03:48Z : 72/72, période = semaine de la box, défauts vus : 0 | COMPLET (BON final à écrire sur le rendu) |
+| ArbZG (+432680) | m4/hotfix-arbzg-schalter-1113 @f8205fc7f0 | lot 122/122 ; rendu nav37b 03:49Z : 22/22, défauts vus : 0 neuf (404 et blocs ④ préexistants) | COMPLET si BON écrit ; migration 432680 : sondes prêtes |
+| bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @5a94fd196f | BON 03:38Z | MANQUE : re-rendu nav « défauts vus : 0 » → n°10 |
+## TRAIN 39 (chef M2.chef-37 ; pose par UN commit de M4) — 03:54Z
+a/train39b-1113 @70a18ba19f : sur la prod d1566eb86a ; part du 39 : 0 auteur « Claude », 0 signature ; 22520/21440/1901 (vérifié 03:54Z). L'histoire porte encore les 31 commits « Claude » du 38 d'origine : pose par commit unique, comme le 38.
 À MONTER (liste M4 03:06Z) : D1, D13, D14, L-D7 v2, D3, D4, D5, D15, E7, B5 étape 1, T31, a3-lib, verw-c, l-revue-b, l-audit-mix, a2-ma-fix, ba-01, t03 v2, design-stamm5, anciens A1-A8, rech 2025, lot H. Puis gel, suite, nav, BON.
 ## TRAIN 38 : EN PROD 03:05Z (14.11) @d1566eb86a
 BON de chef-serveur-2 à 03:02Z sur a/train38-1113 @945914d17c. Migrations : 24/24 en prod 03:02Z → 03:04Z (gardes 6/6, AVANT 0 écart, APRÈS 77 ok / 0 écart, 102 déclencheurs, anon 0). Code : UN commit d'auteur M4 sur la prod 41551759f5. konto_gueltig_sperre_setzen(true) rejouée : 266.
