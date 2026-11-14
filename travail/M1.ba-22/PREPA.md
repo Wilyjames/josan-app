@@ -26,3 +26,8 @@ Conflits : git merge-tree --write-tree prod × tête de la source.
 ## Besoins
 - Commit du gel du 39 (pour remesurer les conflits).
 - Tête exacte de ba05-w2 dans le 39 : m3/ba05-w2-38-1113 @691d7122d9 n'est pas ancêtre de a/train39b-1113.
+
+## Mesure sur le candidat du gel 39 (origin/m4/train39-gel-1114 @e80fdb44ef, 09:14Z — pas le définitif)
+Fichiers en conflit (merge-tree candidat × source) : ba-05-material 11 · ba-05-suite 5 · corr-g3-divers 6 · l4c-d3 16 · r34-material-knopf 1 · l4c-anc2 2.
+ba05-w2 (@691d7122d9) : 0 conflit avec le candidat (le contenu y est, tête non ancêtre). Je prouve MT-01…MT-04 contre ce candidat, puis contre le définitif.
+Règle du propriétaire (…k6e4) : on ne recale pas ; les conflits se règlent dans ma fenêtre, chaque item reste au 41.
