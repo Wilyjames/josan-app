@@ -111,6 +111,16 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     expect(r.parameter).toEqual([]);
     expect(r.lisible).toContain("Aucun paramètre ne diffère.");
   });
+  it("⑦ garde de clé (…wsqg) : une clé qui n'a pas la forme d'un maId sort en rang anonyme ; le lien ne va qu'au privé", () => {
+    const mit = { ...resultate, "E4-01:DETAIL": [...(resultate["E4-01:DETAIL"] || []), { ref: NAMEN[0], name: NAMEN[0] }, { ref: "meier", name: "x" }, { ref: "Probe|Sieben" }] };
+    const { lisible, privat } = rapport(mit);
+    expect(lisible).not.toContain(NAMEN[0]);
+    expect(lisible).not.toMatch(/meier|Sieben/);
+    expect(lisible).toMatch(/^\| k-00[1-3] \| E4-01 \|$/m);
+    for (const ligne of lisible.split("\n").filter((l) => /^\| k-/.test(l))) expect(ligne).toMatch(/^\| k-\d{3} \| (E4-\d\d)( · E4-\d\d)* \|$/);
+    expect(privat).toMatch(/\| k-00\d \| Probe Eins \|/);
+    expect(lisible).toMatch(/^\| m2 \| /m);   // un vrai maId reste lisible
+  });
   it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
     expect(ausserhalbDesRepos(path.join(process.cwd(), "tmp-e4"))).toBe(false);
     expect(ausserhalbDesRepos(process.cwd())).toBe(false);
