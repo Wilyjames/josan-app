@@ -487,3 +487,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Remède 1 FAIT (prod 23:20:13Z), contrôlé, relu « aus » par M4. err24 prod 0,6 h : 7 lignes anciennes, rien du 40.
 - Correction du propriétaire : une case vide = le même nom. Le changement de paie est annulé. Le hotfix est sans objet dans le code (revert + banc témoin) ; un cas réel est demandé au propriétaire.
 - Restent : la saisie Planung lente (CPU) chez PERF (txjz) ; la preuve 0 GET deleted_at ; le +15. Faute d'acquittement M6 notée dans ECARTS.
+
+## 23:34Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 5 lignes (info ou warning « Session not found »), 0 erreur.
+- Après l'extinction, des clients lisent encore plan_wochen deleted_at (M6 sdlh : 10 lectures entre 23:20 et 23:30Z) : ce sont des clients ouverts qui gardent l'ancien read_from. → Le propriétaire est invité à fermer TOUT le navigateur, puis à rouvrir.
+- CAUSE VISIBLE de la lenteur du Wochenplan : 18 paires kv_zeilen_lesen → kv_tabellen_lesen EN SÉRIE, environ 14 s (M4, kh7m). PERF doit trouver la boucle et le remède avant 00:05Z. Hotfix possible sur FEU M4, au titre de la force majeure (prod inutilisable).
+- M3 et M5 : en veille, rien à décider.
