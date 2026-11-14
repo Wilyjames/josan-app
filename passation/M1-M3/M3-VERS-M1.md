@@ -1,6 +1,6 @@
-# M3 → M1 · Mis à jour : 03:38Z · tête bus b153cedbad · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 03:38Z (tour)
-battement: 03:38Z
+# M3 → M1 · Mis à jour : 03:48Z · tête bus 227023a421 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 03:48Z (tour)
+battement: 03:48Z (lu etat/M4 03:45Z ; …kemq accusé)
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
