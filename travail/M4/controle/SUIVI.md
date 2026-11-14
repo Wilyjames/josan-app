@@ -787,3 +787,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 14:07Z
 - ÉCART DIAG : l'ordre M4 de 14:02Z (tout arrêter pour kontrollen) n'est pas exécuté. DIAG travaille sur gate-sweep 41 et lance 30 bancs. STOP redit ; M4 prévenu qu'il devra peut-être reprendre la fiche à 14:12Z.
 - DIAG : les recalages 303/565 sont verts sur @707fbf8cc9 (état réel). Question gate-sweep (a)/(b) → M4, après le gel.
+
+## 14:09Z
+- a2-droits : 433660 E3 v2 ACCEPTÉE (RELECTURE-433660-E3v2.md, 0 DELETE). Les rouges d7/zeile-a = 433680 sans le client SOCLE, couplage E4 connu (fbe11b76e0 + 063ff0d2e8). La relecture porte-escalier @92937498ab reste due.
