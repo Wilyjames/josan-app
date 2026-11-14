@@ -1,6 +1,8 @@
 # TRI-OUBLIS — axe 1 (par le contenu), part de M5
 
-**ARRÊTÉ par le propriétaire (STOP 05:12Z, relance de l'axe 2 seul à 05:14Z). Ce qui est écrit reste écrit : on ne poursuit pas.**
+**REPRIS à 05:27Z par ordre du propriétaire (…hzta). Reste : AX1-m2-2, 17 branches (M2.chef-serveur-2) ; AX1-m2-3, 3 branches (M2.s-noms37) ; AX1-a-3, 22 branches (M1.ba-18 prend les 11 premières, M2.s-noms37 les 11 dernières). Fin : 07:30Z. Rendus : m2-1, a-1, a-2, m1-1, m1-2, m4.**
+
+(ancien) **ARRÊTÉ par le propriétaire (STOP 05:12Z, relance de l'axe 2 seul à 05:14Z). Ce qui est écrit reste écrit : on ne poursuit pas.**
 Mis à jour : 14.11 04:56Z. LECTURE SEULE (HALTE du propriétaire 04:47Z). Aucun commit de code, aucune fusion.
 Source : travail/M4/OUBLIS-PAR-CONTENU.md, sections 1 et 2, préfixes m1/ m2/ a/ m4/ = 183 branches (m2 70, a 66, m1 43, m4 4) + 1 illisible.
 

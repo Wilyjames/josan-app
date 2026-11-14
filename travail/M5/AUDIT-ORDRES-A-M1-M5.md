@@ -16,13 +16,15 @@ Mis à jour : 14.11 05:13Z. LECTURE SEULE. Seul travail en cours (ordre du propr
 ## Répartition (listes exactes dans travail/M5/ax2/<paquet>.txt)
 | paquet | sources | fenêtre | fichier à écrire |
 |---|---|---|---|
-| AX2-A-1 … AX2-A-7 | inbox A et A.* : 7 tranches de 590 messages | M2.chef-37, M2.chef-serveur-2, M2.s-noms37, M2.a2-durch, M2.s-maplan37, M2.s-wagons37b, M2.s-droits37 (dans cet ordre) | travail/<adresse>/AUDIT-<paquet>.md |
+| AX2-A-1, AX2-A-2 | RETIRÉS 05:30Z : inbox/A passe au compte M4 (…wyl8) | — | — |
+| AX2-A-3 | A.* seulement, 414 messages | M2.chef-37 (repris de M2.s-noms37) | travail/M2.chef-37/AUDIT-AX2-A-3.md (le début écrit par M2.s-noms37 reste valable) |
+| AX2-A-4 … AX2-A-7 | A.*, 4 tranches de 590 messages | M2.a2-durch, M2.s-maplan37, M2.s-wagons37b, M2.s-droits37 | travail/<adresse>/AUDIT-<paquet>.md |
 | AX2-M1-1 … AX2-M1-4 | inbox M1 et M1.* : 4 tranches de 709 messages | M1.a2-ma, M1.a3-sql, M1.allumage, M1.ba-22 | idem |
-| AX2-A-pass | passation/A (dont fenetres/ = 23 fiches), branches a/releve-* | M1.ba-18 | idem |
-| AX2-M1-pass | passation/M1-SUITE, passation/M1-M3, branches m1/releve-* | M1.liaison-m3 | idem |
+| AX2-A-pass | passation/A : PASSÉ au compte M4 à 05:30Z. Les 131 lignes déjà écrites par M1.ba-18 lui sont remises. Les branches a/releve-* restent chez M1.liaison-m3. | — | travail/M1.ba-18/AUDIT-AX2-A-pass.md |
+| AX2-M1-pass | passation/M1-SUITE, passation/M1-M3, branches m1/releve-* et a/releve-* | M1.liaison-m3 | idem |
 | AX2-M5 | inbox/M5 (508), travail/M5 | M4.r-paie-39 | idem |
 
-Rendus : 08:30Z. Consolidation ici par M5 : 09:00Z.
+Sous-agents AUTORISÉS (M4, …7qe6). Point d'étape : 06:30Z. Rendus : 07:15Z. Consolidation ici par M5 : 07:30Z.
 
 ## Lignes consolidées
 (à venir)
