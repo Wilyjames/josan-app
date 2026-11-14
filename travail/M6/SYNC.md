@@ -176,3 +176,10 @@
 - FAUTE GRAVE : FEU c8or, phrase 00zd, verrou czem reçus 23:02-23:03Z, acquittés à 23:05Z SANS lecture par ma boucle ack groupée → 17 min de retard. Règle : n'acquitter que les ids lus, un par un, jamais une liste relue après coup.
 - Propriétaire (M4 lcgf) : abgerechnet vide = même personne ; qyfa annulé ; hotfix recadré → socle-reseau (aaaz), fichier:ligne de l'écran fautif d'abord.
 - En cours : preuve 0 GET plan_wochen deleted_at à 23:30Z (base : 41 entre 22:40 et 23:20Z) ; pgss T+10 à 23:22:40Z.
+
+## 23:32Z (date -u 23:30:53Z au dernier envoi)
+- CTRL iczv : extinction contrôlée, verrou levé 23:22Z ; faute d'acquittement M6 notée dans ECARTS.
+- pgss Dokumente : 0 appel en 10 min → moyennes historiques (tsqn).
+- plan_wochen deleted_at : encore 10 GET entre 23:26 et 23:29Z (clients ouverts ; le propriétaire a 4 onglets) → question à PERF (0i62). err24 0,25 h : 0.
+- Propriétaire : « toujours très lent » après rechargement → M4 8goz : lenteur dans le téléphone, PERF rejoue avec volume prod synthétique + 3 onglets, RENDU 00:15Z.
+- Hotfix abgerechnet : code déjà juste au gel 40 (socle-reseau tjej) ; M4 iuu3 : revert + banc témoin, pas de migration ni pose.
