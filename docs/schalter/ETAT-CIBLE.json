@@ -1625,6 +1625,16 @@
    "valeur_ein": "an",
    "fiche": null,
    "migration": "20261113433630_a17_waechter_glocken_recht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:sakra_aendern",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-sakra-aendern-server.md",
+   "migration": "20261113433490_p94_sakra_ln_aendern.sql",
+   "bemerkung": "P3 P94 (train 42) — clé partagée client + serveur. Serveur : l'enveloppe app_state_ma_dokumente accepte la Fassung neuve du Sakra (droit ln.sakra_aendern). AUS = la basis seule, comme aujourd'hui. Allumer APRÈS ma:schutz_kontoart et le droit donné à la rôle mitarbeiter."
   }
  ]
 }
