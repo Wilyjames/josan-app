@@ -1424,6 +1424,36 @@
    "valeur_ein": "an",
    "fiche": null,
    "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_kuerzung_entscheidung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
+   "migration": "SQL B5 chez A.mig (numéro à venir) : droit lohn.urlaubkuerzung_entscheiden + garde state:urlaubkuerzung",
+   "item": "P1 P36 (T41)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:urlaub_kuerzung_ausblenden",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
+   "migration": null,
+   "item": "P1 P36 (T41)"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:einstellungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-einstellungen.md",
+   "migration": "SQL P49 chez A.mig (numéro à venir) : droit lohn.einstellungen_pflegen + garde state:lohneinstellungen",
+   "item": "P1 P49 (T42)"
   }
  ]
 }

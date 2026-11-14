@@ -7,7 +7,7 @@
 //  Eine Version wird NIE überschrieben : zurück = eine neue Version mit dem
 //  alten Wert.
 // ============================================================
-import { eintragFuer } from "./katalog.js";
+import { eintragFuer } from "./katalog.js"; import { heuteIso } from "../../../lib/dates.js";
 
 export const FEHLER = Object.freeze({
   UNBEKANNT: "Unbekannte Einstellung",
@@ -137,4 +137,15 @@ export function vorschauVergleich(vorher, nachher) {
     jeLohnart: [...lohnarten.entries()].sort((x, y) => x[0] - y[0]).map(([lohnart, delta]) => ({ lohnart, delta })),
     personen,
   };
+}
+
+const vormonat = (m) => { const [j, mo] = m.split("-").map(Number); return mo === 1 ? `${j - 1}-12` : `${j}-${String(mo - 1).padStart(2, "0")}`; };
+
+/** Der erste offene Monat : vom laufenden Monat zurück, solange der Vormonat offen ist (höchstens 12). */
+export function ersterOffenerMonat(abschluesse, heute = heuteIso().slice(0, 7)) {
+  const zu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");
+  let m = heute;
+  if (zu(m)) return null;
+  for (let i = 0; i < 12 && !zu(vormonat(m)); i++) m = vormonat(m);
+  return m;
 }

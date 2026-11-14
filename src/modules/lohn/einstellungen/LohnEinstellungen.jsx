@@ -18,7 +18,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { berechneLohnMonat } from "../logic.js";
 import { lohnMonatArgumente } from "../lohnMonatQuelle.js";
 import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG } from "./katalog.js";
-import { versionAm, verlaufVon, versionPruefen, vorschauVergleich } from "./regel.js";
+import { versionAm, verlaufVon, versionPruefen, vorschauVergleich, ersterOffenerMonat } from "./regel.js";   // P1 P49 : ersterOffenerMonat vit dans regel.js (un module de composant n'exporte que des composants)
 import { lohnEinstellungenRepository, darfLohnEinstellungen } from "./repository.js";
 
 const Q_VERSIONEN = Object.freeze({ queryKey: ["lohn-einstellungen"], queryFn: () => lohnEinstellungenRepository.alle() });
@@ -26,16 +26,6 @@ const Q_ABSCHLUSS = Object.freeze({ queryKey: ["abschluss"], queryFn: () => absc
 const monatDe = (m) => (m ? `${m.slice(5, 7)}.${m.slice(0, 4)}` : "—");
 const euroDe = (x) => `${(+x || 0).toFixed(2).replace(".", ",")} €`;
 const wertDe = (e, w) => (e.typ === "schalter" ? (w ? tt("an") : tt("aus")) : `${String(w).replace(".", ",")}${e.typ === "euro" ? " €" : e.typ === "stunden" ? " h" : e.typ === "minuten" ? " min" : ""}`);
-const vormonat = (m) => { const [j, mo] = m.split("-").map(Number); return mo === 1 ? `${j - 1}-12` : `${j}-${String(mo - 1).padStart(2, "0")}`; };
-
-/** Der erste offene Monat : vom laufenden Monat zurück, solange der Vormonat offen ist (höchstens 12). */
-export function ersterOffenerMonat(abschluesse, heute = heuteIso().slice(0, 7)) {
-  const zu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");
-  let m = heute;
-  if (zu(m)) return null;
-  for (let i = 0; i < 12 && !zu(vormonat(m)); i++) m = vormonat(m);
-  return m;
-}
 
 function quelleVon(e, versionen, monat) {
   if (e.art === "entschieden") return { text: tt("Entschieden 14.11."), klasse: "wchip" };   // P1 P49 : Entscheidungen des Inhabers (Katalog ENTSCHEIDUNG)

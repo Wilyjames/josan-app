@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
+import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) : F1 Minijob-Grenze, A9 FZ ganze Schicht */ import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
@@ -102,8 +102,8 @@ export function azkModusSetzen(sd, maId, modus) {
 
 // ---------- ② Minijob ----------
 export const istGeringfuegig = (ma) => /^geringfuegig/.test(String((ma && ma.vertrag) || ""));
-export function minijobGrenze(sd) {
-  const n = Number(String((sd && sd.minijobGrenze) ?? "").replace(",", "."));
+export function minijobGrenze(sd, monat) {   // P1 P49 : `monat` (JJJJ-MM ou date) — la Minijob-Grenze réglée « gültig ab » (F1) ; sans mois ou AUS = comme avant
+  const e = lohnEinstellungWert("minijob.grenze", monat, NaN); const n = Number.isFinite(e) && e > 0 ? e : Number(String((sd && sd.minijobGrenze) ?? "").replace(",", "."));   // P1 P49 (relecture a2-droits) : une version illisible ou ≤ 0 retombe sur sd.minijobGrenze, puis 603 — jamais sur 603 en sautant sd
   return Number.isFinite(n) && n > 0 ? n : MINIJOB_GRENZE_EUR;
 }
 export function minijobDeckelGilt(sd, ma, monat) {
@@ -184,7 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN); if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
+  if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN); if (r.typ === "feiertag" && lohnEinstellungWert("fz.ganzeSchicht", base, FZ_GANZE_SCHICHT) && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;

@@ -22,7 +22,7 @@ import { berechneLohnMonat } from "../../logic.js";
 import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "../katalog.js";
 import { versionAm, einstellungAm, verlaufVon, versionPruefen, nurAngefuegt, vorschauVergleich, wertLesen, FEHLER } from "../regel.js";
 import { lohnEinstellungenAn, darfLohnEinstellungen, lohnEinstellungenRepository, AUS_TEXT } from "../repository.js";
-import LohnEinstellungen, { ersterOffenerMonat } from "../LohnEinstellungen.jsx";
+import LohnEinstellungen from "../LohnEinstellungen.jsx"; import { ersterOffenerMonat } from "../regel.js";
 
 describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
   it("jede Zeile T1-1 … T1-24 hat mindestens einen Eintrag", () => {
@@ -36,8 +36,10 @@ describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
     expect(new Set(s).size).toBe(s.length);
   });
   it("die Standards sind die Konstanten des Codes", () => {
-    expect(eintragFuer("nz.max6h").wert).toBe(NZ_MAX_6H);
-    expect(eintragFuer("nz.maxStunden").wert).toBe(NZ_MAX_STUNDEN);
+    // P1 P49 (14.11) : A8 (plafond NZ), refusé par le propriétaire → lecture seule (« code »), aucune clé réglable
+    expect(eintragFuer("nz.max6h")).toBe(null); expect(eintragFuer("nz.maxStunden")).toBe(null);
+    for (const id of ["A8-nz-6h", "A8-nz-stunden"]) { const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id); expect(e.art, id).toBe("code"); expect(e.schluessel, id).toBeUndefined(); }
+    expect(LOHN_EINSTELLUNGEN.find((x) => x.id === "A8-nz-6h").standard).toBe(NZ_MAX_6H ? "an" : "aus"); expect(LOHN_EINSTELLUNGEN.find((x) => x.id === "A8-nz-stunden").standard).toBe(`${NZ_MAX_STUNDEN} h`);
     expect(eintragFuer("fz.ganzeSchicht").wert).toBe(FZ_GANZE_SCHICHT);
     expect(eintragFuer("mindest.tagMinuten").wert).toBe(MINDEST_TAG_MINUTEN);
     expect(eintragFuer("vma.ln.satz").wert).toBe(LN_VMA.satz);
@@ -67,12 +69,12 @@ describe("② Entscheidungen des Inhabers (14.11) — réécrit P1 P49", () => {
       expect(e.schluessel, id).toBeUndefined();
     }
   });
-  it("Stichtage, Bundesland, Minijob-Grenze, Hinweisgrenzen : Einstellung mit Bestätigung, noch NICHT angebunden", () => {
+  it("Stichtage, Bundesland, Minijob-Grenze, Hinweisgrenzen : Einstellung mit Bestätigung ; angebunden nur, was die Rechnung liest (P1 P49)", () => {
     for (const id of ["A5-basis-ab", "A6-ausfall-ab", "A11-pause-ab", "A12-land", "F1-minijob", "F2-mindestlohn", "F3-midijob", "G4-pfaendung"]) {
       const e = LOHN_EINSTELLUNGEN.find((x) => x.id === id);
       expect(e.art, id).toBe("einstellung");
       expect(e.bestaetigen, id).toBe(true);
-      expect(e.angebunden, id).toBeFalsy();
+      expect(!!e.angebunden, id).toBe(["A5-basis-ab", "A6-ausfall-ab", "A11-pause-ab", "F1-minijob"].includes(id));
     }
   });
   it("Mindestlohn, Midijob, Pfändungsfreigrenze : nur Hinweis, ohne erfundenen Betrag (Standard « nicht gesetzt »)", () => {
@@ -131,9 +133,9 @@ describe("③ Regel", () => {
   it("Verlauf : neueste zuerst", () => {
     expect(verlaufVon(liste, "mindest.tagMinuten").map((v) => v.wert)).toEqual([460, 450, 420]);
   });
-  it("in Tranche 1 ist kein Eintrag angebunden : Speichern unmöglich", () => {
-    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden)).toEqual([]);
-    expect(versionPruefen({ schluessel: "mindest.tagMinuten", wert: 400, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
+  it("angebunden ist nur, was der Rechnung wirklich ankommt (P1 P49 : A9) ; sonst Speichern unmöglich", () => {
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob"]);
+    expect(versionPruefen({ schluessel: "hinweis.mindestlohn", wert: 14, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
   });
   const pr = (eingabe, ctx = {}) => versionPruefen({ schluessel: "mindest.tagMinuten", ...eingabe }, { eintrag: PROBE, ...ctx });
   it("gültige Version", () => {
@@ -242,8 +244,9 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).toContain("Code fest");
     expect(h).toContain("Anbindung folgt");
   });
-  it("kein « Ändern » ohne Anbindung, für niemanden", () => {
-    for (const r of ["master", "lohn", "chefin"]) expect(html(r)).not.toMatch(/>Ändern</);
+  it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
+    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(8);   // P1 P49 : les 8 réglages reliés au calcul
+    expect(html("chefin")).not.toMatch(/>Ändern</);
   });
   it("erster offener Monat", () => {
     expect(ersterOffenerMonat({}, "2026-11")).toBe("2025-11");
