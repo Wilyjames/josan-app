@@ -24,6 +24,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { rechnungLnPflichtPruefen } from "./rechnungLnPflicht.js";   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
+import { schalterAn } from "../../data/backendFlag.js";   // P3 P40 (T41) : ln:rechnung_rueckweg
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -377,6 +378,27 @@ const _rechnungRepositoryRoh = {
     invalidate();
     return { zuordnung: neu };
   },
+
+  /** @rueckweg — 14.11.2026 · TRAIN 41 · P3 P40, part ln (F-PLAN-08, audit plan
+   *  11.11 ; reprise de m2/fix-plan-1111 d438e14fbe). Le retour arrière de
+   *  `rechnungZuordnenMitPlan` quand le plan refuse ré-`bestaetigen`ait : sans
+   *  Zeitraum (zeitraum / zr_von / zr_bis), signé de l'acteur courant, avec une
+   *  seconde cloche. Ici l'état d'AVANT revient tel quel (auteur, ts, Zeitraum,
+   *  nach_abschluss) ; le journal dit le retour, sous qui l'a fait ; aucune
+   *  cloche (rien de neuf n'est attribué). `vorher` absent : la clé part.
+   *  Appelé seulement sous l'interrupteur ln:rechnung_rueckweg (AUS par défaut). */
+  async zuruecksetzen({ key, vorher = null, akteur, baustelle, grund = "", tage = null }) {
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 28.10.2026 · erlaubt, aber verfolgt : le mois clos du Kasten (et du Zeitraum d'avant) se note.
+    const zu = await geschlosseneMonate(...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage));
+    const neu = { ...(z || {}) };
+    if (vorher) neu[key] = vorher; else delete neu[key];
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_zuordnung_zurueckgesetzt", akteur, ref: key, grund: clean(grund),
+      details: { baustelle, ...(vorher && clean(vorher.nr) ? { nr: clean(vorher.nr) } : {}), ...vermerk(zu, "wiederhergestellt") } });
+    invalidate();
+    return { zuordnung: neu };
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
@@ -408,3 +430,14 @@ function h3ZweifelVermerk(monate) {
   return u.length ? { monatUnlesbar: u, stand: MONAT_UNLESBAR } : {};
 }
 
+// 14.11.2026 · TRAIN 41 · P3 P40 (part ln) — INTERRUPTEUR AUS par défaut :
+// `read_from["ln:rechnung_rueckweg"] = "an"`. À AUS, le retour arrière d'hier
+// (ré-bestaetigen) ; à AN, `zuruecksetzen` rend l'état d'avant tel quel.
+export const LN_RECHNUNG_RUECKWEG_SCHALTER = "ln:rechnung_rueckweg";
+let RUECKWEG_ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnRechnungRueckwegSetzen(an) { RUECKWEG_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnRechnungRueckwegAn() {
+  if (RUECKWEG_ERZWUNGEN !== undefined) return RUECKWEG_ERZWUNGEN;
+  try { return schalterAn(LN_RECHNUNG_RUECKWEG_SCHALTER) === true; } catch { return false; }
+}
