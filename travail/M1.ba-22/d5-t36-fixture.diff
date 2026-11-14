@@ -1,0 +1,27 @@
+diff --git a/src/__tests__/t36/fixtures/maplan-e1.json b/src/__tests__/t36/fixtures/maplan-e1.json
+index afab5a2706..241a952db2 100644
+--- a/src/__tests__/t36/fixtures/maplan-e1.json
++++ b/src/__tests__/t36/fixtures/maplan-e1.json
+@@ -1,5 +1,5 @@
+ {
+- "sha": "cc1fbed5397b2f5cae5818b89bb1edc98ddf868d9cd019a4a9ff98da42ad87fc",
++ "sha": "683d756e3ac4b76527aea63bd16b8bd208968965bc0ff16fd6b751d5fbfb1360",
+  "zeilen": 727,
+  "aufloesung": {
+   "BST_SPERRE": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx#SPERRE",
+@@ -66,6 +66,7 @@
+   "istAbweichung": "src/modules/durchfuehrung/differenz.js#istAbweichung",
+   "istGeleistet": "src/modules/zeitbefund/maStundenZeitraum.js#istGeleistet",
+   "istHM": "src/lib/bugs947/zeit.js#istHM",
++  "istMeineSchicht": "src/modules/einsatzsteuerung/meineSchicht.js#istMeineSchicht",
+   "istMeldung": "src/modules/durchfuehrung/differenz.js#istMeldung",
+   "istRueckfrage": "src/modules/zeitbefund/zeiterfassung.js#istRueckfrage",
+   "klaerungRepository": "src/modules/ln/klaerung.js#klaerungRepository",
+@@ -79,6 +80,7 @@
+   "maIstHinweise": "src/modules/zeitbefund/maIstHinweis.js#maIstHinweise",
+   "maMeldungSenden": "src/modules/notifications/maMeldung.js#maMeldungSenden",
+   "maSichtbareKarten": "src/legacy/App.jsx#maSichtbareKarten",
++  "maeClientAn": "src/modules/bestaetigung/maeClient.js#maeClientAn",
+   "monthKey": "src/lib/dates.js#monthKey",
+   "monthLabel": "src/lib/dates.js#monthLabel",
+   "naechsteAktion": "src/modules/ma/maPlanLogik.js#naechsteAktion",
