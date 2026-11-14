@@ -81,3 +81,13 @@ Remises en ordre par M4 (11:08Z) :
 - Correctifs des allumages 38 (n°1 geste MA, fahrzeug_notiz 403, n°7 défaut 390, n°5 cron) : ce sont des corrections d'un train DÉJÀ EN PROD (38). Ils sont faits TOUT DE SUITE et entrent dans le gel 39 comme petites corrections. Le gel les attend (petits, déjà en cours) ; les allumages 38 suivent la pose du 39.
 Demande du propriétaire (11:11Z) : « comment optimiser davantage l'organisation de tous les agents pour avoir 0 erreur, de ce compte et des autres comptes ? » → travail/M4/plan/ZERO-ERREUR.md, applicable tout de suite aux 3 comptes (mode autonome).
 Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » — ZERO-ERREUR.md (8 règles) VALIDÉ par le propriétaire ; il s'applique aux 3 comptes.
+
+## 14.11 11:46Z — décisions M4 en mode autonome (le propriétaire peut les corriger)
+- ACTES DE GEL 39 :
+  (1) c-eventlog 102 → 103 : le 103e déclencheur est trg_12 de D4 (432930), un item du 39. L'acte de registre (M5 B, m5/t39-rouges-1114) est VALIDÉ.
+  (2) befunde-01 ③ : gate-sweep.json est régénéré après D25. Le registre prend les 4 portes neuves du 39 : VALIDÉ, ce sont des portes légitimes du 39.
+  (3) kontrollen ① et ⑦ : le passage au vert demanderait de réécrire les drehbuch datés 2026-11-26 et 11-27, ce qui est INTERDIT (artefacts figés). Ils sont déclarés « rouge de gel connu » au 39, avec l'assertion intacte, et fermés par DIAG B12 au 41 (régénération par scripts/v10/lauf4/kontrollen.mjs, item du programme). Aucun item ne change de train.
+- GF-25 (lecture de M5) : le Teamleiter ne décide aucun Antrag ; Urlaub, Gespräch et Sonstiges vont à la GF ou à l'Admin (team-app.html:1864, INTERACTIONS-MAQUETTES.md:259). Clé antraege:gespraech_teamleiter AUS.
+- P54 (b), plancher légal des congés Teilzeit (BUrlG § 3) : le nombre de jours travaillés par semaine n'existe pas dans les données. RECOMMANDATION APPLIQUÉE : un champ optionnel « Arbeitstage pro Woche » dans le Vertrag du MA (donnée du contrat, sans migration SQL), saisi par la Verwaltung ou le Lohn. Le plancher = 4 × ce nombre. Si le champ est vide, aucun plancher n'est calculé et une indication « Arbeitstage/Woche fehlt » s'affiche. Le tout derrière une clé AUS (lohn:urlaub_mindest_teilzeit). Le propriétaire peut changer la source du chiffre avant l'allumage.
+- Porte-rendu ⑦ : une clé purement client (lue seulement par l'app) n'entre PAS dans ETAT-CIBLE.json (réservé aux gardes lues par une migration) ; elle doit avoir sa fiche docs/schalter. La porte l'accepte ainsi.
+- kvEigen.js : un seul écrivain = a2-droits (P04 au 40). La ligne l.38 de UK-01 (ba-18, M5) est envoyée en lignes, et a2-droits l'applique au train d'UK-01.
