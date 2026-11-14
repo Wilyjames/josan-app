@@ -1,0 +1,48 @@
+a3nachC-b | @Unterkunft | 1440 | light | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3nachC-b | @Unterkunft | 1440 | light | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3nachC-b | @Unterkunft | 1440 | dark | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3nachC-b | @Unterkunft | 1440 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3nachC-b | @Unterkunft | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3nachC-b | @Unterkunft | 390 | light | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3nachC-b | @Unterkunft | 390 | dark | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3nachC-b | @Unterkunft | 390 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3nachCV-b | @Unterkunft | 1440 | light | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3nachCV-b | @Unterkunft | 1440 | light | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3nachCV-b | @Unterkunft | 1440 | dark | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3nachCV-b | @Unterkunft | 1440 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3nachCV-b | @Unterkunft | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3nachCV-b | @Unterkunft | 390 | light | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3nachCV-b | @Unterkunft | 390 | dark | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3nachCV-b | @Unterkunft | 390 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3nachCVM-b | @Kraftstoff | 390 | light | div.seg2.wide.no-print.ks-ansicht | box 10-380 | sL 0 sW 368/368 | aktiv «Leitstand (Anfragen & » 15-193 ENTIER | 
+a3nachCVM-b | @Kraftstoff | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 539/370 | aktiv «Anfragen & Ausgabe Neu» 14-156 ENTIER | 
+a3nachCVM-b | @Kraftstoff | 390 | light | div.seg2.wide.no-print.kf-reiter | box 10-380 | sL 0 sW 1224/370 | aktiv «⛽ Anfragen» 291-377 ENTIER | 
+a3nachCVM-b | @Material | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 714/370 | aktiv «Planung & Ausgabe Mate» 14-148 ENTIER | 
+a3nachCVM-b | @Material | 390 | light | div.seg2.mat-reiter | box 12-191 | sL 0 sW 177/177 | aktiv «Woche (bearbeiten)» 16-174 ENTIER | 
+a3nachCVM-b | @Fahrgemeinschaften | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 428/370 | aktiv «Vorschläge & Optimieru» 14-194 ENTIER | 
+a3nachCVM-b | @Fahrgemeinschaften | 390 | light | div.seg2.wide.no-print[data-reiter=fg] | box 10-380 | sL 0 sW 554/370 | aktiv «Vorschläge» 14-115 ENTIER | 
+a3nachCVM-b | @Projekte | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 441/370 | aktiv «Projekte & Nachträge B» 14-159 ENTIER | badge 2 span.mod-bereich-zahl 321-339 (Baustellen-Register )
+a3vorC-b | @Unterkunft | 1440 | light | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3vorC-b | @Unterkunft | 1440 | light | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3vorC-b | @Unterkunft | 1440 | dark | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3vorC-b | @Unterkunft | 1440 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3vorC-b | @Unterkunft | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3vorC-b | @Unterkunft | 390 | light | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3vorC-b | @Unterkunft | 390 | dark | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3vorC-b | @Unterkunft | 390 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3vorCV-b | @Unterkunft | 1440 | light | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3vorCV-b | @Unterkunft | 1440 | light | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3vorCV-b | @Unterkunft | 1440 | dark | nav.mod-bereiche.no-print | box 280-1440 | sL 0 sW 1160/1160 | aktiv «Entscheidung & Bedarf » 312-525 ENTIER | 
+a3vorCV-b | @Unterkunft | 1440 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 306-1414 | sL 0 sW 1106/1106 | aktiv «🧭 Entscheidung» 310-883 ENTIER | 
+a3vorCV-b | @Unterkunft | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3vorCV-b | @Unterkunft | 390 | light | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3vorCV-b | @Unterkunft | 390 | dark | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 695/370 | aktiv «Entscheidung & Bedarf » 14-172 ENTIER | 
+a3vorCV-b | @Unterkunft | 390 | dark | div.seg2.wide.no-print[data-reiter=uk] | box 10-380 | sL 0 sW 1007/370 | aktiv «🧭 Entscheidung» 14-131 ENTIER | 
+a3vorCVM-b | @Kraftstoff | 390 | light | div.seg2.wide.no-print.ks-ansicht | box 10-380 | sL 0 sW 368/368 | aktiv «Leitstand (Anfragen & » 15-193 ENTIER | 
+a3vorCVM-b | @Kraftstoff | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 539/370 | aktiv «Anfragen & Ausgabe Neu» 14-156 ENTIER | 
+a3vorCVM-b | @Kraftstoff | 390 | light | div.seg2.wide.no-print.kf-reiter | box 10-380 | sL 0 sW 1224/370 | aktiv «⛽ Anfragen» 291-377 ENTIER | 
+a3vorCVM-b | @Material | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 714/370 | aktiv «Planung & Ausgabe Mate» 14-148 ENTIER | 
+a3vorCVM-b | @Material | 390 | light | div.seg2.mat-reiter | box 12-191 | sL 0 sW 177/177 | aktiv «Woche (bearbeiten)» 16-174 ENTIER | 
+a3vorCVM-b | @Fahrgemeinschaften | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 428/370 | aktiv «Vorschläge & Optimieru» 14-194 ENTIER | 
+a3vorCVM-b | @Fahrgemeinschaften | 390 | light | div.seg2.wide.no-print[data-reiter=fg] | box 10-380 | sL 0 sW 554/370 | aktiv «Vorschläge» 14-115 ENTIER | 
+a3vorCVM-b | @Projekte | 390 | light | nav.mod-bereiche.no-print | box 10-380 | sL 0 sW 441/370 | aktiv «Projekte & Nachträge B» 14-159 ENTIER | badge 2 span.mod-bereich-zahl 321-339 (Baustellen-Register )
