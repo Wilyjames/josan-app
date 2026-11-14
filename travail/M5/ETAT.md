@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | gel 39 fusionné ; GfReiter corrigé ; VEILLE | VEILLE | m5/t41-c1a-gf04-1114@5065bec2ac, m5/t41-c1a-2-1114@b9d09fc1c5 | w4-rechte-listen rouge sur le gel pur |
+| M2.a2-durch | e2 classé : rouge de DROITS-LIB dc1fa5ab83, pas GF-04 ; VEILLE | VEILLE | m5/t41-c1a-gf04-1114@5065bec2ac, m5/t41-c1a-2-1114@b9d09fc1c5 | — |
 | M2.s-maplan37 | C1b + plan-a (vu 16:10Z) : GEL 39 fe28c08b14 FUSIONNÉ dans toutes mes branches, poussé (RENDU) — t40 @bac1b31b08, t41-c1b @68e0663c67, t41-plan-a-r @ae38418022, t42-f3-r @6b3e04c646 (6 conflits, tous pris côté gel : 3 drehbuch, ETAT-CIBLE, kontrollen.mjs, durchfuehrung/repository.js) ; m5/t39-e1-1114 est déjà ancêtre du gel, rien à y faire. Rouges : t41-c1b 9→3 (reste gf38-l6-menu, à C1a), plan-a 7→0, t42 6→0, t40 0→0. La RÈGLE DURE tient après fusion | VEILLE | t40@bac1b31b08 · t41-c1b@68e0663c67 · t41-plan-a-r@ae38418022 · t42-f3-r@6b3e04c646 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | 41 : GF-06 aligné gf:cockpit_periode (m5/t41-c2a-1114@003d10135a), 5C-R2.txt recalé sur cand 41 @202fb77b83, E1 refixé (sha 3f4f182a) ; 42 : ST-14, PN-18, ST-15 (clos), ST-16 (témoin), ST-17 RENDU | preuve 5C-R2 sur cand 41 en cours (lecteurs App.jsx) | m5/t42-{leerstand-c2a,pn18,st16,st17}-1114 | RENDU …9rie ; puis ST-25 |
 | M2.s-wagons37b | (16:05Z) veille ; gel 39 fusionné (t41 @31fb2aed2d, t42 @1be0b6dfc4) ; liens ⑧ (ST-10) chez M4 ; ST-12 l.380 posée par a3-sql @9ad5fbd74d | VEILLE | m5/t42-c2b-statistik-1114@1be0b6dfc4 |
