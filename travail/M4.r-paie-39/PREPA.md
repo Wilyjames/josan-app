@@ -52,3 +52,7 @@ Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on 
 - AUS : la source n'a pas d'interrupteur → clé à ajouter (proposée : statistik:befund_nach_abschluss, AUS = la porte d'avant, mot pour mot) + fiche docs/schalter.
 - Bancs : qcm-los-a1 (part K0304.11b), e1-die-kette-eines-befundes (en conflit dans la source : à reprendre côté candidat, aucune assertion retirée), bancs befunde existants en AUS et EIN.
 - Branche à venir : m5/t41-c2a-1114, sur le gel DÉFINITIF.
+
+## Points ouverts tranchés par le PLAN (règle propriétaire 11:05Z, M5 …sxgc)
+- « Statistik D1, D3–D6 » = ST-25 (PLAN-4 l.146 et l.372) : item DÉCISION du train 43, « tranchées selon mon Vorschlag » (DECISIONS-PROPRIETAIRE l.37). Hors de mes trains 41/42 : je ne le code pas.
+- GF-14 : déjà en prod (KostenInventar.jsx, « ✓ Standard » + « angepasst », ancre statistiker-kostenmodell-ist-standard ; même texte dans le candidat @e0744362ca). Clos par preuve de contenu, aucun code.
