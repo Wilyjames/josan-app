@@ -1,7 +1,7 @@
 // ============================================================
 //  GF-10 (train 41, couloir C2a, K4-Lücke G15) — UN LOHN INCONNU N'EST PAS
 //  ZÉRO dans les fichiers (CSV, PDF, Excel), sous
-//  read_from["statistik.lohn_unbekannt_export"]. AUS : le fichier d'avant, à
+//  read_from["statistik:lohn_unbekannt_export"]. AUS : le fichier d'avant, à
 //  l'octet. EIN : Lohn, Kosten, Gewinn et Marge vides là où le Lohn manque, le
 //  total aussi, et le motif en clair ; « x Mitarbeiter ohne Lohnsatz ».
 //  Monde inventé, aucun nom de personne dans les fichiers.
@@ -19,7 +19,7 @@ const EIN = () => _readFromFuerBank({ [LOHN_UNBEKANNT_EXPORT_SCHALTER]: "an" });
 afterEach(() => _readFromFuerBank(null));
 
 describe("GF-10 · vue d'export d'un Lohn inconnu", () => {
-  it("le nom de l'interrupteur", () => expect(LOHN_UNBEKANNT_EXPORT_SCHALTER).toBe("statistik.lohn_unbekannt_export"));
+  it("le nom de l'interrupteur", () => expect(LOHN_UNBEKANNT_EXPORT_SCHALTER).toBe("statistik:lohn_unbekannt_export"));
 
   it("AUS : la vue rend le même res, sans motif ; le CSV est celui d'avant, à l'octet", () => {
     _readFromFuerBank({});

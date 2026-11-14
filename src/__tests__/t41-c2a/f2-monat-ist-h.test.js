@@ -1,6 +1,6 @@
 // ============================================================
 //  F2 (train 41, couloir C2a, BA-07 F9) — la colonne « Ist h » de Monat &
-//  Statistik, sous read_from["statistik.monat_ist_h"]. AUS : l'écran d'avant
+//  Statistik, sous read_from["statistik:monat_ist_h"]. AUS : l'écran d'avant
 //  (pas de colonne, l'ancien texte d'aide). EIN : l'Ist confirmé à côté du plan
 //  (heures seules, aucun euro : n°5 tient). Ce banc LIT et EXÉCUTE les vraies
 //  lignes de l'écran sorti (statistik/MonatView.jsx, 5C-R2). Monde inventé.
@@ -26,9 +26,9 @@ const LIST = [
   { id: "e2", name: "Erfunden Eins", date: "2026-11-10", net: 8 * 60, von: "06:00", bis: "14:00" },
 ];
 
-describe("F2 · l'Ist à côté du plan, derrière statistik.monat_ist_h", () => {
+describe("F2 · l'Ist à côté du plan, derrière statistik:monat_ist_h", () => {
   it("l'interrupteur est lu par son nom, AUS par défaut", () => {
-    expect(MONAT_IST_H_SCHALTER).toBe("statistik.monat_ist_h");
+    expect(MONAT_IST_H_SCHALTER).toBe("statistik:monat_ist_h");
     expect(APP.some((l) => /import \{ monatIstAn(, [A-Za-z]+)* \} from "\.\/monatSchalter\.js";/.test(l))).toBe(true);   // GF-06 ajoute quartalSprungAn au même import
     _readFromFuerBank({}); expect(monatIstAn()).toBe(false);
     _readFromFuerBank({ [MONAT_IST_H_SCHALTER]: "an" }); expect(monatIstAn()).toBe(true);

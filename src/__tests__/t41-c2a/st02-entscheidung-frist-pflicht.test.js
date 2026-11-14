@@ -1,6 +1,6 @@
 // ============================================================
 //  ST-02 (train 41, couloir C2a, QCM K20.15) — « Échéance obligatoire, effet
-//  attendu facultatif », sous read_from["statistik.entscheidung_frist_pflicht"].
+//  attendu facultatif », sous read_from["statistik:entscheidung_frist_pflicht"].
 //  AUS : la porte d'avant (problème, mesure, responsable, Baustelle).
 //  EIN : une mesure sans Frist est refusée ; le potentiel reste facultatif ;
 //  l'écran dit « Frist (Pflicht) ». Monde inventé.
@@ -15,7 +15,7 @@ const EIN = () => _readFromFuerBank({ [ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER]: "an
 afterEach(() => _readFromFuerBank(null));
 
 describe("ST-02 · Frist Pflicht à la décision", () => {
-  it("le nom de l'interrupteur", () => expect(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER).toBe("statistik.entscheidung_frist_pflicht"));
+  it("le nom de l'interrupteur", () => expect(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER).toBe("statistik:entscheidung_frist_pflicht"));
 
   it("AUS : une mesure sans Frist entre, comme avant", () => {
     _readFromFuerBank({});

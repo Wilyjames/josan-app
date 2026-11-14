@@ -15,7 +15,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik:entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -363,7 +363,7 @@ export function entscheidungFehler(e) {
   if (!clean(e && e.baustelle)) return "Baustelle ist Pflicht";
   if (entscheidungFristPflichtAn() && !clean(e && e.frist)) return "Frist ist Pflicht (K20.15)"; return null;   // ST-02 (QCM K20.15, propriétaire : « échéance obligatoire, effet attendu facultatif ») : sous EIN, une mesure sans Frist n'entre pas (elle ne serait jamais überfällig) ; le potentiel reste facultatif
 }
-export const ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER = "statistik.entscheidung_frist_pflicht"; export function entscheidungFristPflichtAn() { try { return wirtSchalterAn(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER); } catch { return false; } }
+export const ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER = "statistik:entscheidung_frist_pflicht"; export function entscheidungFristPflichtAn() { try { return wirtSchalterAn(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER); } catch { return false; } }
 /** La Wirkung : obtenu contre prévu — au moins 60 % du prévu = bestätigt. */
 export function wirkungBewerten({ geplant = 0, erreicht = null } = {}) {
   if (erreicht == null) return { urteil: "offen", quote: null };

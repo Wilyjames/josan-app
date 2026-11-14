@@ -1,6 +1,6 @@
 // ============================================================
 //  P35 (train 41, couloir C2a, QCM K0304.11b) — un Befund peut naître dans un
-//  mois clos sans changer ses chiffres, sous read_from["statistik.befund_nach_abschluss"].
+//  mois clos sans changer ses chiffres, sous read_from["statistik:befund_nach_abschluss"].
 //  AUS (défaut) : la porte d'avant, mot pour mot (le banc e1 la garde aussi).
 //  EIN : Befund et Aufgabe entrent dans le mois clos, marqués ; leur chemin de
 //  retour (zurücknehmen, trennen) reste ouvert ; mesurer (abschliessen) et
@@ -33,7 +33,7 @@ beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true
 afterEach(() => { _readFromFuerBank(null); setVerlaufAkteur(null); setDemo(false); });
 
 describe("P35 · Befund dans un mois clos", () => {
-  it("le nom de l'interrupteur", () => expect(BEFUND_NACH_ABSCHLUSS_SCHALTER).toBe("statistik.befund_nach_abschluss"));
+  it("le nom de l'interrupteur", () => expect(BEFUND_NACH_ABSCHLUSS_SCHALTER).toBe("statistik:befund_nach_abschluss"));
 
   it("AUS (absent) : le mois clos refuse le Befund et l'Aufgabe, comme avant", async () => {
     _readFromFuerBank({});

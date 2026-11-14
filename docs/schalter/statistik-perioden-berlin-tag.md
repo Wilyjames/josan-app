@@ -1,4 +1,4 @@
-# Interrupteur `read_from["statistik.perioden_berlin_tag"]` — ST-06 (train 41, couloir C2a)
+# Interrupteur `read_from["statistik:perioden_berlin_tag"]` — ST-06 (train 41, couloir C2a)
 
 Code : `src/modules/statistik/logic.js` — `periodenDatum` et le lecteur `periodenBerlinAn` au bout de la ligne qui ferme `kwJahr` ; `periodenKeyRoh` et `periodenFenster` passent par `periodenDatum` ; la clé du cache `PK_PUFFER` porte l'état de l'interrupteur. 5 lignes remplacées, aucune ajoutée.
 Source : fix/cockpit-k23-kachel-luecke d59681812b (part periodenDatum). Lecteur pur `lib/schalterKarte.js` (pas de client réseau dans logic.js).
@@ -18,5 +18,5 @@ Un jour ISO nu est un jour du calendrier ; un horodatage devient le jour de Berl
 Personne. Sous TZ=Europe/Berlin (les appareils de l'entreprise), rien ne bouge.
 
 ## Basculer
-`… value || '{"statistik.perioden_berlin_tag":"an"}'::jsonb …` ; retour : `value - 'statistik.perioden_berlin_tag'`.
+`… value || '{"statistik:perioden_berlin_tag":"an"}'::jsonb …` ; retour : `value - 'statistik:perioden_berlin_tag'`.
 Aucun texte neuf.

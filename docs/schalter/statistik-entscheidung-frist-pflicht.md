@@ -1,4 +1,4 @@
-# Interrupteur `read_from["statistik.entscheidung_frist_pflicht"]` — ST-02 (train 41, couloir C2a, QCM K20.15)
+# Interrupteur `read_from["statistik:entscheidung_frist_pflicht"]` — ST-02 (train 41, couloir C2a, QCM K20.15)
 
 Code : `src/modules/statistik/wirtschaft.js` (`entscheidungFehler` ; `entscheidungFristPflichtAn` et `ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER` sur la ligne vide qui suivait) ; `src/modules/statistik/components/WirtschaftCockpit.jsx` (les deux libellés « Frist »). 6 lignes remplacées, aucune ajoutée. Lecteur pur `lib/schalterKarte.js`.
 Source : feat/qcm-g1 d2702ad865 (part statistik ; la part koordination reste à C1).
@@ -18,5 +18,5 @@ Sans Frist, la décision est refusée (« Frist ist Pflicht (K20.15) »), à la 
 Personne ne perd de droit. Sous EIN, corriger une ancienne décision sans Frist demande d'en poser une.
 
 ## Basculer
-`… value || '{"statistik.entscheidung_frist_pflicht":"an"}'::jsonb …` ; retour : `value - 'statistik.entscheidung_frist_pflicht'`.
+`… value || '{"statistik:entscheidung_frist_pflicht":"an"}'::jsonb …` ; retour : `value - 'statistik:entscheidung_frist_pflicht'`.
 Textes neufs (allemand, à traduire) : « Frist (Pflicht) », « Frist ist Pflicht (K20.15) ».

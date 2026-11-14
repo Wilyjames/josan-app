@@ -7,8 +7,8 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 
-export const MONAT_IST_H_SCHALTER = "statistik.monat_ist_h";        // F2 (BA-07 F9) : la colonne « Ist h »
-export const QUARTAL_SPRUNG_SCHALTER = "statistik.quartal_sprung";  // GF-06 : le Quartal (même clé que le saut d'App.jsx)
+export const MONAT_IST_H_SCHALTER = "statistik:monat_ist_h";        // F2 (BA-07 F9) : la colonne « Ist h »
+export const QUARTAL_SPRUNG_SCHALTER = "statistik:quartal_sprung";  // GF-06 : le Quartal (même clé que le saut d'App.jsx)
 
 export function monatIstAn() { try { return schalterAn(MONAT_IST_H_SCHALTER); } catch { return false; } }
 export function quartalSprungAn() { try { return schalterAn(QUARTAL_SPRUNG_SCHALTER); } catch { return false; } }

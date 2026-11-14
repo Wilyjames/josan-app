@@ -44,7 +44,7 @@ import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // P35 (train 41) : interrupteur statistik.befund_nach_abschluss
+import { abschlussRepository } from "../abschluss/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // P35 (train 41) : interrupteur statistik:befund_nach_abschluss
 import { koordinationRepository } from "../koordination/repository.js";
 import { befundFehler, aufgabeAusBefund, ursacheArt, abschlussBild } from "./wirtschaft.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "./entscheidungen.js";
@@ -81,7 +81,7 @@ async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (Q
   catch { return false; }
   if (zu && !(nachAbschlussErlaubt && befundNachAbschlussAn())) throw new Error(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
     + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
-} export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
+} export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik:befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
 
 const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7);
 

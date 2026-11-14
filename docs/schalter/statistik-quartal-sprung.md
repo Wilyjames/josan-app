@@ -1,4 +1,4 @@
-# Interrupteur `read_from["statistik.quartal_sprung"]` — GF-06 (train 41, couloir C2a)
+# Interrupteur `read_from["statistik:quartal_sprung"]` — GF-06 (train 41, couloir C2a)
 
 Code : `src/legacy/App.jsx` (4 lignes REMPLACÉES par les assembleuses de M4, fichier travail/M4/lignes/T41/GF-06.txt sur coord/bus-1111) : l.584 import `periodeSchreiben` + lecteur `quartalSprungAn` (via `stammSchalterAn`, déjà importé l.289) ; l.5731 la vue Quartal reçoit `zurQuartalsbilanz` ; l.12680 signature de `QuartalView` ; l.12727 le bouton « 📊 Quartalsbilanz ».
 Fonction pure du pas de période : `periodeSchritt` dans `src/modules/statistik/logic.js` (banc `src/__tests__/t41-c2a/gf06-periode-schritt.test.js`).
@@ -14,5 +14,5 @@ Pour qui a le droit `rentab` : un bouton « 📊 Quartalsbilanz » dans la vue Q
 Personne. Sans `rentab`, le bouton n'existe pas, sous AUS comme sous EIN.
 
 ## Basculer
-`… value || '{"statistik.quartal_sprung":"an"}'::jsonb …` ; retour : `value - 'statistik.quartal_sprung'`.
+`… value || '{"statistik:quartal_sprung":"an"}'::jsonb …` ; retour : `value - 'statistik:quartal_sprung'`.
 Texte neuf (allemand, à traduire) : « Quartalsbilanz ».

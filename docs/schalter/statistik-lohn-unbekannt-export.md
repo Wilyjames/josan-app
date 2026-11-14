@@ -1,4 +1,4 @@
-# Interrupteur `read_from["statistik.lohn_unbekannt_export"]` — GF-10 (train 41, couloir C2a, K4-Lücke G15)
+# Interrupteur `read_from["statistik:lohn_unbekannt_export"]` — GF-10 (train 41, couloir C2a, K4-Lücke G15)
 
 Code :
 - `src/modules/statistik/logic.js` : `rentabilitaetExportSicht`, `lohnUnbekanntExportAn`, `LOHN_UNBEKANNT_EXPORT_SCHALTER` (ligne du commentaire du CSV) ; `rentabilitaetCsv(res, { ohneLohn, hinweis })` écrit « unbekannt » au Lohn d'une ligne `lohnUnbekannt` et ferme le fichier par une ligne « Hinweis ».
@@ -26,5 +26,5 @@ Le drapeau par ligne `lohnFehlt` vient de `mitLohnkosten` (statistik/lohnkosten.
 Personne. Les montants ne changent pas ; seul ce que le fichier affirme.
 
 ## Basculer
-`… value || '{"statistik.lohn_unbekannt_export":"an"}'::jsonb …` ; retour : `value - 'statistik.lohn_unbekannt_export'`.
+`… value || '{"statistik:lohn_unbekannt_export":"an"}'::jsonb …` ; retour : `value - 'statistik:lohn_unbekannt_export'`.
 Textes neufs (allemand, à traduire) : « unbekannt », les trois motifs ci-dessus.

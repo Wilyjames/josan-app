@@ -1,4 +1,4 @@
-# Interrupteur `read_from["statistik.monat_ist_h"]` — F2 (train 41, couloir C2a, BA-07 F9)
+# Interrupteur `read_from["statistik:monat_ist_h"]` — F2 (train 41, couloir C2a, BA-07 F9)
 
 Code (ordre de M4 : 5C-R1 → 5C-R2 → F2 → libellé GF-06) : `src/modules/statistik/MonatView.jsx` (l'écran sorti par 5C-R2), 6 lignes remplacées : l'import (`istStunden.js`, `monatSchalter.js`) ; dans `MonatView` : la signature (`ist`, `befund`, montés par `{...props}`), `istH`, l'en-tête, la cellule `monat.ist-h`, le texte d'aide. Lecteur : `src/modules/statistik/monatSchalter.js` (`monatIstAn`, lecteur pur `lib/schalterKarte.js`). App.jsx n'est PAS touché.
 Calcul : `src/modules/statistik/istStunden.js` (déjà dans le gel ; banc `ba07-06-monat-ist-neben-plan`).
@@ -18,5 +18,5 @@ Après 5C-R2 (décision de M4). L'épingle T36 E1 (sha du texte de MonatView) es
 Personne.
 
 ## Basculer
-`… value || '{"statistik.monat_ist_h":"an"}'::jsonb …` ; retour : `value - 'statistik.monat_ist_h'`.
+`… value || '{"statistik:monat_ist_h":"an"}'::jsonb …` ; retour : `value - 'statistik:monat_ist_h'`.
 Textes neufs (allemand, à traduire) : « Ist h », « Netto h: Stunden aus dem Plan. Ist h: bestätigte Ist-Zeit, sonst Plan (n× Plan). … ».

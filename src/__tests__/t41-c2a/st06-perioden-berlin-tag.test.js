@@ -1,7 +1,7 @@
 // ============================================================
 //  ST-06 (train 41, couloir C2a) — le jour d'une période est le jour du
 //  calendrier (ISO nu) ou le jour de Berlin (horodatage), sous
-//  read_from["statistik.perioden_berlin_tag"]. AUS : new Date(iso), comme avant.
+//  read_from["statistik:perioden_berlin_tag"]. AUS : new Date(iso), comme avant.
 //  Le banc tourne dans un fuseau HORS de Berlin (New York) pour voir l'écart ;
 //  sous TZ=Europe/Berlin rien ne bouge. Monde inventé.
 // ============================================================
@@ -16,7 +16,7 @@ afterEach(() => _readFromFuerBank(null));
 const EIN = () => _readFromFuerBank({ [PERIODEN_BERLIN_TAG_SCHALTER]: "an" });
 
 describe("ST-06 · jour de Berlin des périodes", () => {
-  it("le nom de l'interrupteur", () => expect(PERIODEN_BERLIN_TAG_SCHALTER).toBe("statistik.perioden_berlin_tag"));
+  it("le nom de l'interrupteur", () => expect(PERIODEN_BERLIN_TAG_SCHALTER).toBe("statistik:perioden_berlin_tag"));
 
   it("AUS : la faute d'avant reste mesurée (le 1er janvier tombe en 2025 à New York)", () => {
     _readFromFuerBank({});
