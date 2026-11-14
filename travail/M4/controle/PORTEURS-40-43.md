@@ -149,3 +149,4 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 | P1 P17 part ZF-m4 | NON FAITE : migration 20261107157500 INTERDITE (règle dure, jamais posée) | M4 SYNC 11:20Z |
 
 **Contrôle 2026-11-14T11:27Z : 0 ligne des trains 40–42 sans porteur** (6 + 39 lignes du contrôle de 11:01Z toutes attribuées ; B8 couvert par P3 P25 ; P3 P66 couvert par P1 P40).
+| src/lib/geld.js | 41 | M5 chef-serveur-2 (KS-12) | écrivain unique (M4 13:29Z), quatre yeux a2-droits |

@@ -182,3 +182,23 @@ DÉCIDÉ (M4) : doublon de clé du 40 → VERLAUF (porteur de F6), au 40 ; P49 R
   - 42 : nachweis.js l.671 de lm (minijobGrenze(sd, monat)), PAS celle de le-b.
 - A.mig : P49 R1 (exception master + banc), R2 permis, RÜCKWEG sans DELETE.
 PROCHAINE ÉTAPE : fusion de kontrollen sur le verdict de SOCLE ; gel figé après liens, ba04-8 et domaene.
+
+## 13:29Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = @2e374e8ba3. Restent :
+- kontrollen @88723899cf (verdict de SOCLE attendu, + recalages 300→303 / 562→565) ;
+- liens (RAPPELS, à refaire sur le gel + kontrollen) ;
+- ba04-8 (M5 M1.a2-ma, m5/t39-ba048-1114, pas encore poussée) ;
+- domaene Tankbeleg (VERLAUF @055d0426d1 : pour l'instant le banc seul, le correctif est à venir).
+Prod err24 : 1 ligne (info).
+DÉCIDÉ (M4, 13:15–13:29Z) :
+- 433660 et 432970 refaites sans DELETE ; 433010 et 433130 acceptées (DELETE identiques à la prod, ajouts sans DELETE) ;
+- doublon de clé du 40 → VERLAUF ; akteNoetig.js → PERF (H7) seul ; K-CHAT-2 dans TROUS ;
+- geld.js → KS-12 écrivain unique, avec quatre yeux.
+À RÉPARTIR AUX FENÊTRES M4 :
+- ASM-41-42 :
+  - KS-07 (lignes T41/KS-07.txt après KS-09, banc @acbbe0e5c5) · ST-02 @091b7917a5 · m5/t41-material-1114 (MT-05 clé, MT-01, MT-02) · P85 @b3e1059131 · UK-08 @d5258e1c2b · P25 banc d'idempotence @ce7065b35f ;
+  - 42 : aud-d16 m5/t42-lm-1114-r @cce0c3c37b ;
+  - d2-veraltete : déjà vert au candidat, rien à faire.
+- ASM-40 : P3-P18 (23 lignes) déjà posées, ne pas reposer.
+- DIAG : registre de konfigSetzen à mettre à jour (le vert citait l'upsert mort ; preuve de P25 @ce7065b35f).
+PROCHAINE ÉTAPE : fusion de kontrollen, ba04-8 et domaene Tankbeleg dès leur rendu ; puis liens ; gel figé.
