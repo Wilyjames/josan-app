@@ -56,7 +56,7 @@ import { einsatzAdresse } from "./kwBelegung.js";
  *
  *  LE MÊME BALAYAGE QUE L'ÉCRAN, PARCE QUE C'EST LE SIEN. Une Schicht où
  *  personne n'est sur place (annulée, `niemandVorOrt`) ne réserve pas de lit
- *  (n°185), et le nom vient du plan : `abgerechnet` SEUL (hotfix 14.11). */
+ *  (n°185), et le nom vient du plan comme partout (`abgerechnet || gemeldet`). */
 function tageAusPlan(weeks) {
   const je = new Map();
   for (const w of weeks || [])
@@ -71,7 +71,7 @@ function tageAusPlan(weeks) {
         if (!iso) continue;
         for (const p of b.pers || []) {
           const pd = p.perDay && p.perDay[d];
-          const name = pd && pd.abgerechnet;   // hotfix 14.11 : abgerechnet als seul, jamais gemeldet
+          const name = pd && (pd.abgerechnet || pd.gemeldet);
           if (!name) continue;
           // R33 — UN HOMME, UN CHANTIER, UN DOSSIER. La clé était le texte BRUT :
           // « Alzey » / « Anton Muster » et « Alzey  » / « anton  muster » (deux
