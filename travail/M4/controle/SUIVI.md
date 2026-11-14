@@ -687,3 +687,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - CONTRÔLE NUMEROS → gel 2e374e8ba3 (règle M4) : seule 432590 manque sans raison. Les autres absentes du gel sont dans ORDRE-SQL 40/41 ou RETIRÉES.
 - Le 41 @c75ff7fa67 contient l'ancien 40 @6528c7044b, pas la tête du 40 → cascade 40 → 41 à refaire après le RENDU d'ASM-40.
 - A.mig, plan-b 433730 : proposition 433735 (greffe wkarte_sicht par maId) → M4 (reco CTRL : OUI).
+
+## 13:11Z
+- Coque MA 390 : prod 86cba9abef = candidat 41 (6 onglets, Profil par ≡ > avatar) → énoncé périmé, PERF le corrige. CLOS.
+- ASM-40 @cf9fc2ef3e : gel 2e374e8ba3 fusionné ; conflit maplan-e1.json (sha) → rouge attendu, épingle à régénérer sur la tête du 40 par le porteur P18 MaPlan ou s-maplan37 → M4/M5.
+- VERLAUF : GF-21 et MT-06 sans libellé ; PN-07 nachtrag_zahlung_erfasst → T41/PN-07-aktionen.txt « à poser après c3b ».
+- nav37 a daté « 13:20Z » à 13:10Z → correction demandée.
