@@ -240,13 +240,14 @@ export function schluesselTabelle(ids = []) {
 /** D14 (und C12 zweiter Teil) — DIE BEZIFFERTE LISTE FÜR DEN INHABER.
  *  Nummern, Zahlen und Kürzel. KEINE Namen, keine E-Mail, keine Telefonnummer
  *  und KEINE Klartext-ID (die IDs tragen hier Namen, siehe `kuerzel`). */
-export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Set(), testMuster = [], kontoBezug = new Set() } = {}) {
+export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Set(), testMuster = [], kontoBezug = null } = {}) {
   const doppel = doppelteAkten(mitarbeiter);
   const persNr = doppeltePersonalnummern(mitarbeiter);
   const ohne = ohneBezug(mitarbeiter, profile, bezug);
   const probe = probeAkten(mitarbeiter, bezug);
   // K1E-02 : Testkonten nur mit allen drei Merkmalen. `bezug` zählt für Konten
-  // mit (enger, nie weiter) ; `kontoBezug: null` (Export ohne Angabe) hält alle.
+  // mit (enger, nie weiter). `kontoBezug` fehlt oder ist null = UNGEPRÜFT: dann
+  // hält es alle (Standard null, Auflage R8 — kein Konto wird zu Unrecht Kandidat).
   const d15 = testKontoKandidaten({ profile, muster: testMuster, mitarbeiter,
     kontoBezug: kontoBezug == null ? null : [...kontoBezug, ...bezug] });
   const tests = d15.kandidaten;
