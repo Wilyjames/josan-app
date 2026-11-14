@@ -442,3 +442,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - GEL 40 : nav37 60 captures, 0 défaut (sur 6534be05d0) ; lignes Dispo du gel = prod (mesuré). Dernière condition du verrou : un complément court sur 5fc8653fd6 (gate-sweep.json, écran Diagnose). Puis verrou → staging → FEU.
 - M3 : lnp3 archivée, 2 fenêtres (ma-a, ma-b). Identité du bus : 0 commit « Claude » depuis 21:41Z.
 - err24 0.
+
+## 22:00Z · M4 modérateur
+- PASSATION FINIE : historique ASM-40 @d400d79444 vérifié → ancienne ASM-40 ARCHIVÉE. Les 14 anciennes fenêtres sont archivées.
