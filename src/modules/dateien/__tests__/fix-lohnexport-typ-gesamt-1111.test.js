@@ -27,6 +27,11 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
+// P11 (train 40) : le comportement est derrière read_from["lohn:export_gesamt_csv"] (AUS par défaut).
+// Les blocs ①–④ le jouent EIN ; le bloc ⑤ garde l'AUS (la porte d'avant, mot pour mot).
+const SCH = vi.hoisted(() => ({ an: true }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()),
+  schalterAn: (k) => (k === "lohn:export_gesamt_csv" ? SCH.an : false) }));
 import {
   exportTyp, exportSchluessel, lohnExportEintrag, lohnExportAblegen, lohnExportMeldung,
   glockenDateien, lohnExportRepository, EXPORT_TYPEN, LOHNEXPORT_KEY,
@@ -72,6 +77,7 @@ const ablegen = (art, ref, opt = {}) =>
 let warn;
 
 beforeEach(() => {
+  SCH.an = true;
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -189,5 +195,25 @@ describe("④ une porte inconnue ne se perd pas sans trace", () => {
       await expect(ablegen("csv", REF())).resolves.toBe(null);
     } finally { lohnExportRepository.hinterlegen = echt; }
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("⑤ P11 — interrupteur lohn:export_gesamt_csv AUS : la porte d'avant", () => {
+  it("AUS : « gesamt » retombe sous « GESAMT », clef sans variante, pas de typAusserListe", async () => {
+    SCH.an = false;
+    expect(exportTyp("gesamt", "Lohn-Monat")).toBe("GESAMT");
+    expect(exportTyp("csv", "Lohn-Monat")).toBe("CSV");
+    const e = lohnExportEintrag("gesamt", REF(), "a;b");
+    expect(e.typ).toBe("GESAMT");
+    expect(e.schluessel).toBe(`${MONAT}|GESAMT|`);
+    const r = await ablegen("gesamt", REF(), { inhalt: "a;b" });
+    expect(r && r.typAusserListe).toBeUndefined();
+    expect(lohnExportMeldung(r)).toBe(null);
+  });
+  it("EIN : le Gesamt est un CSV à sa clef propre", () => {
+    SCH.an = true;
+    const e = lohnExportEintrag("gesamt", REF(), "a;b");
+    expect(e.typ).toBe("CSV");
+    expect(e.schluessel).toBe(`${MONAT}|CSV||gesamt`);
   });
 });

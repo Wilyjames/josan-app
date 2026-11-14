@@ -45,7 +45,7 @@ import { dateLabel } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // P11 : interrupteur lohn:export_gesamt_csv
 import { DATEIEN_BEREICH } from "./repository.js";
 // 05.09.2026 · BEFUND LNS-L03 — le dépôt range DEUX paies (décision 29), et
 // c'est le module de la pièce qui dit laquelle. La règle est celle de la
@@ -152,7 +152,7 @@ export function exportTyp(art, modul) {
   if (m.startsWith("mitarbeiter-verlauf")) return "Verlauf";
   if (a === "datev") return "DATEV";
   if (a === "csv") return "CSV";
-  if (a === "gesamt") return "CSV";
+  if (a === "gesamt" && gesamtCsvAn()) return "CSV";   // P11 : AUS = le repli d'avant (« GESAMT »)
   if (a === "excel") return "Excel";
   if (a === "pdf") return "PDF";
   return a ? a.toUpperCase() : "Datei";
@@ -163,6 +163,12 @@ export function exportTyp(art, modul) {
  *  le serveur le refusera : il faut le DIRE, pas le laisser tomber. */
 export const exportTypBekannt = (typ) => EXPORT_TYPEN.includes(clean(typ));
 
+/** P11 (train 40) — interrupteur `read_from["lohn:export_gesamt_csv"]`, AUS par défaut.
+ *  AUS : exportTyp, la clef et le dépôt d'avant, mot pour mot. EIN : le Gesamt est
+ *  un CSV à sa propre clef, et un type hors liste se dit. Fiche : docs/schalter/lohn-export-gesamt-csv.md */
+export const LOHNEXPORT_GESAMT_SCHALTER = "lohn:export_gesamt_csv";
+function gesamtCsvAn() { try { return schalterAn(LOHNEXPORT_GESAMT_SCHALTER); } catch { return false; } }
+
 /** Les arts qui partagent le type d'une autre mais sont une AUTRE pièce. */
 export const EXPORT_VARIANTEN = ["gesamt"];
 
@@ -170,6 +176,7 @@ export const EXPORT_VARIANTEN = ["gesamt"];
  *  d'avant le 12.11 rangée sous le type « GESAMT » est la même variante : sa
  *  clef se recalcule à la relecture, et le Gesamt suivant la remplace bien. */
 export function exportVariante(e = {}) {
+  if (!gesamtCsvAn()) return "";   // P11 : AUS = pas de variante, la clef d'avant
   const a = clean((e || {}).art).toLowerCase();
   if (EXPORT_VARIANTEN.includes(a)) return a;
   const t = clean((e || {}).typ).toLowerCase();
@@ -442,7 +449,7 @@ const _lohnExportRepositoryRoh = {
     // FIX-LOHNEXPORT-TYP — UNE PORTE INCONNUE NE DISPARAÎT PAS, ET NE SE TAIT
     // PLUS. La pièce reste au dépôt (c'est sa trace), mais le serveur ne la
     // prendra pas (`lohn_exporte_typ`). Avant le 12.11, ce refus était muet.
-    if (!exportTypBekannt(neu.typ)) {
+    if (gesamtCsvAn() && !exportTypBekannt(neu.typ)) {   // P11 : AUS = le retour d'avant
       console.warn(`[dateien] Lohn-Export: Typ „${neu.typ}“ (art „${clean(neu.art)}“) ist nicht in `
         + `lohn_exporte_typ (${EXPORT_TYPEN.join(", ")}) — die Ablage wird vom Server abgelehnt`, { id, schluessel });
       return { eintrag: neu, ersetzt: abgeloest, anzahlErsetzt: vorher.length,
