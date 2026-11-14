@@ -1577,6 +1577,9 @@
       "funktion:kvs_azkeinstellungen_paritaet()",
       "koerper:kvs_azkeinstellungen(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_azkeinstellungen_paritaet()"
+    ],
+    "20261113433270": [
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
     ]
   },
   "jamais": {
