@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 15 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 16 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -142,6 +142,19 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | D26 | branches de code en TRI : l-revue-b, ba-01-ma (et mod-tutorial, l-audit-mix, fix-verw-2 : voir 0.g / 0.h) | PAS EN PROD : m2/l-revue-b-39-1113@9a17bb3528, m1/ba-01-ma-39-1113@24ddf42099 (05:56Z), m1/ba-01-ma-propre-1112@d6037fbe43 ni en prod ni au 39 |
 | D26 | ABANDON déclaré : 429910, 429880, 431370 koepfe-direkt | 429910 DÉJÀ EN PROD sous 431350 ; 429880 et 431370 : REPRIS par le verdict plus tardif h0qw (19:50Z) « PRIS au 39 si apport » / « PRIS » — voir 0.h |
 | contrôle « LOT EN PROD par une autre branche » | lignes à contenu 0 % mais lot déclaré en prod | vérifiées à la main pour le code de l'app : m1/t10-1112@7de99897b9 (src/modules/unterkunft/kautionSchluessel.js) AU 39 seulement, PAS EN PROD ; m1/ba-19-t38r16-1113@b909d071fb : purge R2 432380 PAS EN PROD (432340 en prod) ; m2/josan-ja7-rp-1112@88f6c955cc : DOUBLON déclaré de @85432aea74, qui EST en prod (src/modules/assistent/vorwarnen.js @86cba9abef) ; T18 : workers/sicherung et scripts/sicherung/hochladen.mjs en prod, .github/workflows/sicherung-taeglich.yml absent (workflow « éteint sans GO ») ; les autres lignes à 0 % ne portent que scripts, mesures, captures ou patches (aucun code de l'app) |
+
+### 0.j CORRECTION de la section « REMPLACÉ » (règle automatique trompée : « remplacer N lignes » n'est pas « lot remplacé »)
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| 20261114T010947Z-M2_chef-37-M4-ol4w | L-D7 v2 : droit « Lohnfreigabe brutto » (migration 433000 + kvEigen.js) | PAS EN PROD : m4/r-paie-ld7-39-1113@11e86fb780 ni en prod ni au 39 ; supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql absent de @86cba9abef et @536a7f2678 |
+| 20261113T121344Z-M1_ba-24-M2_s-lib37-a7hb | FAUTE-14 doublons : réattribuer un doublon (duplikatNeuZuordnen.js neuf) | PAS EN PROD : m2/a2-plan-09-nacht-1113@a51c55cd1f ni en prod ni au 39 ; src/lib/duplikatNeuZuordnen.js absent de @86cba9abef et @536a7f2678 |
+| 20261114T033403Z-M2_chef-serveur-2-M2_chef-37-ndil | chunk-plan 39 : 140 → 127 fichiers (performance de chargement) | PAS EN PROD : m2/chef-serveur-2-chunkplan-39-1114@26563862fb ni en prod ni au 39 ; « demodata » absent de scripts/lib/chunk-plan.mjs @86cba9abef |
+| 20261112T110451Z-M2_fautes-app-M2_smart-f3-c4q4 | W12-var : 5 remplacements styles.js + maPremium.js:126 | PAS EN PROD sous cette branche : m3/css-var-1112@36b3475d66 ni en prod ni au 39 ; reprise éventuelle par css-finir (VERDICT 20261112T205333Z) non vérifiée |
+| m1/ba-01-ma-39-1113@24ddf42099, m3/paie-39-d15-1113@bff1f868d8 | wagons du 39 (a2-ma, D15) | AU 39 en version antérieure (ba-01-ma @c59c229e75, D15 @0bcc3d8bb7 dans l'historique de @536a7f2678) ; les têtes plus récentes ne sont pas montées (halte) |
+| m3/paie-39-d13-1113@4a470c5e4e, m2/s-koord-d3-39-1113@d1daac97e4, m1/ba-22-d5-39-1113@a25007278a | wagons du 39 (D13, D3 koord, D5) | PAS EN PROD ni au 39 en tête ; lots du 39 non montés (halte) |
+| m3/t28-39-1114@96ccacf84f, m3/t31-39-1113@1a31f73280 | mes lots T28 / T31 | PAS EN PROD ni au 39 (livrés sous halte) |
+| m2/p-off-l-*, m2/p-tl-l-*, m2/chef-profils-2-1111, m3/audit-admin-1111, m1/rendu-37-1113, m2/fuehrerschein-maske-1112 | profils / outils / étage 1 du permis | vrai remplacement : fuehrerschein-maske remplacé par m2/fuehrerschein-tl-el-1112 (EN PROD, voir 0.f) ; les autres ne portent que scripts et rapports |
 
 ### 0.c Premières lignes vérifiées
 
