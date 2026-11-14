@@ -1,0 +1,17 @@
+# P3-P59 · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source feat/qcm-m2 @f7c48f8e4c (RÉÉCRIT : `upcoming` n'existe plus dans le gel, la carte est bâtie depuis nextShifts)
+# REMPLACEMENT seul, 0 insertion. 2 lignes. Déposé par M3.ma-a (couloir C-MA-a). Clé ma:heute_karte, AUS.
+# Le code de la ligne 19591 est inséré AVANT le commentaire « // K1-BAU-SIGNATUR » de fin de ligne, pas après (sinon il tombe dans le commentaire).
+# Aucune de ces lignes n'est touchée par mes P55/P56/P57.
+
+--- LIGNE 129   (P59 MSK.A : l'app complète pose « Heute » et la prochaine mission sur le téléphone (ma/maSchale.js la lit))
+ANCIEN:
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+NOUVEAU:
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+
+--- LIGNE 19591   (P59 MSK.A : la carte est posée, sous interrupteur éteint et jamais en vue empruntée)
+ANCIEN:
+  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
+NOUVEAU:
+  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);/* QCM MSK.A (30.10.2026) — la carte « Heute » du démarrage allégé. JAMAIS sous nurLesen/viewAs : elle porte le compte CONNECTÉ, et en vue empruntée elle appartiendrait au mauvais — le cas « téléphone partagé ». Interrupteur ma:heute_karte, ÉTEINT : rien n'est posé tant qu'il l'est. */const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell();const maHeuteAn=useMemo(()=>{try{return kastenKarte(HEUTE_KARTE_SCHALTER)==="an";}catch{return false;}},[]);useEffect(()=>{if(!maHeuteKonto||!maHeuteAn)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit})),konto:maHeuteKonto,heute:isoDay(new Date())}),undefined,{schalter:true});},[data,name,maHeuteKonto,maHeuteAn]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
+
