@@ -33,7 +33,7 @@ Ce tableau ne juge que la PARTIE MIGRATION d'une branche. Le reste (fichiers d'a
 | 20261031123400 qcm_d12_backfill_nur_leere | feat/qcm-los-d2 | ABANDON (décision) | M4 …hbwx |
 | 20261101570100 / 570150 zeile_c_blob_aus (+delta) ; 570200 zeile_d_freigabe_azk | feat/r3638-zeile-c, feat/r3638-zeile-d | LAISSÉ (hors train) | E7 C : changement d'architecture, liste M4 avec D8 ; à mettre au programme d'après l'audit, PAS en l'état |
 | 20261103180395 s2_idle_in_transaction_timeout | audit/vorschlag-g4a-tote-tabellen | DÉJÀ (geste hors migration) | E1 v3 (a/mig-1111 @5893dce5b7) ; le fichier est dans supabase/vorschlaege/ exprès (AUD-BACK-G6-030) : NE JAMAIS le remettre en migration |
-| 20261106150500 wa_ohne_schluessel (corps 67660d7a ; la variante 3521459c de coord/hotfix-schicht-x-mae est plus ancienne) | 11 branches coord/hotfix-schicht-*, coord/ma-erreichbarkeit*, coord/mae-*, coord/notif-a3 | REPRIS AU 39 (D5) | 20261113432940 (git mv, corps 67660d7a) — À VÉRIFIER : présent dans le 39 ? (absent de a/train39b @536a7f2678 à 05:00Z) |
+| 20261106150500 wa_ohne_schluessel (corps 67660d7a ; la variante 3521459c de coord/hotfix-schicht-x-mae est plus ancienne) | 11 branches coord/hotfix-schicht-*, coord/ma-erreichbarkeit*, coord/mae-*, coord/notif-a3 | REPRIS AU 39 (D5) | 20261113432940 (git mv, corps 67660d7a) — sur m1/ba-22-d5-39-1113, pas encore monté |
 | 20261106150700 wa_ohne_umbenennen | 7 branches coord/* | REPRIS AU 39 (D5), PAS tel quel | 20261113432950 (redéfinit mitarbeiter_umbenennen depuis le corps 20261112418520) |
 | 20261107135300 + 135400 t1 koordination garde | coord/koord-garde-t1, coord/gf-projekte-t25b | REPRIS AU 39 (D3) | 20261113432920 v2 (corps final de 135400, inclut 135300) |
 | 20261107155100 lohn_mineurs_lohnfreigabe_ohne_brutto ; 190100 lohn_ouverts_ld7_freigabe_ohne_betrag | coord/lohn-mineurs, coord/lohn-ouverts | REPRIS (L-D7 v2) | 20261113433000 ld7_lohnfreigabe_brutto_recht (m4/r-paie-ld7-39-1113, OUI tient) — à confirmer par r-paie : 433000 couvre-t-elle les deux ? |
@@ -51,7 +51,7 @@ Ce tableau ne juge que la PARTIE MIGRATION d'une branche. Le reste (fichiers d'a
 1. **F94 (À REPRENDRE)** : une migration d'ajout seul au standard du catalogue. C'est un défaut réel sur l'écran des droits.
 2. **Dérive git ↔ prod** : 433070 et 433080 sont posées en prod mais absentes du git de la prod.
 3. **Dérive staging** à vérifier : 20261108270900 (et, si E3 est joué un jour, les 2 tables de sauvegarde).
-4. **D5** : 432940 et 432950 sont annoncées au 39 mais absentes de a/train39b @536a7f2678. Les retrouver.
+4. **Reprises du 39 encore sur leurs branches** (normal avant le gel, à monter quand la HALTE est levée) : 432940 et 432950 (D5, m1/ba-22-d5-39-1113), 432970 à 432990 (E7), 433000 (L-D7), 433010, 433050. Aucune n'est encore dans a/train39b @536a7f2678.
 5. **L-D7** : 433000 couvre-t-elle 155100 ET 190100 ? r-paie doit confirmer.
 6. **zeile_c/d** : un lot d'architecture, à décider. Pas en l'état.
 7. Les 89 fichiers (A) et les fichiers « remplacés » : aucune branche ne doit les fusionner. Le trieur d'une branche qui les porte écrit « DÉJÀ (migration posée, version de branche ignorée) » pour la partie migration.
