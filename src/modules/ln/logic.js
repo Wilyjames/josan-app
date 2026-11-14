@@ -628,3 +628,28 @@ export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute
       baustelle: e.baustelle, funktion: e.funktion, status: e.status, motiv: e.motiv || "" }))
     .sort((a, b) => a.datum.localeCompare(b.datum));
 }
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026) — LA CLÔTURE LIT LA PÉRIODE.
+//  Le jour d'une Schicht sans Nachweis propre est COUVERT quand un Nachweis
+//  ACCEPTÉ d'un autre jour de la même Baustellenbox porte une période qui
+//  l'englobe (même règle que `deckenderLn`, n°207, mais seulement les états
+//  acceptés : la clôture ne se contente pas d'un dépôt à prüfen). `iso` : le
+//  jour civil (AAAA-MM-JJ), une Date locale ou une chaîne ISO.
+//  Lu par abschluss/logic.js sous AN de `ln:vorbereitet_nur_auf_wunsch` seul.
+// ============================================================
+export function lnTagAkzeptiertGedeckt(lnState, { tag, bi, iso, key } = {}) {
+  if (!lnState || !tag || bi == null || bi === "") return null;
+  const jour = iso instanceof Date ? isoDay(iso) : String(iso || "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return null;
+  const prefix = `${tag}|${bi}|`;
+  for (const k of Object.keys(lnState)) {
+    if (k === key || !k.startsWith(prefix) || !/^\d+$/.test(k.slice(prefix.length))) continue;
+    const r = lnState[k];
+    if (!r || !LN_AKZEPTIERT_ST.includes(r.st)) continue;
+    const z = r.zeitraum;
+    if (!z || !z.von || !z.bis) continue;
+    if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
+  }
+  return null;
+}

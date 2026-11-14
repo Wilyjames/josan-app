@@ -27,7 +27,7 @@ import { gemerkt, wochenFuerMonate } from "../planSelektoren.js";
 import { wochenMonate } from "../bugs947/monatsgarde.js";
 import { monthKey, dayDate, isoDay } from "../dates.js";
 import { namensSchluessel } from "../format.js";
-import { arbzgMap, qualisMitDokumenten } from "../planungsAssistent.js";
+import { qualisMitDokumenten } from "../planungsAssistent.js"; import { arbzgMapGeregelt } from "../../modules/assistent/arbzgRegelung.js";   // HOTFIX 13.11 : Arbeitszeitregelung AUS → pas de carte ArbZG
 import { baustellenPersonal } from "../einsatzbereich.js";
 import { maByName } from "../lohn.js";
 import { vorwocheVon } from "../wochenplanZeilen.js";
@@ -164,7 +164,7 @@ export function assistentCtxFuer(q) {
     const week = wocheVon(dd);
     if (!week) return null;
     if (!proWoche.has(week)) {
-      const arbzg = arbzgMap(week);
+      const arbzg = arbzgMapGeregelt(week);
       proWoche.set(week, {
         arbzg,
         monatsMinuten: monatsMinutenVon(data, week),

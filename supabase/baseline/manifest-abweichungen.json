@@ -1335,6 +1335,10 @@
       "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
       "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
     ],
+    "20261113432680": [
+      "funktion:arbzg_regelung_setzen(p_an boolean)",
+      "koerper:arbzg_regelung_setzen(p_an boolean)"
+    ],
     "20261113433070": [
       "funktion:d8_ohne_zuweisungen()",
       "koerper:d8_ohne_zuweisungen()",
