@@ -133,3 +133,10 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 ## E74-quinquies — CTRL · 13:01:15Z
 - 6 messages (SOCLE, DIAG, A11Y, ASM-41-42, ASM-40, M4) portent « 12:59Z ». J'avais appelé date -u DANS LE MÊME LOT, donc sans pouvoir lire sa réponse avant d'écrire, et il donnait 13:01:02Z : 2 min de retard. J'ai aussi annoncé la passe « 13:11Z », alors qu'elle part à 13:14Z.
 - La règle d'E74-quater était FAUSSE : dans le même lot, on ne voit pas la réponse. Règle corrigée : (1) appeler date -u seul, (2) LIRE la réponse, (3) écrire les messages juste après avec cette heure, sans arrondir vers le haut.
+
+## E79 — CTRL, E4 passé « en bloc » sans voir que la branche SOCLE contient toute la SQL du 42 · 13:02Z
+- À 12:57Z, j'ai dit à ASM-41-42 de prendre m4/t42-socle-1114 @fbe11b76e0 « en entier ». Or cette branche contient toute la SQL v2 du 42 (433610→433790), y compris 433745 P101 v1, dont le droit est REFUSÉ. Corrigé à 13:01Z : bloc SQL A.mig (@467710f794) sans 433745 + delta client SOCLE fbe11b76e0 seul.
+- Anti-récidive : avant de dire « prends la branche », lister les migrations qu'elle apporte (git ls-tree … supabase/migrations contre le candidat).
+
+## Écart d'ordre de tâches — a2-droits · 13:02Z
+- La relecture A16 + 433615, demandée en premier à 12:39Z et rappelée 3 fois, est passée après P101, A22 et P04–P07. Verdict rendu à 13:00Z, avant la passe : la bascule vers SOCLE (M4 12:59Z) ne s'applique pas. a2-droits dit que mes rappels étaient en file pendant son travail.

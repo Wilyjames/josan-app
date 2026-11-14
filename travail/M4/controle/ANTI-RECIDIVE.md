@@ -42,3 +42,5 @@
 - SOCLE E3 (12:32Z) : pour prouver un rouge, ne jamais SUPPRIMER un fichier neuf non commis. Le copier de côté (cp), puis le remettre. Même famille que le piège n°3.
 
 - E74-quinquies (13:01:15Z) : date -u dans un appel SEUL, lire la réponse, puis écrire les messages avec cette heure. Ne jamais mettre date -u dans le même lot que les messages, ni écrire une heure avant d'avoir lu la sortie.
+
+- E79 (13:02Z) : avant de faire prendre une branche entière, lister ce qu'elle apporte en plus du candidat (git diff --name-only <candidat> <branche> -- supabase/migrations), surtout quand elle a fusionné une autre branche.
