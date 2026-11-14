@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 11 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 12 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -111,7 +111,9 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | m1/ba-04-chantier-2-1111@54bf442e1a | Unterkunft : Soll du mois au prorata des jours (aup-uk-03) | DÉJÀ EN PROD (par contenu) : commentaire aup-uk-03 dans src/modules/dokumentation/buecher/unterkunft.js @86cba9abef |
 | m2/s-lib37-waise-brouillon-1113@d33aa0e24f | migration « datei waise » | DÉJÀ EN PROD (dépôt) : une migration *waise* dans supabase/migrations @86cba9abef (numéro final, non le 439990 brouillon) |
 | m3/t36-w1-37-1113@709dfbf88f | Speicher : vue « tous les fichiers » (W1-38) | PAS EN PROD : src/modules/dateien/speicherAlle.js absent de @86cba9abef et de @536a7f2678 ; déjà listé dans le RENDU 20261114T044128Z (11 lots du 38 absents) |
-| m2/fautes-app-nw-1112, m2/preuve-34-ensemble-1112, m1/ba-04-chantier-1111, m2/zero-g10-verlauf-maske-1111 | divers | NON VÉRIFIÉ À LA MAIN : mesure par contenu PAS EN PROD ou PARTIEL, à reprendre |
+| m1/ba-04-chantier-1111@0e9e7fe4dd (et wagon 1 @f594927c7b) | projekte F1–F13, H2/H3 krank, Lohn-Monat | PAS EN PROD : ni @f594927c7b ni @0e9e7fe4dd ancêtres de @86cba9abef ou @536a7f2678 ; src/modules/durchfuehrung/krankZurueck.js, src/modules/projekte/lvGesendet.js, lvNachtragTuer.js, feldWert.js absents de @86cba9abef ; déjà compté par AX1-m1-2 (19 À REPRENDRE, RENDU 20261114T051950Z) |
+| m2/zero-g10-verlauf-maske-1111@02e5d83bde | masque Lohn du Verlauf côté serveur (429910) | DÉJÀ EN PROD sous un autre numéro : supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql et 20261112431410 @86cba9abef ; LAISSÉ par h0qw « 429910 (posé sous 431350) » |
+| m2/fautes-app-nw-1112@f8b8e63c4b, m2/preuve-34-ensemble-1112@0c3793fefb | fautes app (hors ligne, material, LN) | PARTIEL : fichiers neufs material/LN/Postfach/Gerät présents @86cba9abef ; src/data/netzTot.js absent, la notion est reprise dans src/AuthGate.jsx:669 (`notausgangRef.netzTot`) ; reste non détaillé |
 
 ### 0.h VERDICT FINAL « ABANDONNÉS » (inbox/M2.chef-37/20261113T195048Z-M4-M2_chef-37-h0qw.md, tranché sur demande du propriétaire) — items PRIS au 39
 
