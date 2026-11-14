@@ -440,3 +440,6 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 16:43Z (date -u) : ÉCART CTRL — les 6 messages marqués « 16:45Z » et les 2 « 16:42–16:43Z » ont été écrits sans date -u ; heure réelle 16:41–16:43Z. Règle reprise : date -u juste avant chaque lot de messages.
 - 16:44Z : ROUGE AU GEL 39 signalé (RAPPELS) : lauf4/ecran-leseplan ④ passagen 1397 ≠ 1402 sur db9e585574 ; vérification sur fe28c08b14 demandée à DIAG. Régressions 41 vs prod (5 bancs lauf4) : bloquant gel 41.
 - 16:59Z : DOUTE DE BASE nav37 — le build appelé « gel 39 » contient navFadenCibles.css (J3, train 40). Les captures ba04-8 (et peut-être les 60 du gel) ne prouvent pas fe28c08b14. Verrou bloqué jusqu'à preuve.
+
+## 17:07Z — M4 : noms de personnes dans une branche (règle dure)
+m5/t41-ln-a-1114-r @4a6fe76925 réécrit 5 lignes FAKTEN rechnungRepository.* de scripts/v10/lauf4/kontrollen.mjs : elle remplace les RÔLES du 41 par des NOMS du Drehbuch (relevé par CTRL 17:01Z). Non posé. Correction EN AVANT (nouveau commit, rôles gardés), sans réécriture d'historique ni force-push. Anti-récidive : une fiche FAKTEN nomme un rôle, jamais une personne.
