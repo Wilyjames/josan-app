@@ -66,3 +66,4 @@ Types : **A** = allumage de clé ; **G** = geste (staging/prod, propriétaire ou
 - Abandons (X) : SM-16, SM-18, PN-21, PN-22, PN-23, ST-13, UK-14 (couvert) — rien à fusionner ; à garder visibles.
 - UK-11 : « 43 → 41 » : item déplacé au 41 (C8) ; vérifier qu'il est bien dans TRAIN-41.
 
+| + | GF-05 (433790) | droit GF : rejouer le fichier à l'allumage, APRÈS B5 étape 1 (433060) posée et interrupteur B5 « an » (A.mig 11:55Z) | — | G | B5 41 posé + allumé | — | à préparer |
