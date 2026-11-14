@@ -35,3 +35,4 @@
 
 - SOCLE (piège n°3, 12:05Z) : `git checkout <commit> -- <fichier>` pour prouver un rouge met AUSSI cette version dans l'INDEX. Après une telle preuve : `git diff --cached` AVANT le commit suivant ; préférer `cp` d'une copie de côté. (083bf73cf3 avait annulé I3 ; réparé par 3d39495021.)
 - E74 (CTRL) : `date -u` juste avant d'écrire une heure, dans un fichier ET dans un message ; jamais une heure estimée d'après une notification.
+- SOCLE (12:25Z) : tout wagon qui ajoute un motif, un attrapeur ou une clé gardée sur l'appareil doit s'attendre à un banc-garde à liste EXACTE (n404, n339, GEMERKTE_SCHALTER) : mettre le compte à jour avec la raison de chaque entrée, et PROUVER la garde dans les deux sens (une entrée fausse de plus → rouge). Jamais assouplir la garde.
