@@ -170,3 +170,9 @@
 - PERF 4y68 : 39 ne ralentit pas le client ; seul écart = 40 woche_archivieren. Lectures prod M6 (1u0s/b0mj) : 427 clés déposées ; RPC dokumente 2-4 s moy. (cumul depuis 22.10).
 - Hotfix @613c0fcc28 (abMaId ok). Question textes « wie gemeldet » App.jsx 10836/16094 → M4 (avis M6 : paie, ne pas toucher).
 - Attente décision M4 lenteur. err24 prod : 2 lignes anciennes.
+
+## 23:21Z (date -u 23:21:37Z)
+- REMÈDE 1 FAIT : planung:woche_archivieren aus — staging 23:19:58Z (880d0a… → 1b7e76…), prod 23:20:13Z (5b8136… → fe98c2…), 1 clé changée chaque fois. RENDU csfk / m8rr. err24 immédiat 0.
+- FAUTE GRAVE : FEU c8or, phrase 00zd, verrou czem reçus 23:02-23:03Z, acquittés à 23:05Z SANS lecture par ma boucle ack groupée → 17 min de retard. Règle : n'acquitter que les ids lus, un par un, jamais une liste relue après coup.
+- Propriétaire (M4 lcgf) : abgerechnet vide = même personne ; qyfa annulé ; hotfix recadré → socle-reseau (aaaz), fichier:ligne de l'écran fautif d'abord.
+- En cours : preuve 0 GET plan_wochen deleted_at à 23:30Z (base : 41 entre 22:40 et 23:20Z) ; pgss T+10 à 23:22:40Z.
