@@ -157,7 +157,15 @@ const URL_PARAM_RE = /([a-z][a-z0-9+.-]*:\/\/[^\s?#]*)[?#][^\s]*/gi;
 //  traité AVANT `UUID_RE` et `ZAHL_RE` pour qu'aucune des deux ne le morde en
 //  chemin et ne l'empêche d'être reconnu comme jeton.
 // ------------------------------------------------------------
-const REL_PARAM_RE = /(^|[\s"'(<])(\/[^\s?#"'()<>]*)[?#][^\s"'()<>]*/g;
+//  Réserve de la relecture DIAG (14.11, …t7ap) : la frontière ne connaissait
+//  que l'espace, le guillemet, la parenthèse et le chevron. Un chemin collé à
+//  « = », « : », « [ », « , » ou à un accent grave gardait donc sa query —
+//  « url=/rest/v1/x?apikey=… », « GET:/auth/v1/token?refresh_token=… »,
+//  « [/rest/v1/plan?select=*] ». Le deuxième cas est le plus coûteux : un
+//  refresh token n'est PAS un JWT, `JWT_RE` ne le voit pas, et il sortait
+//  entier. Les crochets sont aussi exclus des deux classes de fin, pour qu'un
+//  « ] » fermant reste à sa place au lieu de partir avec la query.
+const REL_PARAM_RE = /(^|[\s"'(<=:,[`])(\/[^\s?#"'()<>[\]]*)[?#][^\s"'()<>[\]]*/g;
 const JWT_RE = /\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]{5,})?/g;
 
 /** Nettoie un texte avant qu'il quitte l'appareil. Fonction pure. */
