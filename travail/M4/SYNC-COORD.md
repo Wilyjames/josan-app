@@ -459,3 +459,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 22:30Z · M4 modérateur
 - FEU ÉCRIT PROD 40 donné (@5fc8653fd6). Staging +2/+15 = 0, prod 0. Hotfix Unterkunft + voiture confié à SOCLE-RESEAU (M6), après la prod du 40.
 - M3 : rien de neuf. err24 prod 0, staging 0.
+
+## 22:46Z · M4 modérateur
+- PROD 40 FAITE (14/14, 1001, index-D1oSZj9M.js, err24 0) ; +15 en attente, puis verrou rendu.
+- Hotfix Unterkunft/voiture/Tankgeld : propriétaire « vide = personne » ; id = abMaId ; SOCLE-RESEAU. Audit DIAG → APRES-43 (ABGERECHNET-PARTOUT).
