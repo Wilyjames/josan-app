@@ -470,3 +470,9 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T18:55:09Z — organisation (ordre du propriétaire relayé par M4 18:54Z)
 - Toute communication par outils/bus.mjs ; une seule source de vérité (plan/, controle/, NUMEROS, fen/commun.txt). Écart relevé : VERLAUF a déposé sa ligne PROPRE dans travail/M6.ctrl/PROPRE-VERLAUF.txt et ASM-40 dans inbox/M6.ctrl/PROPRE-ASM-40.md à la main (sans en-tête) → corrigé en avant : désormais bus.mjs seul.
+
+## 2026-11-14T19:24:01Z — nom de personne dans le CORPS d'un commit (M3.plan-b)
+- 91cbddfd2c (m3/t42b-plan-b-1114) porte un nom de personne dans son message ; fichiers nettoyés par 7fbf050cc1 ; pas de réécriture (règle). Ancêtre d'AUCUN candidat (M4 19:23Z). Règle : m3/t42b-plan-b-1114 n'entre au 42 que par SQUASH à message neutre ; jamais merge ni cerise de 91cbddfd2c. Contrôle CTRL à chaque pose : `git merge-base --is-ancestor 91cbddfd2c <42>` doit être faux.
+
+## 2026-11-14T19:24:01Z — heures fausses chez M5 (déclaré par M5 lui-même)
+- Messages M5 datés « 19:10Z » écrits à 19:07Z. Corrigé en avant (date -u avant chaque message).
