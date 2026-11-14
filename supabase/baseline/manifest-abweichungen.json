@@ -1144,6 +1144,9 @@
       "koerper:presence_genehmigt_pruefen()",
       "koerper:schicht_storno_benachrichtigen()",
       "koerper:schicht_version_sync()"
+    ],
+    "20261113433080": [
+      "koerper:push_nicht_stoeren_lage(p_ids uuid[])"
     ]
   },
   "jamais": {

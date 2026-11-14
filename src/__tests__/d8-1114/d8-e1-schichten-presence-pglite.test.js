@@ -17,6 +17,8 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const MIG = "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql";
+/** 433080 exige 433070 (garde d'ordre) : un monde SANS 433070 la saute aussi. */
+const SUITE = ["20261113433080_d8_e3_push_nicht_stoeren_ohne_zuweisungen.sql"].filter((f) => fs.existsSync(path.join(process.cwd(), "supabase/migrations", f)));
 const MA = "00000000-0000-4000-8000-0000000d8001";
 const BAU = "00000000-0000-4000-8000-0000000d8b01";
 const SCH = "00000000-0000-4000-8000-0000000d8501";
@@ -70,7 +72,7 @@ describe("D8 433070 · trois déclencheurs sans zuweisungen, sous AUS", () => {
   let ohne, mit;
   beforeAll(async () => {
     expect(fs.existsSync(path.join(process.cwd(), "supabase/migrations", MIG)), "433070 est dans l'arbre").toBe(true);
-    ohne = await welt([MIG]); mit = await welt([]);
+    ohne = await welt([MIG, ...SUITE]); mit = await welt([]);
   }, 600000);
   afterAll(async () => { await ohne?.close(); await mit?.close(); });
 
