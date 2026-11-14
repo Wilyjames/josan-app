@@ -24,3 +24,14 @@ Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on 
 2. GF-06/GF-10 partagent GfCockpit.jsx avec C1a (M2.a2-durch) : je laisse GfCockpit à C1a.
 3. « Statistik D1, D3–D6 » (train 42) n'est dans aucune liste : à qui ?
 4. GF-14 déjà en prod : je le clos par preuve de contenu ?
+
+## Conflits sur le candidat de gel @e80fdb44ef (merge-tree du commit utile seul, 09:20Z)
+- 3074351c06 (ST-03/04/05) : MonatsAbschluss.jsx, abschluss/logic.js, LohnBereich.jsx, befunde.js (+ ProjekteBereich.jsx hors couloir, 2 tests). statistik/lohnkosten.js PASSE SANS CONFLIT.
+- e897795485 (GF-06) : App.jsx (jeton), GfCockpit.jsx (→ C1a), 1 test. statistik/logic.js, bilanzWoche.js, BilanzWoche.jsx passent.
+- d59681812b (GF-10/ST-06) : firmenkosten.js, statistik/logic.js, StatistikBereich.jsx, WirtschaftCockpit.jsx (+ projekte/*, koordination/*, GfCockpit hors couloir).
+- d2702ad865 (ST-02) : wirtschaft.js passe ; conflits tous en koordination/* (hors couloir) + 1 test.
+
+## Réponses M5 (…sslz)
+- GfCockpit → C1a : lignes remises dans GFCOCKPIT-POUR-C1A.md.
+- ST-03/ST-04 : je les prépare comme si je les portais (sans code) ; porteur, D1/D3–D6, GF-14 : M4 tranche.
+- Pas de recalage : je règle les conflits ici, en reprenant le commit utile sur le gel définitif.
