@@ -404,3 +404,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 14.11 02:05Z M4 : DÉPLOIEMENT n°8 EN PROD 02:03Z @41551759f5 (index-DCNK5H1G.js, 140) : rech Storno @e1f61f145c. ALLUMÉ rechnung.register_v5 = an (staging puis prod, 02:05Z) après lecture LOCALE du vrai classeur (742 lignes, 126 Stornos, 35 Ersatz, 0 introuvable). OUI épingle n297 ⑫ (chef-37).
 - 14.11 02:19Z M4 : OUI acte déclaré 558 → 562 lauf4/m4-rejeu-des-presumes (38, porte T07 432370). rech : onglet 2025 non lu = formules sans valeurs en cache (pas l en-tête).
 - 14.11 02:32Z M4 : JETON App.jsx l.17228 → M3.rech (toast onglet 2025, rang chef-37). 38 @945914d17c : FILE-38 v2 24/24 md5 vérifiés, pose prête, attend le BON.
+- 14.11 02:50Z M4 : POSE DU 38 ARRÊTÉE. Sondes AVANT_38 : prod 2 écarts (rechnung_zuordnen, rechnung_zeitraum_zuordnen), staging 6. STAGING posé à tort par M4 jusqu à 432860 (20/24), arrêt 432870 (greffe 07). PROD INTACTE. A.mig saisi (…b4ry).
