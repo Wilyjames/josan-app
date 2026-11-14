@@ -1,47 +1,6 @@
-# T40 · PN-14 (T51 W1 : pastille Projekt·Los du Kasten et facette « Projekt » du Wochenplan) — M2.chef-37, couloir C3a
-# base : candidats du gel 39 @aaade41fde ET @a8be01e1b9 — les 6 numéros sont identiques sur les deux (revérifiés 11:57Z) ; 6 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes. styles.js, roles.js, backup.js : 0.
-# source : a/u-app3-t51w1-1112 @4d9eb12055. Les 4 fichiers projekte (EinsatzProjektChip.jsx, ProjektFacette.jsx, einsatzProjekt.js, wochenplanProjekte.js) sont DÉJÀ dans le gel, identiques à l'octet.
-# PREUVE (essai à blanc sur @aaade41fde, 11:45Z, rien poussé) : banc u-app3-t51w1-1112/faute-posee.test.js (pris sur la source, absent du gel)
-#   → SANS ces 6 lignes : 7 rouges / 10 ; AVEC : 10 verts. Donc F1–F6 manquent encore.
-# non-régression avec les 6 lignes : src/modules/projekte 100 fichiers / 682 verts ; src/__tests__/t51-w1-1112 + audit-schirm-rendu 5 fichiers / 417 verts. Tentatives sortantes : 0.
-# part branche (hors fichiers d'assembleuse) : src/modules/projekte/components/ProjekteBereich.jsx, 2 lignes à reposer à la main (le fichier a bougé en prod), + le banc faute-posee.test.js.
-# interrupteur : aucun nouveau (la clé projekte:nachtrag_tracker existe déjà, inchangée). écran à voir : Wochenplan (pastille Projekt·Los du Kasten, filtre « Projekt »).
-# branche : m5/t40-pn-14-1114, créée sur le commit DÉFINITIF du gel 39 (pas de code avant le gel).
-#
-# fichier | n° | ancienne ligne exacte | nouvelle ligne
-
-src/legacy/App.jsx | 620
---- ANCIENNE (exacte)
-import { globalDemoStatus } from "../modules/demo/global.js";
---- NOUVELLE
-import { globalDemoStatus } from "../modules/demo/global.js"; import EinsatzProjektChip from "../modules/projekte/components/EinsatzProjektChip.jsx"; import ProjektFacette from "../modules/projekte/components/ProjektFacette.jsx";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */
-
-src/legacy/App.jsx | 6525
---- ANCIENNE (exacte)
-  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto);
---- NOUVELLE
-  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto||F.projekt);
-
-src/legacy/App.jsx | 6531
---- ANCIENNE (exacte)
-    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;
---- NOUVELLE
-    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;if(F.projekt&&!F.projekt.passt(b,d))return false;
-
-src/legacy/App.jsx | 10284
---- ANCIENNE (exacte)
-              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"pnr",v)}/></span>
---- NOUVELLE
-              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"pnr",v)}/></span><EinsatzProjektChip block={b} d={d} drole={drole} tt={tt}/>
-
-src/legacy/App.jsx | 11933
---- ANCIENNE (exacte)
-      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
---- NOUVELLE
-      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto,filters.projekt].filter(v=>v&&v!==false).length;
-
-src/legacy/App.jsx | 11942
---- ANCIENNE (exacte)
-          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl>
---- NOUVELLE
-          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl><ProjektFacette week={week} filters={filters} setFilters={setFilters} drole={drole} tt={tt}/>
+# T40 · PN-14 — RETIRÉ le 14.11 12:14Z par M2.chef-37 (couloir C3a). NE RIEN POSER D'ICI.
+# Doublon EXACT de travail/M4/lignes/T40/P3-P22.txt : mêmes 6 numéros (620, 6525, 6531, 10284, 11933, 11942),
+# mêmes anciennes lignes et mêmes nouvelles lignes, comparées une à une (6/6 identiques au caractère près).
+# Les assembleuses posent P3-P22.txt. PN-14 est couvert par lui.
+# Il reste seulement le banc src/__tests__/u-app3-t51w1-1112/faute-posee.test.js, absent du gel et rouge
+# tant que les 6 lignes ne sont pas posées : à poser APRÈS elles. M5 dit qui le porte.
