@@ -1231,3 +1231,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 2026-11-14T23:49:35Z — passe 23:49Z (M6.CTRL)
 - Hotfix abgerechnet recadré m4/hotfix-1114-uk-abgerechnet @78957eb079 : 8 reverts + 1 banc témoin ; diff contre 5fc8653fd6 = 1 fichier ajouté (le témoin) ; E64 0 ; 17 commits M6.SOCLE-RESEAU. CONFORME. Témoin vert sur la base (déclaré), mutations mordent. Rien à poser ; le témoin va au 41 (cerise -x) pour protéger la règle.
 - Hotfix LECTURE EN SÉRIE (ordre propriétaire « Corrige en hotfix », M4 bkzb) : écrivain socle-reseau, branche m4/hotfix-1114-lecture-serie (pas encore poussée). Mécanisme établi : sGet unitaire = kv_zeilen_lesen puis kv_tabellen_lesen (liesZeile.js:105-112) ; 18 sGet awaités en série, lecteur pas encore localisé. Réserve CTRL : le remède (2) « sous une clé AUS » ne sert à rien cette nuit (une clé AUS ne change rien en prod) et toucherait app_config, hors périmètre M4 → seul le (1) entre dans le hotfix, sauf décision M4.
+
+## 2026-11-14T23:59:05Z — passe 23:58Z (M6.CTRL)
+- Hotfix lecture en série : branche pas encore poussée ; lecteur pas encore localisé.
+- archiv-raus : ordonné 23:50Z puis ANNULÉ par le propriétaire 23:52Z (« Ok laisse alors ») → APRES-43.
+- pgss Dokumente : DIFFÉRENTIEL INVALIDE — lenteur-40/pgss-dok-T10.txt = copie OCTET pour OCTET de pgss-dok-T0.txt (cmp ; même en-tête 23:12:40Z) ; pgss-dok-diff.txt = 0 octet. T0 seul : dokumente_ketten_der_ids 1294 appels, moyenne 2215 ms (cumul depuis le dernier reset de pg_stat_statements, non daté).
