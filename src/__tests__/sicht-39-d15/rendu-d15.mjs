@@ -160,6 +160,18 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
+// M3.css37b (14.11, D15 …dc01) : décor fzteam — le compte teamleiter n'a pas de fiche MA (welt.mjs : mitarbeiter_id seulement pour
+// le rôle mitarbeiter), donc teamDerWoche rend []. ICI SEULEMENT (welt.mjs inchangé) : on le relie au MA le plus présent dans la
+// semaine courante (toutes les semaines du monde sont la même vorlage) ; ses collègues de bloc deviennent « son équipe ». ERFUNDEN.
+if (NUR && NUR.includes("d15-fzteam")) {
+  const tl = KONTEN.find((k) => k.drole === "teamleiter");
+  const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
+  const wk = (await db.query("select value from public.app_state where key like 'plan:week:%' limit 1")).rows[0].value;
+  const zahl = (id) => wk.split(JSON.stringify(String(id))).length - 1;
+  const wahl = (sd.mitarbeiter || []).filter((m) => m && m.id != null).map((m) => [m, zahl(m.id)]).sort((a, b) => b[1] - a[1])[0];
+  if (tl && wahl && wahl[1] > 0) { await db.query("update public.profiles set mitarbeiter_id = $1 where id = $2", [String(wahl[0].id), tl.id]); console.error(`[welt] d15-fzteam : teamleiter → MA ${wahl[0].id} (${wahl[1]} mentions dans la semaine)`); }
+  else console.error("[welt] d15-fzteam : aucun MA planifié trouvé, décor inchangé");
+}
 if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHL_ARG ? SCHL_ARG : NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
 const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
