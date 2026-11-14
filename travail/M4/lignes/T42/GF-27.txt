@@ -1,0 +1,19 @@
+# GF-27 (= PR-gf-f-01, = PR-tl-f-01, = PR-verw-f-01) — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
+# Mesure d'origine (m2/p-gf-f-1112 @7f3c84c78d, docs/PROFILS-1111/mesures/gf-f-01-champs.json, arbre 2a8b95bc09, profil chefin, 390 px) :
+#   375 champs, 216 sous 16 px. Règles fautives nommées par la mesure, avec leur compte :
+#   .inp.cell 14px (95 : cell 40, cell.lohn.tarif-zahl 44, cell.mono 5, cell.w-menge 5, cell.mat-mg 1) ; .inp.mini 14px (14) ;
+#   textarea.inp.ta 13px (26) ; textarea.inp 13px (5) ; input nus 15px (41), 14px (14), 12px (8) ;
+#   .lfilter-feld 15px (8) ; .inp.sm.w-kurz 14px (1) ; .ja-inp 14px (1) ; .kat-suche 14px (1) ; .amp-inp 14px (1) ; .inp 14px (1).
+# LIGNES DE LA PROD @86cba9abef (texte exact, vérifié) :
+src/styles.js · 151 · `.inp.cell{padding:7px 9px;font-size:var(--fs-md);border-radius:8px}.inp.pin{width:76px}` · À MESURER
+src/styles.js · 155 · `.inp.sm{padding:9px 13px;font-size:var(--fs-md)} /* R3 : .sm etait ecrase par .inp — 18 champs mentaient */` · À MESURER
+src/styles.js · 156 · `.inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */` · À MESURER
+src/styles.js · 1126 · `.inp.ta{resize:vertical;min-height:64px;font-size:var(--fs-sm);line-height:1.55;font-family:inherit}` · À MESURER
+src/styles.js · 541 · `.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);…min-height…}` · À MESURER
+src/styles.js · 4386-4389 · le bloc « Téléphone : iOS ZOOME tout champ sous 16px » — 4388 `@media(max-width:640px){`, 4389 `.inp{font-size:var(--fs-xl)}}@media(max-width:1024px),(pointer:coarse){:is(.inp,input:not(…),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}}@media(max-width:640px){` · À MESURER
+# POURQUOI « À MESURER » et non une ligne neuve : la garde du téléphone EXISTE déjà en prod (4388-4389). Deux questions se tranchent par la mesure, pas par la lecture :
+#   (a) la valeur de --fs-xl (le jeton n'est pas défini dans src/styles.js : src/styles.js:4588 ne donne que --fs-3xs…--fs-md) ;
+#   (b) quelles règles l'emportent vraiment à 390 px (`.inp.cell` 0,2,0 contre `:is(.inp,…):not(#ios-zoom)` 1,1,0).
+#   La mesure de référence date du 11.11 sur l'arbre 2a8b95bc09, pas sur la prod du jour.
+# GESTE PROPOSÉ AU 42, dans cet ordre : 1) rejouer scripts/profils-1111/gf-f-01-champs-16px.rouge.mjs sur la tête du 42 (remesure, 375/216 à confirmer) ;
+#   2) corriger EN REMPLAÇANT les lignes ci-dessus (jamais d'insertion, styles.js = 21440 lignes) ; 3) rejouer le banc, code 0 attendu.

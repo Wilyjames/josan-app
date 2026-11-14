@@ -1,0 +1,10 @@
+# GF-28 (= PR-gf-f-03) — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
+# Source de la faute : bus inbox/A.u-styles/20261111T040957Z-M2_p-gf-f-A_u-styles-524x
+#   « du texte lu porté par C.slate2 (#9AA0A8) : 2,64:1 sur blanc », correction demandée ligne pour ligne.
+# CONSTAT SUR LA PROD origin/coord/train-ecrans-5 @86cba9abef : LES TROIS LIGNES SONT DÉJÀ CORRIGÉES.
+#   src/styles/tokens.js:19 — slate:"#5F6672" (muted, ≥5:1) ; slate2:"#9AA0A8" (le fautif).
+src/styles.js · 3337 · `.stk .muted{color:${C.slate}}` · RIEN À CHANGER (porte déjà C.slate = #5F6672, plus C.slate2)
+src/styles.js · 2888 · `.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);white-space:nowrap}` · RIEN À CHANGER (porte déjà var(--tx-muted))
+src/styles.js · 5060 · `.datum-feld.leer .datum-anzeige{color:${C.slate};font-style:italic}` · RIEN À CHANGER (porte déjà C.slate)
+# RESTE (hors item, à ne pas faire sans ordre) : C.slate2 est encore présent 73 fois dans src/styles.js ; GF-28 ne nomme que ces 3 lignes.
+# À PROUVER AU 42, avant de clore : scripts/profils-1111/gf-f-css.rouge.mjs --nur PR-gf-f-03 doit rendre code 0 sur la tête du 42.

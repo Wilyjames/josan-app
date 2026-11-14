@@ -1,0 +1,6 @@
+# ST-21 — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
+# Item : `.wis-kopf` (Wirtschaft) colle à 0 sous un fil à 3 niveaux. Jamais écrit (aucune branche source au plan).
+# LIGNE DE LA PROD @86cba9abef (texte exact) :
+src/styles.js · 13722 · `.wis-kopf{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;` · À MESURER (remplacer `top:0` par la hauteur réelle du fil à 3 niveaux ; la règle continue l.13723-13724 : gap/padding/border-radius puis background/border/box-shadow)
+# Ce qu'il faut avant d'écrire : la hauteur du fil à 3 niveaux au bureau et au téléphone (un chiffre mesuré, pas estimé), et le jeton qui la porte s'il existe.
+# Aucun jeton, aucune migration, aucun interrupteur. Remplacement d'une ligne, sans insertion.

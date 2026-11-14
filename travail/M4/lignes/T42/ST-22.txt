@@ -1,0 +1,6 @@
+# ST-22 (= c-stat 08) — M2.s-maplan37, 14.11 11:35Z — lecture seule, aucun banc joué
+# Item : au bureau, les boutons de la Statistik tombent à 35 px (cible tactile). Source : banc .rouge sur a/rev-statistik-1111 @75a62f2988 ; correctif styles.js jamais écrit.
+# ÉTAT : je n'ai PAS de ligne exacte à donner. Le plan (PLAN-4 ST-22) ne cite aucun numéro, et le banc .rouge nomme l'écran, pas la règle CSS.
+# Ce qu'il faut avant d'écrire : le nom du banc .rouge et la règle qu'il mesure (sélecteur + ligne), ou une remesure au bureau (1440) qui nomme les boutons sous 44 px.
+# Repère utile en prod @86cba9abef : src/styles.js:4390 `.btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}` — mais cette ligne est DANS le `@media(max-width:640px)` ouvert l.4388, donc elle ne joue qu'au téléphone. Au bureau, aucune garde de 44 px n'a été trouvée pour ces boutons.
+# Aucun jeton, aucune migration, aucun interrupteur. Remplacement d'une ligne, sans insertion.
