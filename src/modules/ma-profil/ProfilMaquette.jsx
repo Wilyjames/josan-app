@@ -50,7 +50,7 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js";
-import { PROFIL_STIL } from "./profilStil.js";
+import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
@@ -128,7 +128,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false); const [ukFoto, setUkFoto] = useState(null);   // M1.ba-01 12.11 : une photo du défaut (sous l'interrupteur)
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null);
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null);   // BA-05 terrain (12.11, geste 2)
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
@@ -248,7 +248,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
     if (viewAs) return sperrHinweis();
-    if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
+    if (p1.length < 10) { markBad("pw1"); return toast(tt("Passwort: mindestens 10 Zeichen"), "warn"); }   // T-02b (M2.audit-transverse, 11.11) : le plancher de 10 d'AuthGate.jsx:974, aussi ici — M1.ba-01
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
     if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
     try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
@@ -283,7 +283,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
-    if (nurLesen) return sperrHinweis();
+    if (nurLesen) return sperrHinweis(); const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -291,9 +291,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
-      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, clientRequestId: ruf(panneRufRef) });
-      panneRufRef.current = null;
-      toast("✓ " + tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));
+      const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })(); const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
+      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
+      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0 }); toast(tt(q.text), q.art);
     } catch (e) { toast(tt(e.message), "err"); }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
@@ -653,12 +653,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
             {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
-          </>}
+          </>}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
         {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}

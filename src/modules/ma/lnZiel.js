@@ -11,6 +11,6 @@ export function lnZiel(weeks, f, name) {
   if (!f || !Array.isArray(weeks)) return null;
   const wi = weeks.findIndex((w) => w && w.tag === f.weekTag);
   if (wi < 0) return null;
-  const e = weekEinsaetze(weeks[wi]).find((x) => x.tag === f.tag && gleicherName(x.name, name));
+  const alle = weekEinsaetze(weeks[wi]); const e = (f.block != null && alle.find((x) => x.tag === f.tag && x.block === f.block && gleicherName(x.name, name))) || alle.find((x) => x.tag === f.tag && gleicherName(x.name, name));   // FAUTE-A2-partiels-33 (13.11) : deux Schichten le même jour — le LN manquant porte son bloc (ln/logic.js lnOffenFuerMa), le lien vise CETTE carte
   return { wi, block: e ? e.block : null, tag: f.tag };
 }

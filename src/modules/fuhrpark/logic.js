@@ -636,6 +636,7 @@ export function ereignisTypLabel(t) {
     case "unfall":  return "Unfall";
     case "wartung": return "Wartung";
     case "tuev":    return "TÜV / HU";
+    case "bussgeld": return "Bußgeld";   // T07 : n'existe que derrière fuhrpark:bussgeld_abzug (bussgeld.js)
     case "sonstiges":
     default:        return "Sonstiges";
   }
@@ -648,6 +649,7 @@ export function ereignisTypInfo(t) {
     case "panne":   return { farbe: "orange", ic: "🛠" };
     case "wartung": return { farbe: "blau",   ic: "🔧" };
     case "tuev":    return { farbe: "blau",   ic: "📋" };
+    case "bussgeld": return { farbe: "orange", ic: "🚨" };   // T07
     case "sonstiges":
     default:        return { farbe: "grau",   ic: "📝" };
   }
@@ -667,10 +669,10 @@ export function ereignisZeitlage(datum, now = new Date()) {
   return { kuenftig: tage > 0, tage };
 }
 
-export function ereignisFehler(e) {
+export function ereignisFehler(e, { bussgeld = false } = {}) {   // T07 : `bussgeld` = l'interrupteur fuhrpark:bussgeld_abzug, lu par l'appelant (AUS : le type reste refusé)
   const x = e || {};
   if (!x.fahrzeugId) return "Fahrzeug wählen";
-  if (!EREIGNIS_TYPEN.includes(x.typ)) return "Ereignistyp wählen";
+  if (!EREIGNIS_TYPEN.includes(x.typ) && !(bussgeld && x.typ === "bussgeld")) return "Ereignistyp wählen";
   const datumFehler = !x.datum ? "Datum ist Pflicht" : ereignisDatumFehler(x.datum); if (datumFehler) return datumFehler;   // REP.4
   if (!clean(x.beschreibung)) return "Beschreibung ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
@@ -1373,11 +1375,11 @@ export function meinFahrzeug(bestand, wer) {
   const id = clean(wer && typeof wer === "object" ? wer.id : wer);
   const imSpiegel = id ? fahrzeuge.find((f) => f && clean(f.mitarbeiterId) === id) : null;
   if (imSpiegel) return { fahrzeug: imSpiegel, grund: "zugeordnet", protokoll: null };
-  const gueltig = ((bestand && bestand.protokolle) || []).filter((p) => p && !p.widerrufen);
+  // BA-05 / R-04 (M2.audit-flotte) : UNE seule lecture du dernier PV, `letztesProtokoll` (l'ordre
+  // d'ÉCRITURE du tableau). Trier par `ts` (l'horloge du téléphone) laissait au MA une voiture rendue
+  // quand le rendu portait une heure plus ancienne que la prise.
   for (const f of fahrzeuge) {
-    const liste = gueltig.filter((p) => p.fahrzeugId === f.id)
-      .sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
-    const letztes = liste[liste.length - 1];
+    const letztes = letztesProtokoll((bestand && bestand.protokolle) || [], f.id);
     if (letztes && letztes.art === "uebernahme" && istDieserMa(letztes.maId, letztes.maName, wer))
       return { fahrzeug: f, grund: "uebernahme", protokoll: letztes };
   }

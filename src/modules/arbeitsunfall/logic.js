@@ -22,6 +22,10 @@ export const PROBLEM_UNFALL = Object.freeze({ k: "unfall", t: "Arbeitsunfall / V
 
 export const OHNE_NETZ_TEXT = "Ohne Netz kann die Unfallmeldung nicht gesendet werden — deine Eingabe bleibt stehen. Bitte mit Netz erneut senden. Bei einer schweren Verletzung sofort anrufen.";
 export const GESENDET_TEXT = "Arbeitsunfall gemeldet — Verwaltung und Einsatzleitung sind informiert.";
+// File hors ligne (warteschlange.js) : ce qui attend sur l'appareil le dit, sans un mot médical.
+export const WARTET_UNFALL_TEXT = "Kein Netz: Die Unfallmeldung ist nur auf diesem Gerät gespeichert und wird automatisch gesendet, sobald Netz da ist. Bei einer schweren Verletzung sofort anrufen.";
+export const FOTO_SPAETER_TEXT = "Das Foto konnte ohne Netz nicht gespeichert werden — die Meldung geht ohne Foto. Bitte das Foto später der Verwaltung geben.";
+export const WARTET_LISTE_TEXT = "Wartet auf Netz (nur auf diesem Gerät, nur für dich sichtbar)";
 export const AU_HINWEIS = "Du bist arbeitsunfähig: bitte zusätzlich eine Krankmeldung schicken und dort „Arbeitsunfall“ ankreuzen.";
 
 /** Le premier défaut du formulaire, `{ feld, text }`, ou null. Mêmes mots que le serveur. */

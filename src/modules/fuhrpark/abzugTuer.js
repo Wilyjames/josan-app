@@ -1,0 +1,108 @@
+// ============================================================
+//  T07 (12.11.2026) — LES DEUX PORTES DU FUHRPARK VERS LE LOHN : proposer une
+//  retenue (Bußgeld, Selbstbeteiligung Unfall) et la retirer. Rien n'est
+//  retenu ici : la proposition est posée sur l'Ereignis (state:fuhrpark), la
+//  Lohnbuchhaltung la tranche (lohn/fuhrparkAbzug.js).
+//
+//  Module à part (et non dans repository.js) : le dépôt du Fuhrpark compte ses
+//  portes gardées (banc S45 ⑥, verrou à 19) et appartient au poste Fuhrpark ;
+//  ces deux portes-ci ont leur propre serrure, MÊME règle que
+//  `fuhrparkRechtFehler` (K035 : sans rôle nommé, le serveur juge ; un rôle
+//  nommé sans le domaine « fuhrpark » est refusé) — et la MÊME file
+//  d'écriture (`seriellesRepository` sur state:fuhrpark : la file est par clé).
+//  Interrupteur : read_from["fuhrpark:bussgeld_abzug"] = "an" ; AUS, les deux
+//  portes refusent.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { darfSchreiben } from "../../lib/roles.js";
+import { heuteIso, berlinDatum } from "../../lib/dates.js";
+import { clean, euro } from "../../lib/format.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { bussgeldAbzugAn, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN } from "./bussgeld.js";
+
+const FUHRPARK_KEY = "state:fuhrpark";   // = repository.js#FUHRPARK_KEY
+const LEER = { fahrzeuge: [], ereignisse: [] };
+const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
+const uid = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID()
+  : Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+const fpMelden = (n) => notificationsRepository.sende(n).catch((e) => console.warn("[fuhrpark] notification", e));
+async function spure(e) {
+  try {
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    const lauf = logEreignis({ domaene: "fuhrpark", ...e }); await ohneWarten(lauf);
+  } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
+}
+function abzugRechtFehler(rolle, schreibRechte) {
+  if (rolle == null || String(rolle).trim() === "") return null;
+  return darfSchreiben("fuhrpark", clean(rolle), schreibRechte) ? null
+    : "Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen";
+}
+async function monatsWache(monat, was) {
+  const m = String(monat || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return;
+  let zu;
+  try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return; }
+  if (zu) throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
+}
+
+const _roh = {
+  // ---------- T07 — Lohnabzug VORSCHLAGEN (le Lohn décide) ----------
+  /** Le Fuhrpark PROPOSE une retenue (Bußgeld, Selbstbeteiligung Unfall) au
+   *  conducteur confirmé. Rien n'est retenu ici : la proposition est posée sur
+   *  l'Ereignis, la Lohnbuchhaltung la tranche (lohn/fuhrparkAbzug.js). Le
+   *  salarié est informé tout de suite, avec la pièce. */
+  async abzugVorschlagen({ ereignisId, betrag, grund, monat, bearbeiter, rolle, schreibRechte } = {}) {
+    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
+    const rf = abzugRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
+    if (!e) throw new Error("Ereignis nicht gefunden");
+    const f = abzugVorschlagFehler(e, { betrag, grund });
+    if (f) throw new Error(f);
+    const abzugMonat = String(monat || heuteIso()).slice(0, 7);
+    await monatsWache(abzugMonat, "Lohnabzug für diesen Monat vorschlagen");
+    const art = abzugArtFuerEreignis(e);
+    const fz = (S.fahrzeuge || []).find((x) => x && x.id === e.fahrzeugId) || {};
+    const satz = abzugVorschlagSatz({ id: "fpa-" + uid(), art, maId: e.fahrerMaId, maName: e.fahrerName,
+      betrag, grund: clean(grund) || `${ABZUG_ARTEN[art]} ${fz.kennzeichen || ""} ${berlinDatum(e.datum)}${e.uhrzeit ? " " + e.uhrzeit : ""}`.trim(),
+      monat: abzugMonat, dateiId: e.dateiId, quelleRef: e.id, bearbeiter });
+    const neu = { ...e, abzug: satz };
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) });
+    await fpMelden({ an: "dispo:lohn", typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug:" + satz.id,
+      titel: `Lohnabzug prüfen: ${euro(satz.betrag)}`,
+      text: `${satz.maName || satz.maId} — ${satz.grund}. Vorschlag des Fuhrparks; erst deine Bestätigung zieht ab.`,
+      dateiId: satz.dateiId, ziel: { view: "lohn" } });
+    await fpMelden({ an: "ma:" + satz.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + satz.id,
+      titel: `${ABZUG_ARTEN[art]}: Abzug vom Lohn vorgeschlagen`,
+      text: `${euro(satz.betrag)} — ${satz.grund}. Der Beleg liegt bei. Die Lohnbuchhaltung prüft; du wirst informiert.`,
+      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: { tab: "antr" } });
+    await spure({ aktion: "fuhrpark_lohnabzug_vorgeschlagen", ref: e.id, vorher: null, nachher: "vorgeschlagen",
+      dateien: satz.dateiId ? [satz.dateiId] : undefined,
+      details: { art, mitarbeiter: satz.maName || satz.maId, betrag: euro(satz.betrag), monat: satz.monat, grund: satz.grund, wer: bearbeiter || null } });
+    return neu;
+  },
+
+  /** Le Fuhrpark retire sa proposition tant que le Lohn n'a pas tranché
+   *  (une décision écrite à la paie fait foi : le Lohn la voit et la garde). */
+  async abzugZurueckziehen({ ereignisId, grund, bearbeiter, rolle, schreibRechte } = {}) {
+    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
+    const rf = abzugRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
+    if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
+    const neu = { ...e, abzug: { ...e.abzug, status: "zurueckgezogen", zurueckgezogenVon: bearbeiter || null,
+      zurueckgezogenAm: new Date().toISOString(), zurueckGrund: clean(grund) } };
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) });
+    await fpMelden({ an: "ma:" + e.abzug.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + e.abzug.id,
+      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
+    await spure({ aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: e.id, grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen",
+      details: { mitarbeiter: e.abzug.maName || e.abzug.maId, betrag: euro(e.abzug.betrag), wer: bearbeiter || null } });
+    return neu;
+  },
+};
+
+export const fuhrparkAbzugTuer = seriellesRepository(FUHRPARK_KEY, _roh);

@@ -76,15 +76,15 @@ export function unterweisungenAusAblage(ablage, maId, heute = new Date()) {
   return { ok: true, zeilen, grund: null };
 }
 
-/** Ajoute les lignes de la table (lues sous la politique de l'appelant) que
- *  le magasin ne porte pas deja. La table n'est qu'un complement : un jour ou
- *  le miroir portera mitarbeiter_id, ses lignes apparaitront sans doublon
- *  (source_key = id de la ligne du magasin). */
-export function tabellenZeilenErgaenzen(ausAblage, tabellenZeilen, heute = new Date()) {
+/** Ajoute les lignes de la table que le magasin ne porte pas deja (source_key = id de la ligne du magasin : pas de doublon).
+ *  A3-lib-03 (13.11) : la politique NE suffit PAS — schulungen_select et schulungen_eigene_select s'ADDITIONNENT, un compte
+ *  qui porte schulungen.select recevait les lignes des AUTRES et les effacees. `nurEigene` (vrai par defaut ; l'appelant le
+ *  lit a l'interrupteur `unterweisung:nur_eigene`, AUS = faux = comme avant) ne garde que la ligne vivante qui NOMME `maId`. */
+export function tabellenZeilenErgaenzen(ausAblage, tabellenZeilen, heute = new Date(), { maId = "", nurEigene = true } = {}) {
   if (!ausAblage || !ausAblage.ok || !Array.isArray(tabellenZeilen) || !tabellenZeilen.length) return ausAblage;
   const bekannt = new Set(ausAblage.zeilen.map((z) => z.id));
   const neu = tabellenZeilen
-    .filter((z) => z && !bekannt.has(txt(z.source_key)) && !bekannt.has(txt(z.id)))
+    .filter((z) => z && !bekannt.has(txt(z.source_key)) && !bekannt.has(txt(z.id)) && (!nurEigene || (!z.deleted_at && !!txt(maId) && txt(z.mitarbeiter_id) === txt(maId))))
     .map((z) => ({
       id: txt(z.id), thema: txt(z.thema), datum: z.datum || null, bis: null,
       ablaufAm: z.ablauf_am || null, notiz: txt(z.notiz) || null, gruppe: false,

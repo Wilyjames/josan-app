@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T13:52:30.559Z",
+ "erzeugtAm": "2026-11-13T21:07:58.079Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3930,
+  "ancresDansLeCode": 3965,
   "vues": 77,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
   "sansCandidate": 169,
   "lecturesConcernees": 513,
-  "lecturesTotales": 13946
+  "lecturesTotales": 14002
  },
  "parVue": {
   "*dispo": [
@@ -1819,6 +1819,11 @@
     "zeile": 109
    },
    {
+    "anker": "fuer-dich-vor-ort",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -1832,6 +1837,11 @@
     "anker": "fz-prot-zeitpunkt-grund",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 184
+   },
+   {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
    },
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
@@ -3754,6 +3764,36 @@
     "zeile": 56
    },
    {
+    "anker": "ma-urlaub-aenderung",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-urlaub-aenderung-abgelehnt",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "ma-urlaub-aenderung-fehler",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "ma-urlaub-aenderung-knopf",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "ma-urlaub-aenderung-offen",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "ma-urlaub-aenderung-senden",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 64
+   },
+   {
     "anker": "ma.abweichung",
     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
     "zeile": 159
@@ -4022,6 +4062,11 @@
     "anker": "modul",
     "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
     "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "nachfassen.marke",
@@ -5254,14 +5299,64 @@
     "zeile": 71
    },
    {
+    "anker": "team.ma.brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 190
+   },
+   {
+    "anker": "team.ma.emoji",
+    "datei": "src/modules/chat/components/WaEmoji.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "team.ma.form",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
     "zeile": 77
    },
    {
+    "anker": "team.ma.gruppe",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "team.ma.gruppe.ansicht",
+    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "team.ma.gruppe.antworten",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "team.ma.gruppe.bild",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "team.ma.gruppe.schreiben",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "team.ma.gruppe.zitat",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "team.ma.gruppe.zitat.band",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 71
+   },
+   {
     "anker": "team.ma.kopf",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
     "zeile": 51
+   },
+   {
+    "anker": "team.ma.sakra",
+    "datei": "src/modules/maTeamB2/TeamSakra.jsx",
+    "zeile": 20
    },
    {
     "anker": "team.ma.senden",
@@ -5574,6 +5669,11 @@
     "zeile": 50
    },
    {
+    "anker": "team.sakra",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1216
+   },
+   {
     "anker": "team.sender.av",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 276
@@ -5756,12 +5856,12 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 70
+    "zeile": 73
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 117
+    "zeile": 120
    },
    {
     "anker": "tutorial.beenden",
@@ -5846,17 +5946,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 56
+    "zeile": 59
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 59
+    "zeile": 62
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 58
+    "zeile": 61
    },
    {
     "anker": "tutorial.leitsatz",
@@ -6801,6 +6901,11 @@
     "zeile": 109
    },
    {
+    "anker": "fuer-dich-vor-ort",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
+   },
+   {
     "anker": "fuhrpark-anfrage-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20447
@@ -6829,6 +6934,11 @@
     "anker": "fz-prot-zeitpunkt-grund",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 184
+   },
+   {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
    },
    {
     "anker": "glocke.ablehnung-grund-korrigieren",
@@ -8094,6 +8204,36 @@
     "anker": "ma-tutorial",
     "datei": "src/legacy/App.jsx",
     "zeile": 19798
+   },
+   {
+    "anker": "ma-urlaub-aenderung",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-urlaub-aenderung-abgelehnt",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "ma-urlaub-aenderung-fehler",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "ma-urlaub-aenderung-knopf",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "ma-urlaub-aenderung-offen",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "ma-urlaub-aenderung-senden",
+    "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+    "zeile": 64
    },
    {
     "anker": "ma.abweichung",
@@ -9496,9 +9636,54 @@
     "zeile": 71
    },
    {
+    "anker": "team.ma.brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 190
+   },
+   {
+    "anker": "team.ma.emoji",
+    "datei": "src/modules/chat/components/WaEmoji.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "team.ma.form",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
     "zeile": 77
+   },
+   {
+    "anker": "team.ma.gruppe",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "team.ma.gruppe.ansicht",
+    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "team.ma.gruppe.antworten",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "team.ma.gruppe.bild",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "team.ma.gruppe.schreiben",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "team.ma.gruppe.zitat",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 42
+   },
+   {
+    "anker": "team.ma.gruppe.zitat.band",
+    "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
+    "zeile": 71
    },
    {
     "anker": "team.ma.kanaele",
@@ -9509,6 +9694,11 @@
     "anker": "team.ma.kopf",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
     "zeile": 51
+   },
+   {
+    "anker": "team.ma.sakra",
+    "datei": "src/modules/maTeamB2/TeamSakra.jsx",
+    "zeile": 20
    },
    {
     "anker": "team.ma.sakra-kanal",
@@ -9831,6 +10021,11 @@
     "zeile": 50
    },
    {
+    "anker": "team.sakra",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1216
+   },
+   {
     "anker": "team.sender.av",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 276
@@ -10013,12 +10208,12 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 70
+    "zeile": 73
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 117
+    "zeile": 120
    },
    {
     "anker": "tutorial.beenden",
@@ -10103,17 +10298,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 56
+    "zeile": 59
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 59
+    "zeile": 62
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 58
+    "zeile": 61
    },
    {
     "anker": "tutorial.leitsatz",
@@ -10820,6 +11015,26 @@
     "zeile": 813
    },
    {
+    "anker": "abw-urlaub-aenderung-ablehnen.",
+    "datei": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "abw-urlaub-aenderung-annehmen.",
+    "datei": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "abw-urlaub-aenderung.",
+    "datei": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "abw-urlaub-aenderungen",
+    "datei": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
+    "zeile": 53
+   },
+   {
     "anker": "abw-volet",
     "datei": "src/legacy/App.jsx",
     "zeile": 5847
@@ -10858,6 +11073,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "ze-abr",
@@ -11405,6 +11625,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "nachfassen.marke",
@@ -12848,6 +13073,11 @@
     "zeile": 82
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -13110,6 +13340,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -13123,6 +13363,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -13938,6 +14183,11 @@
   ],
   "defizit": [
    {
+    "anker": "controlling-zentrale",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 2078
+   },
+   {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 742
@@ -13986,6 +14236,16 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pm-rentabilitaet",
@@ -14662,6 +14922,11 @@
     "zeile": 268
    },
    {
+    "anker": "dokumentation-zentrale",
+    "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+    "zeile": 268
+   },
+   {
     "anker": "dokumentation.aktion",
     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
     "zeile": 363
@@ -14710,6 +14975,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
    },
    {
     "anker": "pdf-seiten",
@@ -14969,6 +15239,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -14982,6 +15262,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -15504,6 +15789,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "teamleiter-praesenz-kontrolle",
@@ -16418,6 +16708,11 @@
     "zeile": 82
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -17229,6 +17524,11 @@
     "zeile": 16
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "nachfassen.marke",
     "datei": "src/modules/audit/components/NachfassMarke.jsx",
     "zeile": 37
@@ -17306,6 +17606,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -17356,6 +17666,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -17389,6 +17719,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -17511,6 +17846,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -17614,6 +17954,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -17748,6 +18093,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -17798,6 +18153,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -17831,6 +18206,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -17953,6 +18333,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -18056,6 +18441,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -18190,6 +18580,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -18240,6 +18640,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -18273,6 +18693,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -18395,6 +18820,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -18498,6 +18928,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -18632,6 +19067,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -18682,6 +19127,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -18715,6 +19180,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -18837,6 +19307,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -18940,6 +19415,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -19074,6 +19554,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -19124,6 +19614,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -19157,6 +19667,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -19279,6 +19794,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -19382,6 +19902,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -19516,6 +20041,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -19566,6 +20101,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -19599,6 +20154,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -19721,6 +20281,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -19824,6 +20389,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -19958,6 +20528,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -20008,6 +20588,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -20041,6 +20641,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -20163,6 +20768,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -20266,6 +20876,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -20400,6 +21015,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -20450,6 +21075,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -20483,6 +21128,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -20605,6 +21255,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -20708,6 +21363,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -20842,6 +21502,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -20892,6 +21562,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -20925,6 +21615,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -21047,6 +21742,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -21150,6 +21850,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -21284,6 +21989,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -21334,6 +22049,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -21367,6 +22102,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -21489,6 +22229,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -21592,6 +22337,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -21726,6 +22476,16 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-befund",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1250
+   },
+   {
     "anker": "fp.protokoll-unterschrift",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1254
@@ -21776,6 +22536,26 @@
     "zeile": 1312
    },
    {
+    "anker": "fuhrpark-bussgeld-abzug-vorschlagen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fuhrpark-bussgeld-fahrer-bestaetigen",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "fuhrpark-bussgeld-form",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "fuhrpark-bussgeld-zeile",
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx",
+    "zeile": 97
+   },
+   {
     "anker": "fuhrpark-ereignis-anlegen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1814
@@ -21809,6 +22589,11 @@
     "anker": "fuhrpark-panne-erledigt",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1848
+   },
+   {
+    "anker": "fuhrpark-panne-foto",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1856
    },
    {
     "anker": "fuhrpark-panne-leitung",
@@ -21931,6 +22716,11 @@
     "zeile": 184
    },
    {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
+   },
+   {
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
@@ -22034,6 +22824,11 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -22546,6 +23341,11 @@
     "anker": "lohn.lohnkosten-ablegen",
     "datei": "src/modules/statistik/components/LohnkostenAblage.jsx",
     "zeile": 82
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pdf-seiten",
@@ -23199,6 +23999,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -23212,6 +24022,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -24648,6 +25463,11 @@
     "zeile": 813
    },
    {
+    "anker": "ar-offen-andere-kw",
+    "datei": "src/modules/gemeinsam/AusgabeRueckgabe.jsx",
+    "zeile": 107
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -24833,6 +25653,11 @@
     "zeile": 20447
    },
    {
+    "anker": "fuhrpark-panne-foto-ma",
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
+    "zeile": 656
+   },
+   {
     "anker": "fuhrpark-panne-melden-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20441
@@ -24841,6 +25666,26 @@
     "anker": "fuhrpark-qr-selfservice-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20428
+   },
+   {
+    "anker": "fuhrpark-schaden-blatt",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fuhrpark-schaden-foto-ma",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx",
+    "zeile": 61
+   },
+   {
+    "anker": "fuhrpark-schaden-melden-ma",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "fuhrpark-schaden-senden",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx",
+    "zeile": 68
    },
    {
     "anker": "fz-prot-ma-unbekannt",
@@ -24856,6 +25701,11 @@
     "anker": "fz-prot-zeitpunkt-grund",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 184
+   },
+   {
+    "anker": "fz-protokoll-fotos",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "zeile": 203
    },
    {
     "anker": "lade.wache",
@@ -25413,6 +26263,11 @@
     "zeile": 1218
    },
    {
+    "anker": "ln-zentrale",
+    "datei": "src/modules/ln/components/LnZentrale.jsx",
+    "zeile": 60
+   },
+   {
     "anker": "ln.ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 1253
@@ -25530,22 +26385,22 @@
    {
     "anker": "ln.zentrale.datei-oeffnen",
     "datei": "src/modules/ln/components/LnZentrale.jsx",
-    "zeile": 135
+    "zeile": 136
    },
    {
     "anker": "ln.zentrale.dateien",
     "datei": "src/modules/ln/components/LnZentrale.jsx",
-    "zeile": 130
+    "zeile": 131
    },
    {
     "anker": "ln.zentrale.details",
     "datei": "src/modules/ln/components/LnZentrale.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "ln.zentrale.zeile",
     "datei": "src/modules/ln/components/LnZentrale.jsx",
-    "zeile": 111
+    "zeile": 112
    },
    {
     "anker": "ln.zurueckgemeldet",
@@ -26026,6 +26881,16 @@
     "anker": "mitarbeiter-unterkunft",
     "datei": "src/legacy/App.jsx",
     "zeile": 20162
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "nachweis-datei-nachreichen",
@@ -26954,6 +27819,26 @@
     "zeile": 127
    },
    {
+    "anker": "datei-vorschau-ersatz",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "datei-vorschau-laden",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "datei-vorschau-neuer-tab",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "datei-vorschau-teilen",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -27012,6 +27897,11 @@
     "anker": "lohn-absenzen-lohn",
     "datei": "src/modules/lohn/components/LohnBereich.jsx",
     "zeile": 2264
+   },
+   {
+    "anker": "lohn-abzuege-fuhrpark-decide",
+    "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
+    "zeile": 59
    },
    {
     "anker": "lohn-abzuege-kraftstoff-decide",
@@ -27102,6 +27992,16 @@
     "anker": "lohn-freigeben",
     "datei": "src/modules/lohn/components/LohnBereich.jsx",
     "zeile": 1393
+   },
+   {
+    "anker": "lohn-fuhrpark-abzug-ablehnen",
+    "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "lohn-fuhrpark-abzug-bestaetigen",
+    "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
+    "zeile": 78
    },
    {
     "anker": "lohn-klaerung-anlegen",
@@ -27282,6 +28182,11 @@
     "anker": "lohn-urlaubsentgelt",
     "datei": "src/modules/lohn/components/LohnBereich.jsx",
     "zeile": 2316
+   },
+   {
+    "anker": "lohn-zentrale",
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "zeile": 2764
    },
    {
     "anker": "lohn-zuschlag-saetze",
@@ -27497,6 +28402,26 @@
     "anker": "ma.einsatzbereich",
     "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "pdf-seiten",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "pdf-seiten-fehler",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "pdf-seiten-laedt",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 44
    },
    {
     "anker": "postfach",
@@ -28283,6 +29208,11 @@
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
     "zeile": 109
+   },
+   {
+    "anker": "fuer-dich-vor-ort",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
    },
    {
     "anker": "gesendet-grund",
@@ -32272,6 +33202,11 @@
   ],
   "material": [
    {
+    "anker": "ar-offen-andere-kw",
+    "datei": "src/modules/gemeinsam/AusgabeRueckgabe.jsx",
+    "zeile": 107
+   },
+   {
     "anker": "chat.reaktion.chip",
     "datei": "src/modules/chat/components/Reaktionen.jsx",
     "zeile": 31
@@ -33452,6 +34387,11 @@
     "zeile": 16
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -33473,6 +34413,11 @@
    }
   ],
   "matverfolgung": [
+   {
+    "anker": "ar-offen-andere-kw",
+    "datei": "src/modules/gemeinsam/AusgabeRueckgabe.jsx",
+    "zeile": 107
+   },
    {
     "anker": "chat.reaktion.chip",
     "datei": "src/modules/chat/components/Reaktionen.jsx",
@@ -34174,6 +35119,11 @@
     "zeile": 16
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -34431,6 +35381,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -34444,6 +35404,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -36306,7 +37271,7 @@
    {
     "anker": "nw-buchstabe-",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 574
+    "zeile": 567
    },
    {
     "anker": "nw-erkl-",
@@ -36336,97 +37301,97 @@
    {
     "anker": "nw-material-offen",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 382
+    "zeile": 378
    },
    {
     "anker": "nw-material-ohne",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 400
+    "zeile": 396
    },
    {
     "anker": "nw-material-status",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 410
+    "zeile": 406
    },
    {
     "anker": "nw-material-tbl",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 344
+    "zeile": 340
    },
    {
     "anker": "nw-material-weg",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 471
+    "zeile": 467
    },
    {
     "anker": "nw-material-z",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 369
+    "zeile": 365
    },
    {
     "anker": "nw-meldung",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 617
+    "zeile": 610
    },
    {
     "anker": "nw-meldung-",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 631
+    "zeile": 621
    },
    {
     "anker": "nw-meldung-bem",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 643
+    "zeile": 633
    },
    {
     "anker": "nw-meldung-bem-f",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 649
+    "zeile": 639
    },
    {
     "anker": "nw-meldung-f",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 636
+    "zeile": 626
    },
    {
     "anker": "nw-meldung-leer",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 621
+    "zeile": 614
    },
    {
     "anker": "nw-sakra-",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 557
+    "zeile": 550
    },
    {
     "anker": "nw-team",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 490
+    "zeile": 486
    },
    {
     "anker": "nw-team-hinweis",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 491
+    "zeile": 487
    },
    {
     "anker": "nw-team-leer",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 495
+    "zeile": 491
    },
    {
     "anker": "nw-team-tbl",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 502
+    "zeile": 495
    },
    {
     "anker": "nw-team-z",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 548
+    "zeile": 541
    },
    {
     "anker": "nw-team-zundefined",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 524
+    "zeile": 517
    },
    {
     "anker": "nw-vorlage-quelle",
@@ -36436,42 +37401,42 @@
    {
     "anker": "nw-vorschau",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 655
+    "zeile": 645
    },
    {
     "anker": "nw-vorschau-bemerkung",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 707
+    "zeile": 697
    },
    {
     "anker": "nw-vorschau-hinweis",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 712
+    "zeile": 702
    },
    {
     "anker": "nw-vorschau-kopf",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 670
+    "zeile": 660
    },
    {
     "anker": "nw-vorschau-offen",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 661
+    "zeile": 651
    },
    {
     "anker": "nw-vorschau-sakra",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 691
+    "zeile": 681
    },
    {
     "anker": "nw-vorschau-sp-",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 703
+    "zeile": 693
    },
    {
     "anker": "nw-vorschau-tbl",
     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
-    "zeile": 676
+    "zeile": 666
    },
    {
     "anker": "pdf-seiten",
@@ -38338,6 +39303,11 @@
     "zeile": 16
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pm-baustellen-uebernehmen",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
     "zeile": 815
@@ -38710,6 +39680,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -38723,6 +39703,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -39147,6 +40132,11 @@
     "zeile": 19
    },
    {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "qm.ausserhalb",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
     "zeile": 484
@@ -39411,6 +40401,11 @@
   ],
   "rentab": [
    {
+    "anker": "controlling-zentrale",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 2078
+   },
+   {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 742
@@ -39459,6 +40454,16 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pm-rentabilitaet",
@@ -40223,6 +41228,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -40236,6 +41251,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -41126,6 +42146,11 @@
   ],
   "statkosten": [
    {
+    "anker": "controlling-zentrale",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 2078
+   },
+   {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 742
@@ -41174,6 +42199,16 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pm-rentabilitaet",
@@ -41698,6 +42733,11 @@
   ],
   "statzuord": [
    {
+    "anker": "controlling-zentrale",
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "zeile": 2078
+   },
+   {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
     "zeile": 742
@@ -41746,6 +42786,16 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "pm-rentabilitaet",
@@ -43224,6 +44274,11 @@
     "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
     "zeile": 691
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    }
   ],
   "unterkunft": [
@@ -43466,6 +44521,11 @@
     "anker": "modul",
     "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
     "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
    },
    {
     "anker": "postfach",
@@ -44630,6 +45690,16 @@
     "zeile": 3104
    },
    {
+    "anker": "modul",
+    "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+    "zeile": 16
+   },
+   {
+    "anker": "msuche-oeffnen-fehler",
+    "datei": "src/modules/gemeinsam/ModulSuche.jsx",
+    "zeile": 116
+   },
+   {
     "anker": "pdf-seiten",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 47
@@ -44643,6 +45713,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "personal-zentrale",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 3112
    },
    {
     "anker": "pflichten.deckung",
@@ -46636,7 +47711,7 @@
      "2026-11-28|gf|funktion|chefin-digest#v3",
      "2026-11-29|master|funktion|lage-r2#v3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "chefin-bericht-archivieren",
@@ -46662,7 +47737,7 @@
      "2026-11-28|gf|funktion|chefin-kacheln#v3",
      "2026-12-10|gf|digest-lesen|woche3#woche3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "chefin-bericht-archivieren",
@@ -46687,7 +47762,7 @@
     "gestes": [
      "2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3"
     ],
-    "ancresDeLaVue": 19
+    "ancresDeLaVue": 21
    },
    "lohnauto": {
     "gestes": [
@@ -46696,7 +47771,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 175,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -46804,7 +47879,7 @@
      "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
      "2026-12-08|gf|b04-massnahme-verfolgen|B04#v3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "chefin-bericht-archivieren",
@@ -46835,7 +47910,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3"
     ],
-    "ancresDeLaVue": 114,
+    "ancresDeLaVue": 117,
     "candidates": [
      {
       "anker": "pm-rentabilitaet",
@@ -46895,7 +47970,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 137,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -46948,7 +48023,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 175,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -47078,7 +48153,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 97,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -47096,6 +48171,16 @@
       "zeile": 1343
      },
      {
+      "anker": "fp.protokoll-befund",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1250
+     },
+     {
+      "anker": "fp.protokoll-foto",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1250
+     },
+     {
       "anker": "fp.protokoll-unterschrift",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1254
@@ -47109,16 +48194,6 @@
       "anker": "fp.protokolle-weitere",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1258
-     },
-     {
-      "anker": "fuhrpark-adac-bearbeiten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1462
-     },
-     {
-      "anker": "fuhrpark-adac-postfach",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1463
      }
     ]
    }
@@ -47128,7 +48203,7 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 137,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
@@ -47179,7 +48254,7 @@
      "2026-12-07|gf|erfahrung-140|gf#v3",
      "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -47313,7 +48388,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 116,
+    "ancresDeLaVue": 117,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -47362,7 +48437,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|gf|erfahrung-140|gf#v3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "entscheidungen.dossier",
@@ -47473,7 +48548,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|gf|erfahrung-140|gf#v3"
     ],
-    "ancresDeLaVue": 91,
+    "ancresDeLaVue": 92,
     "candidates": [
      {
       "anker": "kompass-gfcockpit",
@@ -47678,7 +48753,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 45,
+    "ancresDeLaVue": 46,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -47756,7 +48831,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
     ],
-    "ancresDeLaVue": 114,
+    "ancresDeLaVue": 117,
     "candidates": [
      {
       "anker": "pm-rentabilitaet",
@@ -47805,7 +48880,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 137,
     "candidates": [
      {
       "anker": "schulungen",
@@ -47881,7 +48956,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 114,
+    "ancresDeLaVue": 117,
     "candidates": [
      {
       "anker": "statzuord",
@@ -47964,7 +49039,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 15,
+    "ancresDeLaVue": 16,
     "candidates": [
      {
       "anker": "best-stand",
@@ -48003,7 +49078,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 232,
+    "ancresDeLaVue": 233,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -48217,7 +49292,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 175,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -48228,6 +49303,11 @@
       "anker": "chefin-lohn-abzuege",
       "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
       "zeile": 127
+     },
+     {
+      "anker": "lohn-abzuege-fuhrpark-decide",
+      "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
+      "zeile": 59
      },
      {
       "anker": "lohn-abzuege-kraftstoff-decide",
@@ -48253,11 +49333,6 @@
       "anker": "lohn-abzuege.storno-bestaetigen",
       "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
       "zeile": 607
-     },
-     {
-      "anker": "lohn-abzuege.storno-grund",
-      "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-      "zeile": 603
      }
     ]
    },
@@ -48277,7 +49352,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 175,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -48376,7 +49451,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 45,
+    "ancresDeLaVue": 46,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -48429,7 +49504,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 45,
+    "ancresDeLaVue": 46,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -48656,7 +49731,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 234,
+    "ancresDeLaVue": 235,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -48727,7 +49802,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 234,
+    "ancresDeLaVue": 235,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -48924,7 +49999,7 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 45,
+    "ancresDeLaVue": 46,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
@@ -49086,7 +50161,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 390,
+    "ancresDeLaVue": 400,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
@@ -49311,7 +50386,7 @@
      "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
      "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 15,
+    "ancresDeLaVue": 16,
     "candidates": [
      {
       "anker": "best-stand",
@@ -49344,7 +50419,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 137,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -49395,7 +50470,7 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 21,
+    "ancresDeLaVue": 22,
     "candidates": [
      {
       "anker": "antraege-alt-tausch-vorschuss",
@@ -49424,7 +50499,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 175,
     "candidates": [
      {
       "anker": "bk-summe",

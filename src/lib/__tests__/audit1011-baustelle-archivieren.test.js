@@ -27,7 +27,7 @@ describe("LN m1 · archiver une Baustelle", () => {
   });
   it("③ les trois listes de choix d'App.jsx (Unterkunft, Fahrgemeinschaft, Verwaltung) cachent les archivées", () => {
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP.split("baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)}").length - 1).toBe(3);
+    expect(APP.split("baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)}").length - 1).toBe(3);   // attendu RÉÉCRIT DÉCLARÉ (pas retiré) : a3-lib A3-lib-10 (data.weeks), jeton M4 …w8uv
     expect(APP).not.toContain("baustellen={aktiveBaustellenNamen(data.weeks)}");
   });
 });

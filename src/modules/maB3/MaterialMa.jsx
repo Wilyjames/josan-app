@@ -8,6 +8,7 @@ import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
+import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
 import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben, NICHT_GESENDET_WORT } from "../material/rueckgabeTuer.js";
 import { ausstandEintrag } from "../../lib/storage.js";
@@ -18,7 +19,7 @@ import { verlaufImFenster, rueckgabeDoppelt, verlaufEtikett, gegenbuchungAblehnu
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
-import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
+import MaterialBlattFoto from "./MaterialBlattFoto.jsx"; import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
 import "./ma-b3.css";
 
@@ -188,7 +189,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                 </div>
                 <div className="mx-mtu-g">
-                  <button data-a="mtFoto" data-v={b.id} onClick={() => { if (b.fotoId) setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
+                  <button data-a="mtFoto" data-v={b.id} onClick={() => { if (b.fotoId) setBlatt({ art: "foto", id: b.id }); else setAlt({ id: null }); }}>
                     <small>
                       {"Zustand bei Ausgabe"}
                     </small>
@@ -220,7 +221,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     </span>
                   </button>
                 </div>
-                {b.fotoId ? <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => { setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
+                {b.fotoId ? <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setBlatt({ art: "foto", id: b.id })}>
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
@@ -272,7 +273,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           )}
           {mein.length > 0 && <div className="mx-mtl">
             {mein.map((m) => { const a = artikelVon(m.artikelId); return (
-                <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
+                <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: artOeffnenId(m.artikelId, a) })}>
                   <span className="mx-mtc-q">
                     <span className="mx-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: a ? qrSvg(matDeepLink(a.id, undefined, null, matQrKennung(a)), { size: 56 }) : "" }} />
                     <small>
@@ -327,7 +328,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           </div>
           <div className="mx-rows">
             {verlauf.map((x) => { const a = artikelVon(x.artikelId); return (
-                <button key={x.id} className="mx-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: x.artikelId })}>
+                <button key={x.id} className="mx-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: artOeffnenId(x.artikelId, a) })}>
                   <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" ? "r" : "g")}>
                     {x.typ === "ausgabe" ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3 10.5 13.5" />
@@ -405,13 +406,16 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
           {blatt === "bs" && <MaterialBlattBs mein={mein} artikelVon={artikelVon} onClose={() => setBlatt(null)}
-            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={nurLesen ? null : () => { setBlatt(null); setScan(true); }} />}
+            onArt={(id) => { setBlatt(null); setAlt({ id: artOeffnenId(id, artikelVon(id)) }); }} onScan={nurLesen ? null : () => { setBlatt(null); setScan(true); }} />}
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
-            onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
-{blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
+            onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id: artOeffnenId(id, artikelVon(id)) }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
+{blatt && blatt.art === "foto" && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (   /* AUDIT2-1113 A2-ma-07 : la photo, vraiment */ <MaterialBlattFoto key={"foto|" + b.id} fotoId={b.fotoId} name={b.fotoName} onClose={() => setBlatt(null)} onGesehen={() => setFotoGesehen((x) => (x[b.id] ? x : { ...x, [b.id]: true }))} />) : null; })()}           {blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
-              maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
+              maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)}
+              // V-17 (ba-01) : après la confirmation, la page ne saute plus tout en haut — elle va où l'Übergabe a mené
+              // (une autre Übergabe attend : la carte Übergabe ; sinon « bei mir », où l'article vient d'arriver).
+              onFertig={() => setTimeout(() => springe(uebergaben.length > 1 ? "mt-ueb" : "mt-bei"), 60)} />) : null; })()}
         </Blatt>
       )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={() => setScan(false)} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>

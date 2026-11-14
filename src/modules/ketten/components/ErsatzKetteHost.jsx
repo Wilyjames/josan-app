@@ -34,7 +34,7 @@ import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWoche
 //  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
 const refusText = (r) => {
   if (r && r.refus) return r.refus.text || r.refus.code || "";
-  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt; if (r && Array.isArray(r.gegeben) && !r.gegeben.length && !(Array.isArray(r.schon) && r.schon.length) && ((Array.isArray(r.verweigert) && r.verweigert.length) || r.plan)) return (r.verweigert || []).some((v) => v && v.grund === "schon_erledigt") ? "Dieser Schritt ist schon erledigt." : "Nicht freigegeben — dieses Profil darf diesen Schritt nicht freigeben.";   // FAUTE-A2-partiels-12 (13.11) : « Ja geben » / « starten » sans droit — la porte rend `verweigert` sans `refus` : il se dit aussi
   return "";
 };
 
@@ -105,8 +105,8 @@ export default function ErsatzKetteHost({
   const dossierLesen = useCallback(async (id) => {
     if (!id) { setDossier(null); return; }
     const d = await kettenRepository.dossierStand({ ketteId: id });
-    setDossier(d && !d.refus ? d : null);
-  }, []);
+    if (d && d.refus) sag(d); setDossier(d && !d.refus ? d : null);   // FAUTE-A2-partiels-19 (13.11) : un refus de dossierStand se DIT (contrat l.16), il ne vide plus le dossier en silence
+  }, [sag]);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
   // dépend de sa forme (`kontextSchluessel`, plus haut), sinon il relirait la
@@ -179,7 +179,7 @@ export default function ErsatzKetteHost({
       //  portee courante et y a ete mis expres. Une lecture vide ne prouve pas
       //  qu il faut l effacer — seulement que le pere nomme la cellule
       //  autrement depuis que la chaine l a modifiee.
-    })().catch((e) => console.warn("[kette] Hôte", e));
+    })().catch((e) => { console.warn("[kette] Hôte", e); if (lebt) setFehler("Die Kette konnte nicht gelesen werden — die Bewertung fehlt. Bitte neu laden."); });   // FAUTE-A2-partiels-19 : une lecture ratée ne s'affiche plus « Nicht bewertet » sans un mot
     return () => { lebt = false; };
   }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
 
