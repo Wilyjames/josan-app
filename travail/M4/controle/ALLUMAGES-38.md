@@ -10,7 +10,7 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 | ordre proposé | interrupteur | prérequis (source) | état |
 |---|---|---|---|
 | 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | **BLOQUÉ — correctif M5 au 40** : côté MA, « Änderung beantragen » atteignable par aucun écran actuel (TeamMaB1) ; « · » orphelin UrlaubAenderungen.jsx:59 (RENDU-p1 nav37) |
-| 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | captures OK (16, 0 défaut, AUS=EIN) ; STAGING an 2026-11-14T10:18Z (nachfuellen 20 sem., err24 0) ; **PROD : 3 conditions CONFIRMÉES par CTRL 2026-11-14T10:20Z** |
+| 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | captures OK (16, 0 défaut, AUS=EIN) ; STAGING an 2026-11-14T10:18Z (nachfuellen 20 sem., err24 0) ; **ALLUMÉ EN PROD 10:20:59Z** (nachfuellen 19 sem., 861 cellules ; err24 prod 0 erreur ; rollback : value - 'ma_wochen_index') — conditions confirmées CTRL 2026-11-14T10:20Z** |
 | 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | aucun écran (2 fonctions jamais appelées par le client) ; STAGING an 10:18Z ; **ALLUMÉ EN PROD 10:19:47Z** (garde A2-sql-07 a=b=true ; err24 prod 0 ; rollback : value - 'uebernahme:rueckgabe_gesperrt') — conditions confirmées CTRL 2026-11-14T10:19Z** |
 | 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | attend : captures nav37 |
 | 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
@@ -30,3 +30,5 @@ Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis F
 | 2026-11-14T10:19Z | 3 | CTRL confirme les 3 conditions pour la PROD | RENDU-p1 (n°3 sans écran), § 4 sans prérequis, aucun allumage prod en cours |
 | 10:19:47Z | 3 | PROD an | preuve M4 : garde a=b=true, read_from an, err24 prod 0 |
 | 2026-11-14T10:20Z | 2 | CTRL confirme les 3 conditions pour la PROD | captures 16/0 défaut, § 4 sans prérequis, n°3 terminé |
+| 10:20:59Z | 2 | PROD an | preuve M4 : nachfuellen 19 sem./8 avec cellules (861), err24 prod 0 erreur |
+| — | 4–6 | attente | paquet de captures 4–6 de nav37 |

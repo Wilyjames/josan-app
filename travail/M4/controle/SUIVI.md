@@ -525,7 +525,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 | `fuhrpark:fuehrerschein_tl_el` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `fuhrpark:schaden_jedes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
-| `ma_wochen_index` | AUS (staging an) | EN STAGING | captures OK ; prod après n°3 | 2026-11-14T09:41Z |
+| `ma_wochen_index` | AN (prod 10:20:59Z) | ALLUMÉ | nachfuellen 19 sem. ; err24 0 | 2026-11-14T09:41Z |
 | `planung:archivierte_woche_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `uebernahme:rueckgabe_gesperrt` | AN (prod 10:19:47Z) | ALLUMÉ | garde a=b=true ; err24 0 | 2026-11-14T09:41Z |
 
