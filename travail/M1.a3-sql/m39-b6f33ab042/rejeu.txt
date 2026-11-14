@@ -1,0 +1,13 @@
+rejeu seul, branche b6f33ab042 vs base bfb0ff2e17 (B = rouge branche, A = rouge base)
+BA src/__tests__/sim5-a18-rechnungsausgang-v3-import.test.js :: LA COQUE N'A PAS GROSSI D'UNE LIGNE — l'invariant, garde ici
+BA src/__tests__/sim5-geld-meldung.test.js :: deux lignes de la coque ÉTENDUES sur place, aucune insérée
+BA src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js :: ⑤ structure : 0 table de transition, 102 déclencheurs ; une 
+BA src/__tests__/lauf4/kontrollen.test.js :: ① les fichiers de jour sont exactement ce que le générateur 
+BA src/__tests__/lauf4/kontrollen.test.js :: ⑦ chaque motif cité se lit à sa ligne de source
+BA src/__tests__/lauf4/leser-anker-poser.test.js :: ⑬ l'artefact sur disque est au niveau de son générateur
+BA src/__tests__/lauf4/leser-anker.test.js :: ① couvre le tas exactement, et chaque preuve se rejoue
+BA src/__tests__/lauf4/leser-anker.test.js :: ③ une preuve de table gelée qui a GLISSÉ est une dérive, pas
+BA src/__tests__/lauf4/liens.test.js :: ⑦ le registre écrit est complet, et ses lignes valent encore
+BA src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
+BA src/lib/__tests__/n297-das-wort-sagte-abmelden-und-meldete-niemanden-ab.test.js :: ⑫ BALAYAGE DE FAMILLE — les trois autres « Abmelden » déconn
+BA src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js :: chaque clé que l'app écrit elle-même tombe sous un préfixe a
