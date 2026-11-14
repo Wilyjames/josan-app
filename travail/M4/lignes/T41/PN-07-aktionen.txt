@@ -1,0 +1,27 @@
+# aktionen.js · train 41 · écrivain unique VERLAUF (M4) — 1 LIGNE, remplacement seul, 0 insertion.
+# DEMANDE : PN-07 (M5, couloir C3b). La source la demande elle-même à sa l.864 :
+#   « trace au Verlauf (nachtrag_zahlung_erfasst, libellé demandé à M4 VERLAUF) ».
+# ANCIENNE LIGNE LUE SUR origin/m4/train41-cand-v2-1114 @f62eaafd35 (1486 lignes avant comme après).
+#
+#  À POSER APRÈS c3b (PN-07, m5/t41-c3b-1114 @dcaa65348d) — règle de l'émetteur d'abord (CTRL 12:04Z) :
+#  l'émetteur est src/modules/projekte/repository.js:884 (`nachtragZahlung`) et il N'EST PAS encore dans le
+#  candidat (vérifié sur @f62eaafd35). Posé avant lui, le libellé ferait rougir le banc inverse
+#  (« un code meurt sans être déclaré historique, ou l'inverse », k1676) : un libellé sans émetteur doit être
+#  déclaré HISTORIQUE, et celui-ci est tout le contraire d'un code mort. ASM-41-42 le pose donc juste
+#  APRÈS le delta c3b, dans la même passe.
+#
+# COMMENT JE SAIS QU'IL N'EN MANQUE PAS D'AUTRE : balayage de la maison (`aktionenBalayen` + AKTION_LABEL,
+#  banc k1676 ②) sur le candidat, puis sur les trois branches de lot non encore assemblées (c1b @ad69ed90f6,
+#  c3b @dcaa65348d, material @181d657814), en ne comptant QUE les codes écrits au journal (lignes
+#  `logEreignis` / `spure`) : c3b en a UN sans libellé, celui-ci. c1b n'en apporte aucun ; les 86 codes de
+#  journal de material ont tous le leur. (Piège à ne pas répéter : material écrit aussi des lignes d'audit
+#  internes `S.audit` / `revision` avec un champ `aktion:` — elles ressemblent à des codes de journal et
+#  n'en sont pas ; un grep naïf en invente une vingtaine.)
+#
+# VÉRIFIÉ avec la ligne posée sur @f62eaafd35 : node --check OK, 1486 lignes.
+
+--- LIGNE 728   (PN-07 · nachtrag_zahlung_erfasst — À POSER APRÈS c3b @dcaa65348d)
+ANCIEN:
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+NOUVEAU:
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös
