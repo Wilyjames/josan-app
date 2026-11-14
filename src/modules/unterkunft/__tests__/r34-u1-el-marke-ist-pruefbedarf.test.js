@@ -40,7 +40,18 @@ describe("R34 · U1 — la case 🏠 de l'Einsatzleitung est un Prüfbedarf", ()
 
   it("① l'onglet lit le verdict : Bereich → Entscheidung → orientierung", () => {
     const bereich = lies("../components/UnterkunftBereich.jsx");
-    expect(bereich).toMatch(/<UnterkunftEntscheidung faelle=\{mitElBerechtigung\(faelleMitVerbund, \{ marken: qEl\.isSuccess \? qEl\.data : null, dossiers: qEnt\.isSuccess \? qEnt\.data : null \}\)\}/);
+    // ÉPINGLE RECALIBRÉE le 14.11.2026 (M1.ba-18, correctif UK-08, rouge M4 …dkol).
+    // CE QUI A CHANGÉ, ET RIEN D'AUTRE : `qEnt.data` est devenu
+    // `ukEntscheidungenAus(qEnt.data)`. La clé des décisions est partagée par
+    // quatre lecteurs depuis UK-08, chacun tirant SA liste par `select` ; là où
+    // `select` ne tourne pas (le double de `useQuery` de l'audit des écrans),
+    // `qEnt.data` est l'objet brut `{ entscheidungen, kandidaten }`. L'extracteur
+    // est idempotent : avec `select` c'est un passage à vide.
+    // CE QUE L'ÉPINGLE GARDE : les DEUX sources de `elBerechtigt` — la marque de
+    // l'Einsatzleiter ET le dossier du plan — passent toujours par
+    // `mitElBerechtigung`, chacune gardée par son `isSuccess`, et `null` quand
+    // la lecture n'a pas abouti (pas `[]`, qui dirait « lu, et vide »).
+    expect(bereich).toMatch(/<UnterkunftEntscheidung faelle=\{mitElBerechtigung\(faelleMitVerbund, \{ marken: qEl\.isSuccess \? qEl\.data : null, dossiers: qEnt\.isSuccess \? ukEntscheidungenAus\(qEnt\.data\) : null \}\)\}/);
     expect(lies("../components/UnterkunftEntscheidung.jsx")).toContain("elBerechtigt: f.elBerechtigt === true");
     expect(lies("../entscheidung.js")).toContain("orientierungVon({ ...d, elBerechtigt: args.elBerechtigt === true }");
   });

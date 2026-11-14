@@ -122,7 +122,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const zuordnungen = qZ.isSuccess && Array.isArray(qZ.data) ? qZ.data : null;
     // LA LISTE ENTIÈRE, retirés compris (voir l'en-tête : un candidat écarté
     // doit ne pas revenir, et seule la liste complète le dit).
-    const kandidatenAlle = qK.isSuccess && Array.isArray(qK.data) ? qK.data : null;
+    const kandidatenAlle = qK.isSuccess ? ukKandidatenAus(qK.data) : null;   // 14.11 : l'extracteur AUSSI ici
     const tankAnfragen = qLt.isSuccess && qLt.data && Array.isArray(qLt.data.anfragen)
       ? qLt.data.anfragen : null;
     const regeln = qR.isSuccess ? regelMitKraftstoff(qR.data, kraftstoffWerte || verbrauch) : null;
@@ -276,8 +276,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => unterkunftEntscheidungRepository.beides() });
   useEffect(() => {
     if (!aktiv) return;
-    if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;
-    const f = freigabeGlocken({ entscheidungen: qEnt.data,
+    if (!qEnt.isSuccess) return;
+    const f = freigabeGlocken({ entscheidungen: ukEntscheidungenAus(qEnt.data),
       mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : [], tt });
     if (f.ohneKonto.length)
       console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
