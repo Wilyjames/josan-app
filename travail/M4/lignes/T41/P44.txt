@@ -1,0 +1,113 @@
+# P3-P44 · src/legacy/App.jsx · base candidat 41 @ef7531a740 · M1.allumage, 14.11.2026
+# REMPLACEMENT seul, 0 insertion (App.jsx reste a 22520 lignes — verifie).
+#
+# CE QUE CES 12 LIGNES FONT
+#  11322  F-BA02-02 : le PlanungsPanel recoit statusVon={best.statusVon}
+#  1351   S2 client : le verlaufAkteur d'un compte de bureau porte maId
+#  10174  RETEST l.216 : la Bereitschaft recoit les conducteurs du jour — la
+#         source est la SCHICHT (les gens sans auto, planifiables, presents)
+#  1073 1075 1240 1246 1263 1288 : les 6 points d'entree de la session MA
+#         portent l'id de la fiche (T-08)
+#  3292   <MA …> recoit maId APRES konto (l'ordre compte : k1sig (3), n487 (9)
+#         lisent name -> kontoId -> konto)
+#  19530  la signature de MA() recoit maId
+#  19580  le `const me=` de MA : T-08 devant, mae:client derriere (voir plus bas)
+#
+# TROIS CORRECTIONS A LA FICHE M3, chacune mesuree
+#  (a) 12 lignes, pas 23. Le relais kontoId (wagon g, 6 lignes), T-02 (plancher
+#      10 du mot de passe, avec sa fiche et son import) et A#41-bis sont DEJA au
+#      candidat ; je ne les repose pas.
+#  (b) La ligne 10169 de la fiche n'est PAS celle a poser : un commit plus tard
+#      sur la meme branche (fb8081f37b) la REND a la prod et met les
+#      fahrerKandidaten a la l.10174, parce que leur source n'est pas la
+#      Fahrgemeinschaft mais la Schicht. Poser 10169 rend le banc rouge ; mesure
+#      faite, je l'ai vue rouge avant de corriger.
+#  (c) Le <MA …> de 4352c08980 est une forme INTERMEDIAIRE : 98336c0623 la
+#      corrige pour l'ordre des props. C'est la forme finale qui est ici.
+#
+# LA LIGNE 19580 EST LA SEULE QUE J'AI ECRITE, et voici pourquoi. Au candidat,
+# `const me=` porte DEJA la voie mae:client (D3 tour 2 / D5 : meineFiche sur
+# konto.mitarbeiter_id) — qui fait, sous SA cle, ce que T-08 fait sous la
+# sienne. Recopier la ligne de la source aurait efface mae:client. T-08 se
+# greffe donc DEVANT, et chaque cle garde son AUS :
+#   - les deux cles AUS -> maByName(nom), la ligne d'avant-hier, mot pour mot ;
+#   - mae:client seul AN -> la ligne d'aujourd'hui, mot pour mot ;
+#   - auth:ma_sitzung_id AN avec un id -> la fiche de la session gagne.
+#
+# POSE ET VERIFIE sur un arbre detache du candidat : 22520 lignes conservees,
+# eslint sans aucune faute neuve (les 6 restantes sont celles du candidat).
+#
+# LES BANCS VONT AVEC : P44-bancs.txt (8 lignes dans 5 fichiers) et P44/
+# (5 bancs neufs + la fiche de la cle). Les lignes sans eux : 10 cas rouges.
+
+--- LIGNE 1073
+ANCIEN:
+      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:"ma",name:m.name});setScreen("ma");}return;}
+NOUVEAU:
+      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:"ma",name:m.name,maId:m.id||null});setScreen("ma");}return;}
+
+--- LIGNE 1075
+ANCIEN:
+    else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2)});setScreen("ma");}};
+NOUVEAU:
+    else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2),maId:(maByName(data?.stammdaten,v.slice(2))||{}).id||null});setScreen("ma");}};
+
+--- LIGNE 1240
+ANCIEN:
+    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");};
+NOUVEAU:
+    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");};
+
+--- LIGNE 1246
+ANCIEN:
+      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name});setScreen("ma");routedRef.current=true;}
+NOUVEAU:
+      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;}
+
+--- LIGNE 1263
+ANCIEN:
+      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");routedRef.current=true;return;}
+NOUVEAU:
+      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name,maId:(eigeneFiche&&eigeneFiche.id)||null});setScreen("ma");routedRef.current=true;return;}
+
+--- LIGNE 1288
+ANCIEN:
+      setSession({role:"ma",name:ziel.name});setScreen("ma");routedRef.current=true;
+NOUVEAU:
+      setSession({role:"ma",name:ziel.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;
+
+--- LIGNE 1351
+ANCIEN:
+      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});
+NOUVEAU:
+      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",maId:account?.mitarbeiter_id||""});   /* S2 client (M2 t1lt) : le compte de bureau porte sa fiche — même source que la session MA (account.mitarbeiter_id) */
+
+--- LIGNE 3292
+ANCIEN:
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null}
+NOUVEAU:
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null} maId={session.maId||null}
+
+--- LIGNE 10174
+ANCIEN:
+                ersatzKandidaten:ersatz,unterkunftFrei:ukFrei,
+NOUVEAU:
+                ersatzKandidaten:ersatz,unterkunftFrei:ukFrei,fahrerKandidaten:leute.filter(x=>!isX(x.pd.auto)&&!x.nichtPlanbar&&!x.abwesend).map(x=>clean(x.pd.abgerechnet)||clean(x.pd.gemeldet)).filter(Boolean),   /* RETEST l.216 / VT15 (patch A.chef-lib) : les gens de la Schicht sans auto, planifiables et présents */
+
+--- LIGNE 11322
+ANCIEN:
+    <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte}
+NOUVEAU:
+    <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte} statusVon={best.statusVon}
+
+--- LIGNE 19530
+ANCIEN:
+function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,onTutorial,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,waState,
+NOUVEAU:
+function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,onTutorial,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,waState,
+
+--- LIGNE 19580
+ANCIEN:
+  const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client
+NOUVEAU:
+   const me=(authSchalterAn("auth:ma_sitzung_id")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client. T-08 (P44) : AN, la session donne l id ; AUS, la ligne d hier mot pour mot

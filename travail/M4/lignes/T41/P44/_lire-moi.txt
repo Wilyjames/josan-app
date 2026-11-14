@@ -1,0 +1,56 @@
+P3-P44 — PlanungsPanel, kontoId, verlaufAkteur maId, Bereitschaft, session MA par id,
+mot de passe de 10 caracteres. M1.allumage, 14.11.2026, base candidat 41 @ef7531a740.
+
+CE QUI EST DANS CE DOSSIER, ET OU CA VA (fichiers NEUFS, aucun n'existe au candidat)
+  src/__tests__/u-app3-f-1111/f-ba02-02-planungspanel-statusvon.test.js
+  src/__tests__/u-app3-f-1111/verlauf-akteur-buero-maid.test.js
+  src/__tests__/u-app3-g-1111/w477-7-3-kontoid-relais.test.js
+  src/__tests__/u-app3-1111/t08-ma-sitzung-id-schalter.test.js
+  src/__tests__/u-app3-1111/alt-retest216-vt15.test.js
+  docs/schalter/auth-ma-sitzung-id.md
+Les chemins sous P44/ sont deja ceux du depot : poser le dossier a la racine suffit.
+
+A COTE, DANS T41/
+  P44.txt         App.jsx, 12 lignes remplacees, 0 insertion (22520 tenues)
+  P44-bancs.txt   8 lignes dans 5 bancs existants
+
+CE QUI EST DEJA AU CANDIDAT, ET QUE JE NE REPOSE PAS
+  - le relais kontoId (wagon g, 6 lignes : les quatre kontext d'AssistentFrage,
+    ein.relais, et PlanEdit qui recoit account) ;
+  - T-02 en entier (plancher 10 du mot de passe sous auth:passwort_zehn, son
+    import l.129, sa fiche docs/schalter/auth-passwort-zehn.md) ;
+  - A#41-bis (Verbrauch Bus) — que la fiche M3 ecarte de toute facon.
+  Le banc w477-7-3-kontoid-relais est quand meme livre : il mesure ces lignes-la,
+  et rien ne le mesurait au candidat.
+
+LE BANC t08 EST RECALE, pas repris tel quel. Il extrayait la ligne `const me=`
+de MA par une expression qui attend DEUX espaces d'indentation et la forme de la
+source. Au candidat la ligne s'indente de trois espaces et porte deja la voie
+mae:client. Le banc joue donc la ligne REELLE, mae:client eteint — ce qui laisse
+exactement les trois cas qu'il mesurait. Sans ce recalage il est rouge au
+candidat AVANT meme qu'on pose quoi que ce soit : mesure faite.
+
+DEUX PIEGES DE LA FICHE M3, mesures et evites
+  - la ligne 10169 citee par la fiche n'est pas celle a poser : un commit plus
+    tard sur la meme branche (fb8081f37b) la REND a la prod et met les
+    fahrerKandidaten a la l.10174, leur source etant la Schicht et non la
+    Fahrgemeinschaft. Posee telle quelle, le banc alt-retest216-vt15 rougit ;
+    je l'ai vue rouge avant de corriger.
+  - le <MA …> de 4352c08980 est une forme intermediaire, corrigee par
+    98336c0623 pour l'ORDRE des props (k1sig (3) et n487 (9) lisent
+    name -> kontoId -> konto, et maId vient APRES). C'est la forme finale qui
+    est deposee.
+
+INTERRUPTEURS, tous AUS
+  auth:ma_sitzung_id (T-08) — fiche livree ici.
+  auth:passwort_zehn (T-02) — deja au candidat, fiche comprise.
+Les deux cles AUS, l'ecran est exactement celui d'aujourd'hui.
+
+MESURE (lignes de P44 posees, arbre detache du candidat)
+  App.jsx : 22520 lignes tenues, eslint sans aucune faute neuve.
+  u-app3-f / u-app3-g / u-app3-1111 : 27 verts.
+  src/lib/__tests__ : 5198 verts / 6 rouges — EXACTEMENT les 6 rouges du
+    candidat sans P44, mesures sur un second arbre. Aucun rouge neuf.
+  notifications 677 verts · anschlaege 276 verts · einsatzsteuerung 1298 verts.
+  Verifie en plus : plus aucun banc du depot ne cite un fragment des anciennes
+    lignes (balayage automatique sur les 12 lignes).

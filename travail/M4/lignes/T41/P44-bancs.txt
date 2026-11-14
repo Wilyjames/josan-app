@@ -1,0 +1,77 @@
+# P3-P44 · LES BANCS QUI SUIVENT LES LIGNES · base candidat 41 @ef7531a740
+# M1.allumage, 14.11.2026. REMPLACEMENT seul, 0 insertion, dans CHAQUE fichier.
+# A poser EN MEME TEMPS que P44.txt.
+#
+# Ces bancs citent les lignes d'App.jsx mot pour mot ; elles changent, ils
+# changent. Je ne prends PAS les versions des branches source telles quelles :
+#  - elles portent le NOM du proprietaire, que le candidat a deja remplace par
+#    « Proprietaire » (regle de la maison) ;
+#  - r33-signatur-je-person y lit App.jsx par readFileSync, alors que le
+#    candidat passe par appMitMsgsView() (T36 W3).
+# Seule la ligne d'assertion est reprise, sur le fichier du candidat.
+#
+# S17 (12) est RE-ECRITE, pas reprise : le candidat y cite la forme mae:client,
+# la source la forme T-08 ; la ligne posee est la greffe des deux.
+#
+# MESURE, lignes de P44 posees : src/lib/__tests__ 5198 verts / 6 rouges —
+# exactement les 6 rouges du candidat SANS P44 (mesure faite sur un second
+# arbre). notifications 677 verts, anschlaege 276 verts, einsatzsteuerung
+# 1298 verts, u-app3-* 27 verts. Aucun rouge neuf.
+
+--- FICHIER src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js   (2 ligne(s) remplacee(s), 0 insertion)
+--- LIGNE 158
+ANCIEN:
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+NOUVEAU:
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");');
+
+--- LIGNE 269
+ANCIEN:
+    expect(APP).toMatch(/setSession\(\{role:"ma",name:ziel\.name\}\);setScreen\("ma"\);routedRef\.current=true;/);
+NOUVEAU:
+    expect(APP).toMatch(/setSession\(\{role:"ma",name:ziel\.name,maId:account\.mitarbeiter_id\|\|null\}\);setScreen\("ma"\);routedRef\.current=true;/);
+
+
+--- FICHIER src/lib/__tests__/agenten-szenario-doppelrolle-dispo-und-mitarbeiter.test.js   (2 ligne(s) remplacee(s), 0 insertion)
+--- LIGNE 125
+ANCIEN:
+    expect(APP).toContain('if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");');
+NOUVEAU:
+    expect(APP).toContain('if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name,maId:(eigeneFiche&&eigeneFiche.id)||null});setScreen("ma");');
+
+--- LIGNE 142
+ANCIEN:
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+NOUVEAU:
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");');
+
+
+--- FICHIER src/lib/__tests__/w3f-fichen-nach-dem-profil.test.js   (1 ligne(s) remplacee(s), 0 insertion)
+--- LIGNE 136
+ANCIEN:
+    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});');
+NOUVEAU:
+    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",maId:account?.mitarbeiter_id||""});');   // S2 client : + maId
+
+
+--- FICHIER src/modules/anschlaege/__tests__/r33-signatur-je-person.test.js   (1 ligne(s) remplacee(s), 0 insertion)
+--- LIGNE 62
+ANCIEN:
+  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""\}\);/);
+NOUVEAU:
+  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|"",maId:account\?\.mitarbeiter_id\|\|""\}\);/);   // P3 P44 (S2 client) : + maId
+
+
+--- FICHIER src/modules/notifications/__tests__/agenten-konf2-S17-die-glocke-die-losflog-und-nie-ankam.test.js   (2 ligne(s) remplacee(s), 0 insertion)
+--- LIGNE 276
+ANCIEN:
+    // SESSION d'abord, mais JAMAIS sous viewAs : la vue empruntée retombe sur maByName(nom), comme la porte.
+NOUVEAU:
+    // SESSION d'abord, mais JAMAIS sous viewAs. 14.11 · P3 P44 : T-08 se greffe DEVANT, sous sa propre clé (AUS = la ligne d'hier, mot pour mot).
+
+--- LIGNE 278
+ANCIEN:
+      .toContain("const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);");   // D5 (39) : recalé sur la forme sous la clé mae:client
+NOUVEAU:
+      .toContain("const me=(authSchalterAn(\"auth:ma_sitzung_id\")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));");   // D5 (39) sous mae:client + T-08 (41) sous auth:ma_sitzung_id
+
