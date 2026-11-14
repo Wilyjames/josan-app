@@ -148,6 +148,34 @@ Méthode : toutes les clés citées dans le titre des 258 fiches docs/schalter d
 | rechte:verdienst_eigen_leer | 1 | 20261113432540 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
 Bilan : 22 entrent avec la prod du 38 (je les classerai en lots quand le 38 sera gelé) ; 1 oubliée, bestaetigung.homonyme_getrennt (429510), à reprendre au 39.
 
+## LOTS DU 38 (préparés 14.11 00:5xZ sur a/train38-1113 @772a87ee85 ; valables APRÈS la pose du 38, chacun rejoué sur la tête de prod)
+Source : fiche docs/schalter/<clé>.md du 38 ; EIN lu dans la fiche ou ETAT-CIBLE.json. Toutes AUS par défaut. Règles inchangées : sonde AVANT (DÉJÀ), staging puis prod, err24, contrôle visuel 390/1440 clair/sombre si écran.
+| Lot | Clé = EIN | Effet (une phrase) | Migration | Classe |
+|---|---|---|---|---|
+| **L38-A** gardes client, personne ne perd | durchfuehrung.abschluss_pruefung = an | « Kontrolle abschließen » suit la même garde que « Situation bestätigen » (pas avant la Schicht). | — | A/S |
+| L38-A | durchfuehrung.haken_mit_grund = an | ✗→✓ demande un motif (règle A1-8). | — | A/S |
+| L38-A | durchfuehrung.wiederoeffnen_mit_grund = an | « wieder öffnen » demande un motif, tracé au Verlauf. | — | A/S |
+| L38-A | durchfuehrung.kontrolle_cadenas = an | Une Kontrolle abgeschlossen reste fermée aussi pour le dépôt (pas seulement l'écran). | — | S |
+| L38-A | durchfuehrung.masse_gesehen = an | « Alle offenen bestätigen » ne réécrit plus un constat déjà tranché ; l'écran nomme ce qui change. | — | S |
+| L38-A | abschluss.erzwungen_mit_notiz = an | Clôture forcée sans motif refusée au dépôt ; la re-clôture ne l'écrase plus. | — | S |
+| L38-A | abschluss.laufender_monat_zu = an | Le dépôt refuse de fermer le mois en cours (l'écran le refusait déjà). | — | S |
+| L38-A | anforderungen.antwort_vor_ort = an | « Für dich » et la carte du chat ferment l'Aushang par une vraie réponse. | — | A |
+| L38-A | anforderungen.austritt_filter = an | Un salarié sorti (austritt) ne reçoit plus d'Anforderung. | — | A |
+| L38-A | ketten.ja_an_ersatz = an | Changer de remplaçant efface les « oui » donnés pour l'ancien. | — | S |
+| L38-A | ketten.vorbereitet_nicht_laeuft = an | Le Kompass ne dit plus « läuft » pour un dossier préparé et pas lancé. | — | A |
+| L38-A | ma.psa_unterschrift_streng = an | « Meine Unterschriften » ne range plus une PSA par le nom seul (homonymes, entrées sans nom). | — | A |
+| **L38-D** droits (phrase du propriétaire + comptage) | app_state.datei_waise_eng = ein | Un fichier MARQUÉ orphelin n'est plus lu par les 15 profils Dispo (≤ 13 fichiers mesurés). | 432750 | D |
+| L38-D | app_state.fileindex_dispo_eng = ein | state:fileindex : chaque Dispo ne reçoit que les ids des fichiers qu'il peut lire. APRÈS datei_waise_eng. | 432770 | D |
+| L38-D | fuhrpark:schaden_nur_eigenes_fahrzeug = an | Le MA ne peut plus écrire une panne sur un véhicule qui n'est pas le sien (RETRAIT). Avec schaden_jedes_fahrzeug. | 035900 (existante) | D |
+| L38-D | fuhrpark:schaden_jedes_fahrzeug = an | Bouton « Schaden / Unfall melden » pour tout véhicule utilisé par le MA (droit DONNÉ, étroit). | 432330 | D (ajout) |
+| L38-D | fuhrpark:fuehrerschein_tl_el = an | TL et EL : classe et validité du permis, sans numéro ni coûts (décision du propriétaire 12.11 16:00Z). | 432600 | D |
+| L38-D | rechte:verdienst_eigen_leer = an | Le standard de sonder.verdienst_eigen devient vide (le MA ne voit plus son gain en € sans droit explicite). | 432540 (texte) | D |
+| L38-D | durchfuehrung.befehl_ueberschreibungen = an | La commande durchfuehrungAbschliessen juge avec les surcharges des Stammdaten, comme l'écran. Peut donner OU retirer. | — | D |
+| **L38-P** paie (preuve par personne + phrase) | abschluss.durchfuehrung_pflicht = an | Un constat de Durchführung ouvert empêche la clôture du mois (Lohn). | — | P |
+| L38-P | abwesenheit:aenderung_nach_genehmigung = an | Raccourcir ou annuler un Urlaub déjà genehmigt (bouton + garde serveur). | 432320 | P |
+| L38-P | fuhrpark:bussgeld_abzug = an | Bußgeld : le conducteur à l'heure des faits, et une retenue sur salaire PROPOSÉE. | — | P |
+Bilan : 12 en L38-A (client seul, allumables en un lot après contrôle visuel), 7 en L38-D, 3 en L38-P. Plus les l.36–38 (déjà au programme ; l.38 INTERDIT). bestaetigung.homonyme_getrennt reste au 39.
+
 ## BANCS DE RENDU QUI MANQUENT → demandes
 - **FAIT 19:44Z** : banc visuel `sicht-l2-browser.test.js` sur m1/rendu-37-1113 @da143c372a (prod 51b741141d + bancs) ; il réutilise les écrans de rendu-37 : 303 (l.11), 318 (l.10), 314 (l.21), 313/313-verbandbuch/324 (l.22, 27), 310 (l.14), 321 (l.30). Joué par nav37b (DEMANDE wusq). Un autre lot se passe par SICHT_NR / SICHT_SCHL.
 - **Moi, ensuite** : écran pour la ligne 9 (Schwarzes Brett, vue msgs, teamleiter) et pour la ligne 15 (Kraftstoff-Dossier) ; puis 17 (chat) et 20 (NK).
