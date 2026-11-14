@@ -1609,6 +1609,35 @@
       "koerper:lohneinstellungen_garde()",
       "trigger:app_state.trg_17_lohneinstellungen_garde",
       "trigger:dokumente_wache_probe.probe_trg_17_lohneinstellungen_garde"
+    ],
+    "20261113433710": [
+      "funktion:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)",
+      "koerper:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)"
+    ],
+    "20261113433720": [
+      "funktion:app_state_a20_an()",
+      "funktion:app_state_a20_datei_belegt(p_key text, p_id text, p_name text)",
+      "funktion:app_state_a20_rolle_fehlt()",
+      "koerper:app_state_a20_an()",
+      "koerper:app_state_a20_datei_belegt(p_key text, p_id text, p_name text)",
+      "koerper:app_state_a20_rolle_fehlt()",
+      "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)"
+    ],
+    "20261113433730": [
+      "funktion:app_state_a22_name_ok(p_name text)",
+      "koerper:app_state_a22_name_ok(p_name text)",
+      "koerper:app_state_ma_wkarte_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_team boolean)"
+    ],
+    "20261113433740": [
+      "funktion:team_gruppe_a21_garde()",
+      "koerper:team_gruppe_a21_garde()",
+      "trigger:team_gruppen_nachrichten.trg_15_a21_teamchat_garde"
+    ],
+    "20261113433655": [
+      "funktion:app_state_b6_woche_leer(p_w jsonb)",
+      "funktion:app_state_b6_woche_sichtbar(p_key text, p_name text)",
+      "koerper:app_state_b6_woche_leer(p_w jsonb)",
+      "koerper:app_state_b6_woche_sichtbar(p_key text, p_name text)"
     ]
   },
   "jamais": {
