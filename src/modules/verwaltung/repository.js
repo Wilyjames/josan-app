@@ -26,7 +26,7 @@ import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
 import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { akteNoetig } from "./akteNoetig.js";   // P3 P57 : le boot d'un MA sans droit ne demande plus la Personalakte
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
@@ -528,7 +528,7 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 const kv = {
   async uebersicht() {
     // n°403 : la Personalakte complète la lecture quand elle est lisible.
-    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteNoetig() ? akteLesen() : null]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble
+    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteLesen()]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble
   },
 
   /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte
@@ -1090,7 +1090,7 @@ const kv = {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 };
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, bettenGesperrt: 0, material: 0, glocken: 0 };   // UK-11 : le compte rendu dit ses chiffres, y compris à zéro
     // 17.09.2026 (Gate Sweep ⑤) — CE RETRAIT EMPORTE UN DOSSIER ENTIER :
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
@@ -1212,12 +1212,12 @@ const kv = {
         fahrgemeinschaften += (r && r.fahrten) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Fahrgemeinschaft des entfernten Mitarbeiters", err); }
-    let betten = 0;
+    let betten = 0, bettenGesperrt = 0;   // UK-11 : lits gardes (mois clos)
     try {
       const { unterkunftRepository } = await import("../unterkunft/repository.js");
       if (unterkunftRepository && unterkunftRepository.mitarbeiterEntfernt) {
         const r = await unterkunftRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
-        betten = (r && r.belegungen) || 0;
+        betten = (r && r.belegungen) || 0; bettenGesperrt = (r && r.gesperrt) || 0;   // UK-11 : lits gardes (mois clos)
       }
     } catch (err) { console.warn("[verwaltung] Unterkunft des entfernten Mitarbeiters", err); }
     let material = 0;
@@ -1265,9 +1265,9 @@ const kv = {
       vorher: clean(mitarbeiterName) || mitarbeiterId, nachher: null,
       details: { mitarbeiterId, name: clean(mitarbeiterName) || null, ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}),
         archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
-        fahrzeuge, fahrgemeinschaften, betten, material, glocken } });
+        fahrzeuge, fahrgemeinschaften, betten, bettenGesperrt, material, glocken } });
     return { ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}), archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
-      fahrgemeinschaften, betten, material, glocken };
+      fahrgemeinschaften, betten, bettenGesperrt, material, glocken };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant

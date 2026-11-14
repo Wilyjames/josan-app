@@ -232,7 +232,7 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   it("⑩ un id qui ne désigne personne ne détruit rien, et le rendu NOMME ses branches", async () => {
     const r = await verwaltungRepository.mitarbeiterEntfernt(null, "Proprietaire", null, "Banc: Austritt");
     expect(r).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, bettenGesperrt: 0, material: 0, glocken: 0 });
     const leer = await verwaltungRepository.mitarbeiterEntfernt("p-s33-niemand", "Proprietaire", null, "Banc: Austritt");
     expect(leer.fahrgemeinschaften).toBe(0);
     expect(leer.betten).toBe(0);
