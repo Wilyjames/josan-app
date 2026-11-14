@@ -538,3 +538,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - read_from : e42_40 = absent (AUS) ; nur_besetzte_rollen = absent (AUS) → R9/R10 au 43 partent de AUS.
 - monatsabschluesse : 0 ligne → aucun mois clos ; Lohn A–G ne heurte aucun mois fermé.
 - mitarbeiter sans fonction : 35 sur 142 → l'item « sans fonction = non planifiable » (42, allumage 43) exige l'avis à la Dispo et la liste AVANT allumage.
+
+## Passe 11:44Z (CTRL)
+- Gel 39 = aaade41fde (inchangé). m4/t39-cron-waisen-1114 ABSENTE ; t39-m02 @1665db853b inchangée (c-eventlog non fait) → A.mig relancé urgent.
+- Vérifiés (base / 0 jeton / 0 migration / 0 attribution) : t40-h10 @7f51094e07 ; t41-diag @13f4fec212 (B12 2/2, conforme (a)) ; t41-datencenter @f6e8646999 (J1 + P80).
+- train41-cand / train42-cand encore sur l'ancien train40-cand @4d6fb12fe5 → ASM-41-42 : v2 en squash.
+- PERF : OUI --ausnahme/--wegen ; --e64-depuis ; lignes ETAT-CIBLE → lignes/T41/H4-etat-cible.txt, H6-etat-cible.txt ; kraftstoffVorladen.js → M4 corrige PLAN-2 § 1.
