@@ -797,3 +797,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 14:13Z
 - DIAG a obéi : 30 bancs tués, gate-sweep non poussé, les 4 corrections de kontrollen écrites, fichiers de jour régénérés (le geste recht-entzogen Wiederherstellen passe du 12-04 au 11-30, motif « Leistungsnachweise »). Push imminent. Reco à M4 : ne pas reprendre avant 14:25Z.
 - gate-sweep (a) après le gel : transmis à DIAG.
+
+## 14:20Z — relais M4 14:20Z
+- ASM-41-42 : feu SQL t41 écrit (@a2c21e0685 apport net ; seule migration neuve 20261113432970 ; ETAT net nul sur verlauf ; rejeu w4-reihenfolge + c-eventlog + k26 + t12).
+- RAPPELS : G4 doit filtrer aussi par `da` (+ banc) ; P101 @c4644e01ec accepté pour le 42.
+- DIAG : feu banc diagnose-register-projektion-lecteurs, joué seul.
+- kontrollen @b036af68fc : témoin M4 identique à l'octet ; mon rejeu vitest est encore en cours.
