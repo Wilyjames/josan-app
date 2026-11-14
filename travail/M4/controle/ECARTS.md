@@ -235,3 +235,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - a2-droits : 432590 ACCEPTÉE (RELECTURE-432590.md). La ligne client UK-01 est posée sur m4/t40-ld-P04-1114 @d830b3ea85 : kvEigen.js l.38 + adapter, 0 trailer, PAS encore au 40. Conflit d'une ligne sur le banc adapter contre t40-sql : la résolution est l'UNION, c'est la ligne de @d830b3ea85.
 - zurueck-entscheide ③ : la cause est nommée par a2-droits, 433000 (P04, L-D7 v2) donne state:lohnfreigabe à la spec « ma ». C'est PRÉVU au plan : ORDRE-SQL-40-41-42 l.16 (P04 = 433000), TOUT-NON-FAIT l.1407 (L-D7 v2 : kvEigen lit state:lohnfreigabe sous lohn.freigabe_brutto_lesen). Selon la règle M4 de 13:37Z, a2-droits ajoute 433000 à la liste attendue, avec la justification, sans retirer d'assertion. Le bisect d'A.mig n'est plus utile.
 - A.mig 432970 v3 : t41 @68404700f8 (suite de 67d79fded8), md5 33535172, 0 DELETE hors commentaire. Les seuls DELETE de t41 sont 433010/433130, identiques à la prod et acceptés. t42 @c5fb984d4a (B15 v2) porte encore 433660 avec 1 DELETE, à refaire par A.mig. 0 trailer.
+
+## 13:44Z
+- VERLAUF F6 @6b69caab79 (m4/t40-f6-schluessel-1114) : sur e90755a8e5, qui est dans le 40 actuel. Delta = planung.js 1 ligne remplacée + banc. 0 trailer. Plus aucun littéral `plan.woche_archivieren` en source (planWocheArchiv.js ne nomme que la RPC plan_woche_archivieren). → ASM-40.
+- VERLAUF verlauf.ein_lesen : la fiche existe au 41. La ligne ETAT va sur t41-verlauf (la clé est entrée avec H1 au 41) : juste. « migration: null » → M4 tranche.
+- ÉCART : VERLAUF fait tourner en fond le balayage du 41 depuis 13:28Z, malgré mon contre-ordre de 13:28Z → arrêt demandé.
+- PERF H9 @9d0b04f072 : suite de H7, 5 fichiers (mesure + CSV + rapport + banc de garde), 0 trailer, aucun comportement d'app. Hôte factice bank.supabase.co. ⑦ « aucun interrupteur » → M4. 6 correctifs nommés H9-C1..C6, non codés → M4 (C1 : dokumente_koepfe_stand_seit 8 Mo à chaque démarrage).
