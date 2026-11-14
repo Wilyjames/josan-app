@@ -105,7 +105,7 @@ describe("O3 ③ « veraltet » ist ein Haltegrund — festgehalten, nicht wegge
   });
 
   it("der Rejeu hält sie fest und SENDET NICHT — vor dem Selbst-Erledigen-Zweig", () => {
-    const i = SRC.indexOf('if(o[key]&&o[key].grund==="veraltet")continue;');
+    const i = SRC.indexOf('if(o[key]&&o[key].grund==="veraltet"&&ausstandVerfallAn())continue;');   // G5 : + le Schalter
     const j = SRC.indexOf("if(o[key]&&HALTEGRUENDE.has(o[key].grund)){");
     expect(i, "die O3-Wache muss im Rejeu stehen").toBeGreaterThan(0);
     expect(j).toBeGreaterThan(0);
@@ -127,16 +127,36 @@ describe("O3 ③ « veraltet » ist ein Haltegrund — festgehalten, nicht wegge
 // AUS ist der Rejeu genau der heutige ; die reine Frage (`ausstandVeraltet`)
 // bleibt davon unberuehrt — sie urteilt, sie handelt nicht.
 describe("O3 ③b der Schalter offline:ausstand_verfall, AUS", () => {
-  it("die Wache im Rejeu fragt den Schalter, VOR der reinen Frage", () => {
-    expect(SRC).toContain('ausstandVerfallAn()&&ausstandVeraltet(o[key])');
+  it("die Wache im Rejeu fragt den Schalter — und zwar NACH der reinen Frage", () => {
+    expect(SRC).toContain('ausstandVeraltet(o[key])&&ausstandVerfallAn()');
+    // Die Reihenfolge ist Pflicht: `ausstandVerfallAn()` liest ueber
+    // backendFlag.schalterAnGemerkt, und das ruft `ladeKonfig()` — eine
+    // ASYNCHRONE Kartenlesung. Bei jedem Rejeu gefragt, faerbte das
+    // lib/__tests__/agenten-konf2-S10 rot (gemessen 14.11). Zuerst die reine
+    // Frage: der Schalter wird nur beruehrt, wenn eine Zeile wirklich alt ist.
+    // Positionen am CODE gemessen, nicht am Kommentar (der nennt beide Namen).
+    const code = SRC.slice(SRC.indexOf("async function ausstandSendenIntern"))
+      .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");   // ohne Kommentare: die nennen beide Namen
+    const i = code.indexOf("ausstandVeraltet(o[key])");
+    const j = code.indexOf("ausstandVerfallAn()");
+    expect(i, "die reine Frage muss im Rejeu stehen").toBeGreaterThan(0);
+    expect(i, "die reine Frage muss VOR dem Schalter stehen").toBeLessThan(j);
+    expect(SRC, "der Schalter darf nicht vor der reinen Frage gefragt werden").not.toContain("if(ausstandVerfallAn()){if(o[key]");
+  });
+  // Der Schalter wohnt in einem Blatt-Modul (data/ausstandVerfall.js), NICHT in
+  // storage.js : 23 baenke doubeln storage.js (vi.mock), und ein neuer Export,
+  // den backendFlag.js hier aufruft, zerbricht sie alle (gemessen : 8 rote).
+  it("der Schalter wohnt im Blatt-Modul, storage.js LIEST ihn nur", () => {
+    expect(SRC).toContain('import { ausstandVerfallAn } from "../data/ausstandVerfall.js"');
+    expect(SRC, "kein Schalter-Zustand mehr in storage.js").not.toContain("ausstandVerfallSchalterSetzen");
   });
   it("AUS ist die Vorgabe: ohne Leser haelt nichts fest", async () => {
-    const M = await import("../../lib/storage.js");
+    const M = await import("../../data/ausstandVerfall.js");
     M._ausstandVerfallFuerBank();
     expect(M.ausstandVerfallAn()).toBe(false);
   });
   it("EIN nur bei « an » — der Leser wird von backendFlag.js gesetzt", async () => {
-    const M = await import("../../lib/storage.js");
+    const M = await import("../../data/ausstandVerfall.js");
     M.ausstandVerfallSchalterSetzen((k) => k === M.AUSSTAND_VERFALL_SCHALTER);
     expect(M.ausstandVerfallAn()).toBe(true);
     M.ausstandVerfallSchalterSetzen(null);
@@ -144,7 +164,7 @@ describe("O3 ③b der Schalter offline:ausstand_verfall, AUS", () => {
     M._ausstandVerfallFuerBank();
   });
   it("der Schalter heisst genau offline:ausstand_verfall und steht in GEMERKTE_SCHALTER", async () => {
-    const M = await import("../../lib/storage.js");
+    const M = await import("../../data/ausstandVerfall.js");
     expect(M.AUSSTAND_VERFALL_SCHALTER).toBe("offline:ausstand_verfall");
     const B = await import("../../data/backendFlag.js");
     expect(B.GEMERKTE_SCHALTER).toContain("offline:ausstand_verfall");

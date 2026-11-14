@@ -1527,7 +1527,7 @@ async function ausstandSendenIntern(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    /* QCM O3 : zu alt → festhalten, NICHT senden, und nicht in den Selbst-Erledigen-Zweig unten fallen (der fuehrt zusammen und SENDET). Sie wartet auf `ausstandBestaetigen`, wie eine Kollision. G5 : hinter dem Schalter offline:ausstand_verfall (AUS) — AUS bleibt der Rejeu genau der heutige. */ if(o[key]&&o[key].grund!=="veraltet"&&ausstandVerfallAn()&&ausstandVeraltet(o[key])){ausstandGrundSetzen(key,"veraltet");o[key]={...o[key],grund:"veraltet"};} if(o[key]&&o[key].grund==="veraltet")continue; if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+    /* QCM O3 : zu alt → festhalten, NICHT senden, und nicht in den Selbst-Erledigen-Zweig unten fallen (der fuehrt zusammen und SENDET). Sie wartet auf `ausstandBestaetigen`, wie eine Kollision. G5 : hinter dem Schalter offline:ausstand_verfall (AUS) — AUS bleibt der Rejeu genau der heutige. DIE REINE FRAGE KOMMT ZUERST, der Schalter danach — und das ist kein Geschmack : `ausstandVerfallAn()` liest ueber backendFlag.schalterAnGemerkt, und das ruft `ladeKonfig()`, das eine ASYNCHRONE Kartenlesung anstoesst. Bei jedem Rejeu gefragt, faerbte das einen Bank eines anderen Korridors rot (lib/__tests__/agenten-konf2-S10 : `window.storage` blieb stehen, `vormerkenWeek` gab true statt false — gemessen 14.11). So gefragt, wird der Schalter nur beruehrt, wenn wirklich eine Zeile zu alt ist. */ if(o[key]&&o[key].grund!=="veraltet"&&ausstandVeraltet(o[key])&&ausstandVerfallAn()){ausstandGrundSetzen(key,"veraltet");o[key]={...o[key],grund:"veraltet"};} if(o[key]&&o[key].grund==="veraltet"&&ausstandVerfallAn())continue; if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{if(await quittungErledigt(key,o[key],vorab.get(key))){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
@@ -3386,7 +3386,7 @@ function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return
 //  jamais un CAS de la part sur la valeur entière. Toujours lue en part : elle repart par eigen_schreiben.
 //  Reprend c34265b29 / 17b26727c (retirés par 2c107f52c faute de sortie à l'écran). Banc : h2ter-teil-353.
 // ------------------------------------------------------------
-import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js"; import { netzTotJetzt } from "../data/netzTot.js";   // LOT FRAÎCHEUR 11.11
+import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js"; import { netzTotJetzt } from "../data/netzTot.js"; import { ausstandVerfallAn } from "../data/ausstandVerfall.js";   // G5 : l'interrupteur offline:ausstand_verfall (module-feuille, comme netzTot.js)   // LOT FRAÎCHEUR 11.11
 const TEIL_GEPARKT=Symbol("teil-umfang"),TEIL_FUSION=Symbol("teil-fusion");
 function alsTeilGelesenJetzt(key){const s=typeof window!=="undefined"?window.storage:null;return !!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}
 function teilMerken(e,key,vor,json){if(!e||!eigenSchluesselLokal(key)||!teilSchluessel(key))return;if(alsTeilGelesenJetzt(key))e.teil=true;else if(vor&&vor.teil&&vor.json===json)e.teil=true;}
@@ -3511,20 +3511,11 @@ export const AUSSTAND_VERFALL_MS=7*24*60*60*1000;
 //  sans reseau, et c'est la que la regle sert — la carte du serveur, elle,
 //  n'est pas lisible dans ces heures-la.
 export const AUSSTAND_VERFALL_SCHALTER="offline:ausstand_verfall";
-//  `var`, et non `let` : backendFlag.js importe ce fichier ET pose le lecteur
-//  dans son propre corps (cycle d'imports). Il le fait donc PENDANT que ce
-//  fichier-ci s'evalue, avant sa derniere ligne — un `let` declare ici, en fin
-//  de fichier, serait alors en zone morte et jetterait. Mesure : le banc O3
-//  echouait sur « Cannot access 'verfallLesen' before initialization ».
-//  `var` est hisse, les trois fonctions aussi : poser le lecteur tot est sans
-//  danger, et tant qu'il n'est pas pose la reponse est AUS.
-var verfallLesen;
-/** Pose le lecteur de l'interrupteur (backendFlag.js). */
-export function ausstandVerfallSchalterSetzen(f){verfallLesen=typeof f==="function"?f:null;}
-/** EIN seulement si l'interrupteur est a « an ». Sans lecteur : AUS. */
-export function ausstandVerfallAn(){try{return !!(verfallLesen&&verfallLesen(AUSSTAND_VERFALL_SCHALTER));}catch{return false;}}
-/** Pour les bancs : remet le lecteur a AUS. */
-export function _ausstandVerfallFuerBank(){verfallLesen=null;}
+//  L'INTERRUPTEUR vit dans son propre module-feuille,
+//  `data/ausstandVerfall.js` : 23 bancs doublent storage.js (`vi.mock`), et
+//  un export neuf appele ici par backendFlag.js les casse tous (mesure : 8
+//  rouges). Ce fichier ne fait donc que LIRE l'interrupteur.
+
 //  DER DRITTE RAND, und er ist der wichtigste: EIN UNGLAUBWÜRDIGER
 //  ZEITSTEMPEL IST KEIN ZEITSTEMPEL. Eine Zeile aus der Zeit vor dieser App
 //  (`ts:1`, das Platzhalter-Datum, das eine vor dem Fix n°404 geöffnete Seite
