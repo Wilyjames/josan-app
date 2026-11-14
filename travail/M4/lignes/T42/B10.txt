@@ -1,0 +1,34 @@
+# B10 (+ DOUBLON E72 : P3 P123 RAPPELS) · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca
+# Le defaut, le meme que B11 : un e-mail TENU POUR UN NOM. Deux lignes, et la maison porte deja la bonne
+# forme juste a cote (l.8698 : `wer:verlaufAkteur()?.name||drole||"Disposition"` pour LA MEME porte).
+# REMPLACEMENT seul, 0 insertion : App.jsx reste a 22520 lignes.
+# Rien a importer : `verlaufAkteur`, `DROLE_LABEL` et `dispoName` sont deja importes (l.289 et suivantes),
+# `session` est declare l.1036 (dans App), `dispoProfiles` est une prop de KontoView (l.17758).
+#
+# CE QUE JE NE TOUCHE PAS, ET POURQUOI (verifie dans src/lib/roles.js du gel) :
+#  · l.1350 setVerlaufAkteur({name:dispoVorname(...)||dispoName(...)}) — DEJA SAIN : `nameSauber` vide tout
+#    « nom » qui contient @, et `personName` tombe sur le nom tire de l e-mail puis sur « Kollege ». Jamais
+#    une adresse. Le `email:account?.email` de la meme ligne est un champ E-MAIL, pas un nom : il reste.
+#  · l.1379 `const wer=session.drole+"|"+(account?.email||"")` — CE N EST PAS UN NOM : c est une cle de
+#    compte, suffixe de la cle localStorage `josan:planfolger:geraet:` (planFolger.js l.442) et d une
+#    signature gardee en memoire (l.326). Rien ne s affiche, rien ne part au serveur, rien n est partage.
+#    Le NOM de ce bloc est a la ligne 1380 (`von=verlaufAkteur()?.name||DROLE_LABEL[...]`) et il est sain.
+#    Changer `wer` casserait l idempotence du planFolger sans rien gagner. Si l e-mail doit quitter cette
+#    cle locale malgre tout, c est un autre item : dis-le.
+#  · les 28 autres `account?.email` : des identites (dispoIch, emLow, dpAvatarId, unterzeichnerName,
+#    dispoVorname, ...) qui passent par les fonctions de noms, ou l e-mail comme E-MAIL. Rien a y faire.
+
+--- LIGNE 2962   (B10 · porte de suppression en cascade. `wer` part au Verlauf (logEreignis akteur) ET au
+        protocole `state:baustelle_delete_audit`, que l ecran Datencenter AFFICHE sous « LÖSCH-PROTOKOLL ».
+        baustelleCascade.js dit lui-meme en tete : « {wer, grund} — un NOM, jamais un DROIT ».)
+ANCIEN:
+      await baustelleSidecarsLoeschen(plan,{wer:account?.email||"Administration",grund:"Gesamte Einsatzplanung entfernt"});
+NOUVEAU:
+      await baustelleSidecarsLoeschen(plan,{wer:verlaufAkteur()?.name||DROLE_LABEL[session?.drole]||"Administration",grund:"Gesamte Einsatzplanung entfernt"});   // B10 (14.11) : un NOM, jamais une adresse — `wer` part au Verlauf ET au protocole de suppression que le Datencenter affiche ; meme forme qu a la l.8698
+
+--- LIGNE 17966   (B10 + P3 P123 · Team & Rollen : la notification « droit retire » envoyee a quelqu un
+        d AUTRE portait l adresse du compte vise des qu il n avait pas de nom.)
+ANCIEN:
+          const n=rechtEntzogenNotif({kontoId:ziel.id,name:ziel.name||ziel.email||"",
+NOUVEAU:
+          const n=rechtEntzogenNotif({kontoId:ziel.id,name:ziel.name||dispoName(ziel.email,dispoProfiles,null)||"",   // B10/P123 (14.11) : la notification nomme la personne, jamais son adresse (dispoName : nom du profil, puis nom tire de l e-mail, puis « Kollege »)
