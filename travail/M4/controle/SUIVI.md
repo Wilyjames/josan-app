@@ -605,3 +605,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - c-eventlog (105) : posé dans le commit qui suit la fusion SQL du 42.
 - Rouges : perf-0511, r355-css et seiten-abdeckung → DIAG (projection) ; gate-sweep konfigSetzen contre app37 P25 → M5 par M4 ; luecke-g21 118/130 → DATENCENTER.
 - ASM-41-42 a écrit « ≈12:55Z » à 12:43Z (date -u non lancé) : rappel E74 envoyé.
+
+## 12:47Z
+- rollen @158a2eebc2 : quatre yeux SOCLE = CONFORME (identique AUS/EIN, prouvé par le code et par une mutation : ["master"] → [] fait rougir le cas Administrator). → M4 fusionne au gel.
+- cand40 v2 @a53ce1cbb1 : gel bb2bd27e98 fusionné. 1 conflit ETAT-CIBLE.json résolu par combinaison (168 entrées, 0 doublon). ma-erreichbarkeit : 2 rouges restants = P3 P18 part MaPlan.jsx (d3-ma-schicht-nach-maid, m3-zellname-schluessel), porteur plan-b → M5. Ce n'est pas C9.
+- JETONS.md l.36 : chemin MaPlan.jsx corrigé (src/modules/ma/MaPlan.jsx).
+- FZ-06 : ASM-40 m'attribue un quatre yeux sur le comportement (« tu l'as vérifié »). C'est FAUX : j'ai vérifié seulement la base, l'attribution et les fichiers. Un changement de comportement sans interrupteur → décision M4.
+- a1-stamm-konten-404 → nav37 avec son lanceur sur bb2bd27e98 (M4 12:46Z). PORTEURS l.13 B8 complété par M4.

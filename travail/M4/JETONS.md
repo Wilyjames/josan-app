@@ -33,7 +33,7 @@ Dans un train : premier PRÊT, premier servi (branche verte sur le gel + liste d
 
 ## Lignes partagées hors jeton (ordre fixé)
 - src/lib/befehle.metier.js : R5-26 (M3 C-QM) d'abord, puis PN-07 (M5 C3b) se repose dessus.
-- src/modules/einsatzsteuerung/components/MaPlan.jsx : P18 (M3 plan-b, 40) puis les 5 lignes de J1 (M3 plan-b, 41 ; jamais la l.77).
+- src/modules/ma/MaPlan.jsx (chemin corrigé 12:47Z, l'ancien n'existe pas) : P18 (M3 plan-b → M5 en reprise, 40) puis les 5 lignes de J1 (M3 plan-b, 41 ; jamais la l.77).
 - src/lib/geld.js : KS-12 (M5 C5) seul pendant le 41.
 
 ## Fichiers partagés à écrivain unique (hors jeton)
