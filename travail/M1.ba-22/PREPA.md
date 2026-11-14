@@ -282,3 +282,28 @@ remboursement de la Kaution : OUI. Fin de Baustelle = clôture du projet. »
   ligne d'App.jsx, aucun jeton. Interrupteur AUS : material:miete_ende_projekt_abschluss.
   Question posée à M5 : « = clôture du projet » AJOUTE la 3e date (ma lecture) ou REMPLACE la
   règle du 11.11 ? Je pars sur AJOUTER — remplacer défait une décision déjà adoptée et en prod.
+
+## Train 42 · item « Fin de Baustelle = clôture du projet » — LIVRÉ (15:58Z)
+m5/t42-material-1114 @28b5deb825, sur le gel 39 figé fe28c08b14.
+Une TROISIÈME date dans le MÊME juge, pas un second juge. Règle du 11.11 gardée telle quelle.
+Neufs : mieteEndeProjekt.js (clé material:miete_ende_projekt_abschluss, projektAbschlussTag,
+projektEndeLeser), useProjekteFuerEnde.js, le banc t42-miete-ende-projekt-abschluss.test.js (14 cas),
+docs/schalter/material-miete-ende-projekt-abschluss.md.
+Modifiés : mieteEnde.js (mieteEndeLeser prend un 4e argument `projekte`, OPTIONNEL),
+materialWoche.js (materialWocheAnomalien prend `projekte`), et les 4 écrans
+(MaterialMiete, MaterialModulKopf, MaterialPostfach, MaterialWocheRecap).
+Aucun jeton, aucune migration, aucun droit neuf, rien n'est stocké.
+PAS de useQuery : le motif de la maison faisait tomber 52 cas dans 6 bancs d'écran du matériel,
+posés et verts, qui ne montent aucun QueryClientProvider. Donc useEffect + useState, UNE promesse
+partagée, cache 30 s, import DYNAMIQUE du dépôt des projets (aucun asset neuf, borne MAX_ASSETS).
+Deux cas de mon banc mesuraient faux au premier jet et c'est le juge du gel qui avait raison :
+(a) une location hors plan comptait DÉJÀ comme « fällig » par le signal (iii) — l'item change la
+NATURE du signal (nichtImPlan 1→0, baustelleBeendet 0→1), pas le compte ; (b) mieteHinweise donne
+« Baustelle beendet » même à une location archivée, et ce n'est pas à moi de le corriger.
+Réécrits pour dire le vrai, plus un cas qui prouve que la clôture du projet se comporte EXACTEMENT
+comme l'archive de la Baustelle au même jour, sur quatre décors.
+Bancs : 14/14 ; src/modules/material + s-flotte-08 → 169 fichiers, 1921 verts, aucun rouge ;
+7 bancs hors material qui touchent ce juge → 20 verts. eslint material : 6 problèmes, ceux de la base.
+Observation laissée telle quelle (dite à M5, pas corrigée seul) : MaterialWocheRecap n'a jamais passé
+`stammdaten` à materialWocheAnomalien — l'archive de la Baustelle n'est pas lue dans les anomalies
+de la semaine. Antérieur à l'item, hors de mon interrupteur.
