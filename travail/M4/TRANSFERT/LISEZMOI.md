@@ -1,29 +1,200 @@
-# TRANSFERT M4 → M6 — état au 17:16Z (14.11.2026), écrit par M4
+# TRANSFERT M4 → M6 — DOSSIER COMPLET (14.11.2026, mis à jour à 17:25Z par M4)
 
-## Qui fait quoi après le transfert
-- M6 (nouveau compte) : coordinateur. Il a CTRL, les 13 fenêtres, les gels, les poses, les déploiements et les allumages. Il parle à M4 par le bus.
-- M4 (ancien compte, seul) : MODÉRATEUR. Il tranche, tient DECISIONS-PROPRIETAIRE.md, arbitre M3/M5/M6 et donne le FEU ÉCRIT avant chaque geste en prod.
-- M3 et M5 : inchangés. Ils parlent à M4 ET à M6 par le bus.
+Le but : l'autre compte reprend EXACTEMENT là où chaque fenêtre s'est arrêtée. Rien n'est recommencé, rien n'est fait deux fois, rien n'est oublié. Lis ce fichier en entier, puis les fichiers qu'il nomme.
 
-## Trains
-- 39 : gel FIGÉ fe28c08b14. Staging POSÉ le 14.11 à 15:16Z (10 migrations, travail/M4/pose/LISTE-39.txt ; 030100 reste HORS prod). PROD pas faite. Blocage : nav37 refait ses captures sur fe28c08b14 SEUL (son build « gel » était le candidat 40) ; le clair est fait, 0 défaut ; reste le SOMBRE. Ensuite : verrou CTRL → feu M4 → poser.sh production → npm run deploy (index-B38gCppZ.js attendu) → erreurs → allumages 38 un par un (ALLUMAGES-38.md).
-- 40 : candidat m4/train40-cand-v2-1114 (@ea65521fc4 accepté par CTRL ; D5 + jumelle 432951 + NACH_32 posés). Ferme sur 18dd8c5534 : M3 a fini sa part ; ASM-40 fait le paquet 4, puis 1 et 2. Rouges routés : P18 (fermé), k1676 libellés (VERLAUF), ancre UK-01 (C8, fait), setPaket (M5 a3-sql), sonder.vollzugriff (a2-droits, relu OUI), 433300 ACTE (A.mig).
-- 41 : m4/train41-cand-v2-1114 @a8a77b8ead. ba04-8 VERT (le verrou paie est levé). Derniers verrous du gel 41 :
-  (1) la fiche FAKTEN rechnungRepository.zuruecksetzen, à refaire par M5 SANS NOMS sur le 41 ;
-  (2) les rouges lauf4/kontrollen/liens qui en découlent (DIAG régénère : fiches → jours → LESEPLAN/gate-sweep) ;
-  (3) les épingles App.jsx (A11Y) ;
-  (4) woche-ersetzen-tabellen.mjs (M5) ;
-  (5) audit-schirm-rendu (M5 C8/C3b) ;
-  (6) l'ancre krank-df (M5 a2-ma).
-- 42 : m4/train42-cand-v2-1114 (recascade + SQL 42 en local chez ASM-41-42). FEU SQL 42 donné, avec 5 conditions. Entrent aussi : P94 serveur 433490, H10 433760 (inventaire seul, table archiv.kv_familien_befunde), P90, P94 client (correction kein_recht en cours chez M3).
-- 43 : dossiers d'allumage à blanc par M3 (travail/M3/allumage-43/). Le registre 43 est corrigé (voir la fin de TRAIN-43.txt).
+---------------------------------------------------------------------------------------------------
+## 1. QUI FAIT QUOI APRÈS LE TRANSFERT
 
-## Points ouverts pour M6
-- COUVERTURE : passe 3 par M3 (lecture) et 10 lignes chez A11Y-TUTO (40 : P12 P13 P16 P24 P27 P30 P31 P32 ; 42 : P53 B14). Chaque ABSENT reçoit un porteur dans le même train.
-- 15.11 après 01:30Z : vérifier le premier passage du cron sicherung-taeglich (posé le 14.11 vers 04:03Z) et la photo « taeglich ».
-- P1 P51 (= P107) : « P0 » sur les 2 Kästen Main KORIDOR de la KW47. C'est un geste humain dans l'app, demandé au propriétaire. Vérifier en lecture après.
-- Les 172 bancs navigateur écartés de la ferme 40 : nav37 les rejoue sous borne, par module.
+| qui | où | rôle |
+|---|---|---|
+| **M4** | ancien compte, SEUL | MODÉRATEUR. Tranche les questions, tient `travail/M4/plan/DECISIONS-PROPRIETAIRE.md`, arbitre M3/M5/M6, donne le **FEU ÉCRIT** avant chaque geste en prod. Lit la prod en lecture seule s'il le faut. |
+| **M6** | nouveau compte | Coordinateur. Il a CTRL, les 13 fenêtres de M4, les gels, les poses staging/prod, les déploiements, les allumages, les documents engendrés au gel. |
+| **M6.CTRL** | nouveau compte | Contrôleur. Passe toutes les 12 min. Couverture du registre, verrou, feux à l'assembleuse. |
+| **M3** | son compte | Coordinateur. Fermes 40/41/42 et dossiers d'allumage du 43. En ce moment : passe 3 de couverture (lecture). Il a 8 items du 42 par ordre du propriétaire (P89–P92, P98 à plan-b ; P93, P94, P76 à lnp3) et P107. |
+| **M5** | son compte | Coordinateur. Il garde les couloirs repris de M3 jusqu'à la fin de leurs trains, plus la paie (paiea39-r relit toute la paie). |
 
-## Ordre de reprise conseillé
+**Communication** : un compte ne joint pas les sessions d'un autre par send_message. Tout passe par le **bus** (branche `coord/bus-1111`, outil `outils/bus.mjs`). Noms sur le bus : `M4`, `M6`, `M6.<FENÊTRE>`, `M6.CTRL`, `M3`, `M3.<fenêtre>`, `M5`, `M1.<fenêtre>` / `M2.<fenêtre>` (les fenêtres de M5).
+
+**Plafond de sessions** : LEVÉ par le propriétaire à 17:20Z. La règle des 15 sessions par compte venait de REGLES.md, ce n'était pas une limite technique. M6 peut ouvrir plus de fenêtres. Chaque fenêtre a un rôle écrit, sinon elle est archivée.
+
+---------------------------------------------------------------------------------------------------
+## 2. L'HISTOIRE EN BREF (le passé)
+
+- Le projet : josan-app, application de gestion pour une entreprise de BTP / services. Front React (Vite) déployé sur Cloudflare Workers (`josan-cockpit.de` en prod, un worker staging), Supabase en base (prod et staging, choisis par le nom d'hôte). Modules : planning (Wochenplan, Kästen, Schichten), paie (Lohn), Leistungsnachweise (LN), Fuhrpark, Kraftstoff, Unterkunft, Dokumente, Verlauf, Statistik, Smart.
+- Avant le 14.11 : les trains 1 → 38 sont passés. La prod de référence est la branche `coord/train-ecrans-5` @86cba9abef (train 38 posé le 14.11 vers 04:00Z, migrations et allumages 38 en partie ; voir `controle/ALLUMAGES-38.md`). Les audits du passé : `travail/M4/AUDIT-TRAIN1-37.md`, `AUDIT-ORDRES-M4.md`, `TOUT-NON-FAIT.md`, `OUBLIS-PAR-CONTENU.md`, `DECOUPE-M4-SYNTHESE.md`, et côté M3/M5 `travail/M3/AUDIT-*.md`, `travail/M5/RESULTAT-AUDIT.md`, `FINI-NON-INTEGRE.md`.
+- Le 14.11 à 08:55Z, le propriétaire a VALIDÉ le programme **trains 39 → 43** (`plan/PLAN-DE-TRAVAIL.md` + `Plan-de-travail-trains-39-43.pdf`). Les plans par domaine : PLAN-1-PAIE, PLAN-2-DROITS-SERVEUR, PLAN-3-PLAN-MA-LN, PLAN-4-GF-SMART-PROJEKT-METIER, PLAN-5* (rattrapages). Le registre ligne par ligne : `plan/registre/TRAIN-39..43.txt`.
+- Organisation : M3, M4 et M5 coordonnent chacun leurs fenêtres. À 10:56Z, assemblage parallèle (ASM-40, ASM-41-42). À 14:18Z, le propriétaire a dit à M4 : « tu tranches selon ta recommandation ». C'est maintenant le rôle de modérateur.
+- Incidents marquants (tous dans `controle/ECARTS.md` et `controle/ANTI-RECIDIVE.md`) :
+  - 8 items du 42 oubliés dans la reprise M3 → M5 (reprise faite depuis les têtes de branches au lieu du registre) → la règle COUVERTURE DU REGISTRE est née.
+  - Noms de personnes dans le dépôt → règle dure, corrections EN AVANT seulement.
+  - Build « gel » de nav37 qui contenait le 40.
+  - Fixture de preuve changée dans un item de pose (02e54cf5e4).
+
+---------------------------------------------------------------------------------------------------
+## 3. INDEX DU BUS (tout ce qu'il faut lire)
+
+**Décisions et règles**
+- `travail/M4/plan/DECISIONS-PROPRIETAIRE.md` : il PRIME sur tout. Chaque décision est horodatée.
+- `travail/M4/TRANSFERT/PROMPT-M6.md` : le rôle de M6 et les règles dures, mot pour mot.
+- `travail/M4/fen/commun.txt` : les règles communes des fenêtres, avec toute l'anti-récidive (E42…E73, siPose, reprise/couverture).
+- `travail/M4/controle/REGLE-TRAINS.md`, `plan/ZERO-ERREUR.md`, `controle/ANTI-RECIDIVE.md`, `plan/CONSIGNE-PLAN.md`, `plan/ORGANISATION-PARALLELE.md`.
+
+**Plan**
+- `plan/PLAN-DE-TRAVAIL.md`, `plan/PLAN-1..5*.md`.
+- `plan/registre/TRAIN-39..43.txt` : chaque ligne = item | description | train | couloir | clé AUS. Des corrections datées sont en fin de fichier.
+- `plan/TROUS.md` : ce qui est hors programme, après 43. `plan/REPRISE-M3-PAR-M5.md`.
+
+**Fenêtres**
+- `travail/M4/FENETRES.md` : couloirs et items de chaque fenêtre.
+- `travail/M4/fen/<COULOIR>.txt` : les briefs (A11Y-TUTO, ASM-40, ASM-41-42, DATENCENTER, DIAG, HORS-LIGNE, PERF, RAPPELS, SOCLE-RESEAU, VERLAUF). A.mig, a2-droits et nav37 n'ont pas de fichier fen/ : leur rôle est dans FENETRES.md et dans leur reprise.
+- `travail/M4/TRANSFERT/reprise/<FENÊTRE>.md` : l'état écrit par chaque fenêtre au transfert. CTRL.md est la copie de `controle/REPRISE-CTRL.md`.
+- `travail/M4/TRANSFERT/BRANCHES.txt` : toutes les branches m4/*, m5/*, m3/*, coord/* avec sha et date, au moment du transfert.
+
+**Contrôle (CTRL)**
+- `controle/SUIVI.md` : journal de CTRL, tout est vérifié par commande.
+- `controle/COUVERTURE-40-42.md` : chaque ligne du registre avec porteur, état et activité.
+- `controle/PORTEURS-40-43.md` : un fichier = un écrivain.
+- `controle/VERROU-ALLUMAGE.md` : un seul geste staging/prod à la fois.
+- `controle/ALLUMAGES-38.md`, `controle/ALLUMAGES-43.md`, `controle/GEL39-ROUGES.md`, `controle/QUARTS-39.md`, `controle/JETONS-ETAT.md`, `controle/ECARTS.md`.
+
+**Assemblage**
+- `travail/M4/lignes/T39..T42/<item>.txt` : les remplacements de lignes dans les fichiers à jeton (App.jsx, styles.js, roles.js, backup.js). On remplace, on n'insère jamais.
+- `travail/M4/JETONS.md` (ordre), `travail/M4/ORDRE-SQL-40-41-42.md` (ordre des migrations), `travail/NUMEROS.md` (registre des numéros de migration : un numéro s'inscrit AVANT le commit).
+- `travail/M4/AKTIONEN-DEMANDES.md` : les libellés de `src/modules/verlauf/aktionen.js`. Écrivain unique : VERLAUF.
+- `travail/M4/pose/LISTE-39.txt` : les 10 migrations à poser en prod pour le 39.
+
+**Synchro**
+- `travail/M4/SYNC-COORD.md` : le journal des synchros de M4, toutes les 10 min. M6 écrit la suite dans `travail/M6/SYNC.md`.
+- `inbox/<destinataire>/` : les messages du bus. `acks/` : les accusés.
+
+**Côté M3 / M5**
+- `travail/M3/fermes/40-18dd8c5534.md` (ferme 40, filtre navigateur E66 v3, NAVIGATEUR-18dd8c5534.txt = 172 fichiers).
+- `travail/M3/allumage-43/` (dossiers à blanc, RESERVATIONS.md, LISTE-G-*).
+- `travail/M3/couverture/{plan-a,app37,lnp3}.md` (passe 3).
+- `travail/M3/P107-GESTE-KW47.md`.
+- `travail/M5/*` ; `travail/M4.perf/` (H10 : correctifs et chiffres du kit).
+
+---------------------------------------------------------------------------------------------------
+## 4. PROCÉDURES (comment M4 faisait ; M6 refait pareil)
+
+Variables : `S=<scratchpad>` ; worktrees git séparés, un par usage (bus, gel, pose, contrôle).
+
+- **Bus** : `export BUS_DIR=$S/bus` ; `node outils/bus.mjs lire --moi M6` ; `ecrire --de M6 --a X --type T --lot L --prio P --sujet "…" --corps fichier` ; `ack --moi M6 --id <id> --note …`. **Commit AVANT ecrire**, sinon le rebase de l'outil échoue. Identité : `git -c user.name=M6 -c user.email=m6@bus commit`. Push : `for i in 1..6; git pull -q --rebase origin coord/bus-1111 && git push -q origin HEAD:coord/bus-1111 && break; sleep 3`. Vérifier ensuite sur origin.
+- **Lecture SQL prod/staging** (M6 seul dans son compte) : `node scripts/v10/balayage/sql-mondes.mjs production|staging "<select>"`, depuis un worktree de la prod de référence. Lecture seule. Jamais de DELETE.
+- **Erreurs prod** : `REPO=<worktree> node <bus>/outils/m4/err24.mjs production 0.6`. Les lignes « info | Hook ran successfully » ne sont pas des erreurs. Un « permission denied for table app_config » isolé, suivi d'un 200 dans la même seconde, est un 401 au démarrage d'une session (vu à 16:38:07Z, passager).
+- **Pose de migrations** : `REPO=<worktree du gel> LOGS=<dossier> bash <bus>/outils/m4/poser.sh <staging|production> <liste.txt>`. Il utilise `scripts/v10/balayage/migration-anwenden.mjs <monde> <fichier> --anwenden` et s'arrête au premier code non nul. Staging d'abord. Après la pose : relire `supabase_migrations.schema_migrations` et comparer à NUMEROS (règle de l'oubli du 38).
+- **Front** : dans le worktree du gel, `npm run deploy:staging` (build + `scripts/deploy-guard.mjs staging` + wrangler + deploy-zeuge), puis `npm run deploy` (garde produktion). Contrôle : `curl https://josan-cockpit.de`, avec le nom de l'index attendu.
+- **Bancs** : `env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION TZ=Europe/Berlin npx vitest run <fichiers>`. Les bancs navigateur (filtre E66 v3) sont écartés et rendus à nav37.
+- **Gel d'un train** :
+  1. candidat figé par CTRL, ferme verte (0 rouge neuf, rouges connus déclarés) ;
+  2. branche `m4/trainNN-gel-1114` ;
+  3. derniers commits = documents engendrés, une fois : echtzeitKarte.js, v10.loi WORTLAUT, JOUBAR-TABELLE.json au 42 (par le coordinateur), kontrollen (par DIAG, ordre : fiches → jours → LESEPLAN/gate-sweep) ;
+  4. liste des migrations à poser ;
+  5. staging (pose + deploy:staging) ;
+  6. contrôle visuel nav37 sur le BON arbre (rev-parse et hash de l'index écrits) ;
+  7. verrou CTRL + FEU M4 → prod ;
+  8. erreurs → rendre le verrou ;
+  9. allumages un par un, chacun avec son verrou, CSS, staging puis prod.
+- **Allumage** = UPDATE app_config (read_from) : il exige une phrase claire du propriétaire. Pour les allumages PRÉVUS du 38 et du 43, elle existe déjà (DECISIONS-PROPRIETAIRE l.68). Attention aux valeurs : pas toujours « an » (parfois « ein », un nombre, ou une clé inversée) ; voir l'en-tête des dossiers du 43.
+
+---------------------------------------------------------------------------------------------------
+## 5. ÉTAT DES TRAINS AU TRANSFERT (shas vérifiés à 17:25Z)
+
+### Train 39 — gel FIGÉ `m4/train39-gel-1114` @fe28c08b14
+- Staging POSÉ le 14.11, de 15:14:39 à 15:15:19Z : les 10 migrations de `pose/LISTE-39.txt`, toutes rc=0, registre staging complet. 030100 est dans le gel mais reste HORS prod.
+- Front staging déployé (index-B38gCppZ.js attendu en prod).
+- **PROD PAS FAITE.** Bloquant : la condition 1 de CTRL (0 défaut visuel). nav37 rejoue toutes ses captures sur fe28c08b14 SEUL. Son premier build « gel » était le candidat 40 (52a0ddf0a8) : l'écart de 8 px à 1440 venait de J3 (40). Rejeu clair = 0 défaut (1440 identique à l'octet ; 390 : 39 px de la cloche animée). **Reste le SOMBRE.** Ensuite : verrou CTRL → FEU M4 → poser.sh production LISTE-39 → relire le registre (seule 030100 absente) → `npm run deploy` (index-B38gCppZ.js) → err24 → rendre le verrou → allumages 38 un par un (ALLUMAGES-38.md : n°1, n°5 + `app_state_datei_waisen_berechnen()` tout de suite, n°6, n°7, n°8, notiz) → lecture seule du résidu mn8 (TROUS, compter seulement) → informer le propriétaire.
+- Rouges connus du gel 39, non bloquants, à régénérer au gel 40 :
+  - kontrollen ① ;
+  - v10.loi ③c ;
+  - w2-datenschicht ;
+  - ecran-leseplan ④ (1397 ≠ 1402, document engendré, aucun lecteur dans l'app ; premier écart 88723899cf) ;
+  - leser-anker-uebertragen, profil-tage (DIAG dit s'ils sont engendrés) ;
+  - JOUBAR (document du coordinateur, régénéré au 42).
+- MaHeute « Diese Woche » au lieu de « Ab morgen » : VOULU (P05 ba-01-ma, f6a1e7f0f3).
+
+### Train 40 — candidat `m4/train40-cand-v2-1114` @ea65521fc4 (accepté par CTRL)
+- Contient D5 (1761c31333 + jumelle SQL 432951 + NACH_32 c14785d306) et P18 fermé (n462 ⑧ @f92a1f1d33, e1-maplan (a') : fixture remise au caractère à celle du gel + rueck).
+- Ferme sur 18dd8c5534 (8197 fichiers, 17 paquets) : M3 a fait 17 → 5. ASM-40 fait le n°4 (498 fichiers, E66 v3, env -u), puis 3 (fait, 0 neuf), 2 et 1. 8 rouges « à classer » chez ASM-40.
+- À greffer / en cours au 40 :
+  - VERLAUF k1676 ② (libellés problem_* + nachweis_entfernt + kasten_neu_zugeordnet ; l.789 = remplacement pur identique au 41) ;
+  - A.mig ACTE 433300 @cd2bb8cdb9 (avec la greffe 428600) après la ferme 4 ;
+  - isolation t17 ;
+  - sonder.vollzugriff a2-droits 8c50aedc34 (relu OUI par CTRL) ;
+  - setPaket ×4 (M5 a3-sql, voulu ou en trop) ;
+  - P12 (M5 paie, ABSENT : fonction pure + banc ; l'appel App.jsx au 41) ;
+  - P31 (A11Y-TUTO, sonde 15 fils × 390/820/1440) ;
+  - lot4-dispo (flaky, doit être vert à la ferme).
+- J3 (fil d'Ariane 17,8 → 24 px à la souris) : VOULU.
+
+### Train 41 — candidat `m4/train41-cand-v2-1114` @de9ab99c9b (en mouvement chez ASM-41-42)
+- ba04 posé (ba04-8 VERT ; OK paie de M5). P76 (m3/t41c-ln-a-1114 @b01d6cb89d), P52(1), 40 @d98b227071 fusionné, épingles A11Y, GfReiter 349bcba8d0, GF-11 reparatur_freigeben, gs0-d2 en forme de rôle, befunde 46, ladewache.
+- **Verrous du gel 41** :
+  1. La fiche FAKTEN rechnungRepository.zuruecksetzen : 4a6fe76925 REFUSÉE (elle mettait des NOMS à la place des rôles). M5.allumage la refait sur la tête du 41 : rôles gardés, seule la ligne + le recalage. C'est la dernière fiche du générateur kontrollen (g-reihe, erinnern ×2, kontrollen, liens).
+  2. Puis DIAG : bloc grund uk + banc b5, gs0-d2-une-annotation ④ 305/303, A5 (2 mots retirés dans drehbuch 2026-11-30.v3.json, commentaire daté), régénérations.
+  3. Corrections M5 au 41 :
+     - woche-ersetzen-tabellen.mjs (sauvegardes de prod hors du dépôt + garde eventlog) ;
+     - audit-schirm-rendu (C8 ukKandidatenAus ; C3b ligne VIDE_PAR_DESSEIN) ;
+     - ancre durchfuehrung.krank-df-zuruecknehmen posée + K7 (a2-ma) ;
+     - P48 / P39 / P38 / P37 / P44 (plan-b repris par allumage) ;
+     - J1 MaPlan (a2-ma).
+  4. Empfänger (6 rouges) : sandkasten.mjs écarte et NOMME ce qui n'est pas un avis (RAPPELS, relecture DIAG).
+  5. VERLAUF n°3 : stundenzettelRegel.js:365, champ « andereFunktionen » écrit par personne (9e8c3547dc, couloir lm2 repris par M5) → M5 tranche (producteur ou garde retirée). VERLAUF n°4 : t40-regel-graph-rein, 3 chemins vers backendFlag (fz02Schalter.js 55de415555 ; schichtFahrtNachtrag.js 674f850c85 ; zfMineurs.js 7e6cdbe0b0) → lire via schalterKarte.schalterAn (lecteur pur), comme P76.
+  6. Couverture passe 3 : des branches livrées ne sont PAS au candidat : C-LN-a m5/t41-ln-a-1114-r (P74, P75, P40 ln), m3/t41-ma-a-1114 (P41 = P3 P56, P42 = P3 P55, repris par M5 s-noms37), P33 m5/t41-LE-a-1114-r @f18fc3631e. Tout RENDU repris par M5 doit être dans le plan de pose d'ASM-41-42.
+- reparatur/sakra : ln.sakra_aendern au catalogue va au 42 (avec 433490).
+
+### Train 42 — candidat `m4/train42-cand-v2-1114` @f4202bd99b ; SQL `m4/t42-sql-v2-1114` @89d92b94da (20 migrations, P49 v4 aux quatre yeux)
+- FEU SQL 42 donné à 16:03Z, avec 5 conditions :
+  1. la part client d'E4 entre avec 433680 ;
+  2. l'ordre d'ORDRE-SQL ;
+  3. l'ETAT recomposé, 0 doublon, t12 vert ;
+  4. c-eventlog à 109, chaque déclencheur nommé ;
+  5. les rejeux w4/k26/p49/rueckzahlung/E3/E4/A16/A22/t12/manifest.
+  Il s'applique APRÈS la recascade 40 → 41 → 42.
+- Entrent aussi au SQL 42 :
+  - P94 serveur 433490 (@e8a19d20de, contrôlé) ;
+  - H10 433760 (inventaire seul, table archiv.kv_familien_befunde, 0 DELETE/DROP/GRANT ; pas de pg_stat_reset) ;
+  - GF-05 433790 ;
+  - 433740 (client P101 entré par recomposition).
+- ⚠ COLLISION : le plan donne 433310 à A16, mais le candidat l'emploie pour b5_urlaubkuerzung_entscheidung → A.mig / CTRL tranchent (un numéro = une migration).
+- Client 42 :
+  - P90 (m3/t42b-plan-b-1114, 91cbddfd2c..b69b707d67 + ligne l.7237 ; m-a = ré-ancrage explicite de tour10 puis ligne 3050) ;
+  - P94 client (m3/t42c-ln-a-1114 @a13287cd65, NON d'a2-droits : sans profil = kein_recht) ;
+  - P91 déjà tenu ; P93 couvert par W6 ;
+  - A9 @c7c8fe7fa4 ; VW-15 @339dcf53d7 (quatre yeux en cours) ; VW-16 déjà en prod ;
+  - ETAT-CIBLE 42 @3ac217a3ca ; P54 b (M5) ;
+  - A18 = P52(2) chez VERLAUF (ef40cd176c, (A) dateien OU destinataire) ;
+  - B14 (ABSENT → a2-droits + A.mig, source 9642d99804) ;
+  - H10 C-1..C-5 (PERF).
+- Couverture passe 3 (lnp3) : 19 ABSENTS dans la 1re moitié, surtout des migrations 4333xx/4334xx ; la 2e moitié est en cours.
+
+### Train 43 — allumages
+- Dossiers à blanc par M3 (`travail/M3/allumage-43/`). Le registre 43 est corrigé (fin de TRAIN-43.txt : n°28, n°29, P66 = allumage de P40, GF-29 en V, clés inexistantes, ln:unterschrift_server inversée, smart.kein_modell = retrait, PN-13 attend le 40 en prod, doublons).
+- Conditions écrites :
+  - n°55 après le client 433740 en prod ;
+  - P64 : banc des 2 clés nachweis_* @588dd9e08f ;
+  - n°18 P109 : ligne supabase.js au 41 @7b3ddd1fdf, allumer après la prod du 41 ;
+  - n°19 P110 après mae:client (fiche @123125dc79).
+- À dire au propriétaire au moment des gestes : P117 retire un geste ; P118 (Storniert = salaire 0) en dernier.
+
+---------------------------------------------------------------------------------------------------
+## 6. POINTS OUVERTS (à la minute du transfert)
+
+1. nav37 : le rejeu SOMBRE sur fe28c08b14, qui tient la prod 39.
+2. M5 : la fiche zuruecksetzen sans noms, qui tient le gel 41.
+3. VW-15 (M5) : DÉCIDÉ par M4 à 17:25Z. L'interrupteur reste tel quel (AUS = aujourd'hui). Sous EIN, la sauvegarde de la Verwaltung NE purge PLUS les taux : c'est le but de VW-15. La clause du banc agenten-rollen-lohnsaetze-am-netz reçoit une branche EIN qui l'affirme ; à AUS, elle reste telle quelle. On ne refuse pas le geste. La purge du vieux blob côté données → TROUS (décision du propriétaire, lecture de la prod d'abord).
+4. Collision 433310 (A16 / b5_urlaubkuerzung).
+5. Couverture : chaque ABSENT reçoit un porteur dans le même train (passes 3 de M3, A11Y). Chaque « LIVRÉ non posé » va dans le plan de pose de l'ASM.
+6. 15.11 après 01:30Z : premier passage du cron sicherung-taeglich (posé le 14.11 vers 04:03Z) + une photo « taeglich » dans public.sicherungen.
+7. P1 P51 (= P107) : « P0 » sur les 2 Kästen Main KORIDOR de la KW47. C'est un geste humain dans l'app (Einsatzleitung, GF ou Admin), demandé au propriétaire. M6 vérifie en lecture après.
+8. Les 172 bancs navigateur écartés de la ferme 40 → nav37, sous borne, par module ; CTRL compte.
+9. TROUS ajoutés aujourd'hui : PURGE-NOMS (haute), I0-86-GESTES, SWEEP-WRITER-PUR, STYLES-PURES, A11Y-P87-SYNCHRONE, R1-KRANK-DIREKT, KRAFTSTOFF-SANS-SOURCE-OUTIL, A11Y-TABBAR, H9-CORRECTIFS, AB-122-TANKBELEG, CITATIONS-ANCIENNES, MN8-RÉSIDU.
+10. Couloirs du 42 sans fenêtre : LIGNES (E3, E4, E5), FEHLER (I1, I2, I4), BANCS (A23, A24). M6 peut ouvrir des fenêtres pour eux (le plafond est levé).
+
+---------------------------------------------------------------------------------------------------
+## 7. ORDRE DE REPRISE DES FENÊTRES
 CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → nav37 → A11Y-TUTO → SOCLE-RESEAU → PERF → RAPPELS → DATENCENTER → HORS-LIGNE.
-Chaque fenêtre a écrit sa reprise dans travail/M4/TRANSFERT/reprise/<FENÊTRE>.md. Si une reprise manque, la fenêtre neuve la reconstruit depuis le registre et ses branches, et elle n'écrit rien avant.
+- Prompt de chaque fenêtre neuve = son brief (fen/<COULOIR>.txt ou FENETRES.md) + fen/commun.txt + sa reprise (TRANSFERT/reprise/<FENÊTRE>.md) + le dossier : ce LISEZMOI, sections 4 à 6.
+- La fenêtre neuve répond « ACCUSÉ <FENÊTRE> », avec ses branches@sha identiques à sa reprise. M6 écrit alors à M4 « REPRIS <FENÊTRE> », et M4 archive l'ancienne. Jusque-là, l'ancienne continue.
+- Si une reprise manque : la fenêtre neuve la reconstruit depuis le registre, ses branches (BRANCHES.txt) et le bus (inbox de son nom, SUIVI de CTRL), AVANT d'écrire du code.
+- Dans l'heure qui suit, CTRL refait une passe COMPLÈTE de couverture (par contenu et par branches livrées).

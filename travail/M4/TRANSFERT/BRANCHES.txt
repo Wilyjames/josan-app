@@ -1,0 +1,353 @@
+# Branches d'origin au 17:20Z (14.11), triées par date — généré par M4 (git for-each-ref)
+
+## m4/*
+m4/t42-sql-h10-1114 11e43335e7 2026-11-14 18:19:07 +0100 H10 (433760) : inventaire seul des familles de clés app_state (feu CTRL 17:11Z, décision M4 17:09Z)
+m4/t41-uk-suite-1114 872d26e4d4 2026-11-14 18:18:26 +0100 41 / gs0-d2 annotation ④ : trois cent cinq, et les deux fiches sont nommees
+m4/train41-cand-v2-1114 de9ab99c9b 2026-11-14 18:16:34 +0100 t41 recascade · ASM-41-42 · m4/train40-cand-v2-1114@ea65521fc4
+m4/t40-acte-433300-1114 cd2bb8cdb9 2026-11-14 18:13:01 +0100 ma-schreiben-nur-regel ④ : ACTE du 3e corps d'app_state_schreibbar (433300, P07) (feu CTRL 17:11Z)
+m4/t41-gs0d2-role-1114 a7babc69ad 2026-11-14 18:10:33 +0100 41 / gs0-d2 ③ : l'attente nomme le ROLE, comme le Drehbuch depuis B12
+m4/t42-sql-p94-1114 e8a19d20de 2026-11-14 18:09:11 +0100 P94 (433490, en préparation) : part serveur sakra_ln_aendern, reprise de feat/sakra-ln-aendern@f69c47201d (20261
+m4/t41-ladewache-1114 0d2d9ee324 2026-11-14 18:08:43 +0100 ladewache ⑦ : l'en-tete disait « trois lignes » pour quatorze entrees
+m4/t42-h10-1114 9489bf2f14 2026-11-14 18:07:32 +0100 t42 H10 · PERF · banc du contrat de 433760 (familles app_state) — ROUGE d'abord, 11 cas, 0 DELETE gardé
+m4/t41-reparatur-katalog-1114 d9ab1b3156 2026-11-14 18:06:46 +0100 t41 GF-11 : sonder.reparatur_freigeben au catalogue du client (part client de 20261113433297)
+m4/t40-vollzugriff-1114 12f56a1883 2026-11-14 18:03:56 +0100 t40 vollzugriff : rechteSpeicher.js:124, la liste de repli = le standard du catalogue (correction de 158a2eeb
+m4/t41-epingles-app-1114 36ccc4f3a4 2026-11-14 18:02:16 +0100 41 / epingles App.jsx (5/5) : n171 suit l'inventaire dans son module, et borne aussi a droite
+m4/train40-cand-v2-1114 ea65521fc4 2026-11-14 18:02:06 +0100 t40 correctif P2 A3 (39) : rechteSpeicher.js:124, la liste de repli de sonder.vollzugriff = le standard du ca
+m4/t40-droits-1114 8c50aedc34 2026-11-14 17:58:24 +0100 t40 correctif P2 A3 (39) : rechteSpeicher.js:124, la liste de repli de sonder.vollzugriff = le standard du catalog
+m4/t41-p52-akteur-1114 6532afa4a8 2026-11-14 17:56:45 +0100 P52(2) = A18 · la demande de correction « feld » passe sous « dateien », avec l'exemption nommée du dest
+m4/t41-befunde46-1114 44598824b9 2026-11-14 17:56:15 +0100 41 / befunde-01 : quarante-six portes d'unterkunft au registre, et la porte est nommee
+m4/t41-p52-feld-1114 ef40cd176c 2026-11-14 17:54:37 +0100 P52(2) = A18 · la demande de correction « feld » passe sous « dateien », avec l'exemption nommée du destin
+m4/t40-d5-sql-jumeau-1114 aa9b0c0a2d 2026-11-14 17:43:50 +0100 w4-reihenfolge : 432951 déclarée dans NACH_32, juste après 432950 (feu CTRL 16:45Z)
+m4/t40-aktionen-1114 72e6993fba 2026-11-14 17:42:34 +0100 t40 aktionen · l.789 alignée AU CARACTÈRE sur celle du 41 (cascade sans conflit)
+m4/t41-e2-a8-recapture-1114 2ce86650c2 2026-11-14 17:41:04 +0100 A8 (41) : témoin e2-stammdaten recapturé, il dit le comportement A8 (décision M4)
+m4/t41-droits-1114 638b68a7ad 2026-11-14 17:37:25 +0100 A8 (41) : fixture t36 stammdaten-e2 RECAPTURÉE par son banc (décision M4) — delta exact d'A8
+m4/t41-r355-octets-1114 d3d3d53c70 2026-11-14 17:28:30 +0100 41 / r355 : la copie evaluee suit aussi les imports « ../ » (le rouge du banc est ③, pas ⑧)
+m4/t41-urgence1410-epingle-1114 b6bd2b5038 2026-11-14 17:27:23 +0100 t41 · urgence-1410 : l'epingle LIT les deux ensembles au lieu de les recopier (casse de mon G5)
+m4/train42-cand-v2-1114 f4202bd99b 2026-11-14 17:26:45 +0100 t42 cascade · ASM-41-42 · m4/train41-cand-v2-1114@7b3ddd1fdf
+m4/t41-a11y-p87-schalter-1114 e592a16743 2026-11-14 17:25:43 +0100 41 / P87 : la fiche inscrit la decision M4 du 16:25Z — variante synchrone (GEMERKTE_SCHALTER) NON au 
+m4/t41-fakten-bc-1114 39f9877ca6 2026-11-14 17:00:16 +0100 41 / FAKTEN (C) : la citation rance du « Anfrage bereits bearbeitet » — DEUX fiches, pas une
+m4/t41-iife-banc-1114 78e30be9c6 2026-11-14 16:55:59 +0100 t41 : 7 bancs d'empaquetage IIFE — le plugin neutralise l'await de haut de module de ma-design/seedPalette.js
+m4/t41-kontrollen-b12-1114 501f877d28 2026-11-14 16:48:07 +0100 41 / recascade : le gel 39 et B12 tiennent ensemble, fiche par fiche
+m4/t41-p67-1114 81dbd7f272 2026-11-14 16:43:49 +0100 t41 P67 (= P1 P39, part 02-M6) · M3.ma-a · 59740e37d5 (+ ses clauses d'assemblage de 335bc0abfc en « it », règle
+m4/t41-sipose-1114 c2024b1622 2026-11-14 16:43:28 +0100 t41 règle siPose · ASM-41-42 · bancs d'assemblage P61 : les 15 clauses « siPose(POSE) ? it : it.skip » devien
+m4/t41-fileindex-1114 d1edf3ef73 2026-11-14 16:42:53 +0100 t41 fileindex · Teil 2 ② : les huit portes mesurées là où les chemins vivent
+m4/t41-socle-demo-1114 66d70d5597 2026-11-14 16:36:43 +0100 t41 · rouge demo-welt-netz : le membre `auth` des options est admis, le filet ne bouge pas
+m4/t42-sql-v2-1114 89d92b94da 2026-11-14 16:29:43 +0100 P49 v4 (433315) : le renommage de la ligne ne contourne plus la garde (relecture a2-droits 15:14Z)
+m4/t41-spielen-1114 f26c0df5f2 2026-11-14 16:28:50 +0100 41 / banc-spielen 3033 : le temoin tombe a vide, et le vide est MESURE
+m4/t40-a11y-ziele44-1114 edd793c20d 2026-11-14 16:27:41 +0100 t40 rouge neuf (A11Y-TUTO) : .sx-link quitte la liste de P26 — la Lage reste a SMART
+m4/t41-registre-1114 b0ae5e39f4 2026-11-14 16:17:31 +0100 41 / l1b : un groupe facultatif, et les deux epingles de la MEME ligne tiennent ensemble
+m4/train39-gel-1114 fe28c08b14 2026-11-14 16:01:16 +0100 gel 39 : merge liens m4/t39-liens-1114-v3@78075226e0 (RAPPELS ; registre et table régénérés sur le gel @db9e5
+m4/t39-liens-1114-v3 78075226e0 2026-11-14 15:55:25 +0100 LIENS SUR LE GEL FINAL 39 @db9e585574 : le registre et la table refaits, 21 verts
+m4/t41-etat-client-1114 cf02b466ae 2026-11-14 15:50:37 +0100 ETAT-CIBLE : retrait de 4 clés CLIENT (règle ⑦ : une clé client n'a que sa fiche)
+m4/t42-h7-1114 c4f44b42cc 2026-11-14 15:45:18 +0100 H7 : les bancs posaient leur lecteur d'interrupteur TROP TÔT (renvoi ASM-41-42)
+m4/t42-h7-base42-1114 81b5f12acd 2026-11-14 15:42:59 +0100 H7 : les bancs posaient leur lecteur d'interrupteur TROP TÔT (renvoi ASM-41-42)
+m4/t42-rappels-1114 6ee7990687 2026-11-14 15:38:27 +0100 P3 P100 m-S3b : le TEMOIN de la clause ⑤ retourne -- les lignes d'App.jsx sont posees
+m4/t42-porte-escalier-1114 1667b3d8b4 2026-11-14 15:17:26 +0100 porte-escalier v2 : les trois trous trouvés par a2-droits sont bouchés
+m4/t41-diag-1114 ec6d92d53f 2026-11-14 15:14:49 +0100 41 / diag : une preuve qui ne tourne pas n'est pas une preuve (⑧), et une marque lue dans une chaine citee
+m4/t39-kontrollen-1114 b036af68fc 2026-11-14 15:13:51 +0100 gel 39 / kontrollen : les 4 corrections de SOCLE, dont le droit de la porte du retour
+m4/t41-sql-v2-1114 a2c21e0685 2026-11-14 15:04:02 +0100 ETAT-CIBLE : remise de read_from « verlauf » (d2), retirée par erreur dans 0e59db93bf
+m4/t40-sql-v2-1114 3db04977de 2026-11-14 15:04:00 +0100 ETAT-CIBLE : remise de read_from « verlauf » (d2), retirée par erreur dans 5371b290f8
+m4/t42-h9-1114 4c3647bf27 2026-11-14 14:49:12 +0100 H9 : le chiffre demandé — maSteht doit rester sur la COQUE, mesuré
+m4/t41-rappels-1114 dbf080c5ef 2026-11-14 14:47:44 +0100 Ajout 41 : la carte docs/schalter qui manquait a la cle kvs:dispomsgs
+m4/t41-verlauf-1114 dff64463e1 2026-11-14 14:46:55 +0100 H1 · la clé verlauf.ein_lesen entre dans ETAT-CIBLE (sa fiche existait déjà)
+m4/t40-ld-P04-1114 07f078f1b2 2026-11-14 14:46:48 +0100 P04 (40) : zurueck-auf-27-10 ③ — state:lohnfreigabe (433000, L-D7 v2) dans la liste des lignes nees apres le S
+m4/t39-liens-1114-v2 371953d73f 2026-11-14 14:45:16 +0100 LIENS AU GEL 39 : le registre et la table refaits sur le gel 8c2971bf27 + kontrollen 88723899cf -- liens.test.js
+m4/t40-f6-schluessel-1114 6b69caab79 2026-11-14 14:41:09 +0100 F6 · une seule clé d'archivage, celle qui est documentée (doublon fermé, train 40)
+m4/t39-verlauf-1114 055d0426d1 2026-11-14 14:26:26 +0100 T39 · témoin : les deux portes du Tankbeleg écrivent déjà dans « ln » — le défaut annoncé n'existe pas
+m4/t42-socle-1114 063ff0d2e8 2026-11-14 14:25:53 +0100 E4 (42) · acte d7-schreib-zeile : azkeinstellungen sous la cle d'E4, AUS = BLOB, AN = lignes
+m4/t42-a11y-1114 951e0e35b0 2026-11-14 13:58:29 +0100 train42 P3 P99 (c) (A11Y-TUTO) : la moitie « 72 px » est RETIREE — la mesure l'a dementie
+m4/t40-ld-P06v2-1114 48a561f659 2026-11-14 13:57:28 +0100 P06 v2 (40) : client refait sur le candidat 40 v2 — fiche lohn.abschluss_journal_nur_anfuegen + ligne ETAT-CIB
+m4/t40-ld-P07-1114 03422e8e51 2026-11-14 13:56:33 +0100 P07 (40) : ancre conf2 WhatsApp reecrite et declaree (P18 vague 3) ; plume verdiktSetter.js auditee (citation en c
+m4/t39-a1banc-1114 f4b69218c2 2026-11-14 13:55:12 +0100 gel 39 : banc anciens-39/a1-stamm-konten-404 — 7 define VITE_* factices (src/supabase.js l.42-53) ; rouge 0/3 sa
+m4/t42-f4-1114 a28635926c 2026-11-14 13:54:14 +0100 F4 · le Verlauf nomme la personne : un poste et un lieu quittent la colonne de l'acteur
+m4/t42-droits-1114 0804b25aff 2026-11-14 13:53:18 +0100 A22 (42) : fehlerKlartext lit le hint akte_hat_konto (G38, 23505) avant le code ; banc rouge sur la base (3/4), ve
+m4/t42-b4-1114 c8d54bd282 2026-11-14 13:50:02 +0100 Escalier : t41@3541c7fc51 (correctif du banc G21 « Zeilen neutral ») repris dans m4/t42-b4-1114
+m4/t42-b5-1114 c4f12956eb 2026-11-14 13:50:02 +0100 Escalier : t41@3541c7fc51 (correctif du banc G21 « Zeilen neutral ») repris dans m4/t42-b5-1114
+m4/t41-datencenter-1114 3541c7fc51 2026-11-14 13:49:55 +0100 G21 · banc « Zeilen neutral » : le nombre de DatencenterNachweisPaket cede la place a la propriete qu'il p
+m4/t39-rollen-1114 158a2eebc2 2026-11-14 13:37:16 +0100 rollen (39) : l'exception de master du menu A2-droits-04 passe par le droit sonder.vollzugriff (rechtOderStandard)
+m4/t39-liens-1114 44ca5a7cb1 2026-11-14 13:32:14 +0100 LIENS AU GEL 39 : les trois registres refaits sur e0744362ca (4 rouges leves)
+m4/t41-socle-1114 39c2b04a70 2026-11-14 13:24:05 +0100 G4/C5/G5 : le banc-garde de GEMERKTE_SCHALTER compte trois cles, pas une
+m4/t39-loi-1114 6e5eb11fc4 2026-11-14 13:20:06 +0100 gel 39 : WORTLAUT-ABDECKUNG recompile sur le gel (v10.loi ③c)
+m4/t41-perf-1114 850f0d4ca0 2026-11-14 13:18:06 +0100 chunk-plan C2 : la borne d'assets ne compte plus les sourcemaps
+m4/t42-horsligne-1114 eb87118dd5 2026-11-14 13:17:45 +0100 HORS-LIGNE t42 : fusion du gel 39 (f09c18d6d6) via t41 dans G6
+m4/t40-horsligne-1114 3af05c3af8 2026-11-14 13:17:44 +0100 HORS-LIGNE t40 : fusion du gel 39 (f09c18d6d6) dans G1+G2+G3
+m4/t41-horsligne-1114 3af05c3af8 2026-11-14 13:17:44 +0100 HORS-LIGNE t40 : fusion du gel 39 (f09c18d6d6) dans G1+G2+G3
+m4/t40-h10-1114 4b1a51db68 2026-11-14 13:16:07 +0100 porte-rendu : un pied d'attribution est une LIGNE, pas un mot dans une phrase
+m4/t39-cron-waisen-1114 b68dae4c1f 2026-11-14 12:44:29 +0100 gel 39 : 433160 cron horaire des orphelins (minute 23, seulement si app_state_datei_waise_an()), correction d
+m4/t42-sql-1114 49d1467b93 2026-11-14 12:39:32 +0100 t42 B7 : 433650 state:wa_ohne cachée à la session MA (greffe de app_state_ma_verborgen) sous read_from[ma:wa_ohne_v
+m4/t41-sql-1114 71be5962eb 2026-11-14 12:35:09 +0100 t41 A14 : 433270 rechte_setzen nomme le rôle de l'écran dans le refus « nicht entzogen » (greffe d'un seul messag
+m4/t40-verlauf-1114 8e4d5f40ea 2026-11-14 12:33:26 +0100 R7 · R24-01 : la photo d'avant suppression des chantiers orphelins passe par la porte jugée
+m4/t41-a11y-1114 da3aeb8841 2026-11-14 12:32:50 +0100 train41 P3 P87 (A11Y-TUTO) : grand ecran 1600/1920/2400 et tactile — la feuille et son banc
+m4/train42-cand-1114 ca3166af7a 2026-11-14 12:30:31 +0100 train42 : cascade train41-cand m4/train41-cand-1114@184b104b03
+m4/train41-cand-1114 184b104b03 2026-11-14 12:30:30 +0100 train41 : cascade train40-cand m4/train40-cand-1114@4d6fb12fe5
+m4/train40-cand-1114 4d6fb12fe5 2026-11-14 12:17:29 +0100 train40 : merge P3 P11 m3/t40-LE-a-1114@fe536605da
+m4/t40-sql-1114 b1d40912f4 2026-11-14 12:16:24 +0100 t40 cron orphelins : 433160 job horaire (minute 23) app_state_datei_waisen_berechnen, seulement si app_state_datei_wa
+m4/t40-ld-P06-1114 683d82f4e5 2026-11-14 12:15:13 +0100 P1 P06 (LD, train 40) : banc b3-abschluss-journal-ein (neuf) + fiche docs/schalter/lohn-abschluss-journal-nur-anfu
+m4/t40-ld-P05-1114 0519ec8548 2026-11-14 12:13:20 +0100 P1 P05 (LD, train 40) : banc a2-verlauf-austritt-stundenlohn (neuf) + fiche docs/schalter/verlauf-austritt-satz-ma
+m4/t40-socle-1114 d3882d13ba 2026-11-14 12:05:53 +0100 G4 : un réseau mort avec navigator.onLine vrai est enfin vu
+m4/t40-auth-1114 cc8d8fb85f 2026-11-14 12:04:34 +0100 C1 (train 40, couloir AUTH) : AuthGate ne lit plus profiles sans session
+m4/t40-a11y-1114 785a192d4a 2026-11-14 12:03:05 +0100 train40 P3 P36 (A11Y-TUTO) : « Gemeldet als » a 390 px — l'equipe du Kasten en 2 colonnes
+m4/t40-rappels-1114 12f5039bcc 2026-11-14 12:01:07 +0100 P3 P28 : banc du rappel WhatsApp (PARAMETER) — ROUGE EN ATTENTE DE LA LIGNE
+m4/t39-m02-1114 1665db853b 2026-11-14 12:00:21 +0100 m02 : 433070/433080 posées, photo Production antérieure — 6 écarts nommés en ausstehend (D8, AUS)
+m4/t39-ks05-1114 69b46df1b9 2026-11-14 11:19:44 +0100 KS-05 : rouges dus à la fusion — lecteur schalterKarte (T40 B) pour lohn.js et vertrag.js, mocks alignés, coupe 
+m4/r-paie-d14-39-1113 649e5ef7a2 2026-11-14 05:37:18 +0100 Merge commit '4a470c5e4e' into m4/r-paie-d14-39-1113
+m4/hotfix-zentrale-390-1114 8d266b1e65 2026-11-14 05:08:58 +0100 hotfix zentrale-390 : le voile remet à zéro les bagues de la scène (bande démesurée, arcs, nav37b 1c
+m4/r-paie-ld7-39-1113 11e86fb780 2026-11-14 04:40:47 +0100 L-D7 v2 : merge de a/train39b-1113 @bfb0ff2e17 (39 + 38 posé)
+m4/hotfix-arbzg-schalter-1113 f8205fc7f0 2026-11-14 04:22:51 +0100 Merge commit 'd1566eb86a' into m4/tmp-merge-arbzg
+m4/r-paie-a7-39-1114 ae9ae0e96b 2026-11-14 04:22:14 +0100 A7 : merge de a/train39b-1113 @bfb0ff2e17 (39 + 38 posé)
+m4/hotfix-ausgabe-art-1113 68692a6372 2026-11-14 02:18:39 +0100 Merge commit '9af8019d5b' into m4/hotfix-ausgabe-art-1113
+m4/hotfix-lohn-pause-1113 62ecc34f0e 2026-11-14 01:38:29 +0100 Merge de la prod 4220f6b695 dans m4/hotfix-lohn-pause-1113
+m4/hotfix-credit-1113 6c91413b4c 2026-11-14 00:32:47 +0100 Merge commit '718cd806cf' into m4/hotfix-credit-1113
+m4/hotfix-tank-1113 94f3573a57 2026-11-13 23:27:51 +0100 hotfix-tank : banc serveur ⑤ — interrupteurs emboîtés (T04 ma_nachtraeglich déjà posé), 4 combinaisons
+m4/hotfix-quelle-dokumente-1113 aad5897f33 2026-11-13 22:20:24 +0100 hotfix quelle-dokumente : merge de la prod 46b5f01613 (consigne M4 21:04Z)
+m4/hotfix-quelle-dokumente-avant-1113 d3fba6fcfe 2026-11-13 21:53:08 +0100 hotfix quelle-dokumente : tête AVANT, banc navigateur identique (nav37b kq8n)
+m4/hotfix-plan-update-1113 05751add35 2026-11-13 20:58:29 +0100 hotfix-plan-update 13.11 : schreibfile.js replié sur ses lignes (190 tenues, relecture s-lib37)
+m4/hotfix-perf-index-1113 af47370afa 2026-11-13 20:34:11 +0100 hotfix perf 13.11 : les deux clés du tutoriel dans tutorial/schluessel.js (sans import) ; geraete-konto ne
+m4/hotfix-ln-css-1113 46aa3b5aad 2026-11-13 20:22:00 +0100 Merge commit '51b741141d' into m4/hotfix-ln-css-1113
+m4/hotfix-sakra-team-1113 8fb128851d 2026-11-13 20:16:17 +0100 hotfix-sakra-team: banc a jour (ref du cadre, defilement, bandeau sombre)
+m4/hotfix-heute-zuerst-1113 ac4659d5b8 2026-11-13 17:48:08 +0100 hotfix 13.11 (propriétaire) : bilan du soir de « Heute zuerst » mis en forme dans la carte (padding 20
+
+## m5/*
+m5/t41-plan-b-1114-r e6a9440a26 2026-11-14 18:18:44 +0100 P3 P38 — le plan non envoye se voit au telephone (plan:nicht_gesendet_signal, AUS)
+m5/t40-lm-setpaket-1114 42b6f0b8cb 2026-11-14 18:18:29 +0100 T40 · S102-3 : l'ancre passe à 4 setPaket(null) — le 4e (case « ganze Baustelle », d8cc63590a BA06-B4) 
+m5/t42-c9-1114 339dcf53d7 2026-11-14 18:08:41 +0100 VW-15 (t42, C9) : la Verwaltung ne purge plus du blob les champs de paie que le serveur lui refuse de retirer — inte
+m5/t42-etat-cible-1114 3ac217a3ca 2026-11-14 18:05:47 +0100 T42 ETAT-CIBLE ② : la règle d'écriture MA « forme schalter » était invisible elle aussi
+m5/t42-leerstand-1114 636b59b9f5 2026-11-14 17:45:40 +0100 Merge branch 'm5/t41-c8-unterkunft-1114' into m5/t42-leerstand-1114
+m5/t41-c8-unterkunft-1114 9b02e7da68 2026-11-14 17:45:37 +0100 Fusion du 40 dans le 41 : l'epingle ⑨ reste a 2701
+m5/t41-ba04-1114 3a8464a797 2026-11-14 17:45:22 +0100 T41 ba04 : la cloche de repli de ba04-8 sonne aussi quand la krank-df est absente (NON paiea39-r …t9ej)
+m5/t42-a9-1114 c7c8fe7fa4 2026-11-14 17:44:46 +0100 A9 (T42) : masque du permis côté client — l'avis « Nur lesen » sans sonder.fuehrerschein_pflegen, derrière fuhr
+m5/t40-uk-01-1114 60384d5ca6 2026-11-14 17:44:32 +0100 Epingle sim5-t6u ⑨ au TRAIN 40 : unterkunft/repository.js 2532 -> 2599
+m5/t41-c5-1114 c5f2951ad7 2026-11-14 17:42:06 +0100 M2.chef-serveur-2 C5 t41 après gel 39 : forme neutre en lignes (LAUF 4 kontrollen ①⑦, liens ⑦⑧)
+m5/t42-c2b-statistik-1114 e311d882bd 2026-11-14 17:31:44 +0100 Merge commit 'e61ce74e2b' into m5/t42-c2b-statistik-1114
+m5/t41-c2b-statistik-1114 e61ce74e2b 2026-11-14 17:31:32 +0100 t41 C2b liens ⑧ (décision M4 …smuz, ST-10 reste) : registre et table régénérés (liens.mjs puis --p
+m5/t40-mae-client-1114 123125dc79 2026-11-14 17:30:27 +0100 fiche de l'interrupteur mae:client (D5 ma-erreichbarkeit, part client) — train 40
+m5/t41-p57b-1114 54da258883 2026-11-14 17:24:59 +0100 T41 P57-B : câblage de MaProfilDokumente dans ProfilMaquette, sous ma:meine_dokumente (AUS)
+m5/t43-p64-baenke-1114 588dd9e08f 2026-11-14 17:24:14 +0100 T43 · P64 : banc qui nomme les clés lohn:nachweis_feiertag_vertrag_am et lohn:nachweis_verlauf_feiertage_ber
+m5/t41-ln-a-1114-r 4a6fe76925 2026-11-14 17:12:36 +0100 FAKTEN · fiche de rechnungRepository.zuruecksetzen (P40ln, train 41) + recalage des citations voisines
+m5/t41-c9-1114 d9a61c226b 2026-11-14 17:11:58 +0100 P3 P40 part Verwaltung (F-PLAN-01) : la case Plansperre se pose sur le type ÉCRIT — zelleAufStand (plansperreFunkti
+m5/t42-st25-1114 c4d152c9cb 2026-11-14 17:09:08 +0100 ST-25 (train 42) : temoin Personalbuch -> Statistik, sans code
+m5/t41-fakten-uk-1114 2c6b9074e4 2026-11-14 17:08:47 +0100 T41 · FAKTEN : fiches urlaubKuerzungRepository.entscheiden et .zuruecknehmen (P36, décision manuelle B5)
+m5/t41-rollen-r33-1114 c82b8cc5c0 2026-11-14 16:56:07 +0100 T41 · rech (reprise M3) : rollenlisten-auf-rechte ⑥ et r33-lohn-sieht-urlaub-und-krank recalés sur la règ
+m5/t42-material-1114 28b5deb825 2026-11-14 16:54:46 +0100 train 42 : fin de Baustelle = cloture du projet, derriere un interrupteur AUS
+m5/t42-gf05-preuve-1114 c950878d9b 2026-11-14 16:47:40 +0100 T42 GF-05/B5 : preuve pour DIAG — urlaubKuerzungRepository.entscheiden/zuruecknehmen ⑦ D1 sont de faux ro
+m5/t42-lm-1114-r 2cd448f71c 2026-11-14 16:41:32 +0100 merge gel 39 = fe28c08b14 (figé CTRL 15:14Z ; ordre M5 …pkvk). Conflit docs/schalter/ETAT-CIBLE.json : les DEUX e
+m5/t41-LE-a-1114-r ca694934fc 2026-11-14 16:41:31 +0100 merge gel 39 = fe28c08b14 (figé CTRL 15:14Z ; ordre M5 …pkvk). Conflit docs/schalter/ETAT-CIBLE.json : les DEUX
+m5/t42-f3-plan-a-1114-r 6b3e04c646 2026-11-14 16:40:11 +0100 gel 39 = fe28c08b14 fusionné dans m5/t42-f3-plan-a-1114-r (RÈGLE DURE ; ordre M5 …p35e)
+m5/t42-sql-1114 c006992578 2026-11-14 16:39:40 +0100 merge gel 39 = fe28c08b14 (origin/m4/train39-gel-1114, figé CTRL 15:14Z ; ordre M5 …pkvk)
+m5/t41-sql-1114 c261b8ce7f 2026-11-14 16:39:29 +0100 merge gel 39 = fe28c08b14 (origin/m4/train39-gel-1114, figé CTRL 15:14Z ; ordre M5 …pkvk)
+m5/t42-pn-20-1114 0da8cc5bae 2026-11-14 16:39:14 +0100 Merge commit 'fe28c08b14' into m5/t42-pn-20-1114
+m5/t42-sm14-1114 984dc99181 2026-11-14 16:39:14 +0100 Merge commit 'fe28c08b140d801dc5bea4f9da6a27dab6729276' into m5/t42-sm14-1114
+m5/t41-c4-1114 cd0164b6ce 2026-11-14 16:39:10 +0100 Merge commit 'fe28c08b140d801dc5bea4f9da6a27dab6729276' into m5/t41-c4-1114
+m5/t40-r2-1114 d4fff9114b 2026-11-14 16:39:08 +0100 Merge commit 'fe28c08b140d801dc5bea4f9da6a27dab6729276' into m5/t40-r2-1114
+m5/t41-c3b-1114 069044ec84 2026-11-14 16:39:08 +0100 Merge commit 'fe28c08b14' into m5/t41-c3b-1114
+m5/t41-plan-a-1114-r ae38418022 2026-11-14 16:38:11 +0100 gel 39 = fe28c08b14 fusionné dans m5/t41-plan-a-1114-r (garde eventlog ; ordre M5 …p35e)
+m5/t40-aenderung-geste-1114 a06ed92e59 2026-11-14 16:36:23 +0100 LIENS SUR LE GEL FINAL 39 @db9e585574 : le registre et la table refaits, 21 verts
+m5/t40-p18-verw-1114 982307821e 2026-11-14 16:36:22 +0100 P18 D5 : porter aussi src/lib/sitzung-tot.js (compteur sitzungTotMeldungen) — sans lui urlaubFreigabenLesen.js
+m5/t42-st16-1114 f2afca943a 2026-11-14 16:35:46 +0100 merge gel 39 = fe28c08b14
+m5/t41-c1b-1114 68e0663c67 2026-11-14 16:35:44 +0100 gel 39 = fe28c08b14 fusionné dans m5/t41-c1b-1114 (GF-07 + GF-19 + GF-21 ; ordre M5 …p35e)
+m5/t42-leerstand-c2a-1114 a7bfe9a731 2026-11-14 16:35:44 +0100 merge gel 39 = fe28c08b14
+m5/t42-st17-1114 1c5b9c6bcd 2026-11-14 16:35:23 +0100 merge gel 39 = fe28c08b14
+m5/t42-pn18-1114 9ab33f87d4 2026-11-14 16:35:22 +0100 merge gel 39 = fe28c08b14
+m5/t41-c2a-1114 ce3a2a0192 2026-11-14 16:35:21 +0100 merge gel 39 = fe28c08b14
+m5/t42-lz-1114-r d75162b3d7 2026-11-14 16:35:21 +0100 gel 39 = fe28c08b14 fusionné dans m5/t42-lz-1114-r (merge normal) ; même conflit et même résolution qu'au 41-r (
+m5/t41-lz-1114-r 88fdb32bc7 2026-11-14 16:35:12 +0100 gel 39 = fe28c08b14 fusionné dans m5/t41-lz-1114-r (merge normal) ; conflit durchfuehrung/repository.js l.352 : les
+m5/t41-c6a-1114 52cb22af58 2026-11-14 16:34:30 +0100 gel 39 = fe28c08b14 fusionné dans m5/t41-c6a-1114 (merge normal)
+m5/t41-fz02-1114 91dd9d48f4 2026-11-14 16:34:29 +0100 gel 39 = fe28c08b14 fusionné dans m5/t41-fz02-1114 (merge normal)
+m5/t40-fz06-1114 fa8ff06dab 2026-11-14 16:34:27 +0100 gel 39 = fe28c08b14 fusionné dans m5/t40-fz06-1114 (merge normal)
+m5/t40-notiz-eng-1114 4f6a614c71 2026-11-14 16:34:25 +0100 gel 39 = fe28c08b14 fusionné dans m5/t40-notiz-eng-1114 (merge normal)
+m5/t39-ba048-1114 e5d19e4dfa 2026-11-14 16:34:24 +0100 gel 39 = fe28c08b14 fusionné dans m5/t39-ba048-1114 (merge normal)
+m5/t42-ks-02-1114 e6077b93e8 2026-11-14 16:34:16 +0100 merge gel 39 fe28c08b14 (merge normal)
+m5/t42-ks-16-1114 56e2509e81 2026-11-14 16:34:15 +0100 merge gel 39 fe28c08b14 (merge normal)
+m5/t42-ks-03-1114 8e4ecffc68 2026-11-14 16:34:13 +0100 merge gel 39 fe28c08b14 (merge normal)
+m5/t40-ks-09-1114 ac0a65b266 2026-11-14 16:34:12 +0100 merge gel 39 fe28c08b14 (merge normal)
+m5/t41-c1a-2-1114 b9d09fc1c5 2026-11-14 16:33:37 +0100 merge gel 39 = fe28c08b14 (origin/m4/train39-gel-1114), fusion normale
+m5/t41-c1a-gf04-1114 5065bec2ac 2026-11-14 16:33:34 +0100 merge gel 39 = fe28c08b14 (origin/m4/train39-gel-1114), fusion normale
+m5/t40-e1-1114 bac1b31b08 2026-11-14 16:33:06 +0100 gel 39 = fe28c08b14 fusionné dans m5/t40-e1-1114 (ordre M5 …p35e)
+m5/t41-material-1114 f4a6868fa8 2026-11-14 16:31:43 +0100 LIENS SUR LE GEL FINAL 39 @db9e585574 : le registre et la table refaits, 21 verts
+m5/t41-pn-01-05-1114 4f2447a5f2 2026-11-14 16:29:55 +0100 fusion du gel 39 fe28c08b14
+m5/t41-r3-1114 84c21aaa04 2026-11-14 16:29:55 +0100 fusion du gel 39 fe28c08b14
+m5/t42-gf-26-1114 f5109d5eb3 2026-11-14 16:29:55 +0100 fusion du gel 39 fe28c08b14
+m5/t42-pn-19-1114 249d441e87 2026-11-14 16:29:55 +0100 fusion du gel 39 fe28c08b14
+m5/t40-pn-14-1114 81649e4ef3 2026-11-14 16:29:54 +0100 fusion du gel 39 fe28c08b14
+m5/t40-p24-1114 64ef6eaa06 2026-11-14 16:29:21 +0100 P24 (T40) : fusion du gel 39 définitif @fe28c08b14 (merge normal)
+m5/t42-c6b-1114 fc756f7ea1 2026-11-14 16:29:20 +0100 G4 (T42) : fusion du gel 39 définitif @fe28c08b14 (merge normal)
+m5/t41-qm-1114 c85618f1f0 2026-11-14 16:29:17 +0100 C-QM (T41) : fusion du gel 39 définitif @fe28c08b14 (merge normal)
+m5/t41-c6b-1114 ba28a63d40 2026-11-14 16:29:12 +0100 C6b (T41) : fusion du gel 39 définitif @fe28c08b14 (merge normal)
+m5/t41-rech-schirm-1114 77956ae7c8 2026-11-14 14:29:47 +0100 T41 · rech (reprise M3) : audit-schirm-rendu ⑨ — verwaltung/UrlaubJahreswechselKnopf (P1 P37, lu) décla
+m5/t39-e1-1114 192241bef1 2026-11-14 13:54:02 +0100 T36 E1 — épingles de texte régénérées sur le gel 39 : maplan-e1.json et stammdaten-e1.json (aucune assertion re
+m5/t39-rouges-optA-1114 8aefe73c3c 2026-11-14 13:42:17 +0100 Revert "t39-rouges : befunde-01 ③ — gate-sweep.json régénéré (ERZEUGEN=1, 40/40), acte de gel M4 …b
+m5/t41-c1a-1114 34d4d0e716 2026-11-14 13:24:37 +0100 t41 C1a : gf:profil_v2 et gf:kachel_nicht_gemessen retirées de ETAT-CIBLE.json (clés d'écran sans migration ; le b
+m5/t39-rouges-1114 c24ddaec50 2026-11-14 12:59:43 +0100 t39-rouges : leser-anker ①③ — chefin-rentab-defizit « ancre à poser » → « resolu » par leser-anker.mj
+
+## m3/*
+m3/t42b-plan-b-1114 54c57c417a 2026-11-14 18:20:03 +0100 P3 P98 (T42) · A12 m1/m2 : le VRAI hote d'App.jsx est enfin epingle
+m3/t41c-ln-a-1114 b01d6cb89d 2026-11-14 18:02:00 +0100 P3 P76 : relecture a2-droits — istLnwVorlage, lecteur schalterKarte, fiche (LN gesendet/zurück sans Freigabe)
+m3/t42c-ln-a-1114 a13287cd65 2026-11-14 17:18:05 +0100 P3 P94 (train 42, C-LN) : le Sakra modifie le LN digital de son chantier en nouvelle Fassung, côté client, sous l
+m3/t41b-ln-a-1114 0b716483cf 2026-11-14 17:16:31 +0100 P3 P76 (train 41, C-LN) : QCM LOS-L2 — Tafel = couvert, papier = Prüfen, accepter après rattachement, Freigabe 
+m3/t42b-ln-a-1114 692e37447f 2026-11-14 17:12:05 +0100 P3 P94 (train 42, C-LN) : le Sakra modifie le LN digital de son chantier en nouvelle Fassung, côté client, sous l
+m3/t41-plan-b-1114 8896d856a1 2026-11-14 17:01:18 +0100 Merge branch 'm3/t40-plan-b-1114' into m3/t41-plan-b-1114
+m3/t42-plan-b-1114 8896d856a1 2026-11-14 17:01:18 +0100 Merge branch 'm3/t40-plan-b-1114' into m3/t41-plan-b-1114
+m3/t40-plan-b-1114 7919dc77d6 2026-11-14 17:01:16 +0100 Merge commit 'fe28c08b14' into m3/t40-plan-b-1114
+m3/t42-lu-1114 83b397d840 2026-11-14 13:31:25 +0100 Merge branch 'm3/t41-lu-1114' into m3/t42-lu-1114
+m3/t41-lu-1114 d48538813a 2026-11-14 13:31:23 +0100 P1 P43 v3 : la saisie de la fiche (urlaubAnspruchAusFiche) porte aussi son jeton — 4 yeux paie
+m3/t42-lz-1114 c0fe907d7f 2026-11-14 13:31:07 +0100 T42 : merge m3/t41-lz-1114 @f3da4adbbd (P18 bouton Zuordnen + lint)
+m3/t41-lz-1114 f3da4adbbd 2026-11-14 13:30:59 +0100 T41 · P1 P18 : le bouton « Zuordnen » dit pourquoi il refuse (audit-knopf-ohne-grund S38) ; ohnePersonLaden non exp
+m3/t41-ma-a-1114 3dc9d41216 2026-11-14 13:29:31 +0100 T41 bancs d assemblage (suite) : P57 et P60 — les clauses qui lisent App.jsx s allument a la pose de M4
+m3/t42-ma-a-1114 3c7971a664 2026-11-14 13:29:31 +0100 merge m3/t41-ma-a-1114 (bancs d assemblage P57, P60) dans m3/t42-ma-a-1114
+m3/t41-p75-cma-1114 ab135aa19d 2026-11-14 13:25:46 +0100 T41 zone C-MA-b pour P3 P75 D9 (M3.lnp3) : MaPlan.upLn passe par lnPapier
+m3/t40-ma-a-1114 58d543c82d 2026-11-14 13:23:03 +0100 merge gel 39 f09c18d6d6 dans m3/t40-ma-a-1114
+m3/t40b-ma-b-1114 59adeed5ab 2026-11-14 13:21:17 +0100 T40 C-MA-b : P3 P33 (hors App.jsx et aktionen.js) + R8 telHref
+m3/t41-ln-a-1114 7013baf7d0 2026-11-14 13:19:01 +0100 P3 P75 D9 (train 41, C-LN-a) : photo → PDF pour les dépôts Sakra et Postfach par lnPapier.js (un seul convertiss
+m3/t42-plan-a-1114 8cc78f1df0 2026-11-14 13:18:12 +0100 F3 quitte ma branche 42 : il vit maintenant sur m3/t42-f3-plan-a-1114, pose par-dessus F6
+m3/t42-f3-plan-a-1114 d3863eee1b 2026-11-14 13:18:03 +0100 F3 pose PAR-DESSUS F6, sur train41-cand-v2 : une seule cle d'archivage, celle du gel
+m3/t42-le-b-1114 96f4282b9a 2026-11-14 13:15:00 +0100 P1 P49 (T42, LE-b) : minijobGrenze — une version illisible ou ≤ 0 retombe sur sd.minijobGrenze puis 603 (relectu
+m3/t42-lm-1114 7fb66a34e3 2026-11-14 13:14:51 +0100 P1 P49 · banc p49-lm-wirkung (fourni par paiea39, 4 yeux) : AUS = gel, EIN = A5/A11, A6, A14, A15 sur les lignes LM
+m3/t41-plan-a-1114 330b20e6ee 2026-11-14 13:13:05 +0100 REGLE DURE : aucun nom de personne dans mon diff (correction en avant)
+m3/t42-ln-a-1114 4d7db67f7c 2026-11-14 13:11:21 +0100 merge gel 39 cad00277cf dans m3/t41-ln-a-1114
+m3/t42-ma-b-1114 990a12ce89 2026-11-14 13:07:23 +0100 T42 C-MA-b : P3 P104 (b) refait — Nur-Ansicht sans porte, derriere un interrupteur AUS
+m3/t41-le-b-1114 8f57550204 2026-11-14 13:05:03 +0100 merge gel 39 cad00277cf (origin/m4/train39-gel-1114) dans t41 LE-b
+m3/t40-plan-a-1114 d429ad055f 2026-11-14 13:02:40 +0100 Merge commit 'cad00277cf' into m3/t40-plan-a-1114
+m3/t40-ma-b-1114 fa8e654840 2026-11-14 13:02:00 +0100 Merge commit 'cad00277cf' into m3/t40-ma-b-1114
+m3/t41-ma-b-1114 559bae0df1 2026-11-14 13:02:00 +0100 Merge commit 'cad00277cf' into m3/t41-ma-b-1114
+m3/t40-lz-1114 6fc88ec069 2026-11-14 13:01:53 +0100 T40 : merge gel 39 cad00277cf (origin/m4/train39-gel-1114)
+m3/t41-lm2-1114 259783ebcf 2026-11-14 13:01:52 +0100 merge du gel 39 cad00277cf dans la t41 LM (lm2)
+m3/t40-lm-1114 4090667209 2026-11-14 13:01:47 +0100 merge du gel 39 cad00277cf dans la t40 LM
+m3/t41-LE-a-1114 6c495faecf 2026-11-14 13:01:45 +0100 Merge branch 'm3/t40-LE-a-1114' into m3/t41-LE-a-1114
+m3/t40-LE-a-1114 3b6258e78d 2026-11-14 13:01:44 +0100 Merge commit 'cad00277cf' into m3/t40-LE-a-1114
+m3/t40-p18-cma-1114 19cafde5dc 2026-11-14 12:36:13 +0100 T40 zone C-MA-b pour P3 P18 / D5 (M3.plan-b) : MaPlan.jsx
+m3/t41-p47-cma-1114 763e437c2d 2026-11-14 12:20:49 +0100 T41 zone C-MA-b pour P3 P47 (M3.plan-b) : schale/startWahl.js
+m3/t40-p25-cma-1114 acd3fd9fea 2026-11-14 12:19:58 +0100 T40 zone C-MA-b pour P3 P25 (M3.plan-b) : Plan.jsx juge comme le serveur
+m3/t40-p15-cma-1114 b471c3b4b4 2026-11-14 12:18:33 +0100 T40 zone C-MA-b pour P1 P15 / T05 (M3.rech) : Stunden.jsx
+m3/t40-p19-cma-1114 52e0589ba4 2026-11-14 12:16:12 +0100 T40 zone C-MA-b pour P3 P19 (M3.gf38) : ma-profil « Meine Dokumente »
+m3/t41-lm-1114 fd6d9e5b61 2026-11-14 12:09:53 +0100 P1 P25 · retrait du miroir mort app_config.lohn_konfig : merge t10-lohn-miroir-migrationsordnung @b1213da9ff, partie 
+m3/lohnein-t1-40-1114 6295d9404d 2026-11-14 05:59:37 +0100 lohnein T1 : Lohn › Einstellungen « zusätzlicher Lohn » — katalog (24 lignes T1), versions datées appen
+m3/r2-purge-38-1113 e29b453286 2026-11-14 05:54:09 +0100 R2 purge (39) : migration renumérotée 432790 → 433130 (A.mig …mtww, numéro inscrit ; corps inchangé md5 c
+m3/b5-entscheidung-39-1113 704907f1ed 2026-11-14 05:47:25 +0100 B5 : merge de la tête de chef-37 a/train39b-1113 @536a7f2678 (wagon 16 inclus) avant l'étape 2
+m3/t28-39-1114 96ccacf84f 2026-11-14 05:44:32 +0100 T28 sur 39 : merge (sans rebase) de a/train39b-1113 @536a7f2678 dans m3/t28-38-1113 @13bacaf384 — GfCockpit.jsx l.35
+m3/t40-e5-39-1113 7600c78db4 2026-11-14 05:34:02 +0100 T40 e5 : ohnePauseSchicht.js l.2 — l'import schalterAn vient de ./schalterKarte.js (JETON M4 04:30Z, même ligne,
+m3/paie-39-d13-1113 4a470c5e4e 2026-11-14 05:32:29 +0100 D13 : merge de la tête du 39 @e62014b12c (prod n°9 incluse)
+m3/gf-profil-38-l6-1113-wip 97460a1211 2026-11-14 05:31:33 +0100 gf38 L6 : merge de la tête du 39 a/train39b-1113 @536a7f2678 (inclut e62014b12c), sans rebase ; ANKER-AP
+m3/paie-39-d15-1113 bff1f868d8 2026-11-14 05:24:25 +0100 D15 : merge de la tête du 39 @e62014b12c
+m3/d15-rendu-39-1113 b8085ba7d7 2026-11-14 05:21:12 +0100 banc D15 : décor fzteam qui agit — après l'allumage (le serveur relit fuhrpark:team_sicht), MA cherché par 
+m3/t32-ressort-39-1113 856af4411b 2026-11-14 05:18:37 +0100 T32 sonde 4 (nav37 …wcl3, OUI M4) : pixel du bandeau en capture fenêtre puis fullPage, animations de la cha
+m3/ln-papier-mehrfach-37-1113 d6e46184a3 2026-11-14 05:11:34 +0100 lnp3 : le rendu compte les ✓ dans la carte de la box visée, sans repli sur tout l'écran (nav37b …
+m3/d1-lohn-mineurs-39-1113 734d02c181 2026-11-14 04:57:57 +0100 D1 : arêtes T40 a) — urlaubsentgelt.js (L17) et zeitbefund/adapter.js (L25, AB-ZB1) lisent schalterAn d
+m3/design-stamm5-39-1113 568eb9e620 2026-11-14 04:30:18 +0100 Merge commit 'bfb0ff2e17' into m3/design-stamm5-39-1113
+m3/t31-39-1113 1a31f73280 2026-11-14 04:30:00 +0100 Merge branch 'a/train39b-1113' of https://github.com/Wilyjames/josan-app into m3/t31-39-1113
+m3/fix-verw-2-reste-39-1113 f2213a7a23 2026-11-14 04:28:34 +0100 39 fix-verw-2 reste : merge de la tête du 39 a/train39b-1113 @bfb0ff2e17 (38 posé, prod d1566eb86a)
+m3/rech-2025-39-1114 e8902c0214 2026-11-14 03:49:01 +0100 Merge commit '11726733ea' into m3/rech-2025-39-1114
+m3/josan-g3-38-1113 df757e4e47 2026-11-14 03:27:56 +0100 M3 josan37 : L07 G3 (39) — PATCH App.jsx au jeton n°10 du 39 (M2.chef-37 …ttm8) : 2 lignes REMPLACÉES (l.25
+m3/paie-39-d15-1113-wip 0c156c884b 2026-11-14 02:50:29 +0100 D15 : la vue fzteam rejoint le domaine Fuhrpark du tutoriel (t33 « aucune vue hors domaine », rouge neuf du
+m3/t36-w3-38-1113 495ece9540 2026-11-14 02:19:43 +0100 T36 W3 : merge de a/train39b-1113 @d420a94717 (prod n°6) avant de rendre le jeton
+m3/rech-v5-storno-39-1113 e1f61f145c 2026-11-14 02:13:32 +0100 Merge commit '9af8019d5b' into m3/rech-v5-storno-39-1113
+m3/d13-sim5-39-1114 c4bae9bcea 2026-11-14 01:25:26 +0100 D13 sim5 : les deux gardes beginn_ende de buero.js collées sur la ligne d'avant (lignes remplacées, aucune inse
+m3/rech-v5-n6-1113 89205b1387 2026-11-14 01:17:44 +0100 Merge commit '4220f6b695' into m3/rech-v5-n6-1113
+m3/sicht-pa-prod-dcbc-1113 7b964c4bdd 2026-11-14 00:16:33 +0100 M3.css37b : banc de rendu Planungsassistent sur la prod dcbc08928a (capture AVANT, contrôle seul)
+m3/hotfix-planungsassistent-css-1113 140c716938 2026-11-13 23:49:38 +0100 M3.css37b : hotfix Planungsassistent — merge prod coord/train-ecrans-5 @dcbc08928a
+m3/lot-h-reste-39-1113 05f0bcf73b 2026-11-13 23:47:43 +0100 M3.css37b : lot H — rapport : F-S5 jouée (jour réel + horloge 2027-10-20), mesures fsModuleCache tranche 5
+m3/rechnung-register-v5-1113 2217856c8b 2026-11-13 23:44:53 +0100 express rech v5 : ANKER-APP-A-POSER.md refait par son instrument après le merge de dcbc08928a
+m3/sicht-38-gel-1113 2f2628a1d2 2026-11-13 23:24:43 +0100 M3.css37b : banc gel 38 — racine des écrans Plan = le Wochenplan (preuve qu'il est ouvert)
+m3/paie-39-d13-1113-wip c616a8733f 2026-11-13 23:09:40 +0100 D13 : backendFlag.js — la source des Entscheide collée sur la dernière ligne (0 ligne en plus, s-lib37 �
+m3/sicht-pa-prod-46b5-1113 b68ae3db0f 2026-11-13 23:01:04 +0100 M3.css37b : banc de rendu Planungsassistent sur la prod 46b5f01613 (colonne AVANT, contrôle seul)
+m3/hotfix-planungsassistent-css-2-1113 fd0bbe73bb 2026-11-13 22:35:29 +0100 M3.css37b : hotfix 2 Planungsassistent — dégagement de la bulle (≥ 621 px) et ligne « Fr
+m3/t36-w3-38-1113-wip fb0338c00d 2026-11-13 21:58:00 +0100 T36 W3 : merge de la base a/train38-1113 @ac3fb7a389 (aucun fichier commun, App.jsx inchangé côté base)
+m3/wip-b5-kuerzung-1113 3e4916fc11 2026-11-13 21:42:19 +0100 hotfix B5 (préparé, non posé) : lohn:urlaub_kuerzung_ausblenden (AUS) — sous AN, le Lohn-Monat ne montre
+m3/tutorial-13-39-1113 58fdd91534 2026-11-13 21:28:21 +0100 tutorial 13 : banc — ancre fuhrpark-protokoll-unterschreiben prouvée dans la source ; étapes anker null ac
+m3/gf-profil-38-l5-1113 5839139f7c 2026-11-13 21:15:12 +0100 gf38 L5 : backup.js — state:gfleitlinien repliée sur la ligne existante de state:dokumentation_regeln (rel
+m3/d2-temoin-39-1113 f9f40c20b9 2026-11-13 21:04:35 +0100 D2 (train 39) : banc témoin L-M17, L-M7/L-M12, L-B2 — déjà en base depuis les trains 24/25, aucun code d'ap
+m3/paie-38-rouges-1113 5617f5c754 2026-11-13 20:22:58 +0100 paie 3 : merge a/train38-1113 @08b744651f (docs générés régénérés)
+m3/sicht-38-ui-1113 b33a6a75e8 2026-11-13 20:11:51 +0100 M3.css37b : banc visuel ui:barrierefrei / ui:zentrale_kopf (copie rendu-37 + écrans bf-*, kopf-*), pour nav37b
+m3/ba05-w2-38-1113 691d7122d9 2026-11-13 19:44:30 +0100 ba-05 wagon 2 (38) : nom de personne remplacé par Proprietaire dans 2 commentaires (kraftstoffPostfach.js, materi
+m3/av02-38-1113 3238ef5132 2026-11-13 19:43:14 +0100 R2 wagon 16 : banc de couverture AV-12 par A2-gestes-03
+m3/ba06-b3-38-1113 59dc6c7b3d 2026-11-13 19:38:36 +0100 ba-06 (aup-uk-01/02, dt-01) + B3 (38) : merge de B3 @30acf0350d puis de a/train38-1113 @1660dbedcb ; conflits : un
+m3/t01-warteschlange-38-1113 3023b2b2ae 2026-11-13 19:28:07 +0100 T01 file hors ligne (38) : merge a/train38-1113 @1660dbedcb ; conflit ArbeitsunfallMelden.jsx : FAUTE-AR
+m3/t48-38-1113 417d1ba4af 2026-11-13 19:26:40 +0100 T48 Bautagebuch v2 (38) : merge a/train38-1113 @1660dbedcb ; git mv 432260 → 20261113432760 (corps inchangé a19f5aa
+m3/t28-38-1113 13bacaf384 2026-11-13 19:26:30 +0100 M3.css37b : T28 → train 38, merge a/train38-1113 @f8e84593c7
+m3/a2-sql-min-38-1113 ae763b0e4a 2026-11-13 19:24:54 +0100 R2 · wagon 5a (A2-sql mineures) dans le 38 : merge de m2/a2-sql-mineurs-1113 @1ca9669763
+m3/paie-38-c6-1113 1a0ad48e04 2026-11-13 19:23:47 +0100 Paie au 38 · wagon C6 : merge de m2/s-lohn04-c6-preuve-1113 @a5c64b3738 (fiche unique lohn:bestaetigt_ein_richter
+m3/gf-profil-38-1113 dd8a57159c 2026-11-13 18:11:18 +0100 gf38 L1-L4 : GfAufgabenblick et GfKontrolle dans .kf-lt.ko-schirm — sans ce conteneur, .kf-item/.gf-kacheln n'
+m3/t31-t32-reste-38-1113 133a11abf9 2026-11-13 17:54:21 +0100 reste-38 : merge de la prod 37 @3bba51ba4b (merge simple, sans conflit)
+m3/t36-w2-38-1113-wip 13a47f4fc1 2026-11-13 17:53:35 +0100 T36 W2 (train 38) : merge de W1 @709dfbf88f (même arbre, ascendance W1 → W2) ; LIENS/WORTLAUT gardés (ceux 
+m3/t50-38-voie-i-1113 6e517939a5 2026-11-13 17:47:43 +0100 Merge commit '24e8426128' into HEAD
+m3/t50-38-1113 24e8426128 2026-11-13 17:45:54 +0100 Merge commit '3bba51ba4b' into m3/t50-38-1113
+m3/t36-w1-37-1113 709dfbf88f 2026-11-13 17:42:42 +0100 T36 W1 → train 38 : merge de la PROD du 37 @3bba51ba4b (revert A2-gestes-03, Gate Sweep, kette) ; WORTLAUT-ABDECK
+m3/t32-38-1113 664cb7f53b 2026-11-13 17:42:08 +0100 T32 : merge de la prod 37 @3bba51ba4b (OUI M3) — 2 résolutions : LohnBereich.jsx = ligne d'import du 37 + seul ajou
+m3/t31-37-1113 e091301889 2026-11-13 17:14:46 +0100 T31 : les 2 boutons edp-del épinglés (delP, del(i)) gardent leur source d'avant — rouges neufs agenten-11-09-rezep
+m3/fiche-postfach-domaenen-37-1113 21fe827a2e 2026-11-13 13:45:00 +0100 Fiche docs/schalter/postfach-domaenen.md (clé 334, T39) posée sur la tête 37 e40a89899d
+m3/t33-38-1113 3b47743b84 2026-11-13 13:29:09 +0100 Merge commit 'e40a89899d' into m3/t33-38-1113
+m3/paie-rouges-38-1113 9a72ad28b3 2026-11-13 11:46:31 +0100 Paie 4 bis · n158 ⑦ (rouge neuf contre da87c48200) : abwesenheit.ausDurchfuehrungErledigen déclarée en de
+m3/w10-glocke-37-1113 355cf9e1ba 2026-11-13 10:16:39 +0100 M3-L10 W10-glocke : retire diagnostic-glocke-browser.test.js, repris par erreur
+m3/allumage-37-1113 1337d4d526 2026-11-13 09:13:57 +0100 ALLUMAGE-37 : fiche postfach:domaenen (T39) ; la clé passe de D à A
+m3/t50-mesure-37-1113 ff5ea54c81 2026-11-13 09:10:47 +0100 T50 : mesure des portes reclassees par l'elargissement de IDIOM.anhaengen (18 portes, toutes RUECKWEG : 16 vert
+m3/t45-37-1113 e7ad8b75dc 2026-11-13 09:07:48 +0100 T45 (train 37) : import STATIQUE de KennzahlenSchirm à la l.699 (remplacement, jeton …medl) au lieu de faul() — a
+m3/josan-g3-37-1113 d631e38201 2026-11-13 08:49:18 +0100 M3 josan37 : L07 — LIENS-LAUF-4.json régénéré par liens.mjs (G3)
+m3/josan-g18-37-1113 d7e6df3295 2026-11-13 08:46:57 +0100 M3 josan37 : L06 — 4 rouges neufs corrigés : ETAT-CIBLE.json + garde read_from josan.gedaechtnis (431320, AUS
+m3/t36-w2-37-1113-wip 26cc4ec7c2 2026-11-13 08:42:17 +0100 T36 W2 : LIENS-LAUF-4.json reproduit par son instrument SEUL (node scripts/v10/lauf4/liens.mjs) sur la tête du
+m3/t28-37-1113 c8d52e866e 2026-11-13 08:01:00 +0100 T28 (reste) : 16835 et 17494 restent <Empty> nus (épingles k3-fin-telefon ① et S34) — 23 états vides à source ;
+m3/t39-37-1113 58f7132906 2026-11-13 07:45:26 +0100 T39 : le bouton d'une entrée sans écran dit pourquoi (title « Kein Ziel zum Öffnen ») — audit-knopf-ohne-grund 
+m3/koepfe-p1-37-1113 fd013a7799 2026-11-13 07:44:31 +0100 koepfe-p1 : numéros d'A.mig (…2qmx) — 431380 → 20261113432390 (git mv, corps af6f5f93 inchangé), v2 4329
+m3/t46-37-1113 c936d7721f 2026-11-13 06:53:06 +0100 T46 : l'extraction des ancres d'app est regeneree par son generateur (5 data-anker litteraux de plus, 4 007 -> 4 012)
+m3/aup-uk-03-37-1113 f263457763 2026-11-13 06:39:05 +0100 M3-L09 aup-uk-03 rejeu sur ee18 : Belegungsbuch, loyer d'une periode au prorata des jours
+m3/ma-l-03-37-1113 459b486029 2026-11-13 06:36:30 +0100 M3-L08 ma-l-03 rejeu sur ee18 : le Mitarbeiter ne precharge plus les ecrans Buero/Dispo
+m3/w3-team-37-1113 70f74bacff 2026-11-13 06:35:32 +0100 W3 Team (train 37, rejeu sur ee18deeb2c de m3/perf-team-rendu-1112 @438012487e) : au montage de Team, remise à z�
+m3/t35-37-1113 3767d5a0e4 2026-11-13 06:34:01 +0100 T35 : bouton PDF et import posés sur des lignes existantes (aucun décalage des lignes citées par les registres lauf
+m3/t34-37-1113 3ea5badb9f 2026-11-13 06:33:07 +0100 T34 (train 37) : régénération par leurs générateurs seuls de ANKER-APP-A-POSER.md (leser-anker-poser.mjs) et WORT
+m3/t36-37-1113 6563843d72 2026-11-13 05:56:30 +0100 T36 train 37 : PLAN de sortie des écrans d'App.jsx (sans code), ordre W1–W17 du moins risqué au plus risqué, lign
+m3/t33-37-1113 e8248a5b8e 2026-11-13 05:53:16 +0100 T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et franchit la borne k4-asset-
+m3/t19-37-1113 fc5181f2ba 2026-11-13 05:52:31 +0100 T19 RGPD : concept d'effacement des salaries partis (document seulement : inventaire, delais legaux a confirmer, archi
+m3/h-css-postfach-37-1113 ee18deeb2c 2026-11-13 02:55:22 +0100 train36 : kette.sh UNE fois après le tour unique de 10 reverts (décision M2 01:52Z) — tous les instrume
+m3/css-glocke-1112 0510cea356 2026-11-12 13:53:19 +0100 Merge prod ed7fbec01e (coord/train-ecrans-5) dans m3/css-glocke-1112 — W10 au 35
+m3/css-cibles-app-1111 8745375851 2026-11-12 11:07:19 +0100 Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111
+m3/css-styles-1111 161e8dbc82 2026-11-12 11:07:19 +0100 Merge origin/a/train34-1112 @b783ba00da dans m3/css-styles-1111
+
+## coord/*
+coord/bus-1111 3064c018f9 2026-11-14 18:20:27 +0100 bus ack M3 20261114T170724Z-M4-M3-w44g
+coord/train-ecrans-5 86cba9abef 2026-11-14 05:00:39 +0100 pose n°9 : interrupteur Arbeitszeitregelung
+coord/uebergabe 33333e3848 2026-11-11 12:31:18 +0100 ETAT : train 31 en prod, hotfix écrans en cours
+coord/bus 0819c0a5a7 2026-11-10 17:08:56 +0100 bus etat B
+coord/train-ecrans-4 7579d8a7bb 2026-11-09 12:41:08 +0100 Train 4 : chaîne refabriquée (kontrollen 2 passages, portes 0/0)
+coord/train-ecrans-2 4e8d06069b 2026-11-09 09:22:09 +0100 PROD (Wilfrid « pose les 4 migrations en prod ») : 070000, 070100, 070200, 100000 posées ; manifeste produkti
+coord/train-ecrans-1 1f7a9b1d2f 2026-11-09 07:23:28 +0100 Chaîne LAUF 4 refabriquée sur le lot du 09.11 (kontrollen 2 passages, portes 0, banc 449/4080 vert, build 0)
+coord/fix-team 1715876872 2026-11-09 05:15:41 +0100 Merge remote-tracking branch 'origin/coord/train-ecrans-1' into coord/fix-team
+coord/b-finitions-ma b49f9f7e63 2026-11-09 02:31:22 +0100 B.finitions-ma · TABLEAU : état final (porte MA mesurée, Team rouge venu du train)
+coord/css-mobile-a e79e0b72c1 2026-11-08 22:58:59 +0100 merge train-ecrans-1 dans css-mobile-a
+coord/fix-heute 87254276d7 2026-11-08 19:44:49 +0100 Merge remote-tracking branch 'origin/coord/train-ecrans-1' into coord/fix-heute
+coord/fix-tank 5fb536b575 2026-11-08 19:16:14 +0100 Merge remote-tracking branch 'origin/coord/train-ecrans-1' into coord/fix-tank
+coord/css-mobile-b d1743d00aa 2026-11-08 18:18:49 +0100 Merge remote-tracking branch 'origin/coord/train-ecrans-1' into coord/css-mobile-b
+coord/b-palette-reseau b407e4ae23 2026-11-08 16:15:40 +0100 train-ecrans-1: recalage des citations (anschlaege, chat, notifications : 101), chaîne refaite, banc 195/195
+coord/essai-train-ma-5 07a1c713ac 2026-11-08 16:06:00 +0100 essai 5 : echtzeitKarte.js refaite par scripts/echtzeit-karte.mjs
+coord/essai-train-ma-4 809a9c4462 2026-11-08 14:08:51 +0100 essai 4 : chaîne LAUF 4 rejouée (kontrollen 2 passages), artefacts refabriqués
+coord/essai-train-ma 670a2b3dec 2026-11-08 13:22:46 +0100 essai 3 : chaîne LAUF 4 rejouée (kontrollen 2 passages), artefacts refabriqués
+coord/k3-ct26 681c0263cf 2026-11-07 18:07:27 +0100 ct26 : contrôle lecture seule du train 26 (5 migrations, sondes, greffes, anon)
+coord/train26-bancs 2cc05e0e71 2026-11-07 18:04:03 +0100 train 26 · rollen-inventar : motif GF-03 selon verdict C.aud-gf (refus au qm, non un droit accordé)
+coord/k3-ct25 2b82e48046 2026-11-07 15:38:45 +0100 ct25 : contrôle lecture seule du train 25 (17 migrations, objets clés, anon)
+coord/notif-audit2 63c2290b6e 2026-11-07 14:56:35 +0100 notif-audit2 · banc du repli S4 (condition C.aud-notif, train 26) : sans h.bestaetigt, wochenStatus décide — c
+coord/gf-projekte-t26 4ab339372f 2026-11-07 13:42:21 +0100 gf-projekte train 26 : porteur = triplet (p1/p2) ; semis nachtrag sur state:nachtraege seul
+coord/l4-anc1-t25 fc740eeb37 2026-11-07 12:49:11 +0100 ANC1 · train 25 : une seule pose de teamleiter-aufgabe-loeschen (audit-jede-quelle ②)
+coord/lohn-buero-t25 fff3a23ee3 2026-11-07 08:00:50 +0100 B.t25 : fusion 9fc7764da (lohn-buero) dans coord/lohn-buero-t25 (train 25, base 8b38f205d)
+coord/admin-a3-t25 42fd2922ed 2026-11-07 07:48:34 +0100 B.t25 : fusion dc4879168 (admin-a3 A3+m-2) dans coord/admin-a3-t25 (train 25, base 8b38f205d)
+coord/serene-h3-t6b-t25 34e24b6694 2026-11-07 07:46:37 +0100 B.t25 : fusion 472d66bba (serene-H3 t6b) dans coord/serene-h3-t6b-t25 (train 25, base 8b38f205d)
+coord/paie-reelle-prod 82484c68e1 2026-11-07 07:41:53 +0100 paie-reelle : fusion de paie-reelle-t23 (2c2507697) sur la prod coord/hotfix-accueil (d813a7632), train 25
+coord/portee-troncature-t25 0146aefee1 2026-11-07 07:41:17 +0100 B.t25 : fusion 31ea6591d dans coord/portee-troncature-t25 (train 25, base 8b38f205d)
+coord/lohn-droits-t25 124b3a8dfd 2026-11-07 07:41:16 +0100 B.t25 : fusion cf8270e47 dans coord/lohn-droits-t25 (train 25, base 8b38f205d)
+coord/notif-a3-t25 779c48b1a2 2026-11-07 07:41:16 +0100 B.t25 : fusion f7e3ecf64 dans coord/notif-a3-t25 (train 25, base 8b38f205d)
+coord/sante-prod-t25 0d492807ef 2026-11-07 07:41:16 +0100 B.t25 : fusion f7bb26c07 dans coord/sante-prod-t25 (train 25, base 8b38f205d)
+coord/zf01-t24r 9e668f057e 2026-11-07 05:48:26 +0100 ZF-04 (train 24) : export de MonatTab séparé — le témoin DATEV lit « export { kategorienJeMaBauer } »
+coord/preuves-droits-fuites-t23-a c8cf1dda01 2026-11-07 02:07:42 +0100 preuve A.rel-droits : train 24 caa4fb306 — 10 rouges droits triés (1 lot, 6 harnais), patchs mes
+coord/r1-reindex e81dbc5bae 2026-11-07 02:04:23 +0100 zf02 ① (train 24) : mesure les deux chemins — part MA (droits-fuites B1, porte eigen) ou H2 garé
+coord/preuves-droits-fuites-wilfrid 316ae7d95a 2026-11-07 00:00:54 +0100 droits-fuites : ce qui est masqué, profil par profil, page à valider par Wilfrid avant le train
+coord/preuves-ps03-a b82308d01a 2026-11-06 23:46:47 +0100 preuve A.rel-droits : ps01-conf2 16744ac64 (PS-01/02/03/05) ACCEPTÉ ; fixture b1/s1 pour le train, mesurée 232
+coord/admin-a5-t23 e4fe69f301 2026-11-06 23:39:38 +0100 admin-a5 : ligne d'état (rebase train 23)
+coord/ln-l123-t23 946ebad281 2026-11-06 23:38:25 +0100 ln-l123 : ligne d'état (rebase train 23 dcccbfb32)
+coord/notation-brett-t23 bbe563c72a 2026-11-06 23:34:50 +0100 notation-brett : ligne d'état (accepté, rebase sur le train 23 dcccbfb32)
+coord/doku-d123-t23 10b4853c22 2026-11-06 23:34:14 +0100 doku-d123 : rebase sur la prod du train 23 (dcccbfb32), bancs et gardes droits-fuites rejoués
+coord/glocke-droits 099629ea88 2026-11-06 23:33:11 +0100 glocke-droits : tableau (rebase train 23, bancs)
+coord/zf01-t23 2bb1654fb6 2026-11-06 23:32:50 +0100 ZF01 : rebase sur le train 23 (dcccbfb32), ligne d'état
+coord/dokumente-tetes-t23 90f6063360 2026-11-06 23:29:27 +0100 DOKUMENTE-TETES : banc du mineur Y3 (file illisible → catalogue), rebase sur le train 23
+coord/h2-mineurs-reprise-t24 0b1af0b3ad 2026-11-06 23:29:11 +0100 h2-mineurs-reprise · état : reposé sur la prod dcccbfb32 pour le train 24
+coord/lenteur-suite fb54d39f1c 2026-11-06 21:14:37 +0100 lenteur : TABLEAU — contrainte B-1bis pour le lot faul-hors-ligne (fetch, jamais import ; pas hors ligne ni sav
+coord/h2-ter-r2 dee25a7532 2026-11-06 20:34:53 +0100 H2-ter-r2 · recette du train : conflit sim5-t6u (commentaire seul), version de a1f95e4a4 gardée
+coord/glocke-pose c663980517 2026-11-06 19:36:03 +0100 kit de pose de 20261106140200 (glocke) pour le train 22
+coord/train-notfall dbba9b0055 2026-11-06 15:19:37 +0100 chaîne LAUF 4 sur le train notfall-sakra (12 commits cherry-pick -x depuis coord/notfall-sakra @ dec308de2) sur 
+coord/train-A d192867786 2026-11-06 07:18:36 +0100 fix(backup) H3 : la porte backupWiederherstellen redescend de 17 a 15 fonctions d'appui
+coord/train21-wip a208f94d76 2026-11-06 06:46:43 +0100 Merge branch 'coord/refonte-fix-c' into audit/train21
