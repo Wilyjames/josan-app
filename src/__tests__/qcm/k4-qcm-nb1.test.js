@@ -12,7 +12,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
-import { _readFromFuerBank } from "../../data/backendFlag.js";   // P85 (T41) : ce banc joue les Schalter EIN ; les cas AUS : src/__tests__/m5-t41-p85/p85-schalter-aus.test.js
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { objektiveNote, zuverlaessigkeitWert, AUTO_QUELLEN } from "../../modules/notation/logic.js";   // P85 : la règle de la décision n°20   // P85 (T41) : ce banc joue les Schalter EIN ; les cas AUS : src/__tests__/m5-t41-p85/p85-schalter-aus.test.js
 import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.js";
 import { notationRepository, NOTATION_KEY } from "../../modules/notation/repository.js";
 import { ausfallNoteDelta, AUSFALL_OHNE_NOTE, AUSFALL_DELTA, AUSFALL_GRUENDE }
@@ -121,9 +122,17 @@ describe("K27.3b — « Garder le bouton et corriger la description »", () => {
     const s = quelle(SCHIRM);
     expect(s).toContain("Bestätigungs-Quote, laufend aus den Antworten gerechnet");
     expect(s).toContain("LN-Termintreue, Tankbelege und Dokumente zählen nur, wenn sie hier per Knopf gebucht werden");
-    // P85 (T41) : la phrase sur la Pünktlichkeit N'EST PAS reprise — sur le gel 39 elle n'est plus une composante de la note
-    // objective (décision 20, mod-notation 11 @402eab2dc4) ; la dire « comptée à l'acceptation du Check-in » contredirait l'écran.
-    expect(s).not.toContain("+ Pünktlichkeit +");
+    // P85 (T41) : la phrase de la source sur la Pünktlichkeit N'EST PAS reprise. Décision n°20 de l'Inhaber (05.09.2026, S65,
+    // citée par src/modules/notation/__tests__/regeln.test.js l.94 et mod-notation 11 @402eab2dc4) : le check-in PROPOSE,
+    // un homme accepte, et le retard accepté pèse sur la note GLOBALE, jamais sur l'objective. Le banc vérifie la RÈGLE
+    // (le calcul), puis que le texte EIN ne nomme pas la Pünktlichkeit parmi les composantes de la note objective.
+    const e = [{ mitarbeiterId: "m1", quelle: "puenktlichkeit", delta: -5 }, { mitarbeiterId: "m1", quelle: "ln_verspaetung", delta: -3 }];
+    expect(AUTO_QUELLEN, "la Pünktlichkeit n'est pas une source de la note objective").not.toContain("puenktlichkeit");
+    expect(objektiveNote(e), "un retard accepté ne touche pas l'objective").toBe(97);
+    expect(zuverlaessigkeitWert(e), "il pèse sur la globale").toBe(92);
+    const ein = (s.match(/\{tt\("Nur für Disposition & Leitung sichtbar[^"]*Bestätigungs-Quote, laufend[^"]*"\)\}/) || [""])[0];
+    expect(ein, "le texte EIN est là").toContain("Objektive Note =");
+    expect(ein, "et ne compte pas la Pünktlichkeit").not.toContain("Pünktlichkeit");
   });
 
   it("④ und sie bleibt im tt() — eine Beschreibung, die nicht übersetzt, ist für die Hälfte des Hauses keine", () => {
