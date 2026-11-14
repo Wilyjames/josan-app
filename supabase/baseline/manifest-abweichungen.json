@@ -1705,6 +1705,13 @@
       "funktion:plan_a16_rest_spalten_garde()",
       "koerper:plan_a16_rest_spalten_garde()",
       "trigger:schichten.trg_02_a16_spalten_rest"
+    ],
+    "20261113433298": [
+      "funktion:notifications_waechter_schutz()",
+      "funktion:waechter_glocke_recht(p_quelle text)",
+      "koerper:notifications_waechter_schutz()",
+      "koerper:waechter_glocke_recht(p_quelle text)",
+      "trigger:notifications.trg_10_waechter_recht"
     ]
   },
   "jamais": {
