@@ -1,0 +1,7 @@
+src/__tests__/allumage-c6/c6-preuve-avant-apres.test.js
+src/__tests__/audit3-1113/a3-app-fix/A3-app-T6-01-bulletin-bis-heute.test.js
+src/__tests__/lot-c-app-1111/f1-grundlage-ausgleich-schalter.test.js
+src/__tests__/mod-statistik-1111/ms1-urlaub-am-tag-der-unbestaetigten-schicht.test.js
+src/__tests__/profils-1111/lohn-l-01-alleinsaetze-doppelt.rouge.test.js
+src/__tests__/profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js
+src/modules/dokumentation/__tests__/audit1011-doku-lohn-gleiche-tuer.test.js

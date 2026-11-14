@@ -1,0 +1,6 @@
+src/modules/lohn/__tests__/aud-d16-lohn-schirm.test.jsx
+src/modules/lohn/__tests__/k3-lohn-sammelfreigabe-15-h1.test.js
+src/modules/lohn/__tests__/lohn2-azk-korrektur-ungueltig.test.js
+src/modules/lohn/__tests__/lohn2-lohn1-schirmteile.test.jsx
+src/modules/lohn/__tests__/lohn2-nachweis-schirm.test.jsx
+src/modules/lohn/__tests__/z5-buero-kalender.test.jsx
