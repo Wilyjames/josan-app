@@ -10,7 +10,7 @@ Mis à jour : 14.11 08:56Z
 | M2.chef-37 | C3a (10:44Z) : PREPA 10 items ; essai à sec sur gel candidat @e0744362ca : mêmes conflits (PN-01..05 : 3 fichiers ; R3 : supabase.js), PN-14 propre, PN-15 déjà au 39 | EN COURS | — | gel définitif du 39 ; jeton App.jsx 6 l. (PN-14) ; accord statistik pour PN-19 |
 | M1.liaison-m3 | C3b : PREPA écrite et relue sur le candidat gel @e80fdb44ef (PN-07…PN-11, PN-20) ; clés et lignes partagées : OUI M5 (…xr4e) ; PRÊT 09:39Z | EN COURS | — | commit définitif du gel du 39 |
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M2.chef-serveur-2 | KS-05 accepté par M4 ; rejeu 1085 bancs sur le candidat train39-gel@e0744362ca | EN COURS | m4/t39-ks05-1114@69b46df1b9 | résultat à M5 ~10:50Z ; puis gel 39 définitif + JETON KS-09 |
+| M2.chef-serveur-2 | KS-05 vert sur le candidat train39-gel@e0744362ca (1085 bancs, 10951 tests, 0 rouge, tentatives 0) | RENDU | m4/t39-ks05-1114@69b46df1b9 | attend gel 39 définitif + JETON KS-09 |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | T40 : P19 (client seul), P24 (clé OUI) ; T41 : FZ-08, FZ-09, P65, P84–P86 ; FZ-14 retrait demandé — PREPA faite | EN COURS (prépa) | — | commit DÉFINITIF du gel 39 ; commit A.mig du SQL E7 ; réponse : P19 client posé par moi ou par M3.ma-b ? |
 | M1.ba-22 | T40 ajout « Änderung beantragen » (MA, Team › Gesendet) sur candidat gel @e0744362ca ; C7 : PREPA prête | RENDU | m5/t40-aenderung-geste-1114@c258ad1106 | commit définitif du gel du 39 (rebase), contrôle visuel nav |
