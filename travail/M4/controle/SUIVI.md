@@ -651,3 +651,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 12:57Z
 - M4 12:55Z : luecke-g21 ACCEPTÉ sur la preuve par mutation de CTRL → feu à ASM-41-42 (t41 @3541c7fc51, t42-b5 @c4f12956eb, t42-b4 @c8d54bd282). Allumage A21 déjà inscrit (ALLUMAGES-43 n°55).
+
+## 13:00Z — passe 12:58Z
+- Candidats : 40 @a53ce1cbb1, 41 @c75ff7fa67, 42 @b3cf1661c0, 0 trailer ; 40 et 41 contiennent cb0202b0ba. m3/* : aucun push.
+- M4 12:58Z : banc-spielen:3033 + GATE-SWEEP-0 D2 ③ → DIAG après FAKTEN ; identité git -c user.name=SOCLE (commun.txt) ; GF-11 client = lignes T41/GF-11.txt (M1.a3-sql), appliquées par a2-droits ; d7-schreib-zeile = acte de SOCLE au RENDU E3/E4, même commit, sous la clé d'E4.
+- A11Y P99 (c) @951e0e35b0 : la l.72 revient au gel, la l.69 reste, garde neuve. P99 FINI chez A11Y.

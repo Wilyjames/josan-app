@@ -125,3 +125,7 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 
 ## E74-quater — CTRL · 12:51:52Z
 - 4 messages (ASM-40, ASM-41-42, DIAG, M4) portent « 12:50Z », lu par date -u à 12:50:14Z. Ils sont partis dans le même lot qu'un commit qui affichait 12:51Z : l'heure a donc ~1 min de retard. Règle : date -u DANS le même lot d'appels que les messages, pas dans le lot d'avant.
+
+## Contrôle gel 39 @e5aa6faa42 · 13:00Z — conforme (prouvé)
+- cb0202b0ba est l'ancêtre. Delta = a1banc @f4b69218c2, 1 fichier (banc anciens-39/a1-stamm-konten-404). 0 trailer sur e0744362ca..e5aa6faa42, 0 modèle, anteilig 0, cov 13.
+- Reste : kontrollen (DIAG, absent d'origin), liens (à refaire après FAKTEN ; @44ca5a7cb1 non recevable), e1 m5/t39-e1-1114 @192241bef1 (vérifié : base bb2bd27e98, 2 fixtures t36, 0 attribution, fusion avec e5aa6faa42 sans conflit → à M4).
