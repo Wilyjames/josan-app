@@ -713,3 +713,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - M4 13:15Z : recalages 300→303 et 562→565 OUI (DIAG, sa branche) ; ba04-8 = item du 39 à finir au 39 (M5 m5/t39-ba048-1114) ; domaene Tankbeleg → VERLAUF m4/t39-verlauf-1114 depuis 2e374e8ba3. Gel restant : kontrollen, liens, ba048, domaene.
 - A.mig : t42 @47e640c5c3 (E3, P101 v2, A14, A16 ①–④, ETAT), t41 @8e204b3cb8 (ST-12 433299), t40 @28aed5a3d5 (ETAT). 432590 PAS encore posée → relancé. DELETE de kv_blob_aus_zurueck (433660 l.338) → M4. Quatre yeux A14/P101 v2/A16 → a2-droits.
 - PERF : t40 ⑦ (aucun comportement d'app) → M4, reco OUI ; OUI H7 renvoyé ; question maSteht (coque ou App).
+
+## 13:20Z
+- M4 13:19Z : le GEL passe d'abord (VERLAUF : domaene Tankbeleg, puis F6). Règle pour toutes les fenêtres.
+- a2-droits : A14, P101 v2, banc A16 ACCEPTÉS (33/33) → 433745 v2 entre.
+- ASM-40 @b542dd63bf : doublons ETAT d'A.mig t40 combinés (170, 0 doublon). A.mig retire ; ASM-41-42 contrôle les doublons ETAT à la fusion SQL.
