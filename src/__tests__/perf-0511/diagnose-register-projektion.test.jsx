@@ -271,7 +271,14 @@ describe("PERF 05.11 · Diagnose — registres projetés au build", () => {
     expect(geladen.map((d) => d.replace(ROOT, ""))).toEqual(["/src/diagnose/gate-sweep.json", "/src/diagnose/seiten-abdeckung.json"]);
     const vite = readFileSync(join(ROOT, "vite.config.js"), "utf8");
     expect(vite).toMatch(/import \{ registerProjektionPlugin \} from '\.\/scripts\/lib\/register-projektion\.mjs'/);
-    expect(vite).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)\]\.concat\(registerProjektionPlugin\(\),/);
+    // 14.11.2026 (H8, cueillette de coord/h3-gate-gf1) — CE PIN NOMMAIT SES VOISINS.
+    //  Il citait « [react(), cssKommentarePlugin()] » mot pour mot : la garde
+    //  navigateur de HORS-LIGNE (bancOhneProd()) est arrivée en tête du tableau au
+    //  41, et le pin rougissait pour un voisin, pas pour la projection. Ce qu'il
+    //  doit affirmer, et ce qu'il affirme maintenant : le plugin de projection est
+    //  dans la chaîne du build, en TÊTE du concat. Ce que le tableau porte avant
+    //  lui appartient aux autres lots.
+    expect(vite).toMatch(/plugins: \[[^\]]*\]\.concat\(registerProjektionPlugin\(\),/);
 
     const { gate: g, abdeckung: a } = servi();
     expect(keineSchluessel(g, GATE_WURZEL_WEG)).toEqual([]);
