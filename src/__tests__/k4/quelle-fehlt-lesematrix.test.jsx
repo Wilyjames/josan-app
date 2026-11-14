@@ -229,7 +229,7 @@ describe("⑤ die Rechte kommen aus der Lesematrix, nicht aus einem Namensschema
     const out = {};
     const re = /update public\.app_state_lesematrix\s+set permission = '([^']+)'(?:(?!\bupdate\b)[\s\S])*?where grundschluessel = '([^']+)'/g;
     for (const f of readdirSync(MIG).filter((n) => n.endsWith(".sql")).sort()) {
-      const SQL = readFileSync(MIG + f, "utf8").replace(/--[^\n]*/g, "");
+      const SQL = readFileSync(MIG + f, "utf8").replace(/--[^\n]*/g, "").replace(/\bas\s+(\$\w*\$)[\s\S]*?\1/gi, "as $1$1");   // t39 : le CORPS d'une fonction (as $$ … $$) n'est pas une ligne posée (432600 : fuhrpark_fs_anwenden, sous interrupteur) ; les blocs do $do$ restent lus
       for (let m = re.exec(SQL); m; m = re.exec(SQL)) out[m[2]] = m[1].split("|");
     }
     return out;
