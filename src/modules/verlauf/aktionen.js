@@ -725,7 +725,7 @@ export const AKTION_LABEL = {
   // 12.09.2026 — l'archivage des anciennes conversations (ordre de Proprietaire).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
-  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+  nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös
   nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
@@ -786,7 +786,7 @@ export const AKTION_LABEL = {
   plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
-  problem_gemeldet: "Problem gemeldet",
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
@@ -1210,7 +1210,7 @@ export const AKTION_LABEL = {
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
   papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
-  bewegung_storniert: "Materialbewegung storniert",
+  bewegung_storniert: "Kraftstoff-Buchung storniert",   // BA-05 · AB-98 (M2.audit-flotte ; libellé posé par VERLAUF, 14.11.2026) — LE LIBELLÉ NOMMAIT LE MAUVAIS MODULE. MESURÉ : `bewegung_storniert` n'a qu'UN émetteur dans tout le dépôt, modules/kraftstoff/repository.js:2314 (`kraftstoffRepository.bewegungStornieren`, domaene "kraftstoff") — aucun code du matériel ne l'émet (le matériel a les siens, `material_verbrauch_zurueckgenommen` et compagnie). La reprise d'une dette carburant se lisait donc « Materialbewegung storniert » : un geste du compte Kraftstoff rangé sous le nom d'un autre module. « Buchung » est le mot que la porte elle-même dit à l'écran (« Diese Buchung ist bereits storniert »). Banc : kraftstoff/__tests__/ba05-ab98-verlauf-label.test.js
   buero_bearbeitet: "Büro-Eintrag bearbeitet",
   buero_wiederhergestellt: "Büro-Eintrag wiederhergestellt",
   dashboards_zurueckgesetzt: "Dashboards zurückgesetzt",
