@@ -2,7 +2,7 @@
 
 Prod de référence : 86cba9abef. Sources : travail/M3/ordres/SOURCES-gf38.txt (63 branches). Identité M3, lecture seule.
 
-MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapport (AUDIT.md), preuve fichier:ligne. (b) 39 branches DÉJÀ contenues dans la prod (merge-base --is-ancestor) : chaque commit propre (first-parent, jusqu'au 1er merge, au plus 40) = un défaut corrigé ; preuve = 1re ligne de code ajoutée par ce commit retrouvée TELLE QUELLE dans la prod (git grep -F). « À VÉRIFIER » = commit bien dans la prod mais ligne réécrite depuis, ou commit de tests/docs seuls. Les trains (train17-v2, 18, 19, 20-ohne-refonte) touchent la borne de 40 commits : suite au rendu complet. (c) 23 branches HORS prod : chaque commit propre (86cba9abef..branche, sans merge) qui touche du code = un correctif ; DÉJÀ si sa ligne est dans la prod (portée par un autre commit), sinon PAS EN PROD branche@tête. Les défauts écrits SEULEMENT dans les rapports (sans commit correctif) de ces branches : au rendu complet de 09:30Z.
+MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapport (AUDIT.md), preuve fichier:ligne. (b) 39 branches DÉJÀ contenues dans la prod (merge-base --is-ancestor) : chaque commit propre (first-parent, jusqu'au 1er merge, au plus 40) = un défaut corrigé ; preuve = 1re ligne de code ajoutée par ce commit retrouvée TELLE QUELLE dans la prod (git grep -F). « À VÉRIFIER » = commit bien dans la prod mais ligne réécrite depuis, ou commit de tests/docs seuls. Les trains (train17-v2, 18, 19, 20-ohne-refonte) touchent la borne de 40 commits : suite au rendu complet. (c) 23 branches HORS prod : chaque commit propre (86cba9abef..branche, sans merge) qui touche du code = un correctif ; DÉJÀ si sa ligne est dans la prod (portée par un autre commit), sinon PAS EN PROD branche@tête. Les commits qui ne touchent que les bancs d'audit (bancs/) ne sont pas des correctifs : retirés. Les défauts écrits SEULEMENT dans les rapports (sans commit correctif) de ces branches : au rendu complet de 09:30Z.
 
 | source (branche:fichier:ligne, ou branche:commit) | défaut / ce qui était demandé | DÉJÀ en prod (preuve fichier:ligne @86cba9abef) OU PAS EN PROD |
 |---|---|---|
@@ -414,25 +414,9 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | audit/train17:a8813351a6 | train 17 : ancres d'écran data-anker d'App.jsx (gate-sweep a0b4b1e77), attributs seuls | DÉJÀ : src/legacy/App.jsx:3129 @86cba9abef (même ligne, portée par un autre commit) |
 | audit/vorschlag-d16-zuschlag-basis:8811bcbee9 | vorschlag(lohn): AUD-D16-G5-011 — %-Zuschläge auf den Grundlohn statt auf den Satz mit Funktionszusatz (NICHT MERGEN ohne Entscheidung des Inhabers | DÉJÀ : src/modules/lohn/components/ZuschlagRegelZusatz.jsx:32 @86cba9abef (même ligne, portée par un autre commit) |
 | audit/vorschlag-g4a-leerstand:1a359e9279 | proposal(statistik): AUD-D17-009 — VORSCHLAG « Wortlaut 45 vs simulation » : la maison sans occupant est Leerstand aussi dans la Statistik | DÉJÀ : src/modules/statistik/sammler.js:576 @86cba9abef (même ligne, portée par un autre commit) |
-| audit/vorschlag-g4a-tote-tabellen:8d2a403534 | proposal(db): AUD-D12-008 — VORSCHLAG : REVOKE anon/authenticated sur les 11 copies relationnelles mortes | PAS EN PROD : audit/vorschlag-g4a-tote-tabellen@8d2a403534 |
-| coord/audit-droits:29baf94259 | audit-droits : balayage systématique des règles KV MA (lecture offen, écriture clé seule, nom, anhaengen), calibrage a9 homonymes | PAS EN PROD : coord/audit-droits@c2f9d49731 |
-| coord/audit-droits:fe5d8a2300 | audit-droits : A3 mineur (compte supprimé garde ses droits via le claim JWT), mesures MA et 15 rôles × clés, contrôles Wortlaut 208/296 | PAS EN PROD : coord/audit-droits@c2f9d49731 |
-| coord/audit-droits:0e5d87acc3 | audit-droits : A1 BLOQUANT (GF prend le compte Administrator par admin-accounts resetPassword/setActive/delete), banc rouge, contrôles catalogue | PAS EN PROD : coord/audit-droits@c2f9d49731 |
-| coord/audit-einsatzsteuerung:b24ba1ca3f | audit einsatzsteuerung : Vorschläge + TeamleiterBereich — M2 (T1 droits koordination serveur, V1 note absente du Vorschlag), m1 (V2 Begründung ≠ | PAS EN PROD : coord/audit-einsatzsteuerung@bf07776b07 |
-| coord/audit-lohn:0c448fdb3a | audit-lohn : volet calcul chantier — 4 Majeurs paie (Nachweis≠DATEV, VMA par Einsatz, ÜZ 8h, SZ+FZ) | PAS EN PROD : coord/audit-lohn@1ea9b01cd0 |
+| audit/vorschlag-g4a-tote-tabellen:8d2a403534 | proposal(db): AUD-D12-008 — VORSCHLAG : REVOKE anon/authenticated sur les 11 copies relationnelles mortes | PAS EN PROD : audit/vorschlag-g4a-tote-tabellen@8d2a403534 (proposition, non posée) |
 | coord/audit-lohn:3ab6be9485 | audit-lohn : volet Büro/absences — 2 Bloquants paie (AZK-Ist Krank, Büro Krank forcé) | À VÉRIFIER : aucune ligne de code comparable dans ce commit |
 | coord/audit-lohn:31f5da9c86 | audit-lohn : squelette (cible a1f95e4a4) | À VÉRIFIER : aucune ligne de code comparable dans ce commit |
-| coord/audit-notifications:9f7fd1763a | audit-notifications-2 : rallumage rappels — pas de rafale (banc r1 5/5), comptage prod | PAS EN PROD : coord/audit-notifications@e91790894b |
-| coord/audit-notifications:e081680b52 | audit-notifications : verdict 2baca2ca2 (A1+A6 clos sous condition de train) | PAS EN PROD : coord/audit-notifications@e91790894b |
-| coord/audit-notifications:c6fbfda4e1 | audit-notifications : rejeu arbre fusionné droits-fuites × prod × glocke-droits | PAS EN PROD : coord/audit-notifications@e91790894b |
-| coord/audit-remontee:92c46af410 | Audit remontée : complément FIN — R5-12 (1 en octobre), requête R5-15 | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:858acda410 | Audit remontée : verdict final R1/R5, exposition R6, requête R6-14 | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:c6424f5b7a | Audit remontée : file hors ligne jugée, R6 (rejeu fusionne un pointage champ par champ), requête R6-13 | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:3b479a4c0b | Audit remontée : R5 (Ist glisse après Kasten dupliqué au milieu), banc rouge, requête R5-12 | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:6537acc4fa | Audit remontée : résultats prod, R1-02 corrigée (forme packWeek), banc sur la forme stockée | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:ca2f3ee78d | Audit remontée : R4 (cas de saisie de la paie, doublon plan:index), requête R4-11 | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:b7681d5cf2 | Audit remontée : R1-01 lit les deux journaux du Verlauf, sans dépendre des noms de colonnes | PAS EN PROD : coord/audit-remontee@92c46af410 |
-| coord/audit-remontee:4eb6da7861 | Audit remontée : carte des chemins, reconciliation-prod.json (11 requêtes, banc PGlite vert) | PAS EN PROD : coord/audit-remontee@92c46af410 |
 | coord/audit-remontee:b2c0fe229a | Audit remontée : R1 (Ist glisse après Zeile löschen), banc rouge | DÉJÀ : .env.example:5 @86cba9abef (même ligne, portée par un autre commit) |
 | docs/business-audit-20261104:ec25cf67d0 | docs(business-audit): captures et HAR restent locaux (copies de données du staging) | À VÉRIFIER : aucune ligne de code comparable dans ce commit |
 | l3-audit-10:06d92da63e | Audit LAUF 3, lot 9 : les helpers partagés des recettes | DÉJÀ : scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs:147 @86cba9abef (même ligne, portée par un autre commit) |
@@ -479,6 +463,12 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | coord/audit-notifications:AUDIT-notifications.md:345 | m-S3a (mineur) : garde d'adresse de auftragLauf.js sans banc qui la tienne | PAS EN PROD : jamais écrit (verdict r97z : « à faire au prochain tour ») |
 | coord/audit-notifications:AUDIT-notifications.md:346 | m-S3b (mineur) : rappel envoyé au premier homonyme (empfaengerFuer = .find par nom) | PAS EN PROD : jamais écrit (verdict r97z) |
 | coord/audit-notifications:AUDIT-notifications.md:348 | S7, G4, S5 (mineurs) : non faits, décision écrite acceptée | PAS EN PROD : jamais écrit (décision : pas de correctif) |
+| coord/audit-remontee:REMONTEE.md:40 | R1 (bloquant, paie) : « Zeile löschen » ne réindexe pas state:ist, le pointage glisse sur la ligne suivante | DÉJÀ : r1-reindex e81dbc5ba ancêtre ; supabase/migrations/20261107137500_r1_ist_garde_reine_verschiebung.sql:1 + supabase/migrations/20261107137600_r1_ist_garde_v3_gleiche_person.sql:1 @86cba9abef |
+| coord/audit-remontee:REMONTEE.md:41 | R5 (bloquant, paie) : « Kasten duplizieren » au milieu de la semaine fait glisser l'Ist | DÉJÀ : même correctif (r1-reindex e81dbc5ba ancêtre ; migrations 137500/137600 @86cba9abef) |
+| coord/audit-remontee:REMONTEE.md:42 | R6 (majeur, paie, latent) : le rejeu hors ligne fusionne deux corrections d'un même pointage champ par champ | DÉJÀ : 696830e24 (⊂ e81dbc5ba) ancêtre de la prod (ligne de storage.js à pointer : À VÉRIFIER) |
+| coord/audit-remontee:REMONTEE.md:43 | R2 (majeur, Statistik) : coût salarial par chantier recalculé sur l'Ist brut, sans le décompte du Lohn-Manager | DÉJÀ : stat-kosten 00dbfb4fe ancêtre de la prod (patch App.jsx compris ; ligne à pointer : À VÉRIFIER) |
+| coord/audit-remontee:REMONTEE.md:44 | R3 (majeur, carburant) : estimation retirée sur toute la période pour les chantiers à carburant réel | DÉJÀ : stat-kosten 35f448e78 ancêtre de la prod |
+| coord/audit-remontee:REMONTEE.md:45 | R4 (majeur latent, paie) : un tag de semaine en double dans plan:index charge la semaine deux fois | DÉJÀ : 52648de7f (⊂ e81dbc5ba) ancêtre de la prod |
 <!-- RAPPORTS --> FIN
 
 ## Bilans
@@ -530,13 +520,13 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- audit/vorschlag-g4a-leerstand : 1 commits correctifs, 1 en prod, 0 pas en prod, 0 à vérifier -->
 <!-- audit/vorschlag-g4a-tote-tabellen : 1 commits correctifs, 0 en prod, 1 pas en prod, 0 à vérifier -->
 <!-- coord/audit-dokumente : 0 commits correctifs, 0 en prod, 0 pas en prod, 0 à vérifier -->
-<!-- coord/audit-droits : 3 commits correctifs, 0 en prod, 3 pas en prod, 0 à vérifier -->
-<!-- coord/audit-einsatzsteuerung : 1 commits correctifs, 0 en prod, 1 pas en prod, 0 à vérifier -->
+<!-- coord/audit-droits : 0 commits correctifs (3 commits de bancs d'audit retirés) -->
+<!-- coord/audit-einsatzsteuerung : 0 commits correctifs (1 commit de bancs d'audit retiré) -->
 <!-- coord/audit-fonctions : 0 commits correctifs, 0 en prod, 0 pas en prod, 0 à vérifier -->
-<!-- coord/audit-lohn : 3 commits correctifs, 0 en prod, 1 pas en prod, 2 à vérifier -->
-<!-- coord/audit-notifications : 3 commits correctifs, 0 en prod, 3 pas en prod, 0 à vérifier -->
+<!-- coord/audit-lohn : 2 commits correctifs, 0 en prod, 0 pas en prod, 2 à vérifier (1 commit de bancs d'audit retiré) -->
+<!-- coord/audit-notifications : 0 commits correctifs (3 commits de bancs d'audit retirés) -->
 <!-- coord/audit-plan-schicht : 0 commits correctifs, 0 en prod, 0 pas en prod, 0 à vérifier -->
-<!-- coord/audit-remontee : 9 commits correctifs, 1 en prod, 8 pas en prod, 0 à vérifier -->
+<!-- coord/audit-remontee : 1 commit correctif, 1 en prod (8 commits de bancs d'audit retirés) -->
 <!-- coord/audit-statistik : 0 commits correctifs, 0 en prod, 0 pas en prod, 0 à vérifier -->
 <!-- coord/audit-zeiterfassung : 0 commits correctifs, 0 en prod, 0 pas en prod, 0 à vérifier -->
 <!-- docs/business-audit-20261104 : 1 commits correctifs, 0 en prod, 0 pas en prod, 1 à vérifier -->
@@ -549,7 +539,8 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- BILANS-RAPPORTS -->
 <!-- coord/audit-dokumente (rapport) : 14 défauts, 11 en prod, 0 pas en prod, 3 à vérifier (ligne à pointer) -->
 <!-- coord/audit-droits (rapport, tableau des constats) : 9 défauts, 5 en prod avec ligne, 0 pas en prod, 4 à vérifier (ligne à pointer ou m-2 encore visible) -->
-<!-- coord/audit-notifications (rapport, audits 1 et 2) : 16 lignes, 13 en prod (dont 8 sans ligne pointée), 3 pas en prod (mineurs), 1 à vérifier (A8) -->
+<!-- coord/audit-notifications (rapport, audits 1 et 2) : 16 lignes, 12 en prod (dont 8 sans ligne pointée), 3 pas en prod (mineurs), 1 à vérifier (A8) -->
+<!-- coord/audit-remontee (rapport) : 6 défauts, 6 en prod (2 sans ligne pointée), 0 pas en prod -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
