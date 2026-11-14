@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -34,7 +34,7 @@ import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlau
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
-import { klickbar } from "../../koordination/logic.js";
+import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
 // 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
 // d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
 // dictionnaire, `aktionLabel` compose la phrase et son compte.
@@ -1227,14 +1227,14 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       <div className="jt-tor" data-anker="verwaltung-funktionen">
       <div className="kf-item-z" style={{ marginBottom: 8 }}>
         <span>🧩 {tt("Funktionen")}: {fn.length ? fn.join(" · ") : tt("keine")}</span>
-        {!fnEdit && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}
+        {!fnEdit && !wacheFehler && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}{/* AV-10 : sous la garde, comme les autres boutons de la Personalakte */}
       </div>
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
           <label className="lbl">{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
           <input className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
           <div className="kf-lt-akt">
-            <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>
+            {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>
           </div>
         </div>
@@ -2114,14 +2114,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
+                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? (urlaubSaisieFestAn() ? tt("Urlaubsanspruch") + " " + tt(URLAUB_NICHT_ERFASST) : tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen")) : ""}
                         data-lbl={tt("Rest")}
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
-                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
+                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}</td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
                         onClick={() => start(m)}>✎ {tt("bearbeiten")}</button>}</td>
                     </>}
@@ -2398,8 +2398,8 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
                   <td className="no-print"><span className="kos-tab-akt">
-                    {/* FEHLER 29 — une piece jointe se VOIT et s'ouvre d'un clic ; sans piece, rien ne s'affiche et rien ne s'invente (n°450 : absent n'est pas vide). */}{p.dateiId && <button className="linkbtn" data-anker="verwaltung.kosten-beleg-oeffnen" title={p.fname || tt("Beleg")} onClick={() => belegOeffnen(p)}>📎 {p.fname || tt("Beleg")}</button>}<button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
-                    <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>
+                    {/* FEHLER 29 — une piece jointe se VOIT et s'ouvre d'un clic ; sans piece, rien ne s'affiche et rien ne s'invente (n°450 : absent n'est pas vide). */}{p.dateiId && <button className="linkbtn" data-anker="verwaltung.kosten-beleg-oeffnen" title={p.fname || tt("Beleg")} onClick={() => belegOeffnen(p)}>📎 {p.fname || tt("Beleg")}</button>}{!wacheFehler && <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>}
+                    {!wacheFehler && <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>}{/* AV-09 : ✎ et 🗑 sous la garde, comme le ＋ et le Speichern du même onglet */}
                   </span></td>
                 </tr>
               ))}
@@ -3109,5 +3109,5 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "dokumente":
     default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} suchPerson={suchPerson} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /><PapierkorbAnsicht drole={rolle} toast={toast} /></div>;
-  } })(); return <>{suchKopf}{schirm}</>;
+  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}{schirm}</>;
 }

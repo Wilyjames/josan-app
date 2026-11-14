@@ -28,7 +28,7 @@ const txt = (v) => String(v == null ? "" : v).trim();
 export const GESTEN = Object.freeze(["lesen", "tippen", "schreiben", "wischen", "unterschreiben"]);
 export const BEWEIS_ARTEN = Object.freeze(["anker_da", "anker_weg", "klick"]);
 export const SCHRITTE_HOECHSTENS = 7;
-export const FORTSCHRITT_KEY = "josan:tutorial:fortschritt";
+import { FORTSCHRITT_KEY } from "./schluessel.js"; export { FORTSCHRITT_KEY };
 
 /** Pourquoi un chapitre est refusé. Des codes ; un banc les lit. */
 export const KAPITEL_REFUS = Object.freeze({

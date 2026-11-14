@@ -88,6 +88,21 @@ export function hausAenderungPatch(alt, neu, { vertragGesperrt = false } = {}) {
   return patch;
 }
 
+/** PR-dispo-c-10 (r28, 11.11.2026) — LE PATCH SE PREND CONTRE LA PHOTO D'OUVERTURE.
+ *  Comparé à la maison FRAÎCHE (relue en temps réel), un champ changé entre-temps
+ *  par l'autre Disponent devenait « changé par moi » avec l'ancienne valeur, et
+ *  l'écrasait. `basis` = les champs tels qu'ils étaient à l'ouverture du
+ *  formulaire. Un champ que l'autre a changé et que je n'ai pas touché survit ;
+ *  un champ que nous avons changé TOUS LES DEUX, vers des valeurs différentes, est
+ *  une collision nommée (`kollision`), rien ne s'écrit. Pur. */
+export function hausAenderungGegenBasis(basis, frisch, neu, opt = {}) {
+  const patch = hausAenderungPatch(basis, neu, opt);
+  const bewegt = hausAenderungPatch(basis, frisch, opt);
+  const kollision = Object.keys(patch).filter((k) => k in bewegt && bewegt[k] !== patch[k]);
+  for (const k of Object.keys(patch)) if (k in bewegt && bewegt[k] === patch[k]) delete patch[k];   // déjà la même valeur : rien à écrire
+  return { patch, kollision };
+}
+
 /** R35 · U4-Altbestand (Retest Staging S2) — LES MAISONS D'AVANT U4′. Une
  *  maison créée avec un bail dans sa fiche, avant que la création pose aussi
  *  la ligne de contrat, n'en a aucune ; « enregistrer sans changement » ne
