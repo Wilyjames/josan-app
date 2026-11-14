@@ -382,7 +382,7 @@ export function schichtVergangen(n, now = new Date()) {
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
 /** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));   // K11.8 · 30.10.2026 : le registre suit le DESTINATAIRE (registerTyp, fin de fichier)
+  let out = registerAktionen(n);   // K11.8/K11.7 · 30.10.2026 : le registre suit le DESTINATAIRE et la CIBLE (registerTyp, registerAktionen, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -648,6 +648,57 @@ const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
 function registerTyp(n) {
   const an = String((n && n.an) || "");
   return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.7 · 30.10.2026 — UN « BESTÄTIGEN » SANS SCHICHT NE
+//  CONFIRME RIEN.
+//
+//  Le déclencheur serveur `trg_70_benachrichtigung` (migration
+//  20260717100002, l.117) écrit `schicht_zuweisung` « Neue Schicht am … »
+//  SANS `ziel`. Mesuré sur Staging le 30.10 (m01, lecture seule) : 21 de ces
+//  cloches, toutes nées le 29.10 à 22:10, dont des Schichten passées, à côté
+//  des 20 cloches de l'app qui portent `ziel`. Sans `ziel.block`/`ziel.tag`,
+//  l'hôte du Mitarbeiter (App.jsx `onEntscheidung`) ne trouve aucune
+//  Schicht et rend `true` : la cloche passait « erledigt », la Bestätigung
+//  n'était JAMAIS écrite, et le bureau voyait toujours « offen ».
+//  `schichtVergangen` ne pouvait pas non plus désarmer une Schicht passée.
+//
+//  On n'offre donc plus ce qu'on ne sait pas faire : sans cible de Schicht,
+//  ni « Bestätigen » ni « Ablehnen », seulement « Im Plan öffnen », où la
+//  vraie Bestätigung se donne. La source des cloches (le déclencheur, les
+//  anciennes lignes) attend la décision K4-E05 ; on n'y touche pas ici.
+// ============================================================
+const SCHICHT_OHNE_ZIEL = Object.freeze([
+  { key: "plan", label: "Im Plan öffnen", kind: "nav", prim: true, ziel: { tab: "plan" } },
+]);
+//  LARGEUR DE L'EXCEPTION — RESSERRÉE LE 14.11 (couloir RAPPELS, reprise du
+//  correctif sur le gel 39). La source (1db3e476be) écartait les gestes dès
+//  que `ziel.block` OU `ziel.tag` manquait. Joué sur le gel, ce libellé
+//  contredisait TROIS bancs déjà verts, qui tiennent le Wortlaut du 18.07 :
+//   · notifications/__tests__/logic.test.js l.282 et l.290 : une
+//     `schicht_zuweisung` / `schicht_aenderung` de ziel `{ tab: "plan" }`
+//     OFFRE « Bestätigen / Ablehnen » — c'est le registre du Wortlaut ;
+//   · __tests__/n191 ① : le TÉMOIN du défaut d'échéance — « un ciblage sans
+//     jour ne désarme rien » — sans lequel ② ne mesure plus rien ;
+//   · __tests__/bugs947/l11 S180-8 : ziel `{ view, weekTag, tag: null }`.
+//  Or la mesure de K11.7 (Staging, 30.10) ne porte que sur des cloches SANS
+//  ziel du tout : 21 cloches serveur `ziel = null`, contre 20 cloches d'app
+//  qui portent un ziel complet. L'exception est donc posée EXACTEMENT aussi
+//  large que la preuve : pas de ziel (absent, nul, ou objet vide) = pas de
+//  cible, donc pas de geste qu'on ne sait pas tenir. Un ziel PARTIEL garde
+//  ses gestes, comme le Wortlaut le dit, et aucune assertion n'est retirée.
+//  RESTE OUVERT (question à M4, 14.11) : un ziel partiel (`{ tab: "plan" }`
+//  sans block/tag) échoue aussi chez l'hôte. Aucune cloche de ce genre n'a
+//  été mesurée en prod ni sur le staging ; l'écarter demanderait de réécrire
+//  les trois bancs ci-dessus, dont deux hors de mon couloir. Non fait sans
+//  décision.
+function registerAktionen(n) {
+  const z = (n && n.ziel) || null;
+  const ohneZiel = !z || typeof z !== "object" || Object.keys(z).length === 0;
+  if (FRIST_TYPEN.includes(n.typ) && ohneZiel)
+    return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
+  return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
 }
 /** Parcours 087 (F6) : un Baustellen-Hinweis lu sans les semaines (« #1 — … ») nommé à l'affichage par sa Baustelle. */
 export function hinweisMitBaustelle(n, wochen) {
