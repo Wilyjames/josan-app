@@ -72,3 +72,35 @@ Reste à écrire pour MT-05 :
 1. P064-02, brouillon périmé : `MIETE_FEHLER.veraltet` absent de miete.js ; `stand` absent de `entwurfAus` (mieteGesten.js:27) ; aucun refus sur `geaendertAm` dans `mieteSpeichern` (repository.js:3293).
 2. Le formulaire Miete ne se montre pas quand un brouillon s'ouvre (pas de formRef / scrollIntoView dans MaterialMiete.jsx).
 3. P064-06, « zurücknehmen » nomme l'article, et le singulier « 1 offener Vorschlag » (MaterialVerfolgung.jsx:666-667 et :895, aujourd'hui au pluriel figé).
+
+## Correction (14:1xZ) — P034-02 : ce que j'avais écrit plus haut est FAUX
+Plus haut j'ai écrit « `mengeGanzFehler` n'est appelé NULLE PART dans repository.js ». C'est faux :
+je n'avais grepé qu'un fichier et qu'un nom. Les portes appellent `stueckGanzFehler` /
+`stueckRestFehler` (repository.js:931, 1643, 2488) et `mengeGanzFehler` sert à `bestandStreng.js:39`.
+La règle « une unité comptée à la pièce ne se coupe pas » est donc DÉJÀ posée et jugée dans le gel :
+il n'y a RIEN à écrire pour P034-02, et pas de clé `material:menge_ganz_pruefen` à créer.
+
+## MT-05 — fini (14:14Z), m5/t41-material-1114 @567eb4e2b9
+Le refus du brouillon périmé (P064-02) passe sous la clé AUS `material:entwurf_veraltet_pruefen`
+(décision M5 …5wf7 : un refus qui n'existait pas est un comportement neuf → PROTOCOLE §5).
+Le texte (P064-06) reste sans clé. Juge isolé dans `material/entwurfVeraltet.js`, lu par la seule
+porte d'écriture `mieteSpeichern`. Banc : 6 cas, dont AUS (le second brouillon écrase encore) et la clé.
+Fiche : `docs/schalter/material-entwurf-veraltet-pruefen.md`.
+
+## MT-01 — fini (14:14Z), m5/t41-material-1114 @f56bb4a5a9
+Wagon `material-b-verbrauch-und-loeschen` porté sur le gel 39, fonction par fonction.
+Règle tenue à chaque conflit : on GARDE le juge du gel (`stueckGanzFehler` / `stueckRestFehler`),
+on n'ajoute que ce que le wagon apporte (le passage de `opt` pour A1, la réserve E3 de la
+Rückgabe-Prüfung). Le C3 du wagon appelait `mengeGanzFehler`, qui n'est pas le juge de cette porte :
+remplacé par `stueckGanzFehler`, le seul juge de la maison.
+Fichiers : logic.js, repository.js, ausgabeRueckgabe.js, nichterhalten.js, baustellenSicht.js,
+wochenRueckblick.js + le banc du wagon (10 cas) + la mise à jour ⑦ de
+`src/__tests__/bugs947/l06/uebersicht-ecrit-sans-garde.test.js` (le constat devient la preuve du
+correctif — mise à jour écrite par le wagon lui-même, aucune assertion retirée).
+Bancs : material + l06 = 181 fichiers / 2081 verts ; voisins 229/229 verts.
+Ce lot couvre AUSSI B1, C3, D1, D2, D3, E1 et E3 — mesures annoncées en MT-02 et MT-03 : à la
+reprise de ces deux items, il restera moins que prévu, je remesurerai avant d'écrire.
+
+## Reste au 41
+MT-02, MT-03 (même source, ce que MT-01 ne couvre pas) · MT-04, MT-06, MT-09 (lignes à déposer dans
+travail/M4/lignes/T41/, aucun jeton) · MT-07 : rien à coder, déjà en prod, M4 décide s'il sort du 41.
