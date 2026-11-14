@@ -106,4 +106,22 @@ describe("P49 · migration Lohn-Einstellungen : le droit, la clé, la garde", ()
     await leeren(neu);
     expect(await schreiben(neu, "einsatzleiter", [V("minijob.grenze", 650, ZUKUNFT)])).toEqual({ code: "42501", hint: "lohneinstellungen_recht" });
   });
+  it("R1 (v2, M4 13:17Z) : le master actif et réel RESTAURE la ligne entière (versions retirées) ; un master compte de test ou inactif : non ; lohn : non", async () => {
+    await leeren(neu); await oeffnen(neu);
+    expect(await schreiben(neu, "lohn", [V("minijob.grenze", 650, ZUKUNFT), V("nz.maxStunden", 5, ZUKUNFT2)])).toBe("ok");
+    expect(await schreiben(neu, "lohn", [V("nz.maxStunden", 5, ZUKUNFT2)])).toEqual({ code: "42501", hint: "lohneinstellungen_nur_anfuegen" });
+    const sub = (await neu.query("select id from public.profiles where drole = 'master' limit 1")).rows[0].id;
+    await roh(neu, "update public.profiles set email = 'master@josan-test.invalid' where id = $1", [sub]);   // compte de test : pas d'exception
+    expect(await schreiben(neu, "master", [V("nz.maxStunden", 5, ZUKUNFT2)])).toEqual({ code: "42501", hint: "lohneinstellungen_nur_anfuegen" });
+    await roh(neu, "update public.profiles set email = 'master@df.test', aktiv = false where id = $1", [sub]);   // inactif : pas d'exception
+    expect((await schreiben(neu, "master", [V("nz.maxStunden", 5, ZUKUNFT2)])).code).toBe("42501");
+    await roh(neu, "update public.profiles set aktiv = true where id = $1", [sub]);
+    expect(await schreiben(neu, "master", [V("nz.maxStunden", 5, ZUKUNFT2)])).toBe("ok");             // restauration : une version retirée
+    const v = (await neu.query("select value from public.app_state where key = $1", [K])).rows[0].value;
+    expect(JSON.parse(v).map((x) => x.schluessel)).toEqual(["nz.maxStunden"]);
+    await leeren(neu);
+  });
+  it("RÜCKWEG sans DELETE (v2) : aucun « delete from » dans la migration, commentaires compris", () => {
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")).not.toMatch(/\bdelete\s+from\b/i);
+  });
 });

@@ -1,5 +1,7 @@
 -- 20261113433315 · P49 (train 42) · numéro attribué par A.mig (14.11.2026, ordre M4 11:33Z) ; source : bus travail/M3.paiea39/p49-sql/p49_lohneinstellungen.sql (md5 ae4ed6fb).
--- Corps TEL QUEL ci-dessous, seul cet en-tête est ajouté.
+-- v2 A.mig (14.11, remarques de paiea39-r, décision M4 13:17Z) : R1 = exception master (précédent 20261106150400 l.106,
+--   même fonction public._dispo_dispomsgs_master_weg) dans la garde, avec un banc de restauration ; R2 (simplification
+--   permise) non prise : le résultat reste identique ; RÜCKWEG SANS DELETE (règle dure).
 -- =============================================================================
 --  14.11.2026 · P1 P49 (train 42, couloir LE-b, M3.paiea39) — LOHN-EINSTELLUNGEN : LE DROIT, LA CLÉ, LA GARDE
 --  Numéro : à choisir par A.mig / M4 (bloc 4333xx paie). Ce fichier n'est PAS posé par la fenêtre.
@@ -33,10 +35,9 @@
 --   drop trigger if exists trg_17_lohneinstellungen_garde on public.app_state;
 --   select public.dokumente_probe_wachen_angleichen();
 --   drop function if exists public.lohneinstellungen_garde();
---   delete from public.app_state_lesematrix where grundschluessel = 'state:lohneinstellungen';
---   delete from public.app_state_schreibmatrix where grundschluessel = 'state:lohneinstellungen';
---   delete from public.role_permissions where permission = 'lohn.einstellungen_pflegen';
---   delete from public.rechte_katalog where recht = 'lohn.einstellungen_pflegen';
+--   (v2 : AUCUN DELETE) les lignes de app_state_lesematrix / app_state_schreibmatrix de state:lohneinstellungen et la
+--   ligne du catalogue RESTENT (inertes sans écrivain) ; le droit lohn.einstellungen_pflegen se retire par l'écran
+--   des droits (rechte_setzen, trace au journal). Pas de retour automatique des données.
 --  Banc : p49-lohneinstellungen-garde-pglite.test.js (à côté de ce fichier sur le bus).
 -- =============================================================================
 
@@ -97,6 +98,9 @@ declare
   i        int;
 begin
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
+  -- R1 (v2) : l'exception master de 20261106150400 (l.106) — le master ACTIF et RÉEL (pas de compte de test) écrit la
+  -- ligne entière : restauration (backup.js), reset. Personne d'autre ; anon jamais.
+  if coalesce(v_claims::jsonb ->> 'role', '') = 'authenticated' and public._dispo_dispomsgs_master_weg() then return new; end if;
   if not public.hat_recht('lohn.einstellungen_pflegen') then
     raise exception 'Lohn-Einstellungen: nur der Lohnmanager pflegt sie'
       using errcode = '42501', hint = 'lohneinstellungen_recht';
