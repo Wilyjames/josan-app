@@ -1031,3 +1031,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - couv.py poussé dans controle/outils/.
 - À M4 : F8 (A)+(B) recommandé ; P31 NAVIGATEUR-40 ; noms de graine nav37b.
 - SOCLE : relectures P48 c69231f4d5 et banc B14 @68a748a8e6 ; VW-04 non poussé par a2-droits (relancé).
+- 17:47Z : 42 @bacd679eb1 (H10 posé) ROUGE kit-lecture-seule ⑤ (service_role dans README). PERF : commit de suite. ASM attend. VERLAUF attend la tête verte. nav37 : tout poussé (t42-auth @86092c80b7). A11Y : tout poussé (8 branches = origin). M4 17:46Z : I0 → TROUS (I0-94-GESTES), pas au registre.
