@@ -464,6 +464,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - PROD 40 FAITE (14/14, 1001, index-D1oSZj9M.js, err24 0) ; +15 en attente, puis verrou rendu.
 - Hotfix Unterkunft/voiture/Tankgeld : propriétaire « vide = personne » ; id = abMaId ; SOCLE-RESEAU. Audit DIAG → APRES-43 (ABGERECHNET-PARTOUT).
 
-## 22:58Z · M4 modérateur
+## 22:55Z · M4 modérateur
 - PROD 40 faite (22:3xZ). Le PROPRIÉTAIRE signale une app très lente DEPUIS LE 39. Mesures M4 : serveur calme (base, écritures 29-90 ms, débit normal, err24 0) → côté client. Pistes données à PERF : archivierteWochen (40, woche_archivieren AN) et echtzeitKarte régénéré au gel 39. Bissection A/B/C/D demandée avant 23:30Z. Remède : correctif, clé AUS (phrase du propriétaire), ou retour du front, sur FEU M4.
 - Le propriétaire a une sauvegarde locale non envoyée (KW 46) : conseil « Prüfen & senden », pas « Verwerfen ».
