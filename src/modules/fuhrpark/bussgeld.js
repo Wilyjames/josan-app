@@ -75,6 +75,9 @@ export function bussgeldFehler(e) {
 }
 
 const tsMs = (x) => { const n = Date.parse(String(x || "")); return Number.isFinite(n) ? n : null; };
+/** L'heure du protocole : l'heure DÉCLARÉE (`zeitpunkt`, T08 de M1.ba-13, protocole daté après coup) prime sur l'heure de saisie (`ts`).
+ *  FZ-06 : seulement sous la clé `fuhrpark:bussgeld_abzug` ; AUS (la prod) = l'heure de saisie seule, comme avant. */
+const protMs = (p) => (bussgeldAbzugAn() ? tsMs(p && p.zeitpunkt) : null) ?? tsMs(p && p.ts);
 
 /** QUI CONDUISAIT À L'INSTANT DE L'INFRACTION — une PROPOSITION, que le
  *  bureau confirme. Trois sources, dans cet ordre :
@@ -108,8 +111,8 @@ export function fahrerZurTatzeit({ zuordnungen = [], protokolle = [], plan = [] 
     const grenze = tat.getTime();
     for (const x of protokolle || []) {
       if (!x || x.widerrufen || x.fahrzeugId !== fahrzeugId) continue;
-      const ms = tsMs(x.ts); if (ms == null || ms > grenze) continue;
-      if (!p || ms >= tsMs(p.ts)) p = x;
+      const ms = protMs(x); if (ms == null || ms > grenze) continue;
+      if (!p || ms >= protMs(p)) p = x;
     }
   }
   if (p && p.art === "uebernahme" && p.maId) {
@@ -119,7 +122,7 @@ export function fahrerZurTatzeit({ zuordnungen = [], protokolle = [], plan = [] 
   }
   if (p && p.art === "rueckgabe") {
     // Rückgabe le jour même ou avant : la Zuordnung ne vaut que si elle nomme un AUTRE homme, ouverte après la restitution.
-    const nachher = z && z.mitarbeiterId && z.mitarbeiterId !== p.maId && tsMs(z.von) != null && tsMs(z.von) >= tsMs(p.ts);
+    const nachher = z && z.mitarbeiterId && z.mitarbeiterId !== p.maId && tsMs(z.von) != null && tsMs(z.von) >= protMs(p);
     if (nachher) return { maId: z.mitarbeiterId, name: zName, quelle: "zuordnung", ref: z.id || null, hinweis: null };
     return leer(`Fahrzeug war zurückgegeben (${clean(p.maName) || "—"}, ${berlinTag(p.ts)})`);
   }
