@@ -215,6 +215,12 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 - RAPPELS : P106 jamais ouvert ; la « limite de débit » de P101 jamais ouverte. Les deux sont au 42, chez RAPPELS.
 
 ---------------------------------------------------------------------------------------------------
+- 17:32Z · H10 433760 : grant execute à service_role seul (comme les sœurs). Masque médical qcm-pa1 : a2-droits côté client au 41 sous VW-04 ; serveur = B14 au 42 (A.mig), même clé.
+- 17:32Z · VERLAUF : F8 (TRAIN-42 l.44) N'EST PAS COMMENCÉ (baustelleCascade.js ne porte aucune « notiz » : notes H3 absentes de la photo de sauvegarde). Feu après la clause kunde de p52-feld et le diagnostic ⑦.
+- 17:32Z · PIÈGE : deux commits de m4/t41-verlauf-1114 portent des lignes d'attribution interdites (@2317baa153 F10, @4da47c8122 H2). Ne JAMAIS les poser tels quels (cerise réécrite seulement). Les candidats 41/42 sont propres (vérifié).
+- 17:32Z · A18 écrit deux fois (VERLAUF 41 forme A @6532afa4a8 ; autre fenêtre 42 forme B @2eb7146154, même clé, même fiche) : décidé 17:24Z, la (A) du 41 est gardée, la (B) et son import sortent du 42.
+- 17:32Z · DIAG : AUCUNE trace de « B9 » dans le dépôt ; ne pas la compléter de mémoire. K2/K3 clos (trains 23/24). Le tableau des 101 recalages vivait dans le scratchpad de l'ancienne DIAG : la fenêtre qui reprend le RECONSTRUIT avec outils recalage-par-motif.mjs sur la tête du moment (voir reprise/DIAG.md §3 et §7). DIAG mesure « au 41 » par égalité d'OBJET git, pas par --contains (les poses sont des cerises).
+
 ## 9. COMPLÉMENTS D'INDEX ET D'OUTILS (17:26Z)
 **Textes fondateurs (racine du bus)**
 - PROTOCOLE.md (comment les comptes coopèrent : coordinateurs, sous-coordinateurs, relève automatique) ; PLAN-1111.md ; AGENTS-1111.md.
