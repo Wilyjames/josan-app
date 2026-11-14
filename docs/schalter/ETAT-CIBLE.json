@@ -1424,6 +1424,24 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/d8-arbzg-zeilen.md",
    "migration": "20261113433110_d8_arbzg_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abschluss_journal_nur_anfuegen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": null,
+   "migration": "20261111429943_abschluss_journal_nur_anfuegen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:austritt_satz_maske",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql"
   }
  ]
 }
