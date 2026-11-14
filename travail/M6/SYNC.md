@@ -145,3 +145,7 @@
 - Staging 40 contrôlé CTRL (qtsz) ; err24 staging +15 = 0. DEMANDE de FEU PROD 40 envoyée à M4. Verrou CTRL gardé.
 - ORDRE PROPRIÉTAIRE hotfix Zuweisung Unterkunft + voiture sur abgerechnet seul (M4 amjj, 6dgg) → M6.socle-reseau, branche m4/hotfix-1114-uk-abgerechnet ; après la prod 40.
 - ST-21 (M5) : nav37 après le hotfix. err24 prod : 0.
+
+## 22:38Z
+- FEU M4 htuu. PRODUCTION 40 FAITE : deploy:staging refait 22:34Z ; 14/14 rc=0 (22:34:51–22:35:53Z) ; deploy prod index-D1oSZj9M.js ; schema_migrations 987 → 1001 ; err24 +2 = 0. +15 à 22:51Z, puis verrou rendu.
+- Hotfix : Tankgeld ajouté (règle propriétaire, M4 bqh9) → socle-reseau (anrz) ; audit DIAG (o4vd) avant 23:30Z ; liste voiture socle-reseau chez CTRL.
