@@ -32,3 +32,5 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 - 21:02Z : ba-18, s-droits37, a2-durch → « À ARCHIVER » écrit à M4.
 - 21:04Z, M4 : 13 origines ARCHIVÉES chez lui (chef-37, chef-serveur-2, s-wagons37b, ba-22, a2-ma, s-noms37, allumage, ba-18, s-droits37, a2-durch, r-paie-39, liaison-m3, s-maplan37) + a3-lib (PASSÉ à a3-sql).
 (14 clones ACTIFS sur 14 à 21:13Z ; à cloner : a2-droits, quand une place se libère)
+
+- 04:59Z HALTE : 12 fenêtres à l'audit (voir TRI-OUBLIS et AUDIT-ORDRES) ; s-droits37 et ba-22 rendent avant 05:45Z, puis passent en réserve.

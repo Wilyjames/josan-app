@@ -10,6 +10,14 @@ Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à
 
 Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = reprise, mig = OUI A.mig, 4b = 4 bis (lecteurs complets), nav = banc navigateur + contrôle visuel, jeton = App.jsx / styles.js / roles.js / src/lib, accord = phrase du propriétaire.
 
+## HALTE DU PROPRIÉTAIRE (04:47Z) — AUDIT SEUL (04:59Z)
+- Aucun allumage, aucune pose, aucun gel, aucun déploiement n°10, aucun lot neuf. Les programmes d'allumage et de tri sont annulés.
+- Audit en deux axes, LECTURE SEULE :
+  - axe 1, par le contenu : 183 branches m1/ m2/ a/ m4/ sur 9 lots → travail/M5/TRI-OUBLIS.md ;
+  - axe 2, par les ordres : A, M1 et M5 → travail/M5/AUDIT-ORDRES-A-M1-M5.md.
+- Verdicts permis : DÉJÀ (avec preuve) ou À REPRENDRE. Le verdict « LAISSÉ » n'existe plus.
+- Rendus des fenêtres à 08:00Z. Dissection COMPLÈTE à 08:30Z. Ensuite M4 écrit le programme strict et le soumet au propriétaire.
+
 ## En bref (pour le propriétaire)
 - 26 oubliés (D) : 3 clos ou déjà en prod (D2, D7, D10), 1 à vérifier seulement (D12), 6 au train 38, 13 au train 39, 3 hors train (D6, D8 : gestes de M4 seul ; D26 en partie).
 - 8 « jamais tranchés » (E) : 4 hors train chez M4 (E1 à E4), 3 au 39 (E5, E7, reste de E8), 1 acte du propriétaire (E6).
