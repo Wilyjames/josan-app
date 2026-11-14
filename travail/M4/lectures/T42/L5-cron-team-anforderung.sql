@@ -29,16 +29,23 @@ select jobid, jobname, schedule, active, username, database
 
 -- ② LES 20 DERNIERS PASSAGES. `status` doit être 'succeeded' ;
 --    `return_message` porte l'erreur quand il y en a une.
+--    FAUTE CORRIGÉE le 14.11.2026 (constat de M4 / CTRL, 12:13Z) : ma première
+--    version filtrait `cron.job_run_details` sur `jobname`. CETTE TABLE N'A PAS
+--    DE COLONNE `jobname` — seule `cron.job` en a une. La requête aurait levé
+--    « column "jobname" does not exist » au lieu de rendre une mesure. Le
+--    filtre passe donc par `jobid`, lu dans `cron.job` par son nom. Si le job
+--    n'existe pas, le sous-select rend 0 ligne et la requête rend 0 ligne :
+--    c'est la réponse, pas une erreur.
 select start_time, end_time, status, return_message
   from cron.job_run_details
- where jobname = 'team-anforderung-auto-erinnern'
+ where jobid in (select jobid from cron.job where jobname = 'team-anforderung-auto-erinnern')
  order by start_time desc
  limit 20;
 
 --    Et le résumé des 7 derniers jours : combien de passages par état.
 select status, count(*) as passages, min(start_time) as premier, max(start_time) as dernier
   from cron.job_run_details
- where jobname = 'team-anforderung-auto-erinnern'
+ where jobid in (select jobid from cron.job where jobname = 'team-anforderung-auto-erinnern')
    and start_time > now() - interval '7 days'
  group by status
  order by passages desc;
