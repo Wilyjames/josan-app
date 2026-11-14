@@ -33,9 +33,9 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 4 131 |
-| dont au schéma K16 (`data-id` à côté) | 203 |
-| `data-anker={… + …}` **cuite** | 313 |
+| `data-anker="…"` littéral | 4 101 |
+| dont au schéma K16 (`data-id` à côté) | 199 |
+| `data-anker={… + …}` **cuite** | 307 |
 | `data-testid={… + …}` **cuite** | 93 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
@@ -80,7 +80,7 @@ Il n’en reste aucun. Les dix que `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen
 `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`) nommaient sans qu’aucun composant les
 rende sont posés dans `src/` par la fenêtre « Ancres d’app ».
 
-## ① D’abord : les 4 composants **partagés** — 4 poses pour 5 noms
+## ① D’abord : les 3 composants **partagés** — 3 poses pour 3 noms
 
 Un composant qui a son propre fichier et qui est rendu depuis plusieurs endroits : **la pose y est
 une seule ligne**, et c’est précisément là que l’identité doit voyager à côté de l’ancre, sinon la
@@ -91,7 +91,6 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 1 | 43 |
 | `src/modules/diagnose/components/DiagnoseView.jsx` | 2 | 0 | 1 | 4 |
-| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 2 | 0 | 2 | 2 |
 
 ### `AufgabeSchirm` — 2 appel(s), 1 nom(s), 1 citation(s)
 
@@ -131,20 +130,6 @@ Appels :
 - `src/legacy/App.jsx:5945`
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « diagnose », avec le nom de la vue lui-meme (`data-anker="diagnose"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
-
-### `FuhrparkBereich` — 2 appel(s), 2 nom(s), 2 citation(s)
-
-| nom cité | cit. | lots |
-|---|---|---|
-| `hoch474-fzfuehrerschein` | 1 | V3 |
-| `hoch474-fzpostfach` | 1 | V3 |
-
-Appels :
-
-- `src/legacy/App.jsx:6036`
-- `src/legacy/App.jsx:6036`
-
-Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « fzfuehrerschein », avec le nom de la vue lui-meme (`data-anker="fzfuehrerschein"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
 ## ② Ensuite : les 30 **racines d’écran** à nommer — 21 poses
 
@@ -292,8 +277,8 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `hoch474-fzfuehrerschein` ① ② | 1 | V3 | FuhrparkBereich (114+) | l'ELEMENT RACINE de l'ecran « fzfuehrerschein », avec le nom de la vue lui-meme (`data-anker="fzfuehrerschein"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `hoch474-fzpostfach` ① ② | 1 | V3 | FuhrparkBereich (114+) | l'ELEMENT RACINE de l'ecran « fzpostfach », avec le nom de la vue lui-meme (`data-anker="fzpostfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-fzfuehrerschein` ② | 1 | V3 | FuhrparkBereich (114+) | l'ELEMENT RACINE de l'ecran « fzfuehrerschein », avec le nom de la vue lui-meme (`data-anker="fzfuehrerschein"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-fzpostfach` ② | 1 | V3 | FuhrparkBereich (114+) | l'ELEMENT RACINE de l'ecran « fzpostfach », avec le nom de la vue lui-meme (`data-anker="fzpostfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` — 1 ancre(s), 1 citation(s)
 

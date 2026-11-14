@@ -12,6 +12,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import JosanVorwarnung, { VORWARN_SICHTBAR } from "../modules/assistent/components/JosanVorwarnung.jsx";
 import { setJosanSchalterLeser } from "../modules/assistent/josanSchalter.js";
+import { _readFromFuerBank } from "../data/backendFlag.js";
+//  HOTFIX 13.11 : les phrases ArbZG ne vivent que Arbeitszeitregelung AN (planung:arbzg_streng) ;
+//  ce banc les attend, il pose donc la clé. Le cas AUS : src/__tests__/hotfix-arbzg-regelung-1113.test.js.
+_readFromFuerBank({ "planung:arbzg_streng": "an" });
 import { REFONTE_ASSISTENZ_CSS } from "../styles/refonte/assistenz.js";
 
 const leer7 = () => Array.from({ length: 7 }, () => ({}));
