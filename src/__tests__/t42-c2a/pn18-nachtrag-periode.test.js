@@ -1,5 +1,5 @@
 // PN-18 (train 42) · PJ-03 — le bandeau Nachträge suit la période choisie,
-// derrière `statistik.nachtrag_periode` (AUS : tous les Zeiträume, comme hier).
+// derrière `statistik:nachtrag_periode` (AUS : tous les Zeiträume, comme hier).
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
@@ -17,7 +17,7 @@ describe("PN-18 · Nachträge der gewählten Periode", () => {
   afterEach(() => _readFromFuerBank(null));
 
   it("clé et lecteur : AUS par défaut, \"an\" seulement", () => {
-    expect(NACHTRAG_PERIODE_SCHALTER).toBe("statistik.nachtrag_periode");
+    expect(NACHTRAG_PERIODE_SCHALTER).toBe("statistik:nachtrag_periode");
     _readFromFuerBank(null); expect(nachtragPeriodeAn()).toBe(false);
     _readFromFuerBank({ [NACHTRAG_PERIODE_SCHALTER]: "ja" }); expect(nachtragPeriodeAn()).toBe(false);
     _readFromFuerBank({ [NACHTRAG_PERIODE_SCHALTER]: "an" }); expect(nachtragPeriodeAn()).toBe(true);

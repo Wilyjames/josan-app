@@ -1,4 +1,4 @@
-# Schalter `read_from["statistik.nachtrag_periode"]` — Nachträge der gewählten Periode
+# Schalter `read_from["statistik:nachtrag_periode"]` — Nachträge der gewählten Periode
 
 PN-18 (PJ-03), train 42. Korridor C2a, Zweig `m5/t42-pn18-1114`. Keine Migration.
 Bank : `src/__tests__/t42-c2a/pn18-nachtrag-periode.test.js`.
@@ -28,6 +28,6 @@ Leser : `nachtragPeriodeAn()` (`lib/schalterKarte`, `=== "an"`), Fehler → AUS.
 ## Umlegen / Zurück (Geste von A, nach Zustimmung des Inhabers ; Staging vor Prod)
 
 ```sql
-update public.app_config set value = value || '{"statistik.nachtrag_periode": "an"}'::jsonb where key = 'read_from';
-update public.app_config set value = value - 'statistik.nachtrag_periode' where key = 'read_from';
+update public.app_config set value = value || '{"statistik:nachtrag_periode": "an"}'::jsonb where key = 'read_from';
+update public.app_config set value = value - 'statistik:nachtrag_periode' where key = 'read_from';
 ```
