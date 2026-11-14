@@ -91,3 +91,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - P54 (b), plancher légal des congés Teilzeit (BUrlG § 3) : le nombre de jours travaillés par semaine n'existe pas dans les données. RECOMMANDATION APPLIQUÉE : un champ optionnel « Arbeitstage pro Woche » dans le Vertrag du MA (donnée du contrat, sans migration SQL), saisi par la Verwaltung ou le Lohn. Le plancher = 4 × ce nombre. Si le champ est vide, aucun plancher n'est calculé et une indication « Arbeitstage/Woche fehlt » s'affiche. Le tout derrière une clé AUS (lohn:urlaub_mindest_teilzeit). Le propriétaire peut changer la source du chiffre avant l'allumage.
 - Porte-rendu ⑦ : une clé purement client (lue seulement par l'app) n'entre PAS dans ETAT-CIBLE.json (réservé aux gardes lues par une migration) ; elle doit avoir sa fiche docs/schalter. La porte l'accepte ainsi.
 - kvEigen.js : un seul écrivain = a2-droits (P04 au 40). La ligne l.38 de UK-01 (ba-18, M5) est envoyée en lignes, et a2-droits l'applique au train d'UK-01.
+
+## 12:06Z — décisions M4 (mode autonome)
+- E71 (DIAG, B12) : DÉCIDÉ selon DIAG et CTRL. Rien n'entre dans le joueur. B12 s'arrête à 2/2. CONSÉQUENCE ACCEPTÉE, nommée : les rouges « acteur ≠ journal » (dont kontrollen ① et ⑦) restent des rouges DÉCLARÉS, avec leur cause écrite, jusqu'après 43. Ils ne sont pas fermés au 41. Les 5 libellés-personnes que B12 1/2 et 2/2 ont mis dans les données seront remplacés après 43, par la même décision que les 27 noms (des pseudonymes de forme humaine) : TROUS. Rien n'est retiré maintenant.
+- L5 (RAPPELS, 42) « Letzte Erinnerung » : (b), sans colonne, clé AUS.
+- A18 (ablage.js, src/lib, écrit par a2-droits) : s-lib37 est archivée. Les quatre yeux sont faits par SOCLE.
+- t12 (ETAT-CIBLE 153/154) : il est porté par M5 B. B n'est pas COMPLET tant que 154/154 n'est pas vert.

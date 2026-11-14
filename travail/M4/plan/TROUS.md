@@ -31,3 +31,4 @@ Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch
 ## Ajouts 12:03Z (M4, DÉCIDÉ : après 43, hors train)
 - K-CHAT-1 : chat_ungelesen_tabellen (migration 20261111423230) compte `autor_id <> auth.uid()`. Un auteur supprimé (NULL) n'est donc pas compté, alors que le client le compte (K4, S-KOMM-22). La pastille groupée sous-compte. Trouvé par RAPPELS. N'est dans aucun item : à traiter après 43 (correctif SQL `autor_id is distinct from auth.uid()` par A.mig, avec banc).
 - L3-TICK : le navigateur ne lit pas l'âge du dernier tick si le cron s'arrête. Relevé par A.mig. Risque côté client : à traiter après 43.
+- B12-LIBELLÉS (après 43) : 5 libellés de rôle pris pour des personnes (Inhaber, Teamleitung, Statistik, Projektmanagement, LN-Management) et « Mitarbeiter 1 » sont dans des colonnes de personne des données de B12 1/2 et 2/2. À remplacer par des pseudonymes de forme humaine, avec les 27 noms VT2609. Règle n°159.
