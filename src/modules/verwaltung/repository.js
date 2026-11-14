@@ -239,7 +239,7 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // ni sa ligne de `state:fileindex` : le scanné médical restait au magasin et
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
-import { dateiEntfernen } from "../../lib/files.js";
+import { dateiEntfernen } from "../../lib/files.js"; import { entmaskiert } from "./medizinOriginal.js"; import { MEDIZIN_MASKE_TEXT as MASKE_NAME_AV08 } from "./medizinmaske.js"; import { freigabeMeldungen } from "./freigabeMelden.js"; import { ablaufPrioritaetImLot } from "./ablaufPrioritaet.js"; import { papierkorbSpur } from "./papierkorbSpur.js"; import { schonGeliefertMarkieren, darfKostenBuchen } from "./psaZweiteLieferung.js";   /* VW-02 : AV-08, AV-19, AV-20, AV-22, AV-23 — tous AUS par defaut */
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -569,7 +569,7 @@ const kv = {
     // illisible sur « sonstiges » AVANT de valider — la saisie de l'écran,
     // elle, reste contrôlée, puisqu'un formulaire ne propose que des
     // catégories valables. On répare au passage, on ne bloque plus.
-    const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
+    typ = entmaskiert(typ); { const altT = typ && typ.id && (S.dokumentTypen || []).find((t) => t && t.id === typ.id); if (altT && clean(typ.name) === MASKE_NAME_AV08 && clean(altT.name) !== MASKE_NAME_AV08) typ = { ...typ, name: altT.name }; }   /* AV-08 : le nom masque ne remplace jamais le vrai */ const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
     const fehler = dokumentTypFehler(gereinigt, S.dokumentTypen);
     if (fehler) throw new Error(fehler);
     // S22 (05.09.2026) — LES PALIERS D'ALERTE SE RÈGLENT, ET ILS SE
@@ -919,7 +919,7 @@ const kv = {
     const kategorie = typ ? kategorieOderSonstiges(typ.kategorie) : null;
     await sSet(VERWALTUNG_KEY, {
       ...S,
-      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString(), ...(papierkorbSpur(wer, g) || {}) } : d)),   // AV-19 : la piece retiree garde le motif et l'auteur
     });
     await spure({ aktion: "dokument_geloescht", akteur: wer, ref: id,
       ...(g ? { grund: g } : {}),
@@ -1273,7 +1273,7 @@ const kv = {
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
    *  vérifié ; date de vérification ». status : geprueft | unklar | ungueltig.
    *  unklar/ungueltig exigent un motif ; tout est tracé au Verlauf central. */
-  async dokumentPruefen(ruf) { const { id, status, akteur, notiz } = ruf;   // AV-05 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
+  async dokumentPruefen(ruf) { const { id, status, akteur, notiz, maName = null } = ruf;   // AV-05 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
     if (!["geprueft", "unklar", "ungueltig"].includes(status))
       throw new Error("Unbekannter Prüf-Status");
     if (status !== "geprueft" && !clean(notiz))
@@ -1312,7 +1312,7 @@ const kv = {
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
-      dateien: alt.dateiId ? [alt.dateiId] : null });
+      dateien: alt.dateiId ? [alt.dateiId] : null }); await melde(freigabeMeldungen({ alt, status, typ: (S.dokumentTypen || []).find((t) => t && t.id === alt.typId), maName }));   // AV-22 : EL et Lohn apprennent le deblocage
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return gesteFertig(ruf, pruefung);
   },
@@ -2705,7 +2705,7 @@ const kv = {
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
-    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
+    ablaufPrioritaetImLot(lot);   /* AV-23 : J-7 et moins passent en « hoch », au point d'envoi du lot — en place, pour ne pas bouger la ligne epinglee qui suit */ for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
     if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
@@ -3222,7 +3222,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const b = S.psaBestellungen.find((x) => x.id === id);
     if (!b) throw new Error("Bestellung nicht gefunden");
-    if (b.status === "geliefert") return b;
+    if (b.status === "geliefert") return schonGeliefertMarkieren(b);   // AV-20 : une seconde livraison se signale, rien n'est rebooke
     // 17.09.2026 (Gate Sweep ④) — la livraison POSE une Kostenposition
     // (ci-dessous) : elle tombe dans un mois, et un mois clos n'en reçoit plus.
     await monatsWache(b.datum);
@@ -3572,7 +3572,7 @@ const _verwaltungRepositoryRoh = {
   async psaBestellungSpeichern(b) { return kv.psaBestellungSpeichern(b); },
   async psaBestellungLiefern(id) {
     const neu = await kv.psaBestellungLiefern(id);
-    if (dualSchreiben() && neu && neu.kostenId)
+    if (dualSchreiben() && neu && neu.kostenId && darfKostenBuchen(neu))
       await tUpsert("kosten_positionen", {
         source_key: neu.kostenId, kategorie: "psa_kleidung", kategorie_frei: null,
         bezeichnung: `PSA-Bestellung: ${neu.artikelName || "PSA"}${neu.menge ? " ×" + neu.menge : ""}`,

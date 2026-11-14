@@ -1,9 +1,8 @@
 // ============================================================
-//  VW-02 (train 41, couloir C9) — LES QUATRE GESTES QUI NE TOUCHENT
-//  AUCUN FICHIER PARTAGÉ.
+//  VW-02 (train 41, couloir C9) — LE RESTE DE fix-verw-2.
 //
-//  Le reste de fix-verw-2 (m2/fix-verw-2-1111 @bfbfabd15b). Quatre modules
-//  neufs, quatre interrupteurs, tous AUS au départ :
+//  Source : m2/fix-verw-2-1111 @bfbfabd15b. Cinq modules neufs, cinq
+//  interrupteurs, tous AUS au départ :
 //
 //   ① AV-08 — le nom masqué d'un type médical n'est plus réécrit dans le
 //     registre. AUS : la copie masquée repart telle quelle (le vrai nom est
@@ -38,6 +37,8 @@ const alles = (an) => {
   SCHALTER["verwaltung:medizin_name_bewahren"] = "an";
   SCHALTER["verwaltung:pflicht_freigabe_glocke"] = "an";
   SCHALTER["verwaltung:ablauf_j7_hoch"] = "an";
+  SCHALTER["verwaltung:papierkorb_spur"] = "an";
+  SCHALTER["verwaltung:psa_zweite_lieferung"] = "an";
 };
 
 beforeEach(() => alles(false));
@@ -172,5 +173,80 @@ describe("④ AV-23 : J-7 sonne « hoch », J-30 reste « wichtig »", () => {
     expect(ablaufStufeAusId(null)).toBe(null);
     expect(ablaufPrioritaetSetzen([{ id: "ablauf:d1:spaet", typ: "dokument_ablauf", prioritaet: "wichtig" }])[0].prioritaet).toBe("wichtig");
     expect(ablaufPrioritaetSetzen(null)).toBe(null);
+  });
+
+  it("le poseur EN PLACE (celui que repository.js appelle) fait la meme chose, sur le meme tableau", async () => {
+    const { ablaufPrioritaetImLot } = await import("../ablaufPrioritaet.js");
+    const l = lot();
+    expect(ablaufPrioritaetImLot(l)).toBe(l);
+    expect(l.map((n) => n.prioritaet)).toEqual(lot().map((n) => n.prioritaet));   // AUS : rien ne bouge
+    alles(true);
+    const { ablaufPrioritaetImLot: imLotAn } = await import("../ablaufPrioritaet.js");
+    const m = lot();
+    expect(imLotAn(m)).toBe(m);
+    expect(m.map((n) => n.prioritaet)).toEqual(["wichtig", "wichtig", "hoch", "hoch", "normal", "wichtig"]);
+    expect(imLotAn(null)).toBe(null);
+  });
+});
+
+// ---------------------------------------------------------------- ⑤ AV-19
+describe("⑤ AV-19 : la pièce retirée garde son motif et son auteur", () => {
+  it("AUS : rien n'est posé sur la pièce, rien n'est ajouté à la ligne", async () => {
+    const { papierkorbSpur, papierkorbZusatz } = await import("../papierkorbSpur.js");
+    expect(papierkorbSpur("Testperson B", "abgelaufen")).toBe(null);
+    expect(papierkorbZusatz({ geloeschtVon: "Testperson B", geloeschtGrund: "abgelaufen" })).toBe("");
+  });
+
+  it("AN : les deux champs sont posés et la ligne les montre", async () => {
+    alles(true);
+    const { papierkorbSpur, papierkorbZusatz } = await import("../papierkorbSpur.js");
+    expect(papierkorbSpur("Testperson B", "abgelaufen")).toEqual({ geloeschtVon: "Testperson B", geloeschtGrund: "abgelaufen" });
+    expect(papierkorbZusatz({ geloeschtVon: "Testperson B", geloeschtGrund: "abgelaufen" }, "durch"))
+      .toBe(" · durch Testperson B · abgelaufen");
+  });
+
+  it("AN : ni auteur ni motif connus — rien n'est posé, rien n'est ajouté", async () => {
+    alles(true);
+    const { papierkorbSpur, papierkorbZusatz } = await import("../papierkorbSpur.js");
+    expect(papierkorbSpur(null, "")).toBe(null);
+    expect(papierkorbSpur("  ", "  ")).toBe(null);
+    expect(papierkorbZusatz({})).toBe("");
+    expect(papierkorbZusatz(null)).toBe("");
+  });
+
+  it("AN : un seul des deux suffit", async () => {
+    alles(true);
+    const { papierkorbSpur, papierkorbZusatz } = await import("../papierkorbSpur.js");
+    expect(papierkorbSpur("Testperson B", null)).toEqual({ geloeschtVon: "Testperson B", geloeschtGrund: null });
+    expect(papierkorbZusatz({ geloeschtGrund: "abgelaufen" })).toBe(" · abgelaufen");
+  });
+});
+
+// ---------------------------------------------------------------- ⑥ AV-20
+describe("⑥ AV-20 : la seconde livraison se signale, elle ne se rebooke pas", () => {
+  const schon = { id: "b1", status: "geliefert", kostenId: "k1" };
+
+  it("AUS : la sortie est l'objet reçu, au même octet, et le chemin dual écrit comme avant", async () => {
+    const { schonGeliefertMarkieren, darfKostenBuchen } = await import("../psaZweiteLieferung.js");
+    expect(schonGeliefertMarkieren(schon)).toBe(schon);
+    expect(darfKostenBuchen({ kostenId: "k1", schonGeliefert: true })).toBe(true);
+  });
+
+  it("AN : le drapeau est posé et le chemin dual s'abstient", async () => {
+    alles(true);
+    const { schonGeliefertMarkieren, darfKostenBuchen } = await import("../psaZweiteLieferung.js");
+    const r = schonGeliefertMarkieren(schon);
+    expect(r.schonGeliefert).toBe(true);
+    expect(r.id).toBe("b1");
+    expect(schon.schonGeliefert).toBe(undefined);   // l'objet d'origine n'est pas touché
+    expect(darfKostenBuchen(r)).toBe(false);
+    expect(darfKostenBuchen({ kostenId: "k1" })).toBe(true);
+  });
+
+  it("AN : rien à marquer, rien n'est inventé", async () => {
+    alles(true);
+    const { schonGeliefertMarkieren } = await import("../psaZweiteLieferung.js");
+    expect(schonGeliefertMarkieren(null)).toBe(null);
+    expect(schonGeliefertMarkieren(undefined)).toBe(undefined);
   });
 });
