@@ -50,3 +50,11 @@
 - E64 : branches A11Y 40/41 par squash seulement (URGENT 7lcp).
 - EN ATTENTE : vérification par M4 des FINAL A.mig et a2-droits ; FINAL RAPPELS ; GEL DIAG, ASM-41-42, ASM-40 ; nav37 après le hotfix Planungsassistent (priorité du propriétaire, posé par M4).
 - DEMANDES reçues, à traiter : DATENCENTER (liste de 5 interrupteurs pour le staging, 2 blocages écrits), PERF (kit H9-43 de 10 SELECT à jouer en lecture prod, au 43).
+
+## 2026-11-14 18:29Z
+- FAIT : allumage 38 n°1 en PROD à 18:26:40Z (null → « an »), err24 0 à +30 s. Preuve : travail/M6/allumages-38/n1-prod.txt. RENDU à M4 (…ojwz) et à CTRL (…sia4). Contrôle à +15 min vers 18:42Z, puis levée du verrou.
+- FAIT : REPRIS A.mig et a2-droits (…dypj). Total : 9 repris. M4 a archivé les 7 premières anciennes.
+- FAIT : kit H9-43 de PERF (10 SELECT, lecture seule) joué en staging et en prod, rc=0 → travail/M6.perf/H9-43-CHIFFRES-*.txt.
+- ORDRE DES GESTES : levée du verrou n°1 → hotfix Dispo (geste de M4, contrôlé conforme par CTRL @dbf7415f25) → allumages 38 suivants → liste DATENCENTER (staging, contrôlée par CTRL d'abord).
+- EN ATTENTE : FINAL de DIAG, ASM-41-42, ASM-40 et RAPPELS ; nav37 après le hotfix.
+- À TRANCHER : FZ-05 (M4 a déjà tranché (a) dans e3q2 : a2-ma prend @f4ac07fa46).
