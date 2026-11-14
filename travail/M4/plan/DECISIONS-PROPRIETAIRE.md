@@ -277,3 +277,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 17:08Z · audit-schirm-rendu (41) : (b) UnterkunftBereich se défend par ukKandidatenAus(qKand.data) (M5.C8) ; NachtragZahlung entre dans VIDE_PAR_DESSEIN, ligne datée avec sa raison (M5.C3b). Les deux au 41.
 - 17:08Z · P94 : il faut kein_recht quand il n'y a pas de profil (A2-droits-01), et non « mitarbeiter » ; catalogue par a2-droits (texte d'A.mig). Au 42.
 - 17:08Z · Ancre durchfuehrung.krank-df-zuruecknehmen (8 citations, sans décision K7) : POSÉE dans le code, sur le geste « Feststellung zurücknehmen » de ba04-8, au 41, par M5.a2-ma, plus sa ligne de décision dans ANKER-LECTEUR-KONTROLLE.json.
+- 17:12Z · H10 / 433760 : table à part archiv.kv_familien_befunde ACCEPTÉE (aufbewahrung_inventar() mettrait des lignes ajoutées au registre à vorhanden=false au premier cron) ; inventaire seul, 0 DELETE/DROP/GRANT.
