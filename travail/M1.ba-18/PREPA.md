@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 17:25Z — VEILLE. Gel fe28c08b14 fusionne et pousse : 40 @515668529d, 41 @3084eb0128, 42 @9b9571ce60 ; 423 fichiers / 4372 essais verts. Mes 3 lignes hors couloir (backup.js 279, kvEigen.js 38, App.jsx 6041) REVERIFIEES contre le gel fige : les trois numeros valent tels quels. Question de rangement de la ligne kvEigen : DEMANDE ezly.
+ETAT 17:48Z — 40 : libelles problem_in_bearbeitung / problem_erledigt deposes (M4 les avait deja poses, texte identique, confirme) + ancre ⑨ recalee 2532 -> 2599 avec preuve. Fusion 40 -> 41 -> 42 faite, conflit de l epingle resolu en faveur de 2701. Tetes : 40 @60384d5ca6, 41 @9b02e7da68, 42 @636b59b9f5. Verts 293/2988.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
