@@ -1362,6 +1362,14 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/app-state-ma-schreiben-nur-regel.md",
    "migration": "20261113432530_m2_app_state_ma_schreiben_nur_regel.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e18_01",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/koordination-aufgaben-garde.md",
+   "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
   }
  ]
 }
