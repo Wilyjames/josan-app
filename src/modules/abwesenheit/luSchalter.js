@@ -13,7 +13,6 @@ export const LU_SCHALTER = Object.freeze({
   KONTOJAHR_ANZEIGE: "urlaub:kontojahr_anzeige",        // P1 P38 · 18-K1 champ « Kontojahr » + date de déchéance ; 18-M5 « laut Register : n » à côté de « Genommen »
   UEBERTRAG_VERFALL_WAECHTER: "urlaub:uebertrag_verfall_waechter",   // P1 P39 · 18-K4 déchéance du report bookée sans écran ouvert (sentinelle de la coquille Dispo)
   JAHRESWECHSEL: "urlaub:jahreswechsel_18h",           // P1 P37 · 18-H1/H4 passage d'année (report = reste au 31.12, même sans poche) + QCM U2 (déchéance après avertissement, dès 2027) + bouton « pour tous »
-  OP_ID_EINMAL: "urlaub:op_id_einmal",                  // P1 P43 · d3-19 l'opération du formulaire Urlaubskonto rejouée en retard ne s'applique pas deux fois
   GESPRAECH_GLOCKE: "antraege:gespraech_glocke",        // P1 P39 · 02-M5 la cloche du « Gespräch » va à qui décide (Teamleiter, Chefin) ; AUS = repli Verwaltung (App.jsx l.19746, par les lignes)
   ZURUECK_EHRLICH: "abwesenheit:zurueck_ehrlich",     // P1 P58 · fn-retours : refus non nommé de zurueckziehen → antrag = la ligne lue, pas `neu`
 });
