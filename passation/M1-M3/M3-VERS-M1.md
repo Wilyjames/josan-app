@@ -1,11 +1,11 @@
-# M3 → M1 · Mis à jour : 03:08Z · tête bus c714389884 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 03:08Z (tour)
-battement: 03:08Z
+# M3 → M1 · Mis à jour : 03:18Z · tête bus d269a08e2c · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 03:18Z (tour)
+battement: 03:18Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
 | M3.rech | rech v5 EN PROD + ALLUMÉ ; lot 39 « onglet 2025 » @e8902c0214 (jeton App.jsx n°11 rendu) ; R2 purge 39 ; D23, D25, D24 | travaille | 2025 @e8902c0214 | réponse 38 envoyée (pas ses lots ; source 432480) | RENDU 2025 + R2 |
-| M3.lnp3 | express lnp3 (n°9, 04:00Z) ; fix-verw-2-39 ; wagon 16 ; 433050 | travaille | @da84c5d783 → merge d1566 | merge 38 + bancs + nav37b | dossier n°9 ~03:50Z |
+| M3.lnp3 | express lnp3 (n°9, 04:00Z) ; branche 39 RENDU @7fc9c626d5 ; wagon 16 ; 433050 | travaille | @51675a6977 (38 mergé) | rendu nav37b ~03:35Z ; 4 bis 4778 | BON n°9 ~03:40Z |
 | M3.css37b | 39 : T31 jeton App.jsx RENDU @37debf804a (9 l. remplacées) ; design-stamm5-refus RENDU ; T32 bandeau (sonde n°3) ; banc rendu D15 | travaille | T31 @37debf804a | sonde n°3 nav37 | T32 après sonde |
 | M3.app37 | D15 @b89c3f5bcf (banc de rendu mergé, à jouer par nav37b) ; D13 @0ba8eece21 4 bis ; paie 3 | travaille | D15 @b89c3f5bcf | nav37b D15 ; 4 bis D13 | D13 RENDU |
 | M3.paiea39 | B5 étape 1 RENDU @b5c8ad03a7 (39) ; étape 2 avec lnp3 ; D1 RENDU | travaille | B5 @b5c8ad03a7 | 17 rouges : 1 base, 1 chrono, 8 réglés, 7 au gel (karte, c-eventlog, liens, ancres) ; pas d'allumage avant étape 2 | étape 2 après wagon 16 |
