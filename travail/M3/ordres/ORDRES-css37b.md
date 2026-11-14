@@ -42,6 +42,23 @@ Le code de prod suit les réponses du QCM du **09.11** (src/lib/lnOptimierung.js
 | 20261112T1745 RENDU fautes-serveur « P2 koepfe … NON proposé (pour la trace) » | m2/koepfe-direkt-1112 (migration 431370) | non proposé par l'auteur (gain trop faible) — rien à monter |
 | 20261112T0911 RENDU « 429970 sortie du 34 (décision A) » | m2/zero-plan-woche-archiv-1112 (migration 429970) | sortie par décision A (collision de fonction) — rien à monter |
 
+### 0.d URGENT / BLOQUE reçus par M2.* sans réponse liée (91 : 73 URGENT, 18 BLOQUE)
+
+La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, SIGNAL-UEBERGABE, gels des trains 35-37, ARRÊT des lectures de prod 13.11 18:24Z, HALTE 14.11 04:48Z) : pas une fonction à mettre en prod. Les lignes qui nomment du code :
+
+| source | ce qui était demandé | verdict |
+|---|---|---|
+| 20261113T0835 URGENT M1→M2.chef-37 « hotfix Quelle fehlt en prod @89ccf69722 » | fusionner le hotfix « source manquante » dans le train 37 | **EN PROD** : 89ccf69722 ancêtre de 86cba9abef |
+| 20261113T0855 URGENT M1→M2.chef-37 « fusionner da87c48200 (3 hotfix en prod) » | fusionner 3 hotfix | **EN PROD** : da87c48200 ancêtre de 86cba9abef |
+| 20261113T0853 URGENT M1→M2.chef-37 « express maj-ouverture @3df81ebcd3 » | fusionner l'express maj-ouverture | **EN PROD** : 3df81ebcd3 ancêtre de 86cba9abef |
+| 20261112T1926 URGENT M1→M2 « NACH_32 418520 = @f5fe6a1d01 » | ordre des migrations 418520 | **EN PROD** par contenu (1/1 ligne) ; 86cba9abef:supabase/migrations/20261112418520_ba09_umbenennen_warueck_verwaltung.sql |
+| 20261112T1935 BLOQUE A.chef-train « rouge neuf … hotfix sombre @5376b30437 » ; « css-403-405 @8ed3af3cb1 » | rouges neufs du train 35 | **EN PROD** : 5376b30437 et 8ed3af3cb1 ancêtres de 86cba9abef |
+| 20261112T1924 BLOQUE M1.ba-12 « T04 @f8ecd0c7ad … je ne tiens pas, revert » | T04 (migration 418410) au train 35 | @f8ecd0c7ad **EN PROD** (ancêtre) ; le revert de T04 annoncé 19:21Z n'est pas vérifié ici |
+| 20261112T1923 URGENT M1.ba-15 « T48 35 : 2 rouges corrigés @b32f4dc35f » | 2 rouges de T48 (bautagebuch/repository.js, diagnose/sammler.js) | **PAS EN PROD** (0/8 lignes) ; le rouge praefixliste de la prod nomme aujourd'hui un AUTRE fichier (modules/arbeitsunfall/warteschlange.js) → besoin actuel non prouvé |
+| 20261113T0352 BLOQUE M1.ba-02 « la chaîne liens demande le drehbuch → NON ; décision t06 à M1/M2 » | décision t06 (drehbuch) | décision non trouvée dans les sources → **INDÉTERMINÉ** |
+| 20261113T0312 BLOQUE M2.s-lib37 « orphelins (b) : lecture prod refusée ; requête prête travail/s-lib37/orph-mesure-b.sql » | mesure des fichiers orphelins en prod | non fait (lecture de prod interdite depuis) ; m2/s-lib37-waise-brouillon-1113@d33aa0e24f (migration 439990) **PAS EN PROD** |
+| 20261114T0446 URGENT M4→M2.chef-37 « PROPRIÉTAIRE : TOUT DOIT RETOURNER en prod — plus de verdict LAISSÉ » | ordre du propriétaire : remettre en prod tout ce qui a été écarté, fonction par fonction | **EN COURS** : c'est l'objet de cet audit |
+
 ### 0.c Premières lignes vérifiées
 
 | source | ce qui était demandé | verdict |
