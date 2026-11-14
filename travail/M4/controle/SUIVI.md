@@ -803,3 +803,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - RAPPELS : G4 doit filtrer aussi par `da` (+ banc) ; P101 @c4644e01ec accepté pour le 42.
 - DIAG : feu banc diagnose-register-projektion-lecteurs, joué seul.
 - kontrollen @b036af68fc : témoin M4 identique à l'octet ; mon rejeu vitest est encore en cours.
+
+## 14:25Z — ASM-40 : porte v2 posée tout de suite (DÉCIDÉ)
+- Ferme 1/17 sur arbre figé 18dd8c5534 (plusieurs heures) ; porte = 3 fichiers scripts/bancs → pose immédiate, la ferme continue ; au gel 40, contrôler diff 18dd8c5534..tête = 3 fichiers seulement.
