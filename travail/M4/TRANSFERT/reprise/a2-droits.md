@@ -20,12 +20,12 @@ Pour chaque item, la présence au candidat a été cherchée par marqueur de con
 | P4 GF-11 · 41 (part client catalogue) | FAIT au candidat 41 @de9ab99c9b (de m4/t41-reparatur-katalog-1114 @d9ab1b3156 : entrée + NACH_W4/SERVER_VORHANDEN + clause e2 GF-11, +749) | — | — |
 | P4 KS-12 · 41 (C5, geld.js) | PAS COMMENCÉ (quatre yeux seulement ; l'écrivain est M5 chef-serveur-2) | relire dès que M5 rend | — |
 | P1 P47 · 42 (Teamleiter paie, LD) | RENDU : lignes roles.js l.570 v2 dans bus travail/M4/lignes/T42/P47.txt (lecteur SCHALTER_KARTE "lohn:teamleiter_lesen") ; code m4/t42-droits-1114 | pose par le porteur jeton (roles.js) | v1 masquait les vues en prod (corrigé en v2) |
-| P1 P48 · 42 (GF dans le droit Urlaub, LD) | RENDU @m4/t42-droits-p48-1114@ad2f158a84 (sommet c69231f4d5 avec la recapture e2), sur 9982329b92 | assemblage du 42 | — |
+| P1 P48 · 42 (GF dans le droit Urlaub, LD) | RENDU @m4/t42-droits-p48-1114@ad2f158a84 (sommet c69231f4d5 avec la recapture e2), sur 9982329b92 | POSÉ au 42 @30d8f7acd0 (OUI SOCLE 18:04Z, 52/52) | — |
 | P2 A12 · 42 (jeton) | RETIRÉ : bus lignes/T42/A12.txt dit « RETIRÉ — NE PAS POSER » (m4/t42-droits-1114 @fc7e71c1b4) | — | — |
 | P2 A18 · 42 | A18 : remplacé par P52(2) au 41 (VERLAUF), décision M4 16:33Z. Mon 2eb7146154 (variante B, écrit avant la décision) est entré au 42 par le squash f37b0824cd ; ASM-41-42 le remplace à la cascade 41 → 42 | RIEN à poser | — |
 | P2 A22 · 42 (motif 23505, part client) | RENDU : m4/t42-droits-1114 @0804b25aff (fehlerKlartext.js : VORAB G38 + hint akte_hat_konto) | assemblage du 42 | — |
 | P2 B14 · 42 → VW-04 · 41 (M4 17:32Z, 17:42Z, décision (b) 17:52Z DECISIONS @577ea7a15) | RENDU @m4/t41-vw04-maske-1114@21791cbf0d : masque client (nom du prüfer, notes) sous la clé AUS personal:medizin_dokument_maske, SANS entrée catalogue (décision (b)). m4/t41-vw04-maske-v2-1114 @4c353e2e69 est REMPLACÉE par (b), à ignorer (pas de force-push). Les 2 commits locaux catalogue + recapture e2 sont jetés, rien de poussé n'est réécrit. Part serveur couverte par 20261106120500. Au 42, B14 côté client se ferme par la preuve « couvert par VW-04 » | relecture SOCLE puis ASM au 41 | sim5-t6u ⑨ (épingle unterkunft/repository.js) existait déjà, pas moi |
-| P3 P94 · 42 (part catalogue client) | RENDU @m4/t42-droits-p48-1114@fae223cdbe (sommet c69231f4d5, recapture e2 commune +1433) | assemblage du 42 ; le lecteur sakraAendern.js (C-LN) n'est pas encore dans la tête | — |
+| P3 P94 · 42 (part catalogue client) | RENDU @m4/t42-droits-p48-1114@fae223cdbe (sommet c69231f4d5, recapture e2 commune +1433) | POSÉ au 42 @30d8f7acd0 (OUI SOCLE 18:04Z) ; le lecteur sakraAendern.js (C-LN) n'est pas encore dans la tête | — |
 
 ## Branches (git ls-remote origin, 17:19Z)
 - m4/t39-rollen-1114 158a2eebc2
