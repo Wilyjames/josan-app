@@ -95,6 +95,29 @@ describe("B9 · ② un JWT est masqué", () => {
   });
 });
 
+describe("B9 · TÉMOINS de terrain — des messages réels, sondés après le correctif", () => {
+  //  Trois cas pris dans la vraie vie de cette app, épinglés pour que la
+  //  prochaine personne n'ait pas à les re-dériver. Le risque d'un filtre
+  //  d'URL, c'est de mordre sur de la prose ; celui d'un masque de jeton, de
+  //  manger un chemin utile. Les deux sont tenus ici.
+  it("une phrase allemande avec « / » collé à une lettre ne bouge pas", () => {
+    expect(fehlerBereinigen("Urlaub und/oder Krankheit? Bitte prüfen"))
+      .toBe("Urlaub und/oder Krankheit? Bitte prüfen");
+  });
+
+  it("un chemin SANS query reste entier — c'est ce qui rend le rapport utile", () => {
+    expect(fehlerBereinigen("Modul /src/modules/lohn/logic.js konnte nicht geladen werden"))
+      .toBe("Modul /src/modules/lohn/logic.js konnte nicht geladen werden");
+  });
+
+  it("une URL de fichier signée perd son jeton mais garde le fichier", () => {
+    const t = fehlerBereinigen("GET /storage/v1/object/sign/plaene/KW47.pdf?token=eyJhbGciOiJIUzI1NiJ9.eyJhIjoiYiJ9.Zm9vYmFyYmF6 403");
+    expect(t, "on sait QUEL fichier a échoué").toContain("/storage/v1/object/sign/plaene/KW47.pdf");
+    expect(t, "et le code de retour, qui est le plus utile").toContain("403");
+    expect(t, "mais rien du jeton").not.toContain("eyJ");
+  });
+});
+
 describe("B9 · TÉMOINS — les nettoyages d'avant ne bougent pas", () => {
   it("UUID, e-mail, nombres longs : inchangés", () => {
     const t = fehlerBereinigen("ma 123e4567-e89b-42d3-a456-426614174000 kontakt a@b.test nr 123456");
