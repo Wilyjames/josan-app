@@ -45,3 +45,7 @@ Dans un train : premier PRÊT, premier servi (branche verte sur le gel + liste d
 - Verwaltung (verwaltung/repository.js, plansperreFunktion.js, PlansperreJeFunktion.jsx) : M5 C9 ; les autres envoient leurs lignes.
 ## Tenue de la file
 Depuis 14.11 10:0xZ, CTRL tient cette file par délégation de M4 : il donne le tour dans l'ordre ci-dessus, une fenêtre à la fois par fichier, note qui a le jeton et le reprend au RENDU. M4 tranche seulement les cas hors ordre.
+
+## aktionen.js (VERLAUF, seul écrivain) — règle CTRL 12:04Z
+- Chaque libellé d'AKTIONEN-DEMANDES.md entre EN LIGNES (travail/M4/lignes/T4x/<item>-aktionen.txt), dans le train de son ÉMETTEUR et APRÈS lui (règle « un code émis ou historique » des bancs agenten-finition / k1676).
+- T41 : B5 (émetteur urlaubKuerzungRepository.js, dans train41-cand-v2 @487e4dc281), P82 auditmappe_rahmen (après DATENCENTER P82). Suivants selon leur émetteur : P3 P33, P3 P21, GF-21, MT-06, PN-08, PN-07.
