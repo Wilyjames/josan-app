@@ -160,3 +160,8 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - Le travail : appeler krankAusDurchfuehrungZuruecknehmen quand un constat « nicht durchgeführt — krank » est remis à « offen ». C'est un effet sur la paie (Lohnfortzahlung) : derrière une clé client AUS `abwesenheit:krank_df_zuruecknehmen` (fiche docs/schalter). AUS = la prod d'aujourd'hui.
   - Banc AUS + AN, rouge d'abord. Quatre yeux paie : M5.paiea39-r.
 - 13:15Z · Journal des 2 portes Tankbeleg en domaene « app » au lieu de « ln » (verlauf.js:427) : ce sont des portes neuves du 39, corrigées AU 39. VERLAUF, branche m4/t39-verlauf-1114, partie de @2e374e8ba3 : 1 ligne, avec un banc qui exige « ln ». Aucune assertion retirée.
+- 13:17Z · Doublon de clé du 40 (planung.js l.643, venu de F6) : la clé `plan.woche_archivieren`/"ein" double la clé canonique `planung:woche_archivieren`/"an". Le défaut est entré au 40 et se corrige AU 40, par le porteur de F6 (VERLAUF), en 3 points sur la même ligne : ré-exporter depuis planWocheArchiv.js, lire par schalterAn, retirer la mention de 429970. Banc : allumer la clé canonique allume la part de F6. F3 (42) reprend ensuite la ligne du 40 telle quelle. L'assembleuse ne corrige pas le fond.
+- 13:17Z · P49, remarques de paiea39-r pour A.mig :
+  - R1 : exception master, comme 20261106150400 l.106 (même précédent), avec un banc de restauration ;
+  - R2 : simplification permise, sans changer le résultat ;
+  - le RÜCKWEG ne contient AUCUN DELETE (règle dure) : retour par UPDATE inverse ou par note « pas de retour automatique ».

@@ -166,3 +166,19 @@ DÉCIDÉ (M4) :
   - 42 : GF-26 @f822b9fae1.
 - DIAG : rueckweg-im-passage ×3 dans sa branche kontrollen.
 PROCHAINE ÉTAPE : verdict paie P22/P39 (M5.paiea39-r) ; gel figé après kontrollen + liens.
+
+## 13:17Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = @2e374e8ba3. Restent : kontrollen @88723899cf (relu par SOCLE, + 2 recalages de nombres), liens (RAPPELS), ba04-8 (M5 M1.a2-ma, m5/t39-ba048-1114), domaene Tankbeleg (VERLAUF, m4/t39-verlauf-1114). Prod err24 : 1 ligne (info).
+Quatre yeux paie (M5.paiea39-r) : P22, P39 et P49 OK. Le 41 attend P43 v3.
+DÉCIDÉ (M4) : doublon de clé du 40 → VERLAUF (porteur de F6), au 40 ; P49 R1 exception master, RÜCKWEG sans DELETE.
+À RÉPARTIR AUX FENÊTRES M4 :
+- VERLAUF : correction de F6 au 40 (planung.js l.643, 3 points, détail dans inbox/M3/20261114T122729Z-M3_plan-a-M3-cqng.md), banc « la clé canonique allume F6 ». Puis domaene Tankbeleg au gel.
+- ASM-40 : FZ-06 sous clé @52b95e06a9 (AUS + EIN) ; la correction de F6 par VERLAUF dès qu'elle est rendue.
+- ASM-41-42 :
+  - P43 : prendre P43 v3 par m5/t41-lz-1114-r @dd094ca351 (il remplace m3/t41-lz et m3/t41-lu) et RETIRER P43 v1 @1410214ade ;
+  - doublons (b) m5/t41-LE-a-1114-r @eee0f1cf42 (remplace LE-a et lm2) ;
+  - KS-10 clé @af43bab7c0, KS-11 @ee5d1b4df2, KS-08 @823acb07bb, UK-06 @15f62f9ebb, P86 @c237e3a13a, GF-10 @d89e517654, F1 @686211f3b7 ;
+  - 42 : m5/t42-lz-1114-r @cff318d2f0 ; m5/t42-f3-plan-a-1114-r @d8d4e464c1 (règle du nom) ; PN-19 @094ac974f7 ; ST-18 @a8a6971cf9 (lignes T42/ST-18.txt), ST-20 @4d8fa7eb0e, ST-23 @5c47591197 ;
+  - 42 : nachweis.js l.671 de lm (minijobGrenze(sd, monat)), PAS celle de le-b.
+- A.mig : P49 R1 (exception master + banc), R2 permis, RÜCKWEG sans DELETE.
+PROCHAINE ÉTAPE : fusion de kontrollen sur le verdict de SOCLE ; gel figé après liens, ba04-8 et domaene.
