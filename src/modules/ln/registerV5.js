@@ -189,6 +189,43 @@ export function registerZeilen(wb, parseRegister, an = registerV5An()) {
   return an && istRegisterV5(wb) ? parseRegisterV5(wb, parseRegister) : parseRegister(wb);
 }
 
+/** Les onglets de données qui ont un en-tête « Nummer » mais AUCUNE ligne
+ *  numérotée. grund « formeln » : des cellules sous l'en-tête portent une
+ *  formule sans valeur enregistrée (fichier écrit par un outil qui ne calcule
+ *  pas ; le lecteur ne voit que des cases vides — onglet « 2025 », 14.11) ;
+ *  « leer » sinon. Rend [] sous AUS ou hors v5. */
+export function ungeleseneBlaetter(wb, an = registerV5An()) {
+  if (!an || !istRegisterV5(wb)) return [];
+  const out = [];
+  wb.SheetNames.filter(istDatenBlatt).forEach((sn) => {
+    const ws = wb.Sheets[sn]; const hr = kopfZeile(ws);
+    if (hr < 0) return;
+    const R = XLSX.utils.decode_range(ws["!ref"]);
+    let nummern = 0, formeln = 0;
+    for (let r = hr + 1; r <= R.e.r; r++) if (textWert(zelle(ws, r, 0))) nummern++;
+    if (nummern) return;
+    Object.keys(ws).forEach((a) => {
+      if (a[0] === "!") return;
+      const c = ws[a];
+      if (c && c.f != null && (c.v == null || c.v === "") && XLSX.utils.decode_cell(a).r > hr) formeln++;
+    });
+    out.push({ blatt: sn, grund: formeln ? "formeln" : "leer", formeln });
+  });
+  return out;
+}
+
+/** Le toast d'avertissement pour ces onglets ("" s'il n'y en a pas). */
+export function blattMeldung(wb, an = registerV5An()) {
+  const l = ungeleseneBlaetter(wb, an);
+  if (!l.length) return "";
+  const f = l.filter((b) => b.grund === "formeln").map((b) => `„${b.blatt}“`);
+  const e = l.filter((b) => b.grund === "leer").map((b) => `„${b.blatt}“`);
+  const z = [];
+  if (f.length) z.push(`Blatt ${f.join(", ")}: Formeln ohne gespeicherte Werte – nicht gelesen. Datei in Excel öffnen, speichern und erneut hochladen.`);
+  if (e.length) z.push(`Blatt ${e.join(", ")}: Kopfzeile gefunden, aber keine Rechnungszeile – nicht gelesen.`);
+  return z.join(" ");
+}
+
 // ------------------------------------------------------------
 //  (2) LA FUSION. Clef : le numéro nettoyé (`clean(nr)`, la clef de tous
 //  les lecteurs du registre). Neuve → ajoutée ; connue et changée → mise à

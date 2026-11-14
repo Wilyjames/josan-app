@@ -55,16 +55,13 @@
 //  changement d'heure garde pour `{stunden}`.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 import { ttFor, setActiveLang } from "../i18n.js";
 import { TOPICS } from "../lib/roles.js";
 import { INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, themenSatz }
   from "../modules/schale/mitteilung-themen.js";
+import { appMitMsgsView } from "./t36/appMitMsgsView.js";
 
-const ICI = dirname(fileURLToPath(import.meta.url));
-const APP = readFileSync(join(ICI, "..", "legacy", "App.jsx"), "utf8");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 
 
 /**
