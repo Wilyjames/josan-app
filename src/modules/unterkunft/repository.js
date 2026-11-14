@@ -105,7 +105,7 @@ const rid = () =>
 // 04.11.2026 · AUD-D12-011 — « Anlegen » 5,0 s : le PRÉFIXE relisait les neuf lectures du module pour UNE clé écrite. La porte relit la clé ÉCRITE (bus `aufSchreiben`) ;
 // sans trace de ce qui a été écrit, elle retombe sur la racine LITTÉRALE ["unterkunft"] (contrat du banc interaktion.invalidation-clefs, n°39 : « immédiatement »).
 const UK_GESCHRIEBEN = new Set(); try { aufSchreiben((k) => { if (typeof k === "string" && k.includes("state:unterkunft")) UK_GESCHRIEBEN.add(k.slice(k.indexOf("state:unterkunft"))); }); } catch { /* banc sans bus */ }
-const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
+const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"], ["unterkunft", "entscheidung-roh"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
 const invalidiere = () => { try {
     const je = [...UK_GESCHRIEBEN].map(ukQks); UK_GESCHRIEBEN.clear();
     if (!je.length || je.some((q) => !q)) queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
@@ -2051,6 +2051,16 @@ const _entscheidungen = {
   async liste() {
     const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
     return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
+  },
+
+  /** UK-08 (audit 08-B4) : LES DEUX LISTES EN UNE LECTURE. `liste()` et
+   *  `kandidatenListe()` lisaient la même clé chacune de son côté ; les écrans
+   *  et le veilleur passent par ici et trient avec les `select` de
+   *  entscheidungRoh.js. Les deux anciennes portes restent : rien d'autre ne bouge. */
+  async beides() {
+    const s = await entscheidungRoh();
+    return { entscheidungen: Array.isArray(s.entscheidungen) ? s.entscheidungen : [],
+      kandidaten: Array.isArray(s.kandidaten) ? s.kandidaten : [] };
   },
 
   /** Les candidats ajoutés à la main (concept §3), retirés compris : un
