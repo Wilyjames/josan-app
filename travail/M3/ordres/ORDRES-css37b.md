@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 14 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 15 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -93,6 +93,10 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/A/20261111T202043Z-M2-A-dvxj.md | QCM Lohn 11.11, points 2 et 6 | PAS EN PROD (voir 0.a) |
 | inbox/M2/20261112T071652Z-A-M2-gamn.md (ordre du propriétaire 07:20Z) | Josan Assistant « nouvelle dimension » : constats à corriger | PARTIEL : plan m2/plan-smart-1112@b28ad9eb8b en prod ; kennzahlen désormais affichées (src/modules/kennzahlenSchirm/), zustaendigkeit lue (src/modules/assistent/zustaendig.js), tagesvers/maVers importés @86cba9abef. RESTE PAS EN PROD : titres de manuel en français cités par l'assistant, src/lib/assistent/handbuchIndex.js:16 « Index par tâche » @86cba9abef ; aucune branche de correction trouvée (« jamais écrit ») |
 | inbox/M2/20261113T040554Z-M1-M2-g3sk.md (« Où en est le SMART ? ») | plan d'allumage SMART, interrupteur par interrupteur, avec heures | code DÉJÀ EN PROD (selon le message, depuis le 35) ; état des interrupteurs en base non lu (lecture prod interdite) ; plan d'allumage avec heures non retrouvé sur le bus |
+| inbox/M2/20261113T040415Z-M1-M2-nizj.md | T51 « Projekte & Nachtrag » (Nachtrag-Tracker), oublié entre deux trains | DÉJÀ EN PROD : m1/t51-w2-1112@b65b8cf3cb ancêtre de @86cba9abef ; clé `projekte:nachtrag_tracker` dans 31 fichiers src (état en base non lu). La reprise T51-38 @1b1f2a83c7 (0.g) n'est pas en prod |
+| inbox/M2/20261113T041030Z-M3-M2-nw7x.md (« Tout allumer ») | allumer tous les interrupteurs LN du 36 | code DÉJÀ EN PROD (`ln:ordre_reiter` etc. dans src @86cba9abef) ; allumage = état en base, non lu |
+| inbox/M2.chef-37/20261113T130624Z-M3_rech-M2_chef-37-v8mm.md | Rechnungsausgang v5 (hotfix du propriétaire) | DÉJÀ EN PROD : m3/rechnung-register-v5-1113@2217856c8b ancêtre de @86cba9abef ; src/modules/ln/registerV5.js présent |
+| inbox/M2.chef-37/20261113T193812Z-M1_a3-sql-M2_chef-37-l9pb.md | « Urlaub beantragen » depuis l'écran Stunden du MA | DÉJÀ EN PROD selon le message (MQ2.stunden = true, Stunden.jsx l.311) ; non relu ligne à ligne |
 
 ### 0.g Lignes « CODE sans verdict » vérifiées à la main (suite)
 
