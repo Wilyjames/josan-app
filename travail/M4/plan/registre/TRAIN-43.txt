@@ -51,3 +51,9 @@ P4 FZ-16 | Livrés AUS au 38 : T02 Schaden sur tout véhicule (432330), T07 rete
 P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) | 43 → 41 (DÉPLACÉ : voir TRAIN-41) | C8 | —
 P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | 43 (abandon de 422000/422200 : couvert) | — | `geld_sicht.material` (état à relire)
 P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 43 | — | —
+
+# CORRECTIONS M4 16:41Z (relevées par M3.plan-a, sans changer de train)
+# n°29 : l'interrupteur est chat:nach_abschluss = "ein" ; chat:nach_abschluss_tage est un NOMBRE (30), pas une clé ; eigen_eintrag est une famille à suffixe ; « c15 e21_02 » / « c15 e23 » sont des lignes de PLAN-2 (migrations 418650, 418520), pas des clés.
+# n°28 : ui-zentrale-kopf et ui-zentrale-kopf-fuhrpark = UNE clé → UN geste.
+# P1 P66 : allumage au 43 des clés eigen_zeile / eigen_eintrag dont le CODE est P1 P40 au 41 (même source feat/qcm-los-u1). Pas de doublon : code au 41, allumage au 43. Un seul dossier (n°5).
+# Valeurs d'allumage « ein » (pas « an ») : lohn.abzug_folgemonat, lohn_grundlage_ausgleich, kraftstoff:ma_nachtraeglich, chat:nach_abschluss, ecrire:direkt_part.
