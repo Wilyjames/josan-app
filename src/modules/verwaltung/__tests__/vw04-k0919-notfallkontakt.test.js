@@ -20,14 +20,16 @@
 //  droits »). Le fichier LIT la source vivante (`role_permissions` par
 //  `rechtOderStandard`) et ne porte que le repli que le serveur a semé.
 //
-//  CE QUI N'EST PAS DANS CE BANC, ET POURQUOI. Deux des trois endroits de
-//  l'écran vivent dans un fichier que cette fenêtre NE POSE PAS :
+//  CE QUI N'EST PAS DANS CE BANC, ET POURQUOI. Les trois endroits de l'écran
+//  vivent dans deux fichiers que cette fenêtre NE POSE PAS :
 //   · `src/legacy/App.jsx` (2 endroits) — fichier à lignes, déposé dans
-//     `travail/M4/lignes/T42/VW-04.txt`.
-//  Les cas qui les affirment y sont recopiés MOT POUR MOT, à ajouter EN MÊME
-//  TEMPS que les lignes ; aucun n'est supprimé en silence. Le troisième
-//  (`ProfilMaquette.jsx`, un seul écrivain a2-ma) est posé avec sa ligne :
-//  cas ⑦ (T42, a2-ma, depuis VW-04-ProfilMaquette.txt). Ce banc tient donc la RÈGLE (le fichier `notfallkontakt.js`), qui
+//     `travail/M4/lignes/T42/VW-04.txt` ;
+//   · `src/modules/ma-profil/ProfilMaquette.jsx` (1 endroit) — un seul
+//     écrivain, a2-ma (décision M5 du 14.11, …y74n), déposé dans
+//     `travail/M4/lignes/T42/VW-04-ProfilMaquette.txt`.
+//  Les cas qui les affirment sont recopiés MOT POUR MOT dans ces deux
+//  fichiers, à ajouter EN MÊME TEMPS que les lignes ; aucun n'est supprimé en
+//  silence. Ce banc tient donc la RÈGLE (le fichier `notfallkontakt.js`), qui
 //  est la part posée ici, et il est vert sur ce qu'il affirme.
 //  DONNÉES FICTIVES.
 // ============================================================
@@ -39,7 +41,6 @@ import {
   NOTFALL_RECHTE, NOTFALL_ALLE_PROFILE, notfallProfilNamen,
   darfNotfallkontaktLesen, NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ,
 } from "../notfallkontakt.js";
-const MAQUETTE = readFileSync(new URL("../../ma-profil/ProfilMaquette.jsx", import.meta.url), "utf8");
 
 
 describe("VW-04 · K09.19 — l'indice nomme la liste de la règle serveur, et rien que le texte", () => {
@@ -82,10 +83,4 @@ describe("VW-04 · K09.19 — l'indice nomme la liste de la règle serveur, et r
     expect(regel, "aucun registre de droits propre à ce fichier").not.toMatch(/^export const \w*REPLI/m);
   });
 
-  it("⑦ l'écran du profil LIT la règle au lieu de la recopier", () => {
-    expect(MAQUETTE, "l'ancienne phrase, fausse, est partie")
-      .not.toMatch(/sehen nur Geschäftsführung, Einsatzleitung und Administrator/i);
-    expect(MAQUETTE).toContain("{tt(NOTFALL_SICHT_TEXT)}");
-    expect(MAQUETTE).toContain('from "../verwaltung/notfallkontakt.js"');
-  });
 });
