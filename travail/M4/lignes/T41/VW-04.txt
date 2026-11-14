@@ -20,10 +20,20 @@
 #   DROLE_LABEL et MITARBEITER_WRITE_SERVER (lib/roles.js), clean (lib/format.js) — vérifié.
 
 --- REMPLACEMENT 1 · ligne 102 (l'import ; 1 ligne → 1 ligne)
+# ⚠ CORRIGÉ le 14.11 à 22:25Z après le contrôle de M6.CTRL : ma première version de ce bloc
+#   prenait l'ANCIEN sur le GEL, où cette ligne s'arrête à `ablaufBestand.js`. Sur le CANDIDAT 41
+#   (@a7d49295c2) elle porte EN PLUS, à la fin : import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js";
+#   L'ANCIEN ci-dessous est désormais la ligne du candidat, MOT POUR MOT (git show <tête>:src/legacy/App.jsx | sed -n 102p),
+#   et le NOUVEAU la reprend entière : l'import `eigeneBueroTage` est GARDÉ, le mien se met à côté.
+#   Ma mesure du 21:48Z disait « mêmes numéros » : le NUMÉRO était juste, le TEXTE ne l'était pas — je
+#   comparais par sous-chaîne, ce qui laisse passer une ligne plus longue. Les quatre autres
+#   remplacements (3289, 21835, 21898) et VW-03 (3826) ont été revérifiés par ÉGALITÉ DE LIGNE ENTIÈRE
+#   contre le candidat : EXACTS. ProfilMaquette l.574 : EXACTE. Si le candidat 41 bouge encore, relire
+#   cette ligne avant de poser : c'est la seule des cinq qui a changé depuis le gel.
 ANCIEN :
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js";
 NOUVEAU :
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 (la phrase) et K26.7e (l'export Excel) : la RÈGLE du serveur, jamais recopiée
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 (la phrase) et K26.7e (l'export Excel) : la RÈGLE du serveur, jamais recopiée
 
 --- REMPLACEMENT 2 · ligne 21835 (1 ligne → 1 ligne)
 ANCIEN :
