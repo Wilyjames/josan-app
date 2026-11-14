@@ -291,40 +291,7 @@ ${alle(".kf-item", "padding:12px 14px")}
    le label « Baustelle » (.lbl.grow) s'écrasait à 40 px sous son propre mot (97 px) — .feld-reihe>.lbl{min-width:0}
    + .grow{flex:1 1 0}. Il prend la base de son champ (24ch, comme .inp.w-text) : la barre passe à la ligne. */
 .ln-mgmt.rf-dispo-postfach>.plan-toolbar>.lbl.grow{flex:1 1 24ch;min-width:min(100%,24ch)}
-/* 13.11.2026 · HOTFIX PROPRIÉTAIRE (capture 17:20Z) — LE PLANUNGSASSISTENT DU BUREAU RESPIRE.
-   CSS seul, borné à .dispo-plan ; aucune ligne de JSX, aucun texte. Wortlaut 437 intact (hauteur bornée et
-   défilement du corps : seul l'espace et la barre changent), Wortlaut 474 intact (le tiroir < 621 px garde
-   ses règles ; seule la marge intérieure ≥ 16 px y vaut aussi). Jetons --rfa-* avec repli sur ceux de la maison
-   (ils ne sont posés que sous les racines de l'Assistenz). */
-.dispo-plan .pa2:not(.pa2-zeile){padding:20px;gap:16px}
-@media screen and (min-width:621px){
- .dispo-plan .pa2-koerper{gap:16px;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--rfa-knopf,var(--linie-stark)) transparent}
- .dispo-plan .pa2-koerper::-webkit-scrollbar{width:8px}
- .dispo-plan .pa2-koerper::-webkit-scrollbar-thumb{background:var(--rfa-knopf,var(--linie-stark));border-radius:999px}
- .dispo-plan .pa2-koerper::-webkit-scrollbar-track{background:transparent}
- .dispo-plan .pa2-koerper::-webkit-scrollbar-button{display:none;height:0;width:0}
-}
-.dispo-plan .pa2-block{gap:10px}
-.dispo-plan .pa2-block+.pa2-block{margin-top:4px;padding-top:20px}
-.dispo-plan .pa2-block-t{font-size:15px;line-height:1.35;font-weight:700;color:var(--rfa-tinte,var(--tinte))}
-.dispo-plan .pa2-kopfsatz{font-size:13px;line-height:1.45;font-weight:600;color:var(--rfa-leise,var(--tx-muted))}
-.dispo-plan .pa2-balken{gap:6px}
-.dispo-plan .pa2-balken>li{grid-template-columns:minmax(0,22ch) minmax(60px,1fr) 8ch;min-height:28px;column-gap:12px}
-.dispo-plan .pa2-balken-n{font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
-.dispo-plan .pa2-balken-b{height:8px;border-radius:999px;background:var(--rfa-weich,var(--flaeche-tief))}
-.dispo-plan .pa2-balken-v{background:var(--rfa-gold,var(--akzent))}
-.dispo-plan .pa2-balken-p{background:var(--rfa-ok,var(--st-ok))}
-.dispo-plan .pa2-balken-z{justify-self:end;text-align:right;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--rfa-tinte,var(--tinte))}
-.dispo-plan .pa2-satz{align-items:stretch;gap:8px}
-.dispo-plan .pa2-satz>.pa2-satz-feld{min-height:40px;box-sizing:border-box}
-.dispo-plan .pa2-satz>.pa2-btn{min-height:40px;padding:0 16px;border:1px solid var(--rfa-linie,var(--linie));border-radius:10px;background:var(--rfa-karte,var(--flaeche));color:var(--rfa-tinte,var(--tinte));font-size:14px;font-weight:600}
-.dispo-plan .pa2-satz>.pa2-btn:disabled{opacity:1;color:var(--rfa-leise,var(--tx-muted));background:var(--rfa-papier,var(--flaeche-tief))}
-/* 14.11.2026 · RETOUR VOULU PAR LE PROPRIÉTAIRE (capture de la Dispo du bureau) : les lignes « .geld-banner.reihe » (Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Plan senden, Reihenfolge…) reprennent leur aspect d'avant le hotfix du 13.11 (styles.js .geld-banner.reihe) : les trois règles de marge, de taille d'étiquette et de champ ont été retirées d'ici. */
-@media (max-width:620px){
- .dispo-plan .pa2:not(.pa2-zeile){padding:16px}
- .dispo-plan .pa2-balken>li{grid-template-columns:minmax(0,1fr) 8ch}
- .dispo-plan .pa2-balken-b{grid-column:1 / -1;grid-row:2}
-}
+/* 14.11.2026 · RETOUR VOULU PAR LE PROPRIÉTAIRE (deux captures de la Dispo du bureau) : tout le bloc du hotfix du 13.11 (Planungsassistent « respire » : marges, barre, colonnes, bouton, lignes .geld-banner.reihe) est retiré ; le Planungsassistent et les lignes de la Dispo reprennent le CSS d'avant. Le hotfix 2 ci-dessous reste (dégagement de la bulle « J »). */
 /* 13.11.2026 · HOTFIX 2 (nav37 …bpl4, défauts vus sur @95a8ef68c4). Deux règles, bornées à .dispo-plan :
    ① la bulle flottante de l'app (« J ») couvrait le coin bas-droit du corps et les « … h » des dernières lignes :
       le corps défilant garde 72 px libres en bas (≥ 621 px), la dernière ligne remonte au-dessus de la bulle ;
