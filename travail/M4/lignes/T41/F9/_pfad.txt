@@ -1,0 +1,43 @@
+# F9 · LE BANC, ET OÙ IL VA.
+#
+# CHEMIN DANS LE DÉPÔT (à poser tel quel, dans le même commit que les 11 lignes de F9.txt) :
+#   src/__tests__/m4-t41-verlauf/f9-der-knopf-sagt-was-wirklich-verschwunden-ist.test.js
+# Le fichier est à côté de ce mot, dans ce dossier.
+#
+# POURQUOI UN BANC NEUF ET PAS UN BANC EXISTANT : les 28 fichiers de bancs qui appellent
+# `dashboardsZuruecksetzen` / `adminProtokolleLoeschen` mesurent les droits (`nurMaster`), le motif
+# obligatoire, la photo de sauvegarde et le rejeu par `clientRequestId` — aucun ne regarde le
+# CHIFFRE de la ligne de Verlauf, ni la cloche. (Relecture a2-droits relayée par CTRL à 13:06Z :
+# « ACCEPTABLE, mais AUCUN banc ne prouve le comportement neuf ».)
+#
+# CE QU'IL MESURE — les trois demandes de CTRL, dans cet ordre :
+#  ① « N Bereiche mit Daten » = les magasins qui PORTAIENT des données, pas les passages ;
+#  ② la cloche `dispo:chefin` « Protokolle gelöscht · N Einträge » avec le bon N
+#     (fenêtre vive + ancienne archive + tranches vives + tranches d'archive) ;
+#  ③ une cloche qui échoue ne défait pas l'effacement — et elle a bien été TENTÉE.
+#
+# MESURÉ SUR LE GEL 39 @e0744362ca (les 11 ANCIENNES de F9.txt y sont exactes, vérifié en
+# reconstruisant le fichier : node --check OK, 2307 lignes avant comme après) :
+#  · SANS les 11 lignes : 3 essais sur 3 ROUGES, et pour les bonnes raisons —
+#      ① « le second appui ne trouve presque plus rien : le chiffre doit TOMBER:
+#          expected 60 to be less than 60 » — 60 est le nombre de magasins TRAVERSÉS,
+#          le même au premier appui (maison pleine) qu'au second (maison déjà vide) :
+#          c'est le défaut lui-même, mesuré ;
+#      ② « une cloche, et une seule: expected [] to have a length of 1 » — l'effacement est muet ;
+#      ③ « la cloche n'a même pas été tentée: expected +0 to be 1 ».
+#  · AVEC les 11 lignes : 3/3 VERTS.
+#  · Les 28 fichiers de bancs des deux portes + celui-ci, avec les lignes posées :
+#    29 fichiers, 303/303 VERTS. Aucune assertion retirée, aucun banc existant touché.
+#
+# AUCUN MOCK du magasin ni du journal : `storage.js` en MEM/DEMO, le vrai `logEreignis`, les
+# vraies portes, le vrai `notificationsRepository` derrière le témoin (`state:notifv2` vit comme
+# dans l'app). Seul l'essai ③ remplace `sende` par une porte qui tombe, et le `afterEach` la remet.
+#
+# LES CHIFFRES NE SONT PAS DES CONSTANTES MAGIQUES : ① compare TROIS appuis entre eux (passages
+# identiques, « mit Daten » qui tombe au second puis remonte d'exactement deux quand deux magasins
+# reportent des données) ; ② sème 3 + 2 + 4 + 5 entrées dans les quatre familles de clefs et
+# attend « 14 Einträge ». Le banc ne fixe donc aucun nombre total de magasins : il reste vrai si
+# STATE_KEYS grandit.
+#
+# POUR REJOUER : poser les 11 lignes de ../F9.txt sur le gel, puis
+#   npx vitest run src/__tests__/m4-t41-verlauf/f9-der-knopf-sagt-was-wirklich-verschwunden-ist.test.js
