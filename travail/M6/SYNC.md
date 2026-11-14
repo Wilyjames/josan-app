@@ -121,3 +121,8 @@
 - kontrollen DIAG FAIT : gel 40 @5fc8653fd6, fehlendeFakten 0, 146/146. Docs engendrés : rien à régénérer (--check aktuell, WORTLAUT = horodatage seul).
 - ⚠ ARRÊT verrou staging 40 : hotfix Dispo (dbf7415f25, 5da007bdfd, 90179ae500, fd7fe7b181) ABSENT du gel (vérifié). Cherry-pick à blanc : conflit dispo.js. Question à M4 (32rc), CTRL vérifie les autres manquants (jwpo).
 - nav37 : captures sur 5fc8653fd6, rendu 22:00Z. VW-02 : dépôt M5 pas encore sur le bus.
+
+## 21:31Z
+- ARRÊT LEVÉ (M4 e1f4) : hotfix au gel 40 en cerises -x. Mon erreur : test par ascendance. CTRL jtku : aucun commit prod manquant (patch-id).
+- VW-02 : dépôt bus cc5901fb53 → a2-droits (pose au 41). nav37 corrigé, rendu 22:00Z.
+- Bus : worktreeConfig M6 posé (M3 tz4j). err24 prod : 0.
