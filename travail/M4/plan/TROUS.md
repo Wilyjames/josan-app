@@ -33,3 +33,4 @@ Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch
 - L3-TICK : le navigateur ne lit pas l'âge du dernier tick si le cron s'arrête. Relevé par A.mig. Risque côté client : à traiter après 43.
 - B12-LIBELLÉS (après 43) : 5 libellés de rôle pris pour des personnes (Inhaber, Teamleitung, Statistik, Projektmanagement, LN-Management) et « Mitarbeiter 1 » sont dans des colonnes de personne des données de B12 1/2 et 2/2. À remplacer par des pseudonymes de forme humaine, avec les 27 noms VT2609. Règle n°159.
 - A11Y-TABBAR (après 43) : .tabbar (styles.js l.805, C.slate2) mesure un contraste de 2,4 à 2,6:1, sous le minimum. Hors plan. Une ligne de styles.js. Mesure faite par A11Y-TUTO.
+- B4-CLÉ (après 43) : DATENCENTER B4 @6d68923b57 calcule une empreinte FNV sans clé (« fakt » sans ids). Une empreinte à clé demande un calcul côté serveur, donc une migration (A.mig). À traiter après 43.
