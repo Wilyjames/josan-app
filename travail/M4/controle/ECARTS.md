@@ -241,3 +241,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - VERLAUF verlauf.ein_lesen : la fiche existe au 41. La ligne ETAT va sur t41-verlauf (la clé est entrée avec H1 au 41) : juste. « migration: null » → M4 tranche.
 - ÉCART : VERLAUF fait tourner en fond le balayage du 41 depuis 13:28Z, malgré mon contre-ordre de 13:28Z → arrêt demandé.
 - PERF H9 @9d0b04f072 : suite de H7, 5 fichiers (mesure + CSV + rapport + banc de garde), 0 trailer, aucun comportement d'app. Hôte factice bank.supabase.co. ⑦ « aucun interrupteur » → M4. 6 correctifs nommés H9-C1..C6, non codés → M4 (C1 : dokumente_koepfe_stand_seit 8 Mo à chaque démarrage).
+
+## 13:46Z
+- RAPPELS liens v2 @371953d73f (m4/t39-liens-1114-v2) : sur 8c2971bf27, avec kontrollen 88723899cf fusionné (51ad2d73e8). Delta propre = 2 artefacts (LIENS-LAUF-4.json, LIENS-PLAN.json), 0 trailer. merge-tree avec le gel 1d36fd43c5 : 0 conflit ; avec ba04-8 c6d43e3407 : 0 conflit. Bancs 695/697 selon RAPPELS.
+- RISQUE D'ORDRE : liens est généré sur kontrollen NON corrigé (③ recht "dateien", domaene "app") et SANS ba04-8, qui touche durchfuehrung/repository.js. Si la correction de DIAG ou ba04-8 change les portes ou les gestes, les deux artefacts seront périmés. Reco : ba04-8 puis kontrollen corrigé au gel, puis liens régénéré EN DERNIER sur ce gel, rejoué par liens.test.js.
+- ASM-40 @9dcb87cf19 : suite de c379df9428, F6 seul (planung.js + banc), 0 trailer.
