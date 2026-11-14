@@ -100,7 +100,7 @@ export const css=`
   background:linear-gradient(90deg,transparent,${C.prim},#EAD9AE,transparent);animation:bootslide 1.25s ease-in-out infinite}
 .boot-sub{font-size:var(--fs-sm);letter-spacing:2.5px;color:#6E7C8E;text-transform:uppercase}
 @keyframes bootin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes bootfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* 14.11.2026 · P3 P99 (A11Y-TUTO) : @keyframes bootfloat retire — code mort. .boot-logo porte animation:none depuis le 06.11 (l.94), aucune autre regle ne nommait bootfloat (grep : 1 seule occurrence, sa definition). Ligne gardee pour que styles.js reste a 21440 lignes. */
 @keyframes bootslide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
 @keyframes pulse{to{transform:scale(1.5);opacity:.5}}
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:#C9D1DA;border-radius:6px}
@@ -2470,7 +2470,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nbell.ruft-1{animation:nbellRuft1 .9s ease-in-out 2}
 @keyframes nbellRuft0{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 @keyframes nbellRuft1{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
-.nbell-ruf{position:absolute;top:calc(100% + 9px);right:0;width:300px;max-width:calc(100vw - 24px);display:flex;align-items:stretch;background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.prim};border-radius:12px;box-shadow:var(--sh2);z-index:44;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
+.nbell-ruf{position:absolute;top:calc(100% + 9px);right:0;width:300px;max-width:calc(100vw - 24px);display:flex;align-items:stretch;background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.prim};border-radius:12px;box-shadow:var(--sh2);z-index:44;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}@media (min-width:1440px){.nbell-ruf{position:fixed;top:var(--ruf-oben,calc(60px + env(safe-area-inset-top)));right:max(26px,calc((100vw - 1440px) / 2 + 26px))}}
 .nbell-ruf-b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;background:none;border:0;color:${C.ink};cursor:pointer}
 .nbell-ruf-k{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-gold)}
 .nbell-ruf-t{font-size:var(--fs-md);font-weight:600;line-height:1.3;overflow-wrap:break-word;max-width:100%}
@@ -2556,10 +2556,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mahead .nbell:hover{background:#24405F;color:#fff;transform:none}
 .mahead .nbell.has{background:#24405F;color:${C.primSoft}}
 .mahead .nbell-badge{box-shadow:0 0 0 2px ${C.shell}}
-@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}
+@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}@media (max-height:500px) and (orientation:landscape) and (min-width:621px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));right:10px;left:auto;width:384px;max-width:calc(100vw - 20px)}}
 /* Wortlaut 531 : au téléphone la carte passe SOUS la cloche mesurée (la barre
    du Dispo y a deux rangées) ; elle ne doit pas cacher la cloche qui bouge. */
-@media(max-width:620px){.nbell-ruf{position:fixed;top:var(--ruf-oben,calc(60px + env(safe-area-inset-top)));left:10px;right:10px;width:auto;max-width:none}}
+@media(max-width:620px){.nbell-ruf{position:fixed;top:auto;bottom:calc(var(--mobbar-raum, 0px) + var(--sicher-unten, 0px) + var(--sp-2));left:16px;right:16px;width:auto;max-width:none}}
 /* Thème sombre */
 [data-theme=dark] .nbell{background:rgba(27,34,45,.9);color:#C4CEDA;border-color:#2A3442}
 [data-theme=dark] .nbell.has{color:#E7CE8E;border-color:rgba(194,154,75,.4);background:rgba(194,154,75,.12)}
@@ -9682,7 +9682,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* -- 11 · LA BARRE MOBILE : quatre entrees plus Mehr. P0 pose la piece,
       la coque (P3) la remplit. Cibles au pouce, zone sure comprise, et
       elle n apparait qu au telephone (media query en fin de bloc). -- */
-.mobbar{display:none}
+.mobbar{display:none}@media screen and (min-width:431px) and (max-width:620px){:root{--mobbar-h:calc(var(--tap) + var(--sp-2));--mobbar-raum:calc(var(--mobbar-h) + var(--sp-2))}.mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--flaeche);border-top:1px solid var(--linie);box-shadow:var(--sh-3);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts);padding-bottom:var(--sicher-unten)}}
 .mobbar button{flex:1 1 0;min-width:0;min-height:var(--tap);
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
  background:none;border:none;color:var(--tx-muted);
@@ -12674,7 +12674,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
       la charte 4B interdit d en ecrire une nouvelle pour la battre. Un bloc vide
       sous le contenu coute une ligne de JSX et ne dispute rien a personne.
       Il est aria-hidden : il n existe que pour la mise en page. -- */
-.mobbar-platz{display:none}
+.mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}
 @media(max-width:430px){
  /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
  .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}
@@ -20669,9 +20669,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    les dernieres lignes de la file ne pouvaient jamais etre lues, meme au bout
    du defilement. Le panneau se borne a l ecran utile (haut de la barre, barre
    du bas, zones sures) et son corps prend le reste, en defilant dedans. */
-@media (max-width:620px){
+@media (max-width:620px),(max-height:500px) and (orientation:landscape){
  .nbell-panel{display:flex;flex-direction:column;
-  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum) - var(--sicher-unten, 0px) - var(--sp-2))}
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum, 0px) - var(--sicher-unten, 0px) - var(--sp-2))}
  .nbell-panel>.ncenter{flex:1 1 auto;min-height:0}
  .nbell-panel .nc-body{flex:1 1 auto;min-height:0;max-height:none}
 }
