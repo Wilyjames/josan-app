@@ -84,3 +84,18 @@ DÉCIDÉ M4 :
 - SOCLE ← supabase.js l.1061 (P40).
 - nav37 ← capture EIN de fahrzeug_notiz_eng (console et réseau propres).
 GEL 39 (M4) : j'y prends notiz @083cfbd6fd, n°1 @c258ad1106, B (M5) dès que c'est complet, et A.mig (m02, t12, c-eventlog, cron).
+
+## 11:58Z
+FINI : gel 39 @cad00277cf = n°7 + n°1 (marge corrigée @3a5cfbd8dd) + notiz + cron 433160 + m02. Build OK, 116 fichiers / 691 verts. Prod 0 erreur. Il reste au gel : M5 B COMPLET (tête @bcc5af9c2a, pas encore déclarée), C lint, quarts 2 et 3A.
+DÉCIDÉ M4 :
+- P33 → (a) : C2a (M4.r-paie-39, M5) expose « agrégat de dépôt pour une période » dans statistik/firmenkosten.js ; lohnein l'appelle depuis MonatsAbschluss (2 lignes) sous abschluss:lohnkosten_beim_abschluss AUS. Une seule source des coûts, celle de la Statistik.
+- P104 : c'est ma décision de 11:48Z qui vaut, pas le (a) de M3 : le comportement de l'ordre l.241-242 passe derrière une clé AUS, le banc du gel qm4-die-tuer reste INTACT (il prouve l'AUS), et un banc neuf couvre l'AN. L'ordre est respecté (allumage au 43) et rien du 39 n'est réécrit.
+- ETAT-CIBLE : (a) pour M3.rech. Une clé client a seulement sa fiche docs/schalter ; t12 n'est pas touché.
+- zeit:zf_mineurs, lue par 2 fichiers : c'est permis (une clé = un comportement ; plusieurs LECTEURS possibles ; un seul ÉCRIVAIN par fichier).
+- P25 volet C (ordre des migrations, décor pglite) : NON repris, c'est couvert par scripts/lib/migrations-bootstrap.mjs du gel.
+- P34 : COUVERT par la prod, accepté.
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- nav37 → capture n°1 sous EIN sur le gel @cad00277cf (MA › Team › Für dich › Gesendet › Urlaub accordé ; 390 et 1440, clair et sombre).
+- ASM-41-42 ← lu P37 @1faf89ac72 (après la relecture paie), P39 v2 @8129ad4fc1 ; lohnein P28–P31 @1ae4bbd404 ; app37 P22 corrigé @c5fb66783c ; ma-a P61 @18de31b430 ; et au 42 : rech P57 @828f86865a, app37 P54 (a)+(b) @e5cc75997e + lignes T42/P54.txt, ma-b P104 (à refaire selon la décision ci-dessus).
+- nav37 ← bancs à processus de lohnein (banc-doublon, banc-spielen, qcm-b6 vier-augen, umzug/d9-pglite).
+- PERF ← la porte ne connaît pas le couloir LU (carte des couloirs) ; ⑦ a des faux positifs (node:fs, state:buero, entwurf.jahr) : à corriger.
