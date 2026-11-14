@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 00:45Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 01:00Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -29,3 +29,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 00:10Z (M4 …de46) : n°5 POSÉ 00:09Z @4220f6b695 ; n°6 à 01:00Z ; rouge de prod v10.ein-wort = ancien déclaré (commit 1f28c6c796), au 39 chez css37b ; chef-serveur-2 a le mot de M4 pour pousser sur a/train38-1113.
 - Tour 00:22Z (M4 …fzur) : n°52 et n°53 clos (acte 298 → 300 fait sans refus) ; 38 : merge de la prod 4220 avant la suite ; règle d'allègement des hotfix ; A.mig → plan D8 ; D14 + L-D7 v2 rendus → chef-37.
 - Tour 00:36Z (M4 …c0t0) : n°54 accepté (6 parts) ; n°55 : n°6 décalé à 01:05Z, rech + lohn-pause ; lnp3 HORS (2 questions) ; ausgabe-art au n°7 ; D8 : étape 0 faite par M4 (prod : table zuweisungen vide), ordre 0 → 1 → 3 → 6, étape 2 = question au propriétaire.
+- Tour 00:51Z (M4 …udr2) : T31 épingle voie (A) OUI ; B5 jeton backup.js l.320 + acte 101 → 102 OUI ; lnp3 : défaut = semaine de la box, dossier au n°7 ; D8 étape 3 OUI ; constat : planung:arbzg_streng n'a aucun effet serveur (reste éteinte) ; n°6 posé au plus tard 01:15Z avec ce qui est complet.

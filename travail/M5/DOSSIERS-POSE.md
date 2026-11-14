@@ -16,12 +16,12 @@ Base : 4220f6b695. Têtes vérifiées dans le dépôt : sur 4220, 0 auteur « Cl
 |---|---|---|---|
 | rech correctif 390 | m3/rech-v5-n6-1113 @89205b1387 | BON 00:17Z (1361/1364, 0 neuf) | verdict nav37b EIN 390 « défauts vus : 0 » (~00:58Z) |
 | lohn-pause écran (b) | m4/hotfix-lohn-pause-1113 @62ecc34f0e (merge 4220 fait) | visuel nav37 bon (défaut ancien seul) | 242 nav ; 4 bis ; BON écrit avant 01:00Z |
-n°7 : ausgabe-art m4/hotfix-ausgabe-art-1113 @ad1a6cbbe0 (rendu ~01:35Z) ; bande Zentrale 390 (ln-css) ; ArbZG @dc868511ab.
+n°7 : ausgabe-art m4/hotfix-ausgabe-art-1113 @bb71fdbfb5 (tête neuve 00:5xZ ; rendu nav à venir) ; lnp3 correctif @da84c5d783 (défaut = semaine de la box) ; bande Zentrale 390 (ln-css) ; ArbZG @dc868511ab.
 HORS : lnp3 @1dc0eabc37 : rendu 61/72, le dépôt ne part pas dans 11 cas sur 12 ; 2 questions de M4 (pourquoi ; période = semaine de la box ?) dont une posée au propriétaire.
 ## TRAIN 38 (pose par UN commit de M4) — 00:45Z
 a/train38-1113 @772a87ee85 = regel + prod n°5 mergée. Vérifié par M5 : contient 4220 ; 4d2b..tête hors prod : 0 auteur « Claude », 0 signature ; 22520/21440/1901. FILE-38 v2 : 24 migrations (+ 432530), sondes v2.
-SUITE (7341 fichiers, tête 772a) : rg-000, rg-001 chef-serveur-2 ; rg-002 a2-durch (pris) ; rg-003 a2-droits (pris) ; rg-004 s-noms37 (pris 00:43Z) ; rg-005 a2-ma : RENDU VERT 00:44Z ; rg-006 ba-18 (fin ~02:10Z) ; rg-007 s-wagons37b (pris). nav-regel 522 : nav37 1re moitié, nav37b 2de (après leurs rendus du n°6 / n°7).
-MANQUE : 7 parts ; nav ; OUI final A.mig sur la file v2 ; BON (~02:30Z).
+SUITE (7341 fichiers, tête 772a) à 01:00Z : 5 parts sur 8 RENDUES VERTES : rg-002 a2-durch 925/925 ; rg-004 s-noms37 896/896 ; rg-005 a2-ma ; rg-006 ba-18 882/882 (0 sortante) ; rg-007 s-wagons37b 804/804. EN COURS : rg-000, rg-001 chef-serveur-2 (~01:15Z) ; rg-003 a2-droits (prise 00:33Z, relancée 01:00Z). nav-regel 527 : nav37 / nav37b après leurs rendus de hotfix. 432530 : OUI dans la file v2.
+MANQUE : 3 parts ; nav-regel ; BON (~02:30Z).
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
