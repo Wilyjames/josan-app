@@ -140,7 +140,7 @@ export const PROFIL_STIL = `
   .maapp .mx-prof-page .mx-prof-row>.mx-hint2{flex:1 1 0;min-width:0;margin:0}
   .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}
   @media (min-width:360px){
-  .maapp .mx-prof-page .mx-prof-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .maapp .mx-prof-page .mx-prof-add:not([data-anker="fuhrpark-schaden-blatt"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page .mx-prof-add>.mx-btn.full{height:100%;min-height:var(--mx-ziel)}
   .maapp .mx-prof-page #pf-pw .mx-pfs-b,.maapp .mx-prof-page #pf-notf .mx-pfs-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page :is(#pf-pw,#pf-notf) .mx-pfs-b>:not(label.mx-fld){grid-column:1 / -1}
