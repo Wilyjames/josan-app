@@ -56,7 +56,7 @@ import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf
 import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
-import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } };   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md
+import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md
 
 export const NK_KEY = "state:nichtkonformitaeten";
 export const NK_QK = ["nichtkonformitaeten"];
@@ -701,7 +701,7 @@ const _nkRoh = {
     const ruf = txt(clientRequestId) || null;
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
-      if (schon) return { unveraendert: true, art: "massnahme" };
+      if (schon) return { unveraendert: true, art: "massnahme" }; if (nkKeineDoppel()) { const gleich = liste(n.massnahmen).find((x) => x && !x.zurueckgezogenAm && txt(x.art) === a && txt(x.text) === txt(text) && txt(x.verantwortlich) === txt(verantwortlich) && txt(x.frist) === txt(frist)); if (gleich) return { unveraendert: true, art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: gleich } }; }   // P86 · D1 : LA MÊME MESURE EST UNE SEULE MESURE (mêmes art, texte, responsable, délai ; une mesure retirée ne compte plus) — seulement sous Schalter EIN
       const m = {
         id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
@@ -919,7 +919,7 @@ const _nkRoh = {
         // l'identique (`meldungUnveraendert`).
         anfrage = deja;
         return { unveraendert: true, art: "erklaerung_angefordert", zusatz: { erklaerung: deja } };
-      }
+      } if (nkKeineDoppel()) { const gleich = liste(n.erklaerungen).find((x) => x && !x.zurueckgezogenAm && !x.antwortAm && txt(x.frage) === txt(frage) && (txt(x.maId) || "") === (txt(maId) || "") && (txt(x.name) || "") === (txt(name) || "")); if (gleich) { anfrage = gleich; return { unveraendert: true, art: "erklaerung_angefordert", rolleDesAktes: rolle, zusatz: { erklaerung: gleich } }; } }   // P86 · D1 : LA MÊME QUESTION À LA MÊME PERSONNE EST UNE SEULE QUESTION (encore ouverte) — seulement sous Schalter EIN
       const e = {
         id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
