@@ -376,3 +376,11 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - gel 39 db9e585574 et 40 84b3aef6dc : 204/204 verts ; 41 0c36344ee6 et 42 3288c4f57e : 4 rouges (rollenlisten ⑥, fileindex Teil 2, demo-welt-netz, banc-spielen avis). Gel 39 non touché.
 - Reco bisection 41 par ASM avec ces 4 bancs → OUI M4 demandé.
 - Décisions M4 14:51-14:52 relayées : 6069ba160d feu ASM ; ferme 40 (a)(b)(c) à ASM-40 ; p72 ④ au 41 (RAPPELS, après liens) ; A.mig P49 v3 + KS-02 au 42 ; KS-16 au 42 (joubar régénéré par M4 au gel 42) ; kraftstoff-sans-source → TROUS (hors contrôle gel).
+
+## 15:17Z — GEL 39 FIGÉ = fe28c08b14 (contrôle complet CTRL)
+- cov 13, anteilig 0, E64 0, modèles 0, jetons 0, NUMEROS 0 doublon (seule ajoutée 433160), DELETE sweep 0, refus 0 ; liens 11/11 + kontrollen 10/10 (rejeu CTRL), kontrollen 41/41.
+- LISTE-39 (10 migrations) quatre yeux : DELETE 0 (cascade FK 432720, tg_op 432920), pas de DROP/TRUNCATE, 030100 hors liste. Prod/staging non lus par CTRL. Verrou prod NON donné.
+- ⚠ 40 part de 1d36fd43c5 : manque 9 commits du gel (21 fichiers, code app krankDfSchalter/durchfuehrung) → ASM-40 cascade fe28 (0 conflit).
+- 41 @73186c5b3d conforme ; p72 3bb7a3ff68 conforme → 41 ; bisection 4 rouges feu ASM.
+- Rouges à M4 : GfReiter (C1a, 41), e2-stammdaten (4), nav37 (a) 233dc702bc import statique, (b) 845d5629fa CSS sans clé, (c) 16f79f256e 44px sans clé (40).
+- DIAG feu (a) au 41 + l1b:138.
