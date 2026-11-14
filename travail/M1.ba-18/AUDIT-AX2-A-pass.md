@@ -158,3 +158,50 @@ Méthode des têtes : « ancêtre de PROD » par git merge-base ; le 38 est pos�
 | ETAT.md:9 | 12.11 23:57Z | A.mig | FILE-36 : 418420 → 418460 → 418470 → 418640 → 431350 → 431410 → 418650 → 420600 → 420800 → 431400 → 431420 → 432100 → 432110 | EN PROD : 431350, 431410, 418650, 431400, 431420 (20261112431420_m2_dokumente_ketten_einmal_vorher.sql), 432100, 432110 ; renumérotés EN PROD : 418640 → 432240, 420800 → 432560 ; PAS EN PROD : 418420 → 432590 (t03, 39) ; 418470 → 432760 (T48, 39) ; 418460 et 420600 : absents de PROD et du 39 sous ces numéros |
 | ETAT.md:17, :29, :35 | 13.11 | M2 | Points du propriétaire : droit TL, T38/R16, noms v4, allumages, vue uk, T02/t06, FAUTE-A2-partiels-04 | tranchés par M1 13.11 05:05Z (DECISIONS.md:157–165) ; voir section 1 |
 | ETAT.md:38 | 13.11 04:37Z | M2 | Express LN papier @034a97c6f2 ; 8 interrupteurs LN allumés en staging, pas en prod | EN PROD (code) — 034a97c6f2 ancêtre de PROD ; valeurs des 8 clés = données de prod (registre M4) |
+
+## 4. passation/A/SUIVI-PROD.md (M1.synchro 13.11 10:15Z, puis M4 jusqu'au 14.11 04:44Z)
+| source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
+|---|---|---|---|---|
+| SUIVI-PROD.md:3 | 13.11 13:50Z | propriétaire | josan.arbzg_tor = aus | valeur = donnée de prod (registre M4) |
+| SUIVI-PROD.md:4 | 13.11 15:42Z | M4 | HOTFIX KW47 (données de plan, 7 Kasten) | geste de données en prod (registre M4), rien dans le code |
+| SUIVI-PROD.md:14 | 13.11 | chef-37 | express LN papier a/express-ln-papier-1113 @5899d6dff3, puis allumage | EN PROD — 5899d6dff3 ancêtre de PROD ; allumage ln:vorbereitet_nur_auf_wunsch = donnée de prod |
+| SUIVI-PROD.md:17 | 13.11 | a2-modules | modules @a84ff0137c / @7a34054e35 ; mineures @ebd47be25b → 38 | EN PROD — a84ff0137c et 7a34054e35 ancêtres de PROD ; ebd47be25b EN PROD (squash 38) |
+| SUIVI-PROD.md:18 | 13.11 | a2-plan | FAUTES 01-07 @f9e7818484 | EN PROD — f9e7818484 ancêtre de PROD |
+| SUIVI-PROD.md:19 | 13.11 | a2-gestes | T18 sauvegardes m1/t18-sicherung-1113 @cb8000f4a5 (→ 38) | EN PROD (squash 38) — cb8000f4a5 ancêtre de 945914d17c ; supabase/migrations/20261113432700_t18_sicherung_robot.sql |
+| SUIVI-PROD.md:20 | 13.11 | a2-gestes | lot a2-gestes @9300887d15 | EN PROD — 9300887d15 ancêtre de PROD |
+| SUIVI-PROD.md:21 | 13.11 | s-rouges37 | rouges @9c6995d749 / p086 @305194620c | EN PROD — les deux têtes ancêtres de PROD |
+| SUIVI-PROD.md:22 | 13.11 | s-noms37 | noms37 @a1cdfba2b0 | EN PROD — a1cdfba2b0 ancêtre de PROD |
+| SUIVI-PROD.md:23 | 13.11 | s-wagons37a | Plansperre, LN box @588f00b69f | EN PROD — 588f00b69f ancêtre de PROD |
+| SUIVI-PROD.md:24 | 13.11 | s-wagons37b | T40, decor, km @ca94bc5303 (→ 38) | PAS EN PROD — ca94bc5303 ni ancêtre de PROD ni du 38 ni du 39 ; km-kopfzahl EN PROD par une autre tête (src/modules/dispoteam/komm/KommTeam.jsx:359) ; T40 : montage T40/D1/D14 au 39 (verdict M4 03:33Z) |
+| SUIVI-PROD.md:25 | 13.11 | s-droits37 | SICHT-02, lohn-05 @6a9f4dd36f ; droits-03 @18fa264373 (DEMANDE) | EN PROD — 6a9f4dd36f ancêtre de PROD ; 18fa264373 EN PROD (squash 38) |
+| SUIVI-PROD.md:26 | 13.11 | s-lib37 | 01c, A2' @30551c3e8f | EN PROD — 30551c3e8f ancêtre de PROD |
+| SUIVI-PROD.md:27 | 13.11 | s-ki37 | smart-ki @3af1091e43 (→ 38) | PAS EN PROD — 3af1091e43 ancêtre du 39 seulement |
+| SUIVI-PROD.md:28 | 13.11 | s-lohn04 | lot 1 @73b8e70f30, paie @60fd119355, C6 @a5c64b3738 (→ 38) | lot 1 PAS EN PROD (39 seulement : 73b8e70f30) ; paie @60fd119355 PAS EN PROD (ni PROD ni 38 ni 39) ; C6 @a5c64b3738 EN PROD (squash 38) |
+| SUIVI-PROD.md:29 | 13.11 | s-maplan37 | maplan @d7075a634c | EN PROD — d7075a634c ancêtre de PROD |
+| SUIVI-PROD.md:30 | 13.11 | s-secu37 | T24 + banc @28120c988c | EN PROD — 28120c988c ancêtre de PROD ; supabase/migrations/20261113432310_t24_notification_upsert_gruppe.sql |
+| SUIVI-PROD.md:31 | 13.11 | a2-durch | durch @8c3519df77 | EN PROD (squash 38) |
+| SUIVI-PROD.md:32 | 13.11 | a2-partiels | partiels @983d589c16 (06 → 38) | EN PROD — 983d589c16 ancêtre de PROD ; la part 06 : non prouvée ici |
+| SUIVI-PROD.md:33 | 13.11 | a2-droits | droits-01 @9995e282a6 | EN PROD — 9995e282a6 ancêtre de PROD |
+| SUIVI-PROD.md:34 | 13.11 | a2-sql | 03-05 @0bba6453ff | EN PROD — 0bba6453ff ancêtre de PROD |
+| SUIVI-PROD.md:35 | 13.11 | a2-ma | ma @51a14a08dc | EN PROD — 51a14a08dc ancêtre de PROD |
+| SUIVI-PROD.md:36 | 13.11 | a2-outils | fix @4a5d554c54 ; premier tour @9e10e2f557 | EN PROD — les deux têtes ancêtres de PROD |
+| SUIVI-PROD.md:37 | 13.11 | a3-app | T4-02 → 38 ; wagon @3520804e50 | wagon EN PROD — 3520804e50 ancêtre de PROD ; T4-02 : non prouvé ici |
+| SUIVI-PROD.md:42 | 13.11 | ba-12 | T04 v2 @d1b9158369 | EN PROD — d1b9158369 ancêtre de PROD |
+| SUIVI-PROD.md:43 | 13.11 | ba-13 | uk-06/07, t06, T02 @b7925f6002 | uk-06/07 et t06 EN PROD (b7925f6002 squash 38 ; 20261113432320) ; T02 : liens ⑧ encore rouge = PAS EN PROD |
+| SUIVI-PROD.md:44 | 13.11 | ba-17 | T47/W2 FZ férié @5c62902551 | EN PROD — 5c62902551 ancêtre de PROD |
+| SUIVI-PROD.md:45 | 13.11 | ba-20 | G20 @9e1c2b5e86 ; T48 v2 @4231a7dce1 | G20 EN PROD (9e1c2b5e86 ancêtre de PROD) ; T48 PAS EN PROD (4231a7dce1 hors PROD/38/39 ; T48 sur le 39 : 20261113432760) |
+| SUIVI-PROD.md:46 | 13.11 | ba-21 | T05/T09 @1d9eacaad1, T51 @7b5ec4de38 | EN PROD — les deux têtes ancêtres de PROD (T05 : voir ORDRE.md:31, tête bed76aabdd PAS EN PROD) |
+| SUIVI-PROD.md:47 | 13.11 | ba-22 | T10 @15b3c7ea53 ; T07 @c1418bcfd5 ; T42 @5784412db8 ; perf b1 → 38 | T10 PAS EN PROD (15b3c7ea53 hors PROD/38/39) ; T07 EN PROD (squash 38) ; T42 EN PROD (5784412db8 ancêtre de PROD) ; perf b1 (431160) PAS EN PROD |
+| SUIVI-PROD.md:48 | 13.11 | ba-23 | T51 @263f5914c0 | EN PROD — 263f5914c0 ancêtre de PROD |
+| SUIVI-PROD.md:49 | 13.11 | ba-24 | T15, T22 @089c43b328, @d733536472 ; file:* Dispo après 431440 | T15/T22 EN PROD (les deux têtes ancêtres de PROD) ; file:* Dispo PAS EN PROD (431440 absent de PROD et du 39) |
+| SUIVI-PROD.md:53 | 13.11 16:35Z | M4 | TRAIN 37 en prod @3bba51ba4b | EN PROD — 3bba51ba4b ancêtre de PROD |
+| SUIVI-PROD.md:55 | 13.11 18:29Z | M4 | HOTFIX Quelle fehlt Dokumente @51b741141d | EN PROD — 51b741141d ancêtre de PROD |
+| SUIVI-PROD.md:56 | 13.11 20:08Z | M4 | Déploiement groupé @4c2d28014c : CSS LN + Lage + onglets Postfach @46aa3b5aad, Sakra-Kanal @8fb128851d, ArbZG GF + pause | EN PROD — 4c2d28014c, 46aa3b5aad, 8fb128851d ancêtres de PROD |
+| SUIVI-PROD.md:58, :60 | 13.11 20:22–21:22Z | M4 | 326 komm:anfragen_nur_mit_recht remise à aus puis rallumée ; 307, 334 an | valeurs = données de prod (registre M4) |
+| SUIVI-PROD.md:59 | 13.11 21:04Z | M4 | Déploiement n°2 @46b5f01613 : perf index @af47370afa, plan-update @05751add35, crédit | EN PROD — 46b5f01613, af47370afa, 05751add35 ancêtres de PROD |
+| SUIVI-PROD.md:61 | 13.11 22:32Z | M4 | migration 20261113432670 posée ; clé kraftstoff:anfrage_korrektur aus | EN PROD — supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql |
+| SUIVI-PROD.md:62–68 | 13.11 22:34Z → 14.11 02:03Z | M4 | poses n°3 @dcbc08928a, n°4 @718cd806cf, n°5 @4220f6b695, n°6 @9af8019d5b, n°7 @1c3b16b892, n°8 @41551759f5 ; clés lohn:ohne_pause_schicht, material:ausgabe_ablage_foto, rechnung.register_v5 = an | EN PROD — les 6 têtes sont ancêtres de PROD ; valeurs des clés = données de prod |
+| SUIVI-PROD.md:69 | 14.11 03:05Z | M4 | TRAIN 38 (squash) @d1566eb86a, FILE-38 v2 (24) | EN PROD — d1566eb86a ancêtre de PROD (86cba9abef) |
+| SUIVI-PROD.md:70 | 14.11 03:24Z | M4 | migration 20261113433070 (D8 ①) posée, AUS | posée en base ; le fichier 20261113433070 n'est PAS dans l'arbre de PROD @86cba9abef (git ls-tree) : à faire entrer dans le code au prochain train |
+| SUIVI-PROD.md:71 | 14.11 04:04Z | M4 | n°9 : lnp3 + ArbZG @86cba9abef ; 432680 | EN PROD — 86cba9abef ; supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql |
+| SUIVI-PROD.md:72 | 14.11 04:44Z | M4 | migration 20261113433080 (D8 ②) posée, AUS | posée en base ; fichier 20261113433080 absent de l'arbre de PROD @86cba9abef : à faire entrer dans le code |
