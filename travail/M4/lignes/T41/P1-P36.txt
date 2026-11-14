@@ -1,0 +1,9 @@
+# P1 P36 (B5) · train 41 · couloir LE-b · M3.paiea39 · branche m3/t41-le-b-1114
+# Remplacement d'UNE ligne, sans insertion. Numéro lu sur le candidat e0744362ca.
+fichier : src/lib/backup.js
+ligne : 320
+ancienne ligne EXACTE :
+  "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe",
+nouvelle ligne :
+  "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe", "state:urlaubkuerzung",   // B5 13.11.2026 : la décision du Lohnmanager sur la réduction du droit à l'Urlaub (lohn/urlaubKuerzungRepository.js) — même place que la Freigabe, même raison
+raison : la clé neuve state:urlaubkuerzung (écrite par src/modules/lohn/urlaubKuerzungRepository.js) entre dans la sauvegarde. Source : m3/b5-entscheidung-39-1113, commit b5c8ad03a7.
