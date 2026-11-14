@@ -699,3 +699,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:13Z
 - cand40 @e90755a8e5 vérifié (gel 2e374e8ba3, P04–P07, R2 voie b ; 0 trailer, anteilig 0 ; t12 6/6). Tête passée à ASM-41-42 pour la cascade 40 → 41. Reste au 40 : FZ-06 sous clé (M5), 432590 + kvEigen UK-01, épingle e1-maplan.
+
+## 13:14Z — kontrollen rendu
+- m4/t39-kontrollen-1114 @88723899cf (DIAG) vérifié : base bb2bd27e98, 12 fichiers, 0 jeton, 0 trailer, 0 expect retiré, fusion avec 2e374e8ba3 OK ; kontrollen 10/10, motif 5/5. SOCLE relit → M4 fusionne.
+- 2 recalages de nombres (gs0-d2 300→303, m4-rejeu 562→565) → décision M4 (reco : DIAG, même branche).
+- Défaut en prod : ba04-8 (ausDurchfuehrungErledigen sans appelant) → M4 (item TROUS). Domaene « app » des Tankbelege → M4.
+- RAPPELS : liens à refaire sur le gel avec kontrollen.
