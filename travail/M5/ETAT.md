@@ -13,7 +13,7 @@ Mis à jour : 14.11 08:56Z
 | M2.chef-serveur-2 | 40 : KS-09 rendu (89890820e0). 41 : KS-10 poussé (AUS kraftstoff:offline_wartet_netz) ; suite KS-11, KS-08, KS-04, KS-07, KS-12 | EN COURS | m5/t41-c5-1114@f2aafb515d | KS-11 |
 | M1.a2-ma | C6a (12:43Z) : m5/t41-c6a-1114 = P64 + FZ-04 + FZ-02 + GF-11 + FZ-07 RENDU (lecteurs verts) ; FZ-06 @cde3b218d8 ; FZ-01/FZ-10/FZ-12 retirés ; FZ-11 ligne chez l'assembleuse | RENDU | m5/t41-c6a-1114@7f8a535b91 | SQL GF-11 (M1.a3-sql) ; lignes + 3 bancs FZ-07 chez C6b |
 | M2.s-droits37 | (12:45Z) RENDU P24, P64 FG, FZ-08 (+T41/FZ-08.txt), FZ-07+FZ-09 (+T41/FZ-09.txt) ; en cours lecteurs bis P24 ; puis P65, P84–P86 | EN COURS (code) | m5/t40-p24-1114@493da1b63a ; m5/t41-c6b-1114@7a074629e0 | branche client P19 (M3) ; liste des 12 lignes E5 |
-| M1.ba-22 | 41 C7 Material : MT-08 fini (clé AUS material:transfer_grau_mit_grund), 12:32Z ; MT-05 commencé | RENDU MT-08 | m5/t41-material-1114@43e97fe601 | décision propriétaire : le Teamleiter doit-il voir le bouton grisé ? |
+| M1.ba-22 | 41 C7 : MT-08 et MT-05 finis (12:54Z) ; MT-01 commencé | RENDU MT-08, MT-05 | m5/t41-material-1114@181d657814 | 3 rouges rueckweg-im-passage sur la tête du gel, pas de moi |
 | M1.ba-18 | 12:19Z · UK-01 (T40) | RENDU | m5/t40-uk-01-1114@fe80ed4f43 | lignes backup.js l.279 + kvEigen.js l.38 dans lignes/T40/UK-01.txt (a2-droits) ; ProfilMaquette.jsx (ecran MA) hors couloir : a placer |
 | M2.s-noms37 | P57 + P18 D5 (part Verwaltung) | RENDU | m5/t41-c9-1114@388b212188 ; m5/t40-p18-verw-1114@6e7170e233 | VW-05 hors couloir ; 2 décisions du C ; recaler t39-rouges ? |
 | M1.a3-sql | T41 : FZ-03, GF-11, UK-09, ST-12 rendus | ATTENTE | m5/t41-sql-1114@b2545316d6 | 4 numéros de migration (M4) |
