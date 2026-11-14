@@ -112,3 +112,88 @@ Identité git de la fenêtre depuis le 14.11 : `-c user.name=SOCLE -c user.email
 - Un identifiant appelé se résout jusqu'à sa DÉCLARATION DANS LE FICHIER avant d'affirmer ce qu'il
   fait : un fichier peut redéfinir un helper (par ex. un `logEreignis` local qui impose son domaine)
   et le défaut de la bibliothèque n'est alors pas celui qui s'applique.
+
+## FINAL 18:07Z — gel de la fenêtre
+
+Écrit au « GEL SOCLE-RESEAU » (18:03Z). Rien de neuf n'a été codé après le gel ; les trois
+relectures tierces en cours ont été TERMINÉES et rendues avant d'écrire cette section.
+Tous les sha ci-dessous sont mesurés par `git ls-remote origin`, 14.11.2026 18:07Z.
+
+### Branches de la fenêtre sur origin (inchangées depuis §3)
+
+| branche | sha | état |
+|---|---|---|
+| `m4/t40-socle-1114` | `d3882d13ba` | poussée, rien en attente |
+| `m4/t41-socle-1114` | `39c2b04a70` | poussée, rien en attente |
+| `m4/t41-socle-demo-1114` | `66d70d5597` | poussée ; reprise par l'assembleur (§4.1) |
+| `m4/t41-urgence1410-epingle-1114` | `b6bd2b5038` | poussée ; reprise par l'assembleur (§4.2) |
+| `m4/t42-socle-1114` | `063ff0d2e8` | poussée ; arbre de travail propre, index vide, HEAD = ce sha |
+
+Rien d'autre n'est local : aucun commit non poussé, aucun `stash`, aucun arbre détaché
+(les deux `git worktree` ouverts pour les relectures du jour ont été retirés).
+
+### Outils de la fenêtre, maintenant sur le bus
+
+`travail/M4/outils-SOCLE-RESEAU/` — quatre outils + la méthode des relectures tierces
+(`LISEZMOI.md` : arbre détaché, piège de l'index, discipline de mutation, mutation du MONDE
+plutôt que d'une migration posée). Tous joués avant d'être écrits ; chemin d'arbre en argument.
+
+### Relectures tierces — FAITES, verdicts rendus à la coordination
+
+| sujet | branche@sha | base | verdict | rendu |
+|---|---|---|---|---|
+| B14, part serveur (banc) | `m4/t42-sql-b14-1114@68a748a8e6` | `89d92b94da` | **OUI** | 17:38Z, accusé 17:41Z |
+| P48 + P94 (catalogue des droits) | `m4/t42-droits-p48-1114@c69231f4d5` | `9982329b92` | **OUI** | 17:57Z (+ complément 18:03Z), accusé 18:01Z |
+| VW-04 (masque médical client) | `m4/t41-vw04-maske-1114@21791cbf0d` | `9602fc82b9` | **OUI** | 18:03Z |
+
+Preuves derrière chaque OUI, pour qui reprend le dossier :
+- **B14** : banc 10/10 ; droits de production chargés (1864 lignes) ; `dokumente.medizinisch.select`
+  tenu par exactement administrator / geschaeftsfuehrung / verwaltung = la partition du banc ;
+  mutation du MONDE ④ (garder `20261106120500` au lieu de l'ôter) → ④ seul rouge ; ① non muet
+  puisque ③ passe pour les quatre mêmes profils.
+- **P48/P94** : texte client = texte de la migration octet pour octet (outil
+  `catalogue-vs-migration.py`, VERT sur 433310 et 433490) ; bloc W4 len 82627 / sha 8ac87d79…
+  IDENTIQUE base et branche et `saatFehlt()` vide (outil `w4-bloc-empreinte.mjs`) ;
+  `standardMatrix()` sur 16 profils **+3 / −0** (outils `standard-matrix-*`) ; 6 fichiers 30 verts
+  puis 114 fichiers 1950 verts ; 4 mutations, chacune 1 rouge au bon endroit (dont « SERVER_GEPRUEFT
+  retiré » → c15-e21 rouge, donc la liste est MESURÉE contre le serveur, pas déclarée).
+- **VW-04** : inertie sous AUS prouvée à la RÉFÉRENCE (`maDokumente` est la même liste, sans carte,
+  sur « ein / aus / true » et sur lecteur qui jette) ; porte du droit inchangée à l'entrée de
+  `medizinSicht` (un seul `hatRecht`, repli 040770) ; `schalterAn` lecteur pur ; rien ne mute la
+  liste derrière `DOK_CACHE` (toutes les écritures du dépôt refont le tableau ; le seul cas
+  d'identité survivante est la moitié `typen` de la clé, que la clause ⑨ rejoue) ; 33 verts sur les
+  3 bancs du masque, 1469 verts sur tout `verwaltung/__tests__` ; mutations : branche AUS retirée
+  → les 3 clauses AUS rouges, clé du cache amputée → ⑨ rouge.
+
+Deux remarques transmises avec le verdict VW-04, non bloquantes et HORS couloir :
+`src/modules/dokumentation/buecher/verwaltung.js:98` lit `d.prueferName || d.pruefung.von ||
+d.pruefung.wer` pour la colonne « Geprüft von » avec son propre masque de types, sans passer par
+`medizinSicht` : même interrupteur AN, le nom du prüfer y reste lisible (fuite PRÉEXISTANTE, à
+nommer si K09.15b doit être clos) ; et la fiche de l'interrupteur annonce encore une part serveur
+à venir, périmée depuis la décision « B14 serveur = déjà couvert par 120500 ».
+
+### Alerte laissée au train (ni mon couloir, ni VW-04)
+
+`src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js:258` est **rouge
+sur la base du 41** : `lignes("../../unterkunft/repository.js").length` attendu 2532, mesuré
+**2643**. VW-04 ne touche pas `unterkunft/` (4 fichiers au diff), donc le fichier est identique à
+sa base : un lot d'unterkunft a grossi le fichier sans remettre l'ancre.
+
+### À faire après la reprise
+
+1. **TROUS D7-BANC** (porteur : cette fenêtre, SEULEMENT après le train 43, rien avant) :
+   (a) le `.catch` qui avale la réponse de la porte dans le cas (d) existant ;
+   (b) `antraege` / `sonstige_antraege` répondent « aus » sous EIN — c'est la garde **Eigen** de
+   KERN v2i (`20261101565000_zeile_a_kern_v2i_waechter.sql` l.133-134), DOCUMENTÉ, pas un défaut ;
+   (c) deux conditions mortes l.373 et l.441 ;
+   (d) le cas (d) que j'ai ajouté devrait séparer le « aus » de l'interrupteur du « aus » d'Eigen.
+2. **Rejeu éventuel d'`audit-schirm-rendu`** quand les parts ② et ③ sont livrées, sur feu de la
+   coordination (diagnostic des 4 rouges et le correctif déjà écrit `349bcba8d0` sont au §4).
+3. Les deux correctifs §4.1 et §4.2 attendent la reprise par l'assembleur, pas une action d'ici.
+
+### Messages non traités, attentes
+
+AUCUN : la file de la fenêtre est vide au moment du gel (dernier message lu 18:04Z, répondu).
+Aucune relecture n'est en cours ; aucune branche n'est attendue ; rien n'est demandé à personne,
+sauf la relève du point « à faire » ci-dessus. La fenêtre n'allume, ne pose, ne déploie rien et
+n'a jamais ouvert la production ni le staging.
