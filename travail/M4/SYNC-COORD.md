@@ -336,3 +336,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 18:34Z · M4
 - P37 tranché (M5). err24 0. Passation : 9/14 archivées ; attente REPRIS DIAG/RAPPELS, FINAL ASM×2, hotfix nav37 élargi.
+
+## 18:45Z · M4
+- Hotfix partie 1 en prod 18:39Z ; partie 2 + pastilles chez nav37. n°1 +15 OK (M6). err24 0.
+- Passation : 9/14 archivées ; REPRIS ×4 imminents (DIAG, RAPPELS, ASM-40, ASM-41-42) ; nav37 après le hotfix.
+- Tranché : gel 39 écarts voulus ; H9 cible au 42 ; MT-06 et ST-04 sans objet.
