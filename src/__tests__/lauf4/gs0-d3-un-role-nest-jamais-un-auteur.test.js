@@ -63,13 +63,23 @@ beforeEach(async () => {
 });
 
 describe("LAUF 4 · GS-0 · D3 ⑤ un rôle n'est jamais un auteur", () => {
-  it("① LE DÉFAUT, reproduit : « stammdaten » gagne sur la session qui est connue", async () => {
+  //  14.11.2026 · P3 P52 part 1 (M3.plan-b, train 41) — CE TÉMOIN EST RETOURNÉ.
+  //  Il reproduisait le défaut par le SECOND chemin : les deux sites d'App.jsx
+  //  ne portent plus le littéral (④ ci-dessous, lot gate-sweep-0 du 25.10), mais
+  //  la PORTE, elle, acceptait encore un nom de magasin que n'importe quel autre
+  //  appelant lui passerait. GS④ (t10-gs-audit @90b2935986, 24.10) la ferme à son
+  //  tour : `akteurPerson` écarte désormais le nom de MAGASIN comme il écartait
+  //  déjà les mots de rôle, et la maison retombe sur la personne de session.
+  //  Le défaut n'est donc plus reproductible — c'est ce que ce banc mesure
+  //  maintenant. Les assertions ②, ③ et ④ ne bougent pas.
+  it("① LE DÉFAUT EST FERMÉ À LA PORTE AUSSI : « stammdaten » ne gagne plus sur la session connue", async () => {
     await semerUneCase();
     const n = await distanzRepository.adresseGeaendert({ alt: ALT, neu: NEU }, "stammdaten");
     expect(n).toBeGreaterThan(0);              // une case a bien été retirée
     const e = await ligne();
-    expect(e.akteur).toBe("stammdaten");       // un MODULE dans la colonne de la personne
-    expect(e.akteur).not.toBe(PERSONNE.name);
+    expect(e.akteur).not.toBe("stammdaten");   // un MODULE ne signe plus
+    expect(e.akteur).toBe(PERSONNE.name);      // la personne de session reprend sa colonne
+    expect(e.rolle).toBe("einsatzleiter");     // et le rôle garde la sienne
   });
 
   it("② le correctif : avec `null`, la maison retombe sur la personne de session", async () => {

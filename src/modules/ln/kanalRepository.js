@@ -116,7 +116,7 @@ const _kanalRepositoryRoh = {
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
     await logEreignis({ domaene: "ln", aktion: msg.typ === "bericht" ? "sakra_bericht" : "sakra_nachricht",
-      akteur: vonName || vonRolle || "Kanal",
+      akteur: vonName || null, rolle: vonRolle || null,   /* F4 (M4 T42, 14.11.2026 ; GS④ AUDIT BEWEIS-BANC-2026-12-16:96) — « Kanal » N'A JAMAIS PARLÉ : la colonne de la personne se remplissait par `vonName || vonRolle || "Kanal"`, trois choses de nature différente dans un seul tiroir. Mesuré sur le geste réel : Carla Ihde poste au canal, son envoi ne nomme pas son auteur (l'écran le remplit, l'appel du Drehbuch non), et le Verlauf a inscrit « Kanal » — un LIEU — comme auteur de la parole. Le n°159 a tranché ce partage et `logEreignis` le tient : la PERSONNE dans `akteur`, le RÔLE dans `rolle`, et sans personne dictée c'est l'acteur de session qui est nommé (verlauf.js:507). */
       ref: msg.schichtRef ? `${msg.schichtRef.weekTag}|${msg.schichtRef.bi}|${msg.schichtRef.tag}` : null,
       details: { an: msg.anListe ? msg.anListe.map((z) => z.name || z.id).join(", ")
           : (msg.an ? (msg.an.name || msg.an.id) : "alle"),
@@ -144,7 +144,7 @@ const _kanalRepositoryRoh = {
     const msg = { ...alt, zurueckgenommen: { am, von: vonName || alt.vonName || null, grund: clean(grund) } };
     const neu = { ...store, messages: store.messages.map((m) => (m && m.id === id ? msg : m)) };
     await sSet(SAKRA_KANAL_KEY, neu);
-    await logEreignis({ domaene: "ln", aktion: "sakra_nachricht_zurueckgenommen", akteur: vonName || alt.vonName || "Kanal",
+    await logEreignis({ domaene: "ln", aktion: "sakra_nachricht_zurueckgenommen", akteur: vonName || (String(alt.vonName || "").trim() === "—" ? null : alt.vonName) || null,   /* F4 : même défaut, même fichier — le retrait d'un message inscrivait aussi « Kanal » dans la colonne de la personne. La source GS④ ne corrigeait que l'envoi ; le retrait est du même périmètre (F4 : distanz, fuhrpark, kanal). MESURÉ EN ÉCRIVANT LE BANC : se rabattre sur le nom PORTÉ PAR LE MESSAGE ne suffit pas — quand l'écran n'a pas nommé l'auteur, `baueNachricht` y pose le tiret de remplissage (kanal.js:127, `vonName || "—"`), et le Verlauf inscrivait « — » : un tiret n'est pas une personne, on le laisse donc tomber pour que l'acteur de session soit nommé (verlauf.js:507). Le tiret reste intact dans le message et dans `zurueckgenommen.von`, que l'écran lit. */
       ref: id, vorher: "gesendet", nachher: "zurueckgenommen", grund: clean(grund),
       details: { text: String(alt.text || "").slice(0, 120) || null, dateien: (alt.dateien || []).length, gesendet: alt.ts || null } });
     invalidate();

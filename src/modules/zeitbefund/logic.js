@@ -306,6 +306,16 @@ export function leererZeitbefund({ sid = "", tag = "", person = null, ort = null
     plan: null,          // règle ① : jamais réécrit
     versprechen: null,   // la Bestätigung — une PROMESSE, pas un constat
     praesenz: { status: "offen", grund: null, quelle: null },
+    // 14.10.2026 · LAUF 4 · D1 — L'ÉTAT DE TRAJET DU TÉLÉPHONE, À PART.
+    // `state:anwesen` porte, dans la MÊME case que la présence, l'état de
+    // déplacement (`FAHRT_STATUS`, einbindung.js) : `unterwegs`, `vorort`,
+    // `feierabend`. Ce n'est NI une présence NI une absence au sens de la
+    // clause 226 — « unterwegs » ne dit pas qu'un homme a travaillé, il dit
+    // qu'il roule. Le recopier dans `praesenz.status` faisait passer la
+    // journée pour renseignée devant la clôture du mois (constat ④ de M4).
+    // Il voyage donc sous son propre nom, et `null` veut dire « le magasin
+    // ne porte aucun état de trajet », jamais « il est rentré ».
+    fahrt: null,
     ist: null,           // règle ② : muet ≠ zéro heure
     durchfuehrung: { status: "offen", grundId: null, notiz: null, quelle: null },
     abwesenheit: null,

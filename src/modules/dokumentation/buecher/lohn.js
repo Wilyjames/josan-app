@@ -51,7 +51,8 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       jeMa.get(name).push({ monat, A });
     }
   }
-  const freigabeVon = (monat, name, maId) => freigaben.find((f) => f && clean(f.monat) === monat && (clean(f.name).toLowerCase() === name.toLowerCase() || (maId && f.mitarbeiterId === maId))) || null;
+  const gleichePerson = (maId, andereId, name, andererName) => (maId && andereId ? andereId === maId : clean(andererName).toLowerCase() === name.toLowerCase());   // m1/ba-04 (FAUTE M2 lohn.md:108) : deux identifiants → eux seuls décident ; le nom reste le repli d'une ligne sans identifiant
+  const freigabeVon = (monat, name, maId) => freigaben.find((f) => f && clean(f.monat) === monat && gleichePerson(maId, f.mitarbeiterId, name, f.name)) || null;
   const klaerungVon = (monat, name) => klaerung.filter((k) => k && clean(k.monat) === monat && clean(k.name).toLowerCase() === name.toLowerCase());
   // 16.10.2026 · BUGS-947 S112-8 — `null === null` ATTRIBUAIT LES HEURES DE
   // BUREAU D'AUTRUI. Quand la ligne de paie ne porte pas d'identifiant, `maId`
@@ -61,7 +62,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   // les deux cotes existent ; le nom, lui, reste le second chemin.
   // (Demande des donnees inhabituelles : une ligne de paie sans identifiant.)
   const bueroVon = (monat, maId, name) => buero.filter((b) => b && String(b.datum || "").slice(0, 7) === monat
-    && ((maId && b.maId === maId) || clean(b.maName).toLowerCase() === name.toLowerCase()));
+    && gleichePerson(maId, b.maId, name, b.maName));   // un homonyme (autre maId) ne prête plus ses heures de bureau
 
   const objekte = [];
   const auff = [];

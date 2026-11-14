@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sSeriell, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
@@ -49,7 +49,7 @@ import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
 import { logEreignis } from "../../lib/verlauf.js";
-import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // V-03 (rev-chat) : import DYNAMIQUE sous DEV, comme gruppen.js   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -196,6 +196,17 @@ export function istRejeuKollision(error) {
   const t = String(error.message || "") + " " + String(error.details || "");
   return /nachrichten_sende_schluessel_unique|sende_schluessel/i.test(t)
     && /duplicate|unique|bereits/i.test(t);
+}
+
+// V-03 (rev-chat, 11.11) : dans le monde palette (DEV, ?dev=ma&welt=palette), les fils annoncés par le seed Team
+// (SEED_MA_TEAM_B1.faeden[konvId]) montrent leurs messages, en plus de ceux qu'on y envoie. Rien n'est écrit au magasin.
+// paletteLaden est un import DYNAMIQUE sous DEV : en production il rend null, et le seed n'entre pas au bundle.
+async function mitPaletteFaden(konvId, liste) {
+  let faden;
+  try { const pm = await paletteLaden(); const pal = pm && pm.paletteTeam(); faden = pal && pal.faeden && pal.faeden[konvId]; } catch { faden = null; }
+  if (!Array.isArray(faden) || !faden.length) return liste;
+  const seed = faden.map((m, i) => ({ ...baueChatNachricht({ id: `pal-${slug(konvId)}-${i}`, text: m.text, vonName: m.von, vonId: m.von, ts: m.ts }), demo: true }));
+  return sortNachrichten({ messages: [...seed, ...liste.filter((m) => !String(m.id || "").startsWith("pal-"))] });
 }
 
 // ============================================================
@@ -382,12 +393,12 @@ const kv = {
   async nachrichten(konvId) {
     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
     const schonGelesen = vorrat ? await vorrat : null;
-    if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
+    if (schonGelesen) return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(schonGelesen)));
     const speicher = [];
     for (const id of await fadenIds(konvId)) {
       speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
     }
-    return sortNachrichten(zusammenLegen(speicher));
+    return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(speicher)));
   },
   async senden(konvId, msg) {
     // A5 — la règle du vide est PURE depuis le 02.09.2026 (les deux backends
@@ -877,7 +888,7 @@ const tables = {
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
-      .eq("konversation_id", kid).neq("autor_id", uid);
+      .eq("konversation_id", kid).or(`autor_id.is.null,autor_id.neq.${uid}`);   // S-KOMM-22 (rev-chat) : neq écartait autor_id NULL (compte supprimé) — ces messages n'étaient jamais non lus
     if (seit) q = q.gt("created_at", seit);
     // 02.09.2026 (agents) : un `count` undefined (requête refusée) devenait
     // « zéro non-lu ». Un refus n'est pas un zéro — on le dit.
@@ -963,14 +974,53 @@ function nachrichtSchluessel(ergebnis, msg) {
   return clean(gesetzt) || clean(msg && msg.sendeSchluessel) || null;
 }
 
-/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi. */
+/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — ET LA PROMESSE COUVRE AUSSI LA
+ *  FABRIQUE DU LOT, PAS SEULEMENT SON ENVOI.
+ *
+ *  Le `try` ne tenait que l'ÉMISSION. Mais le lot se bâtit DANS l'appel
+ *  (`laeuteAlle(chatNachrichtNotifs({ … }))`) : une donnée de cloche
+ *  inattendue levait donc AVANT d'entrer ici, et l'exception remontait de
+ *  `dispoSenden` — c'est-à-dire APRÈS `fassadeSenden`, sur un message DÉJÀ
+ *  ÉCRIT, que l'écran annonçait ensuite perdu (« Die Nachricht konnte nicht
+ *  gesendet werden. ») en ne prévenant personne. La garde existait et elle
+ *  était juste ; elle était d'un cran TROP TARD.
+ *
+ *  Mesure qui l'a nommé : `BEWEIS-BANC-2026-12-13.jsonl`, geste
+ *  `2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3` —
+ *  « (empfaenger || []).map is not a function ».
+ *
+ *  On accepte donc aussi une FONCTION qui bâtit le lot, et on la joue à
+ *  l'abri : aucune donnée de cloche, quelle qu'elle soit, ne peut plus
+ *  dé-écrire un message écrit. La forme liste reste acceptée telle quelle.
+ */
 async function laeuteAlle(notifs) {
-  if (!Array.isArray(notifs) || !notifs.length) return;
   try {
+    const lot = typeof notifs === "function" ? notifs() : notifs;
+    if (!Array.isArray(lot) || !lot.length) return;
     const { notificationsRepository } = await import("../notifications/repository.js");
-    await notificationsRepository.sendeAlle(notifs);
+    await notificationsRepository.sendeAlle(lot);
   } catch (e) { console.warn("[chat] Benachrichtigung", e); }
 }
+
+/** Les hommes à prévenir, quelle que soit la forme que l'appelant a donnée.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — « RIEN » N'EST PAS « PAS UNE
+ *  LISTE », et la porte lisait l'un pour l'autre.
+ *
+ *  `(empfaenger || []).map(…)` se gardait de l'ABSENCE et pas de la FORME.
+ *  L'écran passe une LISTE de personnes, trous compris — `partnerAus` rend
+ *  null sur un nom qu'il ne reconnaît pas (`DispoChatFaeden.jsx:220`) — et un
+ *  appelant qui ne prévient QU'UN homme écrit naturellement son id. Les deux
+ *  intentions sont claires, aucune ne mérite une TypeError : on accepte une
+ *  liste ou un seul, une personne ou un id, et on écarte les trous comme
+ *  avant. Ce qui n'est pas accepté ne l'est toujours pas : rien ne sonne.
+ */
+const empfaengerMaIdsVon = (e) => (Array.isArray(e) ? e : e == null ? [] : [e])
+  .map((pp) => (typeof pp === "string" ? pp : pp && pp.id))
+  .map((x) => clean(x))
+  .filter(Boolean);
 
 /** §11.1 — ouvrir un fil SOLDE ce qu'il restait à y lire pour CE lecteur.
  *  L'émetteur retire avec la marque qu'il a écrite (`chat:<konv>:…:<kanal>`) :
@@ -1139,7 +1189,7 @@ const _chatRepositoryRoh = {
       const t = faktFadenRollen(konvId);
       const andere = (t ? t.rollen : []).filter((x) => x !== clean(drole));
       const m0 = msg || {};
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: clean(m0.fakt && m0.fakt.id) || "",
         vonRolle: drole || null,
@@ -1173,7 +1223,7 @@ const _chatRepositoryRoh = {
       try {
         await _chatRepositoryRoh.reaktivieren(konvId, { akteur: m0.vonName || null, automatisch: true });
       } catch (e) { console.warn("[chat] reaktivieren", e); }
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: t.abteilung.label,
         vonRolle: drole || null,
@@ -1184,7 +1234,7 @@ const _chatRepositoryRoh = {
         msgId: nachrichtSchluessel(r0, m0),
         ts: (r0 && r0.msg && r0.msg.ts) || new Date().toISOString(),
         empfaengerRollen: [],
-        empfaengerMaIds: (empfaenger || []).map((pp) => pp && pp.id).filter(Boolean),
+        empfaengerMaIds: empfaengerMaIdsVon(empfaenger),
       }));
       return r0;
     }
@@ -1203,7 +1253,7 @@ const _chatRepositoryRoh = {
     // sont deux faits, et écraser le premier effacerait une consigne que
     // personne n'a lue.
     const m = msg || {};
-    await laeuteAlle(chatNachrichtNotifs({
+    await laeuteAlle(() => chatNachrichtNotifs({
       konvId,
       baustelle: m.baustelle || "",
       vonRolle: drole || null,
@@ -1370,19 +1420,42 @@ const _chatRepositoryRoh = {
       // attend un ayant droit, et le courrier se lit quand même.
       if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
         imIndex.add(konvId);
-        const repariert = await chatIndexEintragen(konvId);
-        // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
-        // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
-        // et c'est exactement la ligne qu'on cherchera le jour où un backup
-        // aura oublié une conversation (n°442). Seule une VRAIE réparation
-        // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
-        if (repariert && repariert.neu) {
-          try {
-            await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
-              vorher: "fehlt", nachher: "im Index",
-              details: { konvId, abteilung: t.abteilung || null } });
-          } catch (e) { console.warn("[chat] Verlauf", e); }
-        }
+        // 15.10.2026 (LAUF 4 · K1, défaut mesuré) — LA RÉPARATION RENTRE DANS
+        // LA FILE, ET LA LECTURE NE L'ATTEND PAS. Les deux contraintes sont
+        // vraies en même temps, et le code ne tenait que la seconde :
+        //  · `abteilungPosteingang` est déclarée `nurLesen` (`:1141`), donc
+        //    HORS de la file `chat:schreiben` — décision du 23.09, juste : une
+        //    lecture très fréquente ne doit pas attendre derrière `alsGelesen`
+        //    et les cloches (banc `be-2309-die-lesungen-stehen-nicht-in-der-schlange`) ;
+        //  · mais `chatIndexEintragen` (`:123-137`) fait `sGet` puis `sSet` sur
+        //    `state:chatindex` SANS sérialisation propre, et son autre appelant
+        //    `senden` (`:235`) est DANS la file. Deux chemins, une seule clef,
+        //    lecture-modification-écriture entrelaçable : une entrée d'index
+        //    pouvait se PERDRE — exactement le dommage que le n°442 nomme, « l'index
+        //    est le seul chemin du backup vers les blobs ».
+        // La réparation passe donc PAR LA FILE, et on l'attend : le banc du
+        // n°442 exige qu'elle soit faite au retour de la lecture (« le bureau
+        // répare l'index AU PASSAGE »), et la différer rendrait ce banc faux.
+        // Le coût est borné et il ne touche pas la décision du 23.09 : seule la
+        // branche de RÉPARATION entre dans la file — une fois par fil manqué —
+        // et le chemin ordinaire reste hors file, mesuré par le banc be-2309.
+        // `nurLesen` est une décision de FILE pour l'appelante, pas une
+        // promesse que rien ne s'écrit.
+        await sSeriell("chat:schreiben", async () => {
+          const repariert = await chatIndexEintragen(konvId);
+          // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
+          // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
+          // et c'est exactement la ligne qu'on cherchera le jour où un backup
+          // aura oublié une conversation (n°442). Seule une VRAIE réparation
+          // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
+          if (repariert && repariert.neu) {
+            try {
+              await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
+                vorher: "fehlt", nachher: "im Index",
+                details: { konvId, abteilung: t.abteilung || null } });
+            } catch (e) { console.warn("[chat] Verlauf", e); }
+          }
+        }).catch((e) => console.warn("[chat] index non réparé pour " + konvId + " :", e && e.message));
       }
       const letzte = messages[messages.length - 1];
       const bilanz = chatBilanz({ messages }, michId);

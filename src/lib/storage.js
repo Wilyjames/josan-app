@@ -17,7 +17,7 @@ export const istVerweigert=(fehler)=>{
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
 // 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
-const HALTEGRUENDE=new Set(["kollision","verweigert"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"]);
+const HALTEGRUENDE=new Set(["kollision","verweigert","veraltet"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert","veraltet"]);   /* QCM O3 (G5) : « veraltet » = une saisie hors ligne restee trop longtemps. Regle et frise a la FIN du fichier (le drehbuch cite ce fichier par numero de ligne). */
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
 //
@@ -458,7 +458,7 @@ function gleichGeschrieben(key,json,ent,teil){
   if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
   const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
-const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false;   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
+const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===false)||netzTotJetzt();   /* PR-off-l-03 suite (12.11) : réseau mort, onLine vrai — src/data/netzTot.js, interrupteur AUS */   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){const fremdImGeste=intern?intern.fremd:gesteFremd(key);   // PR-dispo-c-08 (11.11) : un geste `sSeriell` est ouvert sur la clé et sa lecture est déjà partie — CETTE lecture (relecture d'écran) ne touche pas sa version
     if(VERSIONS_GEPRUEFT.has(key)&&!ohneNetzJetzt()){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
@@ -609,8 +609,17 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
     if(typeof window.storage.getPraefix!=="function"){
       throw new Error("sGetPraefix : ce backend ne sait pas lire par préfixe");
     }
-    const r=await window.storage.getPraefix(praefix);
-    sitzungWiederDa();
+    // I3 (14.11.2026) — UNE LECTURE DE FAMILLE TOMBÉE SE DIT, comme dans
+    // `sGet` : `leseFehler.js` la garde sous la clef « <prefixe>* », l'écran
+    // peut donc dire « Konnte nicht geladen werden » au lieu de montrer une
+    // liste vide. Elle LÈVE ENSUITE comme avant — rien ne change pour
+    // l'appelant : c'est lui qui décide quoi faire de son ignorance, et
+    // l'archive tronquée reste interdite. Une lecture réussie efface le
+    // Lesefehler de la famille, toujours comme `sGet`.
+    let r;
+    try{r=await window.storage.getPraefix(praefix);}
+    catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}
+    sitzungWiederDa();leseFehlerFrei(praefix+"*");
     const zeilen=[];
     for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
       if(!z||typeof z.key!=="string"||z.value==null)continue;
@@ -1527,7 +1536,7 @@ async function ausstandSendenIntern(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
+    /* QCM O3 : zu alt → festhalten, NICHT senden, und nicht in den Selbst-Erledigen-Zweig unten fallen (der fuehrt zusammen und SENDET). Sie wartet auf `ausstandBestaetigen`, wie eine Kollision. G5 : hinter dem Schalter offline:ausstand_verfall (AUS) — AUS bleibt der Rejeu genau der heutige. DIE REINE FRAGE KOMMT ZUERST, der Schalter danach — und das ist kein Geschmack : `ausstandVerfallAn()` liest ueber backendFlag.schalterAnGemerkt, und das ruft `ladeKonfig()`, das eine ASYNCHRONE Kartenlesung anstoesst. Bei jedem Rejeu gefragt, faerbte das einen Bank eines anderen Korridors rot (lib/__tests__/agenten-konf2-S10 : `window.storage` blieb stehen, `vormerkenWeek` gab true statt false — gemessen 14.11). So gefragt, wird der Schalter nur beruehrt, wenn wirklich eine Zeile zu alt ist. */ if(o[key]&&o[key].grund!=="veraltet"&&ausstandVeraltet(o[key])&&ausstandVerfallAn()){ausstandGrundSetzen(key,"veraltet");o[key]={...o[key],grund:"veraltet"};} if(o[key]&&o[key].grund==="veraltet"&&ausstandVerfallAn())continue; if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&haltWegGeraeumt(key,o[key]))continue;/* H2 · 934 (tour 2 : AVANT la garde 888, qui sinon jetait au Papierkorb un cliché périmé et retirait de la file la saisie neuve d'un autre onglet) */if(o[key]&&o[key].grund==="verweigert"&&!rechteUnveraendert(o[key])){let sort="offen";try{sort=await ausstandSelbstErledigen(key,o[key],{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : l'entrée reste en file, retenue */}if(sort!=="beiseitegelegt")zurueckgehalten++;continue;}   /* H2 · 888 : droits changés (ou inconnus) depuis le refus → PAS de nouvel essai : mise de côté (Papierkorb, visible, « Wiederherstellen »), sinon retenue en file */
     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{if(await quittungErledigt(key,o[key],vorab.get(key))){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(istVerweigert(f)){if(teilSchluessel(key))teilVerweigertMerken(key,f);else ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] Zeilen-Tür lehnt ab — nicht erneut automatisch:",key);continue;}if(!netzFehler)netzFehler=f;continue;}}   /* PERF-0311 Zusatz ④ (03.11) : un refus définitif (42501/4xx) de la porte de la ligne n'est plus pris pour le réseau — la clé à part suit teil_verweigert (borné, bandeau), les autres sont retenues « verweigert » */   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
@@ -2697,7 +2706,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 // PR-off-l-01 (complément, 11.11.2026, M2.p-off-l : « rejeu séquentiel, 2 requêtes par entrée », 500 entrées ≈ 100 s
 // à 100 ms d'aller-retour) — la quittance (« cette saisie est-elle déjà arrivée ? ») ne change pas : c'est la garantie
 // qu'une saisie arrivée ne repart pas. Elle est seulement DEMANDÉE D'AVANCE, QUITTUNG_PARALLEL à la fois, pendant que
@@ -3386,7 +3395,7 @@ function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return
 //  jamais un CAS de la part sur la valeur entière. Toujours lue en part : elle repart par eigen_schreiben.
 //  Reprend c34265b29 / 17b26727c (retirés par 2c107f52c faute de sortie à l'écran). Banc : h2ter-teil-353.
 // ------------------------------------------------------------
-import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js";   // LOT FRAÎCHEUR 11.11
+import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js"; import { netzTotJetzt } from "../data/netzTot.js"; import { ausstandVerfallAn } from "../data/ausstandVerfall.js";   // G5 : l'interrupteur offline:ausstand_verfall (module-feuille, comme netzTot.js)   // LOT FRAÎCHEUR 11.11
 const TEIL_GEPARKT=Symbol("teil-umfang"),TEIL_FUSION=Symbol("teil-fusion");
 function alsTeilGelesenJetzt(key){const s=typeof window!=="undefined"?window.storage:null;return !!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}
 function teilMerken(e,key,vor,json){if(!e||!eigenSchluesselLokal(key)||!teilSchluessel(key))return;if(alsTeilGelesenJetzt(key))e.teil=true;else if(vor&&vor.teil&&vor.json===json)e.teil=true;}
@@ -3464,3 +3473,71 @@ function nachPruefungGrund(key,lage){
   }
   return null;
 }
+
+
+// ============================================================
+//  QCM O3 (30.10.2026, Entscheid des Inhabers) — EINE SAISIE, DIE ZU LANGE
+//  IN DER TASCHE LAG, GEHT NICHT MEHR BLIND RAUS.
+//
+//  Frage des QCM : « Protection contre les saisies hors ligne périmées ».
+//  Antwort : « a) Oui, lot suivant » — LOS-M2 ist dieses Folge-Los.
+//
+//  WARUM AM DATEIENDE. Diese Datei wird vom LAUF-4-Drehbuch nach ZEILE
+//  zitiert (ein Motiv liest sich an `src/lib/storage.js:329`, Banc
+//  `__tests__/lauf4/kontrollen.test.js` ⑦). Ein Block oben verschiebt jedes
+//  dieser Zitate. Die Regel wohnt darum hier ; oben steht nur, was auf eine
+//  bestehende Zeile passte: die zwei Mengen und die Wache im Rejeu.
+//
+//  BEFUND auf der Basis. Die Datei hielt schon drei Dinge auseinander : eine
+//  Kollision, einen Serverrefus und eine tote Sitzung. Alle drei sind
+//  ANTWORTEN des Servers. Was nirgends geprüft wurde, ist die ZEIT: eine
+//  Eingabe vom Dienstag ging am Freitag genauso raus wie eine von vor fünf
+//  Minuten — und ohne Kollision (niemand hatte inzwischen geschrieben)
+//  GEWINNT sie sogar, weil sie die letzte Schreibung ist. Ein Telefon, das
+//  eine Woche ohne Netz in der Jacke lag, überschrieb damit still alles, was
+//  in der Woche richtiggestellt worden war.
+//
+//  DIE REGEL. Jede Zeile trägt schon ihr `ts` (R24 · A10⑧). Ist sie älter
+//  als `AUSSTAND_VERFALL_MS`, wird sie beim Rejeu NICHT gesendet, sondern
+//  mit dem Grund « veraltet » festgehalten — ein Haltegrund wie die
+//  Kollision: nichts ist verloren, das Band nennt sie (`haltGrundSatz`,
+//  lib/kollisionsText.js), und `ausstandBestaetigen(key)` lässt sie raus,
+//  sobald der Mensch seine eigene Eingabe noch einmal gesehen hat. Doktrin
+//  des Hauses, wörtlich: eine Zeile der Warteschlange ist eine Eingabe, die
+//  jemand getippt hat — sie wird nie weggeworfen, sie wartet auf eine Geste.
+//
+//  ENTSCHIEDEN (die Antwort nennt keine Frist): SIEBEN TAGE. Großzügig
+//  genug, dass eine echte Offline-Strecke — Wochenende, Baustelle ohne Netz —
+//  nie festgehalten wird, und knapp genug, dass eine wirklich vergessene
+//  Eingabe nicht mehr von allein gewinnt. Eine einzige benannte Konstante.
+//  Bank : src/__tests__/qcm/o3-veraltete-offline-eingaben.test.js
+// ============================================================
+export const AUSSTAND_VERFALL_MS=7*24*60*60*1000;
+//  G5 (14.11.2026) — RETENIR est un comportement NEUF : il passe par un
+//  interrupteur, AUS. AUS, le rejeu est exactement celui d'aujourd'hui (une
+//  saisie vieille part comme avant). Le lecteur est pose par backendFlag.js
+//  (`schalterAnGemerkt`, memoire de l'appareil) : un telephone reste des jours
+//  sans reseau, et c'est la que la regle sert — la carte du serveur, elle,
+//  n'est pas lisible dans ces heures-la.
+export const AUSSTAND_VERFALL_SCHALTER="offline:ausstand_verfall";
+//  L'INTERRUPTEUR vit dans son propre module-feuille,
+//  `data/ausstandVerfall.js` : 23 bancs doublent storage.js (`vi.mock`), et
+//  un export neuf appele ici par backendFlag.js les casse tous (mesure : 8
+//  rouges). Ce fichier ne fait donc que LIRE l'interrupteur.
+
+//  DER DRITTE RAND, und er ist der wichtigste: EIN UNGLAUBWÜRDIGER
+//  ZEITSTEMPEL IST KEIN ZEITSTEMPEL. Eine Zeile aus der Zeit vor dieser App
+//  (`ts:1`, das Platzhalter-Datum, das eine vor dem Fix n°404 geöffnete Seite
+//  hinterließ — bancs n404 ⑤ und r24 ⑦) oder von einem Telefon mit falsch
+//  gestellter Uhr trägt keine Zeit, die ein Urteil hergibt. Sie würde auf
+//  ewig festgehalten, für ein Alter, das niemand gemessen hat. Vor dieser
+//  Schwelle wird darum nicht geurteilt — dieselbe Regel wie ohne `ts`.
+export const AUSSTAND_TS_FRUEHESTES=Date.parse("2026-01-01T00:00:00.000Z");
+/** O3 — ist diese Zeile zu alt, um noch von allein rauszugehen ? Rein. */
+export function ausstandVeraltet(e,jetzt=Date.now(),grenze=AUSSTAND_VERFALL_MS){
+  if(!e||typeof e!=="object")return false;
+  if(e.grund==="bestaetigt")return false;              // der Mensch hat gerade entschieden
+  const ts=Number(e.ts);
+  if(!Number.isFinite(ts)||ts<=0)return false;         // ohne Zeitstempel kein Urteil
+  if(ts<AUSSTAND_TS_FRUEHESTES)return false;           // unglaubwuerdige Uhr: auch kein Urteil
+  return (Number(jetzt)-ts)>Number(grenze);}

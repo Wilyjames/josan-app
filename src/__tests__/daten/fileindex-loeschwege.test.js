@@ -64,10 +64,29 @@ describe("Teil 2 · kein Löschweg ohne seine Index-Zeile", () => {
     expect(funde, "Binär weg, Zeile bleibt — eine tote Zeile im Index").toEqual([]);
   });
 
+  // 14.11.2026 ~15:50Z (M4 VERLAUF, rouge au 41 passé par CTRL, décision M4 15:33Z) — MESURÉ AVANT DE CORRIGER :
+  // LES HUIT CHEMINS SONT LÀ ET PASSENT TOUS PAR `dateiEntfernen`. Aucun chemin neuf, aucun chemin hors de la porte.
+  // Ce qui a changé, c'est le TEXTE : l'AUDIT3 A3-app-T6-03 (13.11.2026) a réuni les TROIS boucles du geste de masse
+  // (« ALLE Upload-Dateien freigeben », App.jsx l.14914–14916 avant le train 41) dans une aide pure,
+  // `src/modules/dateien/speicherAlle.js`, qui REÇOIT la porte en paramètre : c'est elle qui permet de s'arrêter au
+  // premier échec et de ne marquer que ce qui est VRAIMENT parti (bancs t36/w1-t603-alle-uploads-ohne-stille ①②③,
+  // qui injectent cette porte, et ④, qui exige l'appel à l'aide depuis l'écran). Le texte `await dateiEntfernen(`
+  // et cette injection ne peuvent pas cohabiter sur le même appel : compter huit fois ce texte exigeait de défaire
+  // l'AUDIT3, donc de retirer une assertion d'un autre banc. On garde donc le HUIT — l'invariant de ce banc — et on
+  // le mesure là où les chemins vivent : cinq portes nommées + les trois boucles de l'aide, l'écran lui passant
+  // `dateiEntfernen` et l'aide n'ayant AUCUNE autre voie vers le stockage (elle n'importe rien). Rien de retiré :
+  // le compte reste 8, l'import reste exigé, et deux pinces s'ajoutent (la porte de l'aide, l'aide sans autre voie).
   it("App.jsx : die acht Löschwege gehen durch `dateiEntfernen` (importiert aus lib/files.js)", () => {
     const app = quelle();
     expect(app).toMatch(/import \{[^}]*\bdateiEntfernen\b[^}]*\} from "\.\.\/lib\/files\.js";/);
-    expect((app.match(/await dateiEntfernen\(/g) || []).length).toBe(8);
+    // Die Hilfe des Massen-Gestes hat NUR die übergebene Tür : kein Import, kein `sSet`.
+    const hilfe = readFileSync(join(SRC, "modules/dateien/speicherAlle.js"), "utf8");
+    expect(hilfe, "die Hilfe darf nur durch die übergebene Tür löschen").not.toMatch(/\bimport\b|sSet\(/);
+    // … und der Schirm übergibt ihr `dateiEntfernen` selbst.
+    expect(app).toMatch(/await alleUploadsFreigeben\(\{[^}]*entfernen:\s*dateiEntfernen\s*\}\)/);
+    const tore = (app.match(/await dateiEntfernen\(/g) || []).length
+      + (hilfe.match(/await entfernen\(/g) || []).length;
+    expect(tore, "acht Löschwege, acht Türen").toBe(8);
   });
 
   it("Datei löschen → Binär null UND Zeile weg ; das Index stimmt", async () => {

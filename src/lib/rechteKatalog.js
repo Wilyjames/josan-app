@@ -100,9 +100,13 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.dokumentregel", gruppe: "Personal & Kosten", label: "Sperrregel für Nachweise ändern",
     erklaerung: "Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.",
     standard: DOKUMENTREGEL_ROLLEN },
+  // 14.11.2026 · GF-11 (t41) : la part client de 20261113433297 (texte, standard, art sonder, groupe Fuhrpark) ; lecteur modules/fuhrpark/reparaturFreigabe.js
+  { recht: "sonder.reparatur_freigeben", gruppe: "Fuhrpark", label: "Reparatur freigeben",
+    erklaerung: "Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.",
+    standard: ["master", "chefin"] },
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
-    standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
+    standard: ["master", "fuhrpark", "chefin"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000) · 14.11.2026 A8 (L-REFUS-10 H3 / F94) : + chefin, comme le serveur (20261111308000, DECISIONS-1111 n° 30) — « Standard wiederherstellen » rend le droit à la GF
   // 07.11.2026 · Proprietaire (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
   // Standard = la liste du code d'aujourd'hui, mot pour mot (dispoteam/logic.js AUFGABE_GEBER) ;
   // le serveur le juge dans dispo_nachricht_senden (20261108210000). Le client de la Dispo garde

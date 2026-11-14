@@ -50,6 +50,7 @@ import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
+import LnZeitraumEinstellung from "./LnZeitraumEinstellung.jsx"; import { lnZeitraumBaustelleAn } from "../../../lib/lnZeitraumSchalter.js"; /* P3 P74 (T41) : offert seulement sous ln:zeitraum_baustelle */ // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle, au préalable
 // 07.10.2026 · Wortlaut 410 ① : la date de chaque Schicht, lue telle quelle.
 // W2 · 26.10.2026 : elle se lit désormais dans lib/lnwPlanEingaben.js (`lnwPlanEingaben`).
 // 01.10.2026 — la commande du Nachweis se lit dans le plan du Kasten.
@@ -103,7 +104,7 @@ export default function LnwTab({
   // versionner. L'envoi dans l'app a son domaine à lui, ouvert aux quatorze
   // profils, et il se lit dans la matrice — d'où le rôle et les droits
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
-  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
+  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, mutiereStammdaten = null, /* HOTFIX LN-ZEITRAUM 11.11 : la porte des Stammdaten de l'hôte */ // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
   // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
@@ -470,8 +471,15 @@ export default function LnwTab({
         </div>
       )}
 
+      {gewaehlt && gruppe && lnZeitraumBaustelleAn() && (
+        <LnZeitraumEinstellung stammdaten={sd} baustelle={clean(gruppe.baustelle) || (kopf && kopf.baustelle) || ""}
+          tage={einsaetze.map((e) => e && e.datum)} darfSchreiben={darfSchreiben} mutiereStammdaten={mutiereStammdaten}
+          akteur={akteur} toast={toast} />
+      )}
+
       {gewaehlt && gruppe && (
         <LnwVorbereitung
+          lnZeitraum={grundlage ? grundlage.lnZeitraum : null}
           stammdaten={sd}
           kundeName={(grundlage && grundlage.kundeName) || clean(gewaehlt.kunde)}
           einsaetze={einsaetze}

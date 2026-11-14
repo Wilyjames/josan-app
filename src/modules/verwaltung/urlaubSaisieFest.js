@@ -22,7 +22,7 @@
 //  AUS : rien de tout cela — le comportement de la prod, au caractère près.
 //  Les "" déjà au magasin restent tels quels : aucune migration, rien d'inventé.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../data/backendFlag.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "./urlaubOp.js";   // P1 P43 v2
 
 export const URLAUB_SAISIE_FEST_SCHALTER = "verwaltung:urlaub_saisie_fest";
 
@@ -51,7 +51,7 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
   return verwaltungRepository.urlaubSpeichern(maId, {
     anspruch: wert, genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0,
     jahr: +k.jahr || new Date().getFullYear(),
-    basis: { anspruch: k.anspruch ?? "", genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0 },
+    basis: { anspruch: k.anspruch ?? "", genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0 }, ...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {}),   // P1 P43 v2 (AN) : un jeton par saisie de la fiche
   }, akteur);
 }
 

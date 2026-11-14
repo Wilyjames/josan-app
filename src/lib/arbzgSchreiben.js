@@ -21,7 +21,7 @@
 //  est « nicht bewertet ») et la nuit — une question sans réponse ne refuse
 //  pas une écriture, elle reste un avertissement du plan.
 // ============================================================
-import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_MINUTEN } from "./arbzg.js";
+import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_MINUTEN, ARBZG_NACHT } from "./arbzg.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { namensSchluessel } from "./format.js"; import { dayDate } from "./dates.js";   // HOTFIX GF (13.11) : le jour daté d'un constat
 
@@ -52,7 +52,9 @@ function personen(...wochen) {
 }
 /** HOTFIX GF : les constats `verstoesse` de la semaine `woche` (personne par son `maId`, jour daté), ajoutés aux exceptions enregistrées, font-ils plus de 4 jours de suite pour une personne ? (porte et écran, un seul juge) */ export function arbzgAusnahmeFolgeZuLangFuer(verstoesse, woche) { const jeRef = new Map(); for (const v of verstoesse || []) { const k = namensSchluessel(v && v.name); const refs = [...new Set(weekEinsaetze(woche).filter((e) => e && text(e.maId) && namensSchluessel(e.name) === k).map((e) => text(e.maId)))]; const d = tagDatum(woche, v && v.tag); const e = weekEinsaetze(woche).find((x) => x && namensSchluessel(x.name) === k && x.tag === (v && v.tag)); const bs = arbzgBaustelleNorm(e && e.baustelle); if (refs.length === 1 && d) { const g = `${refs[0]}\u0000${bs}`; jeRef.set(g, [...(jeRef.get(g) || []), d]); } } for (const [g, tage] of jeRef) { const [r, bs] = g.split("\u0000"); if (arbzgAusnahmeFolgeZuLang(r, tage, bs)) return true; } return false; }
 const spur = (messung, tag, nach = null) => messung && messung.gemessen
-  ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), tag === 6 ? nach : null])
+  ? JSON.stringify(messung.nachtJeTag   // FAUTE-A2-plan-09 (EIN seulement) : glisser un service vers la nuit est un changement
+    ? [messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), tag === 6 ? nach : null, messung.nachtJeTag[tag] || 0]
+    : [messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), tag === 6 ? nach : null])
   : null;
 
 // FAUTE-A2-plan-02/04 : la lecture de la porte écrite, la même que le serveur (arbzg.js `arbzgArbeitsMinuten`).
@@ -91,17 +93,18 @@ function ruheZurNachwoche(woche, nachwoche, name) {
  *  Une infraction déjà présente dans `alt` et que le geste ne touche pas ne
  *  bloque pas l'écriture d'un autre Kasten.
  */
-export function arbzgSchreibPruefung({ alt = null, neu = null, vorwoche = null, nachwoche = null } = {}) {   // FAUTE-A2-plan-03 : les semaines voisines (wochenNachbarn), facultatives
+export function arbzgSchreibPruefung({ alt = null, neu = null, vorwoche = null, nachwoche = null, nacht = false } = {}) {   // FAUTE-A2-plan-03 : les semaines voisines (wochenNachbarn), facultatives ; FAUTE-A2-plan-09 : `nacht` = planung:arbzg_nacht (AUS par défaut)
   const verstoesse = [];
   if (!neu || !Array.isArray(neu.blocks)) return Object.freeze({ verstoesse });
   for (const name of personen(neu)) {
-    const mNeu = arbzgMessung(neu, name, vorwoche, { regel: REGEL });
-    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name, vorwoche, { regel: REGEL }) : null;
+    const mo = nacht === true ? { regel: REGEL, nacht: true } : { regel: REGEL };
+    const mNeu = arbzgMessung(neu, name, vorwoche, mo);
+    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name, vorwoche, mo) : null;
     const nachNeu = ruheZurNachwoche(neu, nachwoche, name);
     const nachAlt = mAlt ? ruheZurNachwoche(alt, nachwoche, name) : null;
     for (let tag = 0; tag < 7; tag++) {
       if (mAlt && spur(mAlt, tag, nachAlt) === spur(mNeu, tag, nachNeu)) continue;   // rien de changé pour elle ce jour-là
-      const pruefung = arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN, vorwoche, regel: REGEL });
+      const pruefung = nacht === true ? arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN, vorwoche, regel: REGEL, nacht: true }) : arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN, vorwoche, regel: REGEL });
       const regeln = pruefung.befunde.filter((b) => b.urteil === ARBZG_URTEIL.verweigert).map((b) => b.regel);
       // Le repos du dimanche soir vers le lundi de la semaine suivante (le serveur le lit : ±2 jours).
       if (tag === 6 && nachNeu != null && nachNeu < ARBZG_MINUTEN.ruhe && !regeln.includes("ruhe")) regeln.push("ruhe");
@@ -130,10 +133,11 @@ export function arbzgAusnahmeVorgemerkt(v, wochenTag = null) { return !!v && vor
  *  défaut elles se lisent dans l'app (interrupteur, journal).
  */
 export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
-  schalter = null, protokoll = null, recht = null, vorwoche = null, nachwoche = null, ausnahmenLesen = null, ausnahmeSchreiben = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)   // HOTFIX GF : `ausnahmenLesen(von, bis)` pour les bancs
+  schalter = null, protokoll = null, recht = null, vorwoche = null, nachwoche = null, ausnahmenLesen = null, ausnahmeSchreiben = null, nachtSchalter = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)   // HOTFIX GF : `ausnahmenLesen(von, bis)` pour les bancs
   const an = schalter ? schalter(ARBZG_STRENG) : (await import("./schalterKarte.js")).schalterAn(ARBZG_STRENG);
   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
-  const { verstoesse } = arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche });
+  const nacht = nachtSchalter ? nachtSchalter() === true : (await import("./schalterKarte.js")).schalterAn(ARBZG_NACHT);
+  const { verstoesse } = nacht ? arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche, nacht: true }) : arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche });
   if (!verstoesse.length) return null; const gf = schalter ? !!ausnahmenLesen && !!schalter(ARBZG_AUSNAHME_GF) : (await import("./schalterKarte.js")).schalterAn(ARBZG_AUSNAHME_GF);   /* un banc injecte schalter ET ausnahmenLesen ensemble : jamais de réseau */ if (gf) { try { await arbzgAusnahmenLaden(neu, { lesen: ausnahmenLesen }); } catch { erfasst = new Set(); } }   // HOTFIX GF : lecture impossible → aucune exception (la porte refuse comme avant)
   const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
   const von = text(akteur && akteur.name);

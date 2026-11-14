@@ -86,7 +86,11 @@ describe("La liste filtrée est le piège, et voici le dégât qu'elle ferait", 
 describe("Le veilleur tient son contrat", () => {
   it("il lit la liste ENTIÈRE des candidats, retirés compris", () => {
     // Le témoin d'abord : si l'appel disparaît, le cas le dit.
-    expect(SRC, "le veilleur ne lit plus les candidats").toMatch(/kandidatenListe\(\)/);
+    // 14.11.2026 (UK-08, audit 08-B4) : le veilleur ne lit plus la clé une SECONDE fois par
+    // `kandidatenListe()` — il passe par `beides()` sous la clé partagée et trie par `select`.
+    // Le contrat ne bouge pas : `ukKandidatenAus` rend la liste ENTIÈRE, retirés compris.
+    expect(SRC, "le veilleur ne lit plus les candidats").toMatch(/ukKandidatenAus/);
+    expect(SRC, "il ne lit plus la clé des décisions deux fois").toMatch(/beides\(\)/);
     // Et il ne filtre pas les retirés AVANT de juger.
     const avantLeJugement = CODE.slice(0, CODE.indexOf("pruefungLauf({"));
     expect(avantLeJugement.length, "l appel au tour est introuvable").toBeGreaterThan(200);

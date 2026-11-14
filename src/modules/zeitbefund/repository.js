@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle, istMaIdWahl } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -68,6 +68,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   // le dépôt existant — règles pures, prouvées sans magasin.
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
+import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -470,10 +471,10 @@ const _roh = {
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
     const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
-    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
+    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
-      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId, ...(vorher && vorher.zugeordnet === true && clean(vorher.maId) === zMaId ? { zugeordnet: true } : {}) } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
       ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
@@ -1062,6 +1063,41 @@ const _roh = {
       version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE du relevé de K12 — `abweichung: ["<meldungen>",
+    //  "state:zeitbefunde"]`, DEUX magasins, et TROIS cloches de plus) —
+    //  LE MÊME NACHTRAG, REJOUÉ, NE S'ÉCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : un double clic ou un rejeu de file posait un SECOND
+    //  décompte sur le mois clos — même catégorie, même texte, mêmes minutes,
+    //  même motif — et renvoyait les TROIS cloches à ceux qui regardent un
+    //  mois que le Steuerberater a peut-être déjà reçu. Le dernier décompte
+    //  commande : le second, identique, ne changeait RIEN et faisait croire à
+    //  un second acte tardif.
+    //
+    //  POURQUOI LA PORTE NE POUVAIT PAS LE VOIR : elle FABRIQUE l'identité de
+    //  son ouvrage — `rid()` à chaque appel — et la `version` se dérive du
+    //  COMPTE des entrées. C'est le défaut du paquet 1 (`-E01` → `-E02`) sous
+    //  sa troisième forme. Une porte qui fabrique l'identité de son ouvrage ne
+    //  peut jamais reconnaître son ouvrage : elle doit le reconnaître à son
+    //  CONTENU.
+    //
+    //  ET CE QUE LA GARDE NE FERME PAS, parce que la maison l'a écrit juste
+    //  au-dessus : « LE CHEMIN DE RETOUR est un second Nachtrag : le dernier
+    //  décompte en vigueur commande (append-only, garde n°158), et le premier
+    //  reste lu ». Un second Nachtrag DÉLIBÉRÉ — d'autres minutes, un autre
+    //  motif — s'ajoute comme avant. Et un décompte REPRIS
+    //  (`zurueckgenommen`) ne compte plus : le reposer est un acte neuf. Le
+    //  banc épingle les trois cas.
+    const gleich = (x) => x && x.feld === "abrechnung" && !x.zurueckgenommen
+      && clean(x.kategorie) === clean(kategorie) && clean(x.text) === clean(text)
+      && x.minuten === abr && x.vorschlagMinuten === vor
+      && x.satzCentProStunde === satz
+      && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
+      && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
+      && (x.nachtrag && x.nachtrag.monat) === monat;
+    const schon = schichtFahrtNachtragAn() ? vorhanden.find(gleich) : null;   // T41 P1 P19 ② (zeit:schicht_fahrt_nachtrag) — AUS : comme aujourd'hui
+    if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.korrekturen = [...z.korrekturen, eintrag];
@@ -1414,7 +1450,7 @@ async function wocheLesen(weekTag) {
  *     sinon celui d'avant (on ne sait pas mieux), sinon "".
  *  `cache` : une lecture par semaine pour une boucle (kastenNachPlan).
  *  La fiche (app:stammdaten) n'est pas relue ici : voir le RENDU (mineur 4). */
-async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
+async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet = false) {   // D6 (14.11) : vorherZugeordnet = la case d'avant porte la marque « zugeordnet » (istMaIdWahl)
   const tag = clean(ort && ort.weekTag);
   let week = null;
   if (tag) {
@@ -1422,7 +1458,7 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
     week = cache.get(tag);
   }
   const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
-  if (istZelle(week, ort)) return istZellenMaId(week, ort) || (genannt && genannt !== vorher ? genannt : "");
+  if (istZelle(week, ort)) return istMaIdWahl({ zelleDa: true, zellenMaId: istZellenMaId(week, ort), genannt, vorher, vorherZugeordnet });
   return genannt || vorher || "";
 }
 

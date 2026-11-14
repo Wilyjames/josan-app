@@ -45,7 +45,7 @@ import {
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 import { istLnwVorlage } from "../lnwVordruck.js";
-import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
+import { istStorniert } from "../istStorniert.js"; import { dokUnterschriftNachFreigabeAn } from "./lnL2Schalter.js";   /* P76 · QCM K10.6b */   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -357,7 +357,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // La libération est celle de CETTE version : un brouillon modifié après
   // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
-  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (dokUnterschriftNachFreigabeAn() && istLnwVorlage(d.vorlage) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone && zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // P76 · QCM K10.6b (AN dokument:unterschrift_nach_freigabe ; retire un geste, donc AUS) : le MITARBEITER (zone ligne, zone Sakra) signe un LN seulement après la Freigabe du LN-Management ; Kunde et zones Büro comme hier
   // 04.11.2026 · AUD-D08-401 (Business-Audit) — UN ENTWURF SE SIGNAIT. Mesuré
   // sur Staging : deux LNW « Entwurf », jamais libérés ni envoyés, portaient la
   // signature de la Sakra (anomalie « LNW — versions » de la simulation). Le

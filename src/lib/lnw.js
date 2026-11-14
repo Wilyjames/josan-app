@@ -96,6 +96,7 @@
 //  CE FICHIER EST PUR : aucune I/O, aucun `new Date()`. C'est l'écran qui
 //  appelle la porte `lib/dokument/ablage.js`.
 // ============================================================
+import { lnZeitraumPerioden } from "./lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
 import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 // 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
 // venaient de la version d'avant la réécriture : depuis, la pause est la
@@ -943,6 +944,7 @@ export function lnwVorbereiten({
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
   befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
   sd = null, heute = null, // LN-ZUSCHLAG 30.10 : les Stammdaten (règles de Zuschlag, Feiertage) jusqu'à la ligne · LN-ZUKUNFT 12.11 : `heute` AAAA-MM-JJ (bancs), défaut = jour de Berlin
+  lnZeitraum = null, // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle (lnZeitraum.js) ; absent = un seul Leistungszeitraum, comme avant
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -958,12 +960,17 @@ export function lnwVorbereiten({
   // Le réglage se LIT, il ne découpe plus : clause 237. `wirkt` le dit à
   // l'écran, qui montre alors `PERIODIZITAET_OHNE_WIRKUNG`.
   const periodizitaet = { ...per, wirkt: false, hinweis: PERIODIZITAET_OHNE_WIRKUNG };
-  const perioden = lnwPerioden({ von: a, bis: b });
+  // HOTFIX LN-ZEITRAUM : un réglage posé sur la Baustelle découpe (jour,
+  // semaine, 2 semaines, mois, 2 mois, période libre) ; sans réglage — ou
+  // « Baustelle » — `lnZeitraumPerioden` rend null et rien ne change.
+  const geteilt = lnZeitraumPerioden({ tage, einstellung: lnZeitraum, basis: (v, w) => lnwPerioden({ von: v, bis: w })[0] });
+  const perioden = geteilt || lnwPerioden({ von: a, bis: b });
   const vorbereitungen = [];
   for (const p of perioden) {
+    const nurTage = Array.isArray(p.einsatzTage) ? new Set(p.einsatzTage) : null; // HOTFIX LN-ZEITRAUM : la période « Rest » d'un Zeitraum libre ne reprend pas les jours de la période choisie
     const drin = alle.filter((e) => {
       const d = txt(e && e.datum);
-      return d && d >= p.von && d <= p.bis;
+      return d && d >= p.von && d <= p.bis && (!nurTage || nurTage.has(d));
     });
     if (!drin.length) continue;
     const r = lnwEntwurf({

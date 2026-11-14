@@ -95,6 +95,8 @@ import { koepfeFuerPlanFolger, KOEPFE_AUSGEFALLEN } from "./koepfe.js";
 import { pushFehler } from "../../modules/diagnose/errorLog.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
+import { lnZeitraumPerioden, lnZeitraumTeilt, SCHALTER_AUF_KOMMANDO } from "../lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
+import { zeitraumWaehlen } from "./zeitraumKette.js";
 
 
 
@@ -148,6 +150,21 @@ export function planAbleiten(data, gruppe) {
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
   if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
+  // ---- HOTFIX LN-ZEITRAUM 11.11 : un LN-Zeitraum réglé sur la Baustelle
+  //      (jour, semaine, 2 semaines, mois, 2 mois, libre) fait UNE Checkliste
+  //      par période, toutes A-Nummern de la période comprises, sur sa propre
+  //      chaîne (Zeitraum « gewaehlt »). Sans réglage : la règle d'avant.
+  const lnz = g ? g.lnZeitraum : null;
+  if (lnz && lnZeitraumTeilt(lnz)) {
+    const tage = (Array.isArray(g.einsaetze) ? g.einsaetze : []).map((e) => e && e.datum);
+    for (const p of lnZeitraumPerioden({ tage, einstellung: lnz }) || []) {
+      const teil = postfachDerGruppe(weeks, { ...gruppe, zeitraum: zeitraumWaehlen(p.von, p.bis) });
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte: null, sammelAnr: true }) : null;
+      if (e) out.checklisten.push(e);
+    }
+    out.checkliste = out.checklisten[0] || null;
+    return out;
+  }
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
   //      A-Nummer (516).
@@ -178,14 +195,26 @@ export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuend
 export function planAnlassBleibt(anlass, bilanz) {
   return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht || (bilanz.ln && bilanz.ln.refus && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus && bilanz.checkliste.refus.length)); // AUDIT 12-5 : ein gescheitertes Schreiben (refus) ist auch nichts Geschriebenes
 }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null } = {}) {
+/** HOTFIX LN-ZEITRAUM 11.11 — L'INTERRUPTEUR « SUR COMMANDE » (app_config
+ *  read_from["ln:auf_kommando"] = "an"). AUS par défaut : le Wochenplan fait
+ *  naître ses pièces comme avant. EIN : le Wochenplan ne fait plus NAÎTRE
+ *  aucun LN ni aucune Checkliste ; la naissance est le bouton de la personne
+ *  (« Vorbereitung anlegen », « Entwurf in das Baustellen-Postfach legen »).
+ *  Une pièce déjà née sur commande continue de suivre le plan. */
+export async function planFolgerAufKommando({ schalter = null } = {}) {
+  if (typeof schalter === "boolean") return schalter;
+  try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
+  catch { return false; }
+}
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
     offen: [], vorgabe: { standard: [], name: [] },
     // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
-    gehalten: 0 };
+    gehalten: 0, ohneKommando: 0 };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
+  const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando });
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen();   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
@@ -233,6 +262,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
     if (anlass === "laden") auftrag = { ...auftrag, nurGeburt: true };
+    if (nurAufKommando) auftrag = { ...auftrag, keineGeburt: true };   // HOTFIX LN-ZEITRAUM : interrupteur EIN — aucune naissance sans commande
     const p = await holePruefer();
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
@@ -245,6 +275,9 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
         // Die neue Version entsteht beim Plan-Schreiben DIESER Sitzung (planGeschriebenAbonnieren) oder per Geste.
         if (stand.veraltet !== true || anlass === "laden") return { art: "unveraendert", gehalten: true, dokument: letzte };
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
+      } else if (nurAufKommando) {
+        bilanz.ohneKommando += 1;
+        return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };
       } else {
         const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
           [auftrag.baustelle, ...(auftrag.baustellen || [])].filter(Boolean).map(String).sort(), (auftrag.zeitraum && auftrag.zeitraum.von) || null]));
@@ -253,6 +286,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
       }
     }
     const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    if (r && r.keineGeburt) bilanz.ohneKommando += 1;   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);

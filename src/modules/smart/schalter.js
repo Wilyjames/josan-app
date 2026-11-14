@@ -24,6 +24,12 @@ export const SMART_SCHALTER = Object.freeze({
   KEIN_MODELL: "smart.kein_modell",
   // Cibles tactiles ≥ 44 px de la Lage et du Josan Assistant (repris de M3 W5c, …sfz9).
   ZIELE_44: "smart.ziele_44",
+  // GF-06, part smart (14.11.2026) : la Wochenbilanz NOMME les semaines sans photo
+  // (« Keine Momentaufnahme: KW 07, KW 08 ») au lieu de les absorber en silence.
+  // La source (fix/luecken-statistik) n'avait pas d'interrupteur ; M5 en demande un, AUS,
+  // et l'a nommé avec deux-points. Le calcul (luecken) tourne dans les deux états ;
+  // seul l'AFFICHAGE est sous la clé.
+  BILANZ_LUECKE: "smart:bilanz_luecke",
 });
 
 let leser = null;

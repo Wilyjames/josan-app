@@ -21,7 +21,7 @@ import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js"; import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
-import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js";   // BA-05 terrain (12.11) : les photos de l'état
+import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // BA-05 terrain (12.11) : les photos de l'état
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION PROPRIETAIRE : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
@@ -126,7 +126,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
-      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+      <div className="modal ma-mat-sheet" {...dialogA11y(fahrzeug.kennzeichen)} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>{secIkone("🚗")} {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">

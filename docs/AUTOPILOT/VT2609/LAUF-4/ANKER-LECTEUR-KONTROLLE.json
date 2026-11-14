@@ -764,15 +764,11 @@
    "vocabulaire": "nom-de-vue"
   },
   "material": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `material`, lire `material` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 22 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#MaterialView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaterialView",
-    "von": 15312,
-    "bis": 15850,
-    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"material\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-11-14, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:15613), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `material`, lire `material` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 22 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#MaterialView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "anker": [
+    "material"
+   ],
    "vocabulaire": "nom-de-vue"
   },
   "msgs": {

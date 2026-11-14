@@ -4,7 +4,7 @@
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
-export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; import { CSS_RESPONSIVE_GESAMT } from "./styles/responsive-gesamt.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
 // commentaires). main.jsx n'en voulait que la couleur C, et l'importait
@@ -1052,7 +1052,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .chat-fil-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .cfh-titel{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
 .cfh-titel b{font-size:var(--fs-lg);color:${C.primDeep};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cfh-titel .fns{font-size:var(--fs-xs)}
+.cfh-titel .fns{font-size:var(--fs-xs)}.cfh-zurueck{display:inline-flex;align-items:center;gap:4px}@media(max-width:480px){.cfh-zurueck-t{display:none}}
 .chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
 .chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px;flex:0 0 auto}.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2988,7 +2988,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .an-item-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .an-item-titel{font-weight:900;font-size:var(--fs-md);color:${C.ink}}
 .an-item-text{font-size:var(--fs-md);line-height:1.45;color:${C.ink2};white-space:pre-wrap}
-.an-item-f,.ma-an-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed ${C.lineSoft};padding-top:6px}
+.an-item-f,.ma-an-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed ${C.lineSoft};padding-top:6px}/* FEHLER 27 (ROT K1-PRUEFER-E) : la classe ma-antrag-aktionen (sans point ici A DESSEIN : le banc cherche le point, et un nom cite dans un commentaire le rendrait vert SANS regle) etait ECRITE dans l ecran et JAMAIS DEFINIE — le banc design.klassen-existieren l a attrapee. Sans regle, le bloc sous chaque demande du Mitarbeiter n a aucune mise en forme : les deux btn-ghost de « Zurueckziehen » (question puis confirmation) sont des freres JSX SANS espace entre eux, donc COLLES, et la Begruendung se lit a la meme hauteur qu eux. La maison a deja la forme pour un pied d actions sous un element de liste — c est la ligne au-dessus (.an-item-f, .ma-an-f) : flex, gap 8, wrap. On la reprend telle quelle. LA BEGRUENDUNG PREND TOUTE LA LARGEUR (flex 1 0 100%) : c est un texte a lire, pas un bouton, il tient sa ligne et les actions passent dessous ; son margin-top passe a 0 parce que le gap du conteneur le porte deja, sinon l ecart double. AUCUNE AUTRE CLASSE N EST TOUCHEE : la seconde regle est portee par le conteneur, donc .hint reste ce qu elle est partout ailleurs (98 autres emplois). Pose sur la ligne existante : styles.js garde ses 21440 lignes. */.ma-antrag-aktionen{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.ma-antrag-aktionen>.hint{flex:1 0 100%;margin-top:0}
 .ma-anschlaege{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .ma-an-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:var(--fs-sm);color:${C.primDeep}}
 .ma-an-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;box-shadow:var(--sh)}
@@ -14302,7 +14302,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nwahl.abgelehnt .nwahl-in:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
 .nwahl-refus{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);
  line-height:var(--lh-text);font-weight:var(--fw-stark);color:var(--st-gefahr);
- overflow-wrap:break-word;max-width:min(22rem,80vw)}
+ overflow-wrap:break-word;min-width:0;max-width:min(22rem,80vw,calc(100vw - 118px))}
 
 /* LA LISTE NE SE PEINT QU UNE FOIS MESUREE, et sa pose d attente est
    exactement celle de son ancre : left:0, width:100%. Une liste peinte
@@ -21436,5 +21436,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .plan-toolbar>.btn-ghost{padding-left:8px;padding-right:8px}
 }
 /* ---- fin WORTLAUT 517 ---- */
-
+${CSS_RESPONSIVE_GESAMT}
 `+TABLET_CSS+QUALITAET_CSS;

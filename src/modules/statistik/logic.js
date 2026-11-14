@@ -49,7 +49,7 @@ export const ct = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) : 0);
 export const eur2 = (cents) => cents / 100;
 // n°482 : l'arithmétique des deux décimales vit dans `lib/format.js` ; ce
 // nom-ci reste, parce que seize appelants du module le lisent.
-import { rund2 } from "../../lib/format.js";
+import { rund2 } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { schalterAn as statSchalterAn } from "../../lib/schalterKarte.js";   // ST-06 (train 41) : jour de Berlin des périodes, sous statistik.perioden_berlin_tag
 export { rund2 };
 
 // ============================================================
@@ -102,7 +102,7 @@ export function periodeLabel(p) {
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
-}
+}   /* K4 · 30.10 Audit 27 — le pas d'une période (‹ ›), la règle de `verschiebe` (StatistikBereich) : le PREMIER du mois avant de changer de mois ou d'année, un Quartal = trois mois. */ export function periodeSchritt(anker, periode, richtung) { const d = new Date(anker); if (isNaN(d)) return new Date(); if (periode === "tag") d.setDate(d.getDate() + richtung); else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung); else if (periode === "monat" || periode === "quartal") { d.setDate(1); d.setMonth(d.getMonth() + richtung * (periode === "quartal" ? 3 : 1)); } else { d.setDate(1); d.setFullYear(d.getFullYear() + richtung); } return d; }
 
 const p2 = (x) => String(x).padStart(2, "0");
 function kwJahr(d) {
@@ -110,11 +110,11 @@ function kwJahr(d) {
   t.setHours(0, 0, 0, 0);
   t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
   return t.getFullYear();
-}
+} export const PERIODEN_BERLIN_TAG_SCHALTER = "statistik.perioden_berlin_tag"; function periodenBerlinAn() { try { return statSchalterAn(PERIODEN_BERLIN_TAG_SCHALTER); } catch { return false; } } const TAG_NUR = /^(\d{4})-(\d{2})-(\d{2})$/; function periodenDatum(iso) { if (!periodenBerlinAn() || iso instanceof Date || typeof iso !== "string") return new Date(iso); const tag = TAG_NUR.test(iso) ? iso : (/^\d{4}-\d{2}-\d{2}T/.test(iso) ? berlinTag(iso) : ""); const m = TAG_NUR.exec(tag); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(iso); }   /* ST-06 : sous EIN, un jour ISO nu est un jour du calendrier et un horodatage devient le jour de Berlin (règle de lib/smart/bilanzWoche.js) ; AUS : new Date(iso), comme avant. Sous TZ=Europe/Berlin, rien ne bouge. */
 
 /** Clé de regroupement triable pour une période (accepte Date ou ISO). */
-const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
-  const d = iso instanceof Date ? iso : new Date(iso);
+const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso + (periodenBerlinAn() ? "\u0002" : ""); let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
+  const d = iso instanceof Date ? iso : periodenDatum(iso);   // ST-06
   if (iso == null || isNaN(d)) return null;
   if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   if (periode === "woche") {
@@ -144,7 +144,7 @@ export function periodenTitel(key, periode) {
 
 /** 27.10.2026 R3.3 : la fenêtre {von, bis} (ISO local) de la période ancrée. */
 export function periodenFenster(periode, ankerIso) {
-  const d = new Date(ankerIso);
+  const d = periodenDatum(ankerIso);   // ST-06
   if (ankerIso == null || isNaN(d)) return null;
   const iso = (x) => `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}`;
   if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
@@ -1796,11 +1796,11 @@ export function seauExportZeilen(res) {
       pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
   });
 }
-/** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
-export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
+export const LOHN_UNBEKANNT_EXPORT_SCHALTER = "statistik.lohn_unbekannt_export"; export function lohnUnbekanntExportAn() { try { return statSchalterAn(LOHN_UNBEKANNT_EXPORT_SCHALTER); } catch { return false; } } export function rentabilitaetExportSicht(res, { lohnUnbekannt = false, ohneSatz = 0 } = {}) { if (!res || !lohnUnbekanntExportAn()) return { res, hinweis: null, lohnUnbekannt: false }; const leer = { lohn: null, kosten: null, gewinn: null, marge: null, lohnUnbekannt: true }; const betroffen = (res.zeilen || []).filter((z) => z && (lohnUnbekannt || z.lohnFehlt)); const zeilen = (res.zeilen || []).map((z) => (z && (lohnUnbekannt || z.lohnFehlt) ? { ...z, ...leer } : z)); const summe = betroffen.length && res.summe ? { ...res.summe, ...leer } : res.summe; const teile = []; if (lohnUnbekannt) teile.push("Lohn unbekannt: Für diesen Zeitraum liegen keine Lohnkosten vor. Lohn, Kosten, Gewinn und Marge bleiben leer — ohne Lohn wären Gewinn und Marge zu hoch."); else if (betroffen.length) teile.push(`Lohn unbekannt für ${betroffen.length} Baustelle(n): ${betroffen.map((z) => z.baustelle).join(", ")}. Dort und in der Summe bleiben Lohn, Kosten, Gewinn und Marge leer.`); if (!lohnUnbekannt && +ohneSatz > 0) teile.push(`${+ohneSatz} Mitarbeiter ohne Lohnsatz: Ihre Stunden zählen mit 0 € — Lohn und Kosten sind zu niedrig, Gewinn und Marge zu hoch.`); return { res: { ...res, zeilen, summe }, hinweis: teile.length ? teile.join(" ") : null, lohnUnbekannt: betroffen.length > 0 }; }   /* GF-10 (G15, source d59681812b) : UN LOHN INCONNU N'EST PAS ZÉRO dans les fichiers — sous statistik.lohn_unbekannt_export, la vue d'export laisse vides Lohn, Kosten, Gewinn et Marge là où le Lohn manque, et dit pourquoi ; AUS : le fichier d'avant, à l'octet. Le CSV de la Rentabilité — mêmes colonnes que l'écran, total compris. */
+export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false, hinweis = null } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
   const o = ohneLohn ? " " + OHNE_LOHN_WORT : ""; const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
     "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn" + o, "Marge%" + o];
-  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, r.kraftstoff,   // GF-10 : lohnUnbekannt ne vient que de la vue d'export (EIN)
     r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
@@ -1811,7 +1811,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).join("\r\n") + "\r\n";
+  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).concat(hinweis ? [["Hinweis", hinweis].map(csvFeld).join(";")] : []).join("\r\n") + "\r\n";   // GF-10 : sans hinweis (AUS), le fichier d'avant
 }
 
 export function defizitAnalyse(row, alle = []) {

@@ -72,7 +72,7 @@ import {
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
-  berichteEingang, berichteZaehler, berichtStatus, berichtText,
+  berichteEingang, berichteZaehler, berichtStatus, berichtText, fristPflichtFuerAuftrag,   // GF-19 · K23.9 : la MÊME fonction que la porte — l'étoile ne recopie pas la condition
 } from "../logic.js";
 import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -555,7 +555,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
         {/* 04.09 (18 h 20), Proprietaire : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
-        <label className="lbl">{tt("Deadline")}
+        <label className="lbl">{/* GF-19 · K23.9 : l'étoile vient de `fristPflichtFuerAuftrag`, la fonction que la porte applique ; interrupteur AUS koordination:frist_pflicht_auftrag — AUS, pas d'étoile, l'écran d'aujourd'hui */}{tt("Deadline")}{fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle }) ? " *" : ""}
           <DatumFeld className="inp w-datum" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl taa-breit">{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
@@ -1835,7 +1835,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
   }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
   if (ko.laedt) return <KoordSkelett />;
 

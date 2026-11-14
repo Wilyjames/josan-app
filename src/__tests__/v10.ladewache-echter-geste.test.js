@@ -31,8 +31,11 @@
 //     `naviZu`, et par la page de garde avant le choix du profil — toujours
 //     AVANT le premier acte de l instrument ;
 //   ⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont ete
-//     verifies (trois lignes) : un nouveau fera rougir ce banc, et il faudra
-//     reverifier que le fond reste neutre.
+//     verifies — la liste epinglee plus bas, QUATORZE fichiers au 14.11.2026 :
+//     un nouveau fera rougir ce banc, et il faudra reverifier que le fond
+//     reste neutre. (« trois lignes » datait de la premiere version ; la liste
+//     en comptait treize quand je l ai lue, et c est elle qui fait foi, pas ce
+//     nombre-ci : chaque entree porte sa date et son banc de fond neutre.)
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -558,6 +561,21 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
+      // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des
+      // Fristerinnerungen ecrivait AU MONTAGE (glocke_senden, state:aufgabenerinnerung, Verlauf),
+      // avant que personne n ait rien fait. Comme le cache geo de lib/geo.js ci-dessus, elle attend
+      // desormais la premiere vraie geste DANS le contenu (`aufErsteGeste`). Capture sur `document`,
+      // posee a la premiere mise en attente, RETIREE par `fristErinnerungGeste` des que la geste
+      // compte ; elle LIT `isTrusted` et `closest("main.main")` (le menu ne compte pas) et ne fait
+      // que liberer la file : aucun preventDefault, aucun stopPropagation, aucun stopImmediate.
+      // Bornee : posee UNE fois (la pose est gardee par `!gesteHoerer.size`), et si le dernier
+      // abonne part avant toute geste les ecouteurs restent VOLONTAIREMENT (une geste de cet
+      // intervalle doit compter pour la page) — une nouvelle pose passe la MEME fonction et la meme
+      // capture, que le DOM ignore : au pire un couple, jamais deux. Fond neutre relu ET MESURE :
+      // src/__tests__/rappels-1114/l4-g27-fristerinnerung-genau-einmal.test.js, dernier describe
+      // (8 clauses : capture, pose unique, pas de fuite, retrait a la geste, geste refusee,
+      // fond neutre, hors navigateur).
+      "modules/todo/erinnerungsWaechter.js": ["pointerdown"],
       // 02.10.2026 · Wortlaut 347 : pose seulement pendant qu un chapitre du
       // Tutorial joue, dans le monde d exercice ; il LIT le toucher (phase de
       // capture, aucun preventDefault, aucun stopPropagation) et n en arrete aucun.

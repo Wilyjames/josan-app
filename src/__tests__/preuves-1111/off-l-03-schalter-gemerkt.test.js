@@ -15,8 +15,20 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière valeur lue au serveur)", () => {
-  it("la liste ne contient que l'interrupteur de la garde de démarrage", () => {
-    expect([...GEMERKTE_SCHALTER]).toEqual(["start_wache_netz_tot"]);
+  it("la liste ne contient que les interrupteurs qui doivent se lire SANS RÉSEAU", () => {
+    // 14.11.2026 (M4.SOCLE-RESEAU) : la liste s'allonge de deux clés, et le compte
+    // reste EXACT — une quatrième ferait rougir ce banc, et c'est VOULU : ce que la
+    // mémoire de l'appareil garde survit à l'extinction côté serveur (le ⚠ de
+    // docs/schalter/start_wache_netz_tot.md), donc rien n'y entre sans raison.
+    // Chacune des trois est lue AVANT ou SANS la carte du serveur :
+    //  - start_wache_netz_tot : la garde de démarrage (off-l-03, G4) ;
+    //  - anmeldung:speicher_voll_raeumen : l'écran de CONNEXION (C5) — la carte n'y
+    //    est pas encore lue, et un appareil hors ligne ne la lira pas du tout ;
+    //  - offline:ausstand_verfall : le rejeu d'un appareil resté des jours sans
+    //    réseau (G5) — c'est précisément là que la règle sert.
+    expect([...GEMERKTE_SCHALTER]).toEqual([
+      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall",
+    ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {
     schalterMerken({ start_wache_netz_tot: "an", planung: "tables" });

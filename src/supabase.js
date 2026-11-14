@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION }
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
@@ -57,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key, { global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) } }); try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = ohneReprisesHorsLigne(supabase.rest.fetch); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); return typeof navigator !== "undefined" && navigator.onLine === false && p && typeof p.catch === "function" ? p.catch((e) => { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } throw e; }) : p; }; } import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
+export const supabase = createClient(welt.url, welt.key, { global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) }, auth: { storage: sitzungsSpeicher((() => { try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; } })()) } }); /* C5 (14.11) : le magasin de session d'auth-js passe par l'adaptateur — magasin plein, la session tient (interrupteur anmeldung:speicher_voll_raeumen, AUS) */ try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = ohneReprisesHorsLigne(supabase.rest.fetch); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); const vorher = typeof navigator !== "undefined" && navigator.onLine === false; return p && typeof p.then === "function" ? p.then((r) => { netzAntwort(); return r; }, (e) => { if (istNetzRejet(e)) netzTotMelden(); if (vorher || netzTotJetzt()) { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } } throw e; }) : p; }; } import { netzTotMelden, netzAntwort, netzTotJetzt, istNetzRejet } from "./data/netzTot.js";   /* PR-off-l-03 suite (12.11, M2.fautes-app) : réseau mort, onLine vrai — interrupteur start_wache_netz_tot (AUS : comme avant) */ import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
@@ -1058,7 +1058,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
   try { return await teilRueckfallSet.call(this, key, value, erwartung); }
   catch (e) {
     const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
-    if (!teilRueckfall(key, e, erwartung)) throw e;
+    if (!teilRueckfall(key, e, erwartung) || /\bnicht_planbar\b/.test(String((e && e.message) || ""))) throw e;   // 12.11 · M2 (Plansperre, 20261111429950 ③) : un refus JUGÉ (42501 nicht_planbar) n est pas la SELECT-Policy — la part répondait « n a pas de part » et le motif se perdait
     const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
     eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
     return r;
@@ -1187,3 +1187,36 @@ function blindRefus(key) {
 }
 /** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
 SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { const nein = (text) => { startSchirmSagt(text); throw new Error(text); }; if (!welten[umgebung]) nein(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; if (!String(welten.produktion.url || "").trim()) nein(`[${umgebung}] Adresse fehlt im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall auf die Produktion.`); /* 13.11 (s-rouges37) : adresse ABSENTE : refus qui NOMME la variable (avant : « ohne Host ») */ let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; nein(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); } /* le throw au chargement laisse l'écran de démarrage (#boot0, index.html) seul : il dit POURQUOI, sous l'ancre de public/boot-wache.js (qui n'ajoute alors pas son « Server nicht erreichbar ») */ function startSchirmSagt(text) { try { const d = typeof document !== "undefined" ? document : null; const b = d && d.getElementById ? d.getElementById("boot0") : null; if (!b || b.querySelector("[data-anker='boot.wache']")) return; const box = d.createElement("div"); box.setAttribute("role", "alert"); box.setAttribute("data-anker", "boot.wache"); box.setAttribute("data-grund", "umgebung"); box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px"); const t = d.createElement("div"); t.setAttribute("style", "font-weight:800;font-size:var(--fs-xl);margin-bottom:6px"); t.textContent = "Die App startet hier nicht"; const u = d.createElement("div"); u.setAttribute("style", "color:#9AA6B5"); u.textContent = text; box.appendChild(t); box.appendChild(u); (b.querySelector(".b0c") || b).appendChild(box); } catch { /* écran muet : l'erreur part quand même */ } }
+// L-REFUS-9 · ba04-7 (12.11.2026, fin de fichier : liens LAUF 4) — LE 403 ATTENDU NE PART PLUS, DERRIÈRE UN INTERRUPTEUR.
+// La première écriture d'une clé « à part » dont la ligne manque (lue absente, `erwartung.da === false`, pas lue en part)
+// part par REST (`insert … select("version")`) ; quand la session ne peut pas LIRE la ligne, le RETURNING tombe sur la
+// SELECT-Policy (et `app_state_einfuegen_nur_lesbar`) : 403 en console, puis K08.3b la rejoue par app_state_eigen_schreiben.
+// C'est CONNU d'avance : le serveur le dit (`app_state_lesbar(p_key)`, exec authenticated). Réponse `false` → la part
+// d'emblée, avec les mêmes marques que K08.3b. Réponse `true`, erreur, ou part refusée → le chemin d'avant.
+// INTERRUPTEUR `app_config.read_from["ecrire:direkt_part"] = "ein"` (docs/schalter/ecrire-direkt-part.md), AUS par
+// défaut : AUS, `set` rend la promesse MÊME de l'écriture d'avant (fonction non async, aucun appel de plus) — mot pour mot.
+const vorDirektPart = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = function setDirektPart(key, value, erwartung) {
+  if (!direktPartAn()) return vorDirektPart.call(this, key, value, erwartung);
+  return direktPartSet.call(this, key, value, erwartung);
+};
+function direktPartAn() {
+  try { return !!readFromKarteFn && (readFromKarteFn() || {})["ecrire:direkt_part"] === "ein"; } catch { return false; }
+}
+async function direktPartSet(key, value, erwartung) {
+  if (await direktUeberPart(key, erwartung)) {
+    try {
+      const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+      eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
+      return r;
+    } catch (e) { if (e && e.kollision) throw e; /* part refusée, réseau : le chemin d'avant juge */ }
+  }
+  return vorDirektPart.call(this, key, value, erwartung);
+}
+async function direktUeberPart(key, erwartung) {
+  try {
+    if (!eigenSchluessel(key) || !erwartung || erwartung.da !== false || eigenGelesen.hat(aktuellesKonto, key)) return false;
+    const { data, error } = await supabase.rpc("app_state_lesbar", { p_key: key });
+    return !error && data === false;
+  } catch { return false; }
+}

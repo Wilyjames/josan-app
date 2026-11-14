@@ -73,7 +73,7 @@ import { prepFile } from "../../../lib/files.js";
 import { UNTERSCHREITUNG_HINWEIS, zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
-  istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
+  istEingefroren, uebergangPruefen, DOKUMENT_REFUS, geltendeFassung, versionsOrdnung,
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
@@ -961,7 +961,7 @@ export default function DokumentAnsicht({
   const archivieren = () => mitLauf(async () => {   // G17 (Proprietaire 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
     const a = await frage({
       gefahr: true,
-      titel: tt("Leistungsnachweis archivieren?"),
+      titel: istLnw ? tt("Leistungsnachweis archivieren?") : tt("Dokument archivieren?"),   // P80/G18 (21-F12) : le mot suit la Vorlage — un Dokument n'est pas un Leistungsnachweis
       text: tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Archivieren"),
@@ -969,7 +969,7 @@ export default function DokumentAnsicht({
     if (!a || !a.ok) return;
     const r = onArchivieren && await onArchivieren(d.id, { grund: clean(a.text), von: akteur });
     if (melde(r)) return;
-    toast && toast(tt("Leistungsnachweis archiviert."));
+    toast && toast(istLnw ? tt("Leistungsnachweis archiviert.") : tt("Dokument archiviert."));   // P80/G18 (21-F12)
   });
 
   const neueVersion = () => mitLauf(async () => {
@@ -1743,14 +1743,14 @@ export default function DokumentAnsicht({
       <section className="dka-block" data-anker="dokument.versionen">
         <h4>{tt("Versionen")} <span className="dka-zahl">({(kette.length ? kette : [d]).length})</span></h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
-          {(kette.length ? kette : [d]).map((v) => (
+          {(kette.length ? kette : [d]).map((v, _i, alle) => (   /* P80/G18 (21-F7) : « gilt », Rettungsfassung, et le predecesseur par id */
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
               <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)}
-                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version}>
-                <b>{tt("Version")} {v.version}</b>
+                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version + (alle.filter((x) => x.version === v.version).length > 1 ? "-" + v.id : "")}>
+                <b>{tt("Version")} {v.version}</b>{alle.length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) === v && <span className="wchip green" data-testid="dka-version-gilt">{tt("gilt")}</span>}{alle.filter((x) => x.version === v.version).length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) !== v && <span className="dka-e-grund" data-testid="dka-version-rettung">{tt("Rettungsfassung")}</span>}
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>
                 {v.erstelltAm && <span className="dka-e-grund">{berlinDatum(v.erstelltAm)}</span>}
-                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {v.version - 1}</span>}
+                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {(alle.find((x) => x.id === v.vorgaenger) || { version: tt("nicht in dieser Kette") }).version}</span>}   /* P80/G18 : le predecesseur se LIT par son id — « version - 1 » mentait des qu'une Rettungsfassung portait le meme numero */
               </button>
             </li>
           ))}

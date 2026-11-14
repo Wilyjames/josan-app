@@ -91,6 +91,66 @@ export const ARBZG_AUSNAHME_REFUS = Object.freeze({
 
 const zahl = (x) => (Number.isFinite(+x) ? +x : 0);
 
+// ------------------------------------------------------------
+//  FAUTE-A2-plan-09 (décision du propriétaire, 13.11 : option A) — LA RÈGLE
+//  DE NUIT LÉGALE, sous l'interrupteur `planung:arbzg_nacht` (AUS).
+//  · Nachtzeit = 23:00 à 06:00, heure de Berlin (ArbZG §2 III) ;
+//  · Nachtarbeit = plus de deux heures dans la Nachtzeit (§2 IV) ;
+//  · la journée de nuit : au plus huit heures, jusqu'à dix si la moyenne
+//    reste à huit heures par jour ouvrable sur quatre semaines ou sur le mois
+//    civil (§6 II). Au-delà de dix, le plafond ① refuse déjà.
+//  SIMPLIFICATION ÉCRITE : la maison ne sait pas qui est « Nachtarbeitnehmer »
+//  (§2 V : par roulement, ou 48 jours par an). Elle juge donc CHAQUE service
+//  de nuit comme celui d'un Nachtarbeitnehmer : c'est la lecture qui refuse
+//  le plus, et l'exception de la GF reste ouverte.
+//  AUS : rien de ceci n'est lu, la sortie est celle d'avant au bit près.
+// ------------------------------------------------------------
+export const ARBZG_NACHT = "planung:arbzg_nacht";
+export const ARBZG_NACHT_MINUTEN = Object.freeze({ nachtarbeit: 120, regel: 480 });
+export const ARBZG_NACHT_TEXT = Object.freeze({
+  nacht_regel: "Nachtarbeit über acht Stunden",
+  ohne_ausgleich: "Nachtarbeit über acht Stunden: Ausgleichszeitraum nicht gewählt",
+});
+/** La période de la moyenne de nuit, au choix de l'employeur, SANS défaut. */
+export const NACHT_AUSGLEICH_WAHL = Object.freeze(["4_wochen", "kalendermonat"]);
+
+/** Les minutes d'un service `[s, en]` (minutes depuis le lundi 00:00 de sa
+ *  semaine, comme `arbzgMessung`) qui tombent entre 23:00 et 06:00, heure de
+ *  Berlin : les fenêtres se posent en heure LOCALE et se mesurent en minutes
+ *  réelles (`minutenSeitBasis`), donc la nuit du changement d'heure vaut
+ *  6 h au printemps et 8 h à l'automne. */
+export function nachtMinutenImDienst(monday, tag, s, en) {
+  const mb = (t, mi) => { const v = minutenSeitBasis(monday, t, mi); return v == null ? t * 1440 + mi : v; };
+  let n = 0;
+  for (const t of [tag - 1, tag, tag + 1]) {
+    const a = mb(t, 23 * 60), b = mb(t + 1, 6 * 60);
+    n += Math.max(0, Math.min(en, b) - Math.max(s, a));
+  }
+  return n;
+}
+
+/** La période choisie pour la moyenne de nuit, ou `null` (non choisie). */
+export function nachtAusgleichWahl(einstellungen) {
+  const e = einstellungen && typeof einstellungen === "object" ? einstellungen : {};
+  const a = e.arbzg && typeof e.arbzg === "object" ? e.arbzg : {};
+  const w = String(a.nachtAusgleichszeitraum == null ? "" : a.nachtAusgleichszeitraum).trim();
+  return NACHT_AUSGLEICH_WAHL.includes(w) ? w : null;
+}
+
+/** La fenêtre de la moyenne de nuit : quatre semaines finissant à `bis`, ou
+ *  le mois civil de `bis` ; `null` sans choix ou sans date lisible. */
+export function nachtFenster(bis, wahl) {
+  if (!NACHT_AUSGLEICH_WAHL.includes(wahl)) return null;
+  const ende = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(bis || "")) ? bis + "T12:00:00" : String(bis || ""));
+  if (Number.isNaN(ende.getTime())) return null;
+  if (wahl === "4_wochen") {
+    const start = new Date(ende); start.setDate(start.getDate() - 27);
+    return Object.freeze({ von: isoDay(start), bis: isoDay(ende), wahl });
+  }
+  const start = new Date(ende.getFullYear(), ende.getMonth(), 1, 12);
+  const letzter = new Date(ende.getFullYear(), ende.getMonth() + 1, 0, 12);
+  return Object.freeze({ von: isoDay(start), bis: isoDay(letzter), wahl });
+}
 /** FAUTE-A2-plan-02 (audit 13.11) — LE TEMPS DE TRAVAIL D'UN SERVICE POUR LA PORTE
  *  ÉCRITE (`regel: "porte"`, arbzgSchreiben.js) : la durée brute moins la pause
  *  LÉGALE minimale (plus de six heures : 30 min ; plus de neuf heures : 45 min).
@@ -150,7 +210,7 @@ export function arbzgEinstellungen(einstellungen) {
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
  *  se normalise des deux côtés (n°321 puis n°393).
  */
-export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null, regel = null } = {}) {   // FAUTE-A2-plan-02/04 : `regel: "porte"` = la lecture de la porte écrite (pause légale, service coupé), partagée avec le serveur ; absent = la lecture d'aujourd'hui   // 27.10.2026 : `einsaetze` = weekEinsaetze(woche) déjà lu par l'appelant (le brouillon de la semaine les lit une fois, pas deux fois par candidat)
+export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null, regel = null, nacht = false } = {}) {   // FAUTE-A2-plan-09 : `nacht` ajoute `nachtJeTag` (AUS : absent, sortie inchangée)   // FAUTE-A2-plan-02/04 : `regel: "porte"` = la lecture de la porte écrite (pause légale, service coupé), partagée avec le serveur ; absent = la lecture d'aujourd'hui   // 27.10.2026 : `einsaetze` = weekEinsaetze(woche) déjà lu par l'appelant (le brouillon de la semaine les lit une fois, pas deux fois par candidat)
   const schluessel = namensSchluessel(text(name));
   // UNE SEMAINE EST LUE QUAND ELLE PORTE SES BLOCS. Un objet sans `blocks`
   // n'est pas une semaine vide, c'est une semaine qu'on n'a pas lue, et
@@ -382,6 +442,12 @@ export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null, r
       minuten: Math.max(0, luecke) });
     if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
   }
+  if (nacht) {
+    const nachtJeTag = {};
+    for (const d of alle) nachtJeTag[d.tag] = zahl(nachtJeTag[d.tag]) + nachtMinutenImDienst(woche.monday, d.tag, d.s, d.en);
+    return Object.freeze({ gemessen: true, jeTag: Object.freeze({ ...jeTag }),
+      ruheLuecken: Object.freeze(ruheLuecken), nachtJeTag: Object.freeze(nachtJeTag) });
+  }
   return Object.freeze({
     gemessen: true,
     jeTag: Object.freeze({ ...jeTag }),
@@ -507,10 +573,10 @@ const befund = ({ regel, text: t, gemessen, erlaubt, urteil, grund = null, fenst
  */
 export function arbzgPruefung({
   name = "", tag = null, woche = null, historie = null,
-  einstellungen = null, bis = null, vorwoche = null, regel = null,   // FAUTE-A2-plan-03/02/04 : la semaine d'avant et la lecture de la porte écrite (absents = comme avant)
-} = {}) {
+  einstellungen = null, bis = null, vorwoche = null, regel = null, nacht = false,   // FAUTE-A2-plan-03/02/04 : la semaine d'avant et la lecture de la porte écrite (absents = comme avant)
+} = {}) {   // FAUTE-A2-plan-09 : `nacht` = l'interrupteur planung:arbzg_nacht, lu par l'appelant (AUS par défaut)
   const regeln = arbzgEinstellungen(einstellungen);
-  const messung = arbzgMessung(woche, name, vorwoche, { regel });
+  const messung = nacht === true ? arbzgMessung(woche, name, vorwoche, { regel, nacht: true }) : arbzgMessung(woche, name, vorwoche, { regel });
   const befunde = [];
   const hart = (u) => (regeln.torAktiv ? u : ARBZG_URTEIL.hinweis);
 
@@ -580,7 +646,25 @@ export function arbzgPruefung({
   // ④ Le travail de nuit a sa propre règle et sa propre moyenne. Tant que la
   // maison ne l'a pas réglée, elle ne se prononce pas : la définition de la
   // nuit et sa période sont des choix qui ne s'inventent pas ici.
-  if (!regeln.nachtRegel && minuten > 0) {
+  if (nacht === true) {
+    // ④ EIN — la règle de la loi (§6 II), voir l'en-tête de ARBZG_NACHT. Au-delà
+    // de dix heures, ① a déjà refusé : on ne double pas le constat.
+    const nachtMin = zahl(messung.nachtJeTag && messung.nachtJeTag[tag]);
+    if (nachtMin > ARBZG_NACHT_MINUTEN.nachtarbeit && minuten > ARBZG_NACHT_MINUTEN.regel
+      && minuten <= ARBZG_MINUTEN.tag_plafond) {
+      const fenster = nachtFenster(bis || null, nachtAusgleichWahl(einstellungen));
+      const d = arbzgDurchschnitt({ historie, fenster });
+      if (!d.gemessen) {
+        befunde.push(befund({ regel: "nacht", text: ARBZG_NACHT_TEXT.nacht_regel,
+          gemessen: minuten, erlaubt: ARBZG_NACHT_MINUTEN.regel, urteil: ARBZG_URTEIL.nicht_bewertet,
+          grund: fenster ? d.grund : ARBZG_NACHT_TEXT.ohne_ausgleich, fenster: d.fenster }));
+      } else if (d.minutenJeWerktag > ARBZG_NACHT_MINUTEN.regel) {
+        befunde.push(befund({ regel: "nacht", text: ARBZG_NACHT_TEXT.nacht_regel,
+          gemessen: d.minutenJeWerktag, erlaubt: ARBZG_NACHT_MINUTEN.regel,
+          urteil: hart(ARBZG_URTEIL.verweigert), fenster: d.fenster }));
+      }
+    }
+  } else if (!regeln.nachtRegel && minuten > 0) {
     befunde.push(befund({ regel: "nacht", text: ARBZG_TEXT.ohne_nachtregel,
       gemessen: null, erlaubt: null, urteil: ARBZG_URTEIL.nicht_bewertet }));
   }

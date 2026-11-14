@@ -22,10 +22,10 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast, nachtragNaechste, NACHTRAG_ZAHLUNG_SCHALTER } from "../nachtrag.js"; import NachtragZahlung from "./NachtragZahlung.jsx";   /* PN-07 */ import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -93,8 +93,8 @@ function BudgetBalken({ stand }) {
  *  contradiction se voit. */
 function IstKopf({ ist }) {
   return ist.korrigiert
-    ? <>✎ {stunden(ist.gesamtStunden)} {tt("(von Hand korrigiert)")} · {ist.schichten} {tt("Schichten im Plan")}</>
-    : <>{ist.schichten} {tt("Schichten")} · {stunden(ist.gesamtStunden)}</>;
+    ? <>✎ {stunden(ist.gesamtStunden)} {tt("(von Hand korrigiert)")} · {zw(ist.schichten, "Schicht im Plan", "Schichten im Plan")}</>
+    : <>{zw(ist.schichten, "Schicht", "Schichten")} · {stunden(ist.gesamtStunden)}</>;
 }
 
 /** ============================================================
@@ -228,7 +228,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // « prolongation » et « personnel en plus » resteraient muets.
   // AUD-D14-007 (04.11.2026) : la règle d'appartenance de `projektIst` (logic.js projektIstRand) —
   // un projet sans Baustelle ne ramasse plus TOUT le plan.
-  const istRand = useMemo(() => projektIstRand({ weeks, projekt }), [weeks, projekt]);
+  const istRand = useMemo(() => projektIstRand({ weeks, projekt, heute: berlinTag(new Date()) }), [weeks, projekt]);
   const registerGefiltert = useMemo(() => {
     const s = registerSuche.trim().toLowerCase();
     if (!s) return register;
@@ -469,7 +469,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <label>{tt("bis")}
               <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
+              <ZahlFeld className="inp" geld min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
               <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
@@ -536,12 +536,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
                     {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>⏳ {tt("Plan wird noch geladen")}</span>}
-                  {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
+                  {offenN > 0 && <span className="kf-chip orange">⚖ {zw(offenN, "Nachtrag offen", "Nachträge offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
                   {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
                       n'est pas mesuré : « — », pas un montant que l'on lit comme un fait. */}
                   <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
-                    klein={`${pIst.schichten} ${tt("Schichten")} · ${stunden(pIst.gesamtStunden)}`}
+                    klein={`${zw(pIst.schichten, "Schicht", "Schichten")} · ${stunden(pIst.gesamtStunden)}`}
                     titel={tt("Verbraucht")} />
                 </div>
                 <div className="kf-item-z">
@@ -592,7 +592,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               return (
                 <div key={g.kunde} className="kf-liste pj-abstand">
                   <button className="linkbtn" onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
-                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {g.eintraege.length} {tt("Baustelle(n)")} · {g.eintraege.reduce((s, e) => s + e.schichten, 0)} {tt("Schichten")}
+                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {zw(g.eintraege.length, "Baustelle", "Baustellen")} · {zw(g.eintraege.reduce((s, e) => s + e.schichten, 0), "Schicht", "Schichten")}
                   </button>
                   {offen && <div className="table-scroll pj-abstand">
                     <table className="tbl"><thead><tr>
@@ -759,7 +759,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   ? <span className="kf-chip grau" data-anker="projekte.marge.nicht-messbar">
                     {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
                   : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                    {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>}
+                    {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>}
                 {f.erloesMoeglichCt > 0 && !f.erloesFehlt &&   /* revue 11.11 (P-15) : sans Erlös, « möglich bis » non plus */
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
@@ -814,7 +814,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               {bstVorschlaege.slice(0, 8).map((c, i) => (
                 <button key={i} className="btn-ghost sm" data-anker="pm-baustellen-uebernehmen" data-id={c.baustelle} onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
-                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {c.schichten} {tt("Schichten")}</button>))}
+                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>))}
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
@@ -835,19 +835,19 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       </section>
 
       {/* ---- LE SOLL, einstellbar en détail ---- */}
-      <section className="sec">
+      <section className="sec" key={"soll:" + projekt.id}>
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
+              <ZahlFeld className="inp" geld min={0} defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.budget")}
+                onBlur={(e) => { if (!feldGeaendert("soll.budget", e)) return; const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
-              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt}
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollPersonal: e.target.value }); }} /></label>
+              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.personal")}
+                onBlur={(e) => { if (feldGeaendert("soll.personal", e)) sollSetzen({ sollPersonal: e.target.value }); }} /></label>
             <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
-              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt}
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ anforderungen: e.target.value }); }} /></label>
+              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.anforderungen")}
+                onBlur={(e) => { if (feldGeaendert("soll.anforderungen", e)) sollSetzen({ anforderungen: e.target.value }); }} /></label>
             {/* ============================================================
                 12.08 · n°92 (suite) — LA PÉRIODE NE SE SAISISSAIT QU'À LA
                 CRÉATION.
@@ -863,15 +863,15 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 juste, et inutilisable.
                ============================================================ */}
             <label>{tt("Zeitraum von")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.von")}
+                onBlur={(e) => { if (!feldGeaendert("soll.von", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
             <label>{tt("bis")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.bis")}
+                onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll tarif-matrix">
-            <table className="tbl"><thead><tr><th /> {CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+            <table className="tbl"><thead><tr><th />{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
               <tbody>
                 {/* 04.09.2026 : les largeurs NOMMÉES de la maison (R8) au lieu
                     de trois « 68 px » recopiés — `w-menge` pour des heures,
@@ -908,10 +908,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
-              <input className="inp" disabled={!darfProjekt}
+              <input className="inp" disabled={!darfProjekt} onFocus={fokusMerken("soll.material")}
                 defaultValue={sollMaterialText(projekt.sollMaterial)}
                 /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) */
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
+                onBlur={(e) => { if (feldGeaendert("soll.material", e)) sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
                   .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) }); }} /></label>
           </div>
         </div>
@@ -947,12 +947,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
-                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + z.baustellen.length + " " + tt("Baustellen")}</button></td>
+                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>
                 </tr>
                 {aufgeklappt === z.key && z.baustellen.map((bst) => (
                   <tr key={bst.key} className="pj-bst">
                     <td colSpan={5}>
-                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>
+                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>{" "}<button type="button" className="linkbtn no-print" data-anker="projekte.kw-postfach" title={tt("Im Baustellen-Postfach öffnen")} onClick={() => zuSchirm("postfach", bst.key, { aktuelleView: "projekte" })}>📥 {tt("Postfach")}</button>   {/* m1/ba-04 (Wortlaut 1577) : « une KW dépliée montre ses Baustellen avec lien vers le Postfach existant » */}
                     </td>
                   </tr>))}
               </Fragment>))}</tbody></table>
@@ -1073,8 +1073,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
-            const naechste = (NACHTRAG_UEBERGANG[n.status] || [])
-              .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt"));
+            const naechste = nachtragNaechste(n.status)   // PN-10 : genehmigt → storniert sous projekte:nachtrag_storno
+              .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt" && !(n.status === "genehmigt" && s === "storniert")));
             return (
               /* 14.10.2026, ANC3 — `chefin-nachtrag` (14 cit.) : LE GESTE QUI
                  TRANCHE un Nachtrag. Le circuit est ancré de bout en bout
@@ -1127,7 +1127,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
-                </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
+                </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-07 (K21.17 b) : Zahlungseingang, AUS = rien */}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}
                 {(() => {
@@ -1167,8 +1167,8 @@ function NachtragBearbeiten({ n, akteur, toast }) {
   if (!offen || !f) return (
     <div className="kf-lt-akt no-print">
       <button className="btn-ghost sm" data-anker="projekte.nachtrag-aendern" onClick={() => {
-        setF({ betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
-          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 »)
+        const werte = { betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
+          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" }; setF({ ...werte, _start: werte });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 ») ; m1/ba-04 (revue F5) : `_start` = ce qu'on a vu à l'ouverture — seul ce qui a changé depuis part
         setOffen(true);
       }}>✎ {tt("Bearbeiten")}</button>
     </div>);
@@ -1190,8 +1190,8 @@ function NachtragBearbeiten({ n, akteur, toast }) {
         <button className="btn-dark" disabled={busy} onClick={async () => {
           setBusy(true);
           try {
-            const r = await projekteRepository.nachtragAendern(n.id, { betreff: f.betreff, menge: zahl(f.menge), einheit: f.einheit,
-              betrag: zahl(f.betrag), begruendung: f.begruendung }, akteur);
+            const form = (x) => ({ betreff: x.betreff, menge: zahl(x.menge), einheit: x.einheit, betrag: zahl(x.betrag), begruendung: x.begruendung });
+            const r = await projekteRepository.nachtragAendern(n.id, nurGeaendert(form(f._start || f), form(f)), akteur);   // m1/ba-04 (revue F5) : un champ resté tel quel n'écrase pas la correction d'un collègue
             setOffen(false);
             toast && toast(r && r.unveraendert ? tt("Keine Änderung") : tt("Gespeichert ✓"));
           } catch (e) { toast && toast(e.message, "err"); }

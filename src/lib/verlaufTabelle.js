@@ -25,7 +25,7 @@
 //  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
 // ============================================================
 import { istTeamModus, DEMO } from "./storage.js";
-import { modusFuer, verlaufKvAus, schreibZeile } from "../data/backendFlag.js";
+import { modusFuer, verlaufKvAus, schreibZeile, schalterAn } from "../data/backendFlag.js";
 
 export const VERLAUF_DOMAENE = "verlauf";
 /** Plafond d'une lecture entière (pages de 500) : au-delà, on le DIT. */
@@ -84,7 +84,7 @@ export function eintragAusZeile(z) {
   if (z.vorher != null || z.nachher != null) { e.vorher = z.vorher; e.nachher = z.nachher; }
   if (z.grund) e.grund = z.grund;
   if (Array.isArray(z.dateien) && z.dateien.length) e.dateien = z.dateien;
-  Object.defineProperty(e, "_server", { value: { id: z.server_id, ts: z.ts }, enumerable: false });
+  Object.defineProperty(e, "_server", { value: { id: z.server_id, ts: z.ts, domaeneBrut: z.domaene_brut }, enumerable: false });   // W1 (12.11.2026) : domaene_brut = l.domaene (porte verlauf_seite_brut, 20261112431200) ; absent par verlauf_seite
   return e;
 }
 
@@ -135,11 +135,11 @@ export async function tabelleZuRefs(refs = []) {
 
 /** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
 export async function tabelleAnhaengen(eintraege) {
-  LESEN_IM_FLUG.clear();   // AUD-D04-G2-004 : une lecture partie avant cette écriture ne sert personne après (dès l'appel, et encore à la réponse)
+  LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // AUD-D04-G2-004 : une lecture partie avant cette écriture ne sert personne après (dès l'appel, et encore à la réponse)
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
   const supabase = await sb();
   const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
-  LESEN_IM_FLUG.clear();
+  LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // W1 : les lectures larges en vol aussi
   if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
   for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
   if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
@@ -156,29 +156,29 @@ export async function tabelleAnhaengen(eintraege) {
 // en vol. Rien n'est gardé après la réponse : ce n'est pas un cache.
 const LESEN_IM_FLUG = new Map();
 export function tabelleLesen(arg = {}) {
-  const { domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = arg || {};
-  const k = JSON.stringify([domaene, von, bis, ref, max]);
-  let p = LESEN_IM_FLUG.get(k);
-  if (!p) {
-    const breit = domaene != null && domaene !== "app" && ref == null ? LESEN_IM_FLUG.get(JSON.stringify([null, von, bis, null, max])) : null; p = breit ? breit.then((r) => (r.abgeschnitten ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : { eintraege: r.eintraege.filter((e) => e.domaene === domaene), abgeschnitten: false }), () => tabelleLesenRoh({ domaene, von, bis, ref, max })) : tabelleLesenRoh({ domaene, von, bis, ref, max });   // W1-37 (M3.vitesse, 13.11) : au Wochenplan, la Marke (verlaufListe(), domaine null) et PlanEdit (verlaufListe("plan")) partent dans le même montage : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref), filtrée ici comme le serveur le fait (domaene ≠ "app" : seul « app » porte un domaene_roh) ; coupée (abgeschnitten) ou en échec : sa propre lecture, comme avant
-    LESEN_IM_FLUG.set(k, p);
-    const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); };
-    p.then(weg, weg);
-  }
-  return p.then((r) => ({ eintraege: r.eintraege.map((e) => ({ ...e })), abgeschnitten: r.abgeschnitten }));
+  return tabelleLesenW1(arg);   // W1/H1 (12.11.2026, perf M3) : le corps est en FIN de fichier (ce fichier est cité par numéro de ligne)
+  // Ce qu'il fait, AUS = exactement l'ancien corps : une lecture en vol est partagée (même clé
+  // [domaene, von, bis, ref, max]), chaque appelant reçoit sa copie, une écriture oublie les vols.
+  // EIN (read_from["verlauf.ein_lesen"] = "an") : une lecture d'UN domaine qui trouve en vol une
+  // lecture LARGE qui la couvre la filtre au lieu de partir (règle exacte de verlauf_seite) ;
+  // la lecture large passe par la porte verlauf_seite_brut (domaene_brut), repli verlauf_seite.
+  // Porte absente (base plus ancienne) : un seul refus par session, puis verlauf_seite.
+  // Une écriture de cet onglet oublie aussi les lectures larges en vol.
+  // Fiche : docs/schalter/verlauf-ein-lesen.md. Banc : m3-w1/w1-verlauf-ein-lesen-pglite.
+  // (lignes gardées pour que les suivantes ne bougent pas)
 }
 
-async function tabelleLesenRoh({ domaene, von, bis, ref, max }) {
+async function tabelleLesenRoh({ domaene, von, bis, ref, max }, porte = "verlauf_seite") {   // W1 : porte = "verlauf_seite_brut" pour la lecture large sous EIN
   const supabase = await sb();
   const out = [];
   let vorAm = null, vorId = null;
   for (;;) {
     const limit = Math.min(500, max - out.length);
     if (limit <= 0) return { eintraege: out, abgeschnitten: true };
-    const { data, error } = await supabase.rpc("verlauf_seite", {
+    const { data, error } = await supabase.rpc(porte, {
       p_domaene: domaene, p_von: von, p_bis: bis, p_ref: ref, p_vor_am: vorAm, p_vor_id: vorId, p_limit: limit,
     });
-    if (error) throw Object.assign(new Error("verlauf_seite : " + (error.message || error.code)), { cause: error });
+    if (error) throw Object.assign(new Error(porte + " : " + (error.message || error.code)), { cause: error });
     const zeilen = Array.isArray(data) ? data : [];
     for (const z of zeilen) out.push(eintragAusZeile(z));
     if (zeilen.length < limit) return { eintraege: out, abgeschnitten: false };
@@ -285,4 +285,111 @@ export async function tabelleGezielt({ aktionen = [], ids = [], von = null, bis 
   if (error) throw Object.assign(new Error("verlauf_gezielt : " + (error.message || error.code)), { cause: error });
   const zeilen = data && Array.isArray(data.zeilen) ? data.zeilen : [];
   return { eintraege: zeilen.map(eintragAusZeile), abgeschnitten: !!(data && data.abgeschnitten) };
+}
+
+// ============================================================
+//  H2 (perf-plan-2, M4 T40 · 14.11.2026) — LA LECTURE DE DOMAINE SE SERT DE
+//  LA LECTURE ENTIÈRE DÉJÀ EN VOL, MÊME QUAND SA BORNE `von` EST PLUS RÉCENTE.
+//
+//  W1-37 (l.163) partageait la lecture large seulement à fenêtre IDENTIQUE.
+//  Au Wochenplan, la marque de rectification lit tous les domaines et le style
+//  du plan lit « plan » au même rendu, mais sa borne `von` est calculée une
+//  milliseconde plus tard : deux clés, donc deux `verlauf_seite`. Une lecture
+//  large dont la borne `von` est ANTÉRIEURE OU ÉGALE (même `bis`, même `max`
+//  au moins, sans `ref`) contient tout ce que la lecture de domaine demande :
+//  on la filtre ici comme le serveur (`domaene` rendu = coalesce(roh, domaene),
+//  d'où le refus de « app » à la l.163) et on coupe à `am >= von`.
+//  Les deux garde-fous de W1-37 restent : large coupée (`abgeschnitten`) ou en
+//  ÉCHEC → la lecture propre, comme avant. Et si le domaine a plus de lignes
+//  que SA borne `max` (A.chef-lib), il relit pour lui seul : `breitGefiltert`
+//  rend alors `null`, que la l.163 transforme en lecture propre.
+//  Écrit en bas du fichier : les lignes du haut sont citées par numéro
+//  (verlaufTabelle.js:160, :163) par les documents de la campagne.
+// ============================================================
+/** La lecture large en vol qui couvre `{ von, bis, max }`, avec sa borne `von`
+ *  (`ab`) — ou null. Même `bis`, `max` au moins aussi grand, sans `ref`. */
+function breiteLesungImFlug({ von, bis, max }) {
+  for (const [gk, gp] of LESEN_IM_FLUG) {
+    let gd, gv, gb, gr, gm;
+    try { [gd, gv, gb, gr, gm] = JSON.parse(gk); } catch { continue; }
+    if (gd !== null || gr !== null || gb !== bis || gm < max) continue;
+    if (gv !== null && (von === null || Date.parse(gv) > Date.parse(von))) continue;
+    return { p: gp, ab: von };
+  }
+  return null;
+}
+/** Le domaine tiré de la lecture large : son filtre serveur et sa borne `von`.
+ *  Plus de lignes que `max` → null (la lecture propre est refaite). */
+function breitGefiltert(r, { domaene, von, max }) {
+  const ab = von === null ? -Infinity : Date.parse(von);
+  const eigen = r.eintraege.filter((e) => e.domaene === domaene && Date.parse((e._server && e._server.ts) || e.ts) >= ab);
+  return eigen.length > max ? null : { eintraege: eigen, abgeschnitten: false };
+}
+//  W1 (12.11.2026, perf M3) — À L'OUVERTURE DU WOCHENPLAN, verlauf_seite PARTAIT DEUX FOIS.
+//  RichtigstellungMarke lit le journal LARGE (verlaufListe(), domaine null) ; PlanEdit lit ensuite
+//  verlaufListe("plan") pour le style. La seconde lecture est un sous-ensemble de la première, mais le
+//  partage « même clé » ne joue pas : liveGrenze() change à la milliseconde. Interrupteur
+//  read_from["verlauf.ein_lesen"] = "an" (AUS par défaut = l'ancien corps de tabelleLesen, à l'identique) :
+//  une lecture d'UN domaine qui trouve EN VOL une lecture large qui la couvre (même `bis`, `ref`, `max`,
+//  `von` large ≤ `von` étroit) la filtre au lieu de partir, avec la règle EXACTE du serveur :
+//  l.am >= p_von, et l.domaene = d OU domaene_roh = d (la ligne rend coalesce(roh, domaene) ; la lecture
+//  large passe alors par la porte verlauf_seite_brut, 20261112431200, qui rend en plus domaene_brut =
+//  l.domaene). Seulement si la lecture large est COMPLÈTE et que chaque ligne porte domaene_brut ; sinon
+//  (porte absente, coupe, échec, lecteur étroit parti avant), sa propre lecture, comme avant.
+//  Code ajouté EN FIN de fichier : les lignes au-dessus sont citées par numéro (règle LIENS ⑦).
+// ============================================================
+const LARGE_IM_FLUG = new Map();   // promesse → { von, bis, ref, max }
+let PORTE_BRUT_FEHLT = false;      // une fois par session : la base n'a pas encore 20261112431200
+function eineLesungAn() { try { return schalterAn("verlauf.ein_lesen"); } catch { return false; } }
+const porteAbsente = (e) => { const c = e && e.cause && e.cause.code; return c === "PGRST202" || c === "42883"; };
+function largeQuiCouvre({ von, bis, ref, max }) {
+  for (const [p, b] of LARGE_IM_FLUG) {
+    if (b.bis === bis && b.ref === ref && b.max === max && (b.von == null || (von != null && Date.parse(b.von) <= Date.parse(von)))) return p;
+  }
+  return null;
+}
+function ausLarge(r, { domaene, von }) {
+  if (r.abgeschnitten || !r.eintraege.every((e) => e._server && e._server.domaeneBrut !== undefined)) return null;
+  const ab = von == null ? null : Date.parse(von);
+  return {
+    eintraege: r.eintraege.filter((e) => (e.domaene === domaene || e._server.domaeneBrut === domaene)
+      && (ab == null || Date.parse(e._server.ts) >= ab)),
+    abgeschnitten: false,
+  };
+}
+const kopie = (r) => ({ eintraege: r.eintraege.map((e) => ({ ...e })), abgeschnitten: r.abgeschnitten });
+//  AUS, et EIN sans lecture large qui couvre : le partage de W1-37 (l.163, gel 39) et
+//  de H2 (M4 T40) est GARDÉ MOT POUR MOT — ce sont des corrections de défaut, sans
+//  interrupteur : une lecture de domaine se sert de la lecture large en vol dont la
+//  borne `von` est antérieure ou égale, avec le filtre du serveur et `am >= von` ;
+//  large coupée, en échec, ou domaine plus long que son `max` → sa propre lecture.
+//  La lecture LARGE, elle, passe par la porte brute seulement sous EIN (`lesenRoh`).
+function eigeneLesung(k, a) {
+  let p = LESEN_IM_FLUG.get(k);
+  if (!p) {
+    const breit = a.domaene != null && a.domaene !== "app" && a.ref == null ? breiteLesungImFlug({ von: a.von, bis: a.bis, max: a.max }) : null;
+    p = breit ? breit.p.then((r) => (r.abgeschnitten ? lesenRoh(a) : breitGefiltert(r, { domaene: a.domaene, von: breit.ab, max: a.max })), () => lesenRoh(a)).then((r) => (r === null ? lesenRoh(a) : r)) : lesenRoh(a);
+    LESEN_IM_FLUG.set(k, p);
+    if (a.domaene == null) LARGE_IM_FLUG.set(p, { von: a.von, bis: a.bis, ref: a.ref, max: a.max });
+    const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); LARGE_IM_FLUG.delete(p); };
+    p.then(weg, weg);
+  }
+  return p;
+}
+/** La lecture elle-même : sous EIN, la lecture LARGE passe par verlauf_seite_brut (domaene_brut) ;
+ *  porte absente (base plus ancienne) : un seul refus par session, puis verlauf_seite, comme avant. */
+function lesenRoh(a) {
+  return a.domaene == null && !PORTE_BRUT_FEHLT && eineLesungAn()
+    ? tabelleLesenRoh(a, "verlauf_seite_brut").catch((e) => { if (!porteAbsente(e)) throw e; PORTE_BRUT_FEHLT = true; return tabelleLesenRoh(a); })
+    : tabelleLesenRoh(a);
+}
+function tabelleLesenW1(arg = {}) {
+  const { domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = arg || {};
+  const k = JSON.stringify([domaene, von, bis, ref, max]);
+  const a = { domaene, von, bis, ref, max };
+  if (domaene != null && !LESEN_IM_FLUG.has(k) && eineLesungAn()) {
+    const large = largeQuiCouvre(a);
+    if (large) return large.then((r) => ausLarge(r, a) || eigeneLesung(k, a), () => eigeneLesung(k, a)).then(kopie);
+  }
+  return eigeneLesung(k, a).then(kopie);
 }

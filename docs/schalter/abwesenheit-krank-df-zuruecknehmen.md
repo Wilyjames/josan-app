@@ -17,6 +17,8 @@ status « storniert », motif « Durchführung korrigiert », qui et quand, lign
 - Une Krankmeldung déjà **accordée** ou **refusée**, ou saisie à la main (sans `quelle: "durchfuehrung"`), ne bouge pas.
 - Mois clos ou porte refusée (profil sans `abwesenheit`) : rien n'est retiré, la Verwaltung reçoit une cloche
   « Durchführung korrigiert — Krankmeldung prüfen ».
+- Krankmeldung krank-df **absente** (porte refusée à la création, Krankmeldung saisie à la main) : la même cloche,
+  motif « keine offene Krankmeldung » (T41, NON paiea39-r …t9ej : sinon aucun avis ne sortait).
 - « durchgeführt » → « offen » ne touche à rien.
 
 ## Qui perd / gagne quoi
@@ -28,3 +30,6 @@ Porte elle-même : `ba03-ba04-8-krank-df-zuruecknehmen.test.js` (déjà au gel).
 
 ## Écran à vérifier (local, clé EIN)
 Durchführung : constater « nicht durchgeführt — Krank gemeldet », puis « ↩ Feststellung zurücknehmen » ; Anträge (Verwaltung) : la Krankmeldung est « storniert ».
+
+## 1 geste = 1 avis (T41)
+Avec `durchfuehrung:krank_zurueck_melden` (H3) aussi EIN, le retour à « offen » suit ce seul chemin : H3 ne sonne pas en plus. Banc `src/modules/durchfuehrung/__tests__/ba04-1-geste-1-avis.test.js`.

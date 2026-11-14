@@ -44,7 +44,7 @@ import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // P35 (train 41) : interrupteur statistik.befund_nach_abschluss
 import { koordinationRepository } from "../koordination/repository.js";
 import { befundFehler, aufgabeAusBefund, ursacheArt, abschlussBild } from "./wirtschaft.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "./entscheidungen.js";
@@ -74,14 +74,14 @@ async function melde(n) {
  *  entre dans le tableau économique que la clôture fige. Une date inconnue
  *  n'est PAS un interdit (même règle que kraftstoff/repository.js#monatsTor),
  *  et un magasin illisible ne fabrique pas un refus. */
-async function monatsTor(monat, was) {
-  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return;
+async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (QCM K0304.11b) : sous EIN, Befund et Aufgabe entrent dans un mois clos sans changer ses chiffres ; AUS : la porte d'avant
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return false;
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
-  catch { return; }
-  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
-    + " (zuerst den Monat wieder öffnen)");
-}
+  catch { return false; }
+  if (zu && !(nachAbschlussErlaubt && befundNachAbschlussAn())) throw new Error(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
+    + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
+} export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
 
 const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7);
 
@@ -105,7 +105,7 @@ const _befunde = {
   async befundAnlegen(daten, akteur) {
     const d = daten || {};
     const monat = monatVon(d);
-    await monatsTor(monat, "kein neuer Befund");
+    const nachAbschluss = await monatsTor(monat, "kein neuer Befund", true);   // P35 : vrai seulement sous EIN et mois clos
     // LA NATURE DE LA CAUSE, JUGÉE À LA PORTE.
     const urteil = ursacheArt({ belege: Array.isArray(d.belege) ? d.belege : [],
       ausVergleich: !!d.ausVergleich });
@@ -136,7 +136,7 @@ const _befunde = {
       // `null` n'est pas `0` : un Befund dont l'impact n'est pas chiffré
       // reste un Befund, et son montant se lit « Betrag unbekannt ».
       betrag: d.betrag == null || d.betrag === "" ? null : Math.round(+d.betrag * 100) / 100,
-      monat: monat || null,
+      monat: monat || null, ...(nachAbschluss ? { nachAbschluss: true } : {}),   // P35 : posé après la clôture, la photo du mois ne bouge pas
       // ③ L'AVANT, PRIS MAINTENANT ET PLUS JAMAIS RECALCULÉ.
       vorherWert: d.vorherWert == null || d.vorherWert === "" ? null
         : Math.round(+d.vorherWert * 100) / 100,
@@ -172,7 +172,7 @@ const _befunde = {
     const b = alt.find((x) => x.id === id);
     if (!b) throw new Error("Befund nicht gefunden.");
     if (b.status === "zurueckgenommen") return b;
-    await monatsTor(b.monat, "kein Zurücknehmen mehr");
+    await monatsTor(b.monat, "kein Zurücknehmen mehr", !!b.nachAbschluss);   // P35 : son chemin de retour
     const neu = { ...b, status: "zurueckgenommen",
       verlauf: [...(b.verlauf || []), { status: "zurueckgenommen",
         ts: new Date().toISOString(), von: akteur || null, notiz: clean(grund) }] };
@@ -265,7 +265,7 @@ const _befunde = {
     if (!b) throw new Error("Befund nicht gefunden.");
     if (b.status === "zurueckgenommen")
       throw new Error("Ein zurückgenommener Befund bekommt keine Aufgabe.");
-    await monatsTor(b.monat, "keine neue Aufgabe mehr");
+    const aufgabeNachAbschluss = await monatsTor(b.monat, "keine neue Aufgabe mehr", true);   // P35
     if (b.aufgabeId) return b;                    // ⑧ idempotence : déjà liée
     const entwurf = aufgabeAusBefund(b);
     // 05.11.2026 · LOT D2 — LA TÂCHE NAÎT AVANT LE BEFUND. Si `sSet(BEFUND_KEY)`
@@ -279,7 +279,7 @@ const _befunde = {
     const aufgabe = await koordinationRepository.todoSpeichern({ ...entwurf,
       zugewiesenVon: akteur || null,
       clientRequestId: `befund:${b.id}` + (b.getrennteAufgabe ? `:nach:${b.getrennteAufgabe}` : "") });
-    const neu = { ...b, status: b.status === "abgeschlossen" ? b.status : "in_arbeit",   // mod-statistik 4 (11.11.2026) : une tâche liée ne ROUVRE pas un Befund clos (la réouverture a sa porte, avec motif)
+    const neu = { ...b, status: b.status === "abgeschlossen" ? b.status : "in_arbeit", ...(aufgabeNachAbschluss ? { aufgabeNachAbschluss: true } : {}),   // P35 ; mod-statistik 4 (11.11.2026) : une tâche liée ne ROUVRE pas un Befund clos (la réouverture a sa porte, avec motif)
       aufgabeId: (aufgabe && aufgabe.id) || null,
       // 18.10.2026 · train 4 — L'ID SORT DE LA PROSE. « Aufgabe verknüpft
       // (s1-mwx…) » rangeait un identifiant engendré DANS le texte de la
@@ -311,7 +311,7 @@ const _befunde = {
     const b = alt.find((x) => x.id === id);
     if (!b) throw new Error("Befund nicht gefunden.");
     if (!b.aufgabeId) return b;
-    await monatsTor(b.monat, "kein Trennen mehr");
+    await monatsTor(b.monat, "kein Trennen mehr", !!(b.nachAbschluss || b.aufgabeNachAbschluss));   // P35 : son chemin de retour
     const zurueck = statusOhneAufgabe(b);
     const neu = { ...b, status: zurueck,
       aufgabeId: null, getrennteAufgabe: b.aufgabeId,

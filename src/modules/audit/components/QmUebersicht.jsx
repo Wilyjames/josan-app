@@ -50,7 +50,7 @@ import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag }
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
-import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
+import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js"; import AuditKennzahlenKarte from "./AuditKennzahlen.jsx"; import { auditParcoursAn } from "../parcours.js";   // P82 (M2) : les Kennzahlen du parcours guide, sous audit:parcours_gefuehrt
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -322,8 +322,8 @@ function NachfassUrlaub({ profil, antraege = null }) {
 }
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
-  anfragen = null, antraege = null }) {
-  const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  anfragen = null, antraege = null, parcours = null }) {
+  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -518,6 +518,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
       <NachfassUrlaub profil={profil} antraege={antraege} />

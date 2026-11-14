@@ -36,10 +36,10 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // visuel » : le calendrier du mois vient À CÔTÉ de « Büro-Tag erfassen », il
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
-import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
+import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern, bueroUeberlappungGrenze } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
 import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { lohnMonatMitAusgleich } from "../lohnMonatQuelle.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroFixAbzugHinweis, bueroSoll, ventilation, bueroCsvDatev, bueroDatevZeilen, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js"; import { bueroOhneNetzMelden } from "../bueroNetz.js";
+import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js"; import { bueroOhneNetzMelden } from "../bueroNetz.js"; import { useContext, useEffect } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js"; import { bueroExportVermerk, bueroExportOffenBestaetigt, datevVermerkMonatAn, bueroSatzEinOrtAn } from "../bueroExportVermerk.js"; import { bueroStundenlohnAnzeige } from "../bueroPersonal.js";   /* P28, P29, P31 (LE-a) */
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -58,7 +58,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
 export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined, onZiel = null, mutiereStammdaten = null }) {
-  const [monat, setMonat] = useState(monthKey(new Date()));
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonat] = useState(monthKey(new Date())); const [gmGesehen, setGmGesehen] = useState(null); if (gemeinsamerMonat && gemeinsamerMonat !== gmGesehen) { setGmGesehen(gemeinsamerMonat); if (gemeinsamerMonat !== monat) setMonat(gemeinsamerMonat); } useEffect(() => { if (onMonat && monat) onMonat(monat); }, [monat, onMonat]);   // P28 (16-M1, lohn:monat_geteilt) : l'état d'avant reste mot pour mot (épingle r05) ; le mois commun s'adopte au rendu et le choix y retourne par un effet ; AUS = {} → rien
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
   // est celle d'hier et reste le défaut — personne ne perd son geste en
@@ -440,7 +440,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const rueckfrageJa = async (fragen) => !fragen.length || !!(await frage({ titel: tt("Büro-Stunden prüfen"), text: tt("Bitte bestätigen:"), details: fragen.map((f) => f.text).join("\n"), okLabel: tt("Trotzdem speichern") }));   // W1-d (16-H1, 16-H2) : über 10 h, über Mitternacht, schon erfasster Tag, Überlappung — erst nach einem Ja ; die harte Grenze (12 h) hält die Porte
   const speichern = async () => {
-    try { if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden }))) return;
+    try { bueroUeberlappungGrenze(liste, form); if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden, einsaetze, sd }))) return;   /* P1 P23 (AUS) : W1D.1 Überschneidung → gleich der Refus der Porte ; W1D.3 Baustelle am selben Tag */
       bueroOhneNetzMelden(toast, tt); await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });   // P052-6 : hors ligne, l'écran le dit avant d'attendre la porte
       rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
@@ -521,8 +521,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               // la même paire d'arguments (`abschluss`, Lohn Baustelle vivant).
               // Un magasin illisible ne bloque pas l'export : le vermerk reste
               // `null` et les trois colonnes sortent vides.
-              let vermerk = null;
-              try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
+              if (datevVermerkMonatAn() && !(await bueroExportOffenBestaetigt({ geschlossen, monat, frage }))) return; let vermerk = null;   // P29 (16-M2, buero:datev_vermerk_monat) : Büro-Monat ouvert → une question avant le fichier ; AUS = rien
+              try { vermerk = datevVermerkMonatAn() ? bueroExportVermerk(bAbschluss) : abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }   // P29 : sous AN le vermerk dit le BÜRO-Monat (state:bueroabschluss) ; AUS = celui du chantier, comme avant
               catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
               const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(bueroDatevZeilen(buero, sd, monat)), { frage, toast }))) return;   /* LOT K 3 : jede Zeile ohne DATEV-Personalnummer wird vor dem Export genannt (Ausgleich ohne Betrag, ausgeschiedene Person) — die Datei bleibt möglich */   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
@@ -570,9 +570,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
                     <option value="fix">{tt("Fixgehalt / Monat")}</option>
                   </JosanWahl></label>
-                <label>{tt("Fix €/Monat")}
+                {bueroSatzEinOrtAn() && kForm.modus !== "fix" ? <label data-testid="buero-kondition-stundenlohn">{tt("Stundenlohn")} <span className="fns">{tt("— wird in „Büro-Personal“ gesetzt (mit Gültig ab)")}</span>{/* P31 (16-K2, lohn:buero_satz_ein_ort) : le taux ne se pose qu'à UN endroit ; ici on le MONTRE, et seulement à qui voit les montants */}<input className="inp" readOnly value={kForm.maId && euroJePerson ? `${euro(bueroStundenlohnAnzeige(sd, kForm.maId).satz)} / h` : "—"} /></label> : <label>{tt("Fix €/Monat")}
                   <ZahlFeld className="inp"
-                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
+                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>}{/* P31 : AUS = le champ Fix d'avant, toujours */}
                 <label>{tt("Soll/Tag")}
                   <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} /></label>
@@ -799,7 +799,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               title={korrGrund.trim() ? "" : tt("Grund ist Pflicht")}
                               onClick={async () => {
                                 try {
-                                  if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, ohneId: e.id, maId: e.maId, datum: (korrForm.datum && String(korrForm.datum).trim()) || e.datum, von: korrForm.von, bis: korrForm.bis, stunden: korrForm.stunden }))) return; await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
+                                  if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, ohneId: e.id, maId: e.maId, datum: (korrForm.datum && String(korrForm.datum).trim()) || e.datum, von: korrForm.von, bis: korrForm.bis, stunden: korrForm.stunden, einsaetze, sd }))) return; await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
                                     grund: korrGrund, akteur: wer, rolle: drole || null, schreibRechte });
                                   setKorrFuer(null); setKorrGrund("");
                                   toast && toast(tt("Büro-Stunden korrigiert"));

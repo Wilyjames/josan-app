@@ -45,7 +45,7 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
-import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION } from "../../lib/kontrolle.js";
+import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, kontrolleBesuchZeitraum, KONTROLLE_JE_BESUCH_SCHALTER } from "../../lib/kontrolle.js"; import { schalterAn } from "../../data/backendFlag.js";   // P84 (T41) : QCM D8 derrière un Schalter (Standard AUS)
 // Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
 import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js";
 import { lnwPerioden } from "../../lib/lnw.js";
@@ -337,6 +337,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
    *  Sans A-Nummer choisie il n'y a rien à engendrer : la clause veut une
    *  Checkliste par A-Nummer, et en deviner une serait fabriquer un fait. */
   const checklisteMitAkte = async (g, nummer, sag) => {
+    if (await (await import("../../lib/dokument/planFolger.js")).planFolgerAufKommando()) return;   // P3 P74 (T41, reprise de m2/hotfix-ln-zeitraum-1111) : interrupteur ln:auf_kommando EIN — la Checkliste naît du bouton, pas de l'Akte ; AUS = écran d'hier. Ligne posée par C-LN-a, accord écrit de C-QM (…093426Z-rufy).
     if (!g || !gewaehlteAnr) return;
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);
@@ -556,10 +557,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       // (clause 236 : « sa date est la période d'intervention du chantier »).
       // Les jours restent, parce que c'est eux que l'écran a mesurés ; seules
       // les bornes deviennent celles de la grappe entière.
-      const zeitraum = kontrollZeitraum
-        ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis,
-          monate: kontrollZeitraum.monate, art: "einsatzzeitraum" }
-        : (entwurf.zeitraum || null);
+      // QCM D8 (30.10.2026) : « par visite » — die Kette schlüsselt der BESUCH (Tage des Entwurfs) ;
+      // der Einsatzzeitraum der Baustelle reist daneben mit (lib/kontrolle.js#kontrolleBesuchZeitraum).
+      // P84 (T41) : nur unter read_from["qm:kontrolle_je_besuch"] = "an" ; AUS (Standard) = wie bisher, eine Kette je Baustelle.
+      const jeBesuch = (() => { try { return schalterAn(KONTROLLE_JE_BESUCH_SCHALTER); } catch { return false; } })(); const zeitraum = jeBesuch ? kontrolleBesuchZeitraum(entwurf.zeitraum || null, kontrollZeitraum) : (kontrollZeitraum ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis, monate: kontrollZeitraum.monate, art: "einsatzzeitraum" } : (entwurf.zeitraum || null));
       const r = await dokumentAblage.nachfuehren({
         ...entwurf, zeitraum,
         akte: entwurf.akte || (kontrollAkte && kontrollAkte.nummer) || null,

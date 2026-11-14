@@ -77,7 +77,7 @@ import { stilEinsetzen as postfachTelefonStil, schirmMarkieren as postfachSchirm
 // erstelltAm, createdAt, eingereichtAm, … Le module Dokumentation est déjà
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
-import { datumVon } from "../../dokumentation/logic.js";
+import { datumVon } from "../../dokumentation/logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import { postfachGeordnet, postfachNachbarn, postfachStartKey } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
@@ -1648,10 +1648,10 @@ export default function BaustellenPostfach(props) {
   if (embedded) {
     return (
       <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
-        <div className="modal gross">
+        <div className="modal gross" {...dialogA11y(tt("Baustellen-Postfach"))}>
           <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
-            <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
+            <button className="m-x" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
           {body}
         </div>
         {preview}

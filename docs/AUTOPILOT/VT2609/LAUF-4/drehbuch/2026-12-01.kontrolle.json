@@ -16,7 +16,7 @@
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
    "torOrt": "src/modules/antraege/repository.js:1803",
    "eingabe": {
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -139,7 +139,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la convergence paresseuse : les demandes ouvertes dont la Schicht n'a plus lieu au plan sont marquées « entfallen » (une lecture du plan par semaine) (sonstigeAntraegeRepository.schichtenAbgleichen), passage du geste",
+   "text": "Einsatzleitung : la convergence paresseuse : les demandes ouvertes dont la Schicht n'a plus lieu au plan sont marquées « entfallen » (une lecture du plan par semaine) (sonstigeAntraegeRepository.schichtenAbgleichen), passage du geste",
    "rezept": {
     "schirm": "Anträge",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
@@ -158,7 +158,7 @@
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
    "torOrt": "src/modules/antraege/repository.js:1803",
    "eingabe": {
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -232,7 +232,7 @@
      "block": "<bloc de la Schicht>",
      "tag": "<jour de la Schicht>"
     },
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "grund": "LAUF 4, essai : Schicht entfällt",
     "basis": {
      "art": "rest",
@@ -358,7 +358,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : les demandes ouvertes (Tausch, Vorschuss) attachées à une Schicht annulée marquées « entfallen » (motif ENTFALLEN_SCHICHT_STORNIERT), avec trace et cloches (sonstigeAntraegeRepository.schichtStorniert), passage du geste",
+   "text": "Einsatzleitung : les demandes ouvertes (Tausch, Vorschuss) attachées à une Schicht annulée marquées « entfallen » (motif ENTFALLEN_SCHICHT_STORNIERT), avec trace et cloches (sonstigeAntraegeRepository.schichtStorniert), passage du geste",
    "rezept": {
     "schirm": "Plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtStorniert : ansicht « aucune », chemin « Plan › une case › Schicht stornieren (cascade, aucun écran propre) »"
@@ -528,7 +528,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de Wilfrid, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
+   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de l'Inhaber, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
    "rezept": {
     "schirm": "qmcockpit",
     "anker": [
@@ -606,7 +606,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nachfassenRepository.nachfassen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente nachfassenRepository.nachfassen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "qmcockpit",
     "anker": [
@@ -699,7 +699,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nachfassenRepository.nachfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nachfassenRepository.nachfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "qmcockpit",
     "anker": [
@@ -789,14 +789,14 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
-     "mitarbeiterName": "Oliver Grant",
+     "mitarbeiterName": "Mitarbeiter 4",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-03",
      "bis": "2026-12-09",
      "grund": "",
      "quelle": "hand"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Unterkunft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -857,14 +857,14 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
-     "mitarbeiterName": "Lukas Brandt",
+     "mitarbeiterName": "Mitarbeiter 5",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-02",
      "bis": "2026-12-09",
      "grund": "Anfahrt über 400 km",
      "quelle": "hand"
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -982,7 +982,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : un candidat à une décision de logement ajouté à la main (ou par la Prüfung automatique), dans la liste kandidaten de state:unterkunft_entscheidungen (unterkunftEntscheidungRepository.kandidatHinzufuegen), passage du geste",
+   "text": "Unterkunft : un candidat à une décision de logement ajouté à la main (ou par la Prüfung automatique), dans la liste kandidaten de state:unterkunft_entscheidungen (unterkunftEntscheidungRepository.kandidatHinzufuegen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1009,7 +1009,7 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
-     "mitarbeiterName": "Lukas Brandt",
+     "mitarbeiterName": "Mitarbeiter 5",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-02",
      "bis": "2026-12-09",
@@ -1100,14 +1100,14 @@
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
-     "mitarbeiterName": "Oliver Grant",
+     "mitarbeiterName": "Mitarbeiter 4",
      "baustelle": "VT2609-B07 Kaiserslautern",
      "von": "2026-12-02",
      "bis": "2026-12-09",
      "grund": "Anfahrt über 400 km",
      "quelle": "hand"
     },
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
     }
@@ -1171,7 +1171,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatHinzufuegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatHinzufuegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1198,7 +1198,7 @@
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "angebot_gefunden",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": ""
    },
    "erwartet": {
@@ -1239,7 +1239,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk tente unterkunftEntscheidungRepository.schrittSetzen sans motif : refus (l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif)",
+   "text": "Unterkunft tente unterkunftEntscheidungRepository.schrittSetzen sans motif : refus (l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif)",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1267,7 +1267,7 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
     "grund": "",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1385,7 +1385,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif (unterkunftEntscheidungRepository.schrittSetzen), passage du geste",
+   "text": "Unterkunft : l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif (unterkunftEntscheidungRepository.schrittSetzen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1500,7 +1500,7 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "beendet",
     "grund": "",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
     }
@@ -1564,7 +1564,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.schrittSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.schrittSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -1592,7 +1592,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": null
    },
    "erwartet": {
@@ -1654,7 +1654,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "Rechnung der Hausverwaltung unklar",
     "basis": {
      "art": "rest",
@@ -1763,7 +1763,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : le statut « In Klärung » d'une échéance, posé ou levé explicitement (unterkunftZahlungRepository.klaerung), passage du geste",
+   "text": "Unterkunft : le statut « In Klärung » d'une échéance, posé ou levé explicitement (unterkunftZahlungRepository.klaerung), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"
@@ -1875,7 +1875,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "grund": "geklärt",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle"
@@ -1940,7 +1940,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftZahlungRepository.klaerung depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftZahlungRepository.klaerung depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"
@@ -2087,7 +2087,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une cloche « Dokument angefordert » envoyée au porteur d'une pièce manquante ou expirante (ma:{mitarbeiterId}), pour un Dokumenttyp nommé par son id (pas par un document : le radar réclame un type avant même qu'une pièce existe) ; une ligne de Verlauf trace la demande (vorher vorhanden/fehlt, nachher angefordert) ; rien n'est écrit dans state:verwaltung, cette porte ne lit ce magasin qu'UNE fois, pour vérifier que le type existe encore (verwaltungRepository.dokumentAnfordern), passage du geste",
+   "text": "Verwaltung : une cloche « Dokument angefordert » envoyée au porteur d'une pièce manquante ou expirante (ma:{mitarbeiterId}), pour un Dokumenttyp nommé par son id (pas par un document : le radar réclame un type avant même qu'une pièce existe) ; une ligne de Verlauf trace la demande (vorher vorhanden/fehlt, nachher angefordert) ; rien n'est écrit dans state:verwaltung, cette porte ne lit ce magasin qu'UNE fois, pour vérifier que le type existe encore (verwaltungRepository.dokumentAnfordern), passage du geste",
    "rezept": {
     "schirm": "Dokumente & Scheine",
     "anker": [
@@ -2155,7 +2155,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.dokumentAnfordern : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente verwaltungRepository.dokumentAnfordern : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Dokumente & Scheine",
     "anker": [
@@ -2254,13 +2254,13 @@
    "torOrt": "src/modules/zeitbefund/repository.js:550",
    "eingabe": {
     "person": {
-     "name": "Emre Kaya"
+     "name": "Mitarbeiter 2"
     },
     "von": "2026-12-01",
     "bis": "2026-12-03",
     "art": "krank",
     "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "kanal": "einsatzleiter",
     "maId": "m02"
@@ -2379,7 +2379,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : une absence déjà décidée ou saisie au téléphone (Urlaub/Krank), enregistrée sur une période dans state:antraege (quelle: \"buero\") (zeitbefundRepository.abwesenheitEintragen), passage du geste",
+   "text": "Einsatzleitung : une absence déjà décidée ou saisie au téléphone (Urlaub/Krank), enregistrée sur une période dans state:antraege (quelle: \"buero\") (zeitbefundRepository.abwesenheitEintragen), passage du geste",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -2402,13 +2402,13 @@
    "torOrt": "src/modules/zeitbefund/repository.js:550",
    "eingabe": {
     "person": {
-     "name": "Emre Kaya"
+     "name": "Mitarbeiter 2"
     },
     "von": "2026-12-01",
     "bis": "2026-12-03",
     "art": "krank",
     "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "rolle": "statistiker",
     "kanal": "einsatzleiter",
     "maId": "m02",
@@ -2462,7 +2462,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitEintragen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente zeitbefundRepository.abwesenheitEintragen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -2495,13 +2495,13 @@
    "torOrt": "src/modules/zeitbefund/repository.js:550",
    "eingabe": {
     "person": {
-     "name": "Emre Kaya"
+     "name": "Mitarbeiter 2"
     },
     "von": "2026-12-01",
     "bis": "2026-12-02",
     "art": "urlaub",
     "grund": "Deuxième onglet, lecture périmée",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "rolle": "chefin",
     "kanal": "einsatzleiter",
     "maId": "m02",
@@ -2568,7 +2568,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitEintragen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitEintragen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -2593,7 +2593,7 @@
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
    "torOrt": "src/modules/antraege/repository.js:1803",
    "eingabe": {
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2672,7 +2672,7 @@
      "block": "<bloc de la Schicht>",
      "tag": "<jour de la Schicht>"
     },
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "grund": "LAUF 4, essai : Schicht entfällt",
     "basis": {
      "art": "rest",
@@ -2926,7 +2926,7 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2974,7 +2974,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk tente unterkunftEntscheidungRepository.kandidatEntfernen sans motif : refus (un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste)",
+   "text": "Unterkunft tente unterkunftEntscheidungRepository.kandidatEntfernen sans motif : refus (un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste)",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
@@ -2998,7 +2998,7 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3137,7 +3137,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste (unterkunftEntscheidungRepository.kandidatEntfernen), passage du geste",
+   "text": "Unterkunft : un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste (unterkunftEntscheidungRepository.kandidatEntfernen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
@@ -3249,7 +3249,7 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "second onglet, même retrait",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle"
     }
@@ -3317,7 +3317,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
@@ -3341,7 +3341,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:1232",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique"
    },
@@ -3474,7 +3474,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance (zeitbefundRepository.abwesenheitZuruecknehmen), passage du geste",
+   "text": "Einsatzleitung : la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance (zeitbefundRepository.abwesenheitZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "Abwesenheiten",
     "anker": [
@@ -3504,7 +3504,7 @@
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
    "torOrt": "src/modules/antraege/repository.js:1803",
    "eingabe": {
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3647,7 +3647,7 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
     "grund": "",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3711,7 +3711,7 @@
       "id": "<id de la Entscheidung wahl unterkunft au schritt gebucht, posée par entscheidungFesthalten>",
       "schritt": "gewaehlt",
       "grund": "LAUF 4, essai : Buchung doch nicht erfolgt",
-      "akteur": "Rita Falk"
+      "akteur": "Unterkunft"
      }
     }
    }
@@ -3802,7 +3802,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "grund": "geklärt"
    },
    "erwartet": {
@@ -3841,7 +3841,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk défait unterkunftZahlungRepository.klaerung par unterkunftZahlungRepository.klaerung : l'état d'avant revient",
+   "text": "Unterkunft défait unterkunftZahlungRepository.klaerung par unterkunftZahlungRepository.klaerung : l'état d'avant revient",
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"

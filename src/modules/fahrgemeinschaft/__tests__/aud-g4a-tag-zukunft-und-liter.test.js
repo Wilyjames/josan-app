@@ -59,11 +59,14 @@ describe("AUD-D13-002 · la Statistik suit le jour affiché", () => {
 });
 
 describe("AUD-D13-003 · les litres se recomposent depuis les km et la règle affichée", () => {
-  it("42 km à 8,5 L/100 et 1,80 €/L : 3,6 L · 6,48 € (une seule fois arrondi)", () => {
+  // BA-05 · G-07b (décision M1, 12.11.2026) : « une seule fois arrondi » est REMPLACÉ par « la tuile = la
+  // somme des cartes affichées » (la GF et le Büro additionnent les cartes à la main). Cartes : 0,6 L · 1,08 €
+  // + 0,5 L · 0,90 € + 0,9 L · 1,62 € + 1,7 L · 3,06 € = 3,7 L · 6,66 € (avant : 3,6 L · 6,48 €, arrondi du total).
+  it("42 km à 8,5 L/100 et 1,80 €/L : 3,7 L · 6,66 € (somme des cartes, G-07b)", () => {
     const st = fgStatistik(liste, [], { verbrauchL100: 8.5, kraftstoffPreis: 1.8 });
     expect(st.geschaetzt.km).toBe(42);
-    expect(st.geschaetzt.liter).toBe(3.6);
-    expect(st.geschaetzt.betrag).toBe(6.48);
+    expect(st.geschaetzt.liter).toBe(3.7);
+    expect(st.geschaetzt.betrag).toBe(6.66);
     expect(st.bestaetigtReal.liter).toBe(0.9);   // 10 km × 8,5 / 100 = 0,85 → 0,9
     expect(st.bestaetigtReal.betrag).toBe(1.62);
   });

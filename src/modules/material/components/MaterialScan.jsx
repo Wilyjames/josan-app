@@ -9,9 +9,10 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { scanArtikel, MAT_QR_ERSETZT } from "../logic.js";
-import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
+import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstellen } from "../qrLeser.js"; // 11-M5 : BarcodeDetector ou jsQR
 import { bsQrTokenAusText, BS_QR_AUS, BS_QR_SCHALTER } from "../baustellenQrLogik.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Meldung 11 : Ausgabe-QR je Baustelle
+const LETZTER_SCAN = { current: { code: "", ts: 0 } };   // BA-05 · VT2609 material-9 (anti-double-scan, survit au démontage)
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null }) {
   const [code, setCode] = useState("");
@@ -31,7 +32,9 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
 
   // Bloc 19 : anti-double-scan — le MÊME code dans les 5 secondes est un
   // rebond de la caméra, pas un deuxième matériel.
-  const letzterScan = useRef({ code: "", ts: 0 });
+  // BA-05 · VT2609 material-9 : la mémoire vit au niveau du MODULE (LETZTER_SCAN) —
+  // fermer et rouvrir la feuille (démontage) ne la remet plus à zéro.
+  const letzterScan = LETZTER_SCAN;
   const treffer = (text) => {
     const jetzt = Date.now();
     if (clean(text) && letzterScan.current.code === clean(text)
@@ -111,7 +114,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
 
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) { stopKamera(); onClose(); } }}>
-      <div className="modal schmal" onClick={(e) => e.stopPropagation()}>
+      <div className="modal schmal" {...dialogA11y(tt("Material scannen"))} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
           <button className="m-x" aria-label="Schließen" onClick={() => { stopKamera(); onClose(); }}>{tt("×")}</button></div>
         <div className="modal-b">

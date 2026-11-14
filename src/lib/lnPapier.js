@@ -31,7 +31,7 @@ export function lnVorbereitetNurAufWunsch() {
 //  Sous AUS : `lnPapierDatei` rend null et l'appelant garde son chemin d'hier.
 // ------------------------------------------------------------
 import { prepFile } from "./files.js";
-import { nurPdfPruefen } from "./dokument/nurPdf.js";
+import { nurPdfPruefen, PDF_ACCEPT } from "./dokument/nurPdf.js";
 import { torWache } from "./torwache.js";
 
 export const LN_BILD_NICHT_LESBAR = "Das Foto lässt sich auf diesem Gerät nicht lesen — bitte als JPG oder PDF senden.";
@@ -150,4 +150,52 @@ export async function lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, ak
 export async function lnPostfachDatei(file, { max = 1600 } = {}) {
   const pf = await lnPapierDatei(file, { max });
   return pf || prepFile(file, max);
+}
+
+// ------------------------------------------------------------
+//  14.11.2026 · TRAIN 41 · P3 P75 D9 (QCM 30.10.2026 : « Photo au lieu de PDF
+//  pour l'envoi d'un LN » → « Ja. Im Gerät zu PDF wandeln ; die PDF-Prüfung
+//  bleibt danach gleich. »). Décision M3 (a), 12:01Z : UN SEUL convertisseur.
+//  La source feat/qcm-los-l1 apportait le sien (fotoPdf.js, pdf-lib) : il
+//  n'entre pas. Les dépôts Sakra (SakraLnBereich, useSakraLn), Postfach (scan
+//  papier) et MA (MaPlan.upLn, C-MA) passent par lnBildAlsPdf ci-dessus.
+//  Interrupteur `ln:foto_pdf`, AUS par défaut : sous AUS, lnFotosAlsPdf rend
+//  ce qu'il reçoit, tel quel ; nurPdfPruefen refuse la photo comme hier.
+//  Le dépôt du LN-Manager (lnPapierDatei, ln:vorbereitet_nur_auf_wunsch) ne
+//  change pas. docs/schalter/ln-foto-pdf.md.
+// ------------------------------------------------------------
+export const LN_FOTO_PDF_SCHALTER = "ln:foto_pdf";
+let FOTO_ERZWUNGEN;   // undefined = la carte ; true/false = forcé par un banc
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnFotoPdfSetzen(an) { FOTO_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnFotoPdfAn() {
+  if (FOTO_ERZWUNGEN !== undefined) return FOTO_ERZWUNGEN;
+  try { return schalterAn(LN_FOTO_PDF_SCHALTER) === true; } catch { return false; }
+}
+/** `accept` des dépôts LN sous AN : PDF et photos JPG/PNG (converties avant la Prüfung). */
+export const LN_FOTO_ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png," + PDF_ACCEPT;
+
+const datenUrlAlsDatei = (pf) => {
+  const b64 = String((pf && pf.data) || "").replace(/^data:[^,]*,/, "");
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  if (typeof File === "function") return new File([bytes], pf.name, { type: "application/pdf" });
+  const b = new Blob([bytes], { type: "application/pdf" }); b.name = pf.name; return b;
+};
+
+/** UNE pièce : sous AN, une photo devient un fichier PDF d'une page (A4) ;
+ *  tout le reste passe tel quel (et sera jugé par nurPdfPruefen). Sous AUS :
+ *  la pièce telle quelle. `vorbereiten` est remplaçable pour un banc. */
+export async function lnFotoAlsPdf(file, { max = 1600, vorbereiten = prepFile } = {}) {
+  if (!file || !lnFotoPdfAn() || !istBild(file)) return file;
+  let pf;
+  try { pf = await vorbereiten(file, max); } catch (e) { throw new Error((e && /groß/.test(String(e.message))) ? e.message : LN_BILD_NICHT_LESBAR, { cause: e }); }
+  if (!/^data:image\/(jpeg|jpg|png)/i.test(String(pf && pf.data))) throw new Error(LN_BILD_NICHT_LESBAR);
+  return datenUrlAlsDatei(await lnBildAlsPdf({ ...pf, name: pf.name || file.name }));
+}
+/** Une liste (ou une pièce) : rend la même forme qu'elle reçoit. */
+export async function lnFotosAlsPdf(files, opt = {}) {
+  if (!Array.isArray(files)) return lnFotoAlsPdf(files, opt);
+  const aus = [];
+  for (const f of files) aus.push(f ? await lnFotoAlsPdf(f, opt) : f);
+  return aus;
 }

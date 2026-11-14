@@ -5,12 +5,12 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
+import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
+import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre, nachweisUnlesbarNamen } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
@@ -36,7 +36,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
 export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
   const [name, setName] = useState("");
-  const [monat, setMonat] = useState(monthKey(new Date()));
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
   // aussi aller au baustelle .. mais dans ce cas il a DEUX nachweis
   // INDÉPENDANTS l'un de l'autre ». Le Büro n'est pas une catégorie d'absence :
@@ -328,7 +328,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             {tt("Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.")}
           </div>}
 
-          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}{quellenStand !== "gelesen" && <div className={"hint" + (quellenStand === "fehler" ? " rot" : " lohn-leer")} role={quellenStand === "fehler" ? "alert" : "status"} data-testid={"nachweis-quellen-" + quellenStand} style={{ marginTop: 10 }}>{tt(NACHWEIS_QUELLEN_TEXT[quellenStand])}</div>}{/* N-1 */}
+          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}{quellenStand !== "gelesen" && <div className={"hint" + (quellenStand === "fehler" ? " rot" : " lohn-leer")} role={quellenStand === "fehler" ? "alert" : "status"} data-testid={"nachweis-quellen-" + quellenStand} style={{ marginTop: 10 }}>{tt(NACHWEIS_QUELLEN_TEXT[quellenStand])}{nachweisUnlesbarNamen(q.data) ? <> {tt("Nicht lesbar")}: <b>{nachweisUnlesbarNamen(q.data).split(", ").map((x) => tt(x)).join(", ")}</b></> : null}</div>}{/* N-1 · L-1 : la source tombée se NOMME */}
 
           {n && <>
             {/* ---------- En-tête du template ---------- */}
@@ -427,7 +427,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     const x = n.lohnkosten.kategorien[z.id];
                     return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? tt("im Grundlohn") : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn */
+                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? (n.lohnkosten.eigeneZeilen ? euro(x.summe) : tt("im Grundlohn")) : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn · P1 P22 (lohn:nachweis_eigene_zeilen_1114, AN) : la ligne porte SON euro */
                   })}
                   {["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])].map((k) => {   /* L-M3 : « SONST » = les règles sans colonne du gabarit, comptées au total */
                     const x = n.lohnkosten.zuschlaege[k];

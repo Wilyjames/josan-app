@@ -34,6 +34,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
+import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -55,6 +56,27 @@ export const UNTERKUNFT_QK = ["unterkunft"];
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
  *  partout ailleurs dans le module (jour ISO, sans l'heure). */
 const tagVon = (b) => String((b && b.von) || "").slice(0, 10);
+
+// ------------------------------------------------------------
+//  UK-11 (14.11.2026, décision du propriétaire) — AUSTRITT AVEC UN LIT DANS UN
+//  MOIS CLOS. Avant : le premier mois clos rencontré refusait LE RETRAIT ENTIER
+//  (tout ou rien, TRAIN 5 · porte ⑯), et les lits libérables restaient occupés.
+//  Désormais, sous `read_from["unterkunft:austritt_monat_zu"] = "an"` :
+//  le séjour du mois clos GARDE son lit et part dans `gesperrt` (une cloche le
+//  nomme), les autres lits se libèrent comme avant. AUS : rien ne change.
+// ------------------------------------------------------------
+export const AUSTRITT_MONAT_ZU_SCHALTER = "unterkunft:austritt_monat_zu";
+export const austrittMonatZuAn = () => { try { return schalterAn(AUSTRITT_MONAT_ZU_SCHALTER); } catch { return false; } };
+/** La cloche des lits GARDÉS : un seul envoi, id déterministe (« 5 cloches, aucun doublon », S33). */
+async function ukAustrittGesperrtMelden(maId, gesperrt) {
+  if (!gesperrt.length) return;
+  await melde({ id: `uk-austritt-monat-zu:${maId}`, an: "dispo:unterkunft",
+    typ: "unterkunft_austritt_monat_zu", prioritaet: "wichtig",
+    titel: "Bett bleibt belegt — Monat geschlossen",
+    text: gesperrt.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`).join(" · ")
+      + ` — ${gesperrt[0].b.name || maId} wurde aus dem Datencenter entfernt; der Monatsabschluss muss zuerst geöffnet werden.`,
+    ziel: { view: "unterkunft" } });
+}
 
 /** 04.09.2026, constructeur R6 — LE VERROU DU MOIS CLOS, une seule fois.
  *  Modelé sur `korrekturKontext` (durchfuehrung/repository.js l.99-106) :
@@ -83,7 +105,7 @@ const rid = () =>
 // 04.11.2026 · AUD-D12-011 — « Anlegen » 5,0 s : le PRÉFIXE relisait les neuf lectures du module pour UNE clé écrite. La porte relit la clé ÉCRITE (bus `aufSchreiben`) ;
 // sans trace de ce qui a été écrit, elle retombe sur la racine LITTÉRALE ["unterkunft"] (contrat du banc interaktion.invalidation-clefs, n°39 : « immédiatement »).
 const UK_GESCHRIEBEN = new Set(); try { aufSchreiben((k) => { if (typeof k === "string" && k.includes("state:unterkunft")) UK_GESCHRIEBEN.add(k.slice(k.indexOf("state:unterkunft"))); }); } catch { /* banc sans bus */ }
-const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
+const ukQks = (k) => ({ "state:unterkunft": [UNTERKUNFT_QK], "state:unterkunft_zuordnungen": [["unterkunft", "zuordnungen"]], "state:unterkunft_vertraege": [["unterkunft", "vertraege"]], "state:unterkunft_zahlungen": [["unterkunft", "zahlungen"]], "state:unterkunft_regeln": [["unterkunft", "regeln"]], "state:unterkunft_entscheidungen": [["unterkunft", "entscheidungen"], ["unterkunft", "entscheidung-kandidaten"], ["unterkunft", "entscheidung-roh"]], "state:unterkunft_entscheidung_regeln": [["unterkunft", "entscheidung-regeln"]], "state:unterkunft:elmarke": [["unterkunft", "el-marke"]] })[k] || null;
 const invalidiere = () => { try {
     const je = [...UK_GESCHRIEBEN].map(ukQks); UK_GESCHRIEBEN.clear();
     if (!je.length || je.some((q) => !q)) queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
@@ -871,7 +893,18 @@ const _roh = {
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
     const kuenftig = (b) => tagVon(b) > ende; // K14 : il n'a pas eu lieu — il se retire (tracé), il ne se raccourcit pas à une nuit fantôme
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: kuenftig(b) ? tagVon(b) : bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
+    // UK-11 : chaque séjour est jugé SEUL. Un mois clos ne refuse plus que LUI (interrupteur AUS : on relance l'erreur, donc tout ou rien comme avant).
+    const gesperrt = [];
+    for (const x of [...offen]) {
+      try { for (const m of auszugMonate({ alt: x.b, ende: kuenftig(x.b) ? tagVon(x.b) : bisFuer(x.b) })) await monatSperrePruefen(m, "Auszug"); }
+      catch (e) {
+        if (!austrittMonatZuAn() || !(e && e.monatGeschlossen)) throw e;   // TRAIN 5 · porte ⑯ : AUS, le refus entier reste
+        gesperrt.push({ ...x, grund: e.message }); offen.splice(offen.indexOf(x), 1);
+      }
+    }
+    if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture
+    if (!offen.length) { await ukAustrittGesperrtMelden(maId, gesperrt); return { belegungen: 0, haeuser: 0, gesperrt: gesperrt.length }; }   // UK-11 : tout est gardé — aucune écriture, mais la cloche part
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
       ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
@@ -894,7 +927,8 @@ const _roh = {
         + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
-    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
+    await ukAustrittGesperrtMelden(maId, gesperrt);   // UK-11 : et la cloche des lits gardés, à côté
+    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) };   // UK-11 : `gesperrt` n'apparaît QUE s'il y en a — les épingles d'avant (K14, porte ⑯) lisent la même forme
   },
 };
 
@@ -2019,6 +2053,16 @@ const _entscheidungen = {
     return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
   },
 
+  /** UK-08 (audit 08-B4) : LES DEUX LISTES EN UNE LECTURE. `liste()` et
+   *  `kandidatenListe()` lisaient la même clé chacune de son côté ; les écrans
+   *  et le veilleur passent par ici et trient avec les `select` de
+   *  entscheidungRoh.js. Les deux anciennes portes restent : rien d'autre ne bouge. */
+  async beides() {
+    const s = await entscheidungRoh();
+    return { entscheidungen: Array.isArray(s.entscheidungen) ? s.entscheidungen : [],
+      kandidaten: Array.isArray(s.kandidaten) ? s.kandidaten : [] };
+  },
+
   /** Les candidats ajoutés à la main (concept §3), retirés compris : un
    *  retrait garde son motif, il ne s'efface pas. */
   async kandidatenListe() {
@@ -2468,7 +2512,7 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // est posé pour trois se retire pour trois, y compris par cascade.
 export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
-export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false }, akteur) {
+export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false, maId = null, fotoId = null }, akteur) {
   // 17.10.2026 (BUGS-947 · train 4, W1) — L'ECRAN CACHAIT, LA PORTE NE
   // REFUSAIT PAS. Le panneau MA desarme le bouton quand la vue est EMPRUNTEE
   // (nurLesen, MA_ANSICHT_SPERRWORT) ; la porte, elle, acceptait tout appel :
@@ -2478,14 +2522,14 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   const recht = maAnsichtSchreibrecht(viewAs);
   if (!recht.darfSchreiben) throw new Error(MA_ANSICHT_SPERRWORT);
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
-  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);  const { p, schon } = await ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }); if (schon) return schon;   // M1.ba-01 12.11 (T03) : sous l'interrupteur, le signalement devient un CAS (fin de fichier)
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
-    ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
+    ref: p ? p.id : (unterkunftId || null), details: { text: clean(text), haus: u ? u.name : null, ...(p ? { unterkunftId: unterkunftId || null } : {}) } });
   for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
-    await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
+    await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
       text: clean(text), ziel: { view: "unterkunft" } });
-  return true;
+  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); return p || true;
 }
 
 // ------------------------------------------------------------
@@ -2529,3 +2573,70 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 //  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
 //  pruefung.js), posé par le veilleur et lu par l'écran.
 // ============================================================
+
+
+// ------------------------------------------------------------
+//  M1.ba-01 · 12.11.2026 — LE CAS « Unterkunft-Problem » (FAUTE ba-05 …062958Z-3ahu), sur le modèle
+//  de la Fahrgemeinschaft (fahrgemeinschaft/repository.js _probleme). Interrupteur :
+//  read_from["unterkunft:meldung_status"] = "an" ; absent = ÉTEINT, l'écran et la porte d'aujourd'hui.
+//  Serveur : migration 20261113432590 (ex-418420) (le MA ajoute SES signalements, ne lit que les siens ;
+//  les profils du domaine Unterkunft lisent et ferment tout).
+// ------------------------------------------------------------
+export { UK_PROBLEM_KEY, UK_PROBLEM_SCHALTER, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe, ukMeineMeldungen } from "./problemFall.js";
+import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
+async function ukMaIdVonName(name) {
+  try { const sd = await sGet("app:stammdaten", {}); const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
+    return m && m.id != null ? String(m.id) : null; } catch { return null; }
+}
+export const UK_PROBLEM_STATUS = Object.freeze(["offen", "in_bearbeitung", "erledigt"]);   // T03 : offen → in Bearbeitung → erledigt
+/** T03 · le bureau PREND un cas : statut « in_bearbeitung », commentaire facultatif (le MA le lit), Verlauf,
+ *  cloche au MA. Les trois cloches du signalement restent (le cas n'est pas réglé). Idempotent sans nouveau commentaire. */
+export async function unterkunftProblemUebernehmen(id, { kommentar, akteur, drole, schreibRechte } = {}) {
+  if (drole && !darfSchreiben("unterkunft", drole, schreibRechte)) throw new Error("Keine Berechtigung für Unterkunft.");
+  const alt = await ukProblemeListe();
+  const p = alt.find((x) => x.id === id);
+  if (!p) throw new Error("Problem nicht gefunden.");
+  if (p.status === "erledigt") throw new Error("Problem ist schon erledigt.");
+  const k = clean(kommentar);
+  if (p.status === "in_bearbeitung" && (!k || k === p.kommentar)) return p;
+  const neu = { ...p, status: "in_bearbeitung", ...(k ? { kommentar: k } : {}), inBearbeitungAm: new Date().toISOString(), inBearbeitungVon: akteur || null };
+  await sSet(UK_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? neu : x)) });
+  await logEreignis({ domaene: "unterkunft", aktion: "problem_in_bearbeitung", akteur, grund: k || null, ref: id,
+    details: { haus: p.haus || null, text: p.text } });
+  if (p.maId) await melde({ id: `uk-problem-status:${id}:in_bearbeitung`, an: "ma:" + p.maId, typ: "unterkunft_problem_status", prioritaet: "info",
+    titel: `Unterkunft-Problem in Bearbeitung${p.haus ? ": " + p.haus : ""}`, text: k || "Das Büro kümmert sich darum.", ziel: { tab: "profil" } });
+  queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
+  return neu;
+}
+/** Le bureau clôt un cas : réponse OBLIGATOIRE (elle part au MA), Verlauf, cloche au MA, les trois cloches du signalement retirées.
+ *  Idempotent : un cas déjà « erledigt » ne se clôt pas deux fois. */
+export async function unterkunftProblemErledigen(id, { antwort, akteur, drole, schreibRechte } = {}) {
+  if (drole && !darfSchreiben("unterkunft", drole, schreibRechte)) throw new Error("Keine Berechtigung für Unterkunft.");
+  const a = clean(antwort);
+  if (!a) throw new Error("Antwort ist Pflicht — der Mitarbeiter liest sie.");
+  const alt = await ukProblemeListe();
+  const p = alt.find((x) => x.id === id);
+  if (!p) throw new Error("Problem nicht gefunden.");
+  if (p.status === "erledigt") return p;
+  const neu = { ...p, status: "erledigt", antwort: a, erledigtAm: new Date().toISOString(), erledigtVon: akteur || null };
+  await sSet(UK_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? neu : x)) });
+  await logEreignis({ domaene: "unterkunft", aktion: "problem_erledigt", akteur, grund: a, ref: id,
+    details: { haus: p.haus || null, text: p.text } });
+  if (p.maId) await melde({ id: `uk-problem-antwort:${id}`, an: "ma:" + p.maId, typ: "unterkunft_problem_erledigt", prioritaet: "info",
+    titel: `Unterkunft-Problem erledigt${p.haus ? ": " + p.haus : ""}`, text: a, ziel: { tab: "profil" } });
+  try { await notificationsRepository.zurueckziehenAlle(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d))); }
+  catch (e) { console.warn("[unterkunft] notification zurückziehen", e); }
+  queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
+  return neu;
+}
+async function ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }) {
+  // (state:unterkunft_probleme : statut, réponse, vu par le bureau ET par le MA). Éteint : comme avant, à l'identique.
+  if (!ukProblemFallAn()) return { p: null, schon: null };
+  const alt = await ukProblemeListe();
+  const schon = alt.find((x) => x.status !== "erledigt" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
+  if (schon) return { p: null, schon };   // le même cas OUVERT ne s'empile pas
+  const p = { id: rid(), unterkunftId: unterkunftId || null, haus: u ? u.name : null, text: clean(text), fotoId: fotoId || null,
+    status: "offen", von: akteur || null, maId: (maId != null && maId !== "") ? String(maId) : await ukMaIdVonName(akteur), ts: new Date().toISOString() };
+  await sSet(UK_PROBLEM_KEY, { probleme: [...alt, p] });
+  return { p, schon: null };
+}

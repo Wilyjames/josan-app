@@ -112,6 +112,7 @@ import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 // SMART lot I (07.10.2026) — « chaque chiffre a une histoire ». La provenance
 // ne recalcule rien : elle lit le compte rendu du tour que cet écran affiche.
 import Herkunft from "../../smart/components/Herkunft.jsx";
+import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus } from "../entscheidungRoh.js";   // UK-08
 import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ENTSCHEIDUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ------------------------------------------------------------
@@ -1015,8 +1016,8 @@ export default function UnterkunftEntscheidung({
   const [paramFehler, setParamFehler] = useState("");
   const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
 
-  const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qE = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus,   // UK-08 : une seule lecture de la clé
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas

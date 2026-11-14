@@ -12,6 +12,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
   bestaetigungZustand, darfBestaetigungVerlangen, bildGueltig, gruppenServer } from "../gruppen.js";
+import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
+import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
 
 const fehlerText = (e, tt) => (e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen."));
 const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
@@ -79,22 +81,26 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
   const [laeuft, setLaeuft] = useState(false);
   const [verwalten, setVerwalten] = useState(false);
   const entwurf = useRef(null);
-  const laden = useCallback(() => server.lesen(id).then(setG, (e) => { if (e && e.code === "42501") { if (toast) toast(fehlerText(e, tt), "err"); onZu(); } else console.warn("[gruppe] neu lesen", e); }), [server, id, toast, tt, onZu]);   // rev-chat : après un envoi RÉUSSI, une relecture ratée ne dit plus « échec » et ne ferme plus le fil ; seul « plus le droit » (42501) le ferme
+  const [reihe] = useState(nurNeueste);   // rev-chat K3 : seule la dernière lecture lancée s'applique
+  const entwurfFassung = useRef(null);   // rev-chat K2 : la rédaction (texte + Bestätigung) à laquelle appartient l'id d'envoi
+  const laden = useCallback(() => { const n = reihe.start(); return server.lesen(id).then((r) => { if (reihe.gilt(n)) setG(r); }, (e) => { if (e && e.code === "42501") { if (toast) toast(fehlerText(e, tt), "err"); onZu(); } else console.warn("[gruppe] neu lesen", e); }); }, [server, id, toast, tt, onZu, reihe]);   // rev-chat : après un envoi RÉUSSI, une relecture ratée ne dit plus « échec » et ne ferme plus le fil ; seul « plus le droit » (42501) le ferme
   useEffect(() => {
     let aus = false;
     server.lesen(id).then((r) => { if (!aus) setG(r); }, () => { if (!aus) setG(false); });
     return () => { aus = true; };
   }, [server, id]);
+  useWiederLesen(laden, !!g);   // rev-chat K3 (11.11) : le message d'un collègue arrive sans fermer ni rouvrir la fenêtre ; une panne ne dit rien
   if (g === false) return <Fenster titel={tt("Gruppe")} onZu={onZu} anker="team.gruppe.fenster"><p className="tg-hinweis">{tt("Diese Gruppe ist für dich nicht sichtbar.")}</p></Fenster>;
   if (!g) return null;
   const senden = async () => {
     const t = gruppenText(txt);
     if (!t || laeuft || nurLesen) return;
-    if (!entwurf.current) entwurf.current = neueGruppenNachrichtId();
+    const fassung = (mitBest && darfBestaetigungVerlangen(g) ? "B|" : "-|") + t;
+    if (!entwurf.current || entwurfFassung.current !== fassung) { entwurf.current = neueGruppenNachrichtId(); entwurfFassung.current = fassung; }   // rev-chat K2 : un texte corrigé = un nouvel id (le serveur est idempotent par id)
     setLaeuft(true);
     try {
       await server.senden(id, entwurf.current, t, mitBest && darfBestaetigungVerlangen(g));
-      entwurf.current = null; setTxt(""); setMitBest(false); await laden();
+      entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(t, jetzt)); setMitBest(false); await laden();
     } catch (e) { if (toast) toast(fehlerText(e, tt), "err"); } finally { setLaeuft(false); }
   };
   const tun = async (fn) => { try { await fn(); await laden(); } catch (e) { if (toast) toast(fehlerText(e, tt), "err"); } };
