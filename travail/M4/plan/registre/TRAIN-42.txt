@@ -1,0 +1,112 @@
+P1 P47 | Teamleiter : accès à toute la paie et écriture (4 vues lohn + 5 domaines) | 42 | LD | —
+P1 P48 | Geschäftsführung dans le droit Urlaub (ordre du propriétaire 14.11) | 42 | LD | —
+P1 P49 | **Écran Lohn-Einstellungen** : un seul panneau (Zuschläge / ÜZ / VMA / « zusätzlicher Lohn »), aperçu avant écriture, confirmation, versions datées, Verlauf | 42 | LE | `lohn:einstellungen` AUS
+P1 P50 | E4 : tableau paie prod contre documents (Lohnnachweise) par personne, puis réalignement des PARAMÈTRES par l'app | 42 (rapport) puis 43 (gestes) | — | —
+P1 P51 | « Lohn ohne Pause » reste : marquer « P0 » les 2 Main KORIDOR de la KW47 (ordre « fais-le ») | 42 (geste) | — | `lohn:ohne_pause_schicht` (déjà AN)
+P1 P52 | R5-15 : le Lohn-Manager revoit les pointages de la semaine dupliquée d'octobre | 42 (geste) | — | —
+P1 P53 | Écrire au Wortlaut la règle n°560 (ÜZ 25 % au-delà de 8 h, par jour civil ; cloches Lohn + master ; Wartezeit EFZG) = E6 / L-M5 | 42 | — | —
+P1 P54 | 3 mineurs de l'audit Lohn jamais écrits : bandeau « Lohn ≈ » et Statistik qui estiment l'ÜZ par Schicht ; plancher légal des congés Teilzeit ; BueroTab détaille les jours retirés du Fixgehal | 42 | LM | à créer AUS
+P1 P55 | `ist_zeiten_leitung` écrit encore en direct : le fermer comme ZF-m4 | 42 | LZ | —
+P1 P56 | ZF-06 risques résiduels : case sans ligne miroir ; plan non écrit en 10 s | 42 | LZ | —
+P1 P57 | Seuil « > » de l'Ist détecté à toute minute (pas seulement à l'heure pleine) | 42 | LZ | —
+P1 P58 | fn-retours : sur un refus non nommé, la porte ne rend plus `antrag: neu` alors que rien n'est écrit | 42 | LU | —
+P1 P59 | PJ-04 : la correction manuelle de l'Ist change aussi les tableaux KW / Monat / Jahr | 42 | LZ | —
+P1 P60 | D2 reste : L-M12 (Statistik ≠ paie, FinanzenView) ; banc rouge R3.3 lohnkosten_ablage sans écran Lohn | 42 | LM | —
+P1 P61 | Vorschuss : la feuille C2Vorschuss n'est pas atteinte, jamais testée en vrai | 42 | LU | —
+P2 A9 | Masque du permis côté client : sans `sonder.fuehrerschein_pflegen`, la base des permis se lit (pas d'échec à l'enregistrement) | 42 | — | —
+P2 A11 | Teamleiter et paie : accès à toute la paie (lecture, ou écriture) — la branche a été tranchée trois fois ; le serveur ne suit pas | 42 | jeton | matrice des Schreibrechte
+P2 A12 | Matrice incohérente B4 : QM a `ansicht.medizinisch` sans droit de lecture ; Teamleiter a `verdienst_je_person` sans données | 42 | jeton | —
+P2 A16 | Wochenplan : seul `schreiben.plan` écrit le plan côté serveur (RPC + policies), exception « ses colonnes » LN/Material (K05.22) | 42 | SQL | —
+P2 A17 | Cloches des veilleurs liées au droit côté serveur (uk-* → schreiben.unterkunft ; ks-beleg-mahnung → kraftstoff.bearbeiten) | 42 | SQL | —
+P2 A18 | Documents : la demande de correction « feld » passe sous le droit « dateien » | 42 | — | —
+P2 A19 | Fil archivé et message retiré : verrou aussi au serveur (aujourd'hui seulement à l'écran) | 42 | SQL | —
+P2 A20 | Un salarié peut écrire `file:a1` ; des claims sans rôle passent sur `file:*` | 42 | SQL | —
+P2 A21 | Chat d'équipe : id d'entrée préfixé par l'id serveur du compte ; limite de débit à l'envoi | 42 | SQL | —
+P2 A22 | Restes audit-droits : homonymes NK (saisie au nom sans maId) ; clé conf/conf2 « jour_nom » partagée par deux homonymes ; motif 23505 inexact (K4-PLUS) | 42 | SQL | —
+P2 A23 | Bancs droits jamais écrits : garde 120510 qui se contente d'un commentaire (mi-T4), cas « sans source_key »/« KV prime » (mi-T5), sondes zz-rv-t5, mutant Q6 brett/alle, bancs R8 m1–m4, Q6 té | 42 | BANCS | —
+P2 A24 | Requête de lecture qui compte en prod les cellules aux clés parasites (D16) | 42 | BANCS | —
+P2 B2 | Masque Lohn du Verlauf (G10) | 42 (preuve seule) | BANCS | —
+P2 B4 | Wiedervorlage : `fakt` porte des ids pseudonymes lisibles par tout porteur de ansicht.datencenter | 42 | DATENCENTER | —
+P2 B5 | Datencenter : planErledigt ne survit pas à la fermeture (sans effet) | 42 | DATENCENTER | —
+P2 B6 | Schichten non envoyées côté serveur : un client API lit encore state:wa et les semaines brutes | 42 | SQL | à créer, AUS
+P2 B7 | Cacher state:wa_ohne au MA (liste « verbergen »), pas seulement par S1 | 42 | SQL | —
+P2 B9 | Jetons dans les erreurs : errorLog coupe aussi les URL relatives à paramètres et masque les JWT (eyJ…) | 42 | DIAG | —
+P2 B10 | E-mail gardé : App.jsx utilise l'e-mail comme nom (`wer`, setVerlaufAkteur, invitations) | 42 | jeton | —
+P2 B13 | Notfallkontakt : texte « qui voit » aligné sur role_permissions ; export Excel sans ces colonnes pour qui n'a pas le droit | 42 | jeton | —
+P2 B14 | Documents médicaux : nom de l'examinateur et note masqués sans droit santé | 42 | — | —
+P2 B17 | « abwesend » montré aussi pour les congés, pour qu'on ne devine plus la maladie | 42 | — | —
+P2 C10 | Compte sans fiche : plus « Profil nicht gefunden » seul ; avis à la Disposition, mot de passe et push restent | 42 | AUTH | —
+P2 C11 | Miroir local marqué par compte, effacé au changement de compte (G32) — d'abord vérifier si cacheIdentitaet le couvre déjà | 42 | AUTH | —
+P2 D11 | Backfill du plan : ne remplit que les lignes vides + mode essai (abandon écrit « M4 hbwx », repris sur décision de tout réintégrer) | 42 | SQL | —
+P2 E3 | ZEILE-C « Blob aus » par domaine + liste de validation (kv_blob_aus_hindernis) | 42 | LIGNES | read_from["<domaine>:blob"] = aus, domai
+P2 E4 | AZK-Einstellungen : copie serveur en lignes + inscription au KERN (zeile-d ②) | 42 | LIGNES | kv_spiegel.azkeinstellungen, schreib_zei
+P2 F4 | Verlauf : la colonne akteur nomme la personne (distanz, fuhrpark, kanal) | 42 | VERLAUF | —
+P2 F8 | Sauvegarde : sammleBackup de baustelleCascade.js photographie aussi avec les notes H3 | 42 | VERLAUF | —
+P2 G6 | SW : repli dans `activate` si aucun GET même origine (n-1) ; banc du délai de 8 s (n-2) | 42 | HORS-LIGNE | —
+P2 H7 | Profil MA : Lohnabrechnungen et Unterweisungen gardées 5 min ; démarrage MA ne lit plus la Personalakte sans droit (04-11/12/13) | 42 | PERF | —
+P2 H9 | Mesures jamais faites : Verlauf 10–25 s (AUD-D19-G1-001, re-mesure après H1), Diagnose 7,6–21 s (G1-002), démarrage Dispo 6,5–19,6 s (G1-011), crash Chromium (G1-013), Dokumente & Befähigung | 42 (correctifs) / 43 (mesure finale) | PERF | —
+P2 I1 | 46 messages d'erreur passent par fehlerKlartext (29 modules) ; plus de texte serveur brut dans le message de droits | 42 | FEHLER | —
+P2 I2 | Canal d'erreurs des requêtes (meta.lesefehler) nommé dans « Quelle fehlt » ; hooks fehler/erneut dans ~60 écrans | 42 | FEHLER | —
+P2 I4 | Listes vides : « Konnte nicht geladen werden » + « Erneut laden » (35 états vides), sur le composant de prod LeerOderFehlerSchalter | 42 | FEHLER + jeton | —
+P2 I5 | Profil MA : photo illisible et refus serveur distingués ; erreurs de fichier nommées (04-10/11) | 42 | AUTH | —
+P2 J4 | Panneau « Alles zur Schicht » : focus dans le dialog et rendu au bouton ; fermeture par Échap et par le fond (banc) | 42 | A11Y | —
+P2 K2 | DiagnoseView montre les magasins non relus (nichtGelesen) du Werksreset ; commentaires périmés de sammler.js | 42 | DIAG | —
+P2 K3 | Gate-sweep : angle mort de la regex IDIOM.anhaengen (T50 file commune) ; témoin ⑥ K2 | 42 | DIAG | —
+P2 L3 | Horloge des veilles : waechter_uhr aktiv = true, staging puis prod ; puis passation `uebernommen` famille par famille (250500, 250800, ks-beleg-mahnung) | 42 (SQL) / 43 (allumage) | SQL | waechter_uhr.aktiv false→true
+P2 L5 | Vérifier en prod le cron team-anforderung-auto-erinnern (*/15) ; m-R1 « Letzte Erinnerung » d'emblée après 3 jours | 42 | RAPPELS | —
+P3 P89 | D5 suite : juge SQL par clé de cellule + lecture de state:wa_ohne (m-3, parité mi-5) | 42 | C-PLAN | mae:client
+P3 P90 | D5 restes : grille PlanEdit recalculée à l'arrivée de la liste (mi-2) ; wa_ohne caché au MA (verbergen, mi-3) ; gesendet() ne repart plus d'un waState périmé (m-ws) ; renommage hors ligne (m | 42 | C-PLAN (+ jeto | mae:client
+P3 P91 | « Ganze Woche bestätigen » d'un geste dans MaPlan (sammeln coupé en prod) ; « Ganze Woche » ne touche que les Schichten à venir (D12) | 42 | C-PLAN | —
+P3 P92 | Dispo : écart audit plan-schicht — l'index 17 montre les entrées des collègues ; antidatage jusqu'à 24 h (PS-01) ; refus ancien sans snap bloqué (PS-02) | 42 | C-PLAN | —
+P3 P93 | Droit séparé « LN-Postfach : annehmen, archivieren, Woche schließen » donné aux 9 profils, retirable | 42 | C-LN | —
+P3 P94 | Sakra modifie le LN digital de son chantier (nouvelle version tracée) tant que le client n'a pas signé | 42 | C-LN | droit ln.sakra_aendern (écran Droits)
+P3 P95 | Garde serveur du Wochenplan : seul « schreiben.plan » écrit (colonnes propres permises pour LN et Material) | 42 | C-PLAN | —
+P3 P96 | Écran à contrôler avant allumage Plansperre : refus « nicht_planbar » lisible, case par fonction, Lage | 42 | C-PLAN | plan.sperre_serveur, plansperre.je_funkt
+P3 P97 | Duplizieren : la ré-indexation ne réécrit plus 8 magasins après une lecture tombée (H3 critique) — finir le WIP | 42 | C-PLAN | —
+P3 P98 | A12 : refus de l'hôte ≠ arrêt des Schichten suivantes ; un seul motif pour l'avis (part App.jsx, protocole 2 de l'hôte) | 42 | jeton seul | —
+P3 P99 | CSS Komm jamais écrits : toast « Neue Benachrichtigung » couvre la Zentrale ≥ 1440 ; panneau cloche en paysage (667×375, 844×390) ; barre du bas cachée à 568×320 et 600×960 ; icônes de liste | 42 | C-CSS (+ jeton | —
+P3 P100 | Cloches : la pastille d'un Bereich ouvre l'onglet qui porte le compte (G4) ; « Letzte Erinnerung » d'emblée après 3 jours (m-R1) ; rappel refusé si le nom désigne deux personnes (m-S3b) ; No | 42 | C-KOMM | —
+P3 P101 | Team « Alle Mitarbeiter » : retrait d'un message abusif par la direction ; limite de débit ; id préfixé par l'id serveur | 42 | C-KOMM | —
+P3 P102 | Anträge : sur un refus non nommé, la porte ne rend plus `antrag: neu` | 42 | C-MA | —
+P3 P103 | Abwesenheit : panneau « Auswirkungen » aussi sur un congé ; heures des cases de Schicht en UTC (à contrôler, corriger si vrai) | 42 | C-MA | —
+P3 P104 | MA Heute et profil, défauts jamais corrigés : deux titres « Für dich » sans Schicht ; panneau « Alles zur Schicht » (focus, Échap) ; MaAbweichungMelden grisé en nurLesen ; plaques sans césur | 42 | C-MA | —
+P3 P105 | Contrôle visuel MA-design contre les maquettes (1b, b1r9, b1r8, c1, c1c, coq8728 : « jamais prouvé ») ; planche 76 (MaPlan) à faire valider | 42 | C-MA | —
+P3 P106 | Tâches MA : cartes Rückgabe / Nachweise ; phrase Sakra-Kanal (GF, Admin, Teamleitung écrivent aussi) | 42 | C-KOMM | —
+P3 P107 | KW47 : marquer « P0 » les 2 Main KORIDOR (ordre « fais-le ») | 42 | — | —
+P3 P108 | À PROUVER par le contenu : hotfix sakra-team, hotfix plan-update, cloche Team côté client (C7 du 38, dtZielFaden) | 42 | C-KOMM | —
+P3 P122 | Plan : chaque sauvegarde relit la semaine entière avant d'écrire (lenteur 3.2) | 42 | C-PLAN | —
+P3 P123 | Team/Chat : l'e-mail sert encore de nom (App.jsx l.2962 « wer », invitations) | 42 | jeton seul | —
+P4 GF-05 | Urlaub pour la GF : droit `lohn.urlaubkuerzung_entscheiden` donné aussi à geschaeftsfuehrung (B5 étape 2) | 42 | SQL | celui de B5 (AUS)
+P4 GF-15 | ba-07 F3 : le bouton flottant Josan couvre « Fragen » de l'Assistent | 42 | jeton | —
+P4 GF-23 | mn10 : aufgabeErledigtSetzen vérifie qui coche | 42 | C1 | —
+P4 GF-24 | Banc rouge flex-zeilen sur TeamleiterBereich.jsx:438/440 | 42 | C1 | —
+P4 GF-25 | D6 : Teamleiter et Gespräche — appliquer l'ordre du propriétaire du 24.10 | 42 | C1 (+J) | —
+P4 GF-26 | PJ-02 (réserve) : une ancienne référence « af:<rang> » masque le candidat de la personne qui occupe le rang | 42 | C1 | —
+P4 GF-27 | PR-gf-f-01 : champs < 16 px au téléphone (216 sur 375 en profil GF) | 42 | jeton | —
+P4 GF-28 | PR-gf-f-03 : lignes styles.js 3337, 2888, 5060 (= PR-tl-f-02) | 42 | jeton | —
+P4 SM-09 | 3 clés `smart:*` de fiches sans code en prod (audit F, noms non listés) | 42 | C4 | à identifier
+P4 SM-14 | « Für dich » affiché deux fois dans Heute sans Schicht | 42 | C4 | —
+P4 PN-18 | PJ-03 : le bandeau Nachträge de la Statistik suit la période choisie | 42 | C2 | —
+P4 PN-19 | PJ-04 : la correction manuelle de l'Ist change aussi les tableaux KW/Monat/Jahr | 42 | C3 | —
+P4 PN-20 | Après un Nachtrag ou un Ist validé, l'onglet ouvert relit et dit « le mois a changé depuis la clôture » | 42 | C3 | —
+P4 ST-15 | D2 L-M7 / L-M12 : la Statistik (FinanzenView) dit les mêmes chiffres que la paie | 42 | C2 | —
+P4 ST-16 | ST-05 (réserve) : le fixe compté depuis l'entrée surestime les mois payés à l'heure | 42 | C2 | —
+P4 ST-17 | ST-07 (réserve) : facture payée + avoir → « eingegangen » > « fakturiert » | 42 | C2 | —
+P4 ST-18 | Le bandeau « Lohn ≈ » et la Statistik estiment l'ÜZ par Schicht au lieu de la règle de paie | 42 | C2 | —
+P4 ST-19 | R3.3 lohnkosten_ablage sans écran lohn (rouge restant) | 42 | C2 | —
+P4 ST-20 | Banc MM3 : pas d'avertissement « veraltet » sans cache (Wirtschaft) | 42 | C2 | —
+P4 ST-21 | `.wis-kopf` (Wirtschaft) colle à 0 sous un fil à 3 niveaux | 42 | jeton | —
+P4 ST-22 | c-stat 08 : au bureau les boutons tombent à 35 px | 42 | jeton | —
+P4 ST-23 | Banc perf-b1-kosten : un collègue à clé de nom NULL dans une Schicht Sakra partagée | 42 | C2 | —
+P4 KS-02 | Rückzahlung S6 : « storniert → non storniert » traité comme un ajout | 42 | C5 | même clé que KS-01
+P4 KS-03 | Banc : chercher toute lecture de `status` dans la porte (mutant M4) | 42 | C5 | —
+P4 KS-06 | T40 v2 / voie B étapes 3-4 (graphe de la règle : schalterKarte, geoNaehe, planbarkeitMelder, akteurKarte) : posé puis REVERT DÉCLARÉ dans verw-c | 42 | C5 | —
+P4 KS-16 | 11 gabarits de bancs Kraftstoff (CET 11–13, 38 faux verts retirés) | 42 | C5 | —
+P4 FZ-05 | tuevNeu appelle ereignisSpeichern sans clientRequestId | 42 | C6 | —
+P4 FZ-13 | D7 : `fahrzeuge.aktueller_mitarbeiter_id` rempli par l'app à chaque attribution (le déclencheur trg_50 et l'historique existent ; le client écrit « volontairement absent ») + rattrapage par  | 42 | C6 | —
+P4 FZ-14 | D14 Fahrgemeinschaft F5 : corriger les adresses pour l'avenir seulement | 42 | C6 | —
+P4 VW-13 | Stammdaten : 6 550 nœuds de matrices de droits rendus d'office (855 ms) | 42 | jeton | —
+P4 VW-14 | Baustellen-Adressen : clic+sortie sans frappe réécrit la ligne périmée (PR-gf-c-01) ; « 🌍 prüfen » repose l'adresse d'avant (02) ; droit retiré en cours de session, l'écran écrit encore (12) | 42 | C9 | —
+P4 VW-15 | Taux « Std. » effacés après une modification des fiches par la Verwaltung | 42 | C9 | —
+P4 VW-16 | `verwaltung:kosten_archiviert` : fiche en prod, code introuvable | 42 | C9 | `verwaltung:kosten_archiviert` AUS
+P4 VW-17 | État « Prüfung nicht möglich » quand la lecture de `state:verwaltung` tombe | 42 | C9 | —

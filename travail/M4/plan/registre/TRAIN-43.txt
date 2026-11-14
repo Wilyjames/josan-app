@@ -1,0 +1,53 @@
+P1 P62 | Allumage des clés déjà en prod : `lohn:abrechnung_nur_lohn`, `buero:alter_monat_sperre`, `lohn.abzug_folgemonat` | 43 | — | 3 clés AUS → AN
+P1 P63 | Allumage C6 (5 clés) : #209 `lohn:bestaetigt_ein_richter`, #210 `lohn:feiertag_stundengenau`, #211 `lohn:minijob_baustelle_mindest`, #213 `lohn_grundlage_ausgleich`, #212 `lohn:urlaub_ohne_v | 43 | — | 5 clés AUS → AN
+P1 P64 | Allumage des ≈ 30 clés du paquet D14 (P03a–P03d) | 43 | — | AUS → AN, par groupe
+P1 P65 | Allumage des clés livrées aux trains 40–42 : `lohn.abschluss_journal_nur_anfuegen`, `stunden_ohne_plan_write` (+P07), clé de P05, `lohn:urlaub_kuerzung_entscheidung`, `lohn:einstellungen`, ` | 43 | — | AUS → AN
+P1 P66 | `eigen_zeile`, `eigen_eintrag` (le MA écrit sa ligne d'heures sans tomber sur la ligne d'un autre) — partagé avec le plan Serveur : le retirer d'ici s'il le prend | 43 | — | AUS → AN
+P1 P67 | Contrôles visuels restants : tuile Resturlaub sur deux lignes à 320 px ; « Urlaub beantragen » désactivé en lecture seule (jamais vérifié au navigateur) | 43 | — | —
+P2 A10 | Permis TL/EL v4 : la clé est livrée, il manque l'allumage | 43 | — | fuhrpark:fuehrerschein_tl_el AUS→AN
+P2 A13 | Droit séparé « LN-Postfach : accepter, archiver, clôturer » (sonder.ln_postfach_entscheiden), retirable à l'écran Droits | 43 | — | le droit lui-même
+P2 C4 | Comptes de test : archiver les 16 comptes test (outil R8 en prod, jeu jamais prouvé), désactiver les 2 encore actifs (S5), corriger le compte Dispo au rôle serveur « mitarbeiter » (S6), chan | 43 | — | —
+P2 C13 | Déconnexion forcée de tous les comptes après e16_01 | 43 | — | —
+P2 D9 | Dérive staging : 20261108270900 waechter_uk_bedarf_berlin « posé en STAGING seul » | 43 (geste staging) | — | —
+P2 E2 | Fin de zuweisungen : retirer les 14 déclencheurs et lecteurs restants, puis REVOKE | 43 | SQL | après E1 allumé et observé
+P2 E6 | state:dokumente (3,25 Mo, réécrit entier, +14 %/jour) : poser la bascule D2 (lecture par tables) | 43 | — | bascule D2 dokumente
+P2 F7 | Archiver (jamais supprimer) la semaine aberrante du 28.08.2056 par le geste T21 | 43 | — | —
+P2 L1 | E1 : idle_in_transaction_session_timeout = 60 s (geste ALTER, jamais en migration) | 43 | — | —
+P2 L2 | E3 staging : août 2026 « geschlossen » hors KV aligné ; miroir Stammdaten staging allumé et réaligné ; restauration après l'incident (chats à null, photos, documents) ; nettoyage (dok-oc2oel | 43 | — | —
+P2 L7 | Déployer en prod les Edge admin-accounts, notify, kartenlink (geste réservé au propriétaire) | 43 | — | —
+P3 P109 | Allumage Plansperre (3 clés) | 43 | — | plan.sperre_serveur, plansperre.je_funkt
+P3 P110 | Allumage joignabilité | 43 | — | mae:client → AN
+P3 P111 | Allumage « seulement ses propres messages » | 43 | — | komm:nur_eigene_nachrichten → AN
+P3 P112 | Allumage Bautagebuch v2 | 43 | — | doku:bautagebuch → AN
+P3 P113 | Allumage Arbeitsunfall MA | 43 | — | ma:arbeitsunfall, arbeitsunfall:foto_nur
+P3 P114 | Allumage NK et Dokumente | 43 | — | nk:zweite_meldung, dokumente:ma_beteilig
+P3 P115 | Allumage kvs:dokumente (OUI du propriétaire 14.11 04:39Z) | 43 | — | kvs:dokumente → AN
+P3 P116 | Allumage LN | 43 | — | ln:vorbereitet_nur_auf_wunsch (lnp3), ln
+P3 P117 | Allumage Dokumente stricts | 43 | — | dokumente:schon_unterwegs_streng → AN
+P3 P118 | Allumages Plan divers | 43 | — | planung:duplikat_neu_zuordnen, plan:stor
+P3 P119 | Allumages écrans | 43 | — | audit:parcours_gefuehrt, ui:barrierefrei
+P3 P120 | Allumages livrés AUS (Komm/Anträge/MA) — partagés | 43 | — | verlauf:antraege_wie_bildschirm, chat:na
+P3 P121 | ArbZG : planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nuit (P42) | 43 (non allumé) | — | **restent AUS** (ordre du propriétaire)
+P4 GF-29 | Audit CSS du profil GF (2920 cases, 146 écrans, 10 défauts) : base du contrôle visuel avant allumage | 43 | — | —
+P4 SM-05 | Auftragsbuch serveur (livre des ordres côté serveur) | 43 | — | `smart.auftragsbuch_server` AUS
+P4 SM-06 | Gedächtnis : mémoire et veilles de Josan côté serveur (G8) | 43 | — | `josan.gedaechtnis` AUS
+P4 SM-07 | Réglages Smart : bande à 7 lignes, Verbunden partout, Erfahrung reliée | 43 | — | `smart.band_sieben`, `smart.verbunden_al
+P4 SM-08 | Autres clés smart.* livrées (dauerauftrag_server, kette_kompass, ma_pastille, morgen_abend, radar_lage, staffelstab_lage, vorschau_kette, ziele_44, zwilling_woche, dossier_link_sicht, bilanz | 43 | — | à relire (SELECT read_from)
+P4 SM-10 | kein_modell (classé « abandonné », à réintégrer) : fiche d'allumage et sonde | 43 | — | `smart.kein_modell`
+P4 SM-16 | Les branches SMART d'octobre : smart-ketten-hosts @fcb39ee7c2, smart-ketten @599679b655, smart-pruefassistent @ca5d3d8467, smart-lage-ma @0336c5417c, smart-bilanz @d472464960, smart-woerterb | 43 (abandon tranché : ne pas fusionner) | — | —
+P4 SM-18 | a/chef-uniques-smart-1112 @365a394fbf (union smart-ch4 + josan-ja8) | 43 (ne pas reprendre) | — | —
+P4 PN-13 | Nachtrag-Tracker (alarme du suivi des Nachträge) | 43 | — | `projekt.tracker.alarm` AUS
+P4 PN-17 | `chantier:spiegel_lesen_wie_kv` : la Baustelle se lit comme le KV | 43 | — | AUS (« allumable maintenant » depuis le 
+P4 PN-21 | G24 : ajouter 'storniert' à l'enum `nachtrag_status` | 43 (abandon proposé) | — | —
+P4 PN-22 | qcm_a5 nachtraege_wache (20261031141700) | 43 (abandon : la prod archive, G25) | — | —
+P4 PN-23 | s-chantier datei-vorkommen 421910, 421920, 421940, 421960 | 43 (abandon maintenu) | — | —
+P4 ST-13 | Seuil MIN_KOEPFE = 2 (montant caché sous 2 personnes) | 43 (abandon) | — | —
+P4 ST-14 | Leerstand : une maison sans occupant compte 100 % Leerstand au lieu du chantier de la fiche | 43 | C2 | —
+P4 ST-25 | Décisions Statistiques D1, D3–D6 jamais tranchées | 43 | — | —
+P4 MT-10 | `material:stueck_familien` : fiche en prod ; code porté par verw-c (39) | 43 | — | `material:stueck_familien` AUS
+P4 KS-13 | Archive hebdomadaire Kraftstoff | 43 | — | `kraftstoff:wochen_archiv` AUS
+P4 KS-14 | Saisie Kraftstoff après coup par le MA | 43 | — | `kraftstoff:ma_nachtraeglich` AUS
+P4 FZ-16 | Livrés AUS au 38 : T02 Schaden sur tout véhicule (432330), T07 retenue Fuhrpark (432370), permis TL/EL v4 (432600) ; Fahrzeug-Notiz (432910, en prod) | 43 | — | `fuhrpark:schaden_jedes_fahrzeug`, `fuhr
+P4 UK-11 | Austritt avec un lit dans un mois clos : le lit reste occupé + cloche, les autres lits se libèrent (la prod refuse tout) | 43 → 41 | C8 | —
+P4 UK-14 | s-flotte : montants Miete et état de la Kaution aux seuls profils argent | 43 (abandon de 422000/422200 : couvert) | — | `geld_sicht.material` (état à relire)
+P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 43 | — | —

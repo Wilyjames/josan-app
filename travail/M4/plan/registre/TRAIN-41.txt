@@ -1,0 +1,197 @@
+P1 P17 | ZF-mineurs : chevauchement d'absences par personne, Krank un samedi/dimanche planifié payé, pause prise reportée au LN si Ist vérifiée, Krank repris prévient l'Einsatzleitung | 41 | LZ | à créer AUS
+P1 P18 | D6 « Stunden ohne Person » : rattacher par l'app les cases `state:ist` sans maId (ordre du propriétaire 14.11) ; avec A-2 (relire la fiche avant d'écrire un maId) et A-3 (`lc_ctype` vérifié) | 41 | LZ | à créer AUS
+P1 P19 | Zeitbefund : un état de trajet n'est plus pris pour une présence (branche `fahrt`, lue par la comparaison LN) ; un Nachtrag d'Abrechnung identique ne se double pas | 41 | LZ | —
+P1 P20 | ba-04 (part paie) : le Lohnbuch ne prête plus les heures Büro ni la Freigabe d'un homonyme (L1) ; Krank corrigé en Durchführung prévient la Verwaltung (H3) ; « Öffnen in Lohn-Monat » ouvre l | 41 | LZ | —
+P1 P21 | lohn-algo-okt : heures Büro avec la règle de pause du jour, Schulung d'un jour le week-end compte, Feiertag hors contrat non compté, règle Stundenzettel réglable + Prüfung | 41 | LM | à créer si la règle change la paie
+P1 P22 | Nachweis : heures Urlaub/Krank/UP/Feiertag sur leur propre ligne ; somme des lignes = total | 41 | LM | à créer AUS
+P1 P23 | Büro : refus d'une saisie qui chevauche (écran + porte, au lieu d'une question) ; question « déjà planifié sur un chantier ce jour-là » | 41 | LM | —
+P1 P24 | Phrase fixe « Brutto calculé : base interne, pas une fiche de paie » sous le total et dans les exports | 41 | LE | —
+P1 P25 | Retrait du miroir mort `app_config.lohn_konfig` | 41 | LM | —
+P1 P26 | Réglages AZK : copie serveur en lignes (`kvs_azkeinstellungen`) et écriture ligne par ligne. Seulement la partie ② (sans « Blob aus ») | 41 | LM | `kv_spiegel.azkeinstellungen`, `schreib_
+P1 P27 | Verrou de mois « fail-closed » : une lecture du verrou qui échoue n'ouvre plus le mois (Monatsabschluss, Büro-Abschluss, Lohn-Freigabe) | 41 | LE | à créer AUS
+P1 P28 | Un seul mois partagé entre les onglets Monat / Nachweis / Büro / Klärung (16-M1) | 41 | LE | —
+P1 P29 | Export DATEV (Büro) : le vermerk dit l'état du mois Büro et demande confirmation s'il est ouvert (16-M2) | 41 | LE | —
+P1 P30 | « Monat übernehmen » en un seul envoi (16-M6) | 41 | LE | —
+P1 P31 | Taux horaire Büro réglé à un seul endroit (Büro-Personal) ; la carte Konditionen l'affiche seulement (16-K2) | 41 | LE | —
+P1 P32 | Dernier segment Lohn mémorisé par appareil (16-K4) | 41 | LE | —
+P1 P33 | A4 : à la clôture du mois de paie, le coût salarial par chantier est archivé tout seul | 41 | LE | —
+P1 P34 | A7 : avertissement quand on clôture le mois en cours | 41 | LE | —
+P1 P35 | Un Befund et sa tâche peuvent naître dans un mois clos (sans changer ses chiffres) | 41 | LE | —
+P1 P36 | B5 : écran pour décider à la main la réduction du droit annuel à l'Urlaub (étape 1) ; + variante « masquer la réduction » | 41 | LE | `lohn:urlaub_kuerzung_entscheidung`, `lo
+P1 P37 | Passage d'année des comptes de congés : report = reste au 31.12, compte sans « poche » passe aussi ; bandeau « Jahreswechsel für alle buchen » avec aperçu ; report entier, déchéance au 01.04 | 41 | LU | à créer AUS
+P1 P38 | Colonne « Kontojahr » + date de déchéance (18-K1) ; « Genommen laut Register : n » à côté du champ libre (18-M5) | 41 | LU | —
+P1 P39 | Déchéance du report au 01.04 tracée même sans ouvrir l'écran (veilleur, 18-K4) ; cloches d'un nouvel Antrag en un lot (02-M6) | 41 | LU | —
+P1 P40 | Colonne « Resturlaub » dans la liste des absences (profil avec urlaubverw) ; Krank compté en jours calendaires | 41 | LU | —
+P1 P41 | Le MA dépose lui-même l'AU de sa Krankmeldung après coup (« AU nachreichen ») avec Verlauf et cloche | 41 | LU | —
+P1 P42 | Antrag MA : retirer une demande ouverte (02-M1), lire le motif d'un refus / Rückfrage (02-M2), « Bis » jamais avant « Von » (02-K2), formulaire Urlaub imprimable téléchargé en WebView (02-K4 | 41 | LU | —
+P1 P43 | Urlaubskonto : la même saisie rejouée ne s'applique pas deux fois (`urlaubOpId`) ; refus si compte ou liste absents | 41 | LU | —
+P1 P44 | Absence sur un jour futur confirmé : la mission passe « abgelehnt » (au lieu de « pendeln ») | 41 | LU | —
+P1 P45 | Le MA voit ses jours de bureau confirmés (date seule) | 41 | LU | —
+P1 P46 | T06 reste : MaUrlaubAenderung (motif du bouton désactivé) ; vérifier d'abord s'il est couvert par T06 du 38 en prod | 41 | LU | —
+P2 A5 | K1-MA-Schutz : une session est MA selon le type de compte ; le serveur refuse de donner au rôle mitarbeiter un droit hors catalogue | 41 | SQL | ma:schutz_kontoart AUS→AN
+P2 A6 | Colonne « Mitarbeiter » verrouillée dans l'écran des droits (sauf droits prévus pour les MA) | 41 | DROITS-LIB | suit ma:schutz_kontoart
+P2 A7 | Note : corriger/retirer un Notenpunkt exige `sonder.note_korrigieren` aussi au serveur | 41 | SQL | notation:note_korrigieren_server AUS→AN
+P2 A8 | Führerschein GF : « Standard wiederherstellen » ne reprend plus le droit `sonder.fuehrerschein_pflegen` à la Geschäftsführung (catalogue serveur + standard client) | 41 | SQL + DROITS-L | —
+P2 A14 | rechte_setzen : le nom de rôle (303000) et le mot « chefin » corrigé dans le message SQL (D29) | 41 | SQL | —
+P2 A15 | rechte_rt seulement avec une session (aucun abonnement Realtime anonyme) | 41 | DROITS-LIB | rechte_rt_sitzung + VITE_RECHTE_RT_SITZU
+P2 B1 | Verlauf des sortis : le Stundenlohn d'un MA retiré se tait au serveur pour qui n'a pas lohn.betraege_lesen | 41 | SQL | verlauf:austritt_satz_maske AUS→AN
+P2 B3 | Datencenter ne charge que les sources des catégories visibles (Lohn, AU, Akte non lus sans droit) ; tuiles « Stand nicht gelesen » ; protocole de suppression relu | 41 | DATENCENTER | —
+P2 B11 | E-mail gardé : une version d'Audit-Mappe nomme la personne, jamais son e-mail (F16) | 41 | DATENCENTER | —
+P2 B12 | Purge des noms en clair des champs « wer » (FAKTEN, Drehbuch) et des scripts de garde | 41 | DIAG | —
+P2 B15 | Notation : vue Dispo sans texte de Stellungnahme ni justification de faute (K26.7c) + profils bureau : résumé seul (K26.7d) | 41 (432970) / 42 (433320) | SQL | notation:dispo_zusammenfassung AUS→AN
+P2 B16 | s-flotte : montants Miete/Kaution lisibles par les seuls profils argent (client 4/5 en prod, SQL jamais posé) | 41 | SQL | —
+P2 C2 | Une fiche, un compte (trigger trg_08 sur profiles + garde paie au compte lié) | 41 | SQL | konto.eine_fiche_ein_konto AUS→AN
+P2 C5 | Connexion : « mémoire du navigateur pleine » au lieu de « service bloqué » ; la session tient quand le stockage est plein (on retire d'abord les copies hors ligne) | 41 | SOCLE-RESEAU | —
+P2 C6 | Mot de passe : 10 caractères minimum (PasswordModal, MaProfil) | 41 | jeton | interrupteur T-02 AUS→AN
+P2 C8 | Verlauf : le verlaufAkteur d'un compte de bureau porte maId = account.mitarbeiter_id (S2) | 41 | jeton | —
+P2 C9 | Assistant : la réponse va au compte qui a demandé (kontoId = account.id dans 4 kontext + relais) | 41 | jeton | —
+P2 D5 | G42 : alarme agrégée des erreurs kv_spiegel_fehler (une cloche par heure, jamais la valeur) | 41 | SQL | kv.spiegel_fehler_alarm AUS→AN
+P2 D6 | Stunden : le Disponent qui porte une fiche est jugé comme un MA sur les six clés d'heures (428600, lot L) | 41 | SQL | stunden_ohne_plan_write (même clé)
+P2 D7 | Journaux de clôture en ajout seul (policies RESTRICTIVE for update) | 41 | SQL | lohn.abschluss_journal_nur_anfuegen AUS→
+P2 D8 | s-realtime : read_from posé clé par clé (426100) | 41 | SQL | —
+P2 E5 | Lot C : clé stable `sid` des éléments ; renommage refusé gardé à l'écran (P029-3 « × ») | 41 | LIGNES + jeton | —
+P2 F3 | Journal (Verlauf) : la vidange par paquets de 50 vers les archives ne tournait jamais | 41 | VERLAUF | —
+P2 F5 | Journal du profil Verwaltung montre aussi le domaine stammdaten (AV-18) | 41 | jeton | —
+P2 F9 | Remise à zéro des tableaux : le Verlauf compte les domaines qui avaient des données ; effacement des journaux : cloche chefin avec le nombre | 41 | jeton | —
+P2 G5 | Saisies hors ligne de plus de 7 jours : retenues, envoyées après un geste | 41 | SOCLE-RESEAU + | —
+P2 G7 | Lot G : hors ligne sûr, numéros serveur — le reste des 26 commits | 41 | SOCLE-RESEAU | —
+P2 H1 | W1 : une seule lecture du Verlauf à l'ouverture du Wochenplan (verlauf_seite_brut) | 41 | VERLAUF | —
+P2 H4 | l-perf : préchargement Kraftstoff après `load` (C1b) ; veille de version après le chargement (C4) | 41 | PERF | —
+P2 H5 | L-PERF-C2 : 8 semeurs de démo à la demande ; Plan, Stunden, SchichtDetail par faul() | 41 | jeton | —
+P2 H6 | Démarrage salarié : catalogue « Heute » attendu (wennMaSteht) ; parts lues en parallèle (teilVorab) ; barre d'onglets fixe ≥ 48 px | 41 | PERF | —
+P2 H8 | Diagnose : registres servis sans les champs inutiles (plugin de build) | 41 | DIAG | —
+P2 I3 | sGetPraefix / sGetViele signalent leurs erreurs de lecture (famille plan:week:*) | 41 | SOCLE-RESEAU | —
+P2 J1 | T31 : fenêtres et boutons « fermer » utilisables au clavier et au lecteur d'écran | 41 (part App.jsx par le jeton, le reste  | jeton | —
+P2 K1 | Gate Sweep : chaque contrôle « nicht gespielt » dit pourquoi ; garde ㉒ rougit sans preuve ; seiten-abdeckung rougit si le fichier suivi diffère | 41 | DIAG | —
+P2 L4 | Rappel d'échéance des tâches envoyé tout seul une fois par jour | 41 | RAPPELS | —
+P3 P37 | Wochenplan dispo-saldo : grille sans hauteur bornée (plus de poignée .wm-resize) ; Kasten ouvert collé en bas dès 600 px ; « HEUTE » dans sa case ; Saldo lisible clair/sombre ; bouton J ne c | 41 | C-PLAN (+ jeto | —
+P3 P38 | Plan senden au téléphone : le dépliant s'ouvre seul quand quelqu'un attend ; signal « 📨 Plan noch nicht gesendet (n) » qui mène au bouton | 41 | C-PLAN | —
+P3 P39 | Phrase d'aide « Planen ist still — senden ist dein Klick » sur le bouton d'envoi (5 langues) | 41 | C-PLAN (+ jeto | —
+P3 P40 | Plansperre côté client : case posée sur le type ÉCRIT au magasin (F-PLAN-01) ; homme sans fonction = Helfer (02) ; retour arrière d'une Zuordnung de Rechnung (08) ; kiFluss au jour de Berlin | 41 | C-PLAN | plan.sperre_serveur, plansperre.je_funkt
+P3 P41 | Semaine archivée côté client : ne revient ni par plan:index ni par la copie KV ; texte « Diese Woche ist archiviert… » | 41 | C-PLAN | planung:archivierte_woche_gesperrt (déjà
+P3 P42 | A2-plan-09 : règle de nuit légale ArbZG (23–6 h Berlin, > 2 h, moyenne 4 semaines) — code posé ÉTEINT | 41 | C-PLAN | clés ArbZG : restent AUS (ordre du propr
+P3 P43 | W1 perf : une seule lecture du Verlauf à l'ouverture du Wochenplan (porte serveur verlauf_seite_brut) | 41 | C-PLAN | —
+P3 P44 | PlanungsPanel et assistant : statusVon passé au Planungsassistent (refus de la semaine) ; kontoId = compte qui demande ; verlaufAkteur d'un compte bureau porte maId ; Bereitschaft reçoit les | 41 | C-PLAN (+ jeto | lecture read_from (mot de passe)
+P3 P45 | addWeek demande confirmation (année + KW) pour une semaine à plus de 12 mois | 41 | jeton seul | read_from (nom sur la branche)
+P3 P46 | Cockpit/Plan (l4c-d1) : puce de présence colorée selon l'état ; suppression de ligne refusée = arrêt avant le geste ; retrait de confirmation : cloche à id stable ; antworten sans objet arri | 41 | C-PLAN (+ jeto | —
+P3 P47 | qcm-p1 : « offen » en orange au tableau des confirmations ; profil lecture seule voit « qui planifie » ; option « ouvrir sur le Wochenplan » ; phrase de conservation des messages Dispo ; lis | 41 | C-PLAN (+ jeto | — (startWahl désactivé par défaut)
+P3 P48 | Bestätigung : une absence sur un jour FUTUR confirmé met la mission en « abgelehnt » | 41 | C-PLAN | —
+P3 P49 | Cloche « Schicht » sans cible : seulement « Im Plan öffnen » | 41 | C-KOMM | —
+P3 P50 | Scripts du plan : notes de case qui changent de semaine (sauvegarde, comptage) ; identité des personnes dans les cases par étapes | 41 | C-PLAN | —
+P3 P51 | Import d'une semaine Dispo sans créer de fiche (option anlegen:false) | 41 | C-PLAN | option anlegen
+P3 P52 | Verlauf : akteur = la personne (adresseGeaendert, fahrzeug_dokument_angelegt, kanal senden) ; demande de correction « feld » sous le droit dateien | 41 | C-PLAN puis C- | —
+P3 P53 | Ancres de test manquantes (Kasten nommer, konto-passwort, ma-profil-foto, Papierkorb Anträge, notation-key…) | 41 | jeton seul (+  | —
+P3 P54 | Baustelle renommée dans le Wochenplan : coordonnées vérifiées et adresse du Kasten suivent — partagé Stammdaten | 41 | jeton seul | —
+P3 P55 | MA-Anträge : « Zurückziehen » d'une demande ouverte ; motif du refus/Rückfrage lu + « Antworten » ouvre le fil ; « Bis » ≥ « Von » ; formulaire Urlaub téléchargé dans l'app installée | 41 | C-MA (+ jeton) | —
+P3 P56 | AU nachreichen : le MA dépose l'AU de sa Krankmeldung ; cloche « AU eingegangen » ; une AU posée n'est jamais remplacée | 41 | C-MA (+ jeton) | —
+P3 P57 | Profil MA : mot de passe en allemand ; compte sans fiche ≠ impasse ; « Änderung melden » ; erreurs photo/fichier nommées ; Lohnabrechnungen et Unterweisungen gardées 5 min ; pas de lecture d | 41 | C-MA (+ jeton) | —
+P3 P58 | Coque salarié : catalogue « Heute » attend l'écran prêt ; parts lues avec la ligne (teilVorab) ; barre d'onglets fixée en bas, 7 boutons ≥ 48 px | 41 | C-MA | —
+P3 P59 | App MA allégée : carte « Heute » et prochaine mission au démarrage ; saisies hors ligne de plus de 7 jours retenues jusqu'à confirmation | 41 | C-MA (+ jeton) | —
+P3 P60 | MA : point de départ changé → cloche Kraftstoff et Dispo ; bloc « Bestätigte Bürotage » | 41 | C-MA (+ jeton) | —
+P3 P61 | Portail MA « Heute » : icônes Brett et Team-Kanäle à 18 px, espacements en jetons | 41 | C-MA (+ jeton) | —
+P3 P62 | Retour Android ferme la feuille MA ouverte (Heute-Panel, Einreichen, Suche, Blatt, scanner, Meldungen) | 41 | C-MA | —
+P3 P63 | Team MA : « stellen » du bouton Antrag se retire jusqu'à 389 px | 41 | C-MA | —
+P3 P64 | « Meine Meldungen » en lecture seule dans MEIN FAHRZEUG et MEINE FAHRGEMEINSCHAFT (lecture meineMeldungen / meineFgMeldungen) — part lib partagée avec le plan Flotte | 41 | C-MA (+ jeton) | —
+P3 P65 | Arbeitsunfall hors ligne : la déclaration part sans photo et le dit (FOTO_SPAETER_TEXT) | 41 | C-QM | ma:arbeitsunfall
+P3 P66 | Abwesenheiten : colonne « Resturlaub » (si droit urlaubverw) ; Krank compté en Kalendertage | 41 | C-MA | —
+P3 P67 | Antrag du MA : les cloches partent en un seul lot | 41 | jeton seul | —
+P3 P68 | T05 : cloche au Sakra pour une Ist contestée (patch App.jsx) | 41 | jeton seul | —
+P3 P69 | rev-chat : saisie gardée pendant l'envoi, texte corrigé = nouvel id, fil relu (30 s) ; auteur supprimé compté non lu ; « Ergebnis » au lieu de « Erledigt » ; en-tête de fil à 390 px ; monde  | 41 | C-KOMM | —
+P3 P70 | Chat : destinataire en simple id ne fait plus échouer l'envoi ; réparation de l'index des fils dans la file chat:schreiben | 41 | C-KOMM | —
+P3 P71 | Notifications : faecherBasis ne replie le profil qu'après le préfixe ; aufgabe:<id>:<rôle>:status plus fusionné entre rôles | 41 | C-KOMM | —
+P3 P72 | Notifications : un objet sans destinataire est refusé (envoi seul) ou écarté (lot) | 41 | C-KOMM | —
+P3 P73 | Schwarzes Brett Dispo joignable (BLOQUANT P047-F1, part App.jsx manquante) | 41 | jeton seul | —
+P3 P74 | LN-Zeitraum par Baustelle (Tag … frei) ; LN-Vorbereitung et Checklisten découpées par période ; Zuordnung sur tout le Leistungszeitraum ; naissance des LN sur commande ; ménage des LN jamais | 41 | C-LN | ln:auf_kommando AUS, ln:menage AUS
+P3 P75 | qcm-los-l1 : LN signé gelé, nouveaux jours dans un LN de suite, archivage de la chaîne ; script des signatures perdues ; source « plan » = « Digital » sur la Tafel ; photo → PDF sur l'appare | 41 | C-LN (+ jeton) | —
+P3 P76 | qcm-los-l2 : LN accepté sur la Tafel = couvert au Postfach ; nouvelle version sans reprendre la Freigabe ; accepter seulement après rattachement ; retour papier = « Prüfen » ; zones signable | 41 | C-LN | —
+P3 P77 | Kompass : pas de faux « LN ohne Zuordnung » pour une semaine non lue (klassischPlanWoche seul) | 41 | C-LN | —
+P3 P78 | LN : accepter deux fois n'avertit pas deux fois le Sakra ; « Sakra anschreiben » bloqué en lecture seule ; « Fehlende LN anmahnen » demande confirmation ; dépôt/retrait et phase attendent la | 41 | C-LN (+ jeton) | —
+P3 P79 | LN-ORDRE W1–W7, reste non posé (tête unique, 4 groupes, « Prüfen » par ligne, entscheiden) | 41 | C-LN | ln:ordre_kopf, ln:ordre_reiter, ln:ordre
+P3 P80 | Dokumente et Audit : versions « gilt » + prédécesseur ; « Dokument archivieren? » hors LN ; Mappe lue par paquets ; refus NK en phrase allemande ; bouton « Nachweis-Paket aus dieser Mappe »  | 41 | C-LN | —
+P3 P81 | Datencenter : ne lit que les sources des catégories visibles (paie, AU, Akte non chargées sans droit) ; tuiles « Stand nicht gelesen » ; protocole de suppression relu | 41 | C-LN | —
+P3 P82 | Audit-Mappe : texte T-14 corrigé ; parcours guidé en six pas | 41 | C-LN | audit:parcours_gefuehrt AUS
+P3 P83 | Audit-Mappe : une version nomme la personne, jamais son e-mail (F16) | 41 | C-LN | —
+P3 P84 | QM : contrôle par visite ; file de travail « écarts pas encore évalués » (nk_bewertung_offen) ; cloche QM par nouvel écart | 41 | C-QM | —
+P3 P85 | Notation : texte de la note objective corrigé ; Krank et storniert ne coûtent plus −5 ; Stellungnahme attend la relecture | 41 | C-QM | —
+P3 P86 | Audit NK : même mesure / même demande saisie deux fois = pas recréée | 41 | C-QM | —
+P3 P87 | Grand écran ≥ 1600/1920/2400 (échelle, Cockpit 8 tuiles) ; tactile (cibles 44 px, Kosten-Inventar empilé, Schicht-Tür 39 px, MA-Welt) | 41 | C-CSS (+ jeton | —
+P3 P88 | Couleurs : 4 noms de couleurs inexistants remplacés (fonds, traits, survols reviennent) | 41 | jeton seul | —
+P4 GF-04 | gf38 L6 : menu GF (gfNav / gfNavAlle), atterrissage chefin, « gfsteuerung » du GF-Cockpit | 41 | jeton | `gf:profil_v2`, `ui:toast_rueckgaengig`
+P4 GF-06 | Période du GF-Cockpit : Monat/Quartal/Jahr avec ‹ ›, archive lue à l'ouverture, libellé daté, « Keine Momentaufnahme: KW », lien Quartalsbilanz | 41 | C1 (+J) | aucun
+P4 GF-07 | Tuiles « nicht gemessen » (K23.16) : plus de faux 0 € ni de « 0 » vert quand rien n'est lu | 41 | C1 | aucun
+P4 GF-08 | K23.17 : la tuile Einsatzleitung compte les Schichten prévues (plus « 0 Schichten » à côté de « 36 nicht bestätigt ») | 41 | C1 | —
+P4 GF-10 | G15 / G15-b : Lohn partiellement inconnu — exports et Gesamtlage GF disent « x MA ohne Lohnsatz », Gewinn/Marge pas donnés pour sûrs | 41 | C2 (part GfCoc | —
+P4 GF-11 | Reparatur-Freigabe (09-H2) : la GF libère ou refuse (motif) une facture de réparation ; statuts freigegeben/abgelehnt avant « erledigt » ; Verlauf | 41 | C6 + SQL | le droit (écran Rechte)
+P4 GF-12 | ba-07 F1 : Meine Aufgaben sans 2e boîte vide ; le détail ne dit plus « links » sous 1020 px | 41 | C1 | —
+P4 GF-13 | ba-07 F2 : l'exemple du champ de l'Assistent n'est plus « Was fehlt für meine Schicht? » pour un profil sans Schicht | 41 | C4 | —
+P4 GF-14 | ba-07 F4 : Kosten-Inventar, cellule Status « ✓ Standard » / « angepasst » | 41 | C2 | —
+P4 GF-19 | K23.9 Termin obligatoire pour une Aufgabe confiée à un autre service (pas pour les propositions auto) ; règle étendue aux Team-Aufgaben | 41 | C1 | —
+P4 GF-20 | K23.13b : un Bericht reprend les Kennzahlen de la tuile de son Abteilung (une seule table) | 41 | C1 (+J) | —
+P4 GF-21 | K23.7 : un même fait vu 3 jours sur 28 devient une Aufgabe « wichtig » du Teamleiter (« Befund kehrt wieder ») | 41 | C1 | —
+P4 GF-22 | G27 : rappel d'échéance des tâches envoyé seul une fois par jour (après le 1er geste) | 41 | C1 | —
+P4 SM-04 | JA7 volet bande : les Vorwarnungen aussi dans la bande (Beifahrer) de l'écran visé, max 3, sans doublon | 41 | C4 | `josan.vorwarnen`
+P4 SM-11 | T-04 : kiFluss envoie à l'IA le jour de Berlin, pas le jour UTC | 41 | C4 | —
+P4 SM-12 | 477-7.3 : la réponse de l'assistant va au compte qui a demandé (kontoId = account.id dans AssistentFrage et le relais du PlanungsPanel) | 41 | C4 (+J) | —
+P4 SM-15 | Bande Josan « chic » : filet d'or, une ligne par phrase au bureau, chevron du « Warum », DANS le bloc consolidé (pas à l'ancien endroit) | 41 | jeton | —
+P4 PN-01 | ba-04 F1 + F2 : la section SOLL suit le projet ouvert ; un champ SOLL traversé sans saisie n'écrase plus le collègue (= PR-gf-c-06) | 41 | C3 | —
+P4 PN-02 | ba-04 LV : un seul Nachtrag LV en cours par Los (F3) ; « Bearbeiten » d'un Nachtrag n'envoie que les champs changés (F5) ; Rechnungsschlüssel du Los écrit au changement seulement (F6) | 41 | C3 | —
+P4 PN-03 | ba-04 : PDF dit « Ist corrigé à la main » (F7) ; Verlängerung sans Schichten à venir (F8) ; numéro porté seulement par des Schichten stornées non proposé (F12) ; Budget négatif refusé (F13) | 41 | C3 | —
+P4 PN-04 | ba-04 : singulier/pluriel (F9, F10, F11) ; erreur console `<tr>` (E1) ; la cloche LV repose une alarme qui revient (H2) | 41 | C3 | —
+P4 PN-05 | ba-04 W1577 : « 📥 Postfach » sur chaque Baustelle d'une KW dépliée ; D1 le livre « Projektmanagement » lit titel/pnr | 41 | C3 | —
+P4 PN-06 | ba-04 hors module : Lohnbuch ne prête plus Büro/Freigabe d'un homonyme (L1) ; « Öffnen in Lohn-Monat » ouvre le mois affiché (A1) ; Krank corrigé → cloche Verwaltung (H3) | 41 | zone paie (cou | —
+P4 PN-07 | K21.17(b) : saisir un ou plusieurs Zahlungseingänge sur un Nachtrag facturé, tracés au Verlauf | 41 | C3 | —
+P4 PN-08 | K21.13 : joindre le Nachweis (pièces, Einsätze, LN) à un Nachtrag | 41 | C3 | —
+P4 PN-09 | A2 : « Marge gesichert » devient « Restbudget » (garder P-15 « Marge nicht messbar ») | 41 | C3 | —
+P4 PN-10 | Storno d'un Nachtrag DÉJÀ genehmigt, motif obligatoire, ne compte plus (forecast, Übersicht) | 41 | C3 | —
+P4 PN-11 | Après création/modification d'un projet, l'écran attend la relecture (12 appels `invalidiere`) | 41 | C3 | —
+P4 ST-02 | K20.15 : Frist obligatoire pour une décision / mesure du Wirtschafts-Cockpit | 41 | C2 | —
+P4 ST-03 | A4 : à la clôture du mois de paie, le coût salarial par chantier s'archive seul | 41 | C2 (+ zone pai | —
+P4 ST-04 | A7 : avertissement quand on clôture le mois en cours | 41 | zone paie | (voir `abschluss.laufender_monat` posé a
+P4 ST-05 | K0304.11b : un Befund et sa tâche se créent dans un mois clos (chiffres inchangés) | 41 | C2 | —
+P4 ST-06 | G16-b : bornes de période lues au jour de Berlin | 41 | C2 | —
+P4 ST-07 | rev-statistik : « Lohn vorläufig » au Cockpit et lacune à la Wirtschaft (P038, = ba-07 F7 BLOQUANT) ; trier/changer de période sans refaire buildGeld (c-stat 01-02) ; Befunde mois clos en un | 41 | C2 (part GfCoc | —
+P4 ST-08 | PR-dispo-l-04 : rouvrir Cockpit ou Kosten & Erlöse ne refait ni buildGeld ni le Gewinn des 12 semaines (useFirmenErgebnisse) | 41 | C2 | —
+P4 ST-10 | Statistik Entscheidungen : une correction ne garde que les champs changés | 41 | C2 | —
+P4 ST-11 | Statistik : l'action attend la relecture des 3 files | 41 | C2 | —
+P4 ST-12 | Fonction serveur `lohnkosten_je_baustelle` (somme par chantier et par mois, sans les fiches), droit `personalkosten.select` | 41 | C2 + SQL | —
+P4 ST-24 | Ancres de banc : `chefin-rentab-defizit` par ligne (ANC1 m-4), `data-id` des Befunde (Wirtschaft.jsx), `statistiker-mitteilungen` | 41 | C2 (+J) | —
+P4 MT-01 | ba-05 Ausgabe / Rückgabe / Verbrauch : un retour ne ressuscite pas le consommé (A1) ; plafond « mehr verbraucht » par normName (A2) ; écriture liée non supprimable seule (A3/A4) ; vider le j | 41 | C7 | `material.ma_nicht_erhalten`
+P4 MT-02 | ba-05 Fehlschlag / Storno / Korrektur : transfer_strittig hors veille 14 j (B1) ; pas de Storno sur Ausgabe fehlgeschlagen (B2) ; reliquat d'Annahme plafonné (B3) ; Verlust/Schaden plafonné, | 41 | C7 | —
+P4 MT-03 | ba-05 divers : Defekt traité par pièce entière (C3) ; badge « unter Mindest » sur le disponible (C4) ; Ausgabe·Rückgabe nomme le receveur (C5) ; Baustelle = normName (D1) ; jambe de départ p | 41 | C7 | —
+P4 MT-04 | ba-05-suite : droit Material sur inventarFeld (material-1) ; Teilannahme « fehlt » (motif MA lu, reliquat gesperrt, cloche `restFehlt`) ; « Verbrauch ohne Ausgabe » pour le Lager (A2) ; cons | 41 | C7 (+J) | `material_inventarfeld_recht` AUS + inte
+P4 MT-05 | Miete : un brouillon ouvert avant une modif d'un autre onglet ne l'écrase plus (P064-02) ; zurücknehmen nomme l'article (P064-06) ; « 1 offener Vorschlag » au singulier | 41 | C7 | —
+P4 MT-06 | Catalogue de base semé une seule fois au démarrage, ligne Verlauf « Material-Stammdaten in den Bestand übernommen » | 41 | C7 (+J) | —
+P4 MT-07 | Material du Teamleiter en lecture seule (mot du propriétaire du 24.10) | 41 | jeton | —
+P4 MT-08 | « ⇄ Transferieren » grisé avec motif sans `schreiben.material` (R33) | 41 | C7 | —
+P4 MT-09 | Ancre `data-anker="material"` (racine Material) | 41 | jeton | —
+P4 KS-04 | Exception du Tankmanager : dispenser un MA de rembourser (statut « ausnahme », motif obligatoire, auteur, date) ; registre vu par GF, TL, EL, QM ; EL ouvre Kraftstoff en lecture | 41 | C5 (+J) | domaine réglable dans la matrice
+P4 KS-07 | Tankbelege 10-M4 : l'avertissement « Tankbeleg fehlt » ouvre la demande (« Beleg jetzt hochladen ») | 41 | jeton | —
+P4 KS-08 | Tankbelege 10-K4 (cloche « ticket reste nécessaire »), 10-M1 (montant masqué « nicht sichtbar »), 10-K3 (MA voit si l'Aufrechnung est active) | 41 | C5 | —
+P4 KS-10 | ba-05 Tank : « Zur Bestätigung » mène à une Schicht confirmable ; récap km « Route nicht gefunden » ; hors ligne « ⏳ wartet auf Netz » ; Lohnabzug exige le droit de décision (AB-60) ; Verlau | 41 | C5 | —
+P4 KS-11 | Ticket déposé deux fois sans fichier = un seul ; correction identique = rien ; contrôle → cloche « Tankbeleg geprüft » à id stable | 41 | C5 | —
+P4 KS-12 | calcFuelWeek : les euros de la semaine rejoignent l'écran (F-01/F-02) | 41 | C5 | `flotte:fuelwk_treffpunkt` AUS
+P4 KS-15 | Préchargement Kraftstoff après `load` (C1b) | 41 | lib (plan perf | —
+P4 FZ-01 | Masque du permis suit `sonder.fuehrerschein_pflegen` (sinon lecture seule + avis) (09-M4) | 41 | C6 | —
+P4 FZ-02 | Feux TÜV J-60/J-30/J-7 (09-K1/K2) ; dates au calendrier, 0 € refusé, gros montant confirmé (09-K4) ; « Zuordnen & beantworten » (09-K5) ; cloche d'expiration du permis 60/30/7 (09-K6) | 41 | C6 | —
+P4 FZ-03 | Permis : la GF (chefin) dans le STANDARD de `sonder.fuehrerschein_pflegen` (client + catalogue), sinon « Standard wiederherstellen » lui reprend le droit | 41 | SQL | —
+P4 FZ-04 | TÜV neuf refusé s'il est passé ou à plus de 3 ans (F-02) ; cloches TÜV / « braucht ein Fahrzeug » changent de jour à minuit de Berlin (F-03) ; Freigabe de trajets refuse le même jour deux fo | 41 | C6 | —
+P4 FZ-07 | Fahrgemeinschaft : FG confirmée du jour pour einsteigen / doppelt (G-01) ; cloche « Abfahrt … (Vortag) », heure confirmée sur la carte (G-02) ; Umweg-Grenze km respectée (G-04) ; départ en i | 41 | C6 | —
+P4 FZ-08 | « Meine Meldungen » Fuhrpark (AB2-0) et Fahrgemeinschaft (AB-11), en lecture dans MEIN FAHRZEUG et MEINE FAHRGEMEINSCHAFT | 41 | C6 (+J) | —
+P4 FZ-09 | « Meine Fahrgemeinschaft » montre les Fahrten placées à la main (07-B-01) ; monter/descendre sonne chez le MA et le conducteur ; pas plus de places que de sièges (K14.9b) | 41 | C6 (+J) | —
+P4 FZ-10 | rev-fahrgemeinschaft 13–17 : bestätigen relit la fiche du véhicule ; constat de Durchführung sans droit FG le dit ; 8 questions sans 🗑 ; règle 9/10 rejugée au rejeu hors ligne | 41 | C6 | —
+P4 FZ-11 | « Verbrauch Bus » peut être vidé (A#41-bis) | 41 | C6 | —
+P4 FZ-12 | Verlauf : l'akteur de `fahrzeug_dokument_angelegt` nomme la personne | 41 | C6 | —
+P4 UK-05 | Loyer au jour près et selon le cycle (semaine/nuit) | 41 | C8 | —
+P4 UK-06 | Menu « Typ » retiré de la fiche maison et de la carte (ordre du propriétaire du 24.10) | 41 | C8 | —
+P4 UK-07 | Bouton seulement avec droit d'écriture, `schreibRechte` donné à tous les onglets (08-B7/B8) | 41 | C8 (+J) | —
+P4 UK-08 | Une seule lecture de `state:unterkunft_entscheidungen` (08-B4, revoir : clé passée en lignes) | 41 | C8 | —
+P4 UK-09 | Cloches de veille liées au droit côté serveur : uk-* → schreiben.unterkunft, ks-beleg-mahnung → kraftstoff.bearbeiten (08-B2/B9/10-M5) | 41 | SQL | —
+P4 UK-10 | Doublons : même affectation/occupation/paiement pas deux fois ; fin de contrat rejouée = rien ; problème pas re-sonné, id stable, logement obligatoire ; paiement sans mois → mois d'échéance | 41 | C8 | —
+P4 UK-12 | K17 « Storniert » hors crayon, compte au verrou comme « Beendet » ; F2-3 échéance payée d'avance suit la hausse de loyer ; K14 Austritt : séjour futur retiré | 41 | C8 | —
+P4 UK-13 | Même homme deux fois les mêmes nuits = alerte nommée ; « Haus voll » ; ändern contre la photo d'ouverture (PR-dispo-c-09/10/11) | 41 | C8 | —
+P4 VW-02 | fix-verw-2 reste : nom médical masqué pas réécrit (AV-08) ; bouton « × » des Stammdaten = porte de la cascade, fermé au TL (AV-16) ; pièce retirée garde motif et auteur (AV-19) ; 2e livraiso | 41 | C9 | —
+P4 VW-03 | AV-18 : le journal de la Verwaltung et le domaine stammdaten — deux versions opposées (fix-verw-2 : ne lit pas `mitarbeiter_entfernt` ; u-app3-d : montre stammdaten) | 41 | C9 | —
+P4 VW-04 | qcm-pa1 : phrase « qui voit le contact d'urgence » alignée sur le serveur (3 endroits) ; export Excel sans contact d'urgence sans droit ; documents médicaux : examinateur et note masqués san | 41 | C9 (+J) | —
+P4 VW-05 | Verwaltung : clef d'envoi des documents déterministe ; Urlaubskonto rejoué pas deux fois (urlaubOpId, sur la DIFFÉRENCE de prod) ; retrait d'un MA écrit au journal des cascades | 41 | C9 | —
+P4 VW-06 | Schulung : l'avertissement « avis non envoyé » vient APRÈS le succès ; date obligatoire dès qu'un champ autre que « payé » change | 41 | C9 | —
+P4 VW-18 | Urlaub au changement d'année : report = reste au 31.12, compte sans poche bascule (18-H1/H4) ; bandeau « Jahreswechsel für alle buchen » ; report déchu seulement après avertissement (QCM U1/ | 41 | C9 (+J) | —

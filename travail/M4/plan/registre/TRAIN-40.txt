@@ -1,0 +1,55 @@
+P1 P04 | L-D7 v2 : le Brutto libéré n'est lu qu'avec le droit `lohn.freigabe_brutto_lesen` (donné aux porteurs de lohn.select à la pose) | 40 | — | droit, forme AUS
+P1 P05 | Le Stundenlohn d'un MA retiré se tait au serveur pour qui n'a pas lohn.betraege_lesen | 40 | — | clé propre à la migration, AUS
+P1 P06 | Journaux de clôture en ajout seul (monatsabschluss_verlauf, buero_abschluss_verlauf) | 40 | — | `lohn.abschluss_journal_nur_anfuegen` AU
+P1 P07 | Le Disponent qui a une fiche est jugé comme un Mitarbeiter sur les 6 clés d'heures | 40 | — | `stunden_ohne_plan_write` (AUS en prod)
+P1 P08 | W1D.1 : le serveur refuse deux lignes Büro qui se chevauchent (même personne, même jour). Partie paie de la branche E7 | 40 | — | —
+P1 P09 | c-lohn2 : Nachweis en état « fehler » si une source manque (L-1), Sammelfreigabe compte les Freigaben périmées (L-2), calendrier Büro avec jours fériés (L-3) | 40 | — | —
+P1 P10 | Le chemin Lohn ne redéplie plus le plan à chaque appel (cache) | 40 | — | —
+P1 P11 | Export Lohn : « Gesamt » rangé en CSV ; un type hors liste ne disparaît plus en silence (toast) | 40 | — | —
+P1 P12 | Lohnabrechnungen groupées par maId et nom de fiche (fonction pure ; l'appel App.jsx reste) | 40 (+ jeton au 41) | — | —
+P1 P13 | Champ nombre partagé ZahlFeld (AZK-Einstellungen, AZK-Monatsentscheid, Büro-Personal, Nachweis, Zuschlag-Sätze, Kraftstoff…) | 40 | — | —
+P1 P14 | Nachweis-Paket : période réellement couverte + « alle Wochen dieser Baustelle » ; porte `urlaubVerbuchen` rend `kontoNeu` | 40 | — | —
+P1 P15 | T05 : le MA déclare un jour non planifié (« Tag nachmelden »), réclame une heure (« Reklamieren »), conteste une Ist (« Zeiten bestreiten »), « Meine Meldungen » ; décision au bureau | 40 (+ jeton au 41) | — | —
+P1 P16 | T25 : la restauration d'une sauvegarde demande un OUI si elle change les verrous de paie | 40 (+ jeton au 41) | — | —
+P2 B8 | Client « Schicht nach dem Versand » juge comme le serveur | 40 | (doublon possi | schicht:nach_versand_streng
+P2 C1 | AuthGate ne lit plus `profiles` sans session (refus 42501 anonyme) | 40 | AUTH | —
+P2 C3 | Stammdaten : un échec de lecture des comptes (admin-accounts 404) ne lance plus de toast par-dessus l'écran | 40 | AUTH | —
+P2 C7 | Mot de passe : erreur en allemand (passwortFehlerText) ; une seule source dans fehlerKlartext (P100-11) | 40 (P100-11) / 42 (04-6) | AUTH | —
+P2 E1 | D8 ⑥ : zuweisungen à l'arrêt pour les clients (garde trg_000_d8_zu) ; Büro-Tag et ArbZG serveur relus sur schicht_zeilen.gemeldet_mitarbeiter_id | 40 | SQL | d8:ohne_zuweisungen, d8:buero_zeile… AUS
+P2 F2 | R2 : la purge de rétention S2 n'est plus vue comme une cassure de la chaîne d'audit (sceau « purge ») | 40 | SQL | —
+P2 F6 | Plan : une semaine archivée ne revient plus par plan:index ni par la copie KV | 40 | VERLAUF | —
+P2 F10 | H3 critique : la réindexation d'un « Duplizieren » ne réécrit plus 8 magasins après une lecture tombée | 40 | VERLAUF | —
+P2 G1 | SW : les vraies pages de public/ (Datenschutz, Impressum, Download) ne sont plus copiées sous /index.html | 40 | HORS-LIGNE | —
+P2 G2 | SW : la nouvelle coquille n'entre au cache qu'avec tous ses /assets/ | 40 | HORS-LIGNE | —
+P2 G3 | Garde de démarrage des 12 s inline dans dist/index.html (existe hors ligne dès la 1re visite) | 40 | HORS-LIGNE | —
+P2 G4 | Réseau mort avec onLine vrai : storage.js et supabase.js le voient, la garde de démarrage ne vide plus la session ; l'interrupteur se lit hors ligne | 40 | HORS-LIGNE | start_wache_netz_tot ; offline_leiste:ha
+P2 H2 | perf-plan-2 : une lecture de domaine se sert de la lecture entière déjà en vol | 40 | VERLAUF | —
+P2 H3 | tl-l-02 : 4 portes de lecture (frische.js l.108) | 40 | SOCLE-RESEAU | —
+P2 H10 | Hygiène base : rétention ~47 Mo, index role_permissions, stockage en double, pg_stat_statements, relevés cron ; 17 600 transactions annulées/jour à expliquer ; fichiers temporaires ; 95 rech | 40 (kit) / 42 (correctifs) | PERF | —
+P2 J2 | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier ; ZentraleKopf | 40 | A11Y | ui:barrierefrei, ui:zentrale_kopf AUS→AN
+P2 J3 | Cibles : fil d'Ariane 17,8 → 24 px ; champs et petits gestes du bureau à 44 px | 40 | A11Y (doublon  | —
+P2 J5 | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont corrigés | 40 | TUTO | —
+P2 L6 | Push serveur : le lien profond encode l'id (+ & #) | 40 (déployer l'Edge) | RAPPELS | —
+P3 P18 | D5 ma-erreichbarkeit + hotfix Schicht mi-5 : « Plan senden » exact par cellule (state:wa_ohne, reçu par cellule, homonymes, « ohne Akte », marques « nicht gesendet »/« Änderung nicht gesende | 40 | — | mae:client AUS
+P3 P19 | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Meine Nachweise ») ; vue Dispo de state:notation = résumé sans texte ; le serveur refuse de changer un Notenpunkt sans sond | 40 | — | —
+P3 P20 | T05 Heures du MA : « Tag nachmelden », « Reklamieren », « Zeiten bestreiten », liste « Meine Meldungen », décision au bureau | 40 | — | —
+P3 P21 | A2-plan-14 « Kästen neu zuordnen » : après un « Kasten duplizieren » fini en « anders », la copie est retrouvée par ses sids | 40 | — | planung:duplikat_neu_zuordnen AUS
+P3 P22 | T51 W1 : pastille Projekt·Los sur le Kasten et facette « Projekt » du filtre du Wochenplan | 40 | — | —
+P3 P23 | Plan senden : l'avis d'affectation pointe sur le premier JOUR travaillé (F-PLAN-11) | 40 | — | —
+P3 P24 | Entscheidungen : « Unvollständig gezählt » nomme la source muette par le libellé du menu (BA07-F6) | 40 | — | —
+P3 P25 | Schicht ajoutée après l'envoi : le client juge comme le serveur (plus confirmable par le MA) | 40 | — | schicht:nach_versand_streng (clé serveur
+P3 P26 | HOTFIX-ECRANS bureau lot 3 : champs et petits gestes à 44 px | 40 | — | —
+P3 P27 | perf-plan-2 : une lecture de domaine du Verlauf réutilise la lecture entière en vol (Wochenplan) | 40 | — | —
+P3 P28 | lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF) | 40 | — | —
+P3 P29 | Anträge et Tausch : un refus motivé ne se rouvre pas sans motif ; un Tausch rejoué relance le balayage « entfallen » | 40 | — | —
+P3 P30 | Team au téléphone : le geste Retour ferme le fil et reste dans Team | 40 | — | —
+P3 P31 | Sonde « 15 fils × 390/820/1440 sans débordement » | 40 | — | —
+P3 P32 | Nachweis-Paket : dit la période réellement couverte ; case « alle Wochen dieser Baustelle im Zeitraum » (BA06-B4) ; + B5 kontoNeu (paie) | 40 | — | —
+P3 P33 | u-app3-e : MA « Tankbelege konnten nicht gelesen werden » au lieu du silence ; abandon du motif de Storno remet l'ancien statut ; ZertPflege demande avant de supprimer un Nachweis | 40 | — | plan:storno_grund_pflicht AUS
+P3 P34 | Push : le lien profond /?notif=<id> encode l'id (+ & #) | 40 | — | —
+P3 P35 | Fil d'Ariane plus facile à la souris (17,8 → 24 px) | 40 | — | —
+P3 P36 | « Gemeldet als » à 390 px : équipe du Kasten en 2 colonnes, .nwahl-refus borné | 40 | — | —
+P4 PN-14 | T51 W1 : pastille Projekt·Los du Kasten et facette « Projekt » du Wochenplan — fautes F1–F6 posées dans App.jsx | 40 | jeton | —
+P4 KS-09 | u-app3-e : bandeau des lectures en échec (FG, Tankbeleg-Zuordnung) ; l'avertissement MA dit « konnte nicht gelesen werden » ; ZertPflege demande confirmation et trace `stammdaten/nachweis_en | 40 | jeton | (③ `plan:storno_grund_pflicht` : autre p
+P4 FZ-06 | T07 Bußgeld : le conducteur à la date lit l'heure DÉCLARÉE du protocole (zeitpunkt) avant ts | 40 | jeton | `fuhrpark:bussgeld_abzug` AUS
+P4 UK-01 | T03 v2 : le signalement Unterkunft du MA devient un CAS (photo facultative, « Meine Meldungen » chez le MA, « Gemeldete Probleme » au bureau, Übernehmen → in Bearbeitung…) | 40 | jeton | `unterkunft:meldung_status` AUS

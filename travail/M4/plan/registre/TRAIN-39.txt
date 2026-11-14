@@ -1,0 +1,60 @@
+P1 P01 | Ce que le 39 apporte déjà à la paie : D15 droits par compte + fzteam (432720/730/740), D9 (Kosten je Mitarbeiterstunde sur les heures du Lohn), D10 couvert par banc. C6 (preuve des 5 clés) e | 39 | — | —
+P1 P02 | D15 rendu final : bon bouton actif et bonne taille de texte dans « Einzelne Personen » | 39 (ajout) | — | —
+P1 P03 | **Paquet paie D14** en un wagon (P03a–P03e), toutes les règles derrière des clés AUS | 39 (ajout ; sinon tête du 40 si le banc  | — | ≈ 35 clés, toutes AUS (voir Allumages)
+P1 P03a | Décisions Lohn A–G : NZ 6 h max, AZK au compte, heure d'horloge au changement d'heure, VMA 999, Werkstudent sans Zulagen, Lohngruppe du contrat, Büro « Beginn = Ende » refusé (+ message clai | 39 | — | 7 × `lohn:entscheide_1111_*` AUS
+P1 P03b | lohn-mineurs D1 : Wartezeit EFZG au Krank chantier, ÜZ 25 % par jour civil, Fixgehalt Büro sans jours non payés (et Feiertag dans un Unbezahlt), une ligne Grundlohn par taux, cloches de paie | 39 | — | `lohn:wartezeit_krank_baustelle`, `lohn:
+P1 P03c | ba-03 / ba-03b + s-lohn04-paie : L04 Kondition Büro datée, L05 date Büro réelle, L07/L08 Klärung, L09 pause Excel Büro, L10 Speicher freigeben, L11 + AF-15 Vorschuss ancien format, L12 Stati | 39 | — | `lohn:nachweis_*` (4), `lohn:urlaubsentg
+P1 P03d | Audit Lohn lots 1/2/3 (D14) : L01 LN avec toutes les Stammdaten, L02 Schicht 00–24 = 0, L03 « 24:00 », L20 contrat rétroactif au Verlauf, ⑦ minutes à l'heure de Berlin, ⑩ Rentabilität arrond | 39 | — | `lohn:lnw_zuschlaege_wie_paie`, `lohn:ne
+P1 P03e | Paie 3 : boucle entre modules de calcul cassée, ligne du dépôt des justificatifs carburant | 39 | — | —
+P2 A1 | Q6 : droits réglables par compte (onglet « Einzelne Personen ») | 39 | — | —
+P2 A2 | Q6 suite D15 : le bon bouton actif et la bonne taille de texte dans « Einzelne Personen » | 39 (ajout) | — | —
+P2 A3 | A2-droits 02/04/05/06 : miroir verwaltung = lesematrix B2 ; menu attend la table des droits ; panne réseau ne ferme plus un domaine ; « Kein » sur tous les modules retire le domaine | 39 (ajout) | — | rechte:menue_erst_nach_tabelle AUS→AN ; 
+P2 A4 | Garde Koordination T1/R3 côté serveur : un tiers ne valide, ne rouvre, ne vide plus les Aufgaben d'un autre ; le porteur n'efface plus une tâche donnée | 39 (ajout) | — | c15 e18_01 (scharf false → true)
+P2 D1 | Dérive git ↔ prod : 433070 et 433080 sont posées en base mais absentes du dépôt | 39 (ajout) | — | d8:ohne_zuweisungen
+P2 D10 | Pose des numéros < 433080 après 433070/433080 (432920, 432970–433010, 433050, 433120, 433130) : hors ordre pour la base | 39–41 | SQL | —
+P2 F1 | T18 sauvegardes (SQL + Worker) | 39 (Worker) ; branches a/t18-1112, m2/t1 | — | —
+P3 P01 | T48 Bautagebuch v2 : le journal de chantier par entrée, côté serveur | 39 | — | doku:bautagebuch AUS
+P3 P02 | T01 : la déclaration d'Arbeitsunfall part en file d'attente hors ligne | 39 | — | ma:arbeitsunfall AUS (déjà livré)
+P3 P03 | D11 mineurs : « Abmelden » par ancre schale-abmelden ; marque « réaction vue » sans e-mail + CSS mort .dt-push (dispoteam m-k/m-l) ; ANC1 m-4 ; K2 témoin ⑥ ; ln-ml1 option (i) ; faul n-2 | 39 | — | —
+P3 P04 | lot j : TeamChat et MitteilungenZentrale en nurLesen={false} explicite | 39 | — | —
+P3 P05 | ba-01-ma V-18/19 : « Heute » transmet abschnitt, onTeamGruppe, onBrett (Heute ouvre Team et Brett) | 39 | — | —
+P3 P06 | A2-ma-19 et ANCIENS A3 : au téléphone, le Bereich ouvert revient dans le cadre de la rangée | 39 | — | —
+P3 P07 | T36 W3 : MsgsView sort d'App.jsx ; ✎/🗑 seulement sur ses propres messages | 39 | — | komm:nur_eigene_nachrichten AUS
+P3 P08 | D10 Stunden v5 du MA : banc témoin, le code est déjà couvert par maDesign2 | 39 | — | —
+P3 P09 | D25 ba-06 aup-uk-01/02, dt-01, B3 | 39 | — | —
+P3 P10 | Josan G3 : portes d'Antrag (ANTRAG_TUER_ARTEN) — partagé avec le plan Josan | 39 | — | josan.antrag_arten AUS
+P3 P11 | Zentrale à 390 px : bande sans débordement (voile collant, bagues remises à zéro) — le « CSS LN bloqué » | 39+ | — | —
+P3 P12 | V-19 à 1440 : la section PSA dépliée vient à l'écran | 39+ | — | —
+P3 P13 | T28 : 25 listes vides disent « nicht geladen » quand la source tombe | 39+ | — | —
+P3 P14 | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier | 39+ | — | ui:barrierefrei, ui:zentrale_kopf AUS
+P3 P15 | l-revue-b n°48–59 : correction sans ligne refusée (zeilenIndex) ; même nom = même responsable ; retour garde le 1er auteur ; placeholder remesuré ; refus du canal dit ; « Ost »/« Ost 2 » ; h | 39+ | — | dokumente:schon_unterwegs_streng AUS
+P3 P16 | Stammdaten à 390 px : tableaux Funktionen en cartes ; plus de toast par-dessus « Baustelle → Büro » ; 2 tailles en jeton + virgule allemande (design-stamm-5) — partagé avec le plan Stammdate | 39+ | — | —
+P3 P17 | A6 : ErloesSchirm en cartes à 390 px (une carte par jour) | 39+ | — | — (déjà fait sous EIN par ErloesMehrfach
+P4 GF-01 | gf38 L1–L4 : Aufgabenblick et Kontrolle du GF dans le GF-Cockpit | 39 | — | `gf:profil_v2` AUS
+P4 GF-02 | gf38 L5 : Leitlinien de la GF (`state:gfleitlinien`, droit `schreiben.leitlinien`) | 39 | — | `gf:profil_v2`
+P4 GF-03 | T36 W3 : MsgsView dans le profil GF | 39 | — | —
+P4 GF-09 | T28 : listes vides du GF-Cockpit, de la Statistik et de 25 écrans disent « nicht geladen » si la source tombe | 39+ | — | `ui:fehlerzustand`
+P4 GF-16 | D3 / T1 / R1–R3 : garde SERVEUR des Aufgaben et Berichte (geprüft, vider, supprimer la tâche d'un autre) — droit MAJEUR | 39+ | SQL | garde serveur (vérifier la clé AUS dans 
+P4 GF-18 | rev-koordination : « Verknüpfen » ne renvoie plus titre ni porteur d'un écran périmé (L2-1) ; un geste par sous-tâche / pièce jointe (PR-gf-c-05) ; seul le poseur supprime une tranche | 39+ | — | `koordination:loeschen_nur_poseur` AUS
+P4 SM-01 | smart-ki parts 1–6 : bouton « Assistent KI » ; la direction pilote elle-même l'IA (droit `sonder.josan_ki`, RPC smart_ki_setzen) | 39 | — | `smart.ki_knopf` AUS
+P4 SM-02 | Josan G3 (L07) : l'assistant prépare aussi Krank et Material, pas seulement Urlaub | 39 | — | `josan.handeln`
+P4 SM-03 | JA7 Kennzahlen « vorlauf » : le pire cas = le plus PETIT délai | 39+ | — | `josan.vorwarnen`
+P4 SM-13 | Daueraufträge : « verpasst » ne compte que les échéances passées (tolérance 1 h) ; Lesehilfe datumAus juge chaque « n.n » | 39+ | — | —
+P4 SM-17 | Suite Josan G1–G8 | DÉJÀ (prod/39) | — | —
+P4 PN-12 | T48 Bautagebuch v2 | 39 | — | `doku:bautagebuch` AUS
+P4 PN-15 | Renommer une Baustelle garde coordonnées vérifiées et adresse du Kasten (aup-pj-01, VT2609 #15) ; une ville n'est plus prise pour un pays (aup-pj-02) | 39+ | — | —
+P4 ST-01 | D9 : Kosten/Erlös je Mitarbeiterstunde sur les heures du Lohn | 39 | — | —
+P4 ST-09 | A6 : ErloesSchirm (sous AUS) en cartes à 390 px, liste entière | 39+ | — | —
+P4 MT-11 | D23 Material-Postfach, ba05 wagon 2 (K-01, R-02) | 39 | — | —
+P4 KS-01 | D4 Rückzahlung-garde : Rückforderung seulement pour une Anfrage genehmigt, une seule vivante (client + trg_12) | 39 | — | `kraftstoff:rueckzahlung_nur_genehmigt` 
+P4 KS-05 | T40 étape 5 : l'alerte de consommation calculée par le serveur comme par l'écran | 39+ (sinon 40) | — | `kraftstoff:alarm_server` AUS
+P4 FZ-15 | fzteam : Teamleiter voit « Fahrzeuge meines Teams » en lecture | 39 | — | `fuhrpark:team_sicht` AUS
+P4 UK-02 | T10 : Kaution, clés, état des lieux | 39 | — | `unterkunft:kaution_schluessel` AUS
+P4 UK-03 | D25 aup-uk-01/02, dt-01 + B3 (anlegen mit Vertrag, Buchhaltung, Suche) | 39 | — | —
+P4 UK-04 | aup-uk-03 : le Belegungsbuch compte la part du loyer de chaque mois au prorata des jours | 39+ | — | —
+P4 VW-01 | AV-02, AD-2, AD-3 (décision du propriétaire 11.11) + AV-01, 03–07, 09–12, 14, 15, 17, AD-5 (Bestandsschutz, report échu, verrou de déchéance, Schulung et board en mois clos, PSA sans stock f | 39 | — | `verwaltung:av02_bestandsschutz_erneueru
+P4 VW-07 | « Dokument anfordern: <type> » sur chaque bouton du radar « Wer ist nicht planbar » (K09.13) | 39+ | — | —
+P4 VW-08 | Stammdaten 390 px : FUNKTIONEN, DOPPELFUNKTIONEN, KOMBINATIONEN en cartes | 39+ | — | —
+P4 VW-09 | design-stamm-5 : 2 tailles au jeton de taille ; 3 champs Kraftstoff en lecture avec la virgule allemande (ZahlFeld) | 39+ | — | —
+P4 VW-10 | Stammdaten A1 : lecture des comptes ratée → pas de toast par-dessus l'écran, l'échec se lit à sa place | 39+ | — | —
+P4 VW-12 | ZahlFeld partagé (Kraftstoff-Einstellungen, WegToleranz, AZK, Büro, Nachweis, ZuschlagSätze, TankBlattBeleg) | 39+ | — | —
