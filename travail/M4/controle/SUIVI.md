@@ -598,3 +598,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 12:42:28Z — E4 433680 rendue (A.mig @2a0e3aaf76)
 - 2 fichiers (migration + banc e4 3/3), attribution 0, DELETE seulement en commentaire. COUPLAGE : 433680 + le client E4 de SOCLE entrent ENSEMBLE (zeile-a-pglite ⑧ a 6 rouges sinon). Dit à SOCLE et à ASM-41-42.
+
+## 12:46Z — ASM-41-42 (41 @dd012644c6, 42 @e491d6e4a8)
+- R7 n'est pas pris à part : il vient au 41 par la cascade du 40 (cand40 v2 f947b14391).
+- Le gel f09c18d6d6 est entré au 42 par la fusion de HORS-LIGNE t42 eb87118dd5 (433160 incluse, contenu du gel). DÉCIDÉ : pas de revert. Ordre remis en place : gel bb2bd27e98 → 41, puis cascade 41 → 42 ; ensuite, vérifier que les 26 fichiers du gel sont identiques à l'octet.
+- c-eventlog (105) : posé dans le commit qui suit la fusion SQL du 42.
+- Rouges : perf-0511, r355-css et seiten-abdeckung → DIAG (projection) ; gate-sweep konfigSetzen contre app37 P25 → M5 par M4 ; luecke-g21 118/130 → DATENCENTER.
+- ASM-41-42 a écrit « ≈12:55Z » à 12:43Z (date -u non lancé) : rappel E74 envoyé.
