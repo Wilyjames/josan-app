@@ -7,5 +7,5 @@ APRÈS   : v=an · md5(read_from)=5b81369d10bfe4673d4a643a93be4f94
           relacl fahrzeuge : {postgres=arwdDxtm/postgres,authenticated=awdDxtm/postgres,service_role=arwdDxtm/postgres}  → SELECT de la table entière RETIRÉ pour authenticated
           GRANT SELECT par colonne pour authenticated : 16 colonnes ; sans grant : notiz,daten → conforme à la fiche
 19:25:44Z err24 production 0,2 h : 0 erreur (2 lignes « info | Hook ran successfully »)
-+15 min (vers 19:41Z) : à ajouter
+19:42:48Z err24 production 0,3 h (+17 min) : 0 erreur
 retour arrière : value - 'fuhrpark:fahrzeug_notiz_eng' (le trigger rend grant select on fahrzeuge to authenticated)

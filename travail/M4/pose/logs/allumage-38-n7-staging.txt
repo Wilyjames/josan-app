@@ -1,0 +1,7 @@
+allumage 38 n°7 · read_from["fuhrpark:schaden_jedes_fahrzeug"] = "an" (fiche l.21) · STAGING SEUL · M6 · verrou M6.CTRL nefg (19:32Z)
+19:42:58Z AVANT  : v=null · md5(read_from)=e16301ee8b762cacf3f18542a4da5ac5
+UPDATE  : update public.app_config set value = value || jsonb_build_object('fuhrpark:schaden_jedes_fahrzeug','an') where key='read_from' → v=an
+19:43:01Z APRÈS  : v=an · md5(read_from)=880d0ac059951eb6189e7c86ce12189b
+19:43:01Z err24 staging 0,2 h : 0 erreur
+PROD : PAS avant la preuve de la fiche (l.25-30), faite en staging par le propriétaire avec un profil MA (décision M4 puh1), et contrôle Ereignisse/Lohnabzüge.
+retour arrière : value - 'fuhrpark:schaden_jedes_fahrzeug'
