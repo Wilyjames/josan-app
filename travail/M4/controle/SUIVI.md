@@ -790,3 +790,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 14:09Z
 - a2-droits : 433660 E3 v2 ACCEPTÉE (RELECTURE-433660-E3v2.md, 0 DELETE). Les rouges d7/zeile-a = 433680 sans le client SOCLE, couplage E4 connu (fbe11b76e0 + 063ff0d2e8). La relecture porte-escalier @92937498ab reste due.
+
+## 14:12Z
+- a2-droits : porte-escalier @92937498ab À REVOIR (3 défauts : gel introuvable, suppression, marque en sous-chaîne). Renvoyé à PERF avec 3 témoins.
