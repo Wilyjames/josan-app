@@ -110,3 +110,5 @@ P4 VW-14 | Baustellen-Adressen : clic+sortie sans frappe réécrit la ligne pér
 P4 VW-15 | Taux « Std. » effacés après une modification des fiches par la Verwaltung | 42 | C9 | —
 P4 VW-16 | `verwaltung:kosten_archiviert` : fiche en prod, code introuvable | 42 | C9 | `verwaltung:kosten_archiviert` AUS
 P4 VW-17 | État « Prüfung nicht möglich » quand la lecture de `state:verwaltung` tombe | 42 | C9 | —
+# M4 17:24Z · P3 P100 : la ligne ci-dessus est TRONQUÉE. Texte entier (PLAN-3 l.125) : « … rappel refusé si le nom désigne deux personnes (m-S3b) ; Notfall d'avant le 01.11 sans bouton (b3-2) ; retrait d'une Erinnerung adressée par la présence (mn8) ». Les 5 parties sont au 42, chez C-KOMM/RAPPELS.
+# M4 17:24Z · P2 L5, part « vérifier en prod le cron team-anforderung-auto-erinnern » : FAITE par M4 (lecture prod 17:13Z : 343 passages succeeded, dernier 17:00Z, 0 échec). Reste m-R1 (code), RAPPELS.

@@ -285,3 +285,7 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 17:19Z · Empfänger (6 rouges) : option ①, la remise en place écarte et NOMME (avec un compte) ce qui n'est pas un avis. Écrivain de scripts/v10/lauf4/banc/sandkasten.mjs : RAPPELS, relecture DIAG, au 41.
 - 17:19Z · Nom de personne dans 283 fichiers déjà en prod (docs/AUTOPILOT, scripts, bancs, monde vt2609) : lot à part → TROUS (haute). Règle immédiate : aucune nouvelle copie, aucun recopiage dans un message.
 - 17:22Z · VW-15 : interrupteur tel quel (AUS = aujourd'hui) ; sous EIN, la sauvegarde de la Verwaltung ne purge plus les taux (but de VW-15) ; la clause du banc agenten-rollen-lohnsaetze-am-netz reçoit une branche EIN, AUS inchangé ; on ne refuse pas le geste ; purge du blob côté données → TROUS.
+- 17:24Z · urlaubKuerzungRepository.entscheiden (rot N1 : la décision ne sonne aucune cloche au MA, la garde manque dans la source) : part de P36 au 41, porteur M5 paie (relecture paiea39-r).
+- 17:24Z · sim5-postfach ⑥ (cloche sans ziel, sous nurAnsicht) : PAS de bouton « Im Plan öffnen » sans destination. RAPPELS ajuste la clause, déclarée, au 41.
+- 17:24Z · A18 écrit deux fois : la forme (A) du 41 (VERLAUF) est gardée à la cascade ; la (B) et son import sortent du 42. Confirmé.
+- 17:24Z · J5 (40, tutoriel, 13 chapitres) : jamais ouvert → A11Y-TUTO, au 40, URGENT (vérifier d'abord si m3/tutorial-13-39-1113 @58fdd91534 a été absorbé).

@@ -64,3 +64,4 @@ P4 VW-19 | 7 fiches stammdaten divergentes entre le blob et la table (C3/A4) | 4
 # smart.kein_modell = "ein" COUPE l'appel au modèle (retrait). 432960 et kiSchalter.js entrent en prod avec le 39 (pose39.txt).
 # n°39 PN-13 : condition, le 40 doit être en prod (F1–F6 App.jsx T40/P3-P22).
 # Doublons : P3 P107 = P1 P51 (TRAIN-42 l.5) ; n°13 E6 → n°24 P115 ; n°50 FZ-16 → n°7 A10 ; n°29 P120 → n°5 P66.
+# M4 17:24Z · P2 H9, part « mesure finale » (TRAIN-42 l.47 : « 42 (correctifs) / 43 (mesure finale) ») : inscrite ici pour qu'elle ne soit pas oubliée. Porteur PERF ; la lecture de la prod est faite par le coordinateur (M6). Ce n'est pas un déplacement : le registre la mettait déjà au 43.
