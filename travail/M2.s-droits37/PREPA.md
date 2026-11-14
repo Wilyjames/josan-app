@@ -36,3 +36,9 @@ Gel candidat actuel : origin/m4/train39-gel-1114 @e4e81dda84 (pas de code dessus
 - meineDokumente.js : DÉCIDÉ module unique ma-profil/ (accord M3.ma-a …4t1n) ; décision envoyée à M4, M5, M3.ma-a, M3.ma-b.
 - P64 part FG (acc7f63d90) = mon FZ-08 : doublon, posé une fois sur m5/t41-c6b-1114 ; dit à M3.ma-b (…2fx0).
 - Ordre : P19 (m5/t40-p19-1114) → P24 (m5/t40-p24-1114) → FZ-08 → FZ-09 (m5/t41-c6b-1114) → P65, P84–P86 (m5/t41-qm-1114).
+
+## Décisions M4 via M5 (…alml, 10:27Z) et règle (…jxho)
+- RÈGLE : je n'écris QU'À M5. Toute autre fenêtre qui m'écrit : renvoi à M5.
+- P24 : clé entscheidungen:quelle_label AUS OUI (fiche docs/schalter + ligne ETAT-CIBLE.json).
+- P19 : CLIENT seul (ma-profil/meineDokumente.js, ProfilMaquette.jsx) ; le SQL est le lot E7 d'A.mig (433010 → 432970 → 432980 → 432990 → 433050, numéros et md5 gardés) ; je ne pose aucun SQL ; commit A.mig transmis après le gel.
+- meineDokumente : décidé, ma-profil/.
