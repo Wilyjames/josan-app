@@ -80,3 +80,4 @@ export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";   // P
 export function adresseNurRechtAn() {
   try { return readFromKarte()[ADRESSE_NUR_RECHT_SCHALTER] === "ein"; } catch { return false; }
 }
+import { setJeKontoSchalterLeser } from "../../lib/rechte.js"; setJeKontoSchalterLeser(() => readFromKarte());   // Q6 (20261113432720) : rechte.js lit read_from["rechte.je_konto"] par la même carte (AUS sans elle) — en bas, les lignes du haut sont citées par numéro

@@ -124,7 +124,13 @@ function zusatzJeZeile(wb, blaetter) {
 
 /** Les Stornos des onglets de tableau de bord : la colonne « Nummer » (ou
  *  « Storno-Nr. », « stornierte Rechnung ») de Stornobearbeitung, et la paire
- *  storniert → Ersatz d'Ersatz-Zuordnung. Rend Map nr → { ersatzNr }. */
+ *  storniert → Ersatz d'Ersatz-Zuordnung. Rend Map nr → { ersatzNr, ersatzNrs }.
+ *  En-têtes du vrai classeur (propriétaire, 13.11 22:20Z, M4 …ksrk) : Stornobearbeitung
+ *  l.10 « Nr. | Datum | … | Ersatz 1 | Datum | Brutto (€) | Status | Ersatz 2 … » ;
+ *  Ersatz-Zuordnung l.9 « Nr. | Storno-Nr. | … | Ersatz-Nr. 1 … Ersatz-Nr. 4 | … ».
+ *  Datum / Brutto / Status reviennent 4 fois : on ne lit que la colonne du numéro
+ *  et les colonnes « Ersatz[-Nr.] n » (par position, jamais par nom répété). Une
+ *  colonne « Storno-Nr. » passe AVANT « Nr. » (là, « Nr. » est le n° de ligne). */
 function stornoAusBlaettern(wb) {
   const out = new Map();
   ((wb && wb.SheetNames) || []).forEach((sn) => {
@@ -135,15 +141,18 @@ function stornoAusBlaettern(wb) {
     for (let hr = R.s.r; hr <= Math.min(R.e.r, KOPF_SUCHE); hr++) {
       const namen = [];
       for (let c = 0; c <= Math.min(R.e.c, 40); c++) namen.push(kopfText(zelle(ws, hr, c)));
-      const cNr = namen.findIndex((t) => /^(storno[- ]?)?(nr\.?|nummer)$|^stornierte rechnung|^storniert(e)?( nr\.?| nummer)?$|^rechnung(snummer|s-nr\.?)?$/.test(t));
+      const cStorno = namen.findIndex((t) => /^storno[- ]?(nr\.?|nummer)$|^stornierte rechnung/.test(t));
+      const cNr = cStorno >= 0 ? cStorno : namen.findIndex((t) => /^(nr\.?|nummer)$|^storniert(e)?( nr\.?| nummer)?$|^rechnung(snummer|s-nr\.?)?$/.test(t));
       if (cNr < 0) continue;
-      const cErs = ersatz ? namen.findIndex((t, i) => i !== cNr && /ersatz|neue rechnung/.test(t)) : -1;
-      if (ersatz && cErs < 0) continue;
+      // « Ersatz 1 », « Ersatz-Nr. 2 », « Ersatz-Nr. », « neue Rechnung » — jamais « Ersatz Brutto (€) », « Anzahl Ersatz », « Idx Ersatz 1 ».
+      const cErs = namen.map((t, i) => (i !== cNr && /^(ersatz([- ]?(nr\.?|nummer))?\s*\d*|neue rechnung(snummer|s-nr\.?)?)$/.test(t) ? i : -1)).filter((i) => i >= 0);
+      if (ersatz && !cErs.length) continue;
       for (let r = hr + 1; r <= R.e.r; r++) {
         const nr = textWert(zelle(ws, r, cNr));
         if (!nr || /^summe$/i.test(nr)) continue;
         const e = out.get(nr) || {};
-        if (cErs >= 0) { const en = textWert(zelle(ws, r, cErs)); if (en) e.ersatzNr = en; }
+        const ens = cErs.map((c) => textWert(zelle(ws, r, c))).filter(Boolean);
+        if (ens.length) { e.ersatzNrs = [...new Set([...(e.ersatzNrs || []), ...ens])]; e.ersatzNr = e.ersatzNrs[0]; }
         out.set(nr, e);
       }
       return;
@@ -167,7 +176,7 @@ export function parseRegisterV5(wb, parseRegister) {
     if (s) {
       if (!isRegStorno(out.status)) out.status = "storniert";
       out.stornoQuelle = "Stornobearbeitung";
-      if (s.ersatzNr) out.ersatzNr = s.ersatzNr;
+      if (s.ersatzNr) { out.ersatzNr = s.ersatzNr; if (s.ersatzNrs && s.ersatzNrs.length > 1) out.ersatzNrs = s.ersatzNrs; }
     }
     return out;
   });
@@ -178,6 +187,43 @@ export function parseRegisterV5(wb, parseRegister) {
  *  `parseRegister(wb)`, exactement comme avant. */
 export function registerZeilen(wb, parseRegister, an = registerV5An()) {
   return an && istRegisterV5(wb) ? parseRegisterV5(wb, parseRegister) : parseRegister(wb);
+}
+
+/** Les onglets de données qui ont un en-tête « Nummer » mais AUCUNE ligne
+ *  numérotée. grund « formeln » : des cellules sous l'en-tête portent une
+ *  formule sans valeur enregistrée (fichier écrit par un outil qui ne calcule
+ *  pas ; le lecteur ne voit que des cases vides — onglet « 2025 », 14.11) ;
+ *  « leer » sinon. Rend [] sous AUS ou hors v5. */
+export function ungeleseneBlaetter(wb, an = registerV5An()) {
+  if (!an || !istRegisterV5(wb)) return [];
+  const out = [];
+  wb.SheetNames.filter(istDatenBlatt).forEach((sn) => {
+    const ws = wb.Sheets[sn]; const hr = kopfZeile(ws);
+    if (hr < 0) return;
+    const R = XLSX.utils.decode_range(ws["!ref"]);
+    let nummern = 0, formeln = 0;
+    for (let r = hr + 1; r <= R.e.r; r++) if (textWert(zelle(ws, r, 0))) nummern++;
+    if (nummern) return;
+    Object.keys(ws).forEach((a) => {
+      if (a[0] === "!") return;
+      const c = ws[a];
+      if (c && c.f != null && (c.v == null || c.v === "") && XLSX.utils.decode_cell(a).r > hr) formeln++;
+    });
+    out.push({ blatt: sn, grund: formeln ? "formeln" : "leer", formeln });
+  });
+  return out;
+}
+
+/** Le toast d'avertissement pour ces onglets ("" s'il n'y en a pas). */
+export function blattMeldung(wb, an = registerV5An()) {
+  const l = ungeleseneBlaetter(wb, an);
+  if (!l.length) return "";
+  const f = l.filter((b) => b.grund === "formeln").map((b) => `„${b.blatt}“`);
+  const e = l.filter((b) => b.grund === "leer").map((b) => `„${b.blatt}“`);
+  const z = [];
+  if (f.length) z.push(`Blatt ${f.join(", ")}: Formeln ohne gespeicherte Werte – nicht gelesen. Datei in Excel öffnen, speichern und erneut hochladen.`);
+  if (e.length) z.push(`Blatt ${e.join(", ")}: Kopfzeile gefunden, aber keine Rechnungszeile – nicht gelesen.`);
+  return z.join(" ");
 }
 
 // ------------------------------------------------------------
