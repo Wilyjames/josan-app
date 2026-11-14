@@ -26,3 +26,4 @@ Questions pour M5 (une ligne chacune) :
 - Les 6 items restent à faire sur le gel (nachtragZahlung, Restbudget absents ; genehmigt: ["abgerechnet"] toujours là).
 - Réponses M5 (…xr4e) : clés projekte:nachtrag_zahlung (PN-07, PN-08), projekte:nachtrag_storno (PN-10), projekte:monat_geaendert_hinweis (PN-20), toutes AUS ; PN-09 et PN-11 sans clé ; lignes partagées → M1.a3-sql.
 - Ordre du propriétaire (…o3oe) : pas de recalage ; je règle mes conflits dans ma fenêtre.
+- 09:53Z (M5 …1z10, décision M4 …skma) : lib/befehle.metier.js — R5-26 (M3 C-QM) passe d'abord ; ma ligne PN-07 se pose dessus au 41, remise à M1.a3-sql avec la mention « après R5-26 ».
