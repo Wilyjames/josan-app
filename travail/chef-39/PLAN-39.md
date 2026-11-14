@@ -162,3 +162,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 00:28Z : jeton App.jsx rendu sans usage par css37b (design-stamm5 pas prêt) → DONNÉ à gf38 (rang 7, T36 W3), base @9e4c. sim5 réglé par paiea39 (m3/d13-sim5-39-1114 @c4bae9bcea) → app37 le prend dans D13.
 - sim5 : corrigé par app37 dans D13 @e29e1484b9 (fait foi) ; r-paie-39 la merge dans D14 ; branche de paiea39 m3/d13-sim5-39-1114 abandonnée.
 - D13 tête = @0ba8eece21 (merge des 2 correctifs sim5, arbre identique).
+- 00:42Z : 38 REGELÉ a/train38-1113 @772a87ee85 (regel 1/3 ancres T07, 2/3 acte gs0-d2 ④ 298→300, 3/3 torWache 432530, + prod n°5) MERGÉ → a/train39b-1113 @51b40de7b9 ; conflits ANKER (côté train) et manifeste (3 voies : + ausstehend 432530) ; lecteurs 59 fichiers 196/196. a2-ma-fix @54f13a3614 (…pdcx) = merge du 38 seul, rien à remonter ; nav 386 chez nav37.
