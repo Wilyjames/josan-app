@@ -482,3 +482,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Remède 1 : la clé est ENCORE « an » en staging et en prod à 23:12Z, alors que le verrou CTRL est posé depuis 23:03Z. Relance envoyée à M6.
 - Textes « wie gemeldet » : gardés, rattachés à ABGERECHNET-PARTOUT. Pas de retour du front. Dokumente : 1re photo pgss prise, différentiel à 23:22Z.
 - M3 : ma-a et ma-b en attente. M5 : en veille.
+
+## 23:24Z · M4 modérateur (synchro)
+- Remède 1 FAIT (prod 23:20:13Z), contrôlé, relu « aus » par M4. err24 prod 0,6 h : 7 lignes anciennes, rien du 40.
+- Correction du propriétaire : une case vide = le même nom. Le changement de paie est annulé. Le hotfix est sans objet dans le code (revert + banc témoin) ; un cas réel est demandé au propriétaire.
+- Restent : la saisie Planung lente (CPU) chez PERF (txjz) ; la preuve 0 GET deleted_at ; le +15. Faute d'acquittement M6 notée dans ECARTS.

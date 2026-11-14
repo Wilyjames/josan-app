@@ -441,3 +441,13 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - RÈGLE DÉFINITIVE : on prend « abgerechnet als ». S'il est vide (« wie gemeldet »), c'est la même personne que « gemeldet als ». Le Doppelschicht suit « gemeldet als ». C'est exactement effektiveZelle (woche.js l.792).
 - ANNULÉ : « Vide = personne » (22:45Z) et l'élargissement à la paie (23:15Z). La paie ne change PAS. Les textes « wie gemeldet » restent. Le comptage (qyfa) et la comparaison de paie M5 (42b9) sont ANNULÉS.
 - HOTFIX m4/hotfix-1114-uk-abgerechnet, recadré : Unterkunft, voiture et Tankgeld suivent le nom EFFECTIF, c'est-à-dire abgerechnet s'il est rempli, sinon gemeldet. L'id suit le même choix : abMaId si abgerechnet est rempli, sinon maId. On retire tout ce qui traitait une case vide comme « personne ». Le banc est à refaire sur ce point, en partant du rouge : un cas où abgerechnet est rempli et différent de gemeldet doit viser abgerechnet.
+
+## 23:24Z · DÉCIDÉ (M4) · remède 1 fait ; hotfix abgerechnet sans objet dans le code
+- REMÈDE 1 FAIT : planung:woche_archivieren = « aus », en staging à 23:19:58Z et en prod à 23:20:13Z. Un seul changement de clé, md5 en preuve. Contrôlé par CTRL (rkc7), verrou levé. Relu par M4 à 23:23Z : « aus » dans les deux mondes. Restent dus : la preuve « 0 GET plan_wochen deleted_at » et le +15.
+- Dokumente : le différentiel pgss sur 10 min montre 0 appel. Les moyennes de 2 à 4 s sont HISTORIQUES. Pas d'explain ce soir.
+- HOTFIX abgerechnet : socle-reseau (9t9f) a relu tous les lecteurs du gel 40. Tous prennent déjà abgerechnet, sinon gemeldet, nom ET id, avec le Doppelschicht sur gemeldet. La migration uk_bedarf est déjà juste. → OUI à sa proposition :
+  (1) annuler les commits de l'ancienne règle par git revert sur sa branche, sans force-push ;
+  (2) garder un banc TÉMOIN des 3 cas, VERT sur la base (le « rouge d'abord » est impossible, et c'est écrit honnêtement) ;
+  (3) la demande à A.mig tombe ; pas de pose.
+  La plainte du propriétaire (22:23Z) n'est pas retrouvée dans le code. Je lui demande un CAS RÉEL (KW, Baustelle, nom). Sans cas, le point reste ouvert dans TROUS et n'est pas posé.
+- Textes « wie gemeldet » : ils restent, PARTOUT. L'ambiguïté levée par CTRL (50zx) est sans objet.
