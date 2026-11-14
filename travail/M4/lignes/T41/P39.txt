@@ -1,0 +1,23 @@
+# P3 P39 · train 41 · couloir C-PLAN-b repris (M1.allumage) — la classe `.plansend-h` de la phrase d'aide.
+# UNE SEULE LIGNE REMPLACEE, 0 inseree. styles.js garde ses 21440 lignes.
+#
+# Source : hotfix-plan-senden-ux @f3ed775a8f. Je n'en reprends QUE la phrase et sa classe, comme la fiche
+# de M3 le prescrit. Deux ecarts avec la source, voulus et verifies :
+#   - la source ecrit `@media(min-width:1100px){.mainbar .plansend-h{display:inline}}` : le selecteur est
+#     porte par `.mainbar`, parce que la phrase y vivait DANS l'ancien <button class="plansend"> de la barre
+#     du haut. Aujourd'hui la ligne « Plan senden » est un DispoFalte (geld-banner reihe), hors `.mainbar` :
+#     garder `.mainbar` rendrait la regle MORTE. Je retire ce prefixe, et rien d'autre.
+#   - les valeurs de `.plansend-h` sont celles de la source, mot pour mot.
+# L'esprit tient en une ligne : la phrase se TAIT au telephone (display:none) et parait a partir de 1100 px.
+# Le `title` du bouton, lui, la donne a tout le monde — il est dans le composant, pas ici.
+#
+# INERTE SANS LA CLE : la regle ne peint rien tant que `plan:senden_hinweis` est AUS, puisque le composant
+# ne rend alors aucun element `.plansend-h`. Poser cette ligne seule ne change donc RIEN a l'ecran.
+#
+# Numeros etablis sur le CANDIDAT 41-v2 @ef7531a740 ; l.7040 y est IDENTIQUE a celle du gel 39 @fe28c08b14
+# (verifie octet pour octet), la ligne est unique dans le fichier (grep -cxF = 1), et `.plansend-h`
+# n'y figure nulle part encore (grep = 0).
+# Controle d'ecran a demander : barre du haut du Plan en 1280 (la phrase parait) et en 390 (elle se tait).
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles.js · 7040 · .wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center} · .wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-h{flex:0 0 auto;font-weight:var(--fw-text);opacity:.78;font-size:var(--fs-xxs);display:none}@media(min-width:1100px){.plansend-h{display:inline}}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}
