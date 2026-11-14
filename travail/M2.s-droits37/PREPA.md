@@ -33,6 +33,6 @@ Gel candidat actuel : origin/m4/train39-gel-1114 @e4e81dda84 (pas de code dessus
 | P3 P84–P86 QM par visite, Notation, NK sans doublon | 41 | feat/qcm-los-q1 @e7660513e3 ; feat/qcm-nb1 @429fff8032 (+ sim5/korrektur-o5 notation/hooks.js) ; l4c-d1 @17d296bb40 (nichtkonformitaeten.js seul) | à refaire sur le gel définitif | voir fiche gf38 § TRAIN 41 | M | non | non (P85 : serveur = P19) | proposées : qm:nk_bewertung_offen, notation:abzug_nach_grund, nk:keine_doppel_massnahme (à valider) | Cockpit QM, Phase C, Notation, NK |
 
 ## Décisions / coordinations en cours
-- meineDokumente.js : un seul module = ma-profil/ (proposition CTRL/M5) ; demandé à M3.ma-a (…zbzx) ; décision à M4, M5 en copie, à sa réponse.
+- meineDokumente.js : DÉCIDÉ module unique ma-profil/ (accord M3.ma-a …4t1n) ; décision envoyée à M4, M5, M3.ma-a, M3.ma-b.
 - P64 part FG (acc7f63d90) = mon FZ-08 : doublon, posé une fois sur m5/t41-c6b-1114 ; dit à M3.ma-b (…2fx0).
 - Ordre : P19 (m5/t40-p19-1114) → P24 (m5/t40-p24-1114) → FZ-08 → FZ-09 (m5/t41-c6b-1114) → P65, P84–P86 (m5/t41-qm-1114).
