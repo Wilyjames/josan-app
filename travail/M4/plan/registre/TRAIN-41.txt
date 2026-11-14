@@ -178,7 +178,7 @@ P4 FZ-04 | TÜV neuf refusé s'il est passé ou à plus de 3 ans (F-02) ; cloche
 P4 FZ-07 | Fahrgemeinschaft : FG confirmée du jour pour einsteigen / doppelt (G-01) ; cloche « Abfahrt … (Vortag) », heure confirmée sur la carte (G-02) ; Umweg-Grenze km respectée (G-04) ; départ en i | 41 | C6 | —
 P4 FZ-08 | « Meine Meldungen » Fuhrpark (AB2-0) et Fahrgemeinschaft (AB-11), en lecture dans MEIN FAHRZEUG et MEINE FAHRGEMEINSCHAFT | 41 | C6 (+J) | —
 P4 FZ-09 | « Meine Fahrgemeinschaft » montre les Fahrten placées à la main (07-B-01) ; monter/descendre sonne chez le MA et le conducteur ; pas plus de places que de sièges (K14.9b) | 41 | C6 (+J) | —
-P4 FZ-10 | rev-fahrgemeinschaft 13–17 : bestätigen relit la fiche du véhicule ; constat de Durchführung sans droit FG le dit ; 8 questions sans 🗑 ; règle 9/10 rejugée au rejeu hors ligne | 41 | C6 | —
+P4 FZ-10 | rev-fahrgemeinschaft 13–17 : bestätigen relit la fiche du véhicule ; constat de Durchführung sans droit FG le dit ; 8 questions sans 🗑 ; règle 9/10 rejugée au rejeu hors ligne | 41 | C6 | — · 12:10Z M4 : DÉJÀ AU GEL 39 (fusion à 3 voies, M5) — rien à fusionner au 41, ASM-41-42 vérifie
 P4 FZ-11 | « Verbrauch Bus » peut être vidé (A#41-bis) | 41 | C6 | —
 P4 FZ-12 | Verlauf : l'akteur de `fahrzeug_dokument_angelegt` nomme la personne | 41 | C6 | —
 P4 UK-05 | Loyer au jour près et selon le cycle (semaine/nuit) | 41 | C8 | —

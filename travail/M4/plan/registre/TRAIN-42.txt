@@ -10,7 +10,7 @@ P1 P55 | `ist_zeiten_leitung` écrit encore en direct : le fermer comme ZF-m4 | 
 P1 P56 | ZF-06 risques résiduels : case sans ligne miroir ; plan non écrit en 10 s | 42 | LZ | —
 P1 P57 | Seuil « > » de l'Ist détecté à toute minute (pas seulement à l'heure pleine) | 42 | LZ | —
 P1 P58 | fn-retours : sur un refus non nommé, la porte ne rend plus `antrag: neu` alors que rien n'est écrit | 42 | LU | —
-P1 P59 | PJ-04 : la correction manuelle de l'Ist change aussi les tableaux KW / Monat / Jahr | 42 | LZ | —
+P1 P59 | PJ-04 : la correction manuelle de l'Ist change aussi les tableaux KW / Monat / Jahr | 42 | LZ | — · 12:10Z M4 : FERMÉ « = P4 PN-19 » (même texte) ; C3 (M5) seul écrivain de projekte/logic.js
 P1 P60 | D2 reste : L-M12 (Statistik ≠ paie, FinanzenView) ; banc rouge R3.3 lohnkosten_ablage sans écran Lohn | 42 | LM | —
 P1 P61 | Vorschuss : la feuille C2Vorschuss n'est pas atteinte, jamais testée en vrai | 42 | LU | —
 P2 A9 | Masque du permis côté client : sans `sonder.fuehrerschein_pflegen`, la base des permis se lit (pas d'échec à l'enregistrement) | 42 | — | —

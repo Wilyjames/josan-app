@@ -107,3 +107,19 @@ DÉCIDÉ M4 :
 - RAPPELS : correction liens.test.js ④⑧⑩ AU GEL, sur la branche m4/t39-liens-1114 partie de e0744362ca. Seulement les 3 portes neuves du 39. RENDU avant 12:15Z.
 - Retours du 41 envoyés à M3 (…40nu) et à M5 (…p0wg).
 PROCHAINE ÉTAPE : gel 39 figé dès que M5 B COMPLET, C lint, quarts 2/3A, liens, capture n°1 sont verts.
+
+## 12:10Z — synchro des coordinateurs
+GEL 39 :
+- M5 B+C COMPLET @c24ddaec50 (contient bcc5af9c2a) fusionné dans le gel → @f09c18d6d6. Bancs de porte et build en cours.
+- Reste : liens ④⑧⑩ (RAPPELS, avant 12:15Z), recapture n°1 (nav37), quarts 2 et 3A rejoués sur la tête.
+DÉCIDÉ (M4) :
+- P1 P59 (M3 rech) = P4 PN-19 (M5) : même texte. C3 (M5) est le seul écrivain de projekte/logic.js ; P59 est fermé « = PN-19 ».
+- FZ-10 : déjà au gel 39, rayé du 41 (registre). ASM-41-42 vérifie qu'il est bien dans la base.
+- p027-team-einsatzleiter-browser : c'est un banc NAVIGATEUR (E66). Il ne se joue pas dans un vitest ordinaire. nav37 coupe les services de fond de Chromium (réseau d'arrière-plan, synchro, métriques) dans son lanceur, et prouve 0 tentative sortante.
+- echtzeitKarte.js n'entre jamais dans un lot, ni au gel. w2-datenschicht P04 : s'il est rouge au gel ET en prod, c'est un rouge déclaré ; sinon j'en cherche la cause.
+À RÉPARTIR AUX FENÊTRES M4 :
+- ASM-40 : M5 envoie FZ-06, PN-14, UK-01 (lignes T40), KS-09 avant 12:20Z ; puis R2 et P24 avant 12:25Z. P18 D5 part verwaltung → C9 (m5/t40-p18-verw-1114).
+- ASM-41-42 : M3 rendus : P3 P67 @59740e37d5 · P37 m3/t41-lu-1114@1faf89ac72 · P28/P29/P30/P31 m3/t41-LE-a-1114@1ae4bbd404 · P74 m3/t41-ln-a-1114@089c6e26ca · P43 @1410214ade (41) ; P54(b) m3/t42-lm-1114@e5cc75997e · P57 @828f86865a · P102 @3a098f9bf2 · P104 (b) @68074b7cb8 et (e) @43fa8ae47d · P103 @4c7e11a715 (42). P34 et P55 : couverts, rien à fusionner. FZ-10 rayé du 41. P59 fermé (= PN-19).
+- nav37 : couper les services de fond de Chromium pour p027 ; recapture n°1 sur le gel.
+- RAPPELS : liens au gel avant 12:15Z (rappel).
+PROCHAINE ÉTAPE : gel 39 figé dès que les bancs de porte, liens et la capture n°1 sont verts. Ensuite, annonce « gel 39 = ».
