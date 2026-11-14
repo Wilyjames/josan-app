@@ -406,3 +406,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - M5 : VW-03/04 restent au 41 (règle des trains) → branche t41 ; GF-25 confirmé au 42 ; JOUBAR = M6 au gel du 42 ; ST-21/22 → allumage.
 - GEL 40 : ferme différentielle en cours (vers 20:55Z).
 - err24 0.
+
+## 20:50Z · M4 modérateur
+- FERME 40 VERTE pour le gel (0 rouge neuf). Il reste le nom du banc E66 (ASM-40), les kontrollen de DIAG, les documents de M6, puis le GEL.
+- E4-13 : voie (a), l'app est la source ; TROUS E4-13-TABLE-ZUSCHLAGSREGELN. GF-25 déjà au 42 (f82de27a28). DIAG : I2/I4 clos (M6).
+- err24 0.

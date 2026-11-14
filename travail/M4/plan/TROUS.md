@@ -82,3 +82,6 @@ audit:mappe_pdf n'a aucune fiche docs/schalter (dette d'avant le gel 41). Écrir
 
 ## LOGIC-IMPORTE-BACKENDFLAG (18:20Z, M4, signalé DIAG)
 src/modules/notifications/logic.js importe statiquement src/data/backendFlag.js (câblage à l'import) ; logic.js est lu par des scripts node (kontrollen.mjs, invarianten/pruefungen.mjs, porte.mjs, sondes schirm). Aucune retombée mesurée aujourd'hui. Dette : un effet ajouté un jour à l'import de backendFlag.js atteindrait le générateur. Premier endroit à regarder si un rouge de génération inexpliqué apparaît.
+
+## E4-13-TABLE-ZUSCHLAGSREGELN (20:50Z, M4, signalé M5)
+La table lohn_zuschlagsregeln n'est écrite par aucun code de l'app : seule une reprise service_role la remplit (« on conflict do nothing »). Elle diffère des règles de l'app pour 7 clés (P50, E4-13). L'app est la source (DÉCIDÉ 20:50Z). Aligner ou retirer la table, ou faire écrire l'app dedans, est un travail hors programme : après le 43, jamais par SQL de paie, derrière une clé AUS.
