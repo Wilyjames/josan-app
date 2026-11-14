@@ -57,7 +57,7 @@ import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js";
 import { maIstHinweise } from "../zeitbefund/maIstHinweis.js";
 import { istGeleistet } from "../zeitbefund/maStundenZeitraum.js";
 import { istRueckfrage } from "../zeitbefund/zeiterfassung.js";
-import { C } from "../../styles.js";
+import { C } from "../../styles.js"; import { dialogA11y } from "../../lib/dialogFokus.js";
 const {useEffect,useMemo,useRef,useState}=React;
 
 export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,befund=null,
@@ -759,8 +759,8 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     </div></div>
     <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>
     {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
-      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
-        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
+      <div className="modal" {...dialogA11y(tt("Leistungsnachweis hochladen"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
+        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" aria-label={tt("Schließen")} onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
         <label className="lbl">{tt("Baustelle")}</label>
         <input className="inp" value={lnForm.baustelle||""} readOnly/>
         <label className="lbl">{tt("A-Nummer")}</label>
@@ -775,9 +775,9 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
           <button className="btn-prim" style={{width:"auto"}} disabled={lnSendet} title={lnSendet?tt("Wird gesendet …"):""} onClick={()=>lnFileRef.current&&lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button></div>
       </div></div>}
     {prob&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setProb(null)}>
-      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
+      <div className="modal" {...dialogA11y(tt("Problem melden"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
         <b>{tt("Problem melden —")} {prob.baustelle} · {tt(DAYS[prob.tag])}{prob.date?" "+dateLabel(prob.date):""}</b>
-        <button className="m-x" onClick={()=>setProb(null)}>{tt("×")}</button></div>
+        <button className="m-x" aria-label={tt("Schließen")} onClick={()=>setProb(null)}>{tt("×")}</button></div>
         <div style={{padding:"14px 18px 22px"}}>
           <label className="lbl">{tt("Was ist los? (geht sofort an die Einsatzleitung)")}</label>
           <textarea className="inp ta" rows={4} value={ptxt} onChange={e=>setPtxt(e.target.value)}
