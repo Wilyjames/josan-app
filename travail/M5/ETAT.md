@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | C1a : PREPA écrite (8 items, travail/M2.a2-durch/PREPA.md) ; 4 points à trancher (porteur de koordination/logic.js, GF-20 après GF-19, clés AUS de GF-06/07) | EN COURS | — | commit du gel du 39 |
+| M2.a2-durch | C1a : PREPA + décisions M5 …1cjp intégrées ; GF-04 @97460a1211 sans conflit sur le candidat @e80fdb44ef ; 1er jeton App.jsx+roles.js au gel définitif | EN COURS | — | commit définitif du gel du 39 |
 | M2.s-maplan37 | C1b : PREPA écrite (5 items, travail/M2.s-maplan37/PREPA.md) ; GF-12 déjà en prod (retrait proposé) ; GF-26 est dans projekte/logic.js (→ C3 ?) ; GF-25 bloqué (texte de l'ordre du 24.10 introuvable) | EN COURS | — | commit du gel du 39 ; OUI sur 2 interrupteurs (GF-19, GF-21) ; ordre logic.js GF-07 → GF-19 → GF-20 → GF-21 ; texte de l'ordre du 24.10 |
 | M4.r-paie-39 | C2a : PREPA écrite (12 items + 2), GF-14 déjà en prod | RENDU (prépa) | coord/bus-1111@c173063fe travail/M4.r-paie-39/PREPA.md | gel du 39 ; réponse aux 4 questions de PREPA |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |

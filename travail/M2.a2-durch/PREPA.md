@@ -19,3 +19,9 @@ Référence : prod origin/coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-111
 2. **GF-20 dépend de GF-19** (C1b) et vient du même commit que GF-21 (C1b) : je le fais après le RENDU de GF-19.
 3. **GF-06** : le plan dit « aucun interrupteur » ; la règle 5 dit tout nouveau comportement derrière un AUS. Clé à nommer par M4 (proposition : `gf:cockpit_periode`). Même question pour GF-07/GF-08 (`gf:kachel_nicht_gemessen`).
 4. **GF-04** : la tête a bougé (@97460a1211 au lieu de @980f30a712, fusion du 39 en plus) ; je repars de la part propre (diff 536a7f2678..97460a1211), à rejouer sur le gel du 39.
+
+## Décisions reçues (M5 …1cjp, 09:10Z) et contrôle du candidat de gel (…v8i1)
+- 1) OUI : un porteur à la fois sur koordination/logic.js, TeamleiterBereich.jsx, TodoEcke.jsx ; ordre GF-07 (moi) → GF-19 (M2.s-maplan37) → GF-20 (moi) → GF-21 (M2.s-maplan37), main passée par RENDU, M5 en copie.
+- 2) GF-20 après le RENDU de GF-19 : OUI. 3) Clés AUS : gf:cockpit_periode (GF-06), gf:kachel_nicht_gemessen (GF-07, GF-08). 4) GF-04 depuis @97460a1211, part propre seule ; 1er de la file des jetons App.jsx et roles.js (JETON demandé au gel définitif).
+- Ordres du propriétaire : on ne recale pas, je règle mes conflits dans ma fenêtre.
+- Candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (lecture seule, pas de code dessus) : contient le 39 @536a7f2678 ; fusion à blanc de la tête GF-04 @97460a1211 sur le candidat : **0 conflit**. Le candidat change 6 fichiers de koordination/App.jsx/roles.js vs le 39 (+54/−22, dont koordination/schirmRegeln.js +32) : à relire au gel définitif.
