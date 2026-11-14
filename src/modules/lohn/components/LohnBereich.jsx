@@ -90,7 +90,7 @@ import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from ".
 import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { freigabeVorabSperre, ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
-import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
+import { darfLohn } from "../rechte.js"; import { kategorienSpanne } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
@@ -123,7 +123,7 @@ import {
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
   lohnFreigabeId,
-} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatOffenJeName } from "../logic.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
+} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatOffenJeName, lohnkostenJeBaustelle } from "../logic.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -1305,7 +1305,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-          lohnRes={resA} drole={drole} toast={toast} goto={goto} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
+          lohnRes={resA} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={({ vonMonat, bisMonat }) => lohnkostenJeBaustelle({ einsaetze, sd, konfig, ist, befund, vonMonat, bisMonat, statusMap, kategorienJeMa: kategorienSpanne(kategorienJeMaFuer, vonMonat, bisMonat), sonderfaelle })} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
   );

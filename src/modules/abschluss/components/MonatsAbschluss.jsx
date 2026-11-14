@@ -28,7 +28,7 @@ import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stunden
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
   geschlosseneMonate } from "../logic.js";
-import { monthLabel, heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js"; import { monatLaeuftNoch, abschliessbarAb } from "../logic.js";   // AUD-D16-G5-002
+import { monthLabel, heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js"; import { monatLaeuftNoch, abschliessbarAb } from "../logic.js"; import { lohnkostenBeimAbschluss, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js";   // AUD-D16-G5-002 · T41 P33 (A4)
 
 // 16.10.2026 · BUGS-947 S089-2 — le format des heures vit en logique pure
 // (`stundenText`) : il se trompait d'une heure entiere dans le negatif, et un
@@ -78,7 +78,7 @@ const ZIEL = {
 // La table des libelles en connait quatorze : on ecrit celui qui a agi.
 const akteurName = (drole) => akteurPerson(verlaufAkteur()) || tt(DROLE_LABEL[drole] || "Geschäftsführung");   // FAUTE-A2-partiels-28 (13.11) : geschlossenVon / wiedergeoeffnetVon portent la PERSONNE de la session (« mit deinem Namen ») ; le libellé du rôle seulement à défaut
 
-export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
+export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto, lohnkostenRechnen = null,   // T41 P33 (A4) : ({ vonMonat, bisMonat }) → lohnkostenJeBaustelle, fourni par qui tient les taux (abschluss:lohnkosten_beim_abschluss)
   // 02.09.2026 — decision de Proprietaire, les 245 : la surcharge de la matrice
   // (`stammdaten.schreibrechte`) entre par la porte, comme au Wochenplan
   // (App.jsx) et au Fuhrpark. Tant que l'écran parent ne la passe pas, `null`
@@ -205,7 +205,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         schreibRechte, hintergrund: true,
         erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
       }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
-      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err");   // TRANCHÉ 3
+      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err"); if (lohnkostenRechnen) lohnkostenBeimAbschluss(monat, lohnkostenRechnen).then((rs) => { const f = rs.find((x) => x.fehler); if (f) toast && toast(`${tt("Lohnkosten je Baustelle nicht hinterlegt")} (${f.key}): ${f.fehler}`, "warn"); if (rs.some((x) => x.geschrieben)) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); });   // TRANCHÉ 3 · T41 P33 (A4) : la photo du coût salarial se dépose à la clôture, sous abschluss:lohnkosten_beim_abschluss (AUS : rien)
       laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
     } catch (e) { nachRefus(e, { toast, laden, text: abschlussFehlerText }); }   // 11.11.2026 · mod-abschluss F4 : après un refus on RELIT — le mois peut être déjà fermé (autre appareil, panne après le verrou)
     setBusy(false);
