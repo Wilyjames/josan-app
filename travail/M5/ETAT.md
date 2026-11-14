@@ -16,4 +16,4 @@ Mis à jour : 14.11 08:56Z
 | M1.ba-22 | T40 ajout « Änderung beantragen » (MA, Team › Gesendet) sur candidat gel @e0744362ca ; C7 : PREPA prête | RENDU | m5/t40-aenderung-geste-1114@c258ad1106 | commit définitif du gel du 39 (rebase), contrôle visuel nav |
 | M1.ba-18 | 11:05Z · UK-12 : DÉJÀ EN PROD par le code (preuve PREPA.md) ; captures 390/1280 en local : demande …df5t à M2.nav37 (avant la règle …am0p), reprise par M5 | EN COURS | — | captures de M2.nav37 ; gel DÉFINITIF du 39 puis jeton backup.js à M5 (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
-| M1.a3-sql | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
+| M1.a3-sql | PREPA écrite (GF-11, FZ-03, ST-12, UK-09, GF-05) — travail/M1.a3-sql/PREPA.md | EN COURS | — | commit du gel définitif du 39 ; décision M4 sur FZ-03 (27.10 « GF à tort » contre F94) |
