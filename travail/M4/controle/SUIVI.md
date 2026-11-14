@@ -971,3 +971,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 17:31Z — historique CTRL, B14 (b')
 - Historique nettoyé de CTRL écrit dans controle/VERLAUF-CTRL.md @48a52553b (3015 messages ; outil outils/m4/verlauf-export.py, lu avant usage). Relecture : 2 noms de personnes + 1 identifiant de personne + identifiant de modèle masqués (mots passés en ligne de commande, aucune liste en fichier) ; 0 restant ; 0 montant de paie ; 0 e-mail.
 - B14 serveur : A.mig montre que 20261106120500 (en prod) ferme déjà la fuite (serveur plus strict que le client). Reco CTRL (b') : pas de migration, banc de preuve, clé client seule. Feu au banc seul ; la migration attend M4.
+
+## 17:33Z — 42 POUSSÉ, 40 @21fd57d120, t17
+- 42 = m4/train42-cand-v2-1114 @9982329b92 : 1038 migrations, E64 = 0 (fe28c08b14..HEAD), ETAT 189 (2 entrées client retirées), t12 vert, A18 = forme du 41 (a18SchalterAn = 0). Balayage DELETE : 15, tous dans des bancs (p49 ×6, p94 ×4, h10 ×2, rueckzahlung, a17, a21), 0 dans les migrations. CONFORME. Seul rouge connu : a18-1114 ②.
+- 40 = @21fd57d120 : ACTE 433300 (cd2bb8cdb9), 25/25. CONFORME.
+- t17 einfuegen-nur-lesbar : migration fautive 433000 (LD7, au 40), seule (isolation ASM-40). → A.mig : ACTE (si voulu) ou plan.
+- a2-droits : feu ln.sakra_aendern + P48 sur 42 @9982329b92 (branche m4/t42-droits-p48-1114). B14 attend M4 (VW-04, catalogue gesundheit_lesen, repli strict, b').
+- SOCLE : lecture du patch B14, l'inertie sous AUS est démontrée ; 3 points à vérifier sur la branche.
