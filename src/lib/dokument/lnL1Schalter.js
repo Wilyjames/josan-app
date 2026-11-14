@@ -9,7 +9,7 @@
 //                         son Hinweis, au lieu de « Sakra ».
 //  Fiches : docs/schalter/ln-folge-ln.md, docs/schalter/ln-digital-hinweis.md.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T41 VERLAUF n°4 : lecteur pur, comme P76
 
 export const LN_FOLGE_LN_SCHALTER = "ln:folge_ln";
 export const LN_DIGITAL_HINWEIS_SCHALTER = "ln:digital_hinweis";
