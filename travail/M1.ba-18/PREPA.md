@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 15:58Z — epingle sim5-t6u ⑨ recalee 2532 -> 2701 avec la preuve item par item (41 @fe04f7df21, 42 @5b278a9cba). verwaltung+unterkunft 292/2983 verts. J attends le contenu du 42 hors ST-14.
+ETAT 16:32Z — VEILLE jusqu au gel. Fusion a blanc du candidat f09c18d6d6 : aucun conflit, couloir vert 294/3360. MAIS mes 169 lignes decalent les 45 adresses de mon fichier dans src/diagnose/gate-sweep.json : apres fusion, lauf4/befunde-01 (3 essais) redevient rouge. Artefact engendre, hors de mon couloir : DEMANDE gpcd a M5, je ne touche a rien. Branches inchangees 41 @fe04f7df21, 42 @5b278a9cba.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
