@@ -10,7 +10,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
+import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre, nachweisUnlesbarNamen } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
@@ -328,7 +328,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             {tt("Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.")}
           </div>}
 
-          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}{quellenStand !== "gelesen" && <div className={"hint" + (quellenStand === "fehler" ? " rot" : " lohn-leer")} role={quellenStand === "fehler" ? "alert" : "status"} data-testid={"nachweis-quellen-" + quellenStand} style={{ marginTop: 10 }}>{tt(NACHWEIS_QUELLEN_TEXT[quellenStand])}</div>}{/* N-1 */}
+          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}{quellenStand !== "gelesen" && <div className={"hint" + (quellenStand === "fehler" ? " rot" : " lohn-leer")} role={quellenStand === "fehler" ? "alert" : "status"} data-testid={"nachweis-quellen-" + quellenStand} style={{ marginTop: 10 }}>{tt(NACHWEIS_QUELLEN_TEXT[quellenStand])}{nachweisUnlesbarNamen(q.data) ? <> {tt("Nicht lesbar")}: <b>{nachweisUnlesbarNamen(q.data).split(", ").map((x) => tt(x)).join(", ")}</b></> : null}</div>}{/* N-1 · L-1 : la source tombée se NOMME */}
 
           {n && <>
             {/* ---------- En-tête du template ---------- */}
