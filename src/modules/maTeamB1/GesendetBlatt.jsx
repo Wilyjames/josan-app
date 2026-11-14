@@ -7,11 +7,11 @@
 //  Rien n'est écrit ici ; l'entrée est celle de gesendetGruppen (titel, zeile, tage, am, an, grund, schritte, st).
 // ============================================================
 import "../ma-einreichen/ma-c2-host.css";
-import { tt as tt0 } from "../../i18n.js";
+import { tt as tt0 } from "../../i18n.js"; import MaUrlaubAenderung from "../abwesenheit/components/MaUrlaubAenderung.jsx";   // T40 (ajout M4) : le geste T06, ici aussi
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 
-export default function GesendetBlatt({ eintrag: k = null, onClose = () => {}, tt = tt0 }) {
+export default function GesendetBlatt({ eintrag: k = null, onClose = () => {}, tt = tt0, antrag = null, name = "", toast = null, nurLesen = false, schalter = null }) {
   if (!k) return null;
   const tage = k.tage != null ? `${k.tage} ${tt(k.tage === 1 ? "Arbeitstag" : "Arbeitstage")}` : "";
   return (
@@ -37,6 +37,7 @@ export default function GesendetBlatt({ eintrag: k = null, onClose = () => {}, t
                 </span>
               </span>
             </div>
+            {antrag && <MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} schalter={schalter} />}{/* T40 : Urlaub accordé → « Änderung beantragen » ; AUS, vue empruntée, autre Antrag : rien */}
           </div>
           <button type="button" className="mx-row" data-a="w-gesendet-zurueck" onClick={onClose}><span className="mx-tx"><b>{tt("Zurück")}</b></span></button>
         </div>
