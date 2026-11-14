@@ -27,8 +27,11 @@
    ueberlauf (ZentraleBand.jsx). Un MASQUE rendait la bande transparente au bord : en thème clair le fond de la page
    y faisait un halo pâle (nav37b …75aw). Le fondu est donc un VOILE collant (::before à gauche, ::after à droite,
    libres dans la rangée compacte, szene.js) qui va vers le bleu nuit de la bande elle-même (--rf-nacht) : même
-   rendu en clair et en sombre. Hors flux (marge négative), il ne déplace rien ; il ne capte aucun clic. */
+   rendu en clair et en sombre. Hors flux (marge négative), il ne déplace rien ; il ne capte aucun clic.
+   14.11 (nav37b …1cke) : ces deux pseudo-éléments sont AUSSI les bagues décoratives de la scène (zentraleV2.js kopf(),
+   kopfPremium.js szene() : 260–336 px de haut, rayon 50 %, ombres) : le voile en héritait (bande démesurée, arcs). Il
+   remet donc tout à zéro et prend la hauteur de la rangée ; marge -8 px = rembourrage de la bande au téléphone. */
 .shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after,
-.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{content:"";display:block;position:sticky;z-index:2;flex:0 0 24px;width:24px;align-self:stretch;margin-block:-11px;pointer-events:none}
+.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{content:"";display:block;position:sticky;inset:auto;z-index:2;flex:0 0 24px;width:24px;min-width:0;max-width:none;height:auto;min-height:0;max-height:none;align-self:stretch;margin-block:-8px;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;transform:none;filter:none;animation:none;pointer-events:none}
 .shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after{right:0;margin-left:-24px;background:linear-gradient(90deg,transparent,var(--rf-nacht))}
 .shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{left:0;margin-right:-24px;background:linear-gradient(270deg,transparent,var(--rf-nacht))}

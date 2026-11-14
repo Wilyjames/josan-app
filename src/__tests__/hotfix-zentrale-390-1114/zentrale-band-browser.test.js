@@ -5,7 +5,9 @@
 //  À 390 (tactile), clair et sombre :
 //   ① la bande déborde bien (sinon le banc ne mesure rien : il le dit) ;
 //   ② elle porte data-ueberlauf et un VOILE collant (fondu vers son bleu) du côté qui continue, sans masque ;
-//   ③ la page ne déborde pas.
+//   ③ la page ne déborde pas ;
+//   ④ (nav37b …1cke) la bande garde sa hauteur de rangée (≤ 64 px) et chaque voile tient dans sa hauteur, sans arrondi :
+//      les voiles sont aussi les pseudo-éléments des bagues de la scène (260–336 px, rayon 50 %) et en avaient hérité.
 //  Témoin 1440 : la bande ne défile pas, aucun masque posé sur la section.
 //  Captures : si RENDU_DIR est posé, zentrale-<breite>-<thème>.png (haut de page).
 // ============================================================
@@ -50,9 +52,9 @@ async function messen(breite, theme) {
     return await page.evaluate(() => {
       const z = document.querySelector('.shell .content .zentrale[data-anker^="zentrale."]');
       const s = getComputedStyle(z);
-      return { anker: z.getAttribute("data-anker"), sw: z.scrollWidth, cw: z.clientWidth, ueberlauf: z.getAttribute("data-ueberlauf") || "",
+      return { anker: z.getAttribute("data-anker"), sw: z.scrollWidth, cw: z.clientWidth, ueberlauf: z.getAttribute("data-ueberlauf") || "", hoehe: z.getBoundingClientRect().height,
         maske: s.maskImage || s.webkitMaskImage || "none", page: document.documentElement.scrollWidth,
-        voile: ["::before", "::after"].map((p) => { const v = getComputedStyle(z, p); return { p, an: v.content !== "none" && v.display !== "none", pos: v.position, bild: v.backgroundImage.slice(0, 80) }; }) };
+        voile: ["::before", "::after"].map((p) => { const v = getComputedStyle(z, p); return { p, an: v.content !== "none" && v.display !== "none", pos: v.position, bild: v.backgroundImage.slice(0, 80), h: parseFloat(v.height) || 0, rund: v.borderTopLeftRadius, schatten: v.boxShadow }; }) };
     });
   } finally { await ctx.close(); }
 }
@@ -70,11 +72,18 @@ describe("hotfix 14.11 — la bande de Zentrale à 390 dit qu'elle continue", ()
       for (const v of an) { expect(v.pos, "② voile collant " + info).toBe("sticky"); expect(v.bild, "② voile en dégradé " + info).toMatch(/linear-gradient/); }
       expect(m.maske, "② plus de masque (halo clair) " + info).toBe("none");
       expect(m.page, "③ la page déborde " + info).toBeLessThanOrEqual(390);
+      expect(m.hoehe, "④ bande démesurée " + info).toBeLessThanOrEqual(64);
+      for (const v of an) {
+        expect(v.h, "④ voile plus haut que la bande " + info).toBeLessThanOrEqual(m.hoehe);
+        expect(v.rund, "④ voile arrondi (bague) " + info).toBe("0px");
+        expect(v.schatten, "④ voile avec ombre (bague) " + info).toBe("none");
+      }
     }, 240000);
   }
   it("témoin 1440 : la bande ne défile pas, aucun fondu sur la section", async () => {
     const m = await messen(1440, "hell");
     expect(m.ueberlauf, JSON.stringify(m)).toBe("");
+    expect(m.voile.filter((v) => v.an && v.pos === "sticky"), "aucun voile sans débordement " + JSON.stringify(m)).toEqual([]);
     expect(m.page).toBeLessThanOrEqual(1440);
   }, 240000);
 });
