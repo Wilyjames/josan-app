@@ -56,3 +56,22 @@ Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on 
 ## Points ouverts tranchés par le PLAN (règle propriétaire 11:05Z, M5 …sxgc)
 - « Statistik D1, D3–D6 » = ST-25 (PLAN-4 l.146 et l.372) : item DÉCISION du train 43, « tranchées selon mon Vorschlag » (DECISIONS-PROPRIETAIRE l.37). Hors de mes trains 41/42 : je ne le code pas.
 - GF-14 : déjà en prod (KostenInventar.jsx, « ✓ Standard » + « angepasst », ancre statistiker-kostenmodell-ist-standard ; même texte dans le candidat @e0744362ca). Clos par preuve de contenu, aucun code.
+
+## M5 …4vwq (11:25Z) — ajouts et règle des 4 fichiers
+- PLUS DE JETONS (M4 11:20Z). App.jsx, styles.js, roles.js, backup.js : jamais dans ma branche ; je dépose les lignes dans travail/M4/lignes/T<train>/<item>.txt (fichier · n° · ancienne ligne exacte · nouvelle ligne, numérotées sur la tête du gel). Concerne : 5C-R2 (App.jsx 151 lignes), GF-06 (App.jsx 6 lignes).
+- GF-13, part statistik/KostenInventar.jsx : la seule modification de m1/ba-07-gf-1111 sur ce fichier est fe645237d0 (= F4, celle de GF-14). Elle est DÉJÀ dans le candidat @aaade41fde, repliée sur la ligne 185 (même code, mis sur une ligne, gate-sweep) : rien à poser, clos par preuve de contenu avec GF-14.
+- ST-25 = inventaire de TOUTES les sources de coût → Statistik : à moi, train 42.
+
+## ST-25 — première carte des sources de coût (candidat @aaade41fde, lecture seule, À AFFINER)
+Remonte déjà dans statistik (import direct) :
+- Lohn → lohnkosten.js, lohnPforte.js, lohnSichtbarkeit.js (lohn/logic, buero, azk*, nachweis, lohnMonatQuelle).
+- Unterkunft → unterkunft/logic.js.
+- Kraftstoff → finanzenKraftstoff.js (kraftstoff/logic, repository).
+- Fuhrpark (y compris Reparaturen) → fuhrpark/kostenAnteil.js, repository.
+- Material / Mietmaterial → material/logic, miete, repository.
+- LN Erlös (recette) → ln/erloesSchicht*.
+- Nachträge → firmenkosten.js / sammler.js (par projekte).
+- Personalbuch : NE REMONTE PAS — aucun fichier statistik ne lit buecher/Personalbuch (règle DECISIONS l.30 à poser).
+À vérifier (montants dans le module, aucun import par statistik) :
+- antraege (betragFreigegeben : Auslagen/Erstattungen ?), maB3 (betragFreigegeben/geprueft, côté MA), dateien (Belege betragCt), einsatzsteuerung (KostenTag, preisJeLiter, KostenTeilen), fahrgemeinschaft (Kosten).
+Suite : pour chaque « à vérifier », dire si c'est un coût réel de l'entreprise et par quel chemin (state, repository) il doit remonter ; sans code avant le gel.
