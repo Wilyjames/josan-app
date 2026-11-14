@@ -49,6 +49,7 @@ function depot(dateien) {
 beforeAll(() => { welt = []; });
 afterAll(() => { for (const w of welt) rmSync(w, { recursive: true, force: true }); });
 const neu = (d) => { const r = depot(d); welt.push(r.wo); return r; };
+const neu0 = neu;
 
 describe("la porte : ce qu'elle doit REFUSER", () => {
   it("① un fichier à JETON dans la branche", () => {
@@ -97,7 +98,8 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
 
   it("⑥ un secret, un identifiant de modèle, un refus du propriétaire", () => {
     for (const [inhalt, muster] of [
-      ['export const k = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9";\n', /jeton JWT/],
+      // le faux jeton est COMPOSÉ : aucune chaîne en forme de JWT ne vit dans le dépôt
+      [`export const k = "${"eyJ" + "hbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"}";\n`, /jeton JWT/],
       // le littéral est COMPOSÉ : un nom de modèle ne doit pas vivre dans le dépôt, même en appât de banc
       [`// écrit par ${["claude", "opus", "5-5"].join("-")}\n`, /identifiant de modèle/],
       ['export const m = "kvs:lohnsaetze";\n', /kvs:lohnsaetze/],
@@ -110,12 +112,48 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     }
   });
 
+  it("⑦ter une clé CLIENT n'a QUE sa fiche ; une clé SERVEUR a fiche ET ETAT-CIBLE (M4 11:46Z)", () => {
+    const fiche = "# perf:tout_neuf\nune fiche qui nomme perf:tout_neuf\n";
+    // ① clé client, fiche seule → PASSE (aucune migration ne la lit)
+    const a = neu0({
+      "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\n',
+      "docs/schalter/perf-tout-neuf.md": fiche,
+    });
+    const ra = porte(a.wo, ["--base", a.base, "--couloir", "PERF", "--ohne-build"]);
+    expect(ra.aus, "client : la fiche suffit").toMatch(/PASSE\s+7\./);
+    expect(ra.aus).toMatch(/client : fiche seule/);
+    // ② la MÊME clé, lue par une migration → SERVEUR → ETAT-CIBLE exigée en plus
+    const b = neu0({
+      "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\n',
+      "docs/schalter/perf-tout-neuf.md": fiche,
+      "supabase/migrations/20261114100000_x.sql": "-- lit read_from['perf:tout_neuf']\nselect 1;\n",
+    });
+    const rb = porte(b.wo, ["--base", b.base, "--couloir", "SQL", "--ohne-build"]);
+    expect(rb.code, "serveur sans ETAT-CIBLE : REFUS").toBe(1);
+    expect(rb.aus).toMatch(/clé SERVEUR/);
+    expect(rb.aus).toMatch(/absente d'ETAT-CIBLE\.json/);
+  });
+
   it("⑦ un interrupteur NEUF qui n'est déclaré nulle part", () => {
     const { wo, base } = neu({ "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\nexport const an = () => schalterAn(MON_SCHALTER);\n' });
     const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
     expect(r.code).toBe(1);
     expect(r.aus).toMatch(/perf:tout_neuf/);
-    expect(r.aus).toMatch(/absent d'ETAT-CIBLE\.json|absent de docs\/schalter/);
+    expect(r.aus).toMatch(/absente de docs\/schalter/);
+  });
+
+  it("⑦bis une chaîne en « a:b » qui n'est PAS un interrupteur ne réclame aucune fiche", () => {
+    // Trouvé le 14.11 sur la t41 de PERF : la porte réclamait une fiche pour node:fs,
+    // 127.0.0.1, state:msgs, registry.npmjs.org:443… Une clé se reconnaît à sa PLACE.
+    const { wo, base } = neu0({ "src/lib/imLeerlauf.js": [
+      'import fs from "node:fs";', 'const h = "127.0.0.1";', 'const k = "state:msgs";',
+      'const r = "registry.npmjs.org:443";', 'export const x = () => schalterAn("perf:start_nach_laden");', "",
+    ].join("\n") });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    for (const faux of ["node:fs", "127.0.0.1", "state:msgs", "registry.npmjs.org"]) {
+      expect(r.aus, faux).not.toMatch(new RegExp(`${faux.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} → absent`));
+    }
+    expect(r.aus, "la VRAIE clé, elle, est réclamée").toMatch(/perf:start_nach_laden \(clé client\) → absente/);
   });
 
   it("⑧ un banc qui EXISTE et qu'on modifie : la porte ne tranche pas seule", () => {
@@ -243,6 +281,51 @@ describe("la porte : ce qu'elle ne sait PAS juger, elle le dit", () => {
     const { wo, base } = neu({ "src/main.jsx": "// un commentaire\n" });
     const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
     expect(r.aus).toMatch(/aucun banc trouvé/);
+  });
+});
+
+describe("la porte : les deux soupapes (exception accordée, borne E64)", () => {
+  it("⑳ --ausnahme SANS --wegen ne vaut rien ; AVEC, le fichier passe et la raison est ÉCRITE", () => {
+    const { wo, base } = neu0({ "scripts/profils-1111/lanceur-sur.sh": "#!/usr/bin/env bash\necho x\n" });
+    const ohne = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh"]);
+    expect(ohne.code, "sans raison, pas d'exception").toBe(1);
+    expect(ohne.aus).toMatch(/SANS --wegen/);
+    const mit = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build",
+      "--ausnahme", "scripts/profils-1111/lanceur-sur.sh", "--wegen", "E52, décision M4"]);
+    expect(mit.aus, "l'exception est écrite, jamais tue").toMatch(/EXCEPTION ACCORDÉE pour scripts\/profils-1111\/lanceur-sur\.sh/);
+    expect(mit.aus).toMatch(/E52, décision M4/);
+    expect(mit.aus).toMatch(/PASSE\s+2\. les fichiers touchés/);
+  });
+
+  it("㉑ --e64-depuis ne lit que les commits d'après la borne, et la borne est écrite", () => {
+    const wo = mkdtempSync(path.join(os.tmpdir(), "porte-")); welt.push(wo);
+    mkdirSync(path.join(wo, "scripts"), { recursive: true });
+    cpSync(KARTE, path.join(wo, "scripts/porte-rendu.couloirs.json"));
+    mkdirSync(path.join(wo, "src"), { recursive: true });
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n");
+    git(wo, "init", "-q", "-b", "haupt"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", `socle ${Math.random()}`, "--no-verify");
+    const base = git(wo, "rev-parse", "HEAD").trim();
+    // un commit D'AVANT la borne, avec la ligne interdite
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H4 avant\n\nCo-Authored-By: X <x@y>", "--no-verify");
+    const borne = git(wo, "rev-parse", "HEAD").trim();
+    // un commit D'APRÈS, propre
+    writeFileSync(path.join(wo, "src/main.jsx"), "// socle\n// un\n// deux\n"); git(wo, "add", "-A");
+    git(wo, "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-q", "-m", "H4 apres : propre", "--no-verify");
+
+    const ohne = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(ohne.aus, "sans borne, le commit d'avant est refusé").toMatch(/REFUS\s+9\./);
+    const mit = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", borne]);
+    expect(mit.aus, "avec la borne, seul l'après est lu").toMatch(/PASSE\s+9\. messages de commit/);
+    expect(mit.aus, "et la borne est écrite").toMatch(new RegExp(`seuls les commits après ${borne.slice(0, 10)}`));
+  });
+
+  it("㉒ une borne qui n'est pas sur la branche ne cache rien : la porte le dit et lit tout", () => {
+    const { wo, base } = neu0({ "src/main.jsx": "// x\n" });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build", "--e64-depuis", "0000000000000000000000000000000000000000"]);
+    expect(r.aus).toMatch(/contrôle fait depuis la base/);
   });
 });
 

@@ -10,7 +10,8 @@
 //  Usage :
 //    node scripts/porte-rendu.mjs --base <ref> --couloir PERF [--item H4] \
 //         [--bancs <chemin|motif> …] [--ohne-build] [--json <fichier>] \
-//         [--registre <TRAIN-N.txt>] [--woerter <fichier>]
+//         [--registre <TRAIN-N.txt>] [--woerter <fichier>] \
+//         [--ausnahme <chemin> … --wegen <raison>] [--e64-depuis <commit>]
 //
 //  Les huit contrôles de ZERO-ERREUR § 3 :
 //    ① la base est bien un ANCÊTRE de la branche ;
@@ -50,6 +51,9 @@ const ITEM = opt("--item", "(non nommé)");
 const BANCS = viele("--bancs");
 const WOERTER = opt("--woerter");
 const REGISTRE = opt("--registre");
+const AUSNAHMEN = viele("--ausnahme");
+const WEGEN = opt("--wegen");
+const E64_SEIT = opt("--e64-depuis");
 const OHNE_BUILD = flag("--ohne-build");
 const JSON_AUS = opt("--json");
 
@@ -139,9 +143,12 @@ sagen(3, "aucun fichier à jeton, aucune migration, jamais echtzeitKarte.js", ve
 // fiche d'interrupteur NEUVE. Un banc qui EXISTE appartient à son auteur : la porte
 // ne tranche pas, elle le signale (REFUS, à lever à quatre yeux).
 const NEBEN = ["src/__tests__/**", "docs/schalter/**", "docs/**"];
-const draussen = [], fremd = [];
+const draussen = [], fremd = [], erlaubt = [];
 for (const { datei, stand } of dateien) {
   if (inZonen(datei, COUL.zones || [])) continue;
+  // Une exception accordée par M4 (--ausnahme, avec sa raison) : elle n'est JAMAIS
+  // tue, elle est écrite au rapport. Sans --wegen, elle ne compte pas.
+  if (WEGEN && AUSNAHMEN.some((a) => datei === a || passt(datei, a))) { erlaubt.push(datei); continue; }
   if (inZonen(datei, KARTE.jeton) || inZonen(datei, KARTE.jamais) || (!migrOk && inZonen(datei, KARTE.migrations))) continue;  // déjà dit en ③
   if (inZonen(datei, NEBEN)) { if (stand === "A") continue; fremd.push(`${datei} (modifié, pas créé)`); continue; }
   draussen.push(datei);
@@ -150,9 +157,12 @@ if (COUL.prose) {
   sagen(2, "les fichiers touchés sont dans le couloir", UNKLAR,
     `le couloir « ${COULOIR} » est décrit en mots, pas en chemins : ${COUL.prose_quoi} La porte NE PEUT PAS juger ce point — à quatre yeux.`);
 } else {
+  // l'ordre compte : la remarque doit entrer AVANT que la liste des reproches soit faite
+  if (AUSNAHMEN.length && !WEGEN) fremd.push("une --ausnahme a été donnée SANS --wegen : elle ne compte pas");
   const schlecht = [...draussen.map((f) => `${f} (hors couloir ${COULOIR})`), ...fremd];
+  const ausText = erlaubt.length ? ` · EXCEPTION ACCORDÉE pour ${erlaubt.join(", ")} — raison donnée : « ${WEGEN} »` : "";
   sagen(2, "les fichiers touchés sont dans le couloir", schlecht.length ? REFUS : PASSE,
-    schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`);
+    (schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`) + ausText);
 }
 
 // ---------------------------------------------------------------------------
@@ -243,12 +253,30 @@ if (lintJetzt.n == null || lintBasis.n == null) {
 // ---------------------------------------------------------------------------
 const diffText = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", "src", "scripts", "public"]);
 const zugefuegt = diffText.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).join("\n");
+// Première version (14.11, corrigée le jour même) : elle prenait TOUTE chaîne en
+// « a.b » ou « a:b » — donc node:fs, 127.0.0.1, state:msgs, registry.npmjs.org:443,
+// cron.job_run_details… et réclamait une fiche d'interrupteur pour chacun. Une clé
+// d'interrupteur ne se reconnaît pas à sa forme : elle se reconnaît à sa PLACE.
+// Ne comptent donc que les chaînes posées sur un `*_SCHALTER = "…"` ou passées à
+// schalterAn / perfSchalterAn / readFromKarte[…].
 const schluessel = new Set();
-for (const m of zugefuegt.matchAll(/["'`]([a-z0-9_]+[.:][a-z0-9_.:]+)["'`]/gi)) {
-  const k = m[1];
-  if (/^[a-z0-9_]+[.:][a-z0-9_.:]+$/i.test(k) && !/\.(js|jsx|mjs|json|sql|md|css|svg|png|html|txt)$/i.test(k) && k.length > 6) schluessel.add(k);
-}
+const ORTE = [
+  /_SCHALTER\s*=\s*["'`]([^"'`]+)["'`]/g,
+  /\bschalterAn(?:Gemerkt)?\s*\(\s*["'`]([^"'`]+)["'`]/g,
+  /\bperfSchalterAn\s*\(\s*["'`]([^"'`]+)["'`]/g,
+  /\breadFromKarte\(\)\s*\[\s*["'`]([^"'`]+)["'`]/g,
+  /read_from\[\s*["'`]([^"'`]+)["'`]/g,
+];
+for (const re of ORTE) for (const m of zugefuegt.matchAll(re)) schluessel.add(m[1]);
 const schalterWort = /_SCHALTER\b|schalterAn\(|SchalterSetzen\(|read_from\[/.test(zugefuegt);
+// Clé CLIENT ou clé SERVEUR (décision M4 du 14.11, 11:46Z) : ETAT-CIBLE.json tient
+// les gardes SERVEUR, celles qu'une migration lit. Une clé lue seulement par l'app
+// (read_from / schalterAn) n'a QUE sa fiche docs/schalter/<clé>.md. La porte range
+// donc chaque clé neuve selon qu'elle apparaît, ou non, dans supabase/migrations.
+function serverKey(k) {
+  const r = stumm("git", ["grep", "-l", "--fixed-strings", k, kopf, "--", "supabase/migrations"]);
+  return r.ok && r.aus.trim().length > 0;
+}
 const ETAT = path.join(RACINE, "docs/schalter/ETAT-CIBLE.json");
 const etatText = existsSync(ETAT) ? readFileSync(ETAT, "utf8") : "";
 const fichen = existsSync(path.join(RACINE, "docs/schalter")) ? readdirSync(path.join(RACINE, "docs/schalter")).filter((f) => f.endsWith(".md")) : [];
@@ -257,11 +285,18 @@ if (!schalterWort) {
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", UNKLAR,
     "aucun mot d'interrupteur dans le diff (_SCHALTER, schalterAn, read_from[…]). Soit ce rendu n'apporte aucun comportement neuf, soit il en apporte un SANS interrupteur : la porte ne sait pas lequel — à quatre yeux.");
 } else {
-  const kandidaten = [...schluessel].filter((k) => new RegExp(`_SCHALTER\\s*=\\s*["'\`]${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|["'\`]${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'\`]`).test(zugefuegt));
-  const fehlt = kandidaten.filter((k) => !(etatText.includes(k) && fichenText.includes(k)))
-    .map((k) => `${k} → ${etatText.includes(k) ? "" : "absent d'ETAT-CIBLE.json "}${fichenText.includes(k) ? "" : "absent de docs/schalter/"}`.trim());
+  const kandidaten = [...schluessel];
+  const fehlt = [], gut = [];
+  for (const k of kandidaten) {
+    const server = serverKey(k);
+    const ohneFiche = !fichenText.includes(k);
+    const ohneEtat = server && !etatText.includes(k);
+    if (ohneFiche || ohneEtat) {
+      fehlt.push(`${k} (clé ${server ? "SERVEUR" : "client"}) → ${ohneFiche ? "absente de docs/schalter/ " : ""}${ohneEtat ? "absente d'ETAT-CIBLE.json" : ""}`.trim());
+    } else gut.push(`${k} (${server ? "serveur : fiche + ETAT-CIBLE" : "client : fiche seule"})`);
+  }
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", fehlt.length ? REFUS : PASSE,
-    fehlt.length ? fehlt.join(" ; ") : `clé(s) déclarée(s) : ${kandidaten.join(", ") || "(aucune clé neuve)"}`);
+    fehlt.length ? fehlt.join(" ; ") : `clé(s) déclarée(s) : ${gut.join(", ") || "(aucune clé neuve)"}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -290,7 +325,15 @@ const woerter = WOERTER && existsSync(WOERTER)
   ? readFileSync(WOERTER, "utf8").split("\n").map((w) => w.trim()).filter((w) => w.length > 2)
   : [];
 const fundeRefus = [], fundeSecret = [];
-const zeilen = zugefuegt.split("\n");
+// La porte et son banc PORTENT les motifs qu'elle cherche (« 030100 », « T45 »,
+// un faux JWT…) : lus avec le reste, ils se dénonçaient eux-mêmes. Ces deux
+// fichiers-là sont donc écartés de ce contrôle, et la porte le DIT dans son
+// rapport, pour que personne ne croie que tout a été lu.
+const SELBST = ["scripts/porte-rendu.mjs", "src/__tests__/perf-porte-1114/porte-rendu.test.js"];
+const selbstTeile = sh("git", ["diff", `${BASE_SHA}...${kopf}`, "--", ...SELBST])
+  .split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+const selbstSet = new Set(selbstTeile);
+const zeilen = zugefuegt.split("\n").filter((l) => !selbstSet.has(l));
 for (const z of zeilen) {
   const t = z.slice(1);
   for (const r of REFUS_PROP) if (r.re.test(t)) fundeRefus.push(`${r.nom} : ${t.trim().slice(0, 110)}`);
@@ -299,14 +342,24 @@ for (const z of zeilen) {
 }
 const alles = [...new Set([...fundeRefus, ...fundeSecret])];
 sagen(8, "refus du propriétaire, secrets, identifiants de modèle, paie = 0", alles.length ? REFUS : PASSE,
-  alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
+  alles.length ? alles.slice(0, 15).join("\n   ") : `0 trouvé sur ${zeilen.length} ligne(s) ajoutée(s)${selbstTeile.length ? ` — ${selbstTeile.length} ligne(s) de la porte elle-même écartée(s) (elle porte les motifs qu'elle cherche)` : ""}${woerter.length ? "" : " — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"}`);
 
 // ---------------------------------------------------------------------------
 // ⑨ les MESSAGES de commit : ni ligne d'attribution, ni nom de modèle (E64)
 //    Un commit poussé ne se réécrit pas (pas de force-push) : ce contrôle garde
 //    la branche AVANT la fusion, c'est le seul moment où cela se corrige.
 // ---------------------------------------------------------------------------
-const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${BASE_SHA}..${kopf}`]).split("\u0000\n").filter(Boolean);
+// --e64-depuis <commit> : E64 (interdiction des lignes d'attribution) est tombée le
+// 14.11 à 11:30Z. Les commits poussés AVANT ne se réécrivent pas (pas de force-push) :
+// sans cette borne, ⑨ refuserait toute branche d'avant. La borne est écrite au rapport.
+let e64Von = BASE_SHA, e64Text = "";
+if (E64_SEIT) {
+  const s = stumm("git", ["rev-parse", E64_SEIT]);
+  if (!s.ok) { e64Text = ` · --e64-depuis « ${E64_SEIT} » introuvable : contrôle fait depuis la base`; }
+  else if (!stumm("git", ["merge-base", "--is-ancestor", s.aus.trim(), kopf]).ok) { e64Text = ` · --e64-depuis ${s.aus.trim().slice(0, 10)} n'est pas sur cette branche : contrôle fait depuis la base`; }
+  else { e64Von = s.aus.trim(); e64Text = ` · seuls les commits après ${e64Von.slice(0, 10)} sont lus (E64, 14.11 11:30Z)`; }
+}
+const botschaften = sh("git", ["log", "--format=%H%x00%B%x00", `${e64Von}..${kopf}`]).split("\u0000\n").filter(Boolean);
 const VERBOTEN_IM_COMMIT = [
   { nom: "ligne d'attribution « Co-Authored-By »", re: /co-?authored-?by/i },
   { nom: "ligne « Claude-Session »", re: /claude-session/i },
@@ -323,7 +376,7 @@ for (const b of botschaften) {
   }
 }
 sagen(9, "messages de commit : ni attribution, ni nom de modèle", schlechteCommits.length ? REFUS : PASSE,
-  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") : `${botschaften.length} message(s) de commit, rien d'interdit`);
+  schlechteCommits.length ? [...new Set(schlechteCommits)].slice(0, 12).join("\n   ") + e64Text : `${botschaften.length} message(s) de commit, rien d'interdit${e64Text}`);
 
 // ---------------------------------------------------------------------------
 // ⑩ rien hors du train (E59) : une migration ou l'item doivent être AU REGISTRE.
