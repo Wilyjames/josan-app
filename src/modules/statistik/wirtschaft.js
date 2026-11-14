@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js";   // M2 hotfix marge : la part d'une facture, une seule règle
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
@@ -1411,11 +1411,11 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
     if (fakturiert > 0)
       out.push({ datum, art: "erloes_fakturiert", betrag: fakturiert, id: r.nr, quelle: "rechnungsregister" });
     const eingegangen = R2((+r.eingNetto || 0) * q);
-    if (eingegangen > 0)
-      out.push({ datum, art: "erloes_eingegangen", betrag: eingegangen, id: r.nr, quelle: "rechnungsregister" });
+    const eingBetrag = eingangGedeckeltAn() ? R2(Math.min(eingegangen, Math.max(0, fakturiert))) : eingegangen; if (eingBetrag > 0)   // ST-17 : EIN, l'encaissé ne dépasse jamais le facturé net d'avoirs (= l'Erlös de buildGeld)
+      out.push({ datum, art: "erloes_eingegangen", betrag: eingBetrag, id: r.nr, quelle: "rechnungsregister" });
   }
   return out;
-}
+} export const EINGANG_GEDECKELT_SCHALTER = "statistik:eingang_gedeckelt"; export function eingangGedeckeltAn() { try { return eingSchalterAn(EINGANG_GEDECKELT_SCHALTER); } catch { return false; } }   // ST-17 (train 42), AUS par défaut
 
 /* ------------------------------------------------------------
  *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
