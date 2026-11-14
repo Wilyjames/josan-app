@@ -23,3 +23,11 @@ Remesuré 09:24Z sur le candidat du gel origin/m4/train39-gel-1114 @e80fdb44ef (
 3. KS-04 : nom de l'interrupteur AUS (la source n'en a pas) ; roles.js à réécrire en remplacements.
 4. KS-10 : interrupteur pour le hors-ligne « wartet auf Netz » ? (la source n'en a pas).
 5. Ordre des jetons App.jsx dans C5 : KS-09 (6 l., train 40) puis KS-07 (4 l., train 41), sur les mêmes lignes MaGrosseWarnung.
+
+## Réponses de M5 (…xydg, 09:23Z)
+- KS-05 : à M4.hotfix-tank (m4/t39-ks05-1114), pas à moi.
+- KS-15 (src/lib/kraftstoffVorladen.js) : à moi. KS-12 (src/lib/geld.js) : porteur demandé à M4, je n'y touche pas d'ici là.
+- KS-04 : clé `kraftstoff:rueckzahlung_ausnahme` AUS ; roles.js en remplacements, jeton plus tard (2e de sa file).
+- KS-10 : clé `kraftstoff:offline_wartet_netz` AUS.
+- KS-06 : à prouver après le 39.
+- Jeton App.jsx KS-09 : en file après le gel définitif, ordre PN-14 → FZ-06 → KS-09 ; attendre « JETON accordé ».
