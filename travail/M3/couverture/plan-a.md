@@ -43,6 +43,42 @@ Registre : `travail/M4/plan/registre/TRAIN-41.txt`, lignes 1-66. Liste : `COUVER
 | 28 | P1 P44 | **ABSENT** | rien qui fasse passer une mission à « abgelehnt » (au lieu de « pendeln ») pour une absence sur un jour futur confirmé : les listes de statuts (`src/modules/bestaetigung/befehle.js:59`, `src/lib/ketten/abwesenheit.js:204`) portent les deux valeurs, mais aucune règle ne les relie à ce cas. Porteur au registre : **LU** (TRAIN-41 l.28) |
 | 29 | P1 P45 | **PRÉSENT** | `docs/schalter/ma.startpunkt_meldung.md:3` : « Item : P3 P60 (= P1 P45), train 41, couloir C-MA-a. Source `feat/qcm-m1 @42657836eb` (QCM B9) ». La ligne est donc portée par C-MA-a, conformément à la décision M3 de 12:27Z (P41/P42/P45 → ma-a) |
 | 30 | P1 P46 | **PRÉSENT** | `src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:23` et son appelant `MaAntragZurueckziehen.jsx:31` (`antrag.typ === "urlaub" && antrag.status === "genehmigt"`) ; fiche `docs/schalter/abwesenheit-aenderung-nach-genehmigung.md:3` avec la migration `20261113432320_t06_urlaub_aenderung_garde.sql` |
+| 31 | P2 A5 | **PRÉSENT** | fiche `docs/schalter/ma-schutz-kontoart.md:1` ; `docs/schalter/ETAT-CIBLE.json:1448` ; migration `20261113433010_e7_k1_ma_schutz_kontoart.sql` |
+| 32 | P2 A6 | **PRÉSENT** | `src/modules/rechte/RechteMatrix.jsx:162` : `import { maSpalteGesperrt, maSchutzAn } from "../../lib/rechteMaSpalte.js";   // A6 (41) : K1-MA-SCHUTZ, colonne Mitarbeiter…` — la part client suit bien `ma:schutz_kontoart`, comme le demande le registre |
+| 33 | P2 A7 | **PRÉSENT** | fiche `docs/schalter/notation-note-korrigieren-server.md:1` ; `ETAT-CIBLE.json:1457` (`notation:note_korrigieren_server`) |
+| 34 | P2 A8 | **PRÉSENT** | migration `supabase/migrations/20261113433210_f94_gf_fuehrerschein_standard.sql` (« Standard wiederherstellen » ne reprend plus `sonder.fuehrerschein_pflegen`) ; base ancienne : `20261111308000_gf_fuehrerschein_pflegen.sql` |
+| 35 | P2 A14 | **PRÉSENT** | migration `supabase/migrations/20261113433270_a14_rechte_setzen_rollenname.sql` (le nom de rôle et le mot « chefin » dans le message SQL) |
+| 36 | P2 A15 | **PRÉSENT** | `src/lib/rechte.js:206` (« SEULEMENT AVEC UNE SESSION. Interrupteur `rechte_rt_sitzung` ») et `:123` (`const nurMitSitzung = RT_SITZUNG`) ; fiche `docs/schalter/rechte-rt-sitzung.md:1` et `:40` (`VITE_RECHTE_RT_SITZUNG=an`) |
+| 37 | P2 B1 | **PRÉSENT** | fiche `docs/schalter/verlauf-austritt-satz-maske.md:17` (migration `20261113432360`, RPC et lecture directe) ; `ETAT-CIBLE.json:1403` |
+| 38 | P2 B3 | **PRÉSENT** | `src/modules/datencenter/hooks.js:275` (« le DIT ("Stand nicht gelesen") au lieu d'afficher un chiffre faux ») ; `src/modules/datencenter/components/DatencenterView.jsx:714` (`dz.statusUngelesen`) ; fiche `docs/schalter/datencenter-nur-sichtbare-quellen.md:32` |
+| 39 | P2 B11 | **PRÉSENT** | `src/data/repositories/auditMappe.js:90` : `.find((p) => p && !String(p).includes("@")) || null,   // B11/F16 (14.11) : un nom affiché, jamais un e-mail` |
+| 40 | P2 B12 | **PRÉSENT** | `scripts/v10/lauf4/namen-rollen.mjs` (table de RÔLES à la place des noms en clair ; `--pruefen` dit sans écrire) ; c'est bien la purge des champs « wer » demandée |
+| 41 | P2 B15 | **PRÉSENT** | fiche `docs/schalter/notation-dispo-zusammenfassung.md:1` ; `ETAT-CIBLE.json:1502` (`notation:dispo_zusammenfassung`). Rappel du registre : part 41 = 432970, part 42 = 433320 |
+| 42 | P2 B16 | **PRÉSENT** | fiche `docs/schalter/geld-sicht.md:13` (`geld_sicht.material` : Preis, Nebenkosten, **Kaution**, Endkosten, Mietschein) et `:22` (`material.miete_geld` pour 5 rôles) |
+| 43 | P2 C2 | **PRÉSENT** | fiche `docs/schalter/konto-eine-fiche-ein-konto.md:1` (`= "ein"`, G38) ; `ETAT-CIBLE.json:1466` |
+| 44 | P2 C5 | **PRÉSENT** | fiche `docs/schalter/anmeldung-speicher_voll_raeumen.md:7` (`src/lib/sitzungsmagazin.js`, `istSpeicherVoll`) et `:30` (la cause : le `QuotaExceededError` du navigateur pris pour le 402 de Supabase) |
+| 45 | P2 C6 | **PRÉSENT** | fiche `docs/schalter/auth-passwort-zehn.md:1` et `:11` (« mindestens 10 Zeichen », message « Passwort: mindestens 10 Zeichen ») — c'est l'interrupteur T-02 du registre |
+| 46 | P2 C8 | **PRÉSENT** | `src/legacy/App.jsx:1349` : `setVerlaufAkteur({…, maId: account?.…})` pour la session de bureau |
+| 47 | P2 C9 | **PRÉSENT** | `src/modules/assistent/components/AssistentFrage.jsx:621` : `konto: kontext && kontext.kontoId,   // 477-7.3 (L-REFUS-8) : la réponse va au COMPTE qui a demandé` ; relais `src/modules/smart/auftragRepository.js:42` (`kontoSchluessel`). **Et `src/modules/verwaltung/akteNoetig.js` est ABSENT du candidat** — conforme à la décision du 13:55Z : C9 ne le crée pas, il relève de H7 au 42 |
+| 48 | P2 D5 | **PRÉSENT** | migration `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:105` (lit `read_from["kv.spiegel_fehler_alarm"]`) ; `ETAT-CIBLE.json:1475` |
+| 49 | P2 D6 | **PRÉSENT** | `ETAT-CIBLE.json:825` (`stunden_ohne_plan_write`) ; fiche `docs/schalter/fautes-serveur-1112.md:56` (« qui perd l'écriture des heures, et combien de comptes actifs ») |
+| 50 | P2 D7 | **PRÉSENT** | fiche `docs/schalter/lohn-abschluss-journal-nur-anfuegen.md:1` (`= "ein"`, SECURITY DEFINER, `search_path` fixe, pas d'EXECUTE pour `public`) ; `ETAT-CIBLE.json:1385` |
+| 51 | P2 D8 | **PRÉSENT** | migration `supabase/migrations/20261111426000_s_rt_app_state_stempel_server.sql` (M2.s-realtime, S-RT-01/02/03) ; fiche `docs/schalter/app-state-stempel.md:1` ; `supabase/functions/konfig/index.ts:247` cite la double porte 426100 |
+| 52 | P2 E5 | **PRÉSENT** | `src/lib/elementSid.js` (clé stable, listé aussi dans `scripts/porte-rendu.couloirs.json:117`) ; `src/data/repositories/auditMappe.js:105` : `…(istElementSid(x.sid) ? { sid: x.sid } : {}),   // LOT C : la sid de naissance survit…` |
+| 53 | P2 F3 | **PRÉSENT EN PARTIE** — voir note ④ | la lecture d'archive par table existe : fiche `docs/schalter/verlauf-archiv-tabelle.md:4` (migration `20261112402120_t20_verlauf_archiv_tabelle.sql`, code `src/lib/verlaufArchivTabelle.js`), et `src/lib/verlauf.js:30`, `:36` (clause 480, l'archive ne se réécrit plus en entier). **Je n'ai pas isolé la vidange PAR PAQUETS DE 50 que nomme le registre.** Porteur : VERLAUF |
+| 54 | P2 F5 | **ABSENT** | rien qui ajoute le domaine `stammdaten` au Verlauf du profil Verwaltung (AV-18) : `src/lib/verlauf.js` ne cite les Stammdaten qu'en commentaire de démarrage (`:214`, `:246`). À signaler : `docs/schalter/T22-PLAN.json:84` dit qu'une liste `DOMAENEN` voisine (`supabase/functions/konfig/index.ts:60-62`) **ne contient pas non plus « verlauf »**, avec une FAUTE envoyée le 12.11 — ce n'est pas la même ligne, mais c'est la même famille d'oubli. Porteur au registre : **jeton** (TRAIN-41 l.54) |
+| 55 | P2 F9 | **PRÉSENT** | `src/modules/verlauf/aktionen.js:796` (`protokolle_geloescht: "Protokolle gelöscht"`) et `src/lib/backup.js:1440` (la cloche passe par `notificationsRepository`). Conforme à la décision du 13:08Z, qui exige le banc du comportement neuf avant la fusion |
+| 56 | P2 G5 | **PRÉSENT** | fiche `docs/schalter/offline-ausstand_verfall.md:1` (`offline:ausstand_verfall` — une saisie hors ligne de plus de 7 jours est retenue) |
+| 57 | P2 G7 | **PRÉSENT EN PARTIE** | la part « numéros serveur » est là : fiche `docs/schalter/nummern-server.md:1` et `:11` (« Nichts wird umnummeriert, keine rückwirkende Lücke », le client envoie `boden`). La ligne dit « le reste des 26 commits » : je ne peux pas prouver par contenu qu'ils y sont **tous**. Porteur : SOCLE-RESEAU |
+| 58 | P2 H1 | **PRÉSENT** | fiche `docs/schalter/verlauf-ein-lesen.md:3` : migration `20261113433260_m3_verlauf_seite_brut.sql` ; `:15` (la lecture LARGE passe par la porte `verlauf_seite_brut`) ; `:38-39` (contrôle `to_regprocedure` + pas d'EXECUTE pour `anon`) |
+| 59 | P2 H4 | **PRÉSENT** | `src/lib/imLeerlauf.js:50-51` : « les appelants (`src/lib/kraftstoffVorladen.js` et `src/main.jsx`) qui décalent le préchargement Kraftstoff et le premier contrôle de la veille de version » — c'est C1b et C4 ; banc cité `src/__tests__/l-perf-1111/c1b-kraftstoff-nach-bedienbar.test.js` |
+| 60 | P2 H5 | **PRÉSENT** | `src/legacy/App.jsx` porte **67** occurrences de `faul(` (chargement à la demande) ; le script de pose `scripts/reprise/m1-app-pose.mjs:19-20` montre la forme déposée. La part « 8 semeurs de démo à la demande » suit la même mécanique |
+| 61 | P2 H6 | **PRÉSENT** | `src/lib/maStartPlan.js:139` (`export function wennMaSteht(fn, { win…, spaetestens = 30000 })`) et `:131` (« appelle `fn` une fois, dès que les onglets du salarié sont… ») ; `src/lib/teilVorab.js` (listé `porte-rendu.couloirs.json:74`) ; fiche `docs/schalter/perf-ma-heute-wartet.md:3` |
+| 62 | P2 H8 | **PRÉSENT** | `vite.config.js:9` : `import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres…` ; le plugin lui-même `scripts/lib/register-projektion.mjs:130` (`name: "josan-register-projektion"`), banc cité `src/__tests__/perf-0511/diagnose-register-projektion.test.jsx` |
+| 63 | P2 I3 | **PRÉSENT EN PARTIE** — voir note ⑤ | `sGetViele` est bien là (`src/lib/storage.js:521`, lecture groupée, `EINZELN_PARALLEL=6`) et `:422` décrit le filet `leseBuendel`. **Je n'ai pas isolé le SIGNALEMENT des erreurs de lecture** (famille `plan:week:*`) que demande la ligne, ni `sGetPraefix` dans `storage.js`. Porteur : SOCLE-RESEAU |
+| 64 | P2 J1 | **PRÉSENT** | fiche `docs/schalter/ui-barrierefrei.md:1` (« M3.css37b, 13.11.2026 — T31 Rest, Zug 38 ») ; code `src/lib/dialogFokus.js` (fenêtres et boutons « fermer » au clavier et au lecteur d'écran). La part App.jsx passe par le jeton, comme le dit le registre |
+| 65 | P2 K1 | **PRÉSENT** | `src/diagnose/gate-sweep.json:12` et `:15` : les sommes portent une colonne `nichtGespielt` (et `blockiert`, `ohneObjekt`, `keinN…`) — chaque contrôle non joué est compté à part ; `scripts/lib/register-projektion.mjs:5` sert `gate-sweep.json` ET `seiten-abdeckung.json` |
+| 66 | P2 L4 | **PRÉSENT** | `src/modules/koordination/components/KoordinationWaechter.jsx:122` : « DERRIÈRE L'INTERRUPTEUR `read_from["todo:frist_erinnerung"]` » ; la cloche part par `notificationsRepository` (`:42`) |
 
 ## Notes
 ① **P1 P33 — l'écart est précis, et c'est le seul de ce genre.** Le registre demande que le coût
@@ -66,4 +102,20 @@ celui du registre : pour les quatre (P33 déclencheur, P35, P41, P44) j'ai cherc
 pas seulement l'identifiant, et je donne ci-dessus ce que j'ai trouvé à la place.
 
 ## Avancement
-Lignes 1 à 30 faites (cible 17:40Z, tenue). Reste de ma part : lignes 31 à 66 (P2 A5 → P2 L4).
+**Lignes 1 à 66 FAITES** — toute ma part. Cible (30 lignes avant 17:40Z) dépassée.
+Compte : **57 PRÉSENT**, **4 PRÉSENT EN PARTIE** (l.26 P1 P42, l.53 P2 F3, l.57 P2 G7, l.63 P2 I3),
+**5 ABSENT** (l.17 P1 P33 pour son déclenchement, l.19 P1 P35, l.26* P1 P41, l.28 P1 P44, l.54 P2 F5).
+La 2e moitié (l.67 à 198) est la part de M3.app37.
+
+④ **P2 F3** : la famille est là (table d'archive T20, clause 480 « l'archive ne se réécrit plus en
+entier »), mais le registre nomme une chose précise — « la vidange par paquets de 50 vers les archives
+ne tournait jamais ». Je n'ai pas trouvé ce découpage par 50 dans le candidat. Je préfère le dire que
+de compter la ligne couverte par une mécanique voisine.
+
+⑤ **P2 I3** : `sGetViele` existe et la lecture groupée est décrite, mais la ligne porte sur le
+SIGNALEMENT des erreurs de lecture, et sur `sGetPraefix`, que je n'ai pas trouvé dans
+`src/lib/storage.js`. Même raisonnement qu'au ④.
+
+⑥ **Un point utile pour CTRL, trouvé en passant** : `src/modules/verwaltung/akteNoetig.js` est ABSENT
+du candidat 41-v2. C'est exactement ce que la décision du 13:55Z demande (C9 ne crée pas ce fichier ;
+ce qui lit la Personalakte relève de H7, au 42). La couverture du 41 ne doit donc pas le réclamer.
