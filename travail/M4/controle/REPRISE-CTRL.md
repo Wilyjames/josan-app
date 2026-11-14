@@ -93,3 +93,43 @@ Brief complet pour le successeur de CTRL. Écrit dans travail/M4/controle/ (seul
 3. Lire les RENDUS arrivés depuis 17:17Z.
 4. Passe COUVERTURE complète dans l'heure.
 5. Reprendre la passe de 12 min.
+
+## FINAL 18:06Z (date -u) — GEL CTRL reçu de M4 à 18:03Z
+
+### Têtes d'origin (par commande, 18:05Z)
+- 39 : EN PROD depuis 17:49Z (gel fe28c08b14 ; registre prod = 988, seule 20261105030100 absente = refus).
+- 40 : m4/train40-cand-v2-1114 @8d89d9d126
+- 41 : m4/train41-cand-v2-1114 @cceedc314c (= b581e09414 + porte ⑦ 03fecf884b + P71 98e71b16d2)
+- 42 : m4/train42-cand-v2-1114 @30d8f7acd0 (H10 + README 3da009a60e + cascades 41 + P48/P94 catalogue c69231f4d5 ; 1038 migrations)
+
+### VERROU
+- Verrou 39 libéré à 17:52Z (prod 39 faite par M4). Aucun verrou tenu par CTRL maintenant.
+- Prochain verrou = M6.CTRL : hotfix écran Dispo fein (staging puis prod, geste M4/M6), puis allumages 38 + résidu mn8 (M6 après REPRIS CTRL).
+
+### Feux en cours / attentes (qui attend quoi)
+- nav37 : hotfix m4/hotfix-1114-dispo-fein (depuis fe28c08b14, CSS seul) — PAS ENCORE poussé à 18:05Z. M6.CTRL : contrôler (base fe28c08b14, CSS seul, 1 commit, E64 0, captures avant/référence/après 390+1440 clair/sombre), VERROU staging → geste → VERROU prod → même commit à ASM-40 (40) et ASM-41-42 (41 puis cascade 42). La passation de nav37 attend ce hotfix.
+- VERLAUF F8 : (B) m4/t42-f8-1114@1dfd6993df contrôlé conforme (forme) ; relecture tierce DIAG demandée 18:11Z. GO donné : commit séparé label lohn_einstellung_gesetzt dans aktionen.js (rouge k1676 ② préexistant au 42, émetteur lohn/einstellungen/repository.js présent) ; puis (A) backup.js l.2266/2267 au jeton M4 (DECISIONS @fe07f3760). Puis ASM au 42 (cherry-pick).
+- RAPPELS : m4/t41-sandkasten-1114 = e4b7fb3263 + 619a22dccf (DIAG OUI sur les deux) + e2908e5400 m-R1 + 76311134d4 lauf500 (contrôlés conformes). EN ATTENTE, à faire par M6.RAPPELS après REPRIS (DECISIONS M4 18:05Z) : (a) commit de suite clé AUS pour ⑥ (écran monté : App.jsx → NotificationBell → usePostfach → nurAnsicht postfach.js:120 → NotificationCenter:231 ; AUS = ancien repli), relu par DIAG ; (b) cherry-pick de a758ad2254 (27b C1) sur la même branche — mesuré : absent de m4/t41-rappels-1114 @dbf080c5ef ET du 41 ; (c) enveloppe aktionenFuer 34 bancs à 0 rouge. Puis ASM au 41 + cascade. P106 : FEU donné 18:01Z (une clé AUS pour tout P106, abteilung einsatzleitung inchangée, phrase mot pour mot PLAN-V2.md:68), base 42 @30d8f7acd0, après (a)(b)(c).
+- SOCLE-RESEAU : P48/P94 OUI (posé) ; relecture VW-04 v1 m4/t41-vw04-maske-1114@21791cbf0d EN COURS (+ r33 : a2-droits mesure 6/6). Au OUI : ASM-41-42 pose au 41 puis cascade 42. v2 @4c353e2e69 IGNORÉE (contient gesundheit_lesen au catalogue, refusé M4 17:52Z option b). Banc B14 @68a748a8e6 : déjà posé au 42 (c3ee45843a) avec OUI SOCLE.
+- A.mig : m4/t40-acte-433000-1114@9cf87c31a6 (_welt.js, 1 ligne = _basis.js l.51 = semis ② de 433000 l.67-69) contrôlé conforme → ASM-40 après J5.
+- ASM-40 : J5 d740a4a03d local (cherry-pick de 33d61506ae, contrôlé conforme), poussera après fermes 1-2 + treize-chapitres seul ; puis 9cf87c31a6. lot4-dispo : assertion de chronomètre instable sous charge → rejouer seul.
+- ASM-41-42 : en attente du OUI SOCLE VW-04, puis F8, puis sandkasten.
+- PERF : rien en cours (⑦ corr.1 posée ; H10 posé).
+- A11Y-TUTO, HORS-LIGNE, nav37 (hors hotfix) : veille, tout poussé.
+- DIAG : relecture F8 (B) ; puis relecture commit clé ⑥ ; régénération + 101 citations sans feu (attend fiche rechnung M5).
+
+### Tableau des porteurs (point 6 M4 : B13 + 27 du 42 + 16 du 41)
+- EN COURS, non fini : la passe 3 de M3 date de têtes anciennes (42 @62841b3bc4, 41 @a8a77b8ead). Remesure ligne par ligne sur les têtes actuelles lancée à 17:58Z (lecture seule) ; résultat NON reçu au GEL. Sources : travail/M3/couverture/lnp3.md (42 1re moitié : JAMAIS FAIT 17 listés l.158), app37.md et plan-a.md (41), TRAIN-42 l.35 (B13 : Notfallkontakt, porteur « jeton »). À refaire par M6.CTRL : COUVERTURE passe 6, chaque ligne mesurée sur la tête actuelle avant de nommer.
+
+### Dernière entrée SUIVI
+- Passe 17:56Z (SUIVI.md) + événements 18:00–18:05Z ci-dessus (42 @30d8f7acd0 ; F8 (B) ; sandkasten DIAG OUI ; GEL).
+
+### Messages reçus non traités
+- Aucun. (Les derniers : VERLAUF RENDU F8 (B) 18:03Z → traité ; M4 GEL 18:03Z et ⑥ 18:05Z → cette section.)
+
+### Écarts CTRL du jour (ECARTS.md)
+- 17:15Z amend demandé sur commit poussé ; 17:26Z confirmation annoncée avant réception ; 17:47Z contrôle H10 sur un fichier au lieu du dossier (règle : compter les cas du DOSSIER et grep les gardes du dossier sur les fichiers touchés).
+
+### Outils
+- travail/M4/controle/outils/ : couv.py (sortie en argument : python3 couv.py <out.json>), p2.py, p2c.py, porteurs.py, lignes.py, lignes2.py.
+- Base m3 de comparaison : 191 lignes (m3/t42b-plan-b @9fa439735b, m3/t42c-ln-a @608dcaaa49 au dernier relevé).

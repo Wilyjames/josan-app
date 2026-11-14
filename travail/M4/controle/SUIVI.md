@@ -1044,3 +1044,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Signalé à M4 : nom de modèle dans travail/M6/SYNC.md l.19 ; trou QUESTIONS-COORDINATION:423 ; ligne d'audit m-R1 fausse ; 4 branches locales ASM.
 - Point 6 : remesure des lignes passe 3 sur les têtes actuelles en cours (scratchpad), tableau à la passe 18:11Z.
 - m3/* inchangés (191). Refus : 0.
+- 18:06Z : GEL CTRL (M4 18:03Z). Section FINAL écrite dans REPRISE-CTRL.md. Outils poussés sous controle/outils/. Passe 18:11Z annulée. Veille sans geste.
