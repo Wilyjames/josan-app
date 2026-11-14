@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 14:56Z — TRAIN 41 COMPLET : UK-01, UK-11, UK-06, UK-08, UK-07, UK-10, UK-05 (m5/t41-c8-unterkunft-1114 @45d5fd5735). Verts : unterkunft+dokumentation 206/1874, statistik+abschluss 165/1378. Suite : train 42 Leerstand.
+ETAT 15:08Z — TRAIN 41 COMPLET (@45d5fd5735 + runbooks @9f71a691e3). TRAIN 42 ouvert : ST-14 moitie Uebersicht posee sur m5/t42-leerstand-1114 @de97d7194b, cle partagee leerstand:eine_regel ; la moitie sammler.js est C2a. Verts : unterkunft+statistik 301/2618.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
