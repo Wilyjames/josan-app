@@ -376,7 +376,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - M3 : rien de neuf ; ma-a/ma-b attendent les shas.
 - err24 0.
 
-## 19:46Z · M4 modérateur
+## 19:45Z · M4 modérateur
 - notiz_eng fini (+17 min, 0 erreur). n°7 en STAGING à 19:43Z ; sa prod attend la preuve du propriétaire en staging, avec un profil MA.
 - P52 lancé en READ ONLY : 129 pointages à revoir (sorties hors dépôt). P50 attend la tête relue.
 - err24 0.
