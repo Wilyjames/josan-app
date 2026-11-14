@@ -22,3 +22,10 @@
 - 20261113433270_a14_rechte_setzen_rollenname.sql (A14, 492d52e934) : 3 lignes `when 'administrator' then 'Administrator' …` relevées (l.64-66).
   C'est un libellé de message, pas une autorisation : catégorie « kein_recht ».
   Il faut soit une entrée dans rollen-inventar-bestand.json par le coordinateur (Einordnung kein_recht), soit lire le libellé dans une table ou une fonction existante.
+
+## MISE À JOUR · v2 (m4/t42-sql-v2-1114 @47e640c5c3) — ACCEPTÉ
+- l.14 : `not public.hat_recht('sonder.vollzugriff')` ; plus aucun nom de rôle ni aktuelle_rollen dans le corps (grep = 0). Masquage, REVOKE public/anon et absence de DELETE : inchangés.
+- Rejoué ici : p101 5/5, et rollen-inventar-wache vert (avec le correctif rechteSpeicher.js:124 de m4/t39-rollen-1114 posé à côté, seul rouge restant sur cette tête).
+
+## A14 · entrées bestand (t41 @8c959155e9, reportées sur t42) — ACCEPTÉ
+- 3 entrées « kein_recht » pour rechte_setzen l.64-66 (433270). Le CASE ne sert qu'au LIBELLÉ du rôle dans le message 42501 « Dieses Recht kann der Rolle „%“ nicht entzogen werden » ; il n'autorise ni ne refuse rien. C'est une catégorie juste (décision M4 12:50Z) ; le compteur kein_recht passe de 25 à 28.

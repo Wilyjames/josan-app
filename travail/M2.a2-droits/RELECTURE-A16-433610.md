@@ -43,3 +43,7 @@ Aucun DELETE, garde AUS respectée (plan_schreiben_plan_ok vrai sous AUS), droit
 2. RPC geste mixte : lnb avec LN + heure dans la même écriture → 42501, puis relecture chefin : ni la LN ni l'heure n'ont changé.
 3. d[5] (colonne LN) jamais exercée : lnb pose d[0][5] → ok.
 4. REST, combinaison en un seul UPDATE : lnb `set ln_nr = …, von = …` → refus entier (implicite par l'exception, mais pas écrit).
+
+## MISE À JOUR · banc complété (@47e640c5c3) — ACCEPTÉ
+- ④a RPC croisé (lnb sur la mosaïque, material sur la LN, lnb sur une personne et sur le client → 42501), ④b geste mixte (refus entier, relu en chefin), ④c d[5] à LN, ④d REST ln_nr + von en un UPDATE (refus entier, valeurs relues) : mes quatre points sont couverts.
+- Rejoué : a16-plan + a16-rest, verts (33/33 avec p101 et rollen-inventar).
