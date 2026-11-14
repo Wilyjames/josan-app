@@ -385,6 +385,17 @@ describe("la porte : les deux soupapes (exception accordée, borne E64)", () => 
   });
 });
 
+describe("la porte : le dist qu'un banc exige (SONDES_DIST)", () => {
+  it("㉕ sans build joué, la porte ne désigne AUCUN dist — un dist d'hier ne vaut pas mieux que rien", () => {
+    const { wo, base } = neu0({
+      "src/lib/imLeerlauf.js": "export const a = 1;\nexport const b = 2;\n",
+      "src/__tests__/perf-neuf-1114/b.test.js": 'import { it, expect } from "vitest";\nit("x", () => expect(1).toBe(1));\n',
+    });
+    const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
+    expect(r.aus, "jamais « préparé » quand rien n'a été construit").not.toMatch(/dist préparé par la porte/);
+  });
+});
+
 describe("la porte : un cas propre", () => {
   it("⑬ un fichier du couloir, un banc NEUF à lui, aucun secret → les points jugés PASSENT", () => {
     const { wo, base } = neu({
