@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpId, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2055,7 +2055,7 @@ const kv = {
     //  comportement : la saisie fait foi — c'est le seul sens possible quand
     //  on ne sait pas ce que l'appelant avait sous les yeux.
     // ------------------------------------------------------------
-    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpId(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher };   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois
+    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true };   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois
     const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
     const feld = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);

@@ -16,6 +16,15 @@
 //  `basis`, pas d'identité : « la saisie fait foi » est déjà idempotent.
 //  Le compte retient une SÉRIE bornée (20) des opérations faites.
 //  Fichier NEUF : logic.js et repository.js sont cités par numéro de ligne.
+//
+//  v2 (4 yeux paie, M3.paiea39) : le CONTENU ne distingue pas un rejeu d'une
+//  répétition voulue (12 → 10 → 12 revient à la même base et à la même
+//  saisie). L'identité est donc d'abord UN JETON PAR ENVOI, tiré par l'écran
+//  au clic « Speichern » (`urlaubOpJeton`) et porté par l'appel : la file
+//  hors ligne rejoue les mêmes arguments, donc le même jeton (dédoublé) ; un
+//  nouveau clic tire un nouveau jeton (appliqué). Le contenu ne reste qu'en
+//  REPLI pour un appelant sans jeton, et la garde se DIT alors
+//  (`schonGetan: true`), jamais un succès muet.
 // ============================================================
 
 /** L'identité, PURE. `null` sans `basis` (rien à dédoubler). */
@@ -36,4 +45,16 @@ export function urlaubOpSchonGetan(konto, opId) {
 export function urlaubOpMerken(konto, opId) {
   if (!opId) return {};
   return { urlaubOps: [...urlaubOpsListe(konto).filter((x) => x !== opId), opId].slice(-20) };
+}
+
+/** v2 · un jeton par envoi (clic « Speichern »). */
+export function urlaubOpJeton() {
+  try { if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID(); } catch { /* repli */ }
+  return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+/** v2 · l'identité retenue : le jeton de l'envoi s'il y en a un, sinon le contenu (repli). */
+export function urlaubOpWahl(maId, jahr, basis, saisie) {
+  const j = saisie && typeof saisie.opId === "string" ? saisie.opId.trim() : "";
+  if (maId && j) return "uk:" + maId + ":t:" + j;
+  return urlaubOpId(maId, jahr, basis, saisie);
 }
