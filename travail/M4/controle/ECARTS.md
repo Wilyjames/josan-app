@@ -149,3 +149,10 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 - Inscrite « TRAIN 38 » (NUMEROS.md l.126 et règle de pose hors ordre l.133). Absente de la prod 86cba9abef, du gel 2e374e8ba3, du cand40 v2 et de la SQL du 42. Elle n'existe que sur m1/ba-18-t03-v2-1113 @5beb0fe3f2 (crée app_state_ma_uk_probleme_sicht, sème app_state_eigen_spec).
 - Effet : la ligne UK-01 l.38 de kvEigen.js (40) est bloquée (kv-eigen et w4-kv-eigen-adapter ⑥ rougiraient). Le code UK-01 déjà posé n'appelle pas la fonction.
 - Reco CTRL → M4 : réintégration au 40 avec UK-01, par A.mig, en pose hors ordre déclarée. Décision M4 attendue.
+
+## E81 — DELETE dans les migrations neuves (balayage CTRL après la décision M4 13:18Z) · 13:19Z
+Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées depuis e0744362ca (t40/t41/t42-sql-v2, cand40) :
+- 433660 (42, E3) l.338 kv_blob_aus_zurueck : NON par M4 → A.mig refait sans DELETE.
+- 432970 (41, E7 K26) l.104 « delete from public.e7_432970_zusatz » : NEUF. C'est une table technique créée par la même migration (mémoire de chemins pour l'interrupteur). Même cas qu'433660 → décision M4 demandée.
+- 433010 (41, E7 K1) l.143/146, DELETE dans role_permissions (rechte_setzen, retrait d'un droit) : PAS NEUF. Même geste que la prod depuis 20261028030000_w4_rechte_einheit.sql (l'écran des droits retire par DELETE). Signalé à M4.
+- 433130 (40, R2 purge) l.157/177 : corps de s2_aufbewahrung_purgen « À L'IDENTIQUE » de 20261103180320, déjà en prod (rétention S2). PAS NEUF. Signalé.
