@@ -43,7 +43,18 @@ const RACINE = process.cwd();
 const ARG = process.argv.slice(2);
 const opt = (n, d = null) => { const i = ARG.indexOf(n); return i >= 0 && ARG[i + 1] && !ARG[i + 1].startsWith("--") ? ARG[i + 1] : d; };
 const flag = (n) => ARG.includes(n);
-const viele = (n) => { const i = ARG.indexOf(n); if (i < 0) return []; const a = []; for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]); return a; };
+/** Toutes les valeurs d'un drapeau, y compris quand il est RÉPÉTÉ.
+ *  Première version (14.11) : elle ne lisait que la PREMIÈRE occurrence
+ *  (ARG.indexOf), donc « --ausnahme a --ausnahme b » perdait b en silence —
+ *  trouvé par ASM-40 le jour même, sur deux exceptions dont une seule passait. */
+const viele = (n) => {
+  const a = [];
+  for (let i = 0; i < ARG.length; i++) {
+    if (ARG[i] !== n) continue;
+    for (let j = i + 1; j < ARG.length && !ARG[j].startsWith("--"); j++) a.push(ARG[j]);
+  }
+  return a;
+};
 
 const BASE = opt("--base");
 const COULOIR = opt("--couloir");
@@ -168,12 +179,21 @@ if (COUL.prose) {
 // ---------------------------------------------------------------------------
 // ④ le build
 // ---------------------------------------------------------------------------
+let gebaut = false;
 if (OHNE_BUILD) {
   sagen(4, "le build passe", UNKLAR, "--ohne-build : le build N'A PAS été joué. Ce rendu n'est pas jugé vert.");
 } else {
   const b = stumm("npm", ["run", "build"]);
+  gebaut = b.ok;
   sagen(4, "le build passe", b.ok ? PASSE : REFUS, b.ok ? "npm run build : 0" : `npm run build a échoué :\n${b.aus.split("\n").slice(-25).join("\n")}`);
 }
+// Certains bancs EXIGENT un dist construit avant vitest et refusent de partir sans
+// (src/__tests__/profils-1111/verw-c-sondes.rouge.test.js : « SONDES_DIST »). Le ④
+// vient justement d'en construire un : la porte le DÉSIGNE, elle ne touche pas la
+// garde du banc. Si le build n'a pas été joué, elle ne désigne rien — un dist
+// d'hier ne vaut pas mieux que pas de dist. (Accordé par la coordination, 14.11.)
+const DIST = path.join(RACINE, "dist");
+const distDa = gebaut && existsSync(path.join(DIST, "index.html"));
 
 // ---------------------------------------------------------------------------
 // ⑤ les bancs de l'item ET de leurs importeurs, SOUS LE PIÈGE
@@ -215,10 +235,12 @@ if (!zuSpielen.length) {
 } else {
   process.stderr.write(`  … ⑤ ${zuSpielen.length} banc(s) sous le piège, cela peut prendre plusieurs minutes\n`);
   const r = stumm("env", ["-u", "CHROME_PATH", "-u", "VITE_SUPABASE_URL", "-u", "VITE_SUPABASE_ANON_KEY",
-    PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"]);
+    PIEGE, "node", "node_modules/vitest/vitest.mjs", "run", ...zuSpielen, "--reporter=dot"],
+    distDa ? { env: { ...process.env, SONDES_DIST: DIST } } : {});
   const zeile = (r.aus.match(/^\s*Tests\s+.*$/m) || [""])[0].trim();
+  const distText = distDa ? " · dist préparé par la porte (SONDES_DIST)" : (OHNE_BUILD ? " · aucun dist désigné (--ohne-build)" : "");
   sagen(5, "les bancs de l'item et de leurs importeurs sont verts, sous le piège", r.ok ? PASSE : REFUS,
-    `${zuSpielen.length} fichier(s) sous le piège — ${zeile || "aucun compte lu"}${r.ok ? "" : `\n${r.aus.split("\n").filter((l) => /FAIL|AssertionError|Error:/.test(l)).slice(0, 20).join("\n")}`}`,
+    `${zuSpielen.length} fichier(s) sous le piège${distText} — ${zeile || "aucun compte lu"}${r.ok ? "" : `\n${r.aus.split("\n").filter((l) => /FAIL|AssertionError|Error:/.test(l)).slice(0, 20).join("\n")}`}`,
     { bancs: zuSpielen });
 }
 
