@@ -107,3 +107,24 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 ## Trouvé à la main
 - P3 P81 → M4.DATENCENTER (porte le code ; M3 a P81/P83 sur le même sujet)
 
+
+## ATTRIBUTIONS (2026-11-14T11:07Z) — décision M4 11:03Z (« vaut décision M4 sauf non dans les 10 min » pour les P2 du 42)
+| item | train | porteur | raison |
+|---|---|---|---|
+| P2 B8 | 40 | M3.plan-b | M4 ; vérifie d'abord le doublon métier |
+| P2 C6 | 41 | M4.a2-droits | M4 ; lignes App.jsx → lignes/T41 |
+| P2 F9 | 41 | M4.VERLAUF | M4 ; lignes backup.js → lignes/T41 ; relecture a2-droits |
+| P4 SM-15 | 41 | M5 C4 (M1.allumage) | M4 (relais M4 → M5) |
+| P2 D10 | 39–41 | A.mig + M4 | geste de pose, ordre cumulé |
+| P2 E3, E4 | 42 | M4.SOCLE-RESEAU | M4 (LIGNES) |
+| P2 I1, I2, I4 | 42 | M4.DIAG | M4 (FEHLER) |
+| P2 A23, A24 | 42 | M4.PERF | M4 (BANCS) |
+| P2 A18 | 42 | M4.a2-droits | src/lib/dokument/ablage.js, ligne de droits sans propriétaire (règle M4) |
+| P2 B2 | 42 | M4.PERF | couloir BANCS (preuve seule), comme A23/A24 |
+| P2 B10 | 42 | M4.DATENCENTER | même défaut que B11 (e-mail tenu pour un nom), lignes App.jsx → lignes/T42 |
+| P2 B13 | 42 | M5 C9 (M2.s-noms37) + lignes App.jsx | verwaltung/notfallkontakt.js = Verwaltung, écrivain unique M5 C9 ; ProfilMaquette part = M5 C6b → demandé à M5 |
+| P2 B14 | 42 | M5 C9 (M2.s-noms37) | modules/verwaltung = M5 C9 → demandé à M5 |
+| P2 B17 | 42 | M4.RAPPELS | modules team = couloir C-KOMM (KommTeam) |
+| P2 D11 | 42 | M4.A.mig | migration |
+| M3 P89–P108, P122, P123 | 42 | demandé à M3 (bus, au nom de M4), réponse avant 11:24Z | |
+| M5 GF-15, GF-27, GF-28, ST-21, ST-22 | 42 | demandé à M5 (bus, au nom de M4), réponse avant 11:24Z | |
