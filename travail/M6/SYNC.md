@@ -92,3 +92,9 @@
 ## 2026-11-14 20:10Z
 - GEL 40 décidé (M4 z9dw, plan CTRL 9aa7) : P15+P19 par ASM-40 (≈ 20:25Z) → ferme différentielle (≈ 20:55Z) → kontrollen DIAG → mes documents engendrés (≈ 21:10Z) → gel + LISTE-40 figée (≈ 21:15Z) → staging (≈ 21:30Z) → captures nav37 (≈ 22:00Z) → verrou + feu → prod (≈ 22:10Z).
 - FAIT : diff de s2_aufbewahrung_purgen 180320/433130 : aucun DELETE ajouté (pose-staging-40/).
+
+## 2026-11-14 20:14Z
+- PRÉPARÉ (documents engendrés du gel 40, worktree /home/user/g40) :
+  1. echtzeitKarte.js : `node scripts/echtzeit-karte.mjs`, puis `--check` (exit 0) + banc w2-datenschicht. À blanc sur @5e49d6b5d4 : « veraltet », attendu.
+  2. v10.loi WORTLAUT : `node scripts/v10/loi/wortlaut-abdeckung.mjs` (écrit seulement docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md), puis banc v10.loi ③c.
+  Ordre : kontrollen (DIAG) → carte → WORTLAUT → bancs verts → GEL.
