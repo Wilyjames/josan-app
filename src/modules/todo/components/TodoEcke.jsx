@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -106,7 +106,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
   // elle retombe, et le prochain formulaire est une pièce neuve.
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36))); const kzAn = berichtKennzahlenAn(); const kennzahlenGemessen = useCallback((kz) => setF((x) => (x && JSON.stringify(x.kennzahlen || null) !== JSON.stringify(kz || null) ? { ...x, kennzahlen: kz || null } : x)), []);   /* GF-20 K23.13b : les chiffres de la tuile, sans saisie ; AUS = rien */
   const senden = async () => {
     try {
       // Le lundi est posé UNE fois, ici, à l'envoi : ce qui part est ce que
@@ -118,7 +118,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       // silence par le défaut du dépôt.
       const fehler = berichtFehler({ abteilung: drole, titel: f.titel, periode, datum });
       if (fehler) throw new Error(fehler);
-      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
+      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum, ...((kzAn && f.kennzahlen) ? { kennzahlen: f.kennzahlen } : {}),
         autor: akteur || null, clientRequestId: ruf(),
         // 29.09.2026 · MISSION D3 (update 6) — D'OÙ PARLE CE RAPPORT. Le
         // lecteur unique montre la Baustelle et la Schicht (`sid`) ; sans un
@@ -158,7 +158,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
           onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>
@@ -744,7 +744,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter }) {
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null }) {   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -930,7 +930,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
           (l'adresse du compte) : il signe son rapport, et la porte lui rend
           les siens même s'il change d'Abteilung. */}
-      <BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} />
+      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtKachelKontext.Provider>
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {
