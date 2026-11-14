@@ -130,7 +130,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     const out = [];
     for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
       const d = dayDate(w.monday, e.tag);
-      if (!d || berlinTag(d) !== datum || !String(e.name || "").trim()) continue;
+      if (!d || berlinTag(d) !== datum || !String(e.name || "").trim() || e.personQuelle !== "abgerechnet") continue;   // hotfix 14.11
       out.push({ name: e.name, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "", status: e.status || "" });
     }
     return out;

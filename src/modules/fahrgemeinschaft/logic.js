@@ -255,7 +255,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
     if (niemandVorOrt(e.status)) continue;   // n°186 : Ausfall aussi — personne n y va
     const d = dayDate(w.monday, e.tag);
     if (!d || berlinTag(d) !== datumIso) continue;
-    if (!clean(e.name)) continue;
+    if (!clean(e.name) || e.personQuelle !== "abgerechnet") continue;   // hotfix 14.11 : abgerechnet als seul
     tagesEinsaetze.push(e);
   }
   if (tagesEinsaetze.length < 2) return [];
@@ -479,7 +479,7 @@ export function fahrgemeinschaftEmpfehlung({
     if (norm(e.baustelle) !== norm(baustelle)) continue;
     const d = dayDate(w.monday, e.tag);
     if (!d || berlinTag(d) !== datumIso) continue;
-    const n = norm(e.name);
+    const n = e.personQuelle === "abgerechnet" ? norm(e.name) : "";   // hotfix 14.11 : abgerechnet als seul
     if (!n) continue;
     const min = minutenVon(e.von);
     const alt = jePerson.get(n);
@@ -614,7 +614,7 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
     // ============================================================
     if (niemandVorOrt(e.status)) continue;
     const d = dayDate(w.monday, e.tag);
-    if (!d || berlinTag(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name) || !clean(e.baustelle) || e.personQuelle !== "abgerechnet") continue;   // hotfix 14.11
     const k = norm(e.baustelle);
     if (!je.has(k)) je.set(k, { baustelle: clean(e.baustelle), personen: new Set() });
     je.get(k).personen.add(norm(e.name));
@@ -1644,7 +1644,7 @@ export function planEintraegeAm(weeks, datumIso) {
   const out = [];
   for (const w of weeks) for (const e of weekEinsaetze(w)) {
     const d = dayDate(w && w.monday, e.tag);
-    if (!d || berlinTag(d) !== datumIso || !clean(e.name)) continue;
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name) || e.personQuelle !== "abgerechnet") continue;   // hotfix 14.11
     out.push({ name: e.name, maId: e.maId || null, baustelle: e.baustelle || "", status: e.status || "" });
   }
   return out;

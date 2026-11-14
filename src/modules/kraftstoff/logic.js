@@ -1801,7 +1801,7 @@ export function gegenstandsloseAnfragen({ anfragen = [], weeks = [] } = {}) {
     else {
       const status = clean(((b.days || [])[k.d] || {}).status || "");
       const pd = b.pers && b.pers[k.pi] && b.pers[k.pi].perDay && b.pers[k.pi].perDay[k.d];
-      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      const nameJetzt = clean((pd && pd.abgerechnet) || "");   // hotfix 14.11 : abgerechnet als seul
       if (status === "Storniert") grund = "storniert";
       else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
       else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
@@ -1843,7 +1843,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
       const D = (b.days || [])[d];
       const status = clean((D && D.status) || "");
       const pd = b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d];
-      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      const nameJetzt = clean((pd && pd.abgerechnet) || "");   // hotfix 14.11 : abgerechnet als seul
       if (status === "Storniert") grund = "storniert";
       else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
       else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
