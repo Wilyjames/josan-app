@@ -121,4 +121,36 @@ describe("À blanc ③ · le tiroir latéral garde le focus qu'il a pris", () =>
   it("aucune librairie de piège à focus n'entre dans la maison pour ça", () => {
     expect(BRUT, "pas de dépendance neuve").not.toMatch(/focus-trap|focus-lock|react-modal/);
   });
+
+  // ============================================================
+  //  TEMOIN (decision M4, 19:20Z) — LE PREMIER CONTACT, EN CHIFFRES.
+  //
+  //  La regle E2 veut 80 px de plan visibles sous l en-tete colle quand le
+  //  Kasten s ouvre. Elle est tenue : 259 / 114 / 189 px aux trois tailles de
+  //  bureau, mesure du 14.11 (scripts/css-mobil/wochenplan-kasten-klebt.json,
+  //  releve sous la garde sondes-garde, 0 rouge sur 7 tailles).
+  //
+  //  MAIS au TOUT PREMIER CONTACT — Kasten ouvert sur la toute premiere ligne
+  //  du plan, page non defilee — il en reste 17 en 768x1024. RAISON MESUREE, et
+  //  ce n est pas le Kasten : l en-tete colle du plan (.wm-kopfzeile) n est pas
+  //  encore EPINGLE a cet instant. Il est dans le flux, son bas tombe a 372 px
+  //  des 1024 au lieu de 130, et le Kasten (62vh = 635 px) prend le reste.
+  //  Des que la page defile d un cran, l en-tete s epingle et la bande remonte
+  //  a 259 px — valeur stable, verifiee a +300, +800 et +1600 px.
+  //
+  //  CE BANC NE JUGE PAS CE CHIFFRE, il l EPINGLE : si le premier contact
+  //  change — en mieux ou en pire — on le saura ici, et la decision sera prise
+  //  en connaissance de cause. C est la demande de M4 : un temoin, pas un rouge.
+  // ============================================================
+  it("TEMOIN : au premier contact en 768x1024, la bande vaut 17 px, et c est l en-tete non epingle", () => {
+    const mes = JSON.parse(readFileSync(new URL("../../scripts/css-mobil/wochenplan-kasten-klebt.json", import.meta.url), "utf8"));
+    expect(mes.rot, "la mesure nominale doit etre verte").toBe(0);
+    const t = mes.out.find((o) => o.w === 768 && o.h === 1024);
+    expect(t, "la taille 768x1024 doit etre mesuree").toBeTruthy();
+    expect(t.band, "ligne du milieu, en-tete epingle : la regle E2 est tenue").toBeGreaterThanOrEqual(80);
+    expect(t.ersteZeile, "le temoin du premier contact doit etre releve").toBeTruthy();
+    expect(t.ersteZeile.band, "premier contact : la bande mesuree").toBe(17);
+    expect(t.ersteZeile.kopf, "et la raison : l en-tete n est pas encore epingle").toBeGreaterThan(300);
+    expect(t.kopf, "une fois epingle, le meme en-tete tombe bien plus haut").toBeLessThan(200);
+  });
 });

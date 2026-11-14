@@ -1,0 +1,51 @@
+# ============================================================
+#  AVANT LA POSE — UNE VERIFICATION QUI N'EST PAS LA MIENNE
+#
+#  M4 doit s'assurer que les deux cles `fahrgemeinschaft:handfahrten_ma` et
+#  `ma:meine_meldungen` ne sont NULLE PART a « an » (staging ET prod).
+#
+#  Pourquoi : aujourd'hui les trois appels levent un ReferenceError que les
+#  try/catch avalent, donc ces deux cles rendent TOUJOURS faux, quoi qu'on
+#  ecrive dans read_from. Cette ligne les rend VIVANTES. A AUS (cle absente)
+#  rien ne change — mais si une cle a deja ete posee a « an » parce qu'on la
+#  croyait inerte, le comportement APPARAITRA a la pose.
+#  Je ne lis pas la base : c'est le seul point qui fait de cette ligne autre
+#  chose qu'une correction cosmetique.
+# ============================================================
+
+# schalterAn-import · src/legacy/App.jsx · base candidat 41 @ef7531a740
+# M1.allumage, 14.11.2026 — demande de M5 (…xc8n), OUI de M4 (19:20Z).
+# REMPLACEMENT seul, 0 insertion (App.jsx reste a 22520 lignes — verifie).
+#
+# LE DEFAUT, mesure : `npx eslint src/legacy/App.jsx` au candidat
+#   20188:147  error  'schalterAn' is not defined   no-undef
+#   20188:353  error  'schalterAn' is not defined   no-undef
+#   20340:58   error  'schalterAn' is not defined   no-undef
+# App.jsx importe pourtant la fonction — mais SOUS ALIAS, deux fois
+# (`schalterAn as authSchalterAn`, `schalterAn as stammSchalterAn`). Un alias ne
+# lie pas le nom nu. Les trois appels ecrivent `schalterAn(…)`, lie a rien.
+#
+# LE REMEDE : la ligne 129, qui porte deja l'alias authSchalterAn, prend le nom
+# nu a cote. Une ligne, pas d'insertion, pas de nouvel import de module.
+#
+# MESURE, ligne posee sur un arbre detache du candidat :
+#  - App.jsx reste a 22520 lignes ;
+#  - eslint passe de 6 erreurs a 3, et les 3 restantes sont celles du candidat,
+#    sans rapport (arbzgMap inutilise l.127, deux no-useless-escape l.10203/10231) ;
+#  - le banc neuf (voir plus bas) : ROUGE sur le candidat nu (son cas (2)),
+#    VERT la ligne posee ;
+#  - voisinage fahrgemeinschaft + smart/verbunden-acht + maB3 + t41 :
+#    127 fichiers, 832 cas, tout vert.
+#
+# LE BANC VA AVEC, et il est neuf :
+#   schalterAn-import/src/__tests__/t41/schalteran-import-manquant.test.js
+# Il verifie (1) que les appels au nom nu existent, (2) qu'un import lie le nom
+# nu lui-meme et qu'il vient de data/backendFlag.js, (3) que les deux cles sont
+# nommees noir sur blanc, (4) que chaque appel reste protege par son try/catch.
+# Le chemin sous schalterAn-import/ est deja celui du depot.
+
+--- LIGNE 129
+ANCIEN:
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+NOUVEAU:
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn, schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce

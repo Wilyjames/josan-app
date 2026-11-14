@@ -40,6 +40,12 @@
    "H": 844,
    "pos": "static",
    "scroll": 6768,
+   "ersteZeile": {
+    "band": 24,
+    "kopf": 125,
+    "kTop": 149,
+    "pos": "static"
+   },
    "heute": [],
    "R": [
     {
@@ -90,6 +96,12 @@
    "H": 900,
    "pos": "static",
    "scroll": 6581,
+   "ersteZeile": {
+    "band": 24,
+    "kopf": 121,
+    "kTop": 145,
+    "pos": "static"
+   },
    "heute": [],
    "R": [
     {
@@ -140,6 +152,12 @@
    "H": 375,
    "pos": "static",
    "scroll": 8499,
+   "ersteZeile": {
+    "band": 69,
+    "kopf": 130,
+    "kTop": 199,
+    "pos": "static"
+   },
    "heute": [
     0
    ],
@@ -196,6 +214,12 @@
    "H": 390,
    "pos": "static",
    "scroll": 7366,
+   "ersteZeile": {
+    "band": 77,
+    "kopf": 117,
+    "kTop": 194,
+    "pos": "static"
+   },
    "heute": [
     0
    ],
@@ -252,6 +276,12 @@
    "H": 1024,
    "pos": "static",
    "scroll": 7839,
+   "ersteZeile": {
+    "band": 68,
+    "kopf": 130,
+    "kTop": 198,
+    "pos": "static"
+   },
    "heute": [
     0
    ],
@@ -304,6 +334,12 @@
    "H": 768,
    "pos": "static",
    "scroll": 7218,
+   "ersteZeile": {
+    "band": 40,
+    "kopf": 54,
+    "kTop": 94,
+    "pos": "static"
+   },
    "heute": [
     0
    ],
@@ -356,6 +392,12 @@
    "H": 900,
    "pos": "static",
    "scroll": 6824,
+   "ersteZeile": {
+    "band": 40,
+    "kopf": 54,
+    "kTop": 94,
+    "pos": "static"
+   },
    "heute": [
     0
    ],

@@ -49,7 +49,7 @@ LE ROUGE DU 768x1024 EST LEVE — et la premisse de M4 etait fausse (decision 18
   .wm haute de 5003 px, la page defile jusqu'a 3143. Ce n'etait pas la semaine.
   C'etait la sonde : elle tapait la TOUTE PREMIERE ligne du plan, la ou
   l'en-tete colle (.wm-kopfzeile) n'est pas encore EPINGLE — il est dans le
-  flux et prend 385 px des 1024, d'ou 4 px de bande. Des qu'il est epingle
+  flux et prend 372 px des 1024, d'ou 17 px de bande. Des qu'il est epingle
   (kopf 130) la bande vaut 259 px, et ne bouge plus : verifie a +300, +800 et
   +1600 px de defilement.
   LE CSS N'EST PAS TOUCHE. --wm-kasten-hoch reste a 62vh. Deux lignes changent
@@ -58,11 +58,22 @@ LE ROUGE DU 768x1024 EST LEVE — et la premisse de M4 etait fausse (decision 18
   au lieu de la premiere — sans quoi « abstand » et « zeile-ausser-sicht »
   comparaient le Kasten a une ligne qu'on n'avait pas touchee (14 faux rouges,
   vus et corriges).
-  NOUVELLE MESURE : nominal 7 tailles, 0 ROUGE (bandes 259 / 114 / 189 aux
-  trois tailles collees) ; mutants 16 / 4 / 3 — la garde mord toujours.
-  CE QUI RESTE UN FAIT, pas eteint : au tout premier contact, Kasten ouvert sur
-  la PREMIERE ligne du plan en 768x1024, la bande vaut 4 px. La sonde ne le
-  rougit plus, le RENDU le dit, et c'est a M4 de juger s'il merite un correctif.
+  NOUVELLE MESURE (sonde du temoin comprise) : nominal 7 tailles, 0 ROUGE
+  (bandes 259 / 114 / 189 aux trois tailles collees) ; mutants 16 / 4 / 3 —
+  la garde mord toujours. Sentinelle sondes-garde : 7 verts.
+  LE PREMIER CONTACT EST DESORMAIS UN TEMOIN, demande par M4 (19:20Z). La sonde
+  le MESURE a chaque taille et l'ecrit dans sa sortie (`ersteZeile` : band, kopf,
+  kTop, pos) : page a part, Kasten ouvert sur la toute premiere ligne, page non
+  defilee. Aucun rouge n'en depend — c'est une mesure, pas une regle.
+  Et le banc l'EPINGLE : P37/agenten-design-blanc-addb.test.js, dernier cas,
+  lit scripts/css-mobil/wochenplan-kasten-klebt.json et exige
+    - la mesure nominale verte (rot = 0),
+    - 768x1024 ligne du milieu : band >= 80 (la regle E2 est tenue),
+    - 768x1024 premier contact : band = 17, kopf > 300 (la RAISON : l'en-tete
+      n'est pas encore epingle), et kopf < 200 une fois epingle.
+  Si le premier contact change, en mieux ou en pire, on le saura la.
+  (Une mesure isolee avait donne 4 px selon l'instant ou l'en-tete se pose ;
+  la valeur que la sonde reproduit est 17. Les deux sont loin sous 80.)
 
 CE QUI N'EST PAS REPRIS DE LA SOURCE, ET POURQUOI
   - JOUBAR-TABELLE, ANKER-*, LIENS-*, et les autres tables fabriquees : elles
