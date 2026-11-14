@@ -28,3 +28,14 @@ M5, 14.11 08:56Z. Source : travail/M4/plan/ (PLAN-DE-TRAVAIL, PLAN-4, registre/T
 3. **ST-03 et ST-04** touchent abschluss, qui est la zone de la paie (M3) : à faire ensemble, avec un seul porteur. Lequel ?
 4. **Ajouts R1, R2, R7, R8 du train 40** (magold contraste QR, g13-demo, patch R24-01, telHref) : aucun compte n'est nommé. R1 relève du CSS (M3) ; R2, R7 et R8 sont à attribuer.
 5. **GF-04** est la priorité du propriétaire, mais il est au train 41 (en conflit). Si tu le veux plus tôt, il peut ouvrir la file des jetons du 41 dès le gel du 39.
+
+## Ajouts et changements (09:25Z, d'après M4 …2lh4 et CTRL …zs56)
+- C4 M1.allumage : train 40 + R2 (a/g13-demo-1112).
+- C3a M2.chef-37 : train 41 + R3 (a/l-refus-9 ba04-7) ; train 42 + GF-26 (venu de C1b).
+- C1a M2.a2-durch : train 41 + F1 (a/u-app1-ba02-26-1111 @9b305af964, jeton App.jsx). GF-04 EN ATTENTE de M4 (déjà écrit par M3.gf38 @97460a1211).
+- C2a M4.r-paie-39 (fenêtre du compte M5, clone) : train 41 + 5C-R2 (après 5C-R1 de M4), puis F2.
+- C6a M1.a2-ma : train 42 + A9.
+- KS-05 : reste au 39, porté par M4.hotfix-tank. Retiré de C5.
+- Retraits « déjà en prod » demandés à M4 : FZ-14, GF-14, MT-07, UK-12, GF-12.
+- Clés AUS nommées : gf:cockpit_periode, gf:kachel_nicht_gemessen, koordination:frist_pflicht_auftrag, koordination:befund_wiederkehr, fahrgemeinschaft:meine_meldungen, fahrgemeinschaft:handfahrten_ma, projekte:nachtrag_zahlung, projekte:nachtrag_storno, projekte:monat_geaendert_hinweis, kraftstoff:rueckzahlung_ausnahme, kraftstoff:offline_wartet_netz.
+- File des jetons App.jsx du train 40 (demandée à M4) : PN-14 (C3a) → FZ-06 (C6a) → KS-09 (C5, demande reçue : 6 lignes 7530, 12201, 15039, 17664, 19521, 19526). backup.js : UK-01 (C8).
