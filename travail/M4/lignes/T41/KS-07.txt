@@ -1,0 +1,21 @@
+# KS-07 (train 41, C5) — LIGNES À REMPLACER dans src/legacy/App.jsx — M2.chef-serveur-2
+# base : candidat du gel 39 @f09c18d6d6 AVEC les lignes de KS-09 (travail/M4/lignes/T40/KS-09.txt) déjà posées : la ligne 19526 est la NOUVELLE de KS-09.
+# 2 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
+# source : fix/k3-waechter-server efdbdd07f1 (10-M4), forme finale a1bd382c70 (sans data-anker neuf). Transposé : le gel a déjà la prop onBeleg de MaGrosseWarnung
+#   (la ligne compacte du Plan l'utilise : setTab("tank")) ; on la réutilise pour la grande Warnung de « Heute » au lieu d'une seconde prop onBelegOeffnen.
+# banc : src/modules/kraftstoff/__tests__/ks07-ma-warnung-beleg-knopf.test.js sur m5/t41-c5-1114 (rouge tant que ces lignes ne sont pas posées).
+# vérifié à blanc (13:2xZ) : KS-09 + ces 2 lignes posées → banc KS-07 2/2 + lesefehler 5/5 verts ; 7 bancs qui lisent MaGrosseWarnung, 162 tests verts ; tentatives 0.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne (blocs ci-dessous, une ligne chacun)
+
+src/legacy/App.jsx | 19526
+--- ANCIENNE (exacte, = NOUVELLE de KS-09)
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}{fqFehler&&<div data-anker="ma-warnung.lesefehler">⚠ <b>{tt("Tankbelege konnten nicht gelesen werden")}</b> — {tt("ob ein Beleg fehlt, ist gerade unbekannt.")}</div>}
++++ NOUVELLE
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span>{onBeleg&&<button className="btn-ghost sm" onClick={onBeleg}>📷 {tt("Beleg jetzt hochladen")}</button>}</div>}{fqFehler&&<div data-anker="ma-warnung.lesefehler">⚠ <b>{tt("Tankbelege konnten nicht gelesen werden")}</b> — {tt("ob ein Beleg fehlt, ist gerade unbekannt.")}</div>}
+
+src/legacy/App.jsx | 20004
+--- ANCIENNE (exacte)
+      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
++++ NOUVELLE
+      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} onBeleg={()=>{setTab("tank");}}/>}
