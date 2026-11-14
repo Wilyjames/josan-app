@@ -1440,7 +1440,8 @@
    "prod": null,
    "staging": null,
    "fiche": "docs/schalter/verlauf-austritt-satz-maske.md",
-   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql"
+   "migration": "20261113432360_a2_verlauf_austritt_stundenlohn.sql",
+   "valeur_ein": "an"
   },
   {
    "quelle": "read_from",
@@ -1480,12 +1481,57 @@
   },
   {
    "quelle": "read_from",
-   "cle": "d8:ohne_zuweisungen",
+   "cle": "ma:schutz_kontoart",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-schutz-kontoart.md",
+   "migration": "20261113433010_e7_k1_ma_schutz_kontoart.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:note_korrigieren_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-note-korrigieren-server.md",
+   "migration": "20261113432980_e7_k27_6b_note_korrigieren_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "konto.eine_fiche_ein_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/konto-eine-fiche-ein-konto.md",
+   "migration": "20261113433220_g38_eine_fiche_ein_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kv.spiegel_fehler_alarm",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
    "fiche": null,
-   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
+   "migration": "20261113433230_g42_kv_spiegel_fehler_alarm.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "statistik:lohnkosten_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/statistik-lohnkosten-server.md",
+   "migration": "20261113433299_t41_st12_lohnkosten_je_baustelle.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "waechter:glocke_nur_mit_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/waechter-glocke-nur-mit-recht.md",
+   "migration": "20261113433298_t41_uk09_waechter_glocke_nur_mit_recht.sql"
   }
  ]
 }

@@ -1521,6 +1521,77 @@
       "koerper:abschluss_journal_nur_anfuegen_an()",
       "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
       "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
+    ],
+    "20261113432980": [
+      "funktion:app_state_notation_korrektur_recht()",
+      "koerper:app_state_notation_korrektur_recht()",
+      "trigger:app_state.trg_19_app_state_notation_korrektur",
+      "trigger:dokumente_wache_probe.probe_trg_19_app_state_notation_korrektur"
+    ],
+    "20261113433010": [
+      "koerper:app_state_ma_sitzung()",
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433220": [
+      "funktion:g38_eine_fiche_ein_konto_ein()",
+      "funktion:g38_eine_fiche_ein_konto_trg()",
+      "funktion:g38_konto_geoeffnet(p_id uuid)",
+      "koerper:app_state_profil_akte_belegt(p_profil uuid)",
+      "koerper:g38_eine_fiche_ein_konto_ein()",
+      "koerper:g38_eine_fiche_ein_konto_trg()",
+      "koerper:g38_konto_geoeffnet(p_id uuid)",
+      "trigger:profiles.trg_08_g38_eine_fiche_ein_konto"
+    ],
+    "20261113433230": [
+      "constraint:kv_spiegel_fehler_alarm_stand.kv_spiegel_fehler_alarm_stand_id_check",
+      "constraint:kv_spiegel_fehler_alarm_stand.kv_spiegel_fehler_alarm_stand_pkey",
+      "funktion:kv_spiegel_fehler_alarm()",
+      "index:kv_spiegel_fehler_alarm_stand_pkey",
+      "koerper:kv_spiegel_fehler_alarm()",
+      "recht:kv_spiegel_fehler_alarm_stand anon",
+      "recht:kv_spiegel_fehler_alarm_stand authenticated",
+      "recht:kv_spiegel_fehler_alarm_stand service_role",
+      "spalte:kv_spiegel_fehler_alarm_stand.id",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_alarm_am",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_alarm_quelle",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_anzahl",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_id",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzter_lauf",
+      "tabelle:kv_spiegel_fehler_alarm_stand"
+    ],
+    "20261113433260": [
+      "funktion:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)",
+      "koerper:verlauf_seite_brut(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ],
+    "20261113433305": [
+      "funktion:kvs_azkeinstellungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_azkeinstellungen_paritaet()",
+      "koerper:kvs_azkeinstellungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_azkeinstellungen_paritaet()"
+    ],
+    "20261113433270": [
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433310": [
+      "funktion:urlaubkuerzung_garde()",
+      "koerper:urlaubkuerzung_garde()",
+      "trigger:app_state.trg_17_urlaubkuerzung_garde",
+      "trigger:dokumente_wache_probe.probe_trg_17_urlaubkuerzung_garde"
+    ],
+    "20261113433120": [
+      "funktion:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)",
+      "koerper:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)"
+    ],
+    "20261113433298": [
+      "funktion:notifications_waechter_schutz()",
+      "funktion:waechter_glocke_recht(p_quelle text)",
+      "koerper:notifications_waechter_schutz()",
+      "koerper:waechter_glocke_recht(p_quelle text)",
+      "trigger:notifications.trg_10_waechter_recht"
+    ],
+    "20261113433299": [
+      "funktion:lohnkosten_je_baustelle(p_monat text, p_demo boolean)",
+      "koerper:lohnkosten_je_baustelle(p_monat text, p_demo boolean)"
     ]
   },
   "jamais": {
