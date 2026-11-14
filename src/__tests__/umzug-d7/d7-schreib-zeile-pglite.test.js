@@ -183,7 +183,7 @@ const start = async (key, d, an, wert) => {
   return r;
 };
 beforeAll(async () => {
-  const domaenen = KEYS.map(DN).filter((d) => d !== "azkeinstellungen");   // ohne Spiegel
+  const domaenen = KEYS.map(DN);   // E4 (433680/433305) : azkeinstellungen hat jetzt Spiegel UND Zeile — kein Ausnehmen mehr
   ({ S, start: start0 } = await buehne({
     domaenen, werte: Object.fromEntries(KEYS.map((k) => [k, FAELLE[k].w0()])), letzte: MIGS,
     vorher: async (db) => { rechteVorher = (await db.query(RECHTE)).rows[0].h; },
@@ -218,7 +218,6 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
 
   it("jede Domäne hat ihren Spiegel kvs_<d> (Lesen wie heute), Parität 0", async () => {
     for (const k of KEYS) {
-      if (k === "state:azkeinstellungen") continue;   // ohne Spiegel (20261031099860) : die Zeile ist kv_zeilen
       await paritaet(k);
     }
   }, 300000);
@@ -505,8 +504,28 @@ describe("D7 · Write-Skew : jede Regel über mehrere Einträge hält", () => {
     expect(e && e.kollision, R.regel + " : A bekommt die Kollision · " + nachweis(e)).toBe(true);
     expect((await zeile(KEY)).wert, R.regel + " : nur B steht").toEqual(R.b(FAELLE[KEY].w0()));
     const tf = await admin("select public.kv_zeilen_setzen($1, '[]'::jsonb) r", [KEY]).then(() => null, (x) => String(x.message || x));
-    if (ZEILE_A_KEYS.has(KEY)) expect((await admin("select (public.kv_zeilen_domaene($1)).los l", [KEY]))[0].l, "Server : seit 01.11. am KERN (ZEILE-A) — Regel dort über die Wächter-Zeile, zeile-a-pglite").toBe("ZEILE-A");
-    else expect(tf, "Server : Schlüssel nicht angemeldet").toMatch(/nicht angemeldet/);
+    if (ZEILE_A_KEYS.has(KEY)) {
+      expect((await admin("select (public.kv_zeilen_domaene($1)).los l", [KEY]))[0].l, "Server : seit 01.11. am KERN (ZEILE-A) — Regel dort über die Wächter-Zeile, zeile-a-pglite").toBe("ZEILE-A");
+      // E4 (433680) : unter AN nimmt die Tür den Schlüssel — der Client dieser Bühne meldet nur die D7-Domänen an
+      // (d7Zeilen.js wie main.jsx), darum bleibt die Geste hier BLOB ; die Zeilen-Seite hält zeile-a-pglite.
+      expect(tf === null || !/nicht angemeldet/.test(tf), "Server : angemeldet — die Tür weist den Schlüssel NICHT als unangemeldet ab (Antwort : " + tf + ")").toBe(true);
+    } else expect(tf, "Server : Schlüssel nicht angemeldet").toMatch(/nicht angemeldet/);
+  });
+
+  // E4 (433680, 14.11.) : die AUS-Seite des Schlüssels schreib_zeile.<d> für die ZEILE-A-Domänen des D7-Loses,
+  // azkeinstellungen eingeschlossen — AUS = der ganze Wert wie heute, die Tür sagt « aus ». (AN = Zeilen : zeile-a-pglite.)
+  it.each(BKEYS.filter((k) => ZEILE_A_KEYS.has(k)))("(d) BLOB %s : Schalter AUS → der ganze Wert wie heute, die Tür sagt « aus »", async (KEY) => {
+    const R = REGELN_BLOB[KEY];
+    const r = await start0(KEY, DN(KEY), false, FAELLE[KEY].w0());
+    G.protokoll.length = 0;
+    await S.sSet(KEY, R.a(r));
+    expect(ganz(KEY).length, "heute : der ganze Wert").toBeGreaterThan(0);
+    expect(tuer(KEY), "keine Zeilen-Tür").toEqual([]);
+    expect((await zeile(KEY)).wert, "der ganze Wert steht").toEqual(R.a(FAELLE[KEY].w0()));
+    // KEIN .catch(… grund:"aus") : ein Fehler der Nutzlast dürfte nicht als « aus » durchgehen — unter AN
+    // antwortet die Tür mit dem Text der leeren Änderungsliste, unter AUS mit dem Grund « aus » (gemessen).
+    const tfAus = await admin("select public.kv_zeilen_setzen($1, '[]'::jsonb) r", [KEY]).then((rs) => rs[0].r, (x) => String(x.message || x));
+    expect(tfAus && tfAus.grund, "Tür : « aus » weil der Schalter AUS ist, nicht wegen der Nutzlast (Antwort : " + JSON.stringify(tfAus) + ")").toBe("aus");
   });
 
   it.each(ZKEYS)("ZEILE %s : zwei Geräte gleichzeitig an der Regel-Zeile → genau eines, benannte Kollision", async (KEY) => {

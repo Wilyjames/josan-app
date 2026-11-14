@@ -180,6 +180,49 @@ describe("rueckzahlung-garde T2 · serveur : pas de seconde Rückforderung sur l
   });
 });
 
+// KS-02 (S6, 20261113433800, train 42) : « storniert → vivante » est jugée comme un AJOUT (rouge sans 433800).
+describe("KS-02 · S6 : une Rückforderung storniert qui redevient vivante est jugée", () => {
+  it("S6a storniert → offen sur une Anfrage eingereicht → refus 23514, la ligne ne change pas", async () => {
+    const v = await stand(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "storniert")]), { vorher: true });
+    const r = await cas(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "offen")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+    expect(r.text).toMatch(/Rückzahlung nur für eine genehmigte Anfrage/);
+    expect(JSON.parse((await q("select value from public.app_state where key = $1", [FK]))[0].value).rueckzahlungen[0].status).toBe("storniert");
+  });
+  it("S6b storniert → offen alors qu'une autre Rückforderung vit sur la même Anfrage → refus 23514 (une seule vivante)", async () => {
+    const v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "storniert"), rz("rz-2", "an-1")]));
+    const r = await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "offen"), rz("rz-2", "an-1")]), v);
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+    expect(r.text).toMatch(/Rückzahlung bereits angefordert/);
+  });
+  it("S6c par l'upsert du client aussi → refus", async () => {
+    await stand(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "storniert")]), { vorher: true });
+    const r = await upsert(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "offen")]));
+    expect(r.fehler, JSON.stringify(r)).toBe("23514");
+  });
+  it("L8 storniert → offen, Anfrage genehmigt, seule de l'Anfrage → acceptée ; storniert qui reste storniert → jamais jugée", async () => {
+    let v = await stand(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "storniert")]));
+    expect(await cas(W0([an("an-1", "angenommen")], [rz("rz-1", "an-1", "offen")]), v)).toEqual({ n: 1 });
+    v = await stand(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "storniert")]), { vorher: true });
+    expect(await cas(W0([an("an-1", "eingereicht")], [{ ...rz("rz-1", "an-1", "storniert"), betrag: 30 }]), v)).toEqual({ n: 1 });
+  });
+  it("AUS : storniert → offen sur une Anfrage eingereicht → accepté, rien n'est jugé", async () => {
+    await schalter(null);
+    try {
+      const v = await stand(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "storniert")]), { vorher: true });
+      expect(await cas(W0([an("an-1", "eingereicht")], [rz("rz-1", "an-1", "offen")]), v)).toEqual({ n: 1 });
+    } finally { await schalter("an"); }
+  });
+  it("433800 : rejouable, fonction toujours fermée, aucun « delete from »", async () => {
+    const sql = fs.readFileSync("supabase/migrations/20261113433800_ks02_rueckzahlung_storniert_wieder.sql", "utf8");
+    expect(sql).not.toMatch(/\bdelete\s+from\b/i);
+    await db.exec(sql); await db.exec(sql);
+    const acl = await q("select has_function_privilege('anon', 'public.kraftstoff_rueckzahlung_genehmigt_pruefen()', 'execute') a, has_function_privilege('authenticated', 'public.kraftstoff_rueckzahlung_genehmigt_pruefen()', 'execute') b");
+    expect(acl[0]).toEqual({ a: false, b: false });
+    expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_12_fuelreq_rueckzahlung_genehmigt'"))[0].n).toBe(1);
+  });
+});
+
 // D4 (13.11) : l'interrupteur. AUS (clé absente ou « aus ») = le déclencheur ne juge rien, comme avant.
 describe("D4 · interrupteur kraftstoff:rueckzahlung_nur_genehmigt (serveur)", () => {
   for (const wert of [null, "aus", "ein"]) {

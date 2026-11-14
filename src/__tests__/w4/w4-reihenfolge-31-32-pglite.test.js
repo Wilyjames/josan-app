@@ -55,6 +55,9 @@ NACH_32.push("20261113432951");   // D5 jumeau (A.mig 14.11) : redéfinit wa_ohn
 NACH_32.push("20261113432980");   // A7 au 41 (E7, M1.a3-sql 13.11) : trg_19 sur app_state, posé après les sondes (dans NACH_32), comme en Production ; réaligne dokumente_wache_probe
 NACH_32.push("20261113433010");   // A5 au 41 (E7 K1, M1.a3-sql 13.11) : 433010 reprend app_state_ma_sitzung de 20261103120000 (dans NACH_32) : elle la suit, comme en Production
 NACH_32.push("20261113433270");   // A14 (A.mig, train 41) : greffe le message de rechte_setzen de 433010 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261113433720");   // A20 (A.mig, train 42) : greffe app_state_schreibbar (ancre de 432350) et app_state_ma_datei (corps 111940/421980, dans NACH_32) — après, comme en Production
+NACH_32.push("20261113433730");   // A22 (A.mig, train 42) : greffe app_state_ma_kvd_nk_sicht (432270) et app_state_ma_wkarte_sicht (251000), dans NACH_32 — après, comme en Production
+NACH_32.push("20261113433740");   // A21 (A.mig, train 42) : greffe la liste d'edge_drossel_zaehlen et sa contrainte de 402160 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
