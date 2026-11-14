@@ -333,3 +333,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 18:31Z · M4
 - ARCHIVÉES 9/14 (+ A.mig, a2-droits). FINAL vérifiés en attente de REPRIS : DIAG, RAPPELS. GEL en cours : ASM-41-42, ASM-40. nav37 : hotfix élargi en cours.
 - Allumage 38 n°1 prod fait par M6 (18:26:40Z), verrou levé.
+
+## 18:34Z · M4
+- P37 tranché (M5). err24 0. Passation : 9/14 archivées ; attente REPRIS DIAG/RAPPELS, FINAL ASM×2, hotfix nav37 élargi.
