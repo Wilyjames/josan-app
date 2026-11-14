@@ -446,7 +446,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 22:03Z · M4 modérateur
 - PASSATION FINIE : historique ASM-40 @d400d79444 vérifié → ancienne ASM-40 ARCHIVÉE. Les 14 anciennes fenêtres sont archivées.
 
-## 22:09Z · M4 modérateur
+## 22:08Z · M4 modérateur
 - FEU ÉCRIT STAGING 40 donné (@5fc8653fd6, verrou CTRL pcya). Prod = feu séparé après le RENDU staging.
 - ST-21 oui ; VW-05 → TROUS. M3 : ma-a et ma-b attendent les shas 41/42.
 - err24 prod 0.

@@ -89,5 +89,5 @@ La table lohn_zuschlagsregeln n'est écrite par aucun code de l'app : seule une 
 ## E4-04-CONTRAT-SANS-VERLAUF (21:13Z, M4, mesuré par M5/r-paie-39)
 41 fiches sans contrat (P50, E4-04). Sur une fiche SANS contrat, un vertragWechsel daté du 1er jour du mois ouvert n'écrit aucun Verlauf, et le Nachweis du mois clos CHANGE (nachweis.js:259), interrupteur ou pas (banc témoin e4-04-mois-clos, m5/t42-p50-p52-1114@0c57aeeb6b). Règle : un mois clos ne bouge pas. Donc aucun geste au 43. Il faut d'abord que l'app date le premier contrat sans réécrire les mois clos ; c'est un travail après le 43, derrière une clé AUS, jamais par SQL.
 
-## VW-05-REPRISE-AU-CLIC (22:09Z, M4, signalé M5/s-noms37)
+## VW-05-REPRISE-AU-CLIC (22:08Z, M4, signalé M5/s-noms37)
 L'appel de la reprise des cascades de Verwaltung dans src/components/OfflineLeiste.jsx n'est PAS posé : le hotfix du 06.11 (incident staging, « la reprise ne part plus jamais d'elle-même ») est postérieur à la source du 15.10, et il prime. L'intention de retrait est écrite et survit à l'onglet. Reste à décider après le 43 : une reprise AU CLIC avec un aperçu (forme (a) de s-noms37), derrière une clé AUS.
