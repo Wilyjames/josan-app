@@ -142,6 +142,32 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
     for (const k of ["schmidt", "weberin", "x9y8z7w", "a1b2c3d"]) expect(privat, k).toMatch(new RegExp(`\\| k-\\d{3} \\| ${k} \\|`));
     expect(rapport({ ...mit, TABLEAU: [] }).lisible).not.toContain("k7x2m9q");   // sans liste de fiches, rien en clair
   });
+  it("⑩ E4-01 lit aussi les Konditionen datées (state:lohnkonditionen) : la version en vigueur passe avant le taux non daté (…2kzh)", async () => {
+    const e401 = async (konditionen) => {
+      await db.exec("begin");
+      try {
+        await db.query("insert into public.app_state(key,value) values ('state:lohnkonditionen',$1) on conflict (key) do update set value=excluded.value", [JSON.stringify(konditionen)]);
+        const out = {};
+        for (const b of bloecke.filter((x) => x.id.startsWith("E4-01:"))) out[b.id] = (await db.query(b.sql)).rows;
+        return out;
+      } finally { await db.exec("rollback"); }
+    };
+    const n = (r) => Number(((r["E4-01:COMPTE"] || [])[0] || {}).lignes || 0);
+    const refs = (r) => (r["E4-01:DETAIL"] || []).map((x) => x.ref).sort();
+    expect(refs(resultate)).toEqual(["m3"]);   // sans Konditionen : m3 seule, comme avant
+    const posee = await e401([{ id: "a", mitarbeiterId: "m3", art: "grundlohn", wert: 13, gueltigAb: "2026-01-01" }]);
+    expect(n(posee)).toBe(0);                  // posée par « Konditionen mit Gültig-ab » : payée, plus comptée
+    expect(refs(posee)).toEqual([]);
+    const nichtInKraft = await e401([
+      { id: "b", mitarbeiterId: "m3", art: "grundlohn", wert: 13, gueltigAb: "2099-01-01" },
+      { id: "c", mitarbeiterId: "m3", art: "grundlohn", wert: 13, gueltigAb: "2026-01-01", zurueckgenommen: { am: "2026-02-01" } },
+      { id: "d", mitarbeiterId: "m3", art: "fest", schluessel: "Helfer", wert: 13, gueltigAb: "2026-01-01" },
+    ]);
+    expect(refs(nichtInKraft)).toEqual(["m3"]); // future, reprise, autre art : rien ne paie m3 aujourd'hui
+    const null_ = await e401([{ id: "e", mitarbeiterId: "m1", art: "grundlohn", wert: 0, gueltigAb: "2026-02-01" }]);
+    expect(refs(null_)).toEqual(["m1", "m3"]);  // la version en vigueur dit 0 : elle passe avant le 15,50 non daté
+    expect(await zaehlen()).toEqual(vorher);    // rollback : le monde du banc est intact
+  });
   it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
     expect(ausserhalbDesRepos(path.join(process.cwd(), "tmp-e4"))).toBe(false);
     expect(ausserhalbDesRepos(process.cwd())).toBe(false);
