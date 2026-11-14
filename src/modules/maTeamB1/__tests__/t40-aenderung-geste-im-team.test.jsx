@@ -29,6 +29,11 @@ describe("T40 · Gesendet : le détail d'un Urlaub accordé porte « Änderung b
   it("EIN : le bouton est dans la feuille, pour CET Antrag", () => {
     expect(blatt({ antrag: U, name: "Probe Mann", schalter: true })).toContain(KNOPF);
   });
+  it("EIN : le geste est sur une ligne .mx-sub de la carte (marge comme l'entrée, pas collé au bord)", () => {
+    const h = blatt({ antrag: U, name: "Probe Mann", schalter: true });
+    expect(h).toContain('<div class="mx-sub mx-sub-aenderung">');
+    expect(h).toMatch(/<div class="mx-sub mx-sub-aenderung">[^]*?ma-urlaub-aenderung-knopf/);
+  });
   it("AUS : la feuille est celle d'aujourd'hui (aucun bouton)", () => {
     expect(blatt({ antrag: U, name: "Probe Mann" })).not.toContain("ma-urlaub-aenderung");
     expect(blatt({ antrag: U, name: "Probe Mann" })).toBe(blatt({}));
