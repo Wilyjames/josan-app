@@ -9,7 +9,7 @@ Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, 
 
 | ordre proposé | interrupteur | prérequis (source) | état |
 |---|---|---|---|
-| 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | **BLOQUÉ — correctif M5 au 40** : côté MA, « Änderung beantragen » atteignable par aucun écran actuel (TeamMaB1) ; « · » orphelin UrlaubAenderungen.jsx:59 (RENDU-p1 nav37) |
+| 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | correctif M5 @c258ad1106 DANS le gel aaade41fde ; capture nav37 (p1-m5) : 1 défaut EIN (bouton sans marge, GesendetBlatt) → NON PRÊT ; correctif M5 au gel demandé (M4) |
 | 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | captures OK (16, 0 défaut, AUS=EIN) ; STAGING an 2026-11-14T10:18Z (nachfuellen 20 sem., err24 0) ; **ALLUMÉ EN PROD 10:20:59Z** (nachfuellen 19 sem., 861 cellules ; err24 prod 0 erreur ; rollback : value - 'ma_wochen_index') — conditions confirmées CTRL 2026-11-14T10:20Z** |
 | 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | aucun écran (2 fonctions jamais appelées par le client) ; STAGING an 10:18Z ; **ALLUMÉ EN PROD 10:19:47Z** (garde A2-sql-07 a=b=true ; err24 prod 0 ; rollback : value - 'uebernahme:rueckgabe_gesperrt') — conditions confirmées CTRL 2026-11-14T10:19Z** |
 | 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | **ALLUMÉ EN PROD 10:47:18Z** (staging 10:44:01Z ; err24 prod 0 ; rollback : value - 'app_state.ma_schreiben_nur_regel') |
