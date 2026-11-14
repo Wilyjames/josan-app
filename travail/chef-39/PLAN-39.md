@@ -167,3 +167,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - B5 (paiea39 …aq74) : m3/b5-entscheidung-39-1113 @efb4cd207c ; jeton src/lib backup.js l.320 demandé à M4 ; echtzeitKarte.js régénéré AU GEL par chef-39 ; migration 433060 (A.mig, pose M4).
 - ACTE c-eventlog ⑤ AU GEL (chef-39, une fois pour tout le train) : D4 trg_12_fuelreq_rueckzahlung_genehmigt + B5 trg_17_urlaubkuerzung_garde — compter sur la tête gelée, nommer chaque déclencheur.
 - T31 : M3 aussi OUI (A) (…fewi) ; épingle maplan-e1 à ACTER au montage (commit à part en tête du RENDU).
+- 00:55Z D14 @1a6180fdb0 (= be467f + D13 0ba8ee) complet node : 919 joués, 0 rouge propre, sim5 vert. Reste nav 46+11 (nav37). Montage D1 → D13 → D14 en squash après jeton lohnMineurs.js (M4) et paie 3.
