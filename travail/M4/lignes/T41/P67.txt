@@ -1,0 +1,24 @@
+# P3-P67 (= P1 P39, part 02-M6) · src/legacy/App.jsx · base origin/m4/train39-gel-1114 @e0744362ca · source fix/k3-abwesenheit-rest @63477bfb86
+# REMPLACEMENT seul, 0 insertion. 3 lignes. Déposé par M3.ma-a (couloir C-MA-a). Pas d'interrupteur (regroupement d'envoi).
+# 02-M5 de la source (destinataires du Gespräch) N'EST PAS repris : le gel applique déjà la règle de la maison
+#   (P005-02, antragGlockenEmpfaenger) et le Gespräch sonne donc déjà chez chefin, einsatzleiter, master, teamleiter, verwaltung.
+# Aucune de ces lignes n'est touchée par mes autres items.
+
+--- LIGNE 19755   (P67 02-M6 : on rassemble les cloches au lieu de les envoyer une par une)
+ANCIEN:
+      for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
+NOUVEAU:
+      const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
+
+--- LIGNE 19756   (P67 02-M6 : chaque cloche va dans le lot)
+ANCIEN:
+        notificationsRepository.sende({
+NOUVEAU:
+        glocken.push({
+
+--- LIGNE 19763   (P67 02-M6 : un seul envoi, donc une seule écriture)
+ANCIEN:
+          ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
+NOUVEAU:
+          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
+
