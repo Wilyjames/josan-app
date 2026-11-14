@@ -25,4 +25,4 @@ LOGIC-IMPORTE-BACKENDFLAG | voir TROUS.md § « LOGIC-IMPORTE-BACKENDFLAG (18:20
 E4-13-TABLE-ZUSCHLAGSREGELN | voir TROUS.md § « E4-13-TABLE-ZUSCHLAGSREGELN (20:50Z, M4, signalé M5) » | après 43 | — | inscrit
 E4-04-CONTRAT-SANS-VERLAUF | voir TROUS.md § « E4-04-CONTRAT-SANS-VERLAUF (21:13Z, M4, mesuré par M5/r-paie-39) » | après 43 | — | inscrit
 VW-05-REPRISE-AU-CLIC | voir TROUS.md § « VW-05-REPRISE-AU-CLIC (22:08Z, M4, signalé M5/s-noms37) » | après 43 | — | inscrit
-ABGERECHNET-PARTOUT | voir TROUS.md § « ABGERECHNET-PARTOUT (22:45Z, M4, audit DIAG qptq) » | après 43 | — | inscrit
+ABGERECHNET-PARTOUT | voir TROUS.md § « ABGERECHNET-PARTOUT (22:45Z, M4, audit DIAG qptq) » | après 43 | — | inscrit | ÉLARGI 23:15Z : paie comprise, vide = personne (ordre du propriétaire)

@@ -424,3 +424,13 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 ## 23:13Z · DÉCIDÉ (M4) · deux points
 - Hotfix abgerechnet, textes « wie gemeldet » du Wochenplan (App.jsx l.10836 placeholder, l.16094 impression) : ON N'Y TOUCHE PAS dans le hotfix. Ils décrivent la PAIE (effektiveZelle : abgerechnet vide → gemeldet), que l'ordre du propriétaire n'a pas changée. Ils sont rattachés à ABGERECHNET-PARTOUT (APRES-43). Avis de M6, M6.ctrl et M5 concordants.
 - Lenteur : PERF (fcy4) a rejoué le banc avec les 427 clés de prod. Le client du 39 n'est PAS plus lent (A ≈ B). Seul le 40 l'est, de +500 ms (clé woche_archivieren). Les allumages d'aujourd'hui n'ont aucun effet. PAS de retour du front (confirmé). Piste suivante : le domaine Dokumente, côté serveur. Photo pg_stat_statements prise par M4 à 23:12:59Z ; un différentiel suit à la prochaine synchro.
+
+## 23:15Z · ORDRE DU PROPRIÉTAIRE · la PAIE suit aussi « abgerechnet als », vide = personne
+- Question M4 : quand « abgerechnet als » est vide, la paie doit-elle continuer à prendre « gemeldet als » ? Réponse du propriétaire : « Paie aussi : vide = personne ».
+- Règle complète : TOUT suit « abgerechnet als », la paie comprise. Vide = personne. Seule exception : le Doppelschicht suit « gemeldet als ».
+- Ma décision de 23:15Z plus haut est donc REMPLACÉE : les textes « wie gemeldet » du Wochenplan (App.jsx l.10836 et l.16094) tomberont avec le changement de paie. Ils ne bougent pas dans le hotfix Unterkunft/voiture, qui reste tel quel.
+- PLACE : ABGERECHNET-PARTOUT (APRES-43) devient un CHANGEMENT DE PAIE. Il passera en train, pas en hotfix (règle des trains, paie par l'app seulement), avec ces préalables :
+  (a) compter en lecture seule les cases où « gemeldet » est rempli et « abgerechnet » vide, par semaine (nombres seulement, aucun nom). Ces cases ne seraient plus payées.
+  (b) une comparaison de paie avant/après (P50/P52) sur un mois clos, faite hors dépôt ;
+  (c) la façon de recopier en « abgerechnet » les cases à garder, PAR L'APP ;
+  (d) mon FEU, puis une information au propriétaire avant la pose.
