@@ -1,0 +1,41 @@
+# F2 (41) · BA-07 F9 : la colonne « Ist h » de Monat & Statistik (heures seules, aucun montant), derrière read_from["statistik.monat_ist_h"] (AUS = rien ne change)
+# base cad00277cf · App.jsx 22520 lignes inchangé · REMPLACER, jamais insérer · 6 lignes
+# source a/u-app1-ba07-f9-1111 bcd5b4a6d1 (+ banc 3634b62af1) ; AUS AJOUTÉ (la source n'en avait pas). istStunden.js et stammSchalterAn existent déjà ; la l.584 n'est PAS touchée (GF-06 la prend) : l'import va au bout de la l.585.
+# VARIANTE A (proposée, décision d'ordre à M4) : poser AVANT 5C-R2 ; 5C-R2 est alors refait (fixtures E1/E2 recapturées sur cette base). Variante B : ces lignes vont dans statistik/MonatView.jsx après 5C-R2, et l'épingle E1 rougit.
+# banc à déposer AVEC ces lignes : F2/f2-monat-ist-h.test.js → src/__tests__/t41-c2a/ (5/5 vert sur gel + ces lignes ; lit via quelle(), donc vert avant ET après 5C-R2). Lecteurs larges : en cours.
+
+src/legacy/App.jsx | 585
+--- ANCIENNE (exacte)
+import { seedeDemoLohn } from "../modules/lohn/repository.js";
++++ NOUVELLE
+import { seedeDemoLohn } from "../modules/lohn/repository.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; const monatIstAn=()=>{try{return stammSchalterAn("statistik.monat_ist_h");}catch{return false;}};   // F2 (train 41, BA-07 F9) : la colonne « Ist h » de Monat & Statistik, AUS par défaut
+
+src/legacy/App.jsx | 12527
+--- ANCIENNE (exacte)
+function MonatView({data,drole,toast,goto,
++++ NOUVELLE
+function MonatView({data,drole,toast,goto,ist=null,befund=null,   /* BA-07 F9 : l’Ist à côté du plan (heures seules, aucun montant) */
+
+src/legacy/App.jsx | 12579
+--- ANCIENNE (exacte)
+      maN:Object.keys(perMA).length};},[list,sd]);
++++ NOUVELLE
+      maN:Object.keys(perMA).length};},[list,sd]); const istAn=monatIstAn(); const istH=useMemo(()=>(istAn?istStundenJeMitarbeiter(list,istVonQuelle(befund,ist)):{perMA:{}}),[istAn,list,ist,befund]);   /* F2 (BA-07 F9) : heures seules, aucun montant */
+
+src/legacy/App.jsx | 12628
+--- ANCIENNE (exacte)
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
++++ NOUVELLE
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{istAn&&<th className="r">{tt("Ist h")}</th>}</tr></thead>
+
+src/legacy/App.jsx | 12631
+--- ANCIENNE (exacte)
+              <td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>
++++ NOUVELLE
+              <td className="r pet">{fmtH(v.net)}</td>{istAn&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst?<small className="muted"> · {istH.perMA[n].ohneIst}× {tt("Plan")}</small>:null}</td>}</tr>))}</tbody></table></div>
+
+src/legacy/App.jsx | 12632
+--- ANCIENNE (exacte)
+        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
++++ NOUVELLE
+        <div className="hint" style={{marginTop:8}}>{tt(istAn?"Netto h: Stunden aus dem Plan. Ist h: bestätigte Ist-Zeit, sonst Plan (n× Plan). Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).":"Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
