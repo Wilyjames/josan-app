@@ -15,6 +15,9 @@
 --   ② public.d8_zuweisungen_zu_garde() + trg_000_d8_zu (BEFORE INSERT OR UPDATE OR DELETE, for each row) :
 --      sous AN, une session CLIENT (JWT présent, rôle ≠ service_role) → 42501 « zuweisungen ist stillgelegt (D8) ».
 --      Sans JWT (migration, semis) ou service_role : passe. Sous AUS (clé absente) : rend new/old AVANT toute lecture.
+--      Écriture INDUITE (pg_trigger_depth() > 1 : déclencheur d'une autre table, cascade ON DELETE des FK) : passe.
+--      Donc sous AN, modifier ou supprimer une Schicht / un Mitarbeiter liés à une zuweisung reste possible
+--      (relecture s-droits37 …iujt : sans cela, update schichten.version et delete schichten → 42501).
 --      Garde exécutable par PERSONNE (REVOKE). Nommée trg_000_… : avant les déclencheurs trg_00…/trg_99 de la table.
 --   Les 14 déclencheurs existants de zuweisungen restent (inertes : plus d'écrivain client sous AN). Aucune policy changée.
 -- ORDRE D'ALLUMAGE CONSEILLÉ : d8:ohne_zuweisungen (433070/433080) d'abord, puis d8:zuweisungen_zu ; staging d'abord.
@@ -54,6 +57,11 @@ begin
   if not public.d8_zuweisungen_zu() then
     return case when tg_op = 'DELETE' then old else new end;
   end if;
+  -- écriture INDUITE (un autre déclencheur, ou la cascade ON DELETE des FK schicht_id / mitarbeiter_id) :
+  -- ce n'est pas le geste du client sur zuweisungen, elle passe (relecture s-droits37 …iujt).
+  if pg_trigger_depth() > 1 then
+    return case when tg_op = 'DELETE' then old else new end;
+  end if;
   -- hors session client (migration, semis, service_role) : rien à juger
   v_claims := coalesce(current_setting('request.jwt.claims', true), '');
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then
@@ -65,7 +73,7 @@ end;
 $$;
 revoke all on function public.d8_zuweisungen_zu_garde() from public, anon, authenticated, service_role;
 comment on function public.d8_zuweisungen_zu_garde() is
-  'D8 étape 6 (14.11.2026) : sous read_from["d8:zuweisungen_zu"] = "an", refuse (42501) toute écriture CLIENT dans zuweisungen ; service_role et sessions sans JWT passent. Aucune suppression.';
+  'D8 étape 6 (14.11.2026) : sous read_from["d8:zuweisungen_zu"] = "an", refuse (42501) toute écriture CLIENT directe dans zuweisungen ; service_role, sessions sans JWT et écritures induites (déclencheur, cascade FK) passent. Aucune suppression.';
 
 drop trigger if exists trg_000_d8_zu on public.zuweisungen;
 create trigger trg_000_d8_zu

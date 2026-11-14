@@ -3,7 +3,9 @@
 //  clients SOUS read_from["d8:zuweisungen_zu"] = "an" (AUS = aujourd'hui).
 //  ① AUS : un client écrit zuweisungen comme SANS la migration (insert, update, delete) ;
 //  ② AN : client → 42501 (insert, update, delete) ; service_role et session sans JWT passent ;
-//  ③ d8_zuweisungen_zu() et la garde : anon et authenticated → 42501 ; rejouée : identique.
+//  ③ d8_zuweisungen_zu() et la garde : anon et authenticated → 42501 ; rejouée : identique ;
+//  ④ écritures INDUITES (relecture s-droits37 …iujt) : sous AN, un client modifie (version) et supprime
+//     une Schicht qui a une zuweisung, quelle que soit d8:ohne_zuweisungen (trg_50 / cascade FK passent).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -104,5 +106,33 @@ describe("D8 433090 · zuweisungen à l'arrêt pour les clients, sous AUS", () =
     await spielen(mit, MIG);
     expect(await md5()).toBe(vor);
     expect(vor.endsWith("1")).toBe(true);
+  }, 120000);
+
+  it("④ écritures induites : sous AN, version +1 et delete d'une Schicht liée à une zuweisung passent", async () => {
+    const SCH2 = "00000000-0000-4000-8000-0000000d8502", ZW2 = "00000000-0000-4000-8000-0000000d8202";
+    const monde = async (zu, ohne) => {
+      await mit.exec("begin"); await mit.exec("set local session_replication_role = replica");
+      await mit.query("delete from public.zuweisungen where id = $1", [ZW2]);
+      await mit.query("insert into public.schichten (id, baustelle_id, datum, status, version) values ($1, $2, '2026-12-02', 'geplant', 1) on conflict (id) do update set version = 1, status = 'geplant'", [SCH2, BAU]);
+      await mit.query("insert into public.zuweisungen (id, schicht_id, mitarbeiter_id, status) values ($1, $2, $3, 'offen')", [ZW2, SCH2, MA]);
+      const v = {}; if (zu) v["d8:zuweisungen_zu"] = "an"; if (ohne) v["d8:ohne_zuweisungen"] = "an";
+      await mit.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = (coalesce(public.app_config.value, '{}'::jsonb) - 'd8:zuweisungen_zu' - 'd8:ohne_zuweisungen') || excluded.value", [JSON.stringify(v)]);
+      await mit.exec("commit");
+    };
+    const client = async (sql) => {
+      await mit.exec("begin");
+      try { await mit.query("select set_config('request.jwt.claims', $1, true)", [CLIENT]); await mit.query(sql, [SCH2]); await mit.exec("rollback"); return "ok"; }
+      catch (e) { await mit.exec("rollback"); return e.code; }
+    };
+    const r = {};
+    for (const [n, zu, ohne] of [["AUS/AUS", false, false], ["zu AN / ohne AUS", true, false], ["zu AN / ohne AN", true, true]]) {
+      await monde(zu, ohne);
+      r[n] = [await client("update public.schichten set version = version + 1 where id = $1"), await client("delete from public.schichten where id = $1")];
+    }
+    expect(r).toEqual({ "AUS/AUS": ["ok", "ok"], "zu AN / ohne AUS": ["ok", "ok"], "zu AN / ohne AN": ["ok", "ok"] });
+    // le geste DIRECT du client reste refusé sous AN
+    expect(await client("delete from public.zuweisungen where schicht_id = $1")).toBe("42501");
+    await schalter(mit, false);
+    await mit.query("update public.app_config set value = value - 'd8:ohne_zuweisungen' where key = 'read_from'");
   }, 120000);
 });
