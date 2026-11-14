@@ -50,3 +50,9 @@ e) Les 3 clés `abschluss:*` : allumage au 43 avec le plan paie (PLAN-5 §108) ;
 - d) ma/lnZiel.js (33) : C-LN (lnp3) porte 33 entier, C-MA (ma-a) prête le fichier par le bus.
 - e) 3 clés abschluss:* : AUS, allumage par M4 au 43 ; echtzeitKarte.js jamais touché.
 - PhaseCSchirme.jsx : C-QM (31/32) d'abord, C-LN (P74) ensuite, sur le même fichier.
+
+## 4. CORRECTION (M3.lohnein, 09:5xZ) — R5 EST DÉJÀ EN PROD : rien à réécrire
+Vérifié en lecture seule pendant la fiche de lot : les 19 corrections ont été RÉÉCRITES sous le marqueur `FAUTE-A2-partiels-<n>` par m2/a2-durch-min4-1113 @4b95fd55cf (train 38, commit 9075320e3e) — c'est pour ça que la recherche de PLAN-5 par les noms de la branche (`grund_pflicht`, `offenFrueher`…) trouvait 0.
+Par correction : 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 28, 29, 30, 31, 32, 33, 36 → marqueur + banc présents dans la PROD @86cba9abef et dans le candidat gel @e80fdb44ef (mêmes fichiers que la branche ; 14 dans lib/ketten/ketteKompass.js ; 26 aussi DurchfuehrungBoard.jsx). 35 → le texte « Dringend » de la prod dit déjà la règle (« überfällig, bis morgen fällig, krank gemeldet oder seit 2 Tagen offen », warteschlange.js:306).
+Interrupteurs de la prod (à la place de ceux de la branche) : `abschluss.laufender_monat_zu` (20), `abschluss.erzwungen_mit_notiz` (25), `konstatPflicht` passé par LohnBereich (21), `durchfuehrung.befehl_ueberschreibungen` (26), `ketten.ja_an_ersatz` (13)…
+→ PROPOSITION : R5 = « déjà en prod » (comme a/l-refus-9b) ; AUCUN couloir ne réécrit ; seul reste l'ALLUMAGE de leurs clés au 43. La branche m2/a2-partiels-mineures-1113 ne se fusionne pas. Les §1–§3 ci-dessus sont caducs.
