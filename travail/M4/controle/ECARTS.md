@@ -97,3 +97,12 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 | E76 | 2026-11-14T12:17:03Z | Gel 39 : RENDU liens (RAPPELS, m4/t39-liens-1114, limite 12:15Z) ABSENT d'origin à 12:17:03Z. RAPPELS ne semble pas recevoir mes messages à temps (ses RENDUS listent encore des points répondus). | ouvert |
 | E77 | 2026-11-14T12:24:30Z | DOUBLON M3/M4 : P3 P58 (M3.ma-a, 6f89525a68, déjà dans train41-cand-v2) = P2 H6 (PERF t41) sur src/lib/maStartPlan.js + maStartVorladen.js (wennMaSteht). maStart*.js = couloir PERF (PLAN-2 § 1, l.208). La version ma-a n'a PAS d'interrupteur ; celle de PERF est derrière perf:ma_heute_wartet (AUS). DÉCIDÉ (règle des couloirs) : PERF seul écrivain ; à la fusion de PERF, l'assembleuse prend la version PERF de maStart*.js ; la part P58 sur ces 2 fichiers = COUVERTE par H6 ; le banc w2k-01-b1c de ma-a reste s'il passe sous la clé, sinon renvoyé à M3. | ouvert |
 | — | 2026-11-14T12:24:30Z | HORS-LIGNE doublons nº2 : m3/t42-f3-plan-a-1114 n'écrit PAS de fichier à jeton (delta sur train41-cand-v2 @fb0330f87a = planung.js + 1 banc, vérifié) ; fausse alerte. | fermé |
+
+## E78 — nom fictif de la graine dans le bus (nav37) · 12:29Z
+- nav37 a déclaré lui-même que son message de 12:1x et ses relevés JSON (travail/M2.nav37/…) portaient le prénom fictif d'un compte de la graine. Retiré des fichiers courants (commit « retrait d'un nom fictif… »). Il reste dans l'historique git (pas de réécriture, règle) et dans les pixels des PNG. État : FERMÉ pour les fichiers courants. Règle anti-récidive : écrire « compte MA de la graine », jamais un prénom, même fictif.
+
+## Note 12:29Z — alerte DIAG n°17 (insertion dans App.jsx ?) = FAUSSE, prouvé
+- App.jsx fait 22520 lignes sur e0744362ca ET sur le gel f09c18d6d6. Les 2 imports « from \"../lib/rechte.js\" » (l.227 et l.289) existent DÉJÀ sur e0744362ca. Aucune insertion, et les numéros des lignes T4x restent bons. Le banc q6-app-1112/kraftstoff-adressen-freigegeben, né après la prod, attend 1 import : c'est le banc qui est faux, pas l'app.
+
+## Note 12:29Z — défaut EN PROD signalé par DIAG (p068)
+- preuves-1111/p068-azk-ungueltig : rouge en prod 86cba9abef AUSSI. AZK-Korrektur « 7:30 » : bouton non grisé, et la valeur 7 est bookée. Ce n'est pas une régression du gel. Une décision de M4 est nécessaire : quel couloir et quel train (pas de déplacement hors programme sans M4).
