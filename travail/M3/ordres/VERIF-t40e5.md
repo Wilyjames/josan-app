@@ -2,7 +2,7 @@
 
 Références : PROD = origin/coord/train-ecrans-5 @86cba9abef ; 39 = origin/a/train39b-1113 @536a7f2678. Auteur : M3.t40e5, 14.11.2026, git seul (git grep, git show, git log -S ; aucune fusion, aucun commit de code, aucune lecture du staging ni de la prod).
 Verdicts : **EN PROD** (preuve fichier:ligne @86cba9abef) / **AU 39** (preuve dans a/train39b-1113) / **PAS EN PROD** (branche@tête, sinon « jamais écrit »). Une valeur d'interrupteur ou une mesure en prod n'est pas lisible ici : la ligne le dit, et juge seulement le code.
-Ordre : d'abord les défauts hoch de rech (§1), puis toutes les lignes À VÉRIFIER de gf38 (§2), puis le reste de rech (§3, au fil de l'eau). Aucun nom, aucun montant.
+Partage (M3 05:52Z) : gf38 est relu par paiea39 ; ce fichier ne traite que les NON VÉRIFIÉ d’ORDRES-rech.md — §1 les hoch, §3 les mittel et klein, au fil de l’eau. Aucun nom, aucun montant.
 
 ## 1. ORDRES-rech.md — lignes NON VÉRIFIÉ de gravité hoch (relues dans le code)
 
@@ -58,3 +58,11 @@ Ordre : d'abord les défauts hoch de rech (§1), puis toutes les lignes À VÉRI
 | ORDRES-rech.md:273 · 01-B8 | textes d'erreur techniques à la confirmation | **EN PROD** — même correctif que K4 G7 : src/legacy/App.jsx:3688 (toastText → fehlerKlartext) @86cba9abef. |
 | ORDRES-rech.md:437 · 21-F9 | l'Audit-Mappe lit les semaines une par une | **EN PROD** — lecture groupée (wochenLesen) : src/modules/audit/mappeQuellen.js:220 (et la note :213) @86cba9abef. |
 | ORDRES-rech.md:448 · 26-F7 | uebersicht() sans drole rend tout | **PAS EN PROD** — limite assumée et écrite dans le code : src/modules/koordination/repository.js:217-221 @86cba9abef (« un drole vide passe ») ; aucune branche ne la ferme. |
+| ORDRES-rech.md:113 · 03-H3 | le MA lit toutes les confirmations (state:conf2) | **EN PROD** — même cause et même preuve que 01-B3 (ligne 107) : supabase/migrations/20261106120000_droits_fuites_b1_ma_eigene_zeilen.sql:68 @86cba9abef. |
+| ORDRES-rech.md:123 · 08-B3 | le MA lit Unterkunft (loyer, noms) | **EN PROD** — même preuve que la ligne 313 : supabase/migrations/20261108100000_kv_droits_projektionen.sql:74 @86cba9abef. |
+| ORDRES-rech.md:442 · 26-F1 | rappels d'échéance jamais envoyés | **EN PROD** — même preuve que K4 G27 (ligne 81) : src/modules/todo/components/erinnerungenAusloesen.js:28 @86cba9abef. |
+| ORDRES-rech.md:298 · 05-M2 | deux autorités de droit pour le même plan (planifier oui, envoyer non) | **EN PROD** — le bouton d'envoi juge par la même règle que la saisie (darfSchreiben("plan")) : src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:25 et :34 @86cba9abef. |
+| ORDRES-rech.md:304 · 06-M1 | la suppression globale passe sans contrôle du rôle (darfKaskade(null) → ok) | **EN PROD** — rôle inconnu = REFUS : src/lib/baustelleCascade.js:101 (hotfix 06.11, « aucun rôle connu = REFUS ») @86cba9abef. |
+| ORDRES-rech.md:390 · 17-M4 | le verrou de mois clos s'ouvre sur une erreur de lecture (fail-open) | **PAS EN PROD** — toujours fail-open au moins ici : src/modules/verwaltung/repository.js:309-310 (« catch { zu = false; } ») @86cba9abef ; aucune branche ne le ferme. |
+| ORDRES-rech.md:278 · 02-M1 | le MA ne peut pas retirer sa propre demande ouverte | **EN PROD** — src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:36 (« Antrag zurückziehen? ») @86cba9abef. |
+| ORDRES-rech.md:336 · 10-M4 | l'avertissement « TANKBELEG FEHLT » du MA ne mène nulle part | **EN PROD** — le héros carburant du MA porte l'avertissement et son action : src/modules/kraftstoff/components/KraftstoffHeld.jsx:2 (LAUF 4, fenêtre MA) @86cba9abef. |
