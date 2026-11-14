@@ -1,0 +1,16 @@
+# Gel 39 @f09c18d6d6 — rouges des bancs de porte, comparés (M4)
+Mesure M4 : mêmes fichiers joués sur la prod (86cba9abef), l'ancienne tête (cad00277cf) et la tête (f09c18d6d6).
+
+| banc | prod | cad00277cf | f09c18d6d6 | porteur | décision |
+|---|---|---|---|---|---|
+| kontrollen ① ⑦ | vert | rouge | rouge | M5 B | à corriger AU GEL (DIAG : pas la famille E71) |
+| kontrollen ③ | vert | vert | ROUGE NEUF | M5 B | neuf avec B : unterkunftZuordnungRepository.beenden#MISSING REASON attendu « gruen », reçu « ohne » |
+| kontrollen-motif ④ ⑤ | vert | vert | ROUGE NEUF | M5 B | neuf avec B : GESTEN.length = 0 (attendu > 3000), aucune collision |
+| liens ④ ⑩ | vert | rouge | vert | — | fermés par le gate-sweep de B |
+| liens ⑧ | vert | rouge | rouge | RAPPELS | au gel, branche m4/t39-liens-1114 |
+| liens ⑦ | ROUGE | rouge | rouge | — | dette de prod, déclarée |
+| leser-anker-poser ⑬ | ROUGE | rouge | rouge | — | dette de prod, déclarée |
+| t36 e1-maplan, e1-stammdaten | vert | rouge | rouge | M3 (design-stamm5) | empreintes à régénérer au gel |
+| w2-datenschicht P04 ×2 | vert | rouge | rouge | — | il faudrait régénérer echtzeitKarte.js ; la règle dure « jamais dans un lot » l'interdit ; rouge DÉCLARÉ, question posée au propriétaire. Conséquence : quelques clés relancent toutes les requêtes (au plus une fois par 15 s), pas de faute de donnée |
+| verw-c-sondes | absent | rouge | rouge | nav37 / porte | banc de lanceur (lanceur-sur.sh + SONDES_DIST), famille E66, ne se joue pas dans un vitest ordinaire |
+Build : vert.
