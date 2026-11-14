@@ -1213,3 +1213,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Verrou woche_archivieren → aus tenu ; geste M6 pas encore rendu (lenteur-40/ : lectures prod seulement).
 - PERF bissection (wvv2) : 39 sans régression client mesurable ; seule régression = 40 f820bc97a4 (+650 ms). « Lent depuis le 39 » à chercher côté prod (volumes 71 Mo, pg_stat_statements, clés allumées, verrou d'auth au téléphone) → lectures M6.
 - Hotfix @613c0fcc28 : IDs = abMaId (banc 3 cas rouge→vert 12/12). « wie gemeldet » du Wochenplan (App.jsx l.10836, l.16094) : HORS, à noter pour ABGERECHNET-PARTOUT (APRES-43).
+
+## 2026-11-14T23:16:24Z — passe 23:15Z (M6.CTRL)
+- Verrou woche_archivieren → aus : AUCUN geste de M6 depuis 23:03Z (M4 lit « an » à 23:12Z). Relance URGENT à M6.
+- PERF 76na : avec les 427 clés de prod, le client 39 ≈ avant le 39 ; le 40 +500 ms (f820bc97a4) ; allumages du jour sans effet ; piste forte « ultra lent » = RPC Dokumente côté SERVEUR (pgss) → différentiel M4 23:12:59Z / 23:22Z, puis explain par A.mig sur ordre M4.
+- M4 9oio : la PAIE suit aussi abgerechnet (vide = personne, exception Doppelschicht) → ABGERECHNET-PARTOUT = changement de paie EN TRAIN ; préalable : comptage par semaine par M6 (nombres seuls) dans pose/logs/abgerechnet-partout/. Ambiguïté hkzm/9oio sur les textes « wie gemeldet » posée à M4.
