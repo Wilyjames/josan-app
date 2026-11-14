@@ -122,7 +122,16 @@ async function bauen() {
 // Importe zeigen absolut auf die Originale.
 function tmpKopie(pfad, code, marke) {
   const dir = path.dirname(pfad);
-  const abs = code.replace(/(from\s+|import\()(["'])\.\/([^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(dir, rel)).href + q);
+  // 14.11.2026 · r355 ③ — LA COPIE SUIT *TOUS* LES IMPORTS RELATIFS, PAS SEULEMENT « ./ ».
+  //  Mesuré sur m4/t41-a11y-p87-schalter-1114 @31335f791b : src/styles/responsiveGesamtSchalter.js:23
+  //  importe « ../data/backendFlag.js » — la premiere feuille de src/styles qui regarde HORS du dossier
+  //  (les 50 autres « ../ » de src/styles sont dans des __tests__, que ③ ne charge pas). Le motif ne prenait
+  //  que « ./ » : la copie gardait le « ../ » tel quel et, depuis le temp du systeme, il ne mene nulle part
+  //  → « Cannot find module '../data/backendFlag.js' », et ③ tombait avant de mesurer quoi que ce soit.
+  //  Les deux formes sont donc rendues absolues sur le dossier du FICHIER (path.resolve absorbe les « .. »).
+  //  `copier`, plus bas, fait l'inverse par necessite : il ne rend absolus que les « ../ », ses freres « ./ »
+  //  etant copies a cote. Les deux moities ensemble couvrent les deux formes.
+  const abs = code.replace(/(from\s+|import\()(["'])(\.{1,2}\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.resolve(dir, rel)).href + q);
   const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "r355-css-")), path.basename(pfad).replace(/\.js$/, marke + ".js"));
   fs.writeFileSync(tmp, abs);
   return tmp;

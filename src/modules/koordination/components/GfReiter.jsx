@@ -9,7 +9,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { GF_REITER, GF_REITER_START } from "../gfKontrolle.js";
 
-export default function GfReiter({ Innen, p }) {
+export default function GfReiter({ Innen = null, p = null } = {}) {
   const [reiter, setReiter] = useState(GF_REITER_START);
   return (
     <div data-anker="gf38.reiter">
@@ -19,7 +19,7 @@ export default function GfReiter({ Innen, p }) {
             className={reiter === id ? "btn-prim" : "btn-ghost"} style={{ minHeight: 44 }} onClick={() => setReiter(id)}>{tt(label)}</button>
         ))}
       </div>
-      <Innen key={reiter} {...p} view={reiter} />
+      {typeof Innen === "function" ? <Innen key={reiter} {...(p || {})} view={reiter} /> : null}   {/* sans hôte (rendu seul, banc audit-schirm-rendu) : les onglets, rien dessous */}
     </div>
   );
 }

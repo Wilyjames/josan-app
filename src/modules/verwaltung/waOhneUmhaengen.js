@@ -29,7 +29,7 @@ export function waOhneKarteUmhaengen(karte, alt, neu, id) {
     if (karte[ziel] !== undefined && typeof karte[ziel] !== "string") continue;
     const liste = teile(karte[k]);
     const mit = liste.filter(eigen), bleibt = liste.filter((x) => !eigen(x));
-    if (karte[ziel] !== undefined && !mit.length) continue;
+    if (!mit.length) continue;   //  14.11 (relecture a2-droits, quatre yeux) : rien à emporter = rien à écrire. La garde ne tenait que le cas « la clef neuve existe déjà » ; sans elle, un renommage qui ne déplace RIEN posait `aus[ziel] = ""` — une clef vide, donc une réponse jamais demandée — et comptait zahl++, ce qui faisait écrire la carte et journaliser un renommage pour rien. Le SQL jumeau (wa_ohne_umbenennen_karte, 20261113432950) juge déjà ainsi.
     aus[ziel] = [...new Set([...(karte[ziel] !== undefined ? teile(karte[ziel]) : []), ...mit])].join(",");
     if (mit.length) aus[k] = bleibt.join(",");
     zahl++;

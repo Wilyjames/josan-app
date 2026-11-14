@@ -24,7 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
-import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
+import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js";   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -249,15 +249,15 @@ export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.ang
 //                        par Einsatzzeitraum.
 //  Rétrocompatibilité : un rec v1 sans champ `quelle` = fourni par le Sakra.
 // ------------------------------------------------------------
-export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"];
+export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"]; /* P75 · QCM D6 (AN ln:digital_hinweis) : der Satz zu « Digital » — eine Stelle für Tafel und Postfach */ export const DIGITAL_HINWEIS = "Digital: Leistungsnachweis aus dem Plan, Unterschrift in der App. Kein Upload und keine Eingabe durch den Mitarbeiter."; export const DIGITAL_ZUSATZ = "Unterschrift in der App, kein Upload des Mitarbeiters";
 export const LN_QUELLE_META = {
   sakra:       { label: "Sakra",         kurz: "SA",  ic: "🦺" },
   mitarbeiter: { label: "Mitarbeiter",   kurz: "MA",  ic: "👷" },
-  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" },
+  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" }, plan: { label: "Digital", kurz: "DIG", ic: "✍", hinweis: DIGITAL_HINWEIS, zusatz: DIGITAL_ZUSATZ },   // P75 · QCM D6 : in der App unterschrieben bleibt « Digital » — nicht « Sakra » ; lu par quelleMeta sous AN seulement
 };
 /** Source d'un LN (défaut rétrocompatible : 'sakra' pour les recs v1). */
 export const quelleVon = (rec) => (rec && rec.quelle) || "sakra";
-export const quelleMeta = (q) => LN_QUELLE_META[q] || LN_QUELLE_META.sakra;
+export const quelleMeta = (q) => (q === "plan" && !lnDigitalHinweisAn() ? null : LN_QUELLE_META[q]) || LN_QUELLE_META.sakra;   // P75 · QCM D6 : AUS ln:digital_hinweis = « plan » s'affiche comme hier (Sakra)
 
 /** Statut v2 dérivé du rec v1 (+ haken plan). Aucune écriture : lecture seule.
  *    absent / st vide  → 'akzeptiert' si le Schicht porte déjà le haken (LN

@@ -7,12 +7,17 @@
 //   ① AN : l'état d'avant revient intact (rouge sans le patch) ;
 //   ② AN : sans état d'avant, la clé part ;
 //   ③ AUS (défaut) : le retour d'hier — ré-bestaetigen, le Zeitraum se perd.
+//   ④⑤ GATE SWEEP ⑤ « MISSING REASON » (rouge neuf du registre, 14.11) : la porte
+//      `zuruecksetzen` ne réclamait AUCUN motif, alors que ses deux soeurs du même
+//      magasin, `ablehnen` et `aufheben`, le réclament depuis toujours. Le seul
+//      appelant vivant en donne un (rechnungInsPlan.js l.56, « Plan nicht
+//      gespeichert: … ») : l'exiger ne casse donc rien et ferme le trou.
 //  Données inventées. Aucun nom réel.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { rechnungZuordnenMitPlan } from "../../modules/ln/rechnungInsPlan.js";
-import { lnRechnungRueckwegSetzen } from "../../modules/ln/rechnungRepository.js";
+import { lnRechnungRueckwegSetzen, rechnungRepository } from "../../modules/ln/rechnungRepository.js";
 
 const KEY = "state:rechnungzuordnung";
 const k = "02.11-08.11|3";
@@ -43,5 +48,25 @@ describe("P3 P40 (part ln) · retour arrière de la Zuordnung quand le plan refu
     const nachher = (await sGet(KEY, {}))[k];
     expect(nachher).toMatchObject({ nr: "R1", betrag: 100 });
     expect(nachher.zr_von).toBeUndefined();
+  });
+
+  // ────────────────────────────────────────────────────────────────
+  //  ⑤ du Gate Sweep : LE MOTIF EST OBLIGATOIRE, comme chez les soeurs.
+  //  ROUGE AVANT : `zuruecksetzen` écrivait sans motif, en silence.
+  // ────────────────────────────────────────────────────────────────
+  it("④ sans motif, la porte REFUSE — et n'écrit rien", async () => {
+    await sSet(KEY, { [k]: VORHER });
+    await expect(rechnungRepository.zuruecksetzen({ key: k, vorher: VORHER, akteur: "B (fiktiv)",
+      baustelle: "Bst Fiktiv", grund: "", tage: [0] })).rejects.toThrow("Grund ist Pflicht");
+    await expect(rechnungRepository.zuruecksetzen({ key: k, vorher: VORHER, akteur: "B (fiktiv)",
+      baustelle: "Bst Fiktiv", grund: "   ", tage: [0] })).rejects.toThrow("Grund ist Pflicht");
+    expect((await sGet(KEY, {}))[k]).toEqual(VORHER);   // le magasin n'a pas bougé
+  });
+
+  it("⑤ avec un motif, elle passe — et le vrai appelant en donne toujours un", async () => {
+    await sSet(KEY, {});
+    await rechnungRepository.zuruecksetzen({ key: k, vorher: VORHER, akteur: "B (fiktiv)",
+      baustelle: "Bst Fiktiv", grund: "Plan nicht gespeichert: fiktiv", tage: [0] });
+    expect((await sGet(KEY, {}))[k]).toEqual(VORHER);
   });
 });

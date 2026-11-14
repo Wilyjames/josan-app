@@ -388,6 +388,13 @@ const _rechnungRepositoryRoh = {
    *  cloche (rien de neuf n'est attribué). `vorher` absent : la clé part.
    *  Appelé seulement sous l'interrupteur ln:rechnung_rueckweg (AUS par défaut). */
   async zuruecksetzen({ key, vorher = null, akteur, baustelle, grund = "", tage = null }) {
+    // GATE SWEEP ⑤ « MISSING REASON » (14.11.2026, registre du 41) — LE MOTIF EST
+    // OBLIGATOIRE, comme chez `ablehnen` (l.298) et `aufheben` (l.364) du même
+    // magasin. Il manquait ici seul, et le Verlauf recevait alors `grund: ""` :
+    // un retour arrière muet, impossible à relire six mois plus tard. Le seul
+    // appelant vivant en donne déjà un (rechnungInsPlan.js : « Plan nicht
+    // gespeichert: … »), donc rien ne se ferme qui était ouvert.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 28.10.2026 · erlaubt, aber verfolgt : le mois clos du Kasten (et du Zeitraum d'avant) se note.
     const zu = await geschlosseneMonate(...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage));

@@ -77,6 +77,8 @@ describe("gf38 L6 · menu GF", () => {
     expect(gesehen).toEqual(["gfaufgaben"]);
     for (const [id] of GF_REITER) expect(html).toContain(`data-anker="gf38.reiter.${id}"`);
     expect(html).toContain('aria-selected="true" data-anker="gf38.reiter.gfaufgaben"');
+    const seul = renderToStaticMarkup(createElement(GfReiter, {}));   // rendu sans hôte (audit-schirm-rendu) : ne tombe pas
+    expect(seul).toContain('data-anker="gf38.reiter"');
   });
 
   it("GfCockpit : l'enveloppe rend le cockpit d'aujourd'hui hors onglets (même élément AUS)", () => {
