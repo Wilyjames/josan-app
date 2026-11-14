@@ -650,10 +650,10 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
         return oa !== ob ? oa - ob : a2.key.localeCompare(b2.key);
       })) {
         if (genug <= 0) break;
-        if (!frischGelesen(z.key)) continue;     // pas relue : on n'y touche pas
-        const raus = z.wert.slice(0, Math.min(genug, z.wert.length));
+        let wert = z.wert; if (!frischGelesen(z.key)) { const frisch = await sGet(z.key, null); if (!frischGelesen(z.key)) continue; wert = Array.isArray(frisch) ? frisch : []; } if (!wert.length) continue;   /* F3 (n°484-PAQUET, 25.10.2026 ; repris de lot-n484-paquet @0871a980d9) : `liveScheiben()` lit PAR PRÉFIXE et `sGetPraefix` ne pose AUCUNE version — `frischGelesen(z.key)` était donc toujours faux et le corps de cette boucle ne drainait JAMAIS rien : cent actes faisaient cent écritures d'archive là où le paquet de cinquante en promet deux. La garde ne se LÈVE pas, elle se MÉRITE : on relit la tranche par `sGet`, la seule porte qui pose une version ; si cette lecture-là ne vient pas du serveur (hors ligne, repli), on passe comme avant — conserver passe avant borner, une tranche non relue n'est jamais réécrite. Le coût est d'UNE lecture par tranche et par session de page, pas par acte : la version posée tient ensuite. Aucune politique d'éviction ne change : le plus vieux sort d'abord, par paquets de cinquante. */
+        const raus = wert.slice(0, Math.min(genug, wert.length));   // F3 : c'est la valeur RELUE qu'on draine, pas celle du préfixe — l'écriture qui suit (`liveKuerzen`) devient un vrai compare-and-swap contre la version qu'on vient de lire
         ueberlauf = [...ueberlauf, ...raus];
-        liveKuerzen.push({ key: z.key, rest: z.wert.slice(raus.length) });
+        liveKuerzen.push({ key: z.key, rest: wert.slice(raus.length) });
         genug -= raus.length;
         zuviel -= raus.length;
       }
