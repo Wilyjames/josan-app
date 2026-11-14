@@ -1615,6 +1615,10 @@
       "trigger:app_state.trg_17_lohneinstellungen_garde_neu",
       "trigger:dokumente_wache_probe.probe_trg_17_lohneinstellungen_garde"
     ],
+    "20261113433760": [
+      "funktion:kv_familien_befund_markieren(p_anwenden boolean)",
+      "koerper:kv_familien_befund_markieren(p_anwenden boolean)"
+    ],
     "20261113433710": [
       "funktion:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)",
       "koerper:chat_archiv_verrou_pruefen(p_key text, p_neu text, p_alt text, p_rf jsonb)"
