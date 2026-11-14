@@ -22,3 +22,4 @@ anschlaege:nur_besetzte_rollen (clé de fiche sans code en prod) ; à confirmer 
 
 ## F. Décisions de la passation du 10.11 jamais posées au propriétaire
 Mietmaterial (vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch ?) ; fuites F1–F4 lot J (bascule profil par profil) ; statistiques D1, D3–D6 ; historique de groupe d'un membre ré-ajouté ; « sans fonction = Helfer » à confirmer.
+- M-1 (a2-droits, 14.11) : sous josan.intern = on, le Wochenplan écrit schicht_zeilen alors qu'arbzg_tor_faellig rend faux → l'ArbZG ne verrait jamais le plan réel. ArbZG ÉTEINT, donc aucun blocage. À trancher par le propriétaire AVANT tout allumage d8:arbzg_zeilen.
