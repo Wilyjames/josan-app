@@ -1,0 +1,5 @@
+2905ef53dde2  20261113432970_e7_k26_notation_dispo_zusammenfassung.sql
+7774508a6403  20261113432980_e7_k27_6b_note_korrigieren_server.sql
+a95871584944  20261113432990_e7_w1d1_buero_ueberlappung_server.sql
+8f8d94e51c05  20261113433010_e7_k1_ma_schutz_kontoart.sql
+d3f9e2711fe7  20261113433050_e7_k3_meine_dokumente.sql
