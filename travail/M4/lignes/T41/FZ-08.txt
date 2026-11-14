@@ -1,0 +1,45 @@
+# FZ-08 (train 41, C6b) — LIGNES À REMPLACER dans src/legacy/App.jsx — M2.s-droits37
+# base : gel 39 @f09c18d6d6 ; 6 lignes REMPLACÉES, aucune insertion ; App.jsx reste à 22520 lignes.
+# source : 88f77daa3e (a/u-app3-h-1111), + interrupteur ma:meine_meldungen (read_from, "an" = EIN ; AUS par défaut = écran d'hier, la lecture FG ne part pas).
+# bancs qui vont avec : branche m5/t41-c6b-1114 @1a54abcfb2 (fz08-meine-meldungen-schalter-aus, ab11-ab2-0-meine-meldungen-app, ba05-meine-meldungen-pglite, ba05-fg-probleme-eigene-pglite) ; fiche docs/schalter/ma-meine-meldungen.md.
+# vérifié à blanc sur @f09c18d6d6 + branche : avec ces 6 lignes, 4 bancs 14/14 verts, et 62 bancs voisins (MaFahrzeugPanel, MaFahrgemeinschaftPanel, 22520) 671/671 verts ; tentatives 0 ; sans elles, 6 rouges (attendu).
+# schalterAn est déjà importé dans App.jsx (l.289, ../data/backendFlag.js).
+# ORDRE : poser CE fichier AVANT T41/FZ-09.txt (FZ-09 remplace à nouveau l.468 et l.20188 ; son « ancienne ligne » sera la NOUVELLE ci-dessous).
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne (blocs ci-dessous, une ligne chacun)
+
+src/legacy/App.jsx | 438
+--- ANCIENNE (exacte)
+import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
++++ NOUVELLE
+import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js"; import { meineMeldungen } from "../modules/fuhrpark/meineMeldungen.js";
+
+src/legacy/App.jsx | 468
+--- ANCIENNE (exacte)
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js";
++++ NOUVELLE
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
+
+src/legacy/App.jsx | 20188
+--- ANCIENNE (exacte)
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
++++ NOUVELLE
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const meldAn=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:meldAn&&!!clean(name)});const meineFg=meldAn?meineFgMeldungen(fgMeldQ.data||[],{maName:name}):[]; /* BA-05 AB-11 : mes signalements, relus — FZ-08 : seulement sous Schalter ma:meine_meldungen EIN (AUS = rien de plus, aucune lecture) */
+
+src/legacy/App.jsx | 20336
+--- ANCIENNE (exacte)
+  </Sec>);
++++ NOUVELLE
+  {meineFg.length?<div data-anker="fg-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineFg.map(x=><div key={x.id} className="hint" data-id={x.id}>⚠ {tt(x.art)}{x.text?" · "+x.text:""} — <b>{tt(x.status)}</b></div>)}</div>:null}</Sec>);
+
+src/legacy/App.jsx | 20340
+--- ANCIENNE (exacte)
+  const fp=useFuhrpark();
++++ NOUVELLE
+  const fp=useFuhrpark();const meldAnFz=(()=>{try{return schalterAn("ma:meine_meldungen");}catch{return false;}})();const meineMeld=meineMeldungen(fp,{maId:me?.id||null,maName:me?.name||""}); /* BA-05 AB2-0 : mes pannes et demandes, même source que la fiche — FZ-08 : affiché seulement sous Schalter ma:meine_meldungen EIN */
+
+src/legacy/App.jsx | 20450
+--- ANCIENNE (exacte)
+    </Sec>}
++++ NOUVELLE
+    {!fp.laedt&&!fp.fehler&&meldAnFz&&(meineMeld.pannen.length||meineMeld.anfragen.length)?<div data-anker="fuhrpark-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineMeld.pannen.map(x=><div key={"p"+x.id} className="hint" data-id={x.id}>⚠ {tt("Panne")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.beschreibung?" · "+x.beschreibung:""} — <b>{tt(x.status)}</b></div>)}{meineMeld.anfragen.map(x=><div key={"a"+x.id} className="hint" data-id={x.id}>🙋 {tt("Fahrzeug-Anfrage")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.grund?" · "+x.grund:""} — <b>{tt(x.status)}</b>{x.antwort?<> · {x.antwort}</>:null}</div>)}</div>:null}</Sec>}
