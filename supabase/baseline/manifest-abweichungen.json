@@ -1546,6 +1546,16 @@
     "20261113433010": [
       "koerper:app_state_ma_sitzung()",
       "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433220": [
+      "funktion:g38_eine_fiche_ein_konto_ein()",
+      "funktion:g38_eine_fiche_ein_konto_trg()",
+      "funktion:g38_konto_geoeffnet(p_id uuid)",
+      "koerper:app_state_profil_akte_belegt(p_profil uuid)",
+      "koerper:g38_eine_fiche_ein_konto_ein()",
+      "koerper:g38_eine_fiche_ein_konto_trg()",
+      "koerper:g38_konto_geoeffnet(p_id uuid)",
+      "trigger:profiles.trg_08_g38_eine_fiche_ein_konto"
     ]
   },
   "jamais": {
