@@ -582,3 +582,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - rollen m4/t39-rollen-1114@158a2eebc2 : 1 ligne (rechteSpeicher.js:124), attribution 0, base e0744362ca, fusion avec bb2bd27e98 SANS conflit (prouvé). Quatre yeux : SOCLE.
 - PLAN-2 433380 = vrai numéro 433680 (NUMEROS.md l.204). E3 = 433660/433670.
 - sonder.verdienst_je_person : AUCUNE migration ne le donne au teamleiter, mais l'instantané prod du 03.11 l'a. Il a été ajouté par l'écran des droits entre le 28.10 et le 03.11, ce qui contredit la décision du 27.10. → propriétaire, par M4 (retrait par l'écran, jamais en SQL).
+
+## 12:40Z — décisions transmises
+- F4 (VERLAUF, 42) : FEU. Relu sur le 41 v2 @dd012644c6. Reste : fuhrpark:1181, kanal:119, + kanal:147 (même défaut, DÉCIDÉ dans le périmètre de F4). fuhrpark/repository.js et kanalRepository.js n'ont aucun autre écrivain au 41 ni au 42 (prouvé), donc commit sur la branche. Témoin gs0-d3 ② retourné par VERLAUF (M4 12:39Z), sans retirer d'assertion.
+- PERF H7 : OUI de M4, sous conditions. Banc rouge et fiches ; quatre yeux d'a2-droits sur rechte.js et eigene-unterweisungen.js ; verwaltung/repository.js l.531 en lignes T42/H7.txt (écrivain P43 au 41, E54).
+- .wis-kopf et « Mitglie-der » : NON REPRODUITS par nav37 (0 px). A11Y ne pose aucune ligne .wis-kopf. Énoncé sans source.
+- liens : à refaire sur bb2bd27e98 APRÈS les FAKTEN de DIAG (M4 12:39Z).
