@@ -730,3 +730,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:29Z
 - M4 13:28Z : akteNoetig.js + export rechteProfil = PERF H7 (quatre yeux a2-droits) ; C9 retire sa copie ; ordre au 41 : H7 puis C9. Transmis à PERF et ASM-41-42.
+
+## Passe 13:30Z
+- m3/* : 38/38 têtes inchangées.
+- Gel 39 : toujours @2e374e8ba3. kontrollen @88723899cf : verdict SOCLE attendu (relancé à 13:28Z). liens : RAPPELS, après mn8. VERLAUF @055d0426d1 : aucun correctif possible, le défaut n'existe pas (ECARTS 13:28Z).
+- Candidats : 40 @a4a90bc902, 41 @f62eaafd35, 42 @45f75e7dc4 inchangés. Cascade 40→41 pas faite.
+- A.mig : t40-sql 28aed5a3d5, t41 8e204b3cb8, t42 47e640c5c3 inchangées. 432590 pas encore posée.
+- Bloc SYNC 13:29Z, contrôlé par commande (base, 0 trailer, 0 modèle, 0 migration, 0 DELETE) : KS-07 banc acbbe0e5c5 (lignes T41/KS-07.txt présentes), ST-02 091b7917a5, m5/t41-material b2a180bacd, P85 b3e1059131, UK-08 d5258e1c2b, P25 ce7065b35f, aud-d16 cce0c3c37b → passés à ASM-41-42 après la cascade 40.
+- Verrou allumage : aucun allumage en cours ; CTRL tient le verrou.
