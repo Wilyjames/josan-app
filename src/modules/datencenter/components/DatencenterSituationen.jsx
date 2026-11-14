@@ -26,6 +26,8 @@ import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
 import { planSchrittAusfuehren } from "../planSchritt.js";
 import DatencenterPlan from "./DatencenterPlan.jsx";
+import { schalterAn } from "../../../data/backendFlag.js";
+import { PLAN_ERLEDIGT_SCHALTER, planErledigtAnfang, planErledigtMerken } from "../planErledigt.js";   // B5 (14.11) : une etape faite reste faite, sous datencenter:plan_erledigt_bleibt
 import DatencenterAuffaelligkeiten from "./DatencenterAuffaelligkeiten.jsx";
 import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
@@ -57,6 +59,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
   // disparaît quand sa première étape est faite) et les étapes déjà confirmées.
   const [plan, setPlan] = useState(null);
   const [planErledigt, setPlanErledigt] = useState([]);
+  const b5An = schalterAn(PLAN_ERLEDIGT_SCHALTER);   // B5 : AUS, l'ecran repart de zero comme aujourd'hui
   const [zuordnen, setZuordnen] = useState(null);   // { wurzel, name } : « Ziel zuordnen » ouvert
   const s = situationen || { vorschlaege: null, deckung: null, ohneZeiger: [], fehlendeQuellen: null, anzahl: 0 };
   const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielWort(z, zielName)}`;   // 11.11 rev (086 P086-2) : même mot que la fiche
@@ -81,11 +84,11 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
       { toast, ok: "Vorschlag verworfen — im Verlauf dokumentiert." });
     setLaeuft(null);
   };
-  const planOeffnen = (p) => { setPlan(p); setPlanErledigt([]); };
+  const planOeffnen = (p) => { setPlan(p); setPlanErledigt(planErledigtAnfang(p && p.id, b5An)); };   // B5 : on repart de ce qui est deja fait
   const planSchritt = async (schritt) => {
     setLaeuft("plan");
     const r = await planSchrittAusfuehren({ plan, schritt, von: akteur, drole, neuBerechnen });
-    if (r.ausgefuehrt) setPlanErledigt((l) => [...l, schritt.id]);
+    if (r.ausgefuehrt) { setPlanErledigt((l) => [...l, schritt.id]); if (b5An) planErledigtMerken(plan && plan.id, schritt.id); }   // B5 : la marque survit a la fermeture (repere d'ecran, pas une preuve : la preuve est au Verlauf)
     if (r.text) toast && toast(r.text, r.ton);
     setLaeuft(null);
   };
