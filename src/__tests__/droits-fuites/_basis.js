@@ -48,7 +48,7 @@ export async function basisAufbauen({ ohne = [] } = {}) {
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
   await db.exec("set session_replication_role = replica");
   await db.exec("delete from public.role_permissions");
-  await db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(prod.zeilen)]);
+  await db.query("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(prod.zeilen)]); if (!ohne.includes("20261113433000_ld7_lohnfreigabe_brutto_recht.sql") && fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql"))) await db.exec("insert into public.role_permissions (rolle, permission) select rolle, 'lohn.freigabe_brutto_lesen' from public.role_permissions where permission = 'lohn.select' on conflict do nothing");   // L-D7 v2 (433000) : l instantané prod date du 03.11 ; la pose donne ce droit à chaque porteur de lohn.select — le monde du banc rejoue ce geste
   await db.exec("set session_replication_role = origin");
   await db.exec("update public.app_state_ma_schalter set scharf = true, unbekannt_sperren = true; update public.app_state_matrix_schalter set scharf = true");
   for (const [name, k] of Object.entries(KONTEN)) {
