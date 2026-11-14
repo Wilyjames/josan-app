@@ -1127,7 +1127,7 @@ const _ablageRoh = {
    *  @leser korrekturAnfragen src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
-  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null, grundCode = null } = {}) {   // B-06 (K1E-08) : `grundCode` = le code du motif choisi dans la liste du LN (facultatif ; le texte reste la demande)
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null, grundCode = null, schalter = null } = {}) {   // B-06 (K1E-08) : `grundCode` = le code du motif choisi dans la liste du LN (facultatif ; le texte reste la demande)
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
@@ -1148,6 +1148,30 @@ const _ablageRoh = {
     }
     const person = akteurPerson(von);
     if (!person) return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
+    // ------------------------------------------------------------
+    //  14.11.2026 · P52(2) = A18 (décision M4, variante A) — LA DEMANDE « feld »
+    //  EST JUGÉE SOUS « dateien », AVEC UNE EXEMPTION NOMMÉE : celui qui a REÇU
+    //  le document peut signaler un écart (§3.2), même sans ce droit.
+    //
+    //  Jugée ICI et non à la l.1140 : l'exemption se lit sur le DOCUMENT, qui
+    //  n'existe qu'après `liesFuer`. Le bloc du MANAGER ne bouge donc pas d'une
+    //  ligne, et la clause ⑤ de gs0-la-garde-ecartee-ne-juge-rien, qui mesure
+    //  le PREMIER appel de `wacheManager`, le trouve inchangé.
+    //
+    //  CE QUI SE FERME : un PROFIL de la matrice sans « dateien » (un
+    //  `statistiker`) écrivait une demande sur n'importe quel Nachweis de la
+    //  maison, sans l'avoir jamais reçu. CE QUI NE BOUGE PAS : le terrain. Deux
+    //  raisons, toutes deux mesurées — `torwache.js:78` se tait devant tout mot
+    //  hors matrice (« mitarbeiter » compris), et l'exemption nommée couvre le
+    //  profil qui a reçu la pièce. Interrupteur AUS (fin de fichier) : éteint,
+    //  rien ne change.
+    // ------------------------------------------------------------
+    if (a === KORREKTUR_ANFRAGE_ART.FELD && (await feldRechtAktiv({ schalter }))) {
+      const nein = wacheManager("korrekturAnfordern");
+      if (nein && !istEmpfaengerDesDokuments(dok, person)) {
+        return { refus: refus("keine_berechtigung", { grund: nein }) };
+      }
+    }
     if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: a }) };
     if (Array.isArray(zellen) && zellen.length) {
       const G = normGabaritFuerAnfrage(gabarit || gabaritFuerDokument(dok));
@@ -2614,3 +2638,5 @@ function rueckmeldungUrheber(alt, d, von) {
 
 // Import placé ici : les imports ESM sont remontés, leur place dans le fichier ne change rien.
 import { strengAktiv } from "./schonUnterwegsStreng.js";
+// Import placé ici, comme son frère : P52(2) = A18, la demande « feld » sous « dateien » (exemption nommée).
+import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js";
