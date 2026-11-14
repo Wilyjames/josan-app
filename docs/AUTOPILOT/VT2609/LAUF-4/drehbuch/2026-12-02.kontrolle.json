@@ -64,12 +64,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "kette_eroeffnet"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -77,8 +71,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -121,21 +115,20 @@
     },
     {
      "porte": "kettenRepository.vorbereiten",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/ketten/repository.js:728",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "kettenRepository.vorbereiten",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : vorbereiten ne prend aucun grund ; aucun champ de motif ne retient l'écriture"
-    },
-    {
-     "porte": "kettenRepository.vorbereiten",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : vorbereiten ne décide rien seul ; aucune cloche ne part à l'ouverture ni à la mise à jour du contexte, ni Jonas Weber (l'absent), ni Emre Kaya (le remplaçant), ni le Teamleiter ne reçoivent d'avis à ce stade"
     }
    ],
    "deckt": [
@@ -143,8 +136,8 @@
     "kontrolle:kettenRepository.vorbereiten|DOUBLE CLICK",
     "kontrolle:kettenRepository.vorbereiten|IDEMPOTENCE",
     "kontrolle:kettenRepository.vorbereiten|AUDIT",
-    "kontrolle:kettenRepository.vorbereiten|MISSING REASON",
     "kontrolle:kettenRepository.vorbereiten|NOTIFICATION",
+    "kontrolle:kettenRepository.vorbereiten|MISSING REASON",
     "tor:kettenRepository.vorbereiten"
    ],
    "banc": {
@@ -6530,9 +6523,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1237)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1239)",
    "tor": "dokumentationRepository.archivListe",
-   "torOrt": "src/modules/dokumentation/repository.js:1237",
+   "torOrt": "src/modules/dokumentation/repository.js:1239",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6564,9 +6557,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1119)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1121)",
    "tor": "dokumentationRepository.fuerEmpfaenger",
-   "torOrt": "src/modules/dokumentation/repository.js:1119",
+   "torOrt": "src/modules/dokumentation/repository.js:1121",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6613,9 +6606,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:950)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:952)",
    "tor": "dokumentationRepository.regelnLesen",
-   "torOrt": "src/modules/dokumentation/repository.js:950",
+   "torOrt": "src/modules/dokumentation/repository.js:952",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6647,9 +6640,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:994)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:996)",
    "tor": "dokumentationRepository.zusammenstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:994",
+   "torOrt": "src/modules/dokumentation/repository.js:996",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7268,6 +7261,74 @@
    "text": "Le Master appelle la porte de lecture « fgVorschlagRepository.roh » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.bestaetigte#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.bestaetigte, src/modules/lohn/fuhrparkAbzug.js:70)",
+   "tor": "fuhrparkAbzugRepository.bestaetigte",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:70",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkAbzugRepository.bestaetigte"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « fuhrparkAbzugRepository.bestaetigte » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.uebersicht#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.uebersicht, src/modules/lohn/fuhrparkAbzug.js:62)",
+   "tor": "fuhrparkAbzugRepository.uebersicht",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:62",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkAbzugRepository.uebersicht"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « fuhrparkAbzugRepository.uebersicht » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|fuhrparkRepository.einstellungen#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -7276,9 +7337,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungen, src/modules/fuhrpark/repository.js:1649)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungen, src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.einstellungen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1649",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7310,9 +7371,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.liste, src/modules/fuhrpark/repository.js:1648)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.liste, src/modules/fuhrpark/repository.js:1668)",
    "tor": "fuhrparkRepository.liste",
-   "torOrt": "src/modules/fuhrpark/repository.js:1648",
+   "torOrt": "src/modules/fuhrpark/repository.js:1668",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7344,9 +7405,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.uebersicht, src/modules/fuhrpark/repository.js:1647)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fuhrparkRepository.uebersicht, src/modules/fuhrpark/repository.js:1667)",
    "tor": "fuhrparkRepository.uebersicht",
-   "torOrt": "src/modules/fuhrpark/repository.js:1647",
+   "torOrt": "src/modules/fuhrpark/repository.js:1667",
    "lesung": true,
    "eingabe": {
     "lesung": []

@@ -8,14 +8,15 @@
 //         --woche <tag de semaine, ex. 16.11-22.11.26> --liste <fichier HORS dépôt> \
 //         --gf <uuid du profil GF> --grund "<motif>" --rechtsgrundlage "<base légale>" [--anwenden]
 //
-//  La liste : une ligne par jour-personne, « ref<TAB>AAAA-MM-JJ » ; ref = l'id de
+//  La liste : une ligne par jour-personne, « ref<TAB>AAAA-MM-JJ<TAB>Baustelle » (la Baustelle telle
+//  qu'écrite au plan ; règle du propriétaire 17:11Z : au plus 4 jours de suite PAR BAUSTELLE) ; ref = l'id de
 //  app:stammdaten (= mitarbeiter.source_key), ou l'uuid de public.mitarbeiter.
 //  AUCUN NOM dans la liste ni dans la sortie : l'outil n'imprime que des
 //  compteurs, des références et des jours.
 //
 //  Sans --anwenden : LECTURE SEULE (références trouvées, exceptions déjà là,
 //  jugement de la semaine). Avec --anwenden : chaque jour manquant passe par
-//  arbzg_ausnahme_setzen_ref DANS UNE TRANSACTION où le rôle est
+//  arbzg_ausnahme_setzen_ref_bs DANS UNE TRANSACTION où le rôle est
 //  « authenticated » et le sujet du jeton est le profil GF : la fonction
 //  juge ce profil comme s'il cliquait (interrupteur, droit
 //  sonder.arbzg_ausnahme, motif, base légale) et le note comme auteur.
@@ -51,18 +52,31 @@ export function listeLesen(text) {
   const zeilen = [];
   for (const [i, roh] of String(text).split(/\r?\n/).entries()) {
     const z = roh.trim(); if (!z || z.startsWith("#")) continue;
-    const [ref, datum] = z.split(/\t|;/).map((x) => x.trim());
-    if (!ref || !TAG.test(datum || "")) throw new Error(`ligne ${i + 1} illisible (attendu « ref<TAB>AAAA-MM-JJ »)`);
-    zeilen.push({ ref, datum });
+    const [ref, datum, baustelle = ""] = z.split(/\t|;/).map((x) => x.trim());
+    if (!ref || !TAG.test(datum || "") || !baustelle) throw new Error(`ligne ${i + 1} illisible (attendu « ref<TAB>AAAA-MM-JJ<TAB>Baustelle »)`);
+    zeilen.push({ ref, datum, baustelle });
   }
   return zeilen;
 }
 
 /** La transaction d'une exception, signée par le profil GF (rôle authenticated). */
-export function setzenSql({ gf, ref, datum, grund, rechtsgrundlage }) {
+export function setzenSql({ gf, ref, datum, grund, rechtsgrundlage, baustelle = "" }) {
   const claims = JSON.stringify({ sub: gf, role: "authenticated" });
   return `begin; set local role authenticated; select set_config('request.jwt.claims', ${q(claims)}, true);
-select public.arbzg_ausnahme_setzen_ref(${q(ref)}, ${q(datum)}::date, ${q(grund)}, ${q(rechtsgrundlage)}) as id; commit;`;
+select public.arbzg_ausnahme_setzen_ref_bs(${q(ref)}, ${q(datum)}::date, ${q(grund)}, ${q(rechtsgrundlage)}, ${q(baustelle)}) as id; commit;`;
+}
+
+/** Règle du propriétaire (13.11 17:11Z) : au plus 4 jours de suite par personne ET par Baustelle. Rend
+ *  « ref @ Baustelle » qui dépasseraient, avec les exceptions déjà là (`da` : lignes { ma_ref, datum, baustelle })
+ *  et les jours de la liste. */
+export async function folgenPruefen(liste, da) {
+  const { arbzgLaengsteFolge, arbzgBaustelleNorm, ARBZG_AUSNAHME_MAX_TAGE } = await import("../../src/lib/arbzgSchreiben.js");
+  const g = (r, bs) => `${r}\u0000${arbzgBaustelleNorm(bs)}`;
+  const je = new Map();
+  for (const z of da) je.set(g(z.ma_ref, z.baustelle), [...(je.get(g(z.ma_ref, z.baustelle)) || []), String(z.datum).slice(0, 10)]);
+  const neu = new Set(liste.map((z) => g(z.ref, z.baustelle)));
+  for (const z of liste) je.set(g(z.ref, z.baustelle), [...(je.get(g(z.ref, z.baustelle)) || []), z.datum]);
+  return [...je].filter(([k, tage]) => neu.has(k) && arbzgLaengsteFolge(tage) > ARBZG_AUSNAHME_MAX_TAGE).map(([k]) => k.replace("\u0000", " @ "));
 }
 
 /** Le jugement de la semaine, comme la porte du client, avec les exceptions lues. */
@@ -85,11 +99,15 @@ async function main() {
   const fehlend = refs.filter((r) => !gefunden.has(r));
   console.log(`références trouvées : ${refs.length - fehlend.length}/${refs.length}${fehlend.length ? ` · INTROUVABLES : ${fehlend.join(", ")}` : ""}`);
   if (fehlend.length) process.exitCode = 2;
-  const tage = (von, bis) => sql(a.monde, `select coalesce(nullif(m.source_key, ''), m.id::text) as ma_ref, a.datum::text as datum
+  const tage = (von, bis) => sql(a.monde, `select coalesce(nullif(m.source_key, ''), m.id::text) as ma_ref, a.datum::text as datum, a.baustelle
     from public.arbzg_ausnahmen a join public.mitarbeiter m on m.id = a.mitarbeiter_id where a.datum between ${q(von)}::date and ${q(bis)}::date`);
-  const da = new Set((await tage("1900-01-01", "2999-12-31")).map((r) => `${r.ma_ref}|${r.datum}`));
-  const neu = liste.filter((z) => !da.has(`${z.ref}|${z.datum}`) && gefunden.has(z.ref));
+  const daZeilen = await tage("1900-01-01", "2999-12-31");
+  const { arbzgBaustelleNorm } = await import("../../src/lib/arbzgSchreiben.js");
+  const da = new Set(daZeilen.map((r) => `${r.ma_ref}|${arbzgBaustelleNorm(r.baustelle)}|${r.datum}`));
+  const neu = liste.filter((z) => !da.has(`${z.ref}|${arbzgBaustelleNorm(z.baustelle)}|${z.datum}`) && gefunden.has(z.ref));
   console.log(`déjà enregistrées : ${liste.length - neu.length - liste.filter((z) => !gefunden.has(z.ref)).length} · à poser : ${neu.length}`);
+  const zuLang = await folgenPruefen(liste.filter((z) => gefunden.has(z.ref)), daZeilen);
+  if (zuLang.length) { console.log(`REFUS « höchstens 4 Tage am Stück auf derselben Baustelle » : ${zuLang.join(", ")} — rien n'est posé`); process.exitCode = 5; return; }
   if (a.anwenden) {
     let ok = 0;
     for (const z of neu) {

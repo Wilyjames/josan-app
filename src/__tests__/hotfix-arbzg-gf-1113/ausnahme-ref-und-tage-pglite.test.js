@@ -31,7 +31,7 @@ const BAU = "00000000-0000-4000-8000-00000000e4b1";
 async function welt({ mitFix = true, zweimal = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  for (const f of migrationsListe()) if (mitFix || f < DATEI) await spielen(db, f);   // sans le correctif : rien de 432610 ni d'après (432650 redéfinit arbzg_ausnahme_setzen)
   if (mitFix && zweimal) await spielen(db, DATEI);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
@@ -105,8 +105,8 @@ describe("hotfix ArbZG GF — serveur", () => {
   });
   it("⑤ l'outil : sa transaction signe par le profil GF (auteur = GF), un profil sans droit est refusé", async () => {
     await schalter(db, "an");
-    await db.exec(setzenSql({ gf: GF, ref: REF, datum: "2027-02-10", grund: "KW-Test Main, Anordnung GF", rechtsgrundlage: "§ 14 ArbZG" }));
-    expect((await db.query("select von::text, von_drole from public.arbzg_ausnahmen where datum = '2027-02-10'")).rows).toEqual([{ von: GF, von_drole: "chefin" }]);
+    await db.exec(setzenSql({ gf: GF, ref: REF, datum: "2027-02-10", grund: "KW-Test Main, Anordnung GF", rechtsgrundlage: "§ 14 ArbZG", baustelle: "Main KORIDOR" }));
+    expect((await db.query("select von::text, von_drole, baustelle from public.arbzg_ausnahmen where datum = '2027-02-10'")).rows).toEqual([{ von: GF, von_drole: "chefin", baustelle: "Main KORIDOR" }]);
     expect(await fehler(db.exec(setzenSql({ gf: EL, ref: REF, datum: "2027-02-11", grund: "x", rechtsgrundlage: "y" })))).toMatch(/Geschäftsführung/);
     await db.exec("rollback").catch(() => {});
     expect((await db.query("select current_user::text u")).rows[0].u).not.toBe("authenticated");

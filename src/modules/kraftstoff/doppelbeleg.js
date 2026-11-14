@@ -54,6 +54,7 @@
 //  alerte, donc le constat remonte AVEC le Beleg.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+import { berlinTag } from "../../lib/dates.js";   // BA-05 / K-05
 
 export const DOPPEL_RANG = Object.freeze(["datei", "ticket", "einkauf", "aehnlich"]);
 export const DOPPEL_SICHER = Object.freeze(["datei", "ticket", "einkauf"]);
@@ -298,7 +299,9 @@ export function einreichDoppel(kandidat, andere = [], { toleranz = DOPPEL_TOLERA
 export const DOPPEL_SPERR_RANG = Object.freeze(["datei", "ticket", "einkauf", "kmstand"]);
 
 const datumDe = (iso) => {
-  const s = clean(iso).slice(0, 10);
+  // BA-05 / K-05 (M2.audit-flotte) : un instant se dit au jour de Berlin, jamais coupé en UTC.
+  const roh = clean(iso);
+  const s = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(roh) ? (berlinTag(roh) || roh.slice(0, 10)) : roh.slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : "";
 };
 

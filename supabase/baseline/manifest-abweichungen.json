@@ -23,32 +23,7 @@
     "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)": "corps de 030100, jamais posée, règle du propriétaire (REGLES.md) ; décision M1 13.11 05:58Z"
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd.",
-    "20261113432750": [
-      "constraint:app_state_datei_waise.app_state_datei_waise_autor_quelle_check",
-      "constraint:app_state_datei_waise.app_state_datei_waise_pkey",
-      "funktion:app_state_datei_waise_an()",
-      "funktion:app_state_datei_waise_demarque_trg()",
-      "funktion:app_state_datei_waise_urteil(p_key text)",
-      "funktion:app_state_datei_waisen_berechnen()",
-      "index:app_state_datei_waise_offen_idx",
-      "index:app_state_datei_waise_pkey",
-      "koerper:app_state_datei_waise_an()",
-      "koerper:app_state_datei_waise_demarque_trg()",
-      "koerper:app_state_datei_waise_urteil(p_key text)",
-      "koerper:app_state_datei_waisen_berechnen()",
-      "recht:app_state_datei_waise anon",
-      "recht:app_state_datei_waise authenticated",
-      "recht:app_state_datei_waise service_role",
-      "spalte:app_state_datei_waise.autor",
-      "spalte:app_state_datei_waise.autor_quelle",
-      "spalte:app_state_datei_waise.geprueft_am",
-      "spalte:app_state_datei_waise.key",
-      "spalte:app_state_datei_waise.seit",
-      "spalte:app_state_datei_waise.waise",
-      "tabelle:app_state_datei_waise",
-      "trigger:app_state.trg_97_app_state_datei_waise_demarque"
-    ],
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432910 (A3-a3-sql-01, m1/a3-sql-fix-1113) : 5 écarts — les 2 fonctions et le déclencheur de l'interrupteur fuhrpark:fahrzeug_notiz_eng (AUS), mesurés par rekonstruktionPruefen le 13.11.",
     "20261112402160": [
       "constraint:edge_drossel.edge_drossel_bereich_check",
       "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)"
@@ -63,11 +38,6 @@
     ],
     "20261111429305": [
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
-    ],
-    "20261105030100": [
-      "koerper:eventlog_kv_eintrag(l event_log)",
-      "koerper:verlauf_anhaengen(p_eintraege jsonb)",
-      "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
     "20261111104000": [
       "constraint:kv_feld_merge_hinweise.kv_feld_merge_hinweise_pkey",
@@ -474,6 +444,45 @@
       "trigger:app_state.trg_18c_pd05_projekt_loeschen",
       "trigger:dokumente_wache_probe.probe_trg_18c_pd05_projekt_loeschen"
     ],
+    "20261112431100": [
+      "funktion:db_pflichten_an()",
+      "funktion:db_pflichten_re_ln_garde()",
+      "koerper:db_pflichten_an()",
+      "koerper:db_pflichten_re_ln_garde()",
+      "trigger:schichten.trg_05_db_pflichten_re_ln"
+    ],
+    "20261112431110": [
+      "constraint:audit_kette.audit_kette_hash_key",
+      "constraint:audit_kette.audit_kette_pkey",
+      "funktion:audit_kette_anhaengen()",
+      "funktion:audit_kette_glied(p_vorher text, p_inhalt text, p_event_id bigint, p_event_am timestamp with time zone)",
+      "funktion:audit_kette_inhalt(p_zeile jsonb)",
+      "funktion:audit_kette_pruefen()",
+      "funktion:audit_kette_unveraenderlich()",
+      "index:audit_kette_event_idx",
+      "index:audit_kette_hash_key",
+      "index:audit_kette_pkey",
+      "koerper:audit_kette_anhaengen()",
+      "koerper:audit_kette_glied(p_vorher text, p_inhalt text, p_event_id bigint, p_event_am timestamp with time zone)",
+      "koerper:audit_kette_inhalt(p_zeile jsonb)",
+      "koerper:audit_kette_pruefen()",
+      "koerper:audit_kette_unveraenderlich()",
+      "policy:audit_kette.audit_kette_lesen",
+      "recht:audit_kette anon",
+      "recht:audit_kette authenticated",
+      "recht:audit_kette service_role",
+      "spalte:audit_kette.am",
+      "spalte:audit_kette.event_am",
+      "spalte:audit_kette.event_id",
+      "spalte:audit_kette.hash",
+      "spalte:audit_kette.inhalt_hash",
+      "spalte:audit_kette.seq",
+      "spalte:audit_kette.vorher_hash",
+      "tabelle:audit_kette",
+      "trigger:audit_kette.trg_00_audit_kette_kein_truncate",
+      "trigger:audit_kette.trg_00_audit_kette_unveraenderlich",
+      "trigger:event_log.trg_98_audit_kette"
+    ],
     "20261112431300": [
       "spalte:baustellen_fotos.deleted_at",
       "spalte:buero_zeiten.deleted_at",
@@ -520,6 +529,11 @@
       "koerper:app_state_still_leer(p jsonb)",
       "koerper:app_state_still_normwerte(p_gk text)",
       "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
+    ],
+    "20261113432320": [
+      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:app_state_antraege_ma_garde()"
     ],
     "20261112418540": [
       "funktion:app_state_foto_eigen_trg()",
@@ -605,6 +619,50 @@
     ],
     "20261112431240": [
       "koerper:glocke_meldungen(p_typen text[])"
+    ],
+    "20261112431120": [
+      "constraint:pruefer_zugang.pruefer_zugang_art_check",
+      "constraint:pruefer_zugang.pruefer_zugang_bezug_fkey",
+      "constraint:pruefer_zugang.pruefer_zugang_form",
+      "constraint:pruefer_zugang.pruefer_zugang_grund_check",
+      "constraint:pruefer_zugang.pruefer_zugang_pkey",
+      "constraint:pruefer_zugang.pruefer_zugang_profil_id_fkey",
+      "funktion:pruefer_aktiv_umfang(p_profil uuid, p_zeit timestamp with time zone)",
+      "funktion:pruefer_journal(p_typ text, p_ref uuid, p_payload jsonb)",
+      "funktion:pruefer_lesen(p_familie text, p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "funktion:pruefer_schreibsperre()",
+      "funktion:pruefer_zugang_erteilen(p_profil uuid, p_umfang text[], p_bis timestamp with time zone, p_grund text)",
+      "funktion:pruefer_zugang_unveraenderlich()",
+      "funktion:pruefer_zugang_widerrufen(p_id uuid, p_grund text)",
+      "index:pruefer_zugang_bezug_idx",
+      "index:pruefer_zugang_pkey",
+      "index:pruefer_zugang_profil_idx",
+      "koerper:pruefer_aktiv_umfang(p_profil uuid, p_zeit timestamp with time zone)",
+      "koerper:pruefer_journal(p_typ text, p_ref uuid, p_payload jsonb)",
+      "koerper:pruefer_lesen(p_familie text, p_von timestamp with time zone, p_bis timestamp with time zone)",
+      "koerper:pruefer_schreibsperre()",
+      "koerper:pruefer_zugang_erteilen(p_profil uuid, p_umfang text[], p_bis timestamp with time zone, p_grund text)",
+      "koerper:pruefer_zugang_unveraenderlich()",
+      "koerper:pruefer_zugang_widerrufen(p_id uuid, p_grund text)",
+      "policy:pruefer_zugang.pruefer_zugang_lesen",
+      "recht:pruefer_zugang anon",
+      "recht:pruefer_zugang authenticated",
+      "recht:pruefer_zugang service_role",
+      "spalte:pruefer_zugang.art",
+      "spalte:pruefer_zugang.bezug",
+      "spalte:pruefer_zugang.erteilt_am",
+      "spalte:pruefer_zugang.erteilt_von",
+      "spalte:pruefer_zugang.grund",
+      "spalte:pruefer_zugang.gueltig_bis",
+      "spalte:pruefer_zugang.gueltig_von",
+      "spalte:pruefer_zugang.id",
+      "spalte:pruefer_zugang.profil_id",
+      "spalte:pruefer_zugang.umfang",
+      "tabelle:pruefer_zugang",
+      "trigger:app_state.trg_00_pruefer_schreibsperre",
+      "trigger:pruefer_zugang.trg_00_pruefer_zugang_kein_truncate",
+      "trigger:pruefer_zugang.trg_00_pruefer_zugang_unveraenderlich",
+      "trigger:dokumente_wache_probe.probe_trg_00_pruefer_schreibsperre"
     ],
     "20261112431330": [
       "funktion:kraftstoff_motiv_pflicht_an()",
@@ -712,6 +770,10 @@
       "spalte:smart_relais.von_konto",
       "spalte:smart_relais.von_profil",
       "tabelle:smart_relais"
+    ],
+    "20261113432960": [
+      "funktion:smart_ki_setzen(p_an boolean)",
+      "koerper:smart_ki_setzen(p_an boolean)"
     ],
     "20261112420200": [
       "constraint:audit_probe_ablage.audit_probe_ablage_bezeichnung_check",
@@ -855,6 +917,62 @@
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
     ],
+    "20261113432760": [
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_baustelle_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_block_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_pkey",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_tag_index_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_verfasser_rolle_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_week_tag_check",
+      "funktion:bautagebuch_an()",
+      "funktion:bautagebuch_elemente(e jsonb)",
+      "funktion:bautagebuch_freigeben(p_id uuid, p_schluessel text, p_frei boolean)",
+      "funktion:bautagebuch_liste(p_von date, p_bis date)",
+      "funktion:bautagebuch_ort(p_week text, p_bi integer, p_d integer)",
+      "funktion:bautagebuch_pruefen(p jsonb)",
+      "funktion:bautagebuch_schicht_lesen(p_week text, p_bi integer, p_d integer)",
+      "funktion:bautagebuch_schreiben(p_id uuid, p_week text, p_bi integer, p_d integer, p_eintrag jsonb)",
+      "funktion:bautagebuch_wer(p_week text, p_bi integer, p_d integer)",
+      "index:bautagebuch_eintraege_pkey",
+      "index:bautagebuch_eintraege_tag_idx",
+      "index:bautagebuch_eintraege_tag_uidx",
+      "koerper:bautagebuch_an()",
+      "koerper:bautagebuch_elemente(e jsonb)",
+      "koerper:bautagebuch_freigeben(p_id uuid, p_schluessel text, p_frei boolean)",
+      "koerper:bautagebuch_liste(p_von date, p_bis date)",
+      "koerper:bautagebuch_ort(p_week text, p_bi integer, p_d integer)",
+      "koerper:bautagebuch_pruefen(p jsonb)",
+      "koerper:bautagebuch_schicht_lesen(p_week text, p_bi integer, p_d integer)",
+      "koerper:bautagebuch_schreiben(p_id uuid, p_week text, p_bi integer, p_d integer, p_eintrag jsonb)",
+      "koerper:bautagebuch_wer(p_week text, p_bi integer, p_d integer)",
+      "recht:bautagebuch_eintraege anon",
+      "recht:bautagebuch_eintraege authenticated",
+      "recht:bautagebuch_eintraege service_role",
+      "spalte:bautagebuch_eintraege.archiviert_am",
+      "spalte:bautagebuch_eintraege.baustelle",
+      "spalte:bautagebuch_eintraege.baustelle_schluessel",
+      "spalte:bautagebuch_eintraege.behinderungen",
+      "spalte:bautagebuch_eintraege.block",
+      "spalte:bautagebuch_eintraege.erstellt_am",
+      "spalte:bautagebuch_eintraege.fotos",
+      "spalte:bautagebuch_eintraege.freigaben",
+      "spalte:bautagebuch_eintraege.geaendert_am",
+      "spalte:bautagebuch_eintraege.geaendert_profil",
+      "spalte:bautagebuch_eintraege.id",
+      "spalte:bautagebuch_eintraege.korrekturen",
+      "spalte:bautagebuch_eintraege.leistung",
+      "spalte:bautagebuch_eintraege.maengel",
+      "spalte:bautagebuch_eintraege.personal",
+      "spalte:bautagebuch_eintraege.tag",
+      "spalte:bautagebuch_eintraege.tag_index",
+      "spalte:bautagebuch_eintraege.temperatur",
+      "spalte:bautagebuch_eintraege.verfasser_name",
+      "spalte:bautagebuch_eintraege.verfasser_profil",
+      "spalte:bautagebuch_eintraege.verfasser_rolle",
+      "spalte:bautagebuch_eintraege.week_tag",
+      "spalte:bautagebuch_eintraege.wetter",
+      "tabelle:bautagebuch_eintraege"
+    ],
     "20261112431220": [
       "koerper:dokument_version_archivieren(p_key text, p_id text, p_version bigint)"
     ],
@@ -871,145 +989,6 @@
       "koerper:verlauf_lohn_maske_anwenden()",
       "koerper:verlauf_lohn_partition(p_name text)",
       "koerper:verlauf_lohn_zeile(p_typ text, p_domaene text, p_tabelle text, p_ref_text text)"
-    ],
-    "20261112431420": [
-      "koerper:dokumente_ketten_der_ids(p_ids text[])"
-    ],
-    "20261112431410": [
-      "koerper:verlauf_lohn_maske_anwenden()"
-    ],
-    "20261113432770": [
-      "funktion:app_state_fileindex_dispo_an()",
-      "funktion:app_state_fileindex_dispo_schreib_urteil(p_key text)",
-      "funktion:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
-      "funktion:app_state_fileindex_dispo_urteil(p_key text)",
-      "koerper:app_state_fileindex_dispo_an()",
-      "koerper:app_state_fileindex_dispo_schreib_urteil(p_key text)",
-      "koerper:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
-      "koerper:app_state_fileindex_dispo_urteil(p_key text)",
-      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
-      "koerper:app_state_schreibbar(p_key text)"
-    ],
-    "20261113432690": [
-      "enum:sicherung_art",
-      "funktion:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
-      "funktion:sicherung_aufbewahrung_markieren(p_tag date)",
-      "funktion:sicherung_export_buendel()",
-      "funktion:sicherung_export_tabellen()",
-      "funktion:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
-      "funktion:sicherung_tabelle_fingerabdruck(p_tabelle text)",
-      "funktion:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
-      "funktion:sicherung_taeglich(p_tag date)",
-      "koerper:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
-      "koerper:sicherung_aufbewahrung_markieren(p_tag date)",
-      "koerper:sicherung_export_buendel()",
-      "koerper:sicherung_export_tabellen()",
-      "koerper:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
-      "koerper:sicherung_tabelle_fingerabdruck(p_tabelle text)",
-      "koerper:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
-      "koerper:sicherung_taeglich(p_tag date)",
-      "spalte:sicherungen.archiviert_am",
-      "spalte:sicherungen.geleert_am",
-      "spalte:sicherungen.r2_geprueft_am",
-      "spalte:sicherungen.r2_pruefsumme"
-    ],
-    "20261113432700": [
-      "funktion:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)",
-      "koerper:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)"
-    ],
-    "20261113432710": [
-      "funktion:sicherung_export_plan()",
-      "funktion:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)",
-      "koerper:sicherung_export_plan()",
-      "koerper:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)"
-    ],
-    "20261112431100": [
-      "funktion:db_pflichten_an()",
-      "funktion:db_pflichten_re_ln_garde()",
-      "koerper:db_pflichten_an()",
-      "koerper:db_pflichten_re_ln_garde()",
-      "trigger:schichten.trg_05_db_pflichten_re_ln"
-    ],
-    "20261112431110": [
-      "constraint:audit_kette.audit_kette_hash_key",
-      "constraint:audit_kette.audit_kette_pkey",
-      "funktion:audit_kette_anhaengen()",
-      "funktion:audit_kette_glied(p_vorher text, p_inhalt text, p_event_id bigint, p_event_am timestamp with time zone)",
-      "funktion:audit_kette_inhalt(p_zeile jsonb)",
-      "funktion:audit_kette_pruefen()",
-      "funktion:audit_kette_unveraenderlich()",
-      "index:audit_kette_event_idx",
-      "index:audit_kette_hash_key",
-      "index:audit_kette_pkey",
-      "koerper:audit_kette_anhaengen()",
-      "koerper:audit_kette_glied(p_vorher text, p_inhalt text, p_event_id bigint, p_event_am timestamp with time zone)",
-      "koerper:audit_kette_inhalt(p_zeile jsonb)",
-      "koerper:audit_kette_pruefen()",
-      "koerper:audit_kette_unveraenderlich()",
-      "policy:audit_kette.audit_kette_lesen",
-      "recht:audit_kette anon",
-      "recht:audit_kette authenticated",
-      "recht:audit_kette service_role",
-      "spalte:audit_kette.am",
-      "spalte:audit_kette.event_am",
-      "spalte:audit_kette.event_id",
-      "spalte:audit_kette.hash",
-      "spalte:audit_kette.inhalt_hash",
-      "spalte:audit_kette.seq",
-      "spalte:audit_kette.vorher_hash",
-      "tabelle:audit_kette",
-      "trigger:audit_kette.trg_00_audit_kette_kein_truncate",
-      "trigger:audit_kette.trg_00_audit_kette_unveraenderlich",
-      "trigger:event_log.trg_98_audit_kette"
-    ],
-    "20261113432320": [
-      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:app_state_antraege_ma_garde()"
-    ],
-    "20261112431120": [
-      "constraint:pruefer_zugang.pruefer_zugang_art_check",
-      "constraint:pruefer_zugang.pruefer_zugang_bezug_fkey",
-      "constraint:pruefer_zugang.pruefer_zugang_form",
-      "constraint:pruefer_zugang.pruefer_zugang_grund_check",
-      "constraint:pruefer_zugang.pruefer_zugang_pkey",
-      "constraint:pruefer_zugang.pruefer_zugang_profil_id_fkey",
-      "funktion:pruefer_aktiv_umfang(p_profil uuid, p_zeit timestamp with time zone)",
-      "funktion:pruefer_journal(p_typ text, p_ref uuid, p_payload jsonb)",
-      "funktion:pruefer_lesen(p_familie text, p_von timestamp with time zone, p_bis timestamp with time zone)",
-      "funktion:pruefer_schreibsperre()",
-      "funktion:pruefer_zugang_erteilen(p_profil uuid, p_umfang text[], p_bis timestamp with time zone, p_grund text)",
-      "funktion:pruefer_zugang_unveraenderlich()",
-      "funktion:pruefer_zugang_widerrufen(p_id uuid, p_grund text)",
-      "index:pruefer_zugang_bezug_idx",
-      "index:pruefer_zugang_pkey",
-      "index:pruefer_zugang_profil_idx",
-      "koerper:pruefer_aktiv_umfang(p_profil uuid, p_zeit timestamp with time zone)",
-      "koerper:pruefer_journal(p_typ text, p_ref uuid, p_payload jsonb)",
-      "koerper:pruefer_lesen(p_familie text, p_von timestamp with time zone, p_bis timestamp with time zone)",
-      "koerper:pruefer_schreibsperre()",
-      "koerper:pruefer_zugang_erteilen(p_profil uuid, p_umfang text[], p_bis timestamp with time zone, p_grund text)",
-      "koerper:pruefer_zugang_unveraenderlich()",
-      "koerper:pruefer_zugang_widerrufen(p_id uuid, p_grund text)",
-      "policy:pruefer_zugang.pruefer_zugang_lesen",
-      "recht:pruefer_zugang anon",
-      "recht:pruefer_zugang authenticated",
-      "recht:pruefer_zugang service_role",
-      "spalte:pruefer_zugang.art",
-      "spalte:pruefer_zugang.bezug",
-      "spalte:pruefer_zugang.erteilt_am",
-      "spalte:pruefer_zugang.erteilt_von",
-      "spalte:pruefer_zugang.grund",
-      "spalte:pruefer_zugang.gueltig_bis",
-      "spalte:pruefer_zugang.gueltig_von",
-      "spalte:pruefer_zugang.id",
-      "spalte:pruefer_zugang.profil_id",
-      "spalte:pruefer_zugang.umfang",
-      "tabelle:pruefer_zugang",
-      "trigger:app_state.trg_00_pruefer_schreibsperre",
-      "trigger:pruefer_zugang.trg_00_pruefer_zugang_kein_truncate",
-      "trigger:pruefer_zugang.trg_00_pruefer_zugang_unveraenderlich",
-      "trigger:dokumente_wache_probe.probe_trg_00_pruefer_schreibsperre"
     ],
     "20261113432240": [
       "constraint:arbeitsunfaelle.arbeitsunfaelle_baustelle_check",
@@ -1058,6 +1037,12 @@
       "koerper:app_state_datei_gesundheit(p_key text)",
       "koerper:arbeitsunfall_foto_urteil(p_key text)"
     ],
+    "20261112431420": [
+      "koerper:dokumente_ketten_der_ids(p_ids text[])"
+    ],
+    "20261112431410": [
+      "koerper:verlauf_lohn_maske_anwenden()"
+    ],
     "20261113432340": [
       "constraint:audit_kette.audit_kette_art_check",
       "funktion:audit_kette_reprise_inhalt(p_sicherung_id uuid, p_bis_id bigint)",
@@ -1071,6 +1056,11 @@
     "20261113432310": [
       "funktion:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)",
       "koerper:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)"
+    ],
+    "20261105030100": [
+      "koerper:eventlog_kv_eintrag(l event_log)",
+      "koerper:verlauf_anhaengen(p_eintraege jsonb)",
+      "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
     "20261112431320": [
       "constraint:josan_gedaechtnis.josan_gedaechtnis_art_check",
@@ -1273,6 +1263,143 @@
       "tabelle:app_state_ma_zellen_stand",
       "trigger:app_state.trg_98_ma_zellen",
       "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432800": [
+      "koerper:buero_tag_nicht_doppelt()"
+    ],
+    "20261113432830": [
+      "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
+    ],
+    "20261113432840": [
+      "koerper:uk_fristen_glocken(p_heute date)"
+    ],
+    "20261113432850": [
+      "koerper:reprise_durchfuehrung_aus_kv()",
+      "koerper:reprise_lohn_buero_aus_kv(p_prefix text)",
+      "koerper:reprise_material_aus_kv()",
+      "koerper:uebernahme_antraege()",
+      "koerper:uebernahme_plan_woche(p_tag text)",
+      "koerper:uebernahme_verwaltung()"
+    ],
+    "20261113432860": [
+      "koerper:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)"
+    ],
+    "20261113432870": [
+      "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
+      "koerper:uebernahme_zuruecknehmen()"
+    ],
+    "20261113432880": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261113432650": [
+      "funktion:arbzg_ausnahme_setzen_bs(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "funktion:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "funktion:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
+      "koerper:arbzg_ausnahme_setzen(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "koerper:arbzg_ausnahme_setzen_bs(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "koerper:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "koerper:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
+      "spalte:arbzg_ausnahmen.baustelle"
+    ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
+    ],
+    "20261113432750": [
+      "constraint:app_state_datei_waise.app_state_datei_waise_autor_quelle_check",
+      "constraint:app_state_datei_waise.app_state_datei_waise_pkey",
+      "funktion:app_state_datei_waise_an()",
+      "funktion:app_state_datei_waise_demarque_trg()",
+      "funktion:app_state_datei_waise_urteil(p_key text)",
+      "funktion:app_state_datei_waisen_berechnen()",
+      "index:app_state_datei_waise_offen_idx",
+      "index:app_state_datei_waise_pkey",
+      "koerper:app_state_datei_waise_an()",
+      "koerper:app_state_datei_waise_demarque_trg()",
+      "koerper:app_state_datei_waise_urteil(p_key text)",
+      "koerper:app_state_datei_waisen_berechnen()",
+      "recht:app_state_datei_waise anon",
+      "recht:app_state_datei_waise authenticated",
+      "recht:app_state_datei_waise service_role",
+      "spalte:app_state_datei_waise.autor",
+      "spalte:app_state_datei_waise.autor_quelle",
+      "spalte:app_state_datei_waise.geprueft_am",
+      "spalte:app_state_datei_waise.key",
+      "spalte:app_state_datei_waise.seit",
+      "spalte:app_state_datei_waise.waise",
+      "tabelle:app_state_datei_waise",
+      "trigger:app_state.trg_97_app_state_datei_waise_demarque"
+    ],
+    "20261113432770": [
+      "funktion:app_state_fileindex_dispo_an()",
+      "funktion:app_state_fileindex_dispo_schreib_urteil(p_key text)",
+      "funktion:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
+      "funktion:app_state_fileindex_dispo_urteil(p_key text)",
+      "koerper:app_state_fileindex_dispo_an()",
+      "koerper:app_state_fileindex_dispo_schreib_urteil(p_key text)",
+      "koerper:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
+      "koerper:app_state_fileindex_dispo_urteil(p_key text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261113432690": [
+      "enum:sicherung_art",
+      "funktion:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
+      "funktion:sicherung_aufbewahrung_markieren(p_tag date)",
+      "funktion:sicherung_export_buendel()",
+      "funktion:sicherung_export_tabellen()",
+      "funktion:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
+      "funktion:sicherung_tabelle_fingerabdruck(p_tabelle text)",
+      "funktion:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
+      "funktion:sicherung_taeglich(p_tag date)",
+      "koerper:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
+      "koerper:sicherung_aufbewahrung_markieren(p_tag date)",
+      "koerper:sicherung_export_buendel()",
+      "koerper:sicherung_export_tabellen()",
+      "koerper:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
+      "koerper:sicherung_tabelle_fingerabdruck(p_tabelle text)",
+      "koerper:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
+      "koerper:sicherung_taeglich(p_tag date)",
+      "spalte:sicherungen.archiviert_am",
+      "spalte:sicherungen.geleert_am",
+      "spalte:sicherungen.r2_geprueft_am",
+      "spalte:sicherungen.r2_pruefsumme"
+    ],
+    "20261113432700": [
+      "funktion:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)",
+      "koerper:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)"
+    ],
+    "20261113432710": [
+      "funktion:sicherung_export_plan()",
+      "funktion:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)",
+      "koerper:sicherung_export_plan()",
+      "koerper:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)"
+    ],
+    "20261113432910": [
+      "funktion:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "funktion:a3_fahrzeug_notiz_schalter_folgen()",
+      "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "koerper:a3_fahrzeug_notiz_schalter_folgen()",
+      "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
+    ],
+    "20261113432930": [
+      "funktion:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "koerper:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "trigger:app_state.trg_12_fuelreq_rueckzahlung_genehmigt",
+      "trigger:dokumente_wache_probe.probe_trg_12_fuelreq_rueckzahlung_genehmigt"
+    ],
+    "20261113432670": [
+      "funktion:kraftstoff_schicht_neu_garde()",
+      "koerper:kraftstoff_schicht_neu_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
+    ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ],
     "20261113432790": [
       "constraint:audit_kette.audit_kette_art_check",
