@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP 
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler } from "./nachtrag.js";   /* PN-07 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
+import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -887,3 +887,33 @@ _projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, be
   return n;
 };
 projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteRepositoryRoh.nachtragZahlung }, torWache("nachtrag")).nachtragZahlung;
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 : LE NACHWEIS SE COMPLÈTE APRÈS LA SAISIE.
+//  Un Nachtrag se note avant d'avoir sa pièce sous la main ; ses pièces, Einsätze (SID) et
+//  Leistungsnachweise se posent ensuite ici, par la même porte que le circuit (torWache « nachtrag »),
+//  et laissent une trace au Verlauf (nachtrag_nachweis_ergaenzt, libellé demandé à M4 VERLAUF).
+//  Source feat/qcm-g1 @8297f28d0c (nachtragNachweisSetzen), réécrit sur le gel 39. Le statut, le montant
+//  et l'Erlös ne bougent pas. AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Nachweis am Nachtrag ist noch nicht freigeschaltet");
+  const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+  let n = null, vorher = 0;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    vorher = nachtragNachweis(alle[i]).anzahl;
+    n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis_ergaenzt", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, vorher: String(vorher), nachher: String(nw.anzahl),
+    details: { dateien: nw.dateien.length, einsaetze: nw.einsaetze.length, lnIds: nw.lnIds.length } });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;

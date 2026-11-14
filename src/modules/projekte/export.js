@@ -7,7 +7,7 @@
 import { tt } from "../../i18n.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
-import { NACHTRAG_STATUS_WORT } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
+import { NACHTRAG_STATUS_WORT, NACHTRAG_ZAHLUNG_SCHALTER, nachtragNachweis } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
 
 const oder = (x) => (x && String(x).trim()) || "—"; const clean = (x) => (x == null ? "" : String(x).trim()); const nameVon = (p) => [p && p.pnr, p && p.titel, p && (p.anrs || [])[0]].map(clean).find(Boolean) || "";   // revue 11.11 (P079-06) : le NOM du fichier dit quel projet — jamais « — »
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
@@ -49,8 +49,8 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
       textBlock((tt("Begründung") + ": " + oder(n.begruendung)), "hinweis"),
       // AUD-D14-008 : « automatisch erkannt » n'est vrai que pour un candidat de la machine (typ ≠ frei).
       textBlock(n.typ === "frei" || !n.typ
-        ? tt("Von Hand erfasst — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos.")
-        : tt("Automatisch erkannt und von Hand geprüft — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos."), "hinweis"),
+        ? (schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) ? nachweisSatzPn08(n, "Von Hand erfasst") : tt("Von Hand erfasst — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos."))   /* PN-08 (K21.13) : AN = la phrase ne promet que ce que le dossier porte */
+        : (schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) ? nachweisSatzPn08(n, "Automatisch erkannt und von Hand geprüft") : tt("Automatisch erkannt und von Hand geprüft — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos.")), "hinweis"),
     ],
   });
 }
@@ -164,4 +164,22 @@ export async function ntAntragPdf(eingang, { akteur = "", festschreiben = null }
     nachtrag = (await tor(nachtrag.id, clean(e.heute).slice(0, 10), akteur)) || nachtrag;
   }
   return ntAntragDokument({ projekt: e.projekt, antrag: ntAntrag({ ...e, nachtrag }) });
+}
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 / Audit 25 #7 : « dokumentiert … Nachweis
+//  lückenlos » partait au Kunde même sans pièce, sans Einsatz, sans Leistungsnachweis. AN
+//  (projekte:nachtrag_zahlung) : avec un Nachweis, le document le NOMME (combien de chaque) ; sans lui,
+//  il dit ce qui manque. Les comptes sont ceux de `nachtragNachweis` (la carte lit la même fonction).
+//  Source feat/qcm-g1 @8297f28d0c (nachweisSatz). AUS : la phrase d'avant, inchangée.
+// ============================================================
+function nachweisSatzPn08(n, kopf) {
+  const nw = nachtragNachweis(n);
+  if (!nw.anzahl)
+    return tt(kopf) + " — " + tt("Menge und Zeitraum sind dokumentiert. Nachweis: noch keiner angehängt (keine Datei, kein Einsatz, kein Leistungsnachweis).");
+  const teile = [];
+  if (nw.dateien.length) teile.push(`${nw.dateien.length} ${tt("Anlage(n)")}`);
+  if (nw.einsaetze.length) teile.push(`${nw.einsaetze.length} ${tt("Einsatz/Einsätze")}`);
+  if (nw.lnIds.length) teile.push(`${nw.lnIds.length} ${tt("Leistungsnachweis(e)")}`);
+  return tt(kopf) + " — " + tt("Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis.") + " " + tt("Nachweis") + ": " + teile.join(" · ") + ".";
 }

@@ -363,3 +363,26 @@ export function nachtragZahlungSummeCt(nachtrag) {
   const liste = (nachtrag && Array.isArray(nachtrag.zahlungen)) ? nachtrag.zahlungen : [];
   return liste.reduce((s, z) => s + Math.round((+(z && z.betrag) || 0) * 100), 0);
 }
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 (« pièce jointe et lien missions/LN ») :
+//  le Nachweis d'un Nachtrag, en trois morceaux qui existent déjà dans la maison — les pièces
+//  (`dateien`, référence de la porte de fichiers), les Einsätze (`einsaetze`, des SID) et les
+//  Leistungsnachweise (`lnIds`). Un seul suffit à faire un Nachweis ; aucun ne se fabrique de rien.
+//  Source feat/qcm-g1 @8297f28d0c, réécrit sur le gel 39. Même interrupteur que PN-07
+//  (read_from["projekte:nachtrag_zahlung"] = "an") : AUS = la carte et le PDF d'avant.
+// ============================================================
+/** Le Nachweis d'un Nachtrag, toujours dans la même forme : `{ dateien, einsaetze, lnIds, anzahl }`. */
+export function nachtragNachweis(nachtrag) {
+  const n = nachtrag || {};
+  const liste = (v) => (Array.isArray(v) ? v : []);
+  const sauber = (v) => liste(v).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+  const dateien = liste(n.dateien).filter((d) => d && (d.dateiId || d.name));
+  const einsaetze = [...new Set(sauber(n.einsaetze))];
+  const lnIds = [...new Set(sauber(n.lnIds))];
+  return { dateien, einsaetze, lnIds, anzahl: dateien.length + einsaetze.length + lnIds.length };
+}
+/** Ce Nachtrag porte-t-il un Nachweis ? Le PDF ne dit « Nachweis » que si oui (export.js, AN). */
+export function hatNachweis(nachtrag) {
+  return nachtragNachweis(nachtrag).anzahl > 0;
+}
