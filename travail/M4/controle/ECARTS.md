@@ -315,3 +315,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - RAPPELS P101 part 1 @008cd24a8b (42) : 6 fichiers, 0 migration, 0 trailer. POINT : alleEntfernen.js écrit `const STANDARD = ["master", "chefin"]` (repli de matrice), alors que le RENDU dit « aucun nom de rôle écrit ». Rejeu de rollen-inventar-wache demandé, avec la justification.
 - VERLAUF AB-98 : lignes/T41/AB-98-aktionen.txt (l.1213 « Kraftstoff-Buchung storniert » + l.789 libellés problem_in_bearbeitung / problem_erledigt, émetteurs déjà au 41). PN-07-aktionen.txt prêt : son émetteur est entré avec c3b.
 - PERF porte-escalier : le sommet est @92937498ab (et non a9b6a0ce72) ; diff utile 850f0d4ca0..92937498ab.
+
+## 14:06Z — ASM-41-42 : 41 @b258b766c0, 42 @5c93e1a246
+- 0 trailer, 0 migration en plus. MT-03 est entré avec la branche material : il est au registre TRAIN-41, donc OK.
+- ÉCART RÉPÉTÉ : GF-04 l.223 n'est toujours PAS remise (gfaufgaben/gfkontrolle/gfsteuerung en l.223) ; c'est le 3e ordre (13:56Z, 13:58Z, 14:00Z). La recascade du 40 SQL @18dd8c5534 n'est pas faite non plus : les items ont été posés sur la cascade d'avant.
+- RAPPELS au 42 : il n'a pris que 27b et mn8. Décision CTRL : b3-2 2782b68a90 et m-S3b a443058930 (+ lignes T42/P100-mS3b.txt, puis la clé) sont des items P100 du 42, contrôlés à 13:24Z → à prendre. G4 95a8338d43 NON : la forme (b) est en réécriture. ajout41-suite 7cfe050a34 NON : K-CHAT-2, hors train.
