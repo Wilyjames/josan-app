@@ -5,7 +5,7 @@ Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans c
 Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
 
 ## Avancement
-- 05:50Z : 25 / 144 messages prioritaires lus (ordre chronologique) ; RENDU/INFO à suivre.
+- 06:05Z : 60 / 144 messages prioritaires lus ; RENDU/INFO à suivre.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
@@ -46,3 +46,31 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …ic9u | 11.11 19:55Z | coordinateur (A.chef-lib) | PR-ma-f-04 : contraste de #00a884 porté à 4,5:1 | EN PROD : src/lib/komm12-ma-premium.css:192 (L-REFUS-3 · PR-ma-f-04, texte sur --wa-knopf-tx #008069, l.137) |
 | …ic9u | 11.11 19:55Z | coordinateur (A.chef-lib) | PR-lohn-l-01 3e cas : appelants de Lohn via allEinsaetzeGemerkt | EN PROD : banc src/__tests__/l-woche-1111/pr-lohn-l-01-alleinsaetze-gemerkt.test.js:16 |
 | …uccv | 11.11 20:58Z | propriétaire (relayé par A) | SYNCHRO + ARCHIVAGE de toute fenêtre sans tâche | CONDUITE |
+| …3mgg | 12.11 00:39Z | coordinateur (M2) | congés : la colonne « Urlaub/J. » de Stammdaten écrit aussi le compte Urlaub (urlaubAnspruchAusFiche), AUS verwaltung:urlaub_saisie_fest | EN PROD : src/legacy/App.jsx:81 (import urlaubAnspruchAusFiche, urlaubSaisieFestAn) |
+| …v1md | 12.11 01:34Z | coordinateur (A.chef-train, décision A) | addWeek : confirmation pour une semaine à plus de 12 mois, AUS plan:woche_jahr_garde | PAS EN PROD : src/legacy/App.jsx:2601 ne juge que JAHR_MIN/JAHR_MAX ; « woche_jahr_garde » absent de src et docs/schalter (jamais écrit sous ce nom) |
+| …579t | 12.11 02:02Z | coordinateur (A.chef-train) | A7 express : preuve 429305 + 429310 | EN PROD : supabase/migrations/20261111429305_… et 20261111429310_… dans l'arbre |
+| …8zn1 | 12.11 02:04Z | coordinateur (A.chef-lib) | App.jsx:8772 : au renommage d'un Kasten, baustellenAdrFelder passe sous le nouveau nom | PAS EN PROD : « baustellenAdrFelder » absent de src/legacy/App.jsx ; part lib (VT2609 #15, kastenAdresse) sur m2/l-audit-mix-39-1113 @5a4ef097dc, part App.jsx jamais écrite |
+| …mva8 | 12.11 02:55Z | coordinateur (A.chef-train) | zurueck-auf-27-10 ③ : acte de registre pour state:fuelreq (422100) | EN PROD : src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js:165-167 (NACH_STICHTAG_ENGER contient state:fuelreq) |
+| …c6ga | 12.11 03:52Z | fenêtre (A.u-app1) | correctif de rendus : 5 bancs navigateur non mesurés, rejeu proposé avec TMPDIR court | CONDUITE (correctif de méthode, aucun code) |
+| …oq16, …btz7 | 12.11 05:33Z | M2.chef-serveur-2, M2 | still_ergaenzt : refus dit au lieu d'un « ok » muet (429960, AUS kv.still_ergaenzt_sagen) | EN PROD : supabase/migrations/20261111429960_still_ergaenzt_sagen.sql dans l'arbre |
+| …oq16, …btz7 | 12.11 05:33Z | M2.chef-serveur-2, M2 | App.jsx:2433 : setStammdaten rend le résultat du serveur (échoue sur refus, défait l'état optimiste) | PAS EN PROD : src/legacy/App.jsx:2436 rend toujours stammdatenFolge.plane (« lehnt nie ab ») ; jamais écrit |
+| …dj02, …o9zf, …9mf3, …yhx7 | 12.11 06:04–06:43Z | coordinateur (A) | HeadlessChrome sur la prod : bancs navigateur en local seulement, env -u VITE_SUPABASE_*, garde qui refuse de démarrer | EN PROD : scripts/lib/banc-ohne-prod.mjs:146 (gardeNavigateur), appelée par src/__tests__/setup-netzsperre.mjs (l.20 du même fichier) |
+| …uesc, …b2uz | 12.11 06:55Z | coordinateur (A) | supabase.js : retirer le repli PROD codé en dur | EN PROD : src/supabase.js:38 (« repli codé en dur » retiré) et :43-45 (url/key vides sans variable) |
+| …20nh, …v5jg | 12.11 06:15Z | propriétaire (relayé par A) | ZÉRO ROUGE, préexistants compris : inventaire docs/ZERO-ROUGE-1112.md puis correction, train 34 à 0 | CONDUITE (règle de campagne) |
+| …czhw, …tz3w | 12.11 06:20Z | propriétaire (relayé par A) | SYNCHRO générale : fenêtres vivantes, archivées, rouges, attentes | CONDUITE |
+| …dnr7, …7igm | 12.11 06:50Z | propriétaire | FZ jour férié compté à l'heure réellement travaillée (24.12 et 31.12 dès 14:00), AUS | EN PROD : src/lib/lnOptimierung.js:317-318 (lohn:feiertag_stundengenau, fiche docs/schalter/lohn-feiertag-stundengenau.md) |
+| …dnr7, …7igm, …z1wk | 12.11 06:50Z, 06:34Z | propriétaire, A.u-app1 | congés sans saisie : « nicht erfasst » (droit) et « — » (reste), sous verwaltung:urlaub_saisie_fest | EN PROD : src/legacy/App.jsx:21331 (urlaubAnspruchStandardFest sous urlaubSaisieFestAn) ; banc src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js:67 |
+| …dnr7, …7igm, …l5gg | 12.11 06:50Z, 06:56Z | propriétaire, M2.chef-serveur-2 | semaine du 28.08.2056 : archiver par le geste de l'app (RPC plan_woche_archivieren), jamais de DELETE | EN PROD pour la RPC : supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql et 20261113432890_a2m_plan_woche_archiv_garde.sql dans l'arbre ; l'acte en base n'est pas lisible dans git |
+| …dnr7, …7igm | 12.11 06:50Z | propriétaire | comptes inchangés : 429880 sort du 34 | EN PROD conforme : aucun …429880 dans supabase/migrations |
+| …l4ul | 12.11 07:36Z | M2.chef-serveur-2 | patch App.jsx : borne addWeek = année courante + 2, bouton Admin d'archivage | PAS EN PROD : src/legacy/App.jsx:2601 garde JAHR_MAX=2099 (l.2597) ; wocheArchivAn absent de src (patch jamais posé) |
+| …lq9u | 12.11 06:41Z | propriétaire (Q4 validé) | Urlaub sans Vertragsart = non payé, AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt | EN PROD : docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md:1 et :19 |
+| …uesc, …b2uz | 12.11 06:55Z | coordinateur (A) | eslint no-dupe-keys App.jsx:13614 | EN PROD : src/legacy/App.jsx:13614 (« une seule clé gefahr ») |
+| …uesc, …b2uz | 12.11 06:55Z | coordinateur (A) | gs0-d1 ② : l'app ne change pas (demande sans motif acceptée) ; 77 scripts sans garde interdits ; lotc sur branche propre ; ma-gold au 34 | CONDUITE (décisions sans code attendu dans l'app) |
+| …47je, …52b8, …sp33 | 12.11 07:00–07:30Z | propriétaire (relayé par A) | file de travail commune (travail/REGLE.md, FILE.md) : personne sans travail | CONDUITE |
+| …4u0v, …68sp | 12.11 07:05Z | A.chef-train, M1.ba-04 | LOT D : classes de kv_feld_merge_regeln / _hinweise dans 104000 (wache1 ①) | EN PROD : supabase/migrations/20261111104000_lot_d_feld_merge_kern.sql, 104100, 104200 dans l'arbre |
+| …6r2n | 12.11 07:29Z | M2.smart-f2 | SMART F2 : numéros de migration CH3, CH6, CH4, CH12 | EN PROD pour CH3/CH6 : supabase/migrations/20261112420100_smart_konto_ablage.sql, 20261112420200_audit_probe_ablage.sql ; interrupteurs smart.radar_lage, smart.staffelstab_lage dans docs/schalter/ETAT-CIBLE.json:972 et :981. PAS EN PROD : aucune migration staffelstab ni dauerauftrag dans l'arbre |
+| …bdh2 | 12.11 07:36Z | coordinateur (A) | EXPRESS 33b : BA06-B2 ①, Krank non payée visible dans Lohn-Monat (puce) | EN PROD : banc src/__tests__/chef-uniques-1111/lohnmonat-krank-unbezahlt-sichtbar.test.js:18 |
+| …guhs | 12.11 07:40Z | M2.t-urgent | T14 : mois clos du planning bloqué côté serveur, AUS planung:monat_zu_server | EN PROD : supabase/migrations/20261112431130_m2_t14_plan_monat_zu_server.sql ; docs/schalter/ETAT-CIBLE.json:1116 |
+| …yeu9 | 12.11 07:41Z | M2.smart-f1 | SMART CH2 : pastille du Josan-Knopf du MA, AUS smart.ma_pastille | EN PROD : src/legacy/App.jsx:20076 ; docs/schalter/smart-ma-pastille.md:1 |
+| …96rr | 12.11 07:41Z | M2.reste-non-fait | Wortlaut 523 ① : dossier Kraftstoff par MA, semaine figée, AUS kraftstoff:wochen_archiv | EN PROD : supabase/migrations/20261112431150_m2_kraftstoff_wochenarchiv.sql ; src/modules/kraftstoff/components/KraftstoffDossier.jsx:15 |
+| …4gzz | 12.11 07:55Z | propriétaire (relayé par A) | PASSATION A → M2 préparée : état toutes les 30 min dans passation/A/fenetres/ | CONDUITE |
