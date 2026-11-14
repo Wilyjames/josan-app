@@ -21,6 +21,7 @@ import { tt } from "../../i18n.js";
 // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
 import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
 import { naehe } from "../../lib/geoNaehe.js";
+import { schalterAn } from "../../data/backendFlag.js";   // UK-05 : unterkunft:miete_anteilig (AUS)
 
 /* ------------------------------------------------------------
  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
@@ -621,9 +622,102 @@ export function vertragsHinweis(u, vertraege = null, datum = new Date(),
   return { ende, quelle, art: tage <= fenster ? "endet_bald" : null, tage };
 }
 
+// ============================================================
+//  UK-05 · QCM A6 + K17.8 (30.10.2026, Inhaber) — LE LOYER AU JOUR PRÈS,
+//  SELON LE CYCLE.
+//
+//  A6 a) « Au jour près (prorata), même règle partout ». K17.8 a)
+//  « convertir en coût mensuel selon le cycle ». Le champ `zyklus` est
+//  saisi à l'écran depuis toujours (VERTRAG_ZYKLEN, l.1136) et la fiche
+//  l'affiche — mais AUCUN calcul d'argent ne le lisait : un bail à la
+//  semaine ou à la nuit était compté comme un loyer mensuel entier, et un
+//  mois entamé le 20 coûtait un mois plein.
+//
+//  UNE SEULE RÈGLE, lue par le Soll du mois (`sollKostenMonat` : paiements,
+//  Statistik, Aufteilung, Dokumentation) et par le plan de paiement
+//  (`repository.planErzeugen`).
+//
+//  DEUX VERROUS, parce que c'est de l'argent déjà compté.
+//   ① L'INTERRUPTEUR `unterkunft:miete_anteilig`, AUS : éteint, chaque
+//      porte rend EXACTEMENT ce qu'elle rend aujourd'hui, au centime.
+//   ② LA DATE DE DÉPART `MIETE_ANTEILIG_AB` (ordre du 14.11 : 01.12.2026) :
+//      même allumée, la règle ne touche aucun mois d'avant — « le Soll d'un
+//      mois clos ne bouge pas en silence » (monatsTore.js).
+//
+//  `pauschal` et `pro_person` restent le montant ENTIER du mois couvert :
+//  le QCM ne les tranche pas, et un forfait ne se découpe pas en jours.
+// ============================================================
+export const MIETE_ANTEILIG_SCHALTER = "unterkunft:miete_anteilig";
+export const MIETE_ANTEILIG_AB = "2026-12";
+const TAGE_JE_MONAT = 365 / 12;
+const ZYKLUS_GANZ = new Set(["pauschal", "pro_person"]);
+const zyklusVon = (v) => clean(v && v.zyklus) || "monatlich";
+const tageDesMonats = (monat) => new Date(+String(monat).slice(0, 4), +String(monat).slice(5, 7), 0).getDate();
+
+/** La règle vaut-elle pour ce mois (ou cette date) ? Interrupteur ET date de départ. */
+export function mieteAnteiligAn(monatOderDatum) {
+  const m = (monatOderDatum instanceof Date ? isoDay(monatOderDatum) : String(monatOderDatum || "")).slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m) || m < MIETE_ANTEILIG_AB) return false;
+  try { return schalterAn(MIETE_ANTEILIG_SCHALTER); } catch { return false; }
+}
+
+/** K17.8 — le coût MENSUEL d'un contrat selon son cycle
+ *  (à la semaine × 365/12/7, à la nuit × 365/12 ; les Nebenkosten sont mensuelles). */
+export function vertragMonatsBetrag(v) {
+  if (!v) return 0;
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return R2(b * TAGE_JE_MONAT / 7 + nk);
+  if (z === "pro_nacht") return R2(b * TAGE_JE_MONAT + nk);
+  return R2(b + nk);
+}
+
+/** A6 — le coût d'UN jour, dans un mois de `tage` jours. */
+function tagesKosten(v, tage) {
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return b / 7 + nk / tage;
+  if (z === "pro_nacht") return b + nk / tage;
+  return (b + nk) / tage;
+}
+
+/** A6 — le coût d'UN contrat dans le mois « AAAA-MM », jour par jour (bornes incluses). */
+export function vertragKostenImMonat(v, monat) {
+  if (!v || !monat) return 0;
+  const tage = naechteImMonat(v.von, v.bis, String(monat).slice(0, 7));
+  if (!tage) return 0;
+  if (ZYKLUS_GANZ.has(zyklusVon(v))) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  return R2(tagesKosten(v, tageDesMonats(String(monat).slice(0, 7))) * tage);
+}
+
+/** A6 + K17.8 — l'échéance d'un contrat pour le plan de paiement : la MÊME règle
+ *  que le Soll. Éteinte, ou avant MIETE_ANTEILIG_AB : le montant entier, comme avant. */
+export const planSollImMonat = (v, monat) => (mieteAnteiligAn(monat)
+  ? vertragKostenImMonat(v, monat)
+  : R2((+(v && v.betrag) || 0) + (+(v && v.nebenkosten) || 0)));
+
+/** A6 — le Soll d'un mois d'UNE maison, jour par jour : chaque jour paie le contrat
+ *  ACTIF ce jour-là (`vertragAktivAm`, la même porte qu'avant). `tage` = jours couverts.
+ *  Un forfait (`pauschal`, `pro_person`) compte UNE fois, même s'il couvre dix jours. */
+export function anteiligeMonatsKosten(u, vertraege = [], monat) {
+  const m = String(monat || "").slice(0, 7);
+  const n = tageDesMonats(m);
+  let summe = 0, tage = 0;
+  const ganz = new Set();
+  for (let d = 1; d <= n; d++) {
+    const v = vertragAktivAm(vertraege || [], u && u.id, `${m}-${String(d).padStart(2, "0")}`);
+    if (!v) continue;
+    tage += 1;
+    if (ZYKLUS_GANZ.has(zyklusVon(v))) {
+      const k = v.id || v;
+      if (!ganz.has(k)) { ganz.add(k); summe += (+v.betrag || 0) + (+v.nebenkosten || 0); }
+    } else summe += tagesKosten(v, n);
+  }
+  return { betrag: R2(summe), tage };
+}
+
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
-  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  // UK-05 · K17.8 : le cycle fait le coût mensuel — éteint ou avant MIETE_ANTEILIG_AB : comme avant
+  if (v) return mieteAnteiligAn(datum) ? vertragMonatsBetrag(v) : R2((+v.betrag || 0) + (+v.nebenkosten || 0));
   // n°150 : le repli legacy ne lisait AUCUNE date. Mesuré au TEST 51 — une
   // Unterkunft dont le contrat court du 2027-02-01 au 2027-03-31 était comptée
   // 900,00 €/Monat le 14.08.2026, cinq mois et demi AVANT son début, et
@@ -1508,6 +1602,20 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   //  centime et par la même porte.
   // ============================================================
   if (!monat) return monatsKostenAm(u, vertraege, new Date());
+  // ============================================================
+  //  UK-05 · QCM A6 — AU JOUR PRÈS, ET CETTE PORTE D'ABORD.
+  //  Allumée, la règle du jour remplace la somme de Q2 ci-dessous : deux
+  //  contrats qui se partagent le mois sont comptés POUR LEURS JOURS, pas
+  //  deux fois en entier. Les deux décisions se touchent ici — Q2 (04.11)
+  //  « compter ce qui est versé », A6 (30.10) « au jour près, même règle
+  //  partout » — et c'est pourquoi la porte reste ÉTEINTE au départ :
+  //  allumée, c'est A6 qui parle, et le propriétaire seul l'allume.
+  //  Aucun jour couvert : le repli d'en dessous, inchangé.
+  // ============================================================
+  if (mieteAnteiligAn(monat)) {
+    const a = anteiligeMonatsKosten(u, vertraege, String(monat).slice(0, 7));
+    if (a.tage) return a.betrag;
+  }
   // ============================================================
   //  04.11.2026 · AUD-D12-001 / Q2 — DÉCISION DU PROPRIÉTAIRE (04.11, ~06:10) :
   //  « compter ce qui est versé (196 € pour deux contrats sur le mois) ».
