@@ -1,7 +1,7 @@
 # GF-06 (41) · part SMART, pour C4 (M1.allumage) via M5 — PAS posé par C2a (hors couloir). Source fix/luecken-statistik e897795485.
 # base cad00277cf · REMPLACER, jamais insérer (src/lib : 2 lignes ; smart : 1 ligne). Les 12 lignes de wochenOhneBild sont repliées au bout de la l.135.
 # Ce que c'est : la Wochenbilanz nomme les semaines SANS photo (« Keine Momentaufnahme: KW 07, KW 08 ») au lieu de les absorber en silence.
-# À AJOUTER PAR C4 : un interrupteur AUS (la source n'en a pas) ; proposé : smart.bilanz_luecken, lu dans BilanzWoche.jsx seulement (luecken reste calculé, invisible sous AUS).
+# À AJOUTER PAR C4 : un interrupteur AUS (la source n'en a pas) ; proposé : smart:bilanz_luecke, lu dans BilanzWoche.jsx seulement (luecken reste calculé, invisible sous AUS).
 
 src/lib/smart/bilanzWoche.js | 135
 --- ANCIENNE (exacte)
