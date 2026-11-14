@@ -1,3 +1,24 @@
+# ============================================================
+#  RETIRE LE 14.11.2026 19:2xZ — NE PAS POSER. DOUBLON.
+#
+#  DECIDE PAR M5 (…96ge, 19:17Z) : la part MaPlan.jsx de J1 est portee par la
+#  branche de M1.a2-ma, m5/t41-j1-maplan-1114 @060b02ade1 — elle est le seul
+#  ecrivain de MaPlan.jsx. a2-ma compare les lignes ; ce depot ne sera pas pose.
+#
+#  CE QUI RESTE UTILE ICI, et pourquoi je ne l'efface pas :
+#   - les 5 lignes sont numerotees sur le CANDIDAT 41 @ef7531a740 et verifiees
+#     (789 lignes tenues, eslint propre) : si la branche d'a2-ma est numerotee
+#     sur une autre base, la comparaison est immediate ;
+#   - la verification des croisements (P18 pose l.36/206/233/242 et est DEJA au
+#     candidat ; CONFLIT-MT-04 et J1.txt ne citent aucune ligne de MaPlan) ;
+#   - le banc neuf de J1-MaPlan/ et sa contre-epreuve (6 verts poses, 4 rouges
+#     sans), qui vaut pour la pose d'a2-ma comme pour la mienne.
+#
+#  MA FAUTE, dite en clair : avant de deposer des lignes pour un fichier qui a
+#  un ecrivain unique, je demande a M5. Je l'ai fait pour les lignes App.jsx et
+#  styles.js ; je ne l'ai pas fait ici.
+# ============================================================
+
 # J1 (A11Y-TUTO), part src/modules/ma/MaPlan.jsx · base candidat 41 @ef7531a740
 # Ecrit par M1.allumage le 14.11.2026 — A POSER PAR M1.a2-ma (zone C-MA-b, un
 # seul ecrivain par fichier). Source : m3/t31-39-1113 @07c4e581ac.
