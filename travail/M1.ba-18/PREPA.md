@@ -21,7 +21,7 @@ Prêt à partir dès le gel : UK-01 (jeton backup.js à demander à M5 au gel ; 
 
 09:13Z — contrôle contre le candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (M5 …rla9, lecture seule) : mêmes résultats que contre le 39. UK-01 0 conflit (22 fichiers, +877) ; UK-06, UK-12, UK-13 : 1 conflit chacun dans le couloir ; UK-05, UK-07/08, UK-10 : conflits surtout hors couloir (je ne reprends que la part Unterkunft) ; UK-04 et ST-14 : 0. Pas de recalage : je règle les conflits moi-même, sur le gel définitif.
 
-## UK-12 — preuve pour le retrait (M5 …pxuu), 10:00Z
+## UK-12 — preuve pour le retrait (M5 …pxuu), 09:58Z
 Source coord/unterkunft-f2 @4a3414d098 ; ses gestes d'app, un par un, contre PROD @86cba9abef :
 | geste | commit source | PROD |
 |---|---|---|
