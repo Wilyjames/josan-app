@@ -10,7 +10,7 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 - Codes trop courts (V-nn, K-0n, G-0n, R-0n) : une trace ne compte que si le commit nomme aussi le module du sujet.
 
 ## En tête
-- Mis à jour : 14.11 05:32Z (version 3 : bancs rouges écartés comme preuve).
+- Mis à jour : 14.11 05:33Z (version 4 : preuves faibles revues — rapports « en attente » et bancs rouges écartés).
 - Sources lues : 709 / 709. Les 77 DEMANDE / VERDICT / URGENT / BLOQUE en entier (aucun JETON dans la liste). INFO / RENDU / ACK : tous par sujet ; une ligne pour chaque sujet qui porte un défaut (FAUTE, BLOQUANT, SANS WAGON, HORS DU HASH, rouge neuf…). Les autres sujets (accusés, états de travail, rendus sans défaut) ne portent pas d'ordre.
 - Lignes : 295. EN PROD : 222 (dont 14 « en partie »). PAS EN PROD : 73.
 
@@ -94,7 +94,7 @@ Méthode : grep / ls-tree / merge-base sur @86cba9abef ; aucune lecture de stagi
 | …mj5t | 11.11 | audit (M2.v18) | FAUTE P100-05 — la correction 2af3435417 ne couvre pas le cas du rapport (banc rouge 3/4 sur ta tête f8dad9fd5) ; P100-03 est bon | EN PROD : P100-05 : trace commit a1b35206fd ; P100-03 : trace commit 0ac2191c4f |
 | …icod | 11.11 | audit (M2.v18) | P100-05 : ta correction 03ecb615cd est VERTE (7 tests) — mais elle est HORS du wagon déclaré 2af3435417, il faut un hash vert qui la contienne | EN PROD : P100-05 : trace commit a1b35206fd |
 | …9htv | 11.11 | audit (M1.r15a) | FAUTE P026-1 einsatzsteuerung (logic.js:435, 532) : Nachtschicht — le Pflicht-Nachweis n'est jugé qu'au jour de début, pas au jour où elle finit | EN PROD : P026-1 : trace commit c42c89ea0c |
-| …ze2a, …zett | 11.11 | audit (A.l-f12) | FAUTE F12d einsatzsteuerung/strecke-holen.js:71-74 — un 429 n'est pas « Startadresse nicht gefunden » (geocodeMitGrund) | EN PROD : F12d : trace commit 18ddbcc647 |
+| …ze2a, …zett | 11.11 | audit (A.l-f12) | FAUTE F12d einsatzsteuerung/strecke-holen.js:71-74 — un 429 n'est pas « Startadresse nicht gefunden » (geocodeMitGrund) | EN PROD : src/modules/einsatzsteuerung/strecke-holen.js:52 (un 429 reste un refus de débit, pas une adresse inconnue) ; src/modules/unterkunft/__tests__/k341-der-gemessene-weg-bleibt.test.js:68 (geocodeMitGrund dans le mock) |
 | …ykwf | 11.11 | audit (A.u-app2) | FAUTE 026-1 : part App prête, bloquée par l'épingle agenten-plan-tag-loeschen-kaskade.test.js:184 — à poser avec ta part porte | PAS EN PROD : 026-1 : aucune trace (code absent du journal et de l'arbre de la prod) |
 | …sqje | 11.11 | audit (M1.r16c) | FAUTE P069-05 fahrgemeinschaft : heure de départ impossible acceptée dans « Neue Fahrt » | EN PROD : P069-05 : src/__tests__/rev-fahrgemeinschaft-1111/p069-05-p099-07-dispo-c-04.test.js |
 | …mhms | 11.11 | audit (M1.r17b) | FAUTE P099-01, P099-07 fahrgemeinschaft (repository.js:287 ; FahrgemeinschaftBereich.jsx:384) : Mitfahrer sans nom inscrit ; « 1 Platz/Plätze frei » | EN PROD en partie : P099-01 : aucune trace ; P099-07 : trace commit 45fd329d21 — le reste PAS EN PROD |
