@@ -31,3 +31,7 @@ TOTAL : 24 lots finis non intégrés (doublons entre fenêtres retirés). Détai
 | coord/l4-k12-t24 @2351187d47 | Diagnose › Gate Sweep : chaque contrôle « nicht gespielt » dit pourquoi | RENDU « l4c-k12-c » dans K12.md ; banc rouge puis vert (register-tafel ㉔ ㉕) | non | non | oui  | css37b (coord/) |
 
 ## Non finis (comptés, non listés)
+
+## À retirer avant tout montage
+- « Urlaub au prorata » (AD-4, lohn:urlaub_anteilig), REFUSÉ par le propriétaire : présent dans m3/d1-lohn-mineurs-39-1113 ET dans m3/paie-39-d13-1113 (t40e5), et dans coord/lohn-mineurs.
+- Conflit d’app avec la prod : paie-38-rouges, tutorial-13-39 (t40e5) ; voir colonne conflit pour les autres.
