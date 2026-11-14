@@ -1438,6 +1438,10 @@
     "20261113432680": [
       "funktion:arbzg_regelung_setzen(p_an boolean)",
       "koerper:arbzg_regelung_setzen(p_an boolean)"
+    ],
+    "20261113433120": [
+      "funktion:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)",
+      "koerper:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)"
     ]
   },
   "jamais": {
