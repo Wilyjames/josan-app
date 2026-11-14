@@ -1006,7 +1006,7 @@ export async function demoNeuerSpeicherPruefen({ karte = leseReadFrom, geladen =
     quelle = "geladen";
     try { readFrom = geladen(); } catch { readFrom = null; }
   }
-  const leser = neueSpeicherLeser(readFrom);
+  const leser = neueSpeicherLeser(g13PlanungKarte(readFrom));   // G13 (M2 12.11 14:30Z, sans AUS) : le plan d'équipe lit les tables PAR DÉFAUT (planung.js TEAM_STANDARD) ; la garde le compte (fin de fichier)
   if (leser.length) throw new Error(neueSpeicherSatz(leser));
   return { leser: [], quelle };
 }
@@ -1064,3 +1064,25 @@ let BANK_WACHE = null;
  *  Karte einer anderen erbt.
  *  @param {{karte?: function, geladen?: function}|null} [opts] */
 export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }
+
+// ============================================================
+//  G13 (12.11.2026, décision M2 14:30Z, piste (b), SANS AUS) — LA SPERRE
+//  COMPTE AUSSI LE DÉFAUT D'ÉQUIPE DU PLAN.
+//  Depuis le 30.10, le plan d'équipe lit les tables quand la carte read_from
+//  n'a pas de valeur « planung » (data/repositories/planung.js, TEAM_STANDARD).
+//  La sperre ne lisait que la carte : une carte SANS « planung » passait, et la
+//  Globale Demo écrivait alors dans plan_woche, sans préfixe demo:.
+//  Ici : en mode équipe, une carte sans valeur de plan valide compte comme
+//  `planung = tables` — SAUF si `planung:globale_demo_kv` est AN (piste (a) :
+//  la démo garde alors son plan au KV). Hors mode équipe, le plan reste au KV
+//  (planungBackend) : rien ne change. Carte absente (null) : comme avant.
+// ============================================================
+import { istTeamModus as g13IstTeamModus } from "../../lib/storage.js";
+const G13_PLAN_WERTE = ["kv", "dual", "tables"];
+export function g13PlanungKarte(readFrom) {
+  if (!readFrom || typeof readFrom !== "object") return readFrom;
+  if (G13_PLAN_WERTE.includes(readFrom.planung)) return readFrom;
+  if (readFrom["planung:globale_demo_kv"] === "an") return readFrom;
+  let team = false; try { team = g13IstTeamModus() === true; } catch { team = false; }
+  return team ? { ...readFrom, planung: "tables" } : readFrom;
+}
