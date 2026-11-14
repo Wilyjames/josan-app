@@ -1,7 +1,7 @@
 # AUDIT AX2-A-7 — M2.s-droits37 (liste travail/M5/ax2/AX2-A-7.txt, 590 messages : inbox A.mig 323, A.u-app1 70, A.u-app2 66, A.u-styles 38, A.t32 21, A.u-app3 17, autres 55)
 Mis à jour : 14.11 05:34Z. LECTURE SEULE. Preuve EN PROD = fichier dans origin/coord/train-ecrans-5 @86cba9abef.
-État : A, B, C, D écrites ; relecture de cohérence en cours
-Compte : A = 137 lignes, B = 89 lignes, C = 16 lignes de conduite. Lignes A+B qui commencent par EN PROD : 137 ; par PAS EN PROD : 92 (les autres : ANNULÉ, ou mixtes, dites dans la ligne).
+État : 590/590 messages cités ; relecture de cohérence en cours
+Compte : A = 137 lignes, B = 90 lignes, C = 16 lignes de conduite. Lignes A+B qui commencent par EN PROD : 138 ; par PAS EN PROD : 92 (les autres : ANNULÉ, ou mixtes, dites dans la ligne).
 
 ## Méthode
 - A. Migrations : chaque numéro 4xxxxx cité dans un SUJET = un ordre (relire, numéroter, poser). Statut : fichier du même numéro dans supabase/migrations de @86cba9abef ; sinon même nom sous un autre numéro (renumérotée) ; sinon la ou les branches qui portent le fichier (index des 3270 têtes) ; sinon l'histoire git.
@@ -243,6 +243,7 @@ Compte : A = 137 lignes, B = 89 lignes, C = 16 lignes de conduite. Lignes A+B qu
 | bddh, u96w (2) | 11.11 | défaut (A.l-revue-a, A.l-f19) | PR-ma-c-01 côté echtzeitAbgleich.js ; S-INDEX-08 wochenLesen({ werfen }) | EN PROD : src/__tests__/l-f19-1111/s-index-08-wochenlesen-werfen.test.js:22 vert sur @86cba9abef ; PR-ma-c-01 : voir ligne D |
 | faqm, r8ex (2) | 12.11 | audit (A.chef-uniques) | wagon b : correctif lib ; fzteam OK l.3470 | fzteam : PAS EN PROD (voir ligne genq…) |
 | 15ko (1) | 11.11 | défaut (M2.p-dispo-f) | PR-dispo-f-04 encore rouge sur a/u-styles-1111 | voir ligne D (PR-dispo-f-04) |
+| 8d3f (1) | 12.11 15:24Z | coordinateur (A.chef-train) | FILE-35 ordonnée (md5, branches, OUI) sur base c502a3e5b3 + déclencheurs app_state + sonde 35 | EN PROD : 31 numéros cités dans supabase/migrations ; EN PROD renumérotées : 401800→432690, 401810→432700, 418450→432320, 418460→432240 ; PAS EN PROD : 418410 ba05_fuelreq (m1/ba-05-a7w03r01-abandon-1111), 418470 t48 (a/chef-uniques-t38-klassen-1112) |
 
 ## C. Ordres de conduite
 | source | date | qui l'a donné | ce qui était demandé | statut |
