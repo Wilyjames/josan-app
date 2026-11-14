@@ -66,3 +66,15 @@ Porteur = celui du SUIVI (colonne fenêtre), sinon celui du registre.
 | 189 | P4 UK-10 doublons d'affectation/occupation/paiement | PRÉSENT @src/modules/unterkunft/repository.js:36 (raeumeBettDoppel…) (cand41-v2 @a8a77b8ead) ; part l4c-d1/d3 à confirmer ligne par ligne par C8 |
 | 190 | P4 UK-12 « Storniert » hors crayon, compte au verrou | PRÉSENT @src/modules/statistik/sammler.js:527 — 63/66 lignes de coord/unterkunft-f2 @4a3414d098 (cand41-v2 @a8a77b8ead) |
 | 191 | P4 UK-13 même homme deux fois les mêmes nuits = alerte | PRÉSENT @src/modules/unterkunft/repository.js:31 — 17/18 lignes de a/rev-unterkunft-1111 @3c66bbd78c (cand41-v2 @a8a77b8ead) |
+| 192 | P4 VW-02 fix-verw-2 reste (nom médical masqué, AV-08 …) | **ABSENT** — m3/fix-verw-2-reste-39-1113 @f2213a7a23 : 0/83 ; ablaufPrioritaet.js, freigabeMelden.js, medizinOriginal.js absents (seul medizinSicht.js existe). Porteur registre : C9 (SUIVI : « ? ») |
+| 193 | P4 VW-03 AV-18 journal Verwaltung / domaine stammdaten | **NON PROUVÉ** — a/u-app3-d-1111 @204b040fc4 est un commit géant (813 fichiers) ; sa part Verwaltung/verlauf n'apporte aucune ligne ; 3/15 lignes App.jsx (1re @src/legacy/App.jsx:3602). À prouver par C9 avec le nom exact du code |
+| 194 | P4 VW-04 qcm-pa1 contact d'urgence aligné sur le serveur | **ABSENT** — feat/qcm-pa1 @9642d99804 : 4/271 ; verwaltung/notfallkontakt.js et pflichtNachzug.js absents. Porteur registre : C9 (+J) |
+| 195 | P4 VW-05 clef d'envoi déterministe ; Urlaubskonto | **ABSENT** — l4c-d3 @013b50b65a : 6/364 dans src/modules/verwaltung (1re @src/modules/verwaltung/logic.js:1, lignes d'import) ; aucun marqueur de clef d'envoi. Porteur registre : C9 |
+| 196 | P4 VW-06 avertissement « avis non envoyé » APRÈS le succès | PRÉSENT @src/modules/verwaltung/components/VerwaltungBereich.jsx:1721 (`await vw.schulungWiederherstellen(…)` puis toast AVIS_WEG_TEXT, puis schulungKonfliktMelden) (cand41-v2 @a8a77b8ead) ; RueckwegKnopf.jsx de la source (0/4) réécrit |
+| 197 | P4 VW-18 Urlaub au changement d'année | PRÉSENT @src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:44 (et VerwaltungBereich.jsx:26) — 117/287 lignes de fix/k1-urlaub-jahreswechsel (cand41-v2 @a8a77b8ead) |
+
+## Bilan (66 lignes) — 17:20Z
+- PRÉSENT : 45 (dont 3 « en partie » : l.108 P78, l.132 SM-04, l.189 UK-10 à confirmer par leur couloir).
+- **ABSENT : 19** — l.101 P71, l.104 P74, l.105 P75, l.129 GF-20, l.130 GF-21, l.135 SM-15, l.143 PN-08, l.149 ST-04, l.163 MT-06, l.167 KS-04, l.172 KS-12, l.184 UK-05, l.186 UK-07, l.192 VW-02, l.194 VW-04, l.195 VW-05 ; + porteurs déjà actifs : KS-04, KS-12 (M5), UK-05 (ba-18, M5).
+- NON PROUVÉ : 1 — l.193 VW-03.
+- Remarque : 2 lignes du candidat diffèrent de leur source seulement par un commentaire où un PRÉNOM a été remplacé (ma-app.js:1456, roles.js:930) : correct (règle des noms).
