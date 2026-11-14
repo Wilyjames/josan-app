@@ -23,6 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
+import { planSendenHinweisAn, PLAN_HINWEIS_SATZ } from "../planSendenHinweis.js";   // P3 P39
 import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
@@ -90,11 +91,16 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  changé depuis : il le dit dans son libellé. Et un envoi dont l'heure n'a
   //  pas été écrite (D2) reste nommé « unvollständig » jusqu'au renvoi réussi.
   const schonGesendet = maeAn && lage.mitFiche.length > lage.offen.length;   // D5 : AUS → le libellé du 38
+  //  P3 P39 (sous plan:senden_hinweis, AUS) : la ligne compte les dettes sans jamais dire
+  //  la CAUSE — qu'écrire le plan ne prévient personne. La phrase la nomme, à côté du
+  //  libellé ; le bouton la porte aussi en `title`, pour qui n'a pas l'écran large.
+  const hinweis = planSendenHinweisAn();
   const unvollstaendig = maeAn ? versandUnvollstaendig(week && week.tag) : [];
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
         <b>📨 {tt("Plan senden")}</b>
+        {hinweis && <span className="plansend-h">{tt(PLAN_HINWEIS_SATZ)}</span>}
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
@@ -106,7 +112,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
           title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
-        {n > 0 && <button className="linkbtn" onClick={() => {
+        {n > 0 && <button className="linkbtn" title={hinweis ? tt(PLAN_HINWEIS_SATZ) : undefined} onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
