@@ -355,7 +355,7 @@ export default function Checkliste({
   onAkteAnlegen, onAkteWaehlen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [waehlen, setWaehlen] = useState("");   // A3-lib-08 : le dossier armé par un premier clic — hook REMONTÉ ici (il était après le retour anticipé `if (!gruppe || !entwurf)` : React refuse un hook conditionnel)
 
   const abgleich = useMemo(
     () => (gruppe ? checklisteAbgleich(aktenRegister, gruppe, projekte) : null),
@@ -389,7 +389,6 @@ export default function Checkliste({
   const kette = Array.isArray(dokumente) ? dokumente : null;
   const geschrieben = kette ? kette.filter((d) => d && d.zustand === "unterschrieben") : null;
 
-  const [waehlen, setWaehlen] = useState("");   // A3-lib-08 : le dossier armé par un premier clic
   const geste = (fn) => {
     setFehler("");
     try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
