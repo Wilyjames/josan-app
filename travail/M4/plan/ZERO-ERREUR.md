@@ -1,4 +1,4 @@
-# Zéro erreur — règles pour les 3 comptes (M4, 14.11 11:12Z, demande du propriétaire)
+# Zéro erreur — règles pour les 3 comptes (VALIDÉ PAR LE PROPRIÉTAIRE le 14.11, 11:2xZ)
 
 Bâties sur les erreurs réelles d'aujourd'hui : doublons (P57, P19, P59/G5), items sans porteur (45), déplacements de train, deux allumages en même temps (E42), allumage sans son prérequis (n°5 sans cron), commandes coupées (vitest sur 4000 fichiers), fenêtres qui se parlaient en direct.
 
