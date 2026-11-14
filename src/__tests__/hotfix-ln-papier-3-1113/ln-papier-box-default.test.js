@@ -41,4 +41,10 @@ describe("défaut du dialogue = la box ouverte", () => {
     expect(src).toMatch(/r\.toastWarten\s*=/);
     expect(src).toMatch(/Papier-LN hinzugefügt|LN_OK_RE/);
   });
+  it("⑤ rendu : chaque rôle dépose un fichier de CONTENU différent (nav37b …fkyq : sinon doublon refusé, à bon droit)", () => {
+    const src = lies("./sicht/rendu-lnp3.mjs");
+    expect(src).toMatch(/buffer: pdfFuer\(s\.drole\)/);
+    expect(src).not.toMatch(/buffer: PDF \}/);
+    expect(src).toMatch(/const pdfFuer = \(rolle\) =>[^\n]*\$\{rolle\}/);
+  });
 });

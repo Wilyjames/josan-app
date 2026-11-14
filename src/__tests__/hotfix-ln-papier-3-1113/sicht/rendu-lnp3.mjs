@@ -270,7 +270,7 @@ async function schirm(sitz, s) {
     r.dateiKnopf = await klick(page, '[data-anker="ln.papier.zeitraum.datei"]');
     const fc = await wahl;
     r.dateiDialog = !!fc;
-    if (fc) await fc.setFiles({ name: "testdorf-ln.pdf", mimeType: "application/pdf", buffer: PDF }).catch((e) => { r.dateiFehler = String(e).slice(0, 200); });
+    if (fc) await fc.setFiles({ name: `testdorf-ln-${s.drole}.pdf`, mimeType: "application/pdf", buffer: pdfFuer(s.drole) }).catch((e) => { r.dateiFehler = String(e).slice(0, 200); });
     r.toastWarten = await page.waitForFunction((re) => [...document.querySelectorAll(".toast, [role=status]")].some((x) => new RegExp(re).test(x.textContent || "")), LN_OK_RE, { timeout: 60000 }).then(() => true).catch(() => false); await warten(1500);   // M3.lnp3 …03wc : attendre la FIN du dépôt (toast « hinzugefügt / schon erfasst » ou erreur), plus 5 s fixes
     r.hakenNach = await haken(page, r.ziel && r.ziel.id);
     r.toast = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status]")].map((x) => (x.textContent || "").trim().slice(0, 120)).filter(Boolean));
@@ -301,7 +301,7 @@ const LNDIALOG = (nr, drole) => ({ nr, drole, view: "ln", zielWaehlen: true, sch
 const POSTFACH = (nr, drole) => ({ nr, drole, view: "postfach", wurzel: '[data-anker="postfach"]', zeichen: null });
 const SCHIRME_UI = ["lnb", "master", "chefin"].flatMap((d) => [LN07("lnp3-07-" + d, d), LNDIALOG("lnp3-dialog-" + d, d), POSTFACH("lnp3-postfach-" + d, d)]);
 // Un PDF minimal, inventé (aucune donnée réelle).
-const PDF = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
+const PDF = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");   const pdfFuer = (rolle) => Buffer.from(PDF.toString("latin1").replace("%%EOF", `%lnp3-${rolle}\n%%EOF`), "latin1");   // nav37b …fkyq : un CONTENU par rôle (lnb, master, chefin déposent dans le même monde ; même contenu = doublon refusé à bon droit)
 const haken = (page, id = null) => page.evaluate((id) => {
   const z = id ? document.querySelector(`[data-anker="lnb-ln-hochladen"][data-id="${CSS.escape(id)}"]`) : document.querySelector("[data-lnp3-ziel]");
   let k = z; while (k && !k.querySelector(".wchip")) k = k.parentElement;
