@@ -1,4 +1,4 @@
-# VW-04 · volet 1 (K09.19) · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
+# VW-04 · volets 1 (K09.19) ET 2 (K26.7e) · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
 # « Contact d'urgence : qui le voit ? » → a) corriger le TEXTE selon la règle du serveur,
 #   SANS TOUCHER AUX DROITS. L'ancienne phrase nommait l'EINSATZLEITUNG, qui n'a jamais eu
 #   le droit côté serveur, et taisait la VERWALTUNG et le TEAMLEITER.
@@ -18,7 +18,7 @@
 ANCIEN :
 import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
 NOUVEAU :
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 : la phrase vient de la RÈGLE du serveur, elle n'est plus recopiée
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 (la phrase) et K26.7e (l'export Excel) : la RÈGLE du serveur, jamais recopiée
 
 --- REMPLACEMENT 2 · ligne 21835 (1 ligne → 1 ligne)
 ANCIEN :
@@ -48,3 +48,30 @@ NOUVEAU :
 
 # APRÈS LA POSE, à rejouer : src/modules/verwaltung/__tests__/vw04-k0919-notfallkontakt.test.js
 # (8 cas attendus verts) et un npm run build — l'import de la ligne 102 doit résoudre.
+
+--- REMPLACEMENT 4 · ligne 3289 (1 ligne → 1 ligne) · VOLET 2, K26.7e
+# L'export Excel portait les colonnes V et W (NOTFALLKONTAKT NAME / TEL) pour QUICONQUE
+#   appuyait sur « Excel exportieren ». `exportWorkbook` prend désormais le droit en option et
+#   est VERROUILLÉ par défaut (excel.js, posé sur m5/t42-c9-1114@86ccf9155c). Tant que cette
+#   ligne n'est pas posée, l'export part SANS les deux colonnes pour tout le monde : c'est le
+#   côté fermé voulu par la réponse a) (« ⚠ retrait »), pas un oubli.
+# ATTENTION : l'import de `darfNotfallkontaktLesen` est DÉJÀ dans le REMPLACEMENT 1 ci-dessus
+#   (ligne 102) — les deux remplacements vont ensemble, ne posez pas celui-ci seul.
+ANCIEN :
+      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+NOUVEAU :
+      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)});toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+
+--- LE CAS DE BANC DU VOLET 2, À AJOUTER EN MÊME TEMPS QUE LA LIGNE 3289
+# Recopié mot pour mot de la source (@9642d99804, describe K26.7e, cas ⑥). Il n'affirme que du
+# contenu d'App.jsx, donc il n'est pas dans mon banc ; il n'est pas supprimé, il attend sa ligne.
+# À mettre dans src/lib/__tests__/vw04-k267e-excel-notfallkontakt.test.js, avec en tête :
+#   const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+
+  it("⑦ l'écran pose la MÊME règle que celle qui écrit la phrase", () => {
+    expect(APP).toContain("exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)})");
+  });
+
+# VÉRIFIÉ AVANT LE DÉPÔT : `session` est bien dans la portée à la ligne 3289 (même composant que
+#   `session={session}` plus haut). Après la pose, à rejouer : ce banc (7 cas attendus) et un
+#   npm run build — l'import de la ligne 102 doit résoudre.
