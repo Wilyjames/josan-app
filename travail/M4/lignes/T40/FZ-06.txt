@@ -1,0 +1,9 @@
+# T40 · FZ-06 (T07 Bußgeld : le conducteur à la date lit l'heure DÉCLARÉE du protocole, zeitpunkt, avant ts)
+# Déposé par M1.a2-ma (couloir C6a), ordre M5 …dm3p. Source : m1/ba-14-t07-1112 @ecbd0c08eb. Base : candidat gel 39 e0744362ca.
+# App.jsx : 0 LIGNE À POSER. La « 1 ligne App.jsx » du plan est la puce Krank du Lohn-Monat (BA06-B2, express 33b @ed6b4c7ad0),
+#   venue dans la source par la fusion de la prod 33b : elle est DÉJÀ dans le gel, identique (App.jsx l.16734). styles.js, roles.js, backup.js : 0.
+# Part module (hors fichiers d'assembleuse), 2 fichiers : src/modules/fuhrpark/bussgeld.js (protMs : zeitpunkt prime sur ts, 3 lignes remplacées
+#   + 2 ajoutées) et src/__tests__/t07-1112/t07-bussgeld-abzug.test.js (+1 test). S'applique sans conflit sur e0744362ca.
+# Essai local sur e0744362ca (non poussé) : t07-bussgeld-abzug 14/14 ; tous les bancs Bußgeld 385/385 ; tentatives sortantes : 0.
+# Interrupteur : fuhrpark:bussgeld_abzug (AUS, inchangé). Écran : Fuhrpark → Bußgeld, conducteur proposé (seulement si clé EIN).
+# Branche : m5/t40-fz06-1114, créée sur le commit DÉFINITIF du gel 39 (pas de code avant le gel).
