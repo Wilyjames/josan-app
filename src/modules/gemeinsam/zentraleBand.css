@@ -16,3 +16,8 @@
 [data-anker="datencenter.postfach"] .dc-blicke[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 [data-anker="datencenter.postfach"] .dc-blicke[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
 [data-anker="datencenter.postfach"] .dc-blicke{scroll-padding-inline:28px;overscroll-behavior-x:contain}
+/* HOTFIX 13.11 (remarque nav37b, M4 …2fb5) — Datencenter au téléphone : la portée « Mein Bereich · Ganzes Haus · Nur
+   uner… » et les catégories défilaient (refonte/szene.js, ≤ 640 px ou doigt) sans le dire. Même fondu que le Postfach. */
+.shell .content .dz-leiste[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.shell .content .dz-leiste[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.shell .content .dz-leiste[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
