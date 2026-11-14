@@ -164,7 +164,7 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     // prend la fiche du salarié REGARDÉ, jamais celle de la session) tient parce que le
     // maId n'est passé QUE hors vue empruntée (`!viewAs&&`) — renforcée ici : le texte
     // exige ce verrou, et le comportement prouve qu'un maId faux retombe sur maByName.
-    expect(APP).toMatch(/const me=meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\);/);
+    expect(APP).toMatch(/const me=maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\);/);   // D5 (39) : recalé sur la forme sous la clé mae:client (AUS : maByName, le 38)
     const { meineFiche } = await import("../../einsatzsteuerung/meineSchicht.js");
     const { maByName } = await import("../../../lib/lohn.js");
     const sd = { mitarbeiter: [{ id: "ma-1", name: "Jon Doe" }, { id: "ma-2", name: "Max Muster" }] };
