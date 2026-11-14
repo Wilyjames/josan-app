@@ -388,3 +388,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:18Z — staging posé par M4 (fe28c08b14, 10/10 rc=0, front B38gCppZ, err24 0) ; nav37 saisi en priorité (condition 1 du verrou). Verrou prod non donné.
 - P49 v3 REFUSÉE (a2-droits : renommage key contourne trg_17 depuis v1) → A.mig v4 ; pas de feu SQL 42 avant.
 - 41 @202fb77b83 (ETAT client, t12+k26 16/16) ; 42 @1141384e4c t12 rouge d attente (3 gardes lohn:* du SQL 42).
+
+## 15:20Z — 41 : A22 = greffe c1353b6902 + banc 98714b4671 (aucune ligne befehle) ; MT-09 ligne+re-signe ANKER même commit ; P61 @3dc9d41216 net (avec P67 59740e37d5, sans merges gel) ; DIAG registre 5b72662b70 + l1b b0ae5e39f4 conformes → ASM. 5 rouges neufs registre (rechnung, urlaubKuerzung×3, unterkunft.problemMelden) → M4.
