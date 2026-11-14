@@ -1,9 +1,11 @@
 -- =============================================================================
--- sondes-38.sql — A.mig, 13.11.2026. FILE-38 v2 = a/train38-1113 @4f6290473c (regel 38 3/3 : + 432530), 24 migrations. LECTURE SEULE. Générée (gen-sondes-38.py) : ne pas l'éditer à la main.
+-- sondes-38.sql — A.mig, 13.11.2026. FILE-38 v2 (sondes v3, 14.11 : corps comparés SANS les \r) = a/train38-1113 @4f6290473c (+ 432530), 24 migrations. LECTURE SEULE. Générée (gen-sondes-38.py) : ne pas l'éditer à la main.
 -- Base = copie locale de la PROD @46b5f01613 (arbre coord/train-ecrans-5 rejoué, sans 20261105030100 jamais posée ; 6 corps CRLF de la prod),
 --  PG16 local ; UNE adaptation locale de la référence seulement (20261105090100 : « set expression » PG17 → drop/add de la colonne générée,
 --  même résultat ; aucun objet de la FILE-38 n'y touche). Privilèges par défaut RÉELS de Supabase : postgres + service_role (pas anon, pas authenticated).
 -- Pose locale : 24/24 sans erreur, une transaction par fichier, ordre des numéros ; deux constructions = empreinte identique.
+-- v3 : la prod porte rechnung_zuordnen / rechnung_zeitraum_zuordnen en CRLF (même texte que la référence, md5 dc354b7b / e93a4843) : 432860 les RECRÉE, donc sans effet ;
+--  les md5 F sont pris sur replace(prosrc, chr(13), '') pour que AVANT ne crie plus sur ces fins de ligne. Rejoué : prod simulée CRLF → AVANT 0, APRÈS 0.
 -- AUSSI rejouée APRÈS 432670 (hotfix tank, n°4) : mêmes 78 objets, même état APRÈS. 432670 avant ou après la FILE-38 : indifférent.
 -- 78 objets changent ou naissent (F fonction md5(prosrc) + proacl, T déclencheur, R table rls + acl, P politique). acl vérifiée pour les objets NEUFS.
 -- ATTENDU : GARDES toutes vraies (sinon ON NE POSE PAS) ; AVANT ecarts = 0 ; APRÈS ecarts = 0 ; ANON 0 ; APP_STATE AVANT + 4 (97 → 101, ou 98 → 102 si 432670 déjà posée) ;
@@ -99,7 +101,7 @@ with soll(k, o, m, acl) as (values
   ('T', 'app_state.trg_98_ma_zellen_weg', null, null),
   ('T', 'dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden', null, null)
 ), ist as (
-  select 'F'::text k, p.oid::regprocedure::text o, md5(p.prosrc) m,
+  select 'F'::text k, p.oid::regprocedure::text o, md5(replace(p.prosrc, chr(13), '')) m,
          coalesce((select string_agg(regexp_replace(x, '=([a-zA-Z*]*)m([a-zA-Z*]*)/', '=\1\2/'), ',' order by x collate "C") from unnest(p.proacl::text[]) x), '') acl
     from pg_proc p where p.pronamespace = 'public'::regnamespace
   union all
@@ -203,7 +205,7 @@ with soll(k, o, m, acl) as (values
   ('T', 'app_state.trg_98_ma_zellen_weg', '6ad6bea85e0262f549e6a860a24fecd8', null),
   ('T', 'dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden', 'e20102329fbbfedfe921034f6c5f67bb', null)
 ), ist as (
-  select 'F'::text k, p.oid::regprocedure::text o, md5(p.prosrc) m,
+  select 'F'::text k, p.oid::regprocedure::text o, md5(replace(p.prosrc, chr(13), '')) m,
          coalesce((select string_agg(regexp_replace(x, '=([a-zA-Z*]*)m([a-zA-Z*]*)/', '=\1\2/'), ',' order by x collate "C") from unnest(p.proacl::text[]) x), '') acl
     from pg_proc p where p.pronamespace = 'public'::regnamespace
   union all
@@ -254,3 +256,23 @@ select 'READ_FROM_38' as sonde, md5(coalesce((select value::text from public.app
 -- REGISTRE : 0 avant ; 24 après
 select 'REGISTRE_38' as sonde, count(*) as inscrites, 24 as attendues
   from supabase_migrations.schema_migrations where version in ('20261113432320', '20261113432330', '20261113432370', '20261113432530', '20261113432540', '20261113432580', '20261113432600', '20261113432630', '20261113432690', '20261113432700', '20261113432710', '20261113432750', '20261113432770', '20261113432800', '20261113432810', '20261113432820', '20261113432830', '20261113432840', '20261113432850', '20261113432860', '20261113432870', '20261113432880', '20261113432890', '20261113432910');
+
+-- =============================================================================
+-- STAGING SEULEMENT (v3, 14.11) — le staging s'est arrêté sur 432870 (greffe 07 : motif absent) parce que
+-- uebernahme_zuruecknehmen et uebernahme_ln_und_rechnungen_zuruecknehmen y sont en CRLF (= texte de la prod + \r).
+-- RÉPARATION_STAGING (lecture) : attendu AVANT réparation : t|t|t|t ; APRÈS réparation : f|f|t|t
+select 'REPARATION_STAGING_38' as sonde,
+  (select position(chr(13) in prosrc) > 0 from pg_proc where oid = to_regprocedure('public.uebernahme_zuruecknehmen()'))                    as zuruecknehmen_crlf,
+  (select position(chr(13) in prosrc) > 0 from pg_proc where oid = to_regprocedure('public.uebernahme_ln_und_rechnungen_zuruecknehmen()'))  as ln_und_rechnungen_crlf,
+  (select md5(replace(prosrc, chr(13), '')) = '3d9396eaadd9f04efe1d3cf229ab2d4f' from pg_proc where oid = to_regprocedure('public.uebernahme_zuruecknehmen()'))                   as zuruecknehmen_texte_prod,
+  (select md5(replace(prosrc, chr(13), '')) = '84e7be645679f16bc1d6e5d31ad57455' from pg_proc where oid = to_regprocedure('public.uebernahme_ln_und_rechnungen_zuruecknehmen()')) as ln_und_rechnungen_texte_prod;
+-- GESTE DE RÉPARATION (staging seulement, M4, PAS une migration, ne touche aucune migration posée) — seulement si les 2 dernières colonnes sont vraies :
+--   do $$ declare r record; begin
+--     for r in select p.oid from pg_proc p where p.pronamespace = 'public'::regnamespace
+--               and p.proname in ('uebernahme_zuruecknehmen', 'uebernahme_ln_und_rechnungen_zuruecknehmen')
+--               and position(chr(13) in p.prosrc) > 0 loop
+--       execute replace(pg_get_functiondef(r.oid), chr(13), '');
+--     end loop; end $$;
+-- Puis : poser 432870, 432880, 432890, 432910 (ordre FILE-38) ; APRES_38 → ecarts 0 ; REGISTRE_38 → 24.
+-- Testé sur copie locale : staging simulé (2 corps en CRLF) → échec 432870 identique ; réparation → md5 3d9396ea / 84e7be64 ;
+--  suite posée ; état final = référence (0 objet différent).
