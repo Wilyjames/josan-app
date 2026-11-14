@@ -12,7 +12,6 @@
 // ============================================================
 import { describe, it, expect, beforeAll, vi } from "vitest";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
