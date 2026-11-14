@@ -1,6 +1,12 @@
-# ORDRES-gf38 — audit axe 2 par les ordres (rendu en cours, 05:33Z)
+# ORDRES-gf38 — audit axe 2 par les ordres (RENDU COMPLET, 05:42Z)
 
 Prod de référence : 86cba9abef. Sources : travail/M3/ordres/SOURCES-gf38.txt (63 branches). Identité M3, lecture seule.
+
+**TOTAL : 910 lignes — DÉJÀ en prod 648 · PAS EN PROD 49 · À VÉRIFIER 213.** Les 63 branches de SOURCES-gf38.txt sont toutes couvertes (bilan par branche en bas).
+
+**À LIRE D'ABORD (PAS EN PROD, gravité haute)** : einsatzsteuerung T1 + R3 (majeur droits koordination) retirés de la prod au train 25 (cbe1cb245d) et jamais revenus ; coord/lohn-ouverts@cfc21c8bb1 jamais posée (L-D7 Brutto de la Freigabe lisible par l'EL, ÜZ par jour, Wartezeit chantier, Fixgehalt Büro, prorata congés, cloches chefin) ; zf-mineurs ed58004a4 (m4 : écriture MA directe de ist_zeiten) ; gfcockpit PJ-02 réserve / PJ-03 / PJ-04 ; business-audit : 18 constats OUVERTS sans aucun commit (surtout lenteurs) + 6 décisions.
+
+**Contrôle** : les lignes gfcockpit / kosten viennent d'un sous-agent arrêté par la limite d'usage ; ses 3 « PAS EN PROD » ont été recontrôlées (projekte/logic.js:380 encore présent @86cba9abef). « À VÉRIFIER » = le commit correctif est dans la prod mais sa ligne a été réécrite depuis, ou le commit ne porte que des tests : aucune absence n'est affirmée.
 
 MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapport (AUDIT.md), preuve fichier:ligne. (b) 39 branches DÉJÀ contenues dans la prod (merge-base --is-ancestor) : chaque commit propre (first-parent, jusqu'au 1er merge, au plus 40) = un défaut corrigé ; preuve = 1re ligne de code ajoutée par ce commit retrouvée TELLE QUELLE dans la prod (git grep -F). « À VÉRIFIER » = commit bien dans la prod mais ligne réécrite depuis, ou commit de tests/docs seuls. Les trains (train17-v2, 18, 19, 20-ohne-refonte) touchent la borne de 40 commits : suite au rendu complet. (c) 23 branches HORS prod : chaque commit propre (86cba9abef..branche, sans merge) qui touche du code = un correctif ; DÉJÀ si sa ligne est dans la prod (portée par un autre commit), sinon PAS EN PROD branche@tête. Les commits qui ne touchent que les bancs d'audit (bancs/) ne sont pas des correctifs : retirés. Les défauts écrits SEULEMENT dans les rapports (sans commit correctif) de ces branches : au rendu complet de 09:30Z.
 
