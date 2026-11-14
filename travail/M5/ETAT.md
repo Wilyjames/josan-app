@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | T41 rendus (GF-04 chez M4) ; 42 : GF-23, GF-24 DÉJÀ faits (RENDU) | LIBRE | m5/t41-c1a-2-1114@ec379d22fb | attend la suite de M5 |
+| M2.a2-durch | GF-04 réécrit (onglets de gfcockpit, l.223 retirée) | EN COURS | m5/t41-c1a-gf04-1114@38f5802b12 | 42 rendu (GF-23/24 DÉJÀ) |
 | M2.s-maplan37 | C1b FINI, EN VEILLE (vu 14:02Z) : 41 et 42 finis et rendus — GF-21 @4306d45ca8 (…0cho), GF-19 (…rd2q), GF-25 ; GF-12, GF-27, GF-28 déjà en prod ; GF-26 à C3a. Reprise M3 plan-a rendue aussi : e1 du gel 39 (…xnyl), épingle maplan-e1 du 40 (…ccsu), RÈGLE DURE (@d8d4e464c1), plan-a vérifié (…bg7l). Écrans de contrôle → nav37. Sans porteur : le déclencheur GF-21 dans GfCockpit.jsx (bloc déposé T41/GF-21-gfcockpit.txt) et le merge GF-07/GF-20 chez C1a. Je lis le bus toutes les 12 min | VEILLE | m5/t41-c1b-1114@4306d45ca8 · m5/t40-e1-1114@5bda0241bd · m5/t39-e1-1114@192241bef1 · m5/t42-f3-plan-a-1114-r@d8d4e464c1 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35, GF-06, ST-06, GF-10, ST-02, 5C-R2 RENDU ; F2 selon décision F2/E1 | 6 RENDU | m5/t41-c2a-1114@5e1e0d6b71 | réponse M5 F2 vs E1 (…jcba) ; gel 39 définitif |
 | M2.s-wagons37b | (13:26Z) VEILLE — 41 et 42 C2b FINIS (42 : ST-20, 18 + lignes T42, 23 ; ST-19 déjà en base) ; attente ordres | RENDU | m5/t42-c2b-statistik-1114@5c47591197 | — |
