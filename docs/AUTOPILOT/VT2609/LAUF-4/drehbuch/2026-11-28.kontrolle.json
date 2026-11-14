@@ -9579,7 +9579,7 @@
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "G0 : aucun motif n'est dû, la signature ne le prend pas (speichern(eingabe, { wer, jetzt }), l.78) et l'écran n'a aucun champ de motif. Ce qui est exigé, en revanche, c'est un CHANGEMENT : sans changement la porte rend { ok, unveraendert } sans rien écrire (l.80), et le bouton de l'écran est mort tant qu'aucun brouillon n'existe (GfLeitlinien.jsx:72)"
+     "erwartung": "G0 : aucun motif n'est dû, la signature ne le prend pas (speichern(eingabe, { wer, jetzt }), l.78) et l'écran n'a aucun champ de motif. Ce qui est exigé, en revanche, c'est un CHANGEMENT : sans changement la porte rend { ok, unveraendert } sans rien écrire (l.81), et le bouton de l'écran est mort tant qu'aucun brouillon n'existe (GfLeitlinien.jsx:72)"
     },
     {
      "porte": "gfLeitlinienRepository.speichern",
@@ -9588,7 +9588,7 @@
      "grund": "I0",
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "ok",
-     "erwartung": "I0 : la porte écrit la clé COMME UN TOUT (sSet, l.82), une répétition remplace, elle n'empile pas. Rejouée à l'identique elle n'écrit même pas (l.80) ; le verlauf de la clé, lui, n'empile que les changements réels et se coupe à 200 entrées (VERLAUF_MAX, l.74)"
+     "erwartung": "I0 : la porte écrit la clé COMME UN TOUT (sSet, l.82), une répétition remplace, elle n'empile pas. Rejouée à l'identique elle n'écrit même pas (l.81) ; le verlauf de la clé, lui, n'empile que les changements réels et se coupe à 200 entrées (VERLAUF_MAX, l.74)"
     },
     {
      "porte": "gfLeitlinienRepository.speichern",
@@ -9606,7 +9606,7 @@
      "grund": "D1",
      "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
      "ergebnis": "ok",
-     "erwartung": "rot D1 CONTREDIT PAR LA SOURCE, et c'est un constat, pas un essai inventé : leitlinienNeu compare l'avant et l'après par leitlinienAenderung (l.56-64) et rend { geaendert: null } quand rien ne change ; speichern sort alors à la l.80 avec { ok: true, unveraendert: true } SANS sSet et SANS journal. C'est la définition même de D2 (« le second clic est NOMMÉ, pas avalé »), pas celle de D1. L'idiome du balayage ne le voit pas parce que la comparaison vit dans une AUTRE fonction du même fichier. À l'écran, le second clic n'existe même pas : le bouton est désactivé sans brouillon (GfLeitlinien.jsx:72) et le brouillon est jeté après l'enregistrement (l.30). Le constat se couvre dans le passage ; la fermeture appartient à la vague d'après-test"
+     "erwartung": "rot D1 CONTREDIT PAR LA SOURCE, et c'est un constat, pas un essai inventé : leitlinienNeu compare l'avant et l'après par leitlinienAenderung (l.56-64) et rend { geaendert: null } quand rien ne change ; speichern sort alors à la l.81 avec { ok: true, unveraendert: true } SANS sSet et SANS journal. C'est la définition même de D2 (« le second clic est NOMMÉ, pas avalé »), pas celle de D1. L'idiome du balayage ne le voit pas parce que la comparaison vit dans une AUTRE fonction du même fichier. À l'écran, le second clic n'existe même pas : le bouton est désactivé sans brouillon (GfLeitlinien.jsx:72) et le brouillon est jeté après l'enregistrement (l.30). Le constat se couvre dans le passage ; la fermeture appartient à la vague d'après-test"
     }
    ],
    "deckt": [

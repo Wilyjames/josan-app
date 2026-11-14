@@ -11689,7 +11689,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen. {hinweis}",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/klaerung.js:458"
    },
    "lesen": [
@@ -11711,7 +11711,7 @@
      "zeile": "src/modules/lohn/klaerung.js:457",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen. {hinweis}",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/klaerung.js:458"
     }
    ],
