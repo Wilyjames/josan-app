@@ -5,7 +5,7 @@ Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans c
 Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
 
 ## Avancement
-- 06:05Z : 60 / 144 messages prioritaires lus ; RENDU/INFO à suivre.
+- 05:30Z : 100 / 144 messages prioritaires lus ; RENDU/INFO à suivre.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
@@ -74,3 +74,33 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …yeu9 | 12.11 07:41Z | M2.smart-f1 | SMART CH2 : pastille du Josan-Knopf du MA, AUS smart.ma_pastille | EN PROD : src/legacy/App.jsx:20076 ; docs/schalter/smart-ma-pastille.md:1 |
 | …96rr | 12.11 07:41Z | M2.reste-non-fait | Wortlaut 523 ① : dossier Kraftstoff par MA, semaine figée, AUS kraftstoff:wochen_archiv | EN PROD : supabase/migrations/20261112431150_m2_kraftstoff_wochenarchiv.sql ; src/modules/kraftstoff/components/KraftstoffDossier.jsx:15 |
 | …4gzz | 12.11 07:55Z | propriétaire (relayé par A) | PASSATION A → M2 préparée : état toutes les 30 min dans passation/A/fenetres/ | CONDUITE |
+| …6a07, …aeoq, …5bp6, …0xko, …vssh | 12.11 07:55–08:16Z | propriétaire (relayé par A) | passation : fichier d'état par fenêtre au gabarit complet, toutes les 30 min | CONDUITE |
+| …d7b6 | 12.11 07:51Z | coordinateur (A) | 429430 (retenue au mois suivant) seulement sous AUS lohn.abzug_folgemonat | EN PROD : supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql ; docs/schalter/ETAT-CIBLE.json:591-596 |
+| …i18u | 12.11 07:52Z | coordinateur (A.chef-lib) | T43 : GlobalSearch.jsx passe drole et mitarbeiterId à sucheAlles | EN PROD : src/components/GlobalSearch.jsx:29, :64-65 |
+| …q4kq | 12.11 07:53Z | coordinateur (A) | R-01 : 429420 entre au 34 (AUS fuhrpark.rf2_archiv), 418400 sort | EN PROD : supabase/migrations/20261111429420_m2_fuhrpark_rf2_archiv.sql ; aucun …418400 dans l'arbre (conforme) |
+| …odni | 12.11 07:57Z | coordinateur (A.chef-train) | 34 : file exacte des 19 migrations retenues | EN PROD : 429000, 429100, 429200, 429300, 429320, 429400, 429410, 429420, 429440, 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429942, 429944, 431000 dans supabase/migrations (20261111…) |
+| …odni | 12.11 07:57Z | coordinateur (A.chef-train) | statut de 429900/429950, 429910, 429920, 429930, 429940/941, 429943 | EN PROD : 20261111429900_m2_plansperre_serveur.sql, 429950, 429930, 429940, 429941. PAS EN PROD : 429910 (G10), 429920 (G42), 429943 : aucun fichier de ces numéros (branche non retrouvée dans ce paquet) |
+| …c5hf, …zgeq | 12.11 07:58Z | coordinateur (A) | INFRACTION : arrêt des signatures (identifiant de modèle, Claude-Session) ; branches refaites propres | CONDUITE ; contrôle : 0 message de commit avec « Claude-Session » dans l'historique de la prod depuis le 12.11 (git log --since=2026-11-12) |
+| …1qc8, …kjmd | 12.11 07:58Z, 08:40Z | M2.reste-partiel | p046 ① : une pièce modifiée après le Bestandsschutz repasse au contrôle (pruefungOffenSeit), AUS verwaltung:pruefung_nach_aenderung | EN PROD : supabase/migrations/20261112431140_p046_pruefung_nach_aenderung_serveur.sql ; docs/schalter/ETAT-CIBLE.json:889-894 |
+| …8p0q, …chxa | 12.11 07:59Z | M1.ba-04, A | T01 Arbeitsunfall / Verbandbuch (418300) | EN PROD sous un autre numéro : supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql (+ 20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql) |
+| …fbv2, …3p5s | 12.11 08:00Z, 08:19Z | M2.fautes-serveur | T38 : R9, R10 (journal chaîné), R16 (auditeur limité) | EN PROD : supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql, 431110_m2_t38_r10_audit_kette.sql, 431120_m2_t38_r16_pruefer_zugang.sql |
+| …e9w7 | 12.11 08:10Z | coordinateur (M2) | JA9 : App.jsx l.19984 passe maWochen à l'assistant du MA, AUS josan.ma_heute | EN PROD : src/legacy/App.jsx:19984 (maWochen={data.weeks}) ; docs/schalter/josan-ma_heute.md:30 |
+| …nua2 | 12.11 08:15Z | coordinateur (A) | incidents navigateur 07:56–08:14Z : prod contrôlée ; 2e infraction = fenêtre arrêtée | CONDUITE |
+| …c9pj | 12.11 08:19Z | M2.t-serveur | b1 ⑥ : index persistant des cellules de plan pour app_state_ma_wochen_kurz, AUS ma_wochen_index | EN PROD : supabase/migrations/20261113432580_m2_ma_zellen_index.sql ; docs/schalter/ETAT-CIBLE.json:1305-1310 |
+| …itpd, …7yk3 | 12.11 08:21Z | A.chef-lib, A.chef-train | T44 (402130) relu, posé, allumé | EN PROD : supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql |
+| …7yk3, …avsv | 12.11 08:24Z, 08:27Z | A.chef-train, M1.ba-12 | T11 chat après clôture (418440) ; T04 MA nachträglich (418410) | EN PROD : supabase/migrations/20261112418440_t11_chat_nach_abschluss.sql ; T04 sous un autre numéro : 20261113432230_t04_ma_nachtraeglich.sql |
+| …zlfg | 12.11 08:45Z | coordinateur (A) | archivage de semaine : 402100 (T21) entre, 429970 sort ; M2 numérote dans sa réserve | EN PROD : supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql ; aucun …429970 (conforme) |
+| …2jvg | 12.11 08:32Z | coordinateur (A.chef-lib) | T37 : ArbZG bloquant à l'écriture du plan (402110) | EN PROD : supabase/migrations/20261112402110_t37_arbzg_streng.sql |
+| …npdp, …ixr6 | 12.11 08:33Z, 08:58Z | M2.josan-f5, M2.smart-f2 | JA4 / JA5 : porte ArbZG dans le plan et dans l'assistant (arbzgTor, josan.arbzg_tor AUS) | EN PROD : src/legacy/App.jsx:258 (import mitArbzgTor, antragTuer) et :5977 |
+| …ngre | 12.11 08:33Z | M1.ba-14 | T49 : komm:zuruecknehmen seulement par l'auteur (418470) | EN PROD sous un autre numéro : supabase/migrations/20261112418500_komm_zuruecknehmen_nur_autor.sql |
+| …orfj, …5u2v | 12.11 08:35Z, 09:02Z | M2.smart-f1, M2 (verdict) | SMART F1 CH1+CH2 combiné ; verdict : CH1 de smart-f4 monte, F1-CH1 doublon à ne pas porter | EN PROD : src/legacy/App.jsx:226 et :4587 (bandSieben, CH1) ; l'alias beifahrerFuer est importé à App.jsx:226 depuis ../lib/smart/beifahrer.js (pas l'alias F1 interdit, qui pointait vers bandSieben) |
+| …aie1 | 12.11 08:36Z | M1.ba-15 | T48 Bautagebuch : table bautagebuch_eintraege (418440) | PAS EN PROD : aucune migration bautagebuch dans l'arbre (numéro 418440 pris par T11) ; branche m1/ba-15-t48-1112 @9c0f76476a |
+| …1bjm, …chxa | 12.11 08:43Z, 08:55Z | M1.ba-02, A | T06 : garde trg_15v sur une demande d'Urlaub modifiée (418450) | EN PROD sous un autre numéro : supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql |
+| …chxa | 12.11 08:55Z | coordinateur (A) | H-MAT-VERLUST (418401) relu en priorité, express | EN PROD : supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql |
+| …chxa | 12.11 08:55Z | coordinateur (A) | conf2 : refuser aussi la réécriture de contenu d'une entrée stellvertretend (garde AD-5) | EN PROD pour la garde AD-5 : supabase/migrations/20261111429700_ad5_bestaetigung_stellvertretend.sql (contenu conf2 non distingué dans ce paquet) |
+| …m27c | 12.11 08:53Z | coordinateur (A.chef-train) | has-invalidation @bd18fd48a7 sort du 34 (c-stat-05 rouge neuf) | CONDUITE (sortie de train) |
+| …33cu | 12.11 09:01Z | M2.smart-f3 | CH9 : « Diese Woche prüfen », simulation de remplacement, AUS smart.zwilling_woche | EN PROD : src/legacy/App.jsx:225 et :11170 (WochePruefen, zwillingWocheAn) ; docs/schalter/josan-handeln.md:59 |
+| …t3hn | 12.11 09:01Z | coordinateur (A.chef-lib) | T20 (402120) et T40 (402140) relus ; T41 pas encore | EN PROD : supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql, 402140_t40_ks_schaetzung_glocke_server.sql, et T41 20261112402150_t41_ln_signatur_konto.sql |
+| …6fwh | 12.11 09:09Z | M1.ba-12 | reprise komm propre : 418800 renommée 418520 | EN PROD : supabase/migrations/20261112418520_ba09_umbenennen_warueck_verwaltung.sql |
+| …tkx4 | 12.11 09:09Z | M1.ba-13 | T08 : date du protocole Fuhrpark (418510) | EN PROD : supabase/migrations/20261112418510_t08_fuhrpark_protokoll_datum.sql |
+| …x556, …g0jx, …toh4 | 12.11 09:08–09:24Z | A.chef-uniques, M2 | SMART au 35 : une tête, migrations 420100–420500 et 429930 | EN PROD : supabase/migrations/20261112420100_smart_konto_ablage.sql, 420200_audit_probe_ablage.sql, 420300_smart_relais.sql, 420400_smart_dauerauftrag_server.sql, 420500_josan_rueckmeldung.sql, 20261111429930_smart_bilanz_lesen_recht.sql |
