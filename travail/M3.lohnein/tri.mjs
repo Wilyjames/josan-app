@@ -20,7 +20,7 @@ const tipLines = new Map();
 const bigr = (x) => { const m = new Map(); const t = x.replace(/\s+/g, " "); for (let i = 0; i < t.length - 1; i++) { const k = t.slice(i, i + 2); m.set(k, (m.get(k) || 0) + 1); } return m; };
 const dice = (a, b) => { let n = 0, sa = 0, sb = 0; for (const v of a.values()) sa += v; for (const v of b.values()) sb += v; for (const [k, v] of a) n += Math.min(v, b.get(k) || 0); return (2 * n) / (sa + sb || 1); };
 const bcache = new Map(); const bigrDatei = (key, lines) => { if (!bcache.has(key)) bcache.set(key, lines.filter((l) => l.length > 20).map((l) => [l.length, bigr(l), l])); return bcache.get(key); };
-const aehnlich = (key, lines, x, weg) => { if (lines.length > 6000) return false; const bx = bigr(x); for (const [len, b, roh] of bigrDatei(key, lines)) { if (weg && weg.has(roh)) continue; if (Math.abs(len - x.length) > x.length * 0.4) continue; if (dice(bx, b) >= 0.8) return true; } return false; };
+const aehnlich = (key, lines, x, weg) => { if (lines.length > 6000) return false; const bx = bigr(x); for (const [len, b, roh] of bigrDatei(key, lines)) { if (weg && weg.has(roh)) continue; if (Math.abs(len - x.length) > x.length * 0.4) continue; if (dice(bx, b) >= 0.8) { const tx = new Set(x.split(/\W+/)); const nurAdd = roh.split(/\W+/).every((w) => tx.has(w)) && x.length > roh.length * 1.1; if (!nurAdd) return true; } } return false; };
 const namen = /\b([A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]{2,})\b/g;
 const sauber = (s) => s.replace(/\d[\d.]*,\d{2} ?€|\d+ ?€/g, "[…€]");
 const out = [];

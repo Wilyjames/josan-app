@@ -1,6 +1,6 @@
 # AUDIT AX2-M1-3 — ordres reçus par M1.ba-02 … M1.c-components (709 messages, liste travail/M5/ax2/AX2-M1-3.txt)
 M1.allumage (clone M5), LECTURE SEULE, sans sous-agent. Prod de référence : origin/coord/train-ecrans-5 @86cba9abef.
-Mise à jour : 2026-11-14T05:26Z. Lignes : 242 (une par fenêtre et par lot ; les ids de tous ses messages sont dans la colonne source, suffixe d'id seulement).
+Mise à jour : 2026-11-14T05:27Z. Lignes : 242 (une par fenêtre et par lot ; les ids de tous ses messages sont dans la colonne source, suffixe d'id seulement).
 EN PROD 129 · PAS EN PROD 67 · SANS CODE 46 (ordre de travail, de routage ou de passation : rien à mettre en prod) · À VÉRIFIER 0.
 Preuve des lignes relues à la main (05:20Z-05:40Z) : marqueur de faute, migration ou ligne du correctif trouvé par git grep sur 86cba9abef ; absent = cherché aussi sur a/train39b-1113.
 Méthode de preuve : le travail livré (dernier sha cité dans les messages du lot, hors têtes de prod et de train) est ANCÊTRE de 86cba9abef ; ou il est dans a/train38-1113 @945914d17c, posé en squash d1566eb86a ; ou ses fichiers sont identiques en prod. Le fichier cité est le premier fichier source du commit.
@@ -16,12 +16,12 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.c-antraege · u-app1 : f98w | 2026-11-11T04:05 | — | FAUTE P055-F1 / P025-F4 antraege/logic.js : antraegeZuEntscheiden manque | **EN PROD** — src/modules/antraege/logic.js : antraegeZuEntscheiden ; src/legacy/App.jsx:393 (P055) |
 | M1.c-components · l-f47 : r79k | 2026-11-11T04:05 | — | FAUTE F99 (P009-06) src/components/FrageHost.jsx : le 2e tap d'un double tap traverse la fenêtre frage — pas dans lib/frage.js | **EN PROD** — src/components/FrageHost.jsx:30 (P009-06) |
 | M1.c-antraege · p-gf-c : 6fwb, dfai, mpu5 | 2026-11-11T04:07 | — | FAUTE PR-gf-c-10 Anträge : « In Prüfung nehmen » depuis un écran périmé ressuscite une demande refusée et efface le motif du refus | **PAS EN PROD** — PR-gf-c-14 EN PROD src/modules/bestaetigung/repository.js:821 ; PR-gf-c-10 et PR-gf-c-16 : aucune trace en prod ni au 39 — bancs rouges seuls sur m2/p-gf-c-1111 @f2f5c6c87f, correctif jamais écrit |
-| M1.c-components · v11 : safi | 2026-11-11T04:11 | — | 054-1/054-2 : correctif 0db2e38adf hors du hash vert c1b1312db7 de a/rev-components-1111 (dans le « +7 ») | **EN PROD** — @7ac855778d ancêtre de 86cba9abef ;  |
+| M1.c-components · v11 : safi | 2026-11-11T04:11 | — | 054-1/054-2 : correctif 0db2e38adf hors du hash vert c1b1312db7 de a/rev-components-1111 (dans le « +7 ») | **EN PROD** — src/components/GlobalSearch.jsx:144 (054-1/054-2) ; 7ac855778d ancêtre ; @7ac855778d ancêtre de 86cba9abef ;  |
 | M1.c-antraege · v16 : jr34 | 2026-11-11T04:17 | — | SANS WAGON : P080-8 = P075-5 (corr-antraege e4a24312d6) | **EN PROD** — @e4a24312d6 ancêtre de 86cba9abef ; src/modules/antraege/checkinStatus.js |
 | M1.c-antraege · v11 : rwpd | 2026-11-11T04:18 | — | FAUTE P055-F1 MAJEUR — Vorschuss non compté dans « Anträge entscheiden » : fonction antraegeZuEntscheiden à écrire (antraege/logic.js), NON couverte par 9ac12b3fd2 | **EN PROD** — src/modules/antraege/logic.js : antraegeZuEntscheiden ; src/legacy/App.jsx:393 (P055) |
 | M1.c-components · v06 : 6jk6 | 2026-11-11T04:21 | — | SIGNAL correction hors du hash vert : P030-5 d1c8a73e14 (+7 de rev-components) | **EN PROD** — src/components/GlobalSearch.jsx:36 (P030-5, d1c8a73e14 ancêtre de la prod) |
 | M1.c-components · l-storage : sec4 | 2026-11-11T08:41 | — | FAUTE PR-off-c-01 part OfflineLeiste.jsx:295 — une saisie garée n'a aucune sortie en ligne sur l'écran Mitarbeiter | **EN PROD** — src/components/OfflineLeiste.jsx:45 (PR-off-c-01, interrupteur offline_leiste:halt_online) ; sondes m2/p-off-c-1111 hors prod (outils) |
-| M1.c-antraege · r17b : ju1d | 2026-11-11T09:00 | — | FAUTE V-21 antraege : toast « Demo » sous la confirmation « Ich bin vor Ort » | **EN PROD** — @ac82d59cc9 ancêtre de 86cba9abef ; supabase/baseline/manifest-abweichungen.json, supabase/baseline/manifest-produktion.json |
+| M1.c-antraege · r17b : ju1d | 2026-11-11T09:00 | — | FAUTE V-21 antraege : toast « Demo » sous la confirmation « Ich bin vor Ort » | **EN PROD** — src/modules/antraege/checkinStatus.js:53 (V-21 : pas de toast Demo) ; @ac82d59cc9 ancêtre de 86cba9abef ; supabase/baseline/manifest-abweichungen.json |
 | M1.c-antraege · p-dispo-c : hoak | 2026-11-11T09:08 | — | FAUTE PR-dispo-c-06 mineur Bestätigungen : le rejeu du MA efface le refus stellvertretend de la Dispo, son board dit encore « Ersatz nötig » | **EN PROD** — src/modules/bestaetigung/repository.js:183 (PR-dispo-c-06) |
 | M1.c-antraege · p-dispo-f : zgct | 2026-11-11T09:11 | — | FAUTE PR-dispo-f-02 Bestätigungen › Rückmeldung erfassen : deux Schichten du même jour, deux lignes identiques (UnbestaetigtBoard.jsx:50) | **EN PROD** — src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:50 (PR-dispo-f-02) |
 | M1.c-antraege · p-lohn-c : lrw6 | 2026-11-11T09:18 | — | FAUTE PR-lohn-c-01 mineur — Vorschuss déjà coupé : le refus au second Lohnbüro dit « nicht genehmigt » (timeline.js:200) | **EN PROD** — src/modules/antraege/timeline.js:202 (PR-lohn-c-01) |
@@ -29,17 +29,17 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.c-antraege · c-lohn1 : gwyy | 2026-11-11T13:52 | A.file | c-lohn1 735d19d661 : je leve mon blocage §5 — lohn-c-lohn1-1111.md couvre les deux interrupteurs ; le wagon est PRET | **EN PROD** — 735d19d661 (c-lohn1, PR-lohn-c-02) ancêtre de la prod |
 | M1.c-antraege · u-app1b : 2sye | 2026-11-11T15:19 | — | P055-F1 posé (App.jsx:4334, @4b1596f43e) ; écart : sonstige comptés par antragOffen (n°69), pas antragWartetAufEntscheidung | **EN PROD** — @4b1596f43e ancêtre de 86cba9abef ; src/legacy/App.jsx |
 | M1.c-antraege · zero-rouge : rjs0 | 2026-11-11T18:16 | — | FAUTE zéro-rouge : tl-antraege-schirm réutilise un build en cache sans regarder l'arbre | **EN PROD** — @94df9d999d ancêtre de 86cba9abef ;  |
-| M1.ba-10 · zero-rouge : g9zp, 37k9, wz6t | 2026-11-11T21:58 | — | FAUTE MAJEURE T-09 : src/components/SitzungsWache.jsx:128-133 — le battement ne relit jamais le tampon partagé josan_sitzung_letzte ; | **EN PROD** — @c15b37dde7 ancêtre de 86cba9abef ; docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json |
+| M1.ba-10 · zero-rouge : g9zp, 37k9, wz6t | 2026-11-11T21:58 | — | FAUTE MAJEURE T-09 : src/components/SitzungsWache.jsx:128-133 — le battement ne relit jamais le tampon partagé josan_sitzung_letzte ; | **EN PROD** — src/components/SitzungsWache.jsx:130 (T-09 : le battement relit le tampon partagé) ; @c15b37dde7 ancêtre de 86cba9abef ; docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, do |
 | M1.ba-05 · zero-rouge : bhnt, vwyo | 2026-11-11T22:17 | A.chef-uniques | AB-11/AB2-0 : lecture « mes signalements » côté dépôt flotte/FG, puis App.jsx par A.u-app3 | **PAS EN PROD** — 002af712a6 (ancêtre) ne traite que audit-knopf (boutons sans motif) ; AB-11/AB2-0 « mes signalements » : aucun marqueur en prod ni au 39, jamais écrit |
 | M1.ba-09 · ba-09 : 68ff, 1hzi | 2026-11-11T22:27 | — | pris : BA09-F2 App.jsx:13661 → A.u-app1 lot j (après chat/logic.js en prod) | **EN PROD** — src/modules/chat/logic.js:1015 (BA09-F2) |
-| M1.ba-06 · terrain : 80kf, mbpy | 2026-11-11T22:30 | — | pris : BA06-T2 LN hors ligne (files.js) → a/ba06-t2-offline-index-1111, express | **EN PROD** — @ba579f7185 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json |
+| M1.ba-06 · terrain : 80kf, mbpy | 2026-11-11T22:30 | — | pris : BA06-T2 LN hors ligne (files.js) → a/ba06-t2-offline-index-1111, express | **EN PROD** — src/lib/files.js:145 (BA06-T2 : LN hors ligne, index rattrapé) ; @ba579f7185 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json |
 | M1.c-antraege · ba-10 : 1cwq | 2026-11-11T22:39 | M1.ba-10 | BLOQUANT TERRAIN : confirmer son planning (Mitarbeiter) — « Ganze Woche bestätigen » écrit mais l'écran reste « offen » jusqu'au rechargement | **EN PROD** — src/modules/bestaetigung/hooks.js:118 (M1.ba-10 : le clic se voit avant la réponse) ; GanzeWocheLeiste.jsx présent |
 | M1.ba-07 · hotfix : e1xf | 2026-11-11T22:58 | — | Hotfix marge relu : m2/hotfix-marge-2-1111 @4d683aa4f9 VALIDÉ côté src/lib (AUS = identique), OK express | **EN PROD** — @4d683aa4f9 ancêtre de 86cba9abef ; docs/schalter/wirtschaft-marge-rechnung.md, src/lib/geld.js |
 | M1.ba-04 · zero-rouge : x8z8 | 2026-11-11T22:58 | — | pris : BA01-LIB-1, ba04-6, A#5/X5, F-BA02-01b, E03, ba04-7 → A.l-refus lot 7 | **PAS EN PROD** — BA01-LIB-1 src/lib/verlauf.js:1292 et F-BA02-01b src/lib/planung/wochenLots.js:350 EN PROD ; ba04-7, ba04-6, A#5/X5, E03 : aucune trace en prod ni au 39 (lot 7 de A.l-refus), jamais écrit |
 | M1.ba-03 · ba-04 : yxsf, islv | 2026-11-11T23:06 | — | FAUTE ba04-8 abwesenheit (re-routée) : Krankmeldung krank-df d'un constat Krank corrigé jamais retirée | **PAS EN PROD** — krank-df posé src/modules/abwesenheit/ausDurchfuehrung.js:26, mais le retrait au constat Krank corrigé (ba04-8) : aucune trace en prod ni au 39, jamais écrit |
-| M1.ba-09 · zero-rouge : weim | 2026-11-11T23:13 | — | RENDU EXPRESS wortlaut-477 ⑦ aligné sur P097-4 : a/wortlaut-477-p097-1111 @a147435c83, 15/15 | **EN PROD** — @a147435c83 ancêtre de 86cba9abef ;  |
-| M1.ba-03 · ba-07 : pmuf, rrv8 | 2026-11-11T23:22 | M1.ba-07 | BLOQUANT TERRAIN : coûts d'une Baustelle (Geschäftsführung) — Grün 100 % sur Lohn provisoire | **EN PROD** — @a6d314d568 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json, src/diagnose/gate-sweep.json |
-| M1.ba-07 · ba-07 : bcuc, z0pk, mmzr, zfwo, 9gbb | 2026-11-11T23:45 | — | pris : ba-07 F7 → a/ba07-05-lohn-vorlaeufig-1111 (express, banc vert, comparaison prod en cours) | **EN PROD** — @c47c497242 ancêtre de 86cba9abef ; src/modules/statistik/wirtschaft.js |
+| M1.ba-09 · zero-rouge : weim | 2026-11-11T23:13 | — | RENDU EXPRESS wortlaut-477 ⑦ aligné sur P097-4 : a/wortlaut-477-p097-1111 @a147435c83, 15/15 | **EN PROD** — src/modules/notifications/repository.js:2306 (wortlaut-477 ⑦ aligné P097-4) ; @a147435c83 ancêtre de 86cba9abef ;  |
+| M1.ba-03 · ba-07 : pmuf, rrv8 | 2026-11-11T23:22 | M1.ba-07 | BLOQUANT TERRAIN : coûts d'une Baustelle (Geschäftsführung) — Grün 100 % sur Lohn provisoire | **EN PROD** — src/modules/statistik/wirtschaft.js:175 (Lohn provisoire → provisorisch) ; @a6d314d568 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json |
+| M1.ba-07 · ba-07 : bcuc, z0pk, mmzr, zfwo, 9gbb | 2026-11-11T23:45 | — | pris : ba-07 F7 → a/ba07-05-lohn-vorlaeufig-1111 (express, banc vert, comparaison prod en cours) | **EN PROD** — src/modules/statistik/wirtschaft.js:175 (ba-07 F7 Lohn vorläufig) ; @c47c497242 ancêtre de 86cba9abef ; src/modules/statistik/wirtschaft.js |
 | M1.ba-03b · ba-04 : 00ws, o0sl | 2026-11-11T23:58 | — | pris par M1.ba-04 : preuve « signer un LN » de bout en bout | **EN PROD** — src/lib/lnw.js:454 (LN-ZUKUNFT : une Schicht future n'est jamais une Pflichtangabe) |
 | M1.ba-07 · zero-rouge : aoaa | 2026-11-12T00:06 | — | RENDU EXPRESS l-audit-lohn lot 3 relu : GF = paie (226,81 + VMA à part), a/l-audit-lohn-3-1111 @49da1deec9 | **PAS EN PROD** — rapport a/l-audit-lohn-3-1111 @49da1deec9 (RAPPORT-a-l-audit-lohn-1111.md absent de la prod) |
 | M1.ba-09 · ba-05 : qfl9 | 2026-11-12T00:06 | — | FAUTE · train a6d314d568 : sceau mort neuf kanalRepository.senden#kontrolle (lauf4/sceaux-morts ② rouge) | **EN PROD** — @a6d314d568 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json, src/diagnose/gate-sweep.json |
@@ -59,12 +59,12 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.ba-07 · ba-02 : vhr5 | 2026-11-12T02:26 | — | BA07-F6 corrigé (koordination) — wagon m1/ba-02-f6-quelle-1111 @264285ad83 | **PAS EN PROD** — m1/ba-02-f6-quelle-1111 @264285ad83 : src/modules/koordination/quelleLabel.js absent de la prod et du 39 |
 | M1.ba-03b · ba-03 : hhtc, nhxn | 2026-11-12T05:36 | — | L21 écran : sites confirmés sur la 33 ; cause App.jsx:2433 envoyée à A.chef-uniques | **PAS EN PROD** — L21 écran (await + if(!ok) chez les 6 appelants de setStammdaten) : AzkModusJeMa.jsx:25 inchangé en prod et au 39 — jamais écrit |
 | M1.ba-03b · train34 : loth | 2026-11-12T05:43 | A.chef-uniques | setStammdaten rend déjà le verdict (false sur refus) : la faute est chez les 6 appelants (await + if(!ok)) → M1.ba-03b | **PAS EN PROD** — L21 écran (6 appelants de setStammdaten) : AzkModusJeMa.jsx:25 inchangé en prod et au 39 — jamais écrit |
-| M1.ba-04 · lot-d : 5kkt, xg8r, 1wqc | 2026-11-12T08:26 | A.mig | LOT D wache1 ① levée (PG16 rc 0, 44/44) — sous condition « posée nulle part » | **EN PROD** — @835a2b2897 ancêtre de 86cba9abef ; docs/schalter/feld-merge.md, supabase/baseline/manifest-abweichungen.json |
+| M1.ba-04 · lot-d : 5kkt, xg8r, 1wqc | 2026-11-12T08:26 | A.mig | LOT D wache1 ① levée (PG16 rc 0, 44/44) — sous condition « posée nulle part » | **EN PROD** — supabase/migrations/20261111104000_lot_d_feld_merge_kern.sql, 104100_regeln, 104200_waechter_neutral ; docs/schalter/feld-merge.md ; @835a2b2897 ancêtre de 86cba9abef ; docs/schalter/feld-merge.md, supabase/baseli |
 | M1.ba-05 · ba-01 : 1nz2 | 2026-11-12T07:10 | — | pris par M1.ba-01 : Unterkunft Problem melden = vrai cas (+ n° migration) | **EN PROD** — src/legacy/App.jsx:20150 (« Problem melden » Unterkunft) |
 | M1.ba-05 · reste-non-fait : t6a7 | 2026-11-12T07:31 | — | PRIS (copie) : 523① dossier KW par MA, 523③ boîte MA, 525 Lohn-/Unterkunft-Postfach | **EN PROD** — src/modules/gemeinsam/postfachLogik.js:3 (Lohn- et Unterkunft-Postfach) |
 | M1.ba-04 · ba-01 : 4azz, dn6n | 2026-11-12T07:37 | — | Re : MA confirme/conteste Ist du Sakra — pas dans ma prise, vu avec M1 | **SANS CODE** — réponse de routage (pas dans ma prise) : pas de code |
 | M1.ba-04 · ba-02 : ejz1 | 2026-11-12T07:50 | — | T09 : je touche verwaltung/KostenTab, pas projekte | **SANS CODE** — annonce de périmètre (T09 KostenTab) : pas d'ordre de code |
-| M1.ba-11 · paie : oio7, q2d0, np82, ir1t, 6w1z | 2026-11-12T12:22 | M2 | CORRECTION T47 du proprietaire : pause selon reglages, Baustelle plancher 8 h, exceptions Lohnmanager ; ba-11 @7805d12020 ne monte pas tel quel | **EN PROD** — @7805d12020 ancêtre de 86cba9abef ;  |
+| M1.ba-11 · paie : oio7, q2d0, np82, ir1t, 6w1z | 2026-11-12T12:22 | M2 | CORRECTION T47 du proprietaire : pause selon reglages, Baustelle plancher 8 h, exceptions Lohnmanager ; ba-11 @7805d12020 ne monte pas tel quel | **EN PROD** — src/modules/lohn/bestaetigtRichter.js:20 (É1 branché dans lohn) ; @7805d12020 ancêtre de 86cba9abef ;  |
 | M1.ba-11 · ba-02 : 9ey7 | 2026-11-12T07:57 | — | T06 Urlaub raccourcir/annuler : solde par les portes, pas la paie | **EN PROD** — @cd2ef9fd6f ancêtre de 86cba9abef ; src/modules/abwesenheit/aenderung.js |
 | M1.ba-04 · T48 : rrqa | 2026-11-12T08:03 | — | Préavis T48 : 3 fichiers de dokumentation | **PAS EN PROD** — T48 Bautagebuch : module src/modules/bautagebuch absent de la prod (7 fichiers au 39) ; ed6b4c7ad0 cité = express33b, sans rapport |
 | M1.ba-12 · T04 : 95w1, 61ws, 4141 | 2026-11-12T08:54 | A.mig | T04 418410 OUI, T11 418440 OUI (PG16) | **EN PROD** — 71385577ff (banc 429305 version prod 33b) ancêtre de la prod ; la tête material-ma-t04banc @fbea3c7fd3 n'est pas en prod (banc seul) |
@@ -84,14 +84,14 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.ba-14 · T51 : 69f0, qvlo, go2n | 2026-11-12T10:16 | — | T51 W4 : fichiers de ba-13 + nom bezahltAm proposé | **EN PROD** — @e4ab000335 ancêtre de 86cba9abef ;  |
 | M1.ba-14 · T51-W4 : zyk7, czv9, ciug, crd5, z84v | 2026-11-12T10:33 | M1.ba-13 | tracker.js : E2 (heute, validiert) et les formes d'entrée que W4 remplit | **EN PROD** — @dd9dcc40fd ancêtre de 86cba9abef ; docs/schalter/projekte-nachtrag-tracker.md, src/modules/projekte/components/LvLosePanel.jsx |
 | M1.ba-14 · T51-W1 : 34mq, 5rnz | 2026-11-12T10:26 | — | T51 W1 pris : A.u-app3, a/u-app3-t51w1-1112 | **PAS EN PROD** — acd5e5c2ce (ancêtre) pose EinsatzProjektChip.jsx et ProjektFacette.jsx, mais ils ne sont montés nulle part en prod ni au 39 (derrière read_from, ligne ProjekteBereich.jsx:200 absente) |
-| M1.ba-04 · T51-W2calc : dp32 | 2026-11-12T10:31 | — | tracker.js livré @ff8ef2c7a2 — API, entrées, points à aligner | **EN PROD** — @ff8ef2c7a2 ancêtre de 86cba9abef ; src/modules/projekte/tracker.js |
+| M1.ba-04 · T51-W2calc : dp32 | 2026-11-12T10:31 | — | tracker.js livré @ff8ef2c7a2 — API, entrées, points à aligner | **EN PROD** — src/modules/projekte/tracker.js (ff8ef2c7a2 ancêtre) ; src/modules/projekte/components/TrackerParameter.jsx:25 (toleranzEur) ; @ff8ef2c7a2 ancêtre de 86cba9abef ; src/modules/projekte/tracker.js |
 | M1.ba-13 · T51-W2calc : 4mng | 2026-11-12T10:31 | — | tracker.js livré @ff8ef2c7a2 — API, entrées, points à aligner | **EN PROD** — @ff8ef2c7a2 ancêtre de 86cba9abef ; src/modules/projekte/tracker.js |
-| M1.ba-13 · T51 : 8yjl, 3i1l, xh3t, l1pu, tocf, zog4 | 2026-11-12T10:36 | — | T51 W3 publié @8088023821 : forme mengeGenehmigt ; pruefung = Entwurf | **EN PROD** — @e4ab000335 ancêtre de 86cba9abef ;  |
+| M1.ba-13 · T51 : 8yjl, 3i1l, xh3t, l1pu, tocf, zog4 | 2026-11-12T10:36 | — | T51 W3 publié @8088023821 : forme mengeGenehmigt ; pruefung = Entwurf | **EN PROD** — src/modules/projekte/components/TrackerRegister.jsx:82 (W3 mengeGenehmigt) ; @e4ab000335 ancêtre de 86cba9abef ;  |
 | M1.ba-04 · T51-W2 : banf, o1ux | 2026-11-12T10:41 | — | Tête corrective E2 @c4b5e25a82 à fusionner dans m1/t51-w2-1112 | **EN PROD** — @bd6487751b ancêtre de 86cba9abef ; src/modules/projekte/components/LvLosePanel.jsx, src/modules/projekte/components/TrackerCockpit.jsx |
 | M1.ba-13 · T51-W4 : 57x0 | 2026-11-12T10:41 | — | tracker.js E2 : heute, validiert, rechnungBrutto, registre — tête @c4b5e25a82 | **EN PROD** — @c4b5e25a82 ancêtre de 86cba9abef ; src/modules/projekte/tracker.js |
 | M1.ba-04 · T51-W4 : ihsx | 2026-11-12T10:54 | M1.ba-13 | W2 × E2 : 2 rouges t51-w2-ecrans (Cockpit) hors W4 ; validiert absent du pont | **EN PROD** — @c4b5e25a82 ancêtre de 86cba9abef ; src/modules/projekte/tracker.js |
 | M1.ba-13 · T51-W2 : qc57 | 2026-11-12T10:55 | — | Tête W2calc @75d49c96b4 (correctif 2 + toleranzEur) | **EN PROD** — @bd6487751b ancêtre de 86cba9abef ; src/modules/projekte/components/LvLosePanel.jsx, src/modules/projekte/components/TrackerCockpit.jsx |
-| M1.ba-15 · T51-W3 : 4u93, ukww | 2026-11-12T11:13 | — | Tête W2 @aa03994598 : E4 sous AN seulement — ajoute trackerAn: true dans t51-w3-menge-genehmigt | **EN PROD** — @d45e7e2c73 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json, docs/schalter/projekte-nachtrag-tracker.md |
+| M1.ba-15 · T51-W3 : 4u93, ukww | 2026-11-12T11:13 | — | Tête W2 @aa03994598 : E4 sous AN seulement — ajoute trackerAn: true dans t51-w3-menge-genehmigt | **EN PROD** — src/modules/projekte/alarmZentrale.js:15 (trackerAn sous read_from projekte:nachtrag_tracker) ; @d45e7e2c73 ancêtre de 86cba9abef ; docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.js |
 | M1.ba-15 · T51-W2b : w1ne | 2026-11-12T11:16 | — | RENDU correctif 5 W2b @a4f0604201 — W3/W1/W4 dernières têtes, 1805 verts N=0 ; 3 rouges W3 (trackerAn, ba-15) | **EN PROD** — @c226fe7153 ancêtre de 86cba9abef ;  |
 | M1.ba-04 · T51-AUDIT : 308n | 2026-11-12T11:34 | — | Repros vitest F1–F4 (audit T51) : 5 bancs en texte | **EN PROD** — @8a1127bede ancêtre de 86cba9abef ;  |
 | M1.ba-04 · T51-F6 : x02a | 2026-11-12T11:50 | — | F6 à monter : m1/t51-cockpit-1112 @5a242f4f93 + snippet | **EN PROD** — @8a1127bede ancêtre de 86cba9abef ;  |
@@ -133,7 +133,7 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.ba-16 · filtre-nav : 4u62 | 2026-11-12T14:29 | — | FILTRE NAVIGATEUR étendu aux sous-processus (spawn/exec…) : m2/filtre-nav-1112 @f020af9521 — refaire le tri avant tout vitest | **PAS EN PROD** — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app) |
 | M1.ba-17 · filtre-nav : mlo7 | 2026-11-12T14:29 | — | FILTRE NAVIGATEUR étendu aux sous-processus (spawn/exec…) : m2/filtre-nav-1112 @f020af9521 — refaire le tri avant tout vitest | **PAS EN PROD** — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app) |
 | M1.c-antraege · filtre-nav : nwtz | 2026-11-12T14:29 | — | FILTRE NAVIGATEUR étendu aux sous-processus (spawn/exec…) : m2/filtre-nav-1112 @f020af9521 — refaire le tri avant tout vitest | **PAS EN PROD** — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app) |
-| M1.ba-05 · av-06 : fnt7 | 2026-11-12T14:35 | — | AV-06 : pas de partie serveur, refus par la porte client torWache (verwaltung/repository.js:3607) | **EN PROD** — @25bbe1b718 ancêtre de 86cba9abef ;  |
+| M1.ba-05 · av-06 : fnt7 | 2026-11-12T14:35 | — | AV-06 : pas de partie serveur, refus par la porte client torWache (verwaltung/repository.js:3607) | **EN PROD** — src/modules/verwaltung/repository.js:3608 (AV-06 : refus par la porte client torWache) ; @25bbe1b718 ancêtre de 86cba9abef ;  |
 | M1.ba-02 · itfails : asrd | 2026-11-12T14:44 | A.mig | Verdicts lot it.fails (détail chez M1) | **PAS EN PROD** — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc) |
 | M1.ba-04 · itfails : rx0u | 2026-11-12T14:44 | A.mig | Verdicts lot it.fails (détail chez M1) | **PAS EN PROD** — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc) |
 | M1.ba-15 · itfails : 6nps | 2026-11-12T14:44 | A.mig | Verdicts lot it.fails (détail chez M1) | **PAS EN PROD** — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc) |
@@ -249,3 +249,75 @@ Méthode de preuve : le travail livré (dernier sha cité dans les messages du l
 | M1.ba-18 · t03-v2 : y5tv | 2026-11-14T03:39 | M5 | RELAIS M4 : t03 v2 AU 39 : fusionne a/train39b-1113 @bfb0ff2e17 et rends à chef-37 | **PAS EN PROD** — t03 v2 au 39 : 432590 absente de a/train39b-1113 ; m1/ba-18-t03-v2-1113 @71c384c88f (merge du 39 fait sur la branche) |
 | M1.ba-18 · AUDIT : vrdq | 2026-11-14T04:58 | M5 | AUDIT AX2-A2 (lecture seule) : passation/A (23 fiches) et a/releve-*, fin 08:00Z | **SANS CODE** — ordre d'audit AX2-A2 (lecture seule) : pas de code |
 | M1.ba-22 · HALTE : 68vw | 2026-11-14T04:58 | M5 | HALTE : rends ton état à un point propre avant 05:45Z, pas de suite (D3/D5 complément suspendus) | **SANS CODE** — HALTE : pas de code |
+
+## RÉSUMÉ — les ordres PAS EN PROD (67 lignes, reprises du tableau)
+- M1.c-antraege · p-gf-c — PR-gf-c-14 EN PROD src/modules/bestaetigung/repository.js:821 ; PR-gf-c-10 et PR-gf-c-16 : aucune trace en prod ni au 39 — bancs rouges seuls sur m2/p-gf-c-1111 @f2f5c6c87f, correctif jamais écrit
+- M1.ba-05 · zero-rouge — 002af712a6 (ancêtre) ne traite que audit-knopf (boutons sans motif) ; AB-11/AB2-0 « mes signalements » : aucun marqueur en prod ni au 39, jamais écrit
+- M1.ba-04 · zero-rouge — BA01-LIB-1 src/lib/verlauf.js:1292 et F-BA02-01b src/lib/planung/wochenLots.js:350 EN PROD ; ba04-7, ba04-6, A#5/X5, E03 : aucune trace en prod ni au 39 (lot 7 de A.l-refus), jamais écrit
+- M1.ba-03 · ba-04 — krank-df posé src/modules/abwesenheit/ausDurchfuehrung.js:26, mais le retrait au constat Krank corrigé (ba04-8) : aucune trace en prod ni au 39, jamais écrit
+- M1.ba-07 · zero-rouge — rapport a/l-audit-lohn-3-1111 @49da1deec9 (RAPPORT-a-l-audit-lohn-1111.md absent de la prod)
+- M1.ba-03b · audit-lohn — serveur L21 429600 et L23/L24 429810/429820 EN PROD (supabase/migrations/20261111429600_*, 429810_*, 429820_*) ; part écran L21 : src/modules/lohn/components/AzkModusJeMa.jsx:25 appelle encore setStammdaten sans await ni if(!ok),
+- M1.ba-03b · zero-rouge — BA06-B2 EN PROD src/lib/vertrag.js:226 ; ba04-7 (l-refus 9) : aucune trace en prod ni au 39, jamais écrit
+- M1.ba-03b · terrain — LN-ZUKUNFT EN PROD src/lib/lnw.js:454 (a/l-refus-ln-zukunft-1111 @2db60a678c ancêtre) ; BA06-B5 (patch kontoNeu, « Kein Urlaubskonto » puis « vom Konto abgezogen ») : kontoNeu absent de la prod et du 39, jamais posé
+- M1.ba-09 · ba-01 — modules BA09-G7b en prod ; la ligne App.jsx BA01-APP-1 (onBrett) : aucune trace en prod ni au 39 (m1/ba-01-ma-1111 @e7c9ca11d5 = merge seul), jamais écrit
+- M1.ba-03 · ba-01 — BA06-B2 EN PROD src/lib/vertrag.js:226 ; la puce Krank/kein Vertrag manquante : pas de correctif trouvé en prod ni au 39, jamais écrit
+- M1.ba-06 · ba-01 — idem : puce Krank/kein Vertrag manquante, jamais écrit
+- M1.ba-05 · ba-05 — A7 express EN PROD (f2599a7644 ancêtre) ; AB-11/AB2-0 : la lecture « mes signalements » côté App.jsx (A.u-app3 wagon h, a/u-app3-h-1111 @ffe5dce764 = rapport seul) : aucun marqueur AB-11/AB2-0 en prod ni au 39, jamais écrit
+- M1.ba-07 · ba-02 — m1/ba-02-f6-quelle-1111 @264285ad83 : src/modules/koordination/quelleLabel.js absent de la prod et du 39
+- M1.ba-03b · ba-03 — L21 écran (await + if(!ok) chez les 6 appelants de setStammdaten) : AzkModusJeMa.jsx:25 inchangé en prod et au 39 — jamais écrit
+- M1.ba-03b · train34 — L21 écran (6 appelants de setStammdaten) : AzkModusJeMa.jsx:25 inchangé en prod et au 39 — jamais écrit
+- M1.ba-04 · T48 — T48 Bautagebuch : module src/modules/bautagebuch absent de la prod (7 fichiers au 39) ; ed6b4c7ad0 cité = express33b, sans rapport
+- M1.ba-15 · T48 — T48 : migration 418470 absente de la prod et du 39 ; module bautagebuch absent de la prod (7 fichiers au 39 : PAS EN PROD, au 39)
+- M1.ba-14 · numeros — T49 = 418500 EN PROD ; T48 = 418470 absent de la prod et du 39
+- M1.ba-15 · numeros — T49 = 418500 EN PROD ; T48 = 418470 absent de la prod et du 39
+- M1.ba-04 · T51-W1 — fichiers EinsatzProjektChip.jsx et ProjektFacette.jsx présents mais montés nulle part (ProjekteBereich.jsx:200 sans la ligne) en prod ni au 39
+- M1.ba-14 · T51-W1 — acd5e5c2ce (ancêtre) pose EinsatzProjektChip.jsx et ProjektFacette.jsx, mais ils ne sont montés nulle part en prod ni au 39 (derrière read_from, ligne ProjekteBereich.jsx:200 absente)
+- M1.ba-03 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-03b · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-04 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-05 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-06 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-07 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-09 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-10 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-11 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-12 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-13 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-14 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-15 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-16 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-17 · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.c-antraege · filtre-nav — outil m2/filtre-nav-1112 @f020af9521 : travail/outils/filtre-transitif.mjs hors prod (outil de banc, pas de l'app)
+- M1.ba-02 · itfails — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc)
+- M1.ba-04 · itfails — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc)
+- M1.ba-15 · itfails — verdicts it.fails : m2/filtre-nav-1112 @f020af9521 hors prod (outil de banc)
+- M1.ba-02 · train37 — 418600 EN PROD (supabase/migrations/20261112418600_*) ; 418450 absent de la prod et du 39
+- M1.ba-18 · train37 — t03 v2 : aadb682635 est ancêtre mais RETIRÉ par revert (ee03cd97cb « kette.sh après revert T03 v2 ») ; 432200/432590 absentes de la prod et du 39 ; m1/ba-18-t03-v2-1113 @71c384c88f
+- M1.ba-20 · train37 — G20 EN PROD supabase/migrations/20261113432270_g20_nk_zweite_meldung_ergaenzt.sql ; T48 432260 absente de la prod (T48 non posé)
+- M1.ba-19 · train37 — 432230/432240/432250 EN PROD, e843f51ae0 et 78b27dec8c ancêtres ; T38/R16 R2 432380 (m1/ba-19-t38r16-1113 @b909d071fb) absente de la prod et du 39
+- M1.ba-19 · t38r16 — 432340 EN PROD (supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql) ; 432380 absente de la prod et du 39 (m1/ba-19-t38r16-1113 @b909d071fb)
+- M1.ba-24 · M3-L07 — @d631e38201 dans a/train39b-1113
+- M1.ba-24 · verw-c — bancs verw-c 38 (renommage .rouge.constat) @95fff9325c hors prod : bancs seuls
+- M1.ba-24 · plan — FAUTE-A2-plan-14 et 09 : m2/a2-plan-14-1113 @117606bb42, m2/a2-plan-09-nacht-1113 — interrupteur planung:duplikat_neu_zuordnen et src/lib/duplikatNeuZuordnen.js absents de la prod et du 39
+- M1.ba-18 · train-37 — t03 v2 retiré du 37 (revert ee03cd97cb) ; 432590 absente de la prod et du 39
+- M1.ba-24 · gf38 — @dd8a57159c dans a/train39b-1113
+- M1.ba-24 · paie — paie 4 bis n158 : banc seul @9a72ad28b3 (src/__tests__/n158-kein-akt-ohne-spur.test.js) hors prod
+- M1.ba-24 · a2-droits-verlauf — 432360 (read_from verlauf:austritt_satz_maske) : migration absente de la prod et du 39 ; m2 @7c8cb15515
+- M1.ba-24 · 38 — a2-plan 09/14 : interrupteur planung:duplikat_neu_zuordnen absent de la prod et du 39 (m2/a2-plan-09-nacht-1113)
+- M1.ba-24 · gemeldet390 — « Gemeldet als » 390 px : m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab — le bloc ⑥ 13.11 (wagon 36) absent de src/styles/refonte/dispo.js en prod et au 39
+- M1.ba-18 · train38 — t03 v2 : 432200 → 432590 absentes de la prod et du 39 (m1/ba-18-t03-v2-1113 @71c384c88f)
+- M1.ba-24 · T50 — T50 voie (i) @6e517939a5 hors prod ; m3/t50-38-1113 @24e8426128 dans le squash 38 (EN PROD pour la tête 24e8)
+- M1.ba-24 · R2-wagon16 — R2 wagon 16 : AV-12 abandonné (décision A) ; banc @3238ef5132 hors prod ; AD-3 (m2/verwaltung-ad4-prorata-1111 @85772f5042, verrou du mois de déchéance) absent de la prod, présent au 39 src/modules/verwaltung/repository.js
+- M1.ba-24 · a2-droits — A2-droits-04 : m2/a2-droits-1113 @fca815c8fa — marqueur A2-droits-04 absent de src/lib/rechte.js en prod et au 39
+- M1.ba-22 · train39 — D5 : 432940 et 432950 absentes de la prod et du 39 (D5 @ae60ad8765, @344f7ef721)
+- M1.ba-18 · train39 — D7 clos (lecture M4, pas de code) ; D9 : m1/ba-18-t03-v2-1113 @f70bdbf473 hors prod et hors 39
+- M1.ba-24 · train39 — D10 @0a613eb054 au 39 (PAS EN PROD, au 39)
+- M1.ba-18 · transfert-m5 — @fce614a889 dans a/train39b-1113
+- M1.ba-21 · train39 — @95dd62a6b1 dans a/train39b-1113
+- M1.ba-24 · t36-w3 — @fb0338c00d dans a/train39b-1113
+- M1.ba-24 · T48-39 — T48 Bautagebuch v2 : module bautagebuch absent de la prod, présent au 39 (src/modules/bautagebuch/components/BautagebuchEintrag.jsx)
+- M1.ba-24 · t03-v2 — t03 v2 : absent du 38 posé ; 432590 absente de la prod et du 39 (m1/ba-18-t03-v2-1113 @71c384c88f)
+- M1.ba-18 · t03-v2 — t03 v2 au 39 : 432590 absente de a/train39b-1113 ; m1/ba-18-t03-v2-1113 @71c384c88f (merge du 39 fait sur la branche)
+
+## REFUSÉ PROPRIÉTAIRE
+Aucun des 709 messages de ma liste ne porte sur vidéo, AD-4/lohn:urlaub_anteilig, 030100, T45 ni R1/kvs:lohnsaetze/Q1/Q4 (recherche sur les sujets ; « rech=R1 » de M1.ba-24 · train38 est un nom de porteur M3, pas l'exception R1).

@@ -1,8 +1,8 @@
 # ORDRES-LOT-14 — audit par les ordres (M2.a2-droits, 14.11)
 - Consigne : travail/M4/audit/CONSIGNE-ORDRES.md. PROD = origin/coord/train-ecrans-5 @86cba9abef. Lecture seule.
-- Heure de fin estimée : **07:30Z** (fait seul, sans sous-agent). Poussé au fil de l'eau, branche par branche.
+- Fini à 05:27Z (estimé 07:30Z) (fait seul, sans sous-agent). Poussé au fil de l'eau, branche par branche.
 - Sources lues : les 14 branches orphelines du LOT-14 (captures-komm-masquage, kanal, preuves-250700-trig, preuves-250900, preuves-anc1, preuves-anrufen, preuves-audio, preuves-cet, preuves-cets (36 textes), preuves-cets2 (5 textes), preuves-css-mobile, preuves-css2, preuves-design, preuves-design-css).
-- Totaux : **80 lignes · 53 EN PROD · 20 PAS EN PROD**.
+- Totaux : **80 lignes · 55 EN PROD · 25 PAS EN PROD** (7 lignes portent une précision entre parenthèses dans la colonne verdict : 2 EN PROD, dont useGeschlosseneMonate EN PROD contre la décision serene, et 5 PAS EN PROD).
 
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD | preuve |
 |---|---|---|---|---|---|

@@ -80,3 +80,81 @@ Lecture seule. Une ligne par ordre. Aucun nom de personne, aucun montant. « jam
 | DECISIONS.md:197 | 13.11 10:45Z | propriétaire | Nuit ArbZG option A, sous AUS planung:arbzg_nacht, au train 38 | PAS EN PROD — clé planung:arbzg_nacht absente de PROD et du 39 (git grep) ; l'ArbZG en prod passe par 20261113432610/432650/432660/432680 (hotfix regelung), sans cette clé |
 | DECISIONS.md:198 | 13.11 10:45Z | propriétaire | Logo JC Aurore : web fait ; exe 1.0.1 et APK versionCode 3 à recompiler | web EN PROD (commit 5c0d490e0d cité par la source) ; exe/APK PAS EN PROD (compilation sur le PC du bureau, hors dépôt) |
 | DECISIONS.md:199 | 13.11 10:45Z | propriétaire | Worker T18 installé par le propriétaire après le 38 | PAS EN PROD (hors dépôt ; rôle EN PROD : 20261113432700_t18_sicherung_robot.sql) |
+
+## 2. passation/A/ORDRE.md (liste unique de M1, 13.11 ~04:25–05:20Z ; prod d'alors = 36 @ee18deeb2c)
+Méthode des têtes : « ancêtre de PROD » par git merge-base ; le 38 est posé par squash (d1566eb86a = squash de a/train38-1113 @945914d17c), donc une tête ancêtre de 945914d17c est EN PROD par contenu (« squash 38 »).
+| source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
+|---|---|---|---|---|
+| ORDRE.md:8 | 13.11 | M1 | uk-06/07 (b) @b7925f6002 (M1.ba-13) | EN PROD (squash 38) — b7925f6002 ancêtre de a/train38-1113 @945914d17c |
+| ORDRE.md:9 | 13.11 | M1 | T04 v2 Kraftstoff MA @1c7c0eeb18 (432230) | EN PROD — supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql ; 1c7c0eeb18 ancêtre de PROD |
+| ORDRE.md:10 | 13.11 | M1 | t03 Unterkunft-Problem (432200 → 432590), lecture restreinte | PAS EN PROD — m1/ba-18-t03-v2-1113 @f70bdbf473 (merge du 39, verdict M4 « au 39 ») |
+| ORDRE.md:11 | 13.11 | M1 | arbeitsunfall v2 @e7e28274da (432240, 432250) | EN PROD — supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql, …432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql |
+| ORDRE.md:12 | 13.11 | M1 | T48 v2 (432260) | PAS EN PROD — 78b28cefdb ni ancêtre de PROD ni du 38 ; sur le 39 : supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql |
+| ORDRE.md:12 | 13.11 | M1 | G20 (432270) | EN PROD — supabase/migrations/20261113432270_g20_nk_zweite_meldung_ergaenzt.sql |
+| ORDRE.md:13 | 13.11 | M1 | T47 / W2 FZ férié (ba-17) | EN PROD — src/lib/lnOptimierung.js:317 (lohn:feiertag_stundengenau) |
+| ORDRE.md:14 | 13.11 | M1 | SICHT-02 v2, lohn-05 v2 (s-droits37) | EN PROD — supabase/migrations/20261112418650_m2_verlauf_antraege_wie_bildschirm.sql ; …20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql |
+| ORDRE.md:15 | 13.11 | M1 | smart-ki ×3, bouton KI (s-ki37) | preuve introuvable sur PROD et le 39 par son identifiant (cherché : KI_RECHT_STANDARD) |
+| ORDRE.md:16 | 13.11 | M1 | MaPlan v2 (s-maplan37) | PAS EN PROD pour la part D5 — sur le 39 par m1/ba-22-d5-39-1113 (MaPlan onLegacy(alleGruen,zelle), commit 3cb64f9f12) |
+| ORDRE.md:17 | 13.11 | M1 | lohn-04, fzteam2, Q6 (s-lohn04) | fzteam PAS EN PROD (39 : 20261113432730, 432740) ; Q6 PAS EN PROD (39 : 20261113432720_m2_rechte_je_konto.sql) ; lohn-04 : preuve introuvable par son code (cherché : lohn-04) |
+| ORDRE.md:18 | 13.11 | M1 | ARBEITSUNFALL-01c, orphelins file:*, plan A2' (s-lib37) | ARBEITSUNFALL-01c EN PROD — supabase/migrations/20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql ; orphelins archivés : archiv/src-orphelins-1113/ (4 fichiers) ; A2' : preuve introuvable |
+| ORDRE.md:19 | 13.11 | M1 | Plansperre, abschluss-ln-box, 431500 v4 (s-wagons37a) | EN PROD — 20261111429900_m2_plansperre_serveur.sql + 429950 ; src/modules/abschluss/logic.js:23 (abschluss-ln-box) ; 20261113432600_m2_fuhrpark_fuehrerschein_tl_el_v4.sql |
+| ORDRE.md:20 | 13.11 | M1 | T18 sauvegardes, T40 v2, verw-c, decor, km-kopfzahl (s-wagons37b) | T18 EN PROD (rôle) — 20261113432700_t18_sicherung_robot.sql ; km-kopfzahl EN PROD — src/modules/dispoteam/komm/KommTeam.jsx:359 ; T40 v2 : ordre de montage T40/D1/D14 au 39 (verdict M4 03:33Z) = PAS EN PROD ; verw-c : sorti du 37 (ORDRE.md:69) |
+| ORDRE.md:21 | 13.11 | M1 | noms de personnes v3b (s-noms37) | voir AX2-M1 (lot j, classe G « pris » de M2.s-noms37) — non prouvé ici |
+| ORDRE.md:22 | 13.11 | M1 | anon hors public, ma-l-04, sombre (s-secu37) | preuve introuvable sur PROD par leur identifiant (cherché : ma-l-04 ; « anon hors public » sans migration nommée) |
+| ORDRE.md:23 | 13.11 | M1 | « Quelle fehlt » au réveil (s-chat37) | EN PROD — src/components/OfflineLeiste.jsx:233 |
+| ORDRE.md:24 | 13.11 | M1 | W1, W9 + ①, W11 (M3) | W1 EN PROD par contenu — b25cca7dfd ancêtre de PROD (431200 seul absent, renuméroté) ; W9/W11 : voir AX2-M1 / M3 |
+| ORDRE.md:25 | 13.11 | M1 | 24 fautes MAJEUR de l'audit 2 (a2-*) | voir AX2-M1 / M5 (a2-* hors passation/A) |
+| ORDRE.md:28 | 13.11 | M1 | EXPRESS LN papier par défaut (ln:vorbereitet_nur_auf_wunsch) | EN PROD — src/modules/ln/components/LnManagementView.jsx:1159 (lnVorbereitetNurAufWunsch) ; src/lib/dokument/planFolger.js:149 ; pose n°9 lnp3 (6cbe40f20c, PROD) |
+| ORDRE.md:31 | 13.11 | M1 | T05 heures jour non planifié @bed76aabdd (ba-21) | PAS EN PROD — bed76aabdd ni ancêtre de PROD ni du 38 ni du 39 ; « T05 à ba-22 après D5 » (fiche M1.ba-22) |
+| ORDRE.md:32 | 13.11 | M1 | T09 coût Baustelle archivée @30ffa7dd36 (ba-21) | EN PROD — 30ffa7dd36 ancêtre de PROD |
+| ORDRE.md:33 | 13.11 | M1 | T07 Bußgeld @9e3b839ff1 (ba-22) | EN PROD (squash 38) — 9e3b839ff1 ancêtre de 945914d17c ; src/modules/fuhrpark/components/BussgeldTeil.jsx:39 |
+| ORDRE.md:34 | 13.11 | M1 | T10 Kaution, clés @9f2c7fae89 (ba-22) | PAS EN PROD pour cette tête — 9f2c7fae89 ni ancêtre de PROD ni du 38 ni du 39 ; la Kaution existante (src/modules/material/components/MaterialMiete.jsx:35) est antérieure |
+| ORDRE.md:35 | 13.11 | M1 | T42 Anreise am Vorabend @edc16dc1b3 | EN PROD — src/modules/unterkunft/angebotZurUnterkunft.js:2 ; edc16dc1b3 ancêtre de PROD |
+| ORDRE.md:36 | 13.11 | M1 | T51 Projekte & Nachtrag @b65b8cf3cb (ba-23) | EN PROD — b65b8cf3cb ancêtre de PROD |
+| ORDRE.md:37 | 13.11 | M1 | T24 notifications groupées (432310) | EN PROD — supabase/migrations/20261113432310_t24_notification_upsert_gruppe.sql |
+| ORDRE.md:38 | 13.11 | M1 | T15 Anträge vérifiés serveur @490d171f08 (ba-24) | EN PROD — 490d171f08 ancêtre de PROD |
+| ORDRE.md:39 | 13.11 | M1 | T22 fin des doubles écritures @4a64486034 (ba-24) | EN PROD — 4a64486034 ancêtre de PROD |
+| ORDRE.md:40 | 13.11 | M1 | T28 (reste), T33, T34, T35, T39, T46 (M3) | voir AX2-M1 / M3 (hors passation/A) |
+| ORDRE.md:40 | 13.11 | M1 | T45 | REFUSÉ PROPRIÉTAIRE |
+| ORDRE.md:41 | 13.11 | M1 | T31 accessibilité, T32 écrans vides, H-CSS-POSTFACH (M3) | voir AX2-M1 / M3 ; T31 au 39 (jeton App.jsx n°12 → T31, chef-37 …16a9137f3) = PAS EN PROD |
+| ORDRE.md:44–46 | 13.11 | M1 | Allumages : inventaire, staging → sonde → prod → err24 ; T13, T16, T41, verlauf:lohn_verdeckt | état des valeurs = donnée de prod (registre M4) ; code des clés EN PROD — ex. supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql:40 |
+| ORDRE.md:52 | 13.11 | M1 | Gate Sweep T02, t06, T04 : régénération par le chef de train | t06 EN PROD (20261113432320) ; T04 EN PROD (20261113432230) ; T02 : liens ⑧ encore rouge (nav37b …nn0k) = PAS EN PROD |
+| ORDRE.md:53 | 13.11 | M1 | T38 + R16 option (a) | EN PROD — 20261113432340_t38r16_klassen_system_und_reprise.sql |
+| ORDRE.md:55 | 13.11 | M1 | vue uk (lnb dans unterkunft) | PAS EN PROD — porte t03 (432590) absente ; m1/ba-18-t03-v2-1113 @f70bdbf473 |
+| ORDRE.md:56–57 | 13.11 | M1 | FAUTE-A2-partiels-04 sous AUS ; a2-gestes 07/08/13/14, A2-outils-05 | voir DECISIONS.md:153–158 (preuves introuvables) |
+| ORDRE.md:63 | 13.11 | M1 | paie ba-03/ba-03b (@b1283eea7a, wagon @c754e9fe9b), paie É1 (@f64f2b9738) ; lohn:bestaetigt_ein_richter pas allumé avant É1 | PAS EN PROD — b1283eea7a, c754e9fe9b, f64f2b9738 ni ancêtres de PROD ni du 38 ni du 39 ; la clé existe : src/lib/echtzeitKarte.js:33 |
+| ORDRE.md:64 | 13.11 | M1 | perf b1 ⑥ (431160) (ba-22) | PAS EN PROD — aucun 431160 sous supabase/migrations de PROD ni du 39 |
+| ORDRE.md:65 | 13.11 | M1 | rechte-rt-session @f43b9a23ed | EN PROD — f43b9a23ed ancêtre de PROD |
+| ORDRE.md:66 | 13.11 | M1 | file:* et state:fileindex des 15 Dispo, après 431440 (ba-24) | PAS EN PROD — aucun 431440 sous supabase/migrations de PROD ni du 39 |
+| ORDRE.md:68 | 13.11 | M1 | Josan G1–G8 (431320) ; G3, ma-l-03, aup-uk-03, W10-glocke, W3, koepfe-p1, W1/W9/W11 (M3) | 431320 EN PROD — supabase/migrations/20261112431320_josan_gedaechtnis.sql ; koepfe-p1 EN PROD — 20261113432400 ; le reste : voir AX2-M1 / M3 |
+| ORDRE.md:69 | 13.11 | M1 | verw-c : contradiction, au 38 avec une date | preuve introuvable comme lot nommé sur PROD (cherché : verw-c dans src/, supabase/) |
+| ORDRE.md:70 | 13.11 | M1 | garde wocheArchivieren ; kraftstoff:wochen_archiv reste INTERDIT | EN PROD (garde) — src/modules/kraftstoff/repository.js:2966 ; clé src/modules/kraftstoff/components/KraftstoffDossier.jsx:15 (AUS) |
+| ORDRE.md:71 | 13.11 | M1 | masque Verlauf stammdaten.mitarbeiter_entfernt (taux horaire visible pour TL et QM) | EN PROD — src/modules/verlauf/lohnMaske.js:42 (stundenlohn → « — » pour mitarbeiter_entfernt) |
+| ORDRE.md:72 | 13.11 | M1 | 6 clés absentes de LOTS.json → LOTS v3 | clés EN PROD — src/lib/geld.js:716 (wirtschaft:marge_rechnung), src/lib/globalSuche.js:38 (suche:ma_privat_nur_stamm), src/modules/kraftstoff/repository.js:3659, src/modules/material/verlustNachtraeglich.js:128, supabase/migrations/20261111419500_lot_l_antraege_eigen_nur_mit_id.sql:22, src/lib/rechteKatalog.js:188 ; LOTS v3 = outil d'allumage (hors app) |
+| ORDRE.md:73 | 13.11 | M1 | migrations de l'arbre ee18 absentes de la prod : 030100, 109000, 420400, 421500 | 109000 EN PROD (20261111109000_geld_sicht_rechte.sql) ; 420400 EN PROD (20261111420400_s_paie_09_pfad_ohne_linear.sql, 20261112420400_smart_dauerauftrag_server.sql) ; 421500 EN PROD (20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql) ; 030100 = REFUSÉ PROPRIÉTAIRE (reste hors prod) |
+| ORDRE.md:76 | 13.11 | M1 | T19 RGPD (document) (M3 lot 2) | voir AX2-M1 / M3 ; réservé au propriétaire (DECISIONS.md:22) |
+| ORDRE.md:77 | 13.11 | M1 | T36 sortir les gros écrans d'App.jsx (M3 lot 2) | voir AX2-M1 / M3 ; App.jsx reste à 22520 lignes en PROD |
+| ORDRE.md:78 | 13.11 | M1 | T50 regex gate-sweep (chef-37) | preuve introuvable sur PROD (cherché : T50 dans scripts/) |
+| ORDRE.md:83 | 13.11 | M1 | 7 rouges préexistants à CORRIGER (s-rouges37) | PAS EN PROD (tous) — rouges encore déclarés au regel 38 : lauf4/sceaux-morts ② (12), lauf4/liens ⑧, w2-datenschicht P04, v10.loi ③c |
+| ORDRE.md:87–88 | 13.11 04:33Z | M1 | Allumé en prod : ln:ordre_reiter, kopf, zutun, profil, unterschrift, css ; ln:ordre_entscheid_ln, dokumente:umlauf_natur | code EN PROD — src/lib/echtzeitKarte.js:190 et :193 ; supabase/migrations/20261112432100_ln_ordre_umlauf_natur.sql:4 ; les valeurs « an » = données de prod (registre M4) |
+
+## 3. passation/A/ETAT-FINAL-1200Z.md (12.11 12:00Z, remise d'A à M2) et passation/A/ETAT.md (photos M2 12.11 23:58Z → 13.11 04:37Z)
+| source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
+|---|---|---|---|---|
+| ETAT-FINAL-1200Z.md:7–8 | 12.11 11:40Z | propriétaire | Icône finale « JC Aurore » ; vérifier desktop/LOGO-1112-AUF-DEM-PC.md ; exe 1.0.1 et APK v3 compilés sur le PC du propriétaire | web EN PROD — fichier desktop/LOGO-1112-AUF-DEM-PC.md présent dans PROD ; exe/APK PAS EN PROD (hors dépôt) |
+| ETAT-FINAL-1200Z.md:14 | 12.11 | A | Suite entière du 34 (a/train34-1112 @35505011a9) avant le GO | EN PROD — 35505011a9 ancêtre de PROD |
+| ETAT-FINAL-1200Z.md:16, :27 | 12.11 | A | Express 34b notif-anon (A.chef-lib @fb10a623dd) | EN PROD — fb10a623dd ancêtre de PROD ; src/lib/ohneSitzungWache.js:19 |
+| ETAT-FINAL-1200Z.md:16, :28 | 12.11 | A | OUI de M2 au correctif role-guard (A.chef-lib) | preuve introuvable sur PROD (cherché : role-guard, roleGuard) |
+| ETAT-FINAL-1200Z.md:18 | 12.11 | A | Suite T36 (a/t36-1112 @c1979c3b8d) | EN PROD — c1979c3b8d ancêtre de PROD |
+| ETAT-FINAL-1200Z.md:19 | 12.11 | A | off-l-03 part 2 (a/u-app3-1111 @b3bcb45c76) | EN PROD — b3bcb45c76 ancêtre de PROD |
+| ETAT-FINAL-1200Z.md:23 | 12.11 | A | zéro rouge (a/zero-rouge-1112 @33f0f6ea57) | PAS EN PROD — 33f0f6ea57 ni ancêtre de PROD ni du 38 ni du 39 (contenu à confronter : rouges encore déclarés au 38) |
+| ETAT-FINAL-1200Z.md:23 | 12.11 | A | A.t21 @ecc2f8daef, A.t24 @c7645b0644, A.t37 @146762e693, A.t41 @c44cbf8dfd | EN PROD — les 4 têtes sont ancêtres de PROD |
+| ETAT-FINAL-1200Z.md:26 | 12.11 | A | GO du 34 et pose des 28 migrations (sondes docs/a-mig-34/sondes-34.sql) | EN PROD — a/train34-1112 @35505011a9 ancêtre de PROD |
+| ETAT-FINAL-1200Z.md:29 | 12.11 | A | 431140 : clé verwaltung:pruefung_nach_aenderung dans docs/schalter/ETAT-CIBLE.json | EN PROD — supabase/migrations/20261112431140_p046_pruefung_nach_aenderung_serveur.sql ; docs/schalter/ETAT-CIBLE.json:889 ; src/modules/verwaltung/pruefungNachAenderung.js:3 |
+| ETAT-FINAL-1200Z.md:30 | 12.11 | A | Train 35 : conf2 R2 bloquant ; c-eventlog jusqu'à 89 (431160) ; 429930 avant ou avec AUS-06 | conf2 EN PROD (20261112418430) ; 429930 EN PROD (20261111429930_smart_bilanz_lesen_recht.sql) ; 431160 PAS EN PROD (absent de PROD et du 39) |
+| ETAT-FINAL-1200Z.md:31 | 12.11 | propriétaire | T51 E1–E17 (E13 libellés 25 % fixes) ; T47 FZ sans retrait de pause ; H-MAT perte par le MA ; smart.kein_modell AUS | T51 EN PROD (b65b8cf3cb ancêtre de PROD) ; T47 remplacé par DECISIONS.md:40 (pause selon les réglages) ; smart.kein_modell EN PROD (src/modules/smart/schalter.js:24) ; H-MAT voir DECISIONS.md:39 |
+| ETAT.md:4 | 12.11 23:58Z | M2 | INTERDITS d'allumage : smart.auftragsbuch_server avant PT409 (420800) ; kraftstoff:wochen_archiv avant correctif ; verlauf:lohn_verdeckt avant 431410 | 431410 EN PROD ; correctif wochenArchiv EN PROD (repository.js:2966) ; PT409 EN PROD sous un autre numéro — supabase/migrations/20261113432560_pt409_konto_gedaechtnis.sql (420800 absent) ; clé lue src/legacy/App.jsx:4449 |
+| ETAT.md:6 | 12.11 23:58Z | M2 | Hors du 36 : Q6, LN papier, T04, ba-02, lohn-04 + fzteam2, permis 431500, Plansperre, W1/W2, T38/R16, T18, T40 v2, verw-c, decor-colonnes, abschluss-ln-box, noms v3 | EN PROD : LN papier, T04 (432230), permis (432600), Plansperre (429900/429950), W1 (b25cca7dfd), T38/R16 (432340), T18 (432700), abschluss-ln-box (src/modules/abschluss/logic.js:23) ; PAS EN PROD : Q6 (39 : 432720), fzteam (39 : 432730/432740), T40 v2 (montage au 39) ; non prouvés ici : ba-02, lohn-04, verw-c, decor-colonnes, noms v3 |
+| ETAT.md:9 | 12.11 23:57Z | A.mig | FILE-36 : 418420 → 418460 → 418470 → 418640 → 431350 → 431410 → 418650 → 420600 → 420800 → 431400 → 431420 → 432100 → 432110 | EN PROD : 431350, 431410, 418650, 431400, 431420 (20261112431420_m2_dokumente_ketten_einmal_vorher.sql), 432100, 432110 ; renumérotés EN PROD : 418640 → 432240, 420800 → 432560 ; PAS EN PROD : 418420 → 432590 (t03, 39) ; 418470 → 432760 (T48, 39) ; 418460 et 420600 : absents de PROD et du 39 sous ces numéros |
+| ETAT.md:17, :29, :35 | 13.11 | M2 | Points du propriétaire : droit TL, T38/R16, noms v4, allumages, vue uk, T02/t06, FAUTE-A2-partiels-04 | tranchés par M1 13.11 05:05Z (DECISIONS.md:157–165) ; voir section 1 |
+| ETAT.md:38 | 13.11 04:37Z | M2 | Express LN papier @034a97c6f2 ; 8 interrupteurs LN allumés en staging, pas en prod | EN PROD (code) — 034a97c6f2 ancêtre de PROD ; valeurs des 8 clés = données de prod (registre M4) |
