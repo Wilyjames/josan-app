@@ -510,7 +510,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     grundlohn: grundlohnLinie({ sd, ma, zeilen: eigeneZeilen ? zeilen.filter((z) => z && z.art === "einsatz") : zeilen, stunden: eigeneZeilen ? einsatzStd : grundStunden, satz: grundsatz,   // m11 (07.11) : `versionen` quand le mois porte deux taux · P1 P22 (AN) : les heures des Einsätze seules
       summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag - katLinien) }),   // P1 P22 : AN = sans les catégories (elles ont leur ligne), le total ne bouge pas ; AUS = − 0
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
-    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn) ; P1 P22 (AN) : leurs lignes, HORS du Grundlohn
+    kategorien: {}, ...(eigeneZeilen ? { eigeneZeilen: true } : {}),   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn) ; P1 P22 (AN) : leurs lignes, HORS du Grundlohn — `eigeneZeilen` le dit aux lecteurs (écran, gabarit)
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
     // BEFUND LNS-005 — LA LIGNE VMA, ET D'OÙ ELLE VIENT.
     //  · régime « auszahlung » et la paie fournie (`vmaAusLohn`) : c'est SON
