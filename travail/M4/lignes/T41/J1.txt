@@ -1,0 +1,90 @@
+# LIGNES A REMPLACER — item J1 (T31 : fenetres et boutons « fermer » au clavier
+# et au lecteur d'ecran), part src/legacy/App.jsx · train 41
+# fenetre A11Y-TUTO · base : candidat du gel 39 @e0744362ca
+# source : m3/t31-39-1113 @1a31f73280 (son commit App.jsx : 37debf804a)
+# REMPLACEMENT PUR, aucune insertion. 9 lignes. App.jsx garde 22520 lignes.
+#
+# Chaque ancienne ligne a ete relue dans @e0744362ca a son numero : les 9 y sont
+# telles quelles (la part App.jsx de J1 n'est PAS passee au 39, verifie : 37debf804a
+# n'est pas ancetre du gel et aucune des 9 lignes neuves ne s'y trouve).
+#
+# INTERRUPTEUR : ui:barrierefrei (AUS). Les attributs de fenetre viennent de
+# dialogA11y (src/lib/dialogFokus.js, pose au 41 dans m4/t41-a11y-1114 @49aa948d99),
+# qui rend {} tant que l'interrupteur est eteint : sous AUS App.jsx rend exactement
+# comme aujourd'hui. Les aria-label des boutons « × » sont des attributs fixes,
+# sans effet visible. L'import de la l.13 est donc necessaire AVANT ces lignes.
+#
+# 4 fenetres .modal : Import-Vorschau (3208), Ersatzkette (12229), Schicht-Details
+# (13932), Fahrzeug anfragen (20457) ; 2 boutons m-x (3610, 12238) et 2 edp-del
+# (16071, 20459) recoivent un nom.
+#
+# fichier | n° | ancienne ligne exacte | nouvelle ligne
+#
+src/legacy/App.jsx | 13
+--- ancienne (telle quelle dans @e0744362ca) :
+import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
+--- nouvelle :
+import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js"; import { dialogA11y } from "../lib/dialogFokus.js";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
+--- fin
+#
+src/legacy/App.jsx | 3208
+--- ancienne (telle quelle dans @e0744362ca) :
+      <div className="modal modal-weit"><div className="modal-b">
+--- nouvelle :
+      <div className="modal modal-weit" {...dialogA11y(tt("Import-Vorschau"))}><div className="modal-b">
+--- fin
+#
+src/legacy/App.jsx | 3610
+--- ancienne (telle quelle dans @e0744362ca) :
+        <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
+--- nouvelle :
+        <b>{tt("Passwort ändern")}</b><button className="m-x" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
+--- fin
+#
+src/legacy/App.jsx | 12229
+--- ancienne (telle quelle dans @e0744362ca) :
+        <div className="modal modal-weit"><div className="modal-b">
+--- nouvelle :
+        <div className="modal modal-weit" {...dialogA11y(tt("Ersatzkette"))}><div className="modal-b">
+--- fin
+#
+src/legacy/App.jsx | 12238
+--- ancienne (telle quelle dans @e0744362ca) :
+        <div className="modal modal-weit"><div className="modal-b">
+--- nouvelle :
+        <div className="modal modal-weit" {...dialogA11y(tt("Schicht-Details"))}><div className="modal-b">
+--- fin
+#
+src/legacy/App.jsx | 13932
+--- ancienne (telle quelle dans @e0744362ca) :
+              {!lohnWache&&<button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button>}</div>))}
+--- nouvelle :
+              {!lohnWache&&<button className="edp-del" aria-label={tt("Entfernen")} onClick={()=>del(l)}>{tt("×")}</button>}</div>))}
+--- fin
+#
+src/legacy/App.jsx | 16071
+--- ancienne (telle quelle dans @e0744362ca) :
+        {d}<button className="edp-del" style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
+--- nouvelle :
+        {d}<button className="edp-del" aria-label={tt("Entfernen")} style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
+--- fin
+#
+src/legacy/App.jsx | 20457
+--- ancienne (telle quelle dans @e0744362ca) :
+      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🙋</span>
+--- nouvelle :
+      <div className="modal" {...dialogA11y(tt("Fahrzeug anfragen"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🙋</span>
+--- fin
+#
+src/legacy/App.jsx | 20459
+--- ancienne (telle quelle dans @e0744362ca) :
+        <button className="m-x" onClick={anfrageSchliessen}>{tt("×")}</button></div>
+--- nouvelle :
+        <button className="m-x" aria-label={tt("Schließen")} onClick={anfrageSchliessen}>{tt("×")}</button></div>
+--- fin
+#
+# Banc : src/__tests__/t31/t31-app-dialoge.test.js (neuf, dans la source) prouve ces
+# 9 lignes. Je ne le pose pas sur ma branche : il serait rouge tant que les lignes ne
+# sont pas appliquees. A l'assembleuse de le reprendre de m3/t31-39-1113 @1a31f73280
+# avec ces lignes, ou de me le dire et je le pose ensuite.
+# Mon banc t31-dialog-fokus (m4/t41-a11y-1114) ne lit PAS App.jsx : il reste vert.
