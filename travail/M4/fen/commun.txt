@@ -53,3 +53,4 @@ Identité : git -c user.name=<FENÊTRE> -c user.email=<FENÊTRE>@bus (M4 12:58Z)
 - Clé client (read_from / schalterAn, sans migration) : fiche docs/schalter seule, JAMAIS de ligne ETAT-CIBLE.json. Clé serveur lue par une migration : fiche + ETAT-CIBLE.
 - E73 (piège SOCLE) : `git checkout <commit> -- <fichier>` pour prouver un rouge met AUSSI cette version dans l'INDEX. Après une telle preuve : `git diff --cached` AVANT le commit suivant ; préférer `cp` d'une copie de côté.
 - Prénom ou nom réel dans le code (vu dans wocheErsetzenPlan.js l.331) : règle dure. Avant chaque RENDU, cherche les prénoms dans ton diff. Un nom trouvé = corrigé avant la fusion.
+- Oubli du 38 (432590, 13:08Z) : une migration inscrite à un train mais jamais posée. Règle : à chaque pose, comparer NUMEROS.md (train N) avec le dossier des migrations de la prod (git ls-tree), ligne par ligne. Un numéro inscrit et absent de la prod = oubli, signalé le jour même.
