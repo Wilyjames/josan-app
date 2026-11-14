@@ -112,12 +112,34 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     }
   });
 
+  it("⑦ter une clé CLIENT n'a QUE sa fiche ; une clé SERVEUR a fiche ET ETAT-CIBLE (M4 11:46Z)", () => {
+    const fiche = "# perf:tout_neuf\nune fiche qui nomme perf:tout_neuf\n";
+    // ① clé client, fiche seule → PASSE (aucune migration ne la lit)
+    const a = neu0({
+      "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\n',
+      "docs/schalter/perf-tout-neuf.md": fiche,
+    });
+    const ra = porte(a.wo, ["--base", a.base, "--couloir", "PERF", "--ohne-build"]);
+    expect(ra.aus, "client : la fiche suffit").toMatch(/PASSE\s+7\./);
+    expect(ra.aus).toMatch(/client : fiche seule/);
+    // ② la MÊME clé, lue par une migration → SERVEUR → ETAT-CIBLE exigée en plus
+    const b = neu0({
+      "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\n',
+      "docs/schalter/perf-tout-neuf.md": fiche,
+      "supabase/migrations/20261114100000_x.sql": "-- lit read_from['perf:tout_neuf']\nselect 1;\n",
+    });
+    const rb = porte(b.wo, ["--base", b.base, "--couloir", "SQL", "--ohne-build"]);
+    expect(rb.code, "serveur sans ETAT-CIBLE : REFUS").toBe(1);
+    expect(rb.aus).toMatch(/clé SERVEUR/);
+    expect(rb.aus).toMatch(/absente d'ETAT-CIBLE\.json/);
+  });
+
   it("⑦ un interrupteur NEUF qui n'est déclaré nulle part", () => {
     const { wo, base } = neu({ "src/lib/imLeerlauf.js": 'export const MON_SCHALTER = "perf:tout_neuf";\nexport const an = () => schalterAn(MON_SCHALTER);\n' });
     const r = porte(wo, ["--base", base, "--couloir", "PERF", "--ohne-build"]);
     expect(r.code).toBe(1);
     expect(r.aus).toMatch(/perf:tout_neuf/);
-    expect(r.aus).toMatch(/absent d'ETAT-CIBLE\.json|absent de docs\/schalter/);
+    expect(r.aus).toMatch(/absente de docs\/schalter/);
   });
 
   it("⑦bis une chaîne en « a:b » qui n'est PAS un interrupteur ne réclame aucune fiche", () => {
@@ -131,7 +153,7 @@ describe("la porte : ce qu'elle doit REFUSER", () => {
     for (const faux of ["node:fs", "127.0.0.1", "state:msgs", "registry.npmjs.org"]) {
       expect(r.aus, faux).not.toMatch(new RegExp(`${faux.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} → absent`));
     }
-    expect(r.aus, "la VRAIE clé, elle, est réclamée").toMatch(/perf:start_nach_laden → absent/);
+    expect(r.aus, "la VRAIE clé, elle, est réclamée").toMatch(/perf:start_nach_laden \(clé client\) → absente/);
   });
 
   it("⑧ un banc qui EXISTE et qu'on modifie : la porte ne tranche pas seule", () => {

@@ -269,6 +269,14 @@ const ORTE = [
 ];
 for (const re of ORTE) for (const m of zugefuegt.matchAll(re)) schluessel.add(m[1]);
 const schalterWort = /_SCHALTER\b|schalterAn\(|SchalterSetzen\(|read_from\[/.test(zugefuegt);
+// Clé CLIENT ou clé SERVEUR (décision M4 du 14.11, 11:46Z) : ETAT-CIBLE.json tient
+// les gardes SERVEUR, celles qu'une migration lit. Une clé lue seulement par l'app
+// (read_from / schalterAn) n'a QUE sa fiche docs/schalter/<clé>.md. La porte range
+// donc chaque clé neuve selon qu'elle apparaît, ou non, dans supabase/migrations.
+function serverKey(k) {
+  const r = stumm("git", ["grep", "-l", "--fixed-strings", k, kopf, "--", "supabase/migrations"]);
+  return r.ok && r.aus.trim().length > 0;
+}
 const ETAT = path.join(RACINE, "docs/schalter/ETAT-CIBLE.json");
 const etatText = existsSync(ETAT) ? readFileSync(ETAT, "utf8") : "";
 const fichen = existsSync(path.join(RACINE, "docs/schalter")) ? readdirSync(path.join(RACINE, "docs/schalter")).filter((f) => f.endsWith(".md")) : [];
@@ -278,10 +286,17 @@ if (!schalterWort) {
     "aucun mot d'interrupteur dans le diff (_SCHALTER, schalterAn, read_from[…]). Soit ce rendu n'apporte aucun comportement neuf, soit il en apporte un SANS interrupteur : la porte ne sait pas lequel — à quatre yeux.");
 } else {
   const kandidaten = [...schluessel];
-  const fehlt = kandidaten.filter((k) => !(etatText.includes(k) && fichenText.includes(k)))
-    .map((k) => `${k} → ${etatText.includes(k) ? "" : "absent d'ETAT-CIBLE.json "}${fichenText.includes(k) ? "" : "absent de docs/schalter/"}`.trim());
+  const fehlt = [], gut = [];
+  for (const k of kandidaten) {
+    const server = serverKey(k);
+    const ohneFiche = !fichenText.includes(k);
+    const ohneEtat = server && !etatText.includes(k);
+    if (ohneFiche || ohneEtat) {
+      fehlt.push(`${k} (clé ${server ? "SERVEUR" : "client"}) → ${ohneFiche ? "absente de docs/schalter/ " : ""}${ohneEtat ? "absente d'ETAT-CIBLE.json" : ""}`.trim());
+    } else gut.push(`${k} (${server ? "serveur : fiche + ETAT-CIBLE" : "client : fiche seule"})`);
+  }
   sagen(7, "tout nouveau comportement a sa clé AUS, déclarée", fehlt.length ? REFUS : PASSE,
-    fehlt.length ? fehlt.join(" ; ") : `clé(s) déclarée(s) : ${kandidaten.join(", ") || "(aucune clé neuve)"}`);
+    fehlt.length ? fehlt.join(" ; ") : `clé(s) déclarée(s) : ${gut.join(", ") || "(aucune clé neuve)"}`);
 }
 
 // ---------------------------------------------------------------------------
