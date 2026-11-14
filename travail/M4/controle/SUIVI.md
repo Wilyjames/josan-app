@@ -875,3 +875,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Fixture t36/fixtures/maplan-e1.json = au caractère celle de fe28c08b14 (cmp OK).
 - 1 assertion retirée (n462, ancienne forme useMemo) : remplacée par 2 assertions (forme P18 + repli AUS mot pour mot). Conforme.
 - DÉCIDÉ : 40 @ea65521fc4 accepté. Recascade 40 → 41 due après RENDU-STOP ASM-41-42.
+
+## 17:05Z — 6 rendus lus et vérifiés
+- A11Y m4/t41-epingles-app-1114 @36ccc4f3a4 sur f7b74b10ed : 5 commits, 0 fichier hors __tests__, E64 = 0. Les 6 lignes expect retirées sont toutes remplacées (épingles mises à jour + gardes). CONFORME → ASM-41-42, cherry-pick dans la 41 (tête a8a77b8ead).
+- SOCLE audit-schirm-rendu : ① correctif 349bcba8d0 (m5/t41-c1a-gf04-1114) contrôlé : 2 fichiers +4/-2, E64 = 0, l'hôte GfCockpit passe une fonction (GfCockpitInnen). Absent des 41 a8a77b8ead et 42 f4202bd99b. DÉCIDÉ → cherry-pick 41 par ASM-41-42. ② UnterkunftBereich (M5.C8 d5258e1c2b) et ③ NachtragZahlung VIDE_PAR_DESSEIN (M5.C3b dcaa65348d) → M4/M5, à réparer DANS la 41. ④ est une conséquence de ① et ②.
+- nav37 : ba04-8 rejoué sur fe28c08b14, mode CLAIR = 0 défaut. Le SOMBRE au gel n'est pas rejoué : il manque pour fermer la condition 1.
+- a2-droits P94 : NON en l'état (1 rouge neuf, il manque l'entrée au catalogue). ① attend le texte d'A.mig ; ② fallback rolle → kein_recht sur la branche m3 → M3 via M4.
+- PERF H10-42 : périmètre réduit à 433760 (inventaire seul). Arbitrage M4. pg_stat_reset : recommandation CTRL = NON (écriture en prod, perte d'historique).
