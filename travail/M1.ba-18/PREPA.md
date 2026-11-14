@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 18:34Z — VEILLE. Local et distant identiques : 40 @60384d5ca6, 41 @9b02e7da68, 42 @636b59b9f5. Branches EMBOITEES (gel ⊂ 40 ⊂ 41 ⊂ 42) : prendre le 42 suffit, le conflit de l epingle ⑨ est deja resolu a 2701. 6 interrupteurs tous AUS avec fiche. Reste hors de moi : sammler.js (C2a), gate-sweep et registre des liens (DIAG), ProfilMaquette.jsx (ecran MA, pas pris).
+ETAT 18:52Z — VEILLE, boite VIDE (tous les messages accuses). Tetes a jour : 40 @60384d5ca6, 41 @9b02e7da68, 42 @636b59b9f5 ; gel ⊂ 40 ⊂ 41 ⊂ 42, prendre le 42 suffit. Rien en cours chez moi ; j attends le contenu du 42 hors ST-14.
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
