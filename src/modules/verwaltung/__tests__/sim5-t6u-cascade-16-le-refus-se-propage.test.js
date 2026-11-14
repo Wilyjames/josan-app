@@ -255,7 +255,30 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
     // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
+    // ============================================================
+    //  14.11.2026 · M1.ba-18 (couloir C8), TRAIN 40, sur DEMANDE M5 …uru1 (b)
+    //  — rouge neuf de la ferme 40 n°16. ÉPINGLE RECALÉE : 2532 → 2599.
+    //  ROUGE AVANT mesuré : 2599.
+    //
+    //  LA PREUVE. Base : le gel figé @fe28c08b14, où le fichier fait 2532
+    //  (`split("\n").length`). La branche m5/t40-uk-01-1114 n'y ajoute QUE
+    //  UK-01 (T03 v2 : le signalement du MA devient un CAS) :
+    //      git diff --numstat fe28c08b14 HEAD -- unterkunft/repository.js
+    //      → 72 ajoutées, 5 retirées = +67.  2532 + 67 = 2599.
+    //  OÙ : un SEUL bloc, tout à la fin du fichier (@@ -2531,0 +2532,67 @@) —
+    //  ukProblemeListe, ukFallAnlegen, uebernehmen, erledigen et leurs cloches.
+    //  Les cinq autres retouches (l.2471, 2481, 2483, 2485, 2488) sont des
+    //  REMPLACEMENTS d'une ligne par une ligne : ±0 chacune.
+    //
+    //  CE QUE L'ÉPINGLE PROTÈGE EST INTACT : ses deux ancres (V[1097],
+    //  V[3487]) sont dans verwaltung/repository.js, que le train 40 ne touche
+    //  pas. Aucune assertion n'est retirée ni affaiblie ; seul le nombre suit
+    //  le fichier.
+    //
+    //  AU TRAIN 41 ce même nombre vaut 2701 (UK-01 +67, UK-11 +34, UK-08 +10,
+    //  UK-10 +58 = +169) : voir le recalage daté du 41 et le RENDU …cd0u.
+    // ============================================================
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2599);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
