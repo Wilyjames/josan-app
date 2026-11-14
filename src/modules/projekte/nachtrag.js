@@ -249,7 +249,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     // Rentabilität « UNVOLLSTÄNDIG », StatistikBereich). Le nombre reste rendu, pour les bancs et le PDF.
     erloesFehlt: erloesSicherCt === 0,
     // la phrase qui empêche de confondre les deux
-    text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
+    text: `${euro(R2(margeSicherCt / 100))} Restbudget`   // PN-09 (QCM A2, 30.10.2026) : « Marge gesichert » → « Restbudget », le calcul ne change pas
       + (erloesMoeglichCt
         ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")
