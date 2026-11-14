@@ -7,7 +7,7 @@
 //   ② EIN : { gemeinsamerMonat, onMonat } ;
 //   ③ LohnBereich tient le mois et le pose en CONTEXTE autour des onglets
 //     (Monat, Nachweis, Klärung lisent useContext) ; les balises ne changent pas.
-//  (La part Büro de P28 vient après P23 du couloir LM, sur BueroTab.jsx.)
+//  Part Büro (BueroTab.jsx) posée après P23 du couloir LM (m3/t41-lm2-1114).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -43,5 +43,8 @@ describe("P28 · lohn:monat_geteilt", () => {
       const s = lies(`src/modules/lohn/components/${f}.jsx`);
       expect(s, f).toContain("const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };");
     }
+    const BT = lies("src/modules/lohn/components/BueroTab.jsx");
+    expect(BT, "épingle r05 tenue").toContain("const [monat, setMonat] = useState(monthKey(new Date()));");
+    expect(BT).toContain("if (gemeinsamerMonat && gemeinsamerMonat !== gmGesehen) { setGmGesehen(gemeinsamerMonat); if (gemeinsamerMonat !== monat) setMonat(gemeinsamerMonat); } useEffect(() => { if (onMonat && monat) onMonat(monat); }, [monat, onMonat]);");
   });
 });
