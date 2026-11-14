@@ -1,0 +1,78 @@
+# F9 · train 41 · couloir VERLAUF (M4) · branche m4/t41-verlauf-1114
+# « Remise à zéro des tableaux : le Verlauf compte les domaines qui avaient des données ;
+#   effacement des journaux : cloche chefin avec le nombre » (PLAN-2 F9).
+# Fichier à JETON : src/lib/backup.js. REMPLACEMENT SEUL, 0 insertion — 11 lignes.
+# Numéros lus sur le gel 39 @e0744362ca (2307 lignes ; 2307 lignes après).
+# Source l4c-d1 @3e7891ebfc + 04f7b61bc0, RÉÉCRITE sur le gel : la source ajoutait 65 lignes
+#   (helper stabil en module, blocs de commentaires, bloc de cloche) ; ici tout est replié sur
+#   les lignes existantes. Les commentaires longs de la source ne sont pas recopiés : ils
+#   parlent d'un état du fichier qui n'existe plus (le gel a déjà fehlgeschlagen, ohneKopie,
+#   ersetzenMitLoeschGeste, archiv/live Scheiben).
+# NON REPRIS : rien. Aucune migration. Aucun interrupteur (correction de défaut).
+# Vérifié : node --check passe sur le fichier reconstruit, et il garde 2307 lignes.
+
+--- LIGNE 1100   (mitDaten (les Bereiche qui portaient vraiment des données) et l'aide stabil (comparaison sans ordre des clefs).)
+ANCIEN:
+  let anzahl = 0;
+NOUVEAU:
+  let anzahl = 0; let mitDaten = 0; const stabil = (v) => (Array.isArray(v) ? "[" + v.map(stabil).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((s) => JSON.stringify(s) + ":" + stabil(v[s])).join(",") + "}" : JSON.stringify(v === undefined ? null : v));   // F9 (M4 T41, 14.11.2026) — `anzahl` compte les Bereiche TRAVERSÉS : il vaut la même chose à chaque appui, et la ligne de Verlauf l'annonçait pourtant comme « N Bereiche MIT DATEN », faux dès le second appui. `mitDaten` compte ceux qui ont vraiment changé. `stabil` compare deux états sans se faire prendre par l'ordre des clefs (une remise à zéro réécrit par étalement) : un JSON.stringify nu dirait « ça a changé » à chaque fois.
+
+--- LIGNE 1107   (on garde l'état du magasin AVANT la remise à zéro (les clés gardées de behaltenKeys sont déjà sorties par continue : aucune lecture de plus pour elles).)
+ANCIEN:
+    if (k === "state:material") {
+NOUVEAU:
+    const vorherRoh = stabil(await sGet(k, null)); if (k === "state:material") {
+
+--- LIGNE 1148   (le magasin a changé → il portait des données ; anzahl reste le nombre de passages.)
+ANCIEN:
+    anzahl++;
+NOUVEAU:
+    if (stabil(await sGet(k, null)) !== vorherRoh) mitDaten++; anzahl++;   // F9 : ce magasin portait des données, et elles sont parties
+
+--- LIGNE 1151   (l'entrée d'audit porte les DEUX chiffres.)
+ANCIEN:
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
+NOUVEAU:
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, mitDaten, backupAm: backup.erstelltAm,
+
+--- LIGNE 1179   (la ligne de Verlauf dit « N Bereiche mit Daten » : ce doit être le chiffre mesuré.)
+ANCIEN:
+      vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
+NOUVEAU:
+      vorher: mitDaten + " Bereiche mit Daten", nachher: "zurückgesetzt",   // F9 : le chiffre MESURÉ, pas le nombre de passages
+
+--- LIGNE 1180   (les détails du Verlauf portent les deux chiffres.)
+ANCIEN:
+      details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
+NOUVEAU:
+      details: { bereiche: anzahl, mitDaten, backup: AUTO_RESET_BACKUP_KEY,
+
+--- LIGNE 1212   (la cloche de la chefin dit le nombre mesuré, pas le nombre de passages.)
+ANCIEN:
+      text: `${eintrag.wer} — ${eintrag.grund} · ${anzahl} Bereiche`,
+NOUVEAU:
+      text: `${eintrag.wer} — ${eintrag.grund} · ${mitDaten} Bereiche`,
+
+--- LIGNE 1399   (on compte les entrées AVANT le vidage (fenêtre vive + archive, anciennes clefs uniques).)
+ANCIEN:
+  await sSet("state:eventlog", []);
+NOUVEAU:
+  const zaehleEintraege = (v) => (Array.isArray(v) ? v.length : 0); let geloeschteEintraege = zaehleEintraege(await sGet("state:eventlog", [])) + zaehleEintraege(await sGet("state:eventlog_archiv", [])); await sSet("state:eventlog", []);   // F9 (Befund 09) : les entrées effacées se comptent AVANT le vidage, par les mêmes portes que l'app (fenêtre vive, archive, tranches et anciennes clefs) — après, il n'y a plus rien à compter. C'est ce chiffre que porte la cloche de la chefin : ce qui a DISPARU, jamais un plafond ni un arrondi.
+
+--- LIGNE 1411   (les tranches d'archive entrent dans le compte, avec les valeurs déjà lues (z.wert).)
+ANCIEN:
+    for (const z of archiv.zeilen) await sSet(z.key, []);
+NOUVEAU:
+    geloeschteEintraege += archiv.zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0); for (const z of archiv.zeilen) await sSet(z.key, []);   // F9 : les tranches d'archive comptent aussi
+
+--- LIGNE 1416   (idem pour les tranches de la fenêtre vive.)
+ANCIEN:
+    for (const z of live.zeilen) await sSet(z.key, []);
+NOUVEAU:
+    geloeschteEintraege += live.zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0); for (const z of live.zeilen) await sSet(z.key, []);   // F9 : et les tranches de la fenêtre vive
+
+--- LIGNE 1440   (la cloche « Protokolle gelöscht » pour dispo:chefin, avec le nombre d'entrées disparues ; écrite après le vidage, comme la cloche voisine.)
+ANCIEN:
+  return { geloescht: true, eintrag };
+NOUVEAU:
+  try { const { notificationsRepository } = await import("../modules/notifications/repository.js"); await notificationsRepository.sende({ id: "protokolle:" + eintrag.id, an: "dispo:chefin", typ: "protokolle_geloescht", prioritaet: "hoch", titel: "Protokolle gelöscht", text: `${eintrag.wer} — ${eintrag.grund} · ${geloeschteEintraege} Einträge`, ziel: { view: "verlauf" } }); } catch (e) { console.warn("[protokolle] Glocke", e); }   /* F9 (Befund 09, K4 → M4, klasse A « silence ») — L'EFFACEMENT DES JOURNAUX NE SONNAIT CHEZ PERSONNE, alors que la carte voisine du même écran Diagnose sonne (l.1206-1214) : les deux boutons effacent la même mémoire opérationnelle. La chefin apprenait la disparition du journal en ouvrant un écran VIDE ET INNOCENT, ou jamais — DiagnoseView est exclusif du master. Écrit APRÈS le vidage : state:notifv2 est dans STATE_KEYS. L'id dérive de l'entrée d'audit (une cloche par pièce, jamais deux). Best effort : une cloche cassée ne défait pas un effacement déjà fait. */ return { geloescht: true, eintrag };
