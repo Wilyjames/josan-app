@@ -96,7 +96,7 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M2/20261113T040415Z-M1-M2-nizj.md | T51 « Projekte & Nachtrag » (Nachtrag-Tracker), oublié entre deux trains | DÉJÀ EN PROD : m1/t51-w2-1112@b65b8cf3cb ancêtre de @86cba9abef ; clé `projekte:nachtrag_tracker` dans 31 fichiers src (état en base non lu). La reprise T51-38 @1b1f2a83c7 (0.g) n'est pas en prod |
 | inbox/M2/20261113T041030Z-M3-M2-nw7x.md (« Tout allumer ») | allumer tous les interrupteurs LN du 36 | code DÉJÀ EN PROD (`ln:ordre_reiter` etc. dans src @86cba9abef) ; allumage = état en base, non lu |
 | inbox/M2.chef-37/20261113T130624Z-M3_rech-M2_chef-37-v8mm.md | Rechnungsausgang v5 (hotfix du propriétaire) | DÉJÀ EN PROD : m3/rechnung-register-v5-1113@2217856c8b ancêtre de @86cba9abef ; src/modules/ln/registerV5.js présent |
-| inbox/M2.chef-37/20261113T193812Z-M1_a3-sql-M2_chef-37-l9pb.md | « Urlaub beantragen » depuis l'écran Stunden du MA | DÉJÀ EN PROD selon le message (MQ2.stunden = true, Stunden.jsx l.311) ; non relu ligne à ligne |
+| inbox/M2.chef-37/20261113T193812Z-M1_a3-sql-M2_chef-37-l9pb.md | « Urlaub beantragen » depuis l'écran Stunden du MA | DÉJÀ EN PROD : src/modules/maDesign2/mq.js:6 `stunden: true` et src/modules/maDesign2/stunden/Stunden.jsx:311 (bouton Urlaub) @86cba9abef |
 
 ### 0.g Lignes « CODE sans verdict » vérifiées à la main (suite)
 
