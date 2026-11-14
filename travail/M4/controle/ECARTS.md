@@ -290,3 +290,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - Ordre SQL 41 : ma reco est retenue (cascade 40 → recascade avec la SQL 40 → t41-sql @68404700f8 en apport net → rejeu w4-reihenfolge).
 - DIAG l1b-faul-vorladen:138 : OUI au seul groupe optionnel.
 - SOCLE (d), AB-122, dette de citations, résidu mn8 → TROUS. ajout41 = K-CHAT-2, hors train. 27b C1 accepté. verlauf.ein_lesen : la ligne porte le n° 433260 (VERLAUF corrige mon « null ») → OUI.
+
+## 13:58Z — cascade ASM-41-42, contrôlée par commande
+- 41 @3854cb20b2 : contient le 40 9dcb87cf19, d2db6353a1 et le gel 1d36fd43c5. 42 @9625170254 contient le 41. 0 trailer, 0 modèle, anteilig 0. DELETE : seulement 433010/433130 (acceptés). Carte = celle du gel.
+- GF-04 l.223 : PAS ENCORE remise (la l.223 du 41 porte toujours gfaufgaben/gfkontrolle/gfsteuerung).
+- ASM-41-42 reconnaît l'écart SQL (il a agi sur la synchro de 13:16Z). Il a gardé une SQL 42 en LOCAL, non poussée : rien sur origin, vérifié par les têtes.
+- À trancher (M4) : c-eventlog du 41 à 106 ; ST-12, la clé client « statistik.lohnkosten_server » (point) contre la clé serveur « statistik:lohnkosten_server » (deux-points) ; ST-18 l.11197 déjà remplacée par P54(a) ; c-eventlog du futur 42 à 107 sans 433660 (pas 108).
+- ba05-ab98-verlauf-label : rouge neuf venu de C5 → libellé à VERLAUF (écrivain unique d'aktionen.js).
