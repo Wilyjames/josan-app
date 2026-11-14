@@ -44,3 +44,6 @@ Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis F
 | 18:15:30Z | 1 | STAGING an (M6) | travail/M6/allumages-38/n1-staging.txt, err24 0 |
 | 18:26:42Z | 1 | **PROD an (M6)** | n1-prod.txt : err24 prod 0 à +25 s et +16 min ; rollback value - clé |
 | 2026-11-14T18:46:47Z | 1 | verrou levé (M6.CTRL) | n°1 FINI |
+| 19:17Z | après (notiz_eng) | STAGING an (M6) | allumage-38-notiz-staging.txt : relacl authenticated arwdDxtm → awdDxtm, notiz/daten sans grant, err24 0 |
+| 19:25:40Z | après (notiz_eng) | **PROD an (M6)** | allumage-38-notiz-production.txt : idem, err24 +8 s = 0 ; +15 à 19:41Z |
+| 2026-11-14T19:32:00Z | 7 | verrou STAGING SEUL (M6.CTRL) ; prod après la preuve du propriétaire (compte MA de test, M4 19:12Z) | VERROU-ALLUMAGE |

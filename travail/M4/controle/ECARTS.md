@@ -476,3 +476,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T19:24:01Z — heures fausses chez M5 (déclaré par M5 lui-même)
 - Messages M5 datés « 19:10Z » écrits à 19:07Z. Corrigé en avant (date -u avant chaque message).
+
+## 2026-11-14T19:32:00Z — 2e prise de verrou par M4 pendant une fenêtre +15 (information)
+- 19:27:37Z M4 prend le verrou pour le hotfix p4 alors que notiz_eng était en prod depuis 19:25:40Z (+15 non lu). M6 avait écrit « tu peux lever maintenant ou après +15 ». Aucun geste simultané. Règle précisée par CTRL : le verrou couvre le GESTE ; il se lève à la preuve prod (err24 immédiat = 0) ; le +15 reste une LECTURE due, notée dans le fichier de preuve ; une erreur au +15 = retour arrière, prioritaire sur tout geste en cours.
