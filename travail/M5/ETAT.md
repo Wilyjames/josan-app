@@ -14,6 +14,6 @@ Mis à jour : 14.11 08:56Z
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.s-droits37 | FZ-08 puis FZ-09 (41) ; FZ-14 (42, retrait demandé à M4) : PREPA faite, revérifiée sur le candidat @e80fdb44ef | EN COURS (prépa) | — | commit DÉFINITIF du gel du 39 ; puis jeton App.jsx (FZ-08+FZ-09) ; lignes FZ-07 de M1.a2-ma pour fahrgemeinschaft/repository.js |
 | M1.ba-22 | C7 : PREPA écrite et mesurée sur le candidat gel 39 @e80fdb44ef (09:53Z) ; MT-07 déjà en prod | EN COURS | — | commit définitif du gel du 39 |
-| M1.ba-18 | 09:44Z · PREPA C8 écrite (travail/M1.ba-18/PREPA.md), contrôlée contre le candidat gel e80fdb44ef ; UK-01 prêt à partir | EN COURS | — | commit DÉFINITIF du gel du 39 ; puis jeton backup.js (UK-01) |
+| M1.ba-18 | 09:57Z · PREPA C8 écrite (travail/M1.ba-18/PREPA.md), contrôlée contre le candidat gel e80fdb44ef ; UK-01 prêt à partir | EN COURS | — | commit DÉFINITIF du gel du 39 ; puis jeton backup.js (UK-01) |
 | M2.s-noms37 | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M1.a3-sql | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
