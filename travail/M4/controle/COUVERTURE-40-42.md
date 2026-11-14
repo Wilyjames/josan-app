@@ -729,3 +729,25 @@ Lignes retenues : non prouvées « dans le candidat » par message de commit, ni
 | 110 | P4 VW-15 — Taux « Std. » effacés après une modification des fiches par la Verwalt | C9 | |
 | 111 | P4 VW-16 — `verwaltung:kosten_archiviert` : fiche en prod, code introuvable | C9 | |
 | 112 | P4 VW-17 — État « Prüfung nicht möglich » quand la lecture de `state:verwaltung`  | C9 | |
+
+## Passe 4 (17:09Z, date -u) — couv.py rejoué, têtes m3, lignes SANS PORTEUR
+- Chiffres couv.py : 366 lignes ; SANS ÉTAT 173 ; SANS ACTIVITÉ 60 min 152 ; SANS PORTEUR 12. Par train (dans / en cours / alerte) : 40 = 10/18/41 ; 41 = 56/58/89 ; 42 = 20/31/74.
+- Têtes m3 : seule m3/t41c-ln-a-1114 a bougé, ceea07c9c5 → b01d6cb89d (avance rapide, auteur M3.lnp3 = M3 lui-même, conforme). Ce commit répond aux 3 remarques a2-droits sur P76 (istLnwVorlage, lecteur schalterKarte, fiche). Contrôlé : 3 fichiers +6/-2, E64 = 0, imports présents dans la 41, rien ne change à AUS → ASM-41-42 (4).
+- Les 12 SANS PORTEUR (présents depuis la passe 1 ; jamais lus en contenu ligne par ligne, car la passe 3 ne couvrait que 41/42 et les lignes portées) :
+
+| Train | l. | Ligne | Indice par commande |
+|---|---|---|---|
+| 40 | 9 | P1 P12 Lohnabrechnungen groupées par maId | aucun message dans le 40 |
+| 40 | 10 | P1 P13 ZahlFeld partagé | src/components/ZahlFeld.jsx présent dans le 40 (gel ?) |
+| 40 | 13 | P1 P16 T25 restauration demande un OUI | aucun message |
+| 40 | 40 | P3 P24 BA07-F6 | message d687035166 « t40 P24 · M5 » — vérifier qu'il s'agit du même P24 |
+| 40 | 43 | P3 P27 perf-plan-2 lecture en vol | aucun message |
+| 40 | 46 | P3 P30 Team téléphone Retour | 3ac6044c5e « L6+P30 · RAPPELS » |
+| 40 | 47 | P3 P31 sonde 15 fils | aucun message |
+| 40 | 48 | P3 P32 Nachweis-Paket BA06-B4 | aucun message |
+| 42 | 7 | P1 P53 Wortlaut règle n°560 | aucun |
+| 42 | 16 | P2 A9 | contenu 67 % (adbc7bd386) |
+| 42 | 36 | P2 B14 documents médicaux masqués | contenu 1 % (9642d99804) |
+| 42 | 75 | P3 P107 KW47 P0 | donnée prod → M4 |
+
+- Lecture en contenu confiée à A11Y-TUTO (libre, lecture seule) : PRÉSENT @fichier:ligne (candidat v2 de son train) ou ABSENT. Alerte envoyée à M4.
