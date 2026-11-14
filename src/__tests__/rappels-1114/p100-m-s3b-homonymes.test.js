@@ -118,7 +118,7 @@ describe("m-S3b ④ sous EIN, un nom qui désigne DEUX personnes est REFUSÉ", (
   });
 });
 
-describe("m-S3b ⑤ l'interrupteur, et les lignes d'App.jsx qui restent à poser", () => {
+describe("m-S3b ⑤ l'interrupteur, et les lignes d'App.jsx — POSÉES au 42 @3288c4f57e", () => {
   const LOGIC = readFileSync(new URL("../../modules/notifications/logic.js", import.meta.url), "utf8");
   const code = (s) => s.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
 
@@ -141,11 +141,25 @@ describe("m-S3b ⑤ l'interrupteur, et les lignes d'App.jsx qui restent à poser
     expect(f).toMatch(/6171/);
   });
 
-  it("TÉMOIN : App.jsx porte ENCORE la ligne d'aujourd'hui (les lignes sont déposées, pas posées)", () => {
-    // Ce fichier est un fichier à JETON : je ne l'écris pas. Le jour où le
-    // porteur pose les lignes, cette clause rougit : on la retourne alors,
-    // on ne la supprime pas.
+  it("TÉMOIN RETOURNÉ : App.jsx porte les DEUX lignes neuves, et plus l'ancienne", () => {
+    // 14.11, 14:36Z. Ce fichier est un fichier à JETON : je ne l'écris pas.
+    // Les lignes déposées (travail/M4/lignes/T42/P100-mS3b.txt) ont été POSÉES
+    // par le porteur, au 42 @3288c4f57e. Comme annoncé dans le dépôt et dans le
+    // commentaire d'origine de cette clause, on la RETOURNE — on ne la
+    // supprime pas : elle garde la même force, dans l'autre sens.
+    //
+    // ⚠ Sur MA tête (m4/t42-rappels-1114) elle est ROUGE, et c'est juste : je
+    // n'écris pas App.jsx, donc les lignes n'y sont pas. Elle devient verte à
+    // l'assemblage, là où les lignes sont posées. Un rouge qui dit « la pose
+    // n'est pas encore là » vaut mieux qu'un témoin qui ne dit plus rien.
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect((APP.match(/empfaengerFuer:\(n\)=>\{const m=maByName\(data\.stammdaten,n\);/g) || []).length).toBe(2);
+    const ancienne = (APP.match(/empfaengerFuer:\(n\)=>\{const m=maByName\(data\.stammdaten,n\);/g) || []).length;
+    const neuve = (APP.match(/empfaengerFuer:\(n\)=>empfaengerMaAdresse\(personDerZelle\(data\.stammdaten,\{gemeldet:n\}\)\)/g) || []).length;
+    expect(neuve, "les deux fabriques d'empfaengerFuer passent par la règle").toBe(2);
+    expect(ancienne, "plus aucune adresse par le PREMIER homonyme").toBe(0);
+    // et l'import de la règle est là, sur la ligne 408 qui lit déjà ce module
+    expect(APP, "empfaengerMaAdresse importé").toMatch(/empfaengerMaAdresse/);
+    // `maByName` reste importé et utilisé ailleurs : la pose ne l'a pas retiré
+    expect(APP, "maByName n'a pas été retiré d'App.jsx").toMatch(/maByName/);
   });
 });
