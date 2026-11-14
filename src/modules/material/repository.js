@@ -3305,6 +3305,10 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
     if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    // MT-05 · P064-02 : le brouillon dit l'état qu'il a LU (`stand`, entwurfAus). S'il n'est plus
+    // celui du magasin, quelqu'un a enregistré entre-temps : on refuse, on n'écrase pas. Un
+    // brouillon SANS `stand` (création, onglet d'avant) n'est pas jugé.
+    if (alt && daten && "stand" in daten && (daten.stand || null) !== (alt.geaendertAm || alt.createdAt || null)) throw new Error(MIETE_FEHLER.veraltet);
     // 11.11.2026 · REVUE DU MODULE — QUI NE VOIT PAS L'ARGENT NE L'EFFACE PAS.
     // `MATERIAL_SCHREIBT` (roles.js) et `MIETE_GELD_ROLLEN` (miete.js) cessent
     // d'être le même ensemble dès qu'un droit d'écriture est accordé à la main :

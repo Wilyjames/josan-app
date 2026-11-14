@@ -54,6 +54,7 @@ import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from 
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { transferGrauAn, ttTransfer } from "../transferGrau.js";   // MT-08 (R33), sous clé AUS
+import { rueckgabeZeile, vorschlaegeWort } from "../verfolgungWorte.js";   // MT-05 · P064-06
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -666,7 +667,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       titel: status === "akzeptiert"
         ? tt("Ablehnung zurücknehmen — warum? (Pflicht)")
         : tt("Freigabe zurücknehmen — warum? (Pflicht)"),
-      text: `${r.maName} · ${r.menge}${einheitZusatz(artById.get(r.artikelId))} · ${r.baustelle}`,
+      text: rueckgabeZeile(artById.get(r.artikelId), `${r.menge}${einheitZusatz(artById.get(r.artikelId))}`, r.maName, r.baustelle),   // MT-05 · P064-06 : la boîte nomme l'ARTICLE ; §17.25 : l'unité reste collée à la quantité
       details: status === "akzeptiert"
         ? tt("Das Material wird jetzt ins Lager gebucht und der Mitarbeiter entlastet.")
         : tt("Die Rückbuchung wird entfernt — das Material bleibt dem Mitarbeiter zugeordnet."),
@@ -893,7 +894,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="okrow warte klickbar" role="button" tabIndex={0}
             onClick={() => setTab("vorschlaege")}
             onKeyDown={(e) => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); setTab("vorschlaege"); }}>
-            🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}
+            🤖 <span>{vorschlaege.length} {vorschlaegeWort(vorschlaege.length)}</span></div>}
 
         <section className="sec" data-anker="material-rueckgaben-offen" ref={offenRef} tabIndex={-1}>
           <div className="sec-h"><span className="sec-n">{secIkone("↩")}</span>
