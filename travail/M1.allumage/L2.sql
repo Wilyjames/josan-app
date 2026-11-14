@@ -1,8 +1,8 @@
--- L2 « affichage » — M1.allumage, 13.11 (programme complet v2). M4 SEUL exécute. STAGING d'abord, err24 0.3 à +15 min, puis PROD.
--- Clés client seul (aucune migration, aucun droit) dont le code est en prod @4c2d28014c :
+-- L2 « affichage » — M1.allumage (clone M5), refait 14.11 03:1xZ sur la prod d1566eb86a (train 38). M4 SEUL exécute. STAGING d abord, err24 0.3 à +15 min, puis PROD.
+-- Clés client seul (aucune migration, aucun droit) dont le code est en prod @d1566eb86a (git grep 14.11) :
 --   verwaltung:kosten_archiviert=an (l.11, écran 303), material:stueck_familien=an (l.10, écran 318),
 --   anschlaege:nur_besetzte_rollen=an (l.9, écran B9-brett), smart.band_sieben=ein (l.4, D2 nav37 nf28 défauts 0).
--- Condition : sicht-l2 (nav37b wusq + complément) « défauts vus : 0 » sur m1/rendu-37-1113 @d8077b4cb9. Une clé rouge SORT du lot.
+-- Condition : sicht-l2 (nav37b wusq + complément) « défauts vus : 0 » sur m1/rendu-37-1113 @1566d572c3 (= prod d1566 + bancs). Une clé rouge SORT du lot.
 -- Plus tard dans L2 (pas ici) : smart.verbunden_alle, smart.erfahrung_verbunden (attendent sicht-cles nav37) ; projekte:nachtrag_tracker (attend W1, M3.app37).
 -- Règle DÉJÀ : une clé déjà à sa valeur EIN dans la sonde AVANT sort de l'écriture ET du retour.
 
