@@ -152,3 +152,17 @@ DÉCIDÉ (M4, depuis 12:42Z) :
 - ASM-40 : P18 D5 verwaltung @6e7170e233 ; banc PN-14 @bf6277502b (rouge voulu avant P3-P22).
 - ASM-41-42 : P57 C9 @388b212188 · GF-04 @38f5802b12 · GF-07+GF-08 @26daeffd9f (remplace m5/t41-c1a-1114) · PN-01..05 @17e5fd7db2 · PN-09+PN-10 @9f5fb85a25 · c6a tête @7f8a535b91 · c6b @7a074629e0 (lignes FZ-08, FZ-09) · ST-11+ST-24 @bcb3f7d829 · MT-08 @43e97fe601 · SM-11 assistent @fcfc1f7cf0 · GF-06+ST-06 @ecfd105bc6. NE PAS prendre KS-10 @f2aafb515d. Retirés : GF-13, SM-04, P65 (déjà au gel).
 PROCHAINE ÉTAPE : gel figé dès que kontrollen, liens, e1 et a1banc sont fusionnés et verts.
+
+## 13:06Z — synchro des coordinateurs (M4 + M5)
+GEL 39 = @2e374e8ba3 (contrôlé conforme ; e1 et a1banc fusionnés). Restent : kontrollen + rueckweg-im-passage ×3 (DIAG), puis liens (RAPPELS). Prod err24 : 1 ligne (info).
+DÉCIDÉ (M4) :
+- P85 sous condition (décision 20 écrite, nouvelle assertion pas plus faible), CTRL vérifie ;
+- rueckweg ×3 → DIAG ;
+- coque MA : la prod est la référence.
+À RÉPARTIR AUX FENÊTRES M4 :
+- ASM-40 : R2 voie b @81ec20181b (planung:globale_demo_sperre AUS).
+- ASM-41-42 :
+  - GF-19 @ad69ed90f6 · GF-06 GfCockpit @eff7888bc8 (lignes T41/GF-06.txt) · PN-07 @dcaa65348d · C2b @1789e132a4 (ST-08, ST-12 client) · UK-11 C8 @5673765ace (porte UK-01 : après lui ou à sa place) · P84+P85 client @ad964a56db (P85 sous condition) · MT-05 @181d657814 (commit de clé à attendre) ;
+  - 42 : GF-26 @f822b9fae1.
+- DIAG : rueckweg-im-passage ×3 dans sa branche kontrollen.
+PROCHAINE ÉTAPE : verdict paie P22/P39 (M5.paiea39-r) ; gel figé après kontrollen + liens.
