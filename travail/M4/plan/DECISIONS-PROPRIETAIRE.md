@@ -131,3 +131,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 12:30Z · PERF C1 : KraftstoffLeitstand HORS de HUELLE_DAZU jusqu'à la mesure H9 (42), puis décision sur un chiffre.
 - 12:30Z · w2-datenschicht P04 (carte echtzeitKarte.js périmée, rouge au gel, vert en prod) : la régénération de echtzeitKarte.js est interdite dans un lot (règle dure). Rouge DÉCLARÉ. Question posée au propriétaire : « puis-je régénérer echtzeitKarte.js une fois, au gel 39, par son générateur ? ». Conséquence tant que c'est rouge : quelques clés relancent toutes les requêtes (au plus une fois par 15 s), aucune faute de donnée.
 - 12:30Z · VERLAUF W1-37 (sous AUS, une ligne dont domaene_roh diffère est perdue pour le lecteur « plan ») : sous AUS, le comportement reste celui de la prod. Le remède est EIN (H1, verlauf_seite_brut), dont l'allumage est programmé. Pas de deuxième correctif.
+
+## 12:35Z — ordre du propriétaire
+- « M3 n'est plus dispo jusqu'à 16.30 … envoie toutes ses fenêtres à M5 ». De 12:35Z à 16:30Z, M5 porte tous les couloirs et items de M3, dans leur train. Cadre : travail/M4/plan/REPRISE-M3-PAR-M5.md. Les synchros des coordinateurs se font à deux (M4, M5).
