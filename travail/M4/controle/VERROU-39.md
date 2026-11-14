@@ -16,3 +16,6 @@ Objet : allumage prod du train 39, gel fe28c08b140d801dc5bea4f9da6a27dab6729276.
 - Le verrou est à CTRL à partir de 17:47Z. Personne d'autre n'allume tant qu'il est tenu.
 
 Verdict : conditions 1-3 tenues, VERROU prêt. L'allumage reste un geste du coordinateur, sur ordre M4.
+
+## LIBÉRÉ 17:52Z (date -u)
+M4 17:51Z : prod 39 faite — 10 migrations rc=0 (17:48–17:49Z), registre prod = 988 du gel, seule 20261105030100 absente (refus du propriétaire, attendu) ; front 17:49:39Z (index-B38gCppZ.js, build avec variables réelles, hash ≠ build local du banc) ; err24 0,3 h = 0. Journaux : travail/M4/pose/logs/pose-production-39/. Verrou rendu à CTRL puis libéré. Prochains allumages (38 + résidu mn8) : M6, après « REPRIS CTRL », verrou M6.CTRL. Rien n'est allumé maintenant.
