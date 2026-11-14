@@ -54,6 +54,7 @@ import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from 
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { transferGrauAn, ttTransfer } from "../transferGrau.js";   // MT-08 (R33), sous clé AUS
+import { wacheAussetzen } from "../fehlschlagWache.js";   // MT-03 · E2 : la veille des 14 j sous clé AUS
 import { rueckgabeZeile, vorschlaegeWort } from "../verfolgungWorte.js";   // MT-05 · P064-06
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
@@ -160,6 +161,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
   const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); // 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
   useEffect(() => {
+    // MT-03 · E2 : la veille écrit au nom du « System ». Sous sa clé (fehlschlagWache.js, AUS),
+    // seul un rôle qui a le droit d'écrire le Material la déclenche (un Teamleiter en lecture seule n'écrit
+    // plus le Fehlschlag). AUS = l'écran d'aujourd'hui ; retirer un droit ne se fait pas sans interrupteur.
+    if (wacheAussetzen(darfIchSchreiben)) return;
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
       fehlschlagGebucht.current.add(b.id);
