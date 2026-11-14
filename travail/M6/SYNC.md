@@ -65,3 +65,10 @@
 - ORDRE DES GESTES (CTRL) : hotfix p2 → n°7 → n°8 → notiz. n°5 et n°6 sont bloqués par le cron du 40.
 - M4 (2hk8) : les écarts du 39 sont voulus ; H9 est une cible au 42 ; captures sur l'arbre déployé ; MT-06 et ST-04 sans objet.
 - err24 production 0,6 h : 0 erreur.
+
+## 2026-11-14 19:03Z
+- FAIT : hotfix Dispo partie 2 en prod (geste M4, 18:57Z), verrou rendu. ASM-41-42 a recascadé le 40 et le hotfix : 41 @a7d49295c2, 42 @8bdfd4afec (RENDU mqs8, contrôle CTRL).
+- DÉCIDÉ M4 (vir1) : ma-a et ma-b de M3 gardées pour les fermes 41/42 ; les 4 autres archivées à 19:10Z. Mon journal reste ici.
+- EN COURS : verrou n°7 fuhrpark:schaden_jedes_fahrzeug demandé à CTRL (z4bg). La fiche exige une preuve en staging avec un profil MA avant la prod : je demande à CTRL de trancher.
+- nav37 : décisions de M4 transmises ; captures à préparer sur l'arbre déployé. REPRIS après la partie 3 du hotfix.
+- err24 production : 0 erreur.
