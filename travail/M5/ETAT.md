@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | GF-04, GF-07, GF-08, GF-06, F1 RENDUS ; GF-20 | EN COURS | m5/t41-c1a-2-1114@686211f3b7 | GF-19 rendu, GF-20 parti |
+| M2.a2-durch | GF-04 (e2 classé, attend choix M5), GF-07, GF-08, GF-06, F1, GF-20 RENDUS | EN COURS | m5/t41-c1a-2-1114@ec379d22fb | logic.js/TodoEcke libres pour GF-21 |
 | M2.s-maplan37 | C1b + REPRISE M3 plan-a (vu 13:28Z) : épingle maplan-e1 du 40 FINIE — m5/t40-e1-1114 @5bda0241bd, 1 sha seulement, t36 vert 39/39, aucune assertion retirée, l'arbre vérifié juste (tête 40 = MaPlan du gel + les 4 lignes de P18), RENDU. Avant : e1 du gel 39 (…xnyl), RÈGLE DURE plan-a (@d8d4e464c1), plan-a vérifié (…bg7l), GF-19 (…rd2q), GF-25. Doublon planung.js l.643 : M4 tranche, je n'y touche pas. GF-21 attend le RENDU de GF-20 | EN COURS | m5/t40-e1-1114@5bda0241bd · m5/t39-e1-1114@192241bef1 · m5/t41-c1b-1114@ad69ed90f6 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35, GF-06, ST-06, GF-10, ST-02 RENDU ; 5C-R2 EN COURS ; puis F2 | 5 RENDU, 5C-R2 EN COURS | m5/t41-c2a-1114@091b7917a5 | gel 39 = commit à fusionner ; ligne lohnkosten.js pour lohnein ; lignes smart pour C4 |
 | M2.s-wagons37b | (13:26Z) VEILLE — 41 et 42 C2b FINIS (42 : ST-20, 18 + lignes T42, 23 ; ST-19 déjà en base) ; attente ordres | RENDU | m5/t42-c2b-statistik-1114@5c47591197 | — |
