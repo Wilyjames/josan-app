@@ -150,6 +150,33 @@ describe("① le lecteur v5", () => {
     expect(m["26-1004"].status).toBe("offen");
     expect(Object.fromEntries(V5.rechnungFelder(m["26-1003"], euro)).Status).toBe("storniert (Ersatz 26-1004)");
   });
+  it("Storno : en-têtes du VRAI classeur (propriétaire 22:20Z) — Stornobearbeitung l.10, Ersatz-Zuordnung l.9 « Nr. | Storno-Nr. | … | Ersatz-Nr. 1…4 »", () => {
+    // Faux contenu, vrais en-têtes (lus par position : Datum / Brutto (€) / Status reviennent 4 fois).
+    const echt = klasseur();
+    const KOPF_SB = ["Nr.", "Datum", "Monat", "Kunde", "Baustelle", "Netto (€)", "Brutto (€)", "Eingeg. (€)",
+      "Ersatz 1", "Datum", "Brutto (€)", "Status", "Ersatz 2", "Datum", "Brutto (€)", "Status", "Ersatz 3", "Datum", "Brutto (€)", "Status",
+      "Ersatz 4", "Datum", "Brutto (€)", "Status", "Anzahl Ersatz", "Ersatz Netto (€)", "Ersatz Brutto (€)", "Ersatz Eingeg. (€)",
+      "Differenz (€)", "Ergebnis", null, "Storno-Index", "Idx Ersatz 1", "Idx Ersatz 2", "Idx Ersatz 3", "Idx Ersatz 4"];
+    const KOPF_EZ = ["Nr.", "Storno-Nr.", "Datum", "Kunde", "Baustelle", "Storno Brutto (€)", "Ersatz-Nr. 1", "Ersatz-Nr. 2", "Ersatz-Nr. 3",
+      "Ersatz-Nr. 4", "Anzahl Ersatz", "Ersatz Brutto (€)", "Differenz (€)", "Ergebnis", "Hinweis", "Bemerkung", null,
+      "Idx Storno", "Idx Ersatz 1", "Idx Ersatz 2", "Idx Ersatz 3", "Idx Ersatz 4", "Hinweis roh"];
+    const kacheln = ["STORNIERT (ANZAHL)", 1, "STORNO BRUTTO", 119, "ERSETZTE STORNOS", 1, "ERSATZ BRUTTO", 119];
+    const sb = [["Stornobearbeitung"], ["Stand: 13.11.2026"], [], kacheln, [], [], [], [], [], KOPF_SB,
+      ["26-1003", d(2026, 10, 20), "Oktober", "Kunde Süd (erfunden)", "Ort (erfunden)", 100, 119, 0, "26-1004", d(2026, 10, 21), 119, "offen", null, null, null, null,
+       null, null, null, null, null, null, null, null, 1, 100, 119, 0, 0, "ersetzt", null, 3, 4, null, null, null]];
+    const ez = [["Ersatz-Zuordnung"], ["Stand: 13.11.2026"], [], ["ZUORDNUNGEN", 1, "STORNOS OHNE ERSATZ", 0], [], [], [], [], KOPF_EZ,
+      ["1", "26-1002", d(2026, 10, 7), "Kunde Nord (erfunden)", "Ort (erfunden)", 238, "26-1005", "26-1001", null, null, 2, 238, 0, "ersetzt", null, null, null, 2, 5, 1, null, null, null]];
+    for (const n of ["Stornobearbeitung", "Ersatz-Zuordnung"]) { echt.SheetNames.splice(echt.SheetNames.indexOf(n), 1); delete echt.Sheets[n]; }
+    XLSX.utils.book_append_sheet(echt, XLSX.utils.aoa_to_sheet(sb, { cellDates: true }), "Stornobearbeitung");
+    XLSX.utils.book_append_sheet(echt, XLSX.utils.aoa_to_sheet(ez, { cellDates: true }), "Ersatz-Zuordnung");
+    const m = nachNr(V5.registerZeilen(echt, parseRegister, true));
+    expect(m["26-1003"].status).toBe("storniert");                       // Stornobearbeitung : colonne 1 « Nr. »
+    expect(m["26-1003"].ersatzNr).toBe("26-1004");                       // « Ersatz 1 », pas « Ersatz Brutto (€) »
+    expect(m["26-1002"].status).toBe("storniert");                       // Ersatz-Zuordnung : « Storno-Nr. », pas « Nr. » (n° de ligne « 1 »)
+    expect(m["26-1002"].ersatzNrs).toEqual(["26-1005", "26-1001"]);       // Ersatz-Nr. 1 et 2
+    expect(m["26-1005"].status).not.toBe("storniert");
+    expect(Object.keys(m)).not.toContain("1");
+  });
   it("propose les numéros dont l'Objekt porte l'A-Nr. de la Schicht (Storno et déjà posés exclus)", () => {
     const reg = { rows: V5.registerZeilen(wb, parseRegister, true) };
     expect(V5.vorschlaegeFuerSchicht(reg, "A900001", ["26-1002"]).map((r) => r.nr)).toEqual(["26-1005", "26-1001"]);
