@@ -1,0 +1,595 @@
+{
+  "nachher": true,
+  "befund": [
+    {
+      "name": "arbzg-1-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-chefin-390-hell",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-chefin-390-hell",
+      "an": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-1-einsatzleiter-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-einsatzleiter-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-einsatzleiter-390-hell",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-einsatzleiter-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-einsatzleiter-390-hell",
+      "an": {
+        "text": [],
+        "titel": [
+          "Arbeitszeitgesetz"
+        ]
+      }
+    },
+    {
+      "name": "arbzg-4-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-5-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-6-chefin-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-master-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-1-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-chefin-390-dunkel",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-chefin-390-dunkel",
+      "an": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-1-einsatzleiter-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-einsatzleiter-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-einsatzleiter-390-dunkel",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-einsatzleiter-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-einsatzleiter-390-dunkel",
+      "an": {
+        "text": [],
+        "titel": [
+          "Arbeitszeitgesetz"
+        ]
+      }
+    },
+    {
+      "name": "arbzg-4-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-5-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-6-chefin-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-master-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-1-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-chefin-1440-hell",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-chefin-1440-hell",
+      "an": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-1-einsatzleiter-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-einsatzleiter-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-einsatzleiter-1440-hell",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-einsatzleiter-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-einsatzleiter-1440-hell",
+      "an": {
+        "text": [],
+        "titel": [
+          "Arbeitszeitgesetz"
+        ]
+      }
+    },
+    {
+      "name": "arbzg-4-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-5-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-6-chefin-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-master-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-1-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-chefin-1440-dunkel",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-chefin-1440-dunkel",
+      "an": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-1-einsatzleiter-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-2-einsatzleiter-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-aus-einsatzleiter-1440-dunkel",
+      "aus1": {
+        "text": [],
+        "titel": []
+      },
+      "aus2": {
+        "text": [],
+        "titel": []
+      }
+    },
+    {
+      "name": "arbzg-3-einsatzleiter-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-an-einsatzleiter-1440-dunkel",
+      "an": {
+        "text": [],
+        "titel": [
+          "Arbeitszeitgesetz"
+        ]
+      }
+    },
+    {
+      "name": "arbzg-4-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-5-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-6-chefin-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-master-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    }
+  ],
+  "fremd": [],
+  "seitenFehler": [],
+  "konsolenFehler": [
+    {
+      "drole": "chefin",
+      "breite": 390,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "master",
+      "breite": 390,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "chefin",
+      "breite": 390,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "master",
+      "breite": 390,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "chefin",
+      "breite": 1440,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "master",
+      "breite": 1440,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "chefin",
+      "breite": 1440,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "drole": "master",
+      "breite": 1440,
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "fehlerBloecke": [
+    {
+      "name": "arbzg-4-chefin-390-hell",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-master-390-hell",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-390-hell",
+      "boxen": []
+    },
+    {
+      "name": "arbzg-4-chefin-390-dunkel",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-master-390-dunkel",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-390-dunkel",
+      "boxen": []
+    },
+    {
+      "name": "arbzg-4-chefin-1440-hell",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-master-1440-hell",
+      "boxen": []
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-1440-hell",
+      "boxen": []
+    },
+    {
+      "name": "arbzg-4-chefin-1440-dunkel",
+      "boxen": [
+        {
+          "anker": null,
+          "abschnitt": null,
+          "sectionAnker": null
+        }
+      ]
+    },
+    {
+      "name": "arbzg-4-master-1440-dunkel",
+      "boxen": []
+    },
+    {
+      "name": "arbzg-4-einsatzleiter-1440-dunkel",
+      "boxen": []
+    }
+  ]
+}
