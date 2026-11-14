@@ -1,6 +1,6 @@
 # ORDRES — rech (audit axe 2, par les ordres) · PROD @86cba9abef · lecture seule
 
-Rendus : (1) 6 branches, 41 défauts ; (2) GESAMT-K4 G1…G45 : EN PROD 23 (dont G23 partiel), NON VÉRIFIÉ 22.
+Rendus : (1) 6 branches, 41 défauts ; (2) GESAMT-K4 G1…G45 : EN PROD 23 (dont G23 partiel), NON VÉRIFIÉ 22. (3) Bereiche 01–20 hoch : 46 défauts, EN PROD 27, NON VÉRIFIÉ 19.
 NON COUVERT (bloqué : limite d'usage hebdomadaire du compte atteinte, reprise 17.11 19:00 Berlin) : audit/business-01…40, business-gesamt, business-gesamt-k4, business-0911, audit/lot-* (15 branches de correctifs).
 Note : pour ecrans-0911, fix-p13, hotfix-start, integration, aucune .md de rapport dans leurs commits ; source = message de commit (branche:commit).
 
@@ -97,3 +97,54 @@ Note : pour ecrans-0911, fix-p13, hotfix-start, integration, aucune .md de rappo
 | 86cba9abef:docs/AUDIT-BUSINESS-2026-10-30/GESAMT-K4.md:107 | G43 hoch · Die Personen-Identität hängt am Namen. lohn_ma_uuid löst über lower(name) auf und ignoriert aktiv: Auf Staging gibt es 25 Paare aus akti… | EN PROD : supabase/migrations/20261111429530_l28_lohn_ma_uuid_eindeutig.sql:3 @86cba9abef |
 | 86cba9abef:docs/AUDIT-BUSINESS-2026-10-30/GESAMT-K4.md:108 | G44 hoch · Die Sperrregel liest mitarbeiter.funktionen. Auf Staging ist die Spalte bei 117 von 136 Fichen leer, während der KV Funktionen trägt. Eine… | NON VÉRIFIÉ : aucune marque G44 dans le code de la prod ni du 39 ; code non relu (limite d'usage) |
 | 86cba9abef:docs/AUDIT-BUSINESS-2026-10-30/GESAMT-K4.md:109 | G45 hoch · Die MA-Ladewelle ist zu lang. Kalt bei 390 px wird der MA nach 5262 ms (5075–5448) bedienbar, beide Läufe über 5 s, keine Verbesserung g… | NON VÉRIFIÉ : aucune marque G45 dans le code de la prod ni du 39 ; code non relu (limite d'usage) |
+
+## Bereiche 01–20 : défauts hoch/blockierend (GESAMT.md §4 Top 20 + « weitere hohe Befunde »), source origin/audit/business-gesamt:docs/AUDIT-BUSINESS-2026-10-30/GESAMT.md:83-134 et rapports origin/audit/business-NN
+
+| source | défaut / demandé | verdict |
+|---|---|---|
+| business-01:01-ma-start-plan.md:81 | 01-B1 hoch · MA-Start lent sur téléphone, ma_schlank éteint en prod | NON VÉRIFIÉ : aucune marque 01-B1 dans prod ni 39 ; état de ma_schlank en prod non lisible (décision Proprietaire) |
+| business-01:01-ma-start-plan.md:92 | 01-B2 hoch · Notfall/Problem/Absage sans cloche ni push | EN PROD : src/legacy/App.jsx:408 @86cba9abef (commit c25f48c722) |
+| business-01:01-ma-start-plan.md:103 | 01-B3 hoch · le MA lit les confirmations de tous (state:conf2 sans projection) | NON VÉRIFIÉ : aucune marque 01-B3 ; voir aussi G39 (EN PROD pour les cloches seulement) |
+| business-02:02-ma-antraege.md:69 | 02-H1 hoch · AU non transmissible après coup | NON VÉRIFIÉ : aucune marque 02-H1 dans prod ni 39 |
+| business-02:02-ma-antraege.md:77 | 02-H2 hoch · « Sonstiges » payé sans décompte du congé | EN PROD : avertissement « Sonstiges », commit 7c463792db ; src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx:1 @86cba9abef |
+| business-02:02-ma-antraege.md:85 | 02-H3 hoch · Krankmeldung avec photo ne part pas hors réseau | EN PROD : src/legacy/App.jsx:284 @86cba9abef (« K1-OFFLINE 02-H3 ») |
+| business-03 (rapport 03):45 | 03-H1 hoch · « Stunden » compte les Schichten futures | EN PROD : src/legacy/App.jsx:21242 @86cba9abef (commit 7f76fd4211) |
+| business-03:51 | 03-H2 hoch · Ist-Meldung annonce le succès avant le résultat | EN PROD : src/lib/ehrlicheRueckmeldung.js:2 @86cba9abef (commit 4e05d04ce8) |
+| business-03:57 | 03-H3 hoch · le MA lit toutes les confirmations (state:conf2) | NON VÉRIFIÉ : aucune marque 03-H3 (même cause que 01-B3) |
+| GESAMT:125 | 04-1 hoch · « Meine Dokumente » | NON VÉRIFIÉ : aucune marque 04-1 dans prod ni 39 |
+| GESAMT:126 | 04-2 hoch · toast avant le résultat | EN PROD : commit 4e05d04ce8 ; src/lib/ehrlicheRueckmeldung.js:2 @86cba9abef |
+| business-05:47 | 05-H1 hoch · « Woche anlegen/kopieren » réécrit toutes les semaines | EN PROD : commit 1d37e20593 (W1-h), ancêtre de 86cba9abef |
+| business-05:57 | 05-H2 hoch · boot Dispo 390 px > 6 s | NON VÉRIFIÉ : mesure, aucune marque 05-H2 |
+| business-06:53 | 06-H1 hoch · renommer déplace l'adresse à chaque touche | EN PROD : commit 1d37e20593 (« Umbenennen auf Blur ») |
+| business-06:60 | 06-H2 hoch · « Besondere Anforderungen » liées au numéro de position | NON VÉRIFIÉ : aucune marque 06-H2 (1d37e20593 cite « Hinweisfeld … monatsgesperrt », pas la clé wi) |
+| GESAMT:127 | 07-B-01 hoch · Handweg Fahrgemeinschaft | NON VÉRIFIÉ : aucune marque dans prod ni 39 |
+| GESAMT:128 | 07-B-02 hoch · trajet à 0 place | EN PROD : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:206 @86cba9abef (commit abcbecc99d) |
+| GESAMT:129 | 08-B2 hoch · gardien Unterkunft dans chaque session | EN PROD : src/legacy/App.jsx:466 @86cba9abef (commit 467e93fb28) |
+| GESAMT:85 | 08-B3 · le MA lit Unterkunft (loyer, noms) | NON VÉRIFIÉ : aucune marque 08-B3 |
+| business-09:57 | 09-H1 hoch · rôles lecture : fieldset disabled bloque la lecture | EN PROD : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2350 @86cba9abef (commit abcbecc99d) |
+| business-09:63 | 09-H2 hoch · facture de réparation « zur Freigabe » sans validation | NON VÉRIFIÉ : aucune marque 09-H2 |
+| business-10:41 | 10-H1 hoch · envoi bloqué par la recherche d'adresse publique | EN PROD : src/lib/geo.js:200 @86cba9abef (commits efe739bdcb, abcbecc99d) |
+| business-11:55 | 11-H1 hoch · un blob KV illimité pour tout Material, sans version | NON VÉRIFIÉ : aucune marque 11-H1 |
+| business-11:61 | 11-H2 hoch · cascade de rechargements | NON VÉRIFIÉ : aucune marque 11-H2 |
+| GESAMT:133 | 12-1 · LnwTab sans issue (client non réglé) | EN PROD : src/modules/ln/components/LnwVorbereitung.jsx:41 @86cba9abef (commit 65895a2d66) |
+| GESAMT:133 | 12-2 · LnwTab sans issue | EN PROD : commit 65895a2d66 (« 12-1, 12-2 »), ancêtre de 86cba9abef |
+| GESAMT:133 | 12-3 · changement de plan → nouvelle version non signée d'un LN signé | NON VÉRIFIÉ : aucune marque 12-3 |
+| business-13:49 | 13-H1 hoch · chaque porte de l'Ablage lit tout state:dokumente | NON VÉRIFIÉ : aucune marque 13-H1 (même cause que G2) |
+| business-13:50 | 13-H2 hoch · gestes du Postfach plus larges que les droits | NON VÉRIFIÉ : aucune marque 13-H2 |
+| business-14:61 | 14-H1 · chaque écran lit tout le stockage documents | NON VÉRIFIÉ : aucune marque 14-H1 |
+| business-14:68 | 14-H2 · saisie de contrôle perdue sans avertissement | EN PROD : src/lib/entwurfWache.js:2 @86cba9abef (commit 65895a2d66) |
+| business-14:75 | 14-H3 · hors ligne « keine Version » pris pour un fait | NON VÉRIFIÉ : aucune marque 14-H3 |
+| business-15:58 | 15-H1 hoch · pas de validation groupée du mois | EN PROD : src/modules/lohn/components/LohnBereich.jsx:94 @86cba9abef (commit 03b207f8a1) |
+| business-15:65 | 15-H2 hoch · une Klärung bloque le mois pour tous | EN PROD : src/modules/lohn/klaerung.js:771 @86cba9abef (commit fcb01a9e9d) |
+| business-16:51 | 16-H1 hoch · heures Büro sans plafond | EN PROD : src/modules/lohn/buero.js:28 @86cba9abef (commit afd02f0e3a) |
+| business-16:52 | 16-H2 hoch · double journée possible | EN PROD : src/modules/lohn/bueroPlausi.js:2 @86cba9abef (commit afd02f0e3a) |
+| business-16:53 | 16-H3 hoch · MA sans taux absent du DATEV sans alerte | EN PROD : src/modules/lohn/bueroPlausi.js:2 @86cba9abef (commit afd02f0e3a) |
+| business-17:53 | 17-H1 · taux horaire sans « gültig ab » modifie les mois clos | EN PROD : src/legacy/App.jsx:14004 @86cba9abef (commit adc4a8a063) |
+| business-17:60 | 17-H2 · la clôture archive en série et tait les erreurs | EN PROD : src/modules/abschluss/components/MonatsAbschluss.jsx:111 @86cba9abef (commit fcb01a9e9d) |
+| business-18:46 | 18-H1 hoch · changement d'année : report non calculé (échéance 01.01.2027) | NON VÉRIFIÉ : un geste MANUEL existe en prod (verwaltungRepository.urlaubJahrUebernehmen ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1995 @86cba9abef « Jahreswechsel wird übernommen ») ; calcul juste du report et non-résurrection du report échu : non relus |
+| business-18:52 | 18-H2 hoch · approuver sans solde visible | EN PROD : src/legacy/App.jsx:13163 @86cba9abef (« W1-e (18-H2) », commit 7c463792db) |
+| business-18:58 | 18-H3 hoch · cloche « Krank im Urlaub » sans cible pour Lohn | EN PROD : src/modules/abwesenheit/urlaubGenehmigung.js:2 @86cba9abef (commits 5b278bbff7, 7c463792db) |
+| business-18:64 | 18-H4 hoch · pas de passage d'année automatique (échéance 01.01.2027) | NON VÉRIFIÉ : passage d’année manuel en prod (même preuve que 18-H1) ; aucun passage AUTOMATIQUE trouvé (aucune marque 18-H4) |
+| business-19:71 | 19-H1 hoch · sauvegardes prod avec données personnelles dans le dépôt | EN PROD : retirées de l'arbre (commits c1110300ef, 413f2b6d15 ; aucun fichier *-prod-2026* dans 86cba9abef) ; restent dans l'historique git = décision Proprietaire |
+| business-19:83 | 19-H2 hoch · « Urlaub/J. » sans effet après 1er enregistrement | EN PROD : src/modules/verwaltung/components/VerwaltungBereich.jsx:1880 @86cba9abef (commit 7c463792db) |
+| business-20:167 | 20-H1 · la Dispo ne suit pas un changement de droits | EN PROD : src/legacy/App.jsx:4036 @86cba9abef (commit f4ba176703) |
