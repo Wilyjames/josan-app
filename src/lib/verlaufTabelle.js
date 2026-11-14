@@ -160,7 +160,7 @@ export function tabelleLesen(arg = {}) {
   const k = JSON.stringify([domaene, von, bis, ref, max]);
   let p = LESEN_IM_FLUG.get(k);
   if (!p) {
-    const breit = domaene != null && domaene !== "app" && ref == null ? LESEN_IM_FLUG.get(JSON.stringify([null, von, bis, null, max])) : null; p = breit ? breit.then((r) => (r.abgeschnitten ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : { eintraege: r.eintraege.filter((e) => e.domaene === domaene), abgeschnitten: false }), () => tabelleLesenRoh({ domaene, von, bis, ref, max })) : tabelleLesenRoh({ domaene, von, bis, ref, max });   // W1-37 (M3.vitesse, 13.11) : au Wochenplan, la Marke (verlaufListe(), domaine null) et PlanEdit (verlaufListe("plan")) partent dans le même montage : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref), filtrée ici comme le serveur le fait (domaene ≠ "app" : seul « app » porte un domaene_roh) ; coupée (abgeschnitten) ou en échec : sa propre lecture, comme avant
+    const breit = domaene != null && domaene !== "app" && ref == null ? breiteLesungImFlug({ von, bis, max }) : null; p = breit ? breit.p.then((r) => (r.abgeschnitten ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : breitGefiltert(r, { domaene, von: breit.ab, max })), () => tabelleLesenRoh({ domaene, von, bis, ref, max })).then((r) => (r === null ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : r)) : tabelleLesenRoh({ domaene, von, bis, ref, max });   // W1-37 (M3.vitesse, 13.11) : au Wochenplan, la Marke (verlaufListe(), domaine null) et PlanEdit (verlaufListe("plan")) partent dans le même montage : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref), filtrée ici comme le serveur le fait (domaene ≠ "app" : seul « app » porte un domaene_roh) ; coupée (abgeschnitten) ou en échec : sa propre lecture, comme avant
     LESEN_IM_FLUG.set(k, p);
     const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); };
     p.then(weg, weg);
@@ -285,4 +285,43 @@ export async function tabelleGezielt({ aktionen = [], ids = [], von = null, bis 
   if (error) throw Object.assign(new Error("verlauf_gezielt : " + (error.message || error.code)), { cause: error });
   const zeilen = data && Array.isArray(data.zeilen) ? data.zeilen : [];
   return { eintraege: zeilen.map(eintragAusZeile), abgeschnitten: !!(data && data.abgeschnitten) };
+}
+
+// ============================================================
+//  H2 (perf-plan-2, M4 T40 · 14.11.2026) — LA LECTURE DE DOMAINE SE SERT DE
+//  LA LECTURE ENTIÈRE DÉJÀ EN VOL, MÊME QUAND SA BORNE `von` EST PLUS RÉCENTE.
+//
+//  W1-37 (l.163) partageait la lecture large seulement à fenêtre IDENTIQUE.
+//  Au Wochenplan, la marque de rectification lit tous les domaines et le style
+//  du plan lit « plan » au même rendu, mais sa borne `von` est calculée une
+//  milliseconde plus tard : deux clés, donc deux `verlauf_seite`. Une lecture
+//  large dont la borne `von` est ANTÉRIEURE OU ÉGALE (même `bis`, même `max`
+//  au moins, sans `ref`) contient tout ce que la lecture de domaine demande :
+//  on la filtre ici comme le serveur (`domaene` rendu = coalesce(roh, domaene),
+//  d'où le refus de « app » à la l.163) et on coupe à `am >= von`.
+//  Les deux garde-fous de W1-37 restent : large coupée (`abgeschnitten`) ou en
+//  ÉCHEC → la lecture propre, comme avant. Et si le domaine a plus de lignes
+//  que SA borne `max` (A.chef-lib), il relit pour lui seul : `breitGefiltert`
+//  rend alors `null`, que la l.163 transforme en lecture propre.
+//  Écrit en bas du fichier : les lignes du haut sont citées par numéro
+//  (verlaufTabelle.js:160, :163) par les documents de la campagne.
+// ============================================================
+/** La lecture large en vol qui couvre `{ von, bis, max }`, avec sa borne `von`
+ *  (`ab`) — ou null. Même `bis`, `max` au moins aussi grand, sans `ref`. */
+function breiteLesungImFlug({ von, bis, max }) {
+  for (const [gk, gp] of LESEN_IM_FLUG) {
+    let gd, gv, gb, gr, gm;
+    try { [gd, gv, gb, gr, gm] = JSON.parse(gk); } catch { continue; }
+    if (gd !== null || gr !== null || gb !== bis || gm < max) continue;
+    if (gv !== null && (von === null || Date.parse(gv) > Date.parse(von))) continue;
+    return { p: gp, ab: von };
+  }
+  return null;
+}
+/** Le domaine tiré de la lecture large : son filtre serveur et sa borne `von`.
+ *  Plus de lignes que `max` → null (la lecture propre est refaite). */
+function breitGefiltert(r, { domaene, von, max }) {
+  const ab = von === null ? -Infinity : Date.parse(von);
+  const eigen = r.eintraege.filter((e) => e.domaene === domaene && Date.parse((e._server && e._server.ts) || e.ts) >= ab);
+  return eigen.length > max ? null : { eintraege: eigen, abgeschnitten: false };
 }
