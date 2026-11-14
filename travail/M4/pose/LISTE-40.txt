@@ -1,0 +1,16 @@
+# BROUILLON M6 (19:58Z) — à FIGER au gel 40 par M6.CTRL contre le candidat gelé (ordre : ORDRE-SQL-40-41-42.md, train 40)
+# Mesuré sur m4/train40-cand-v2-1114 @5e49d6b5d4 : 14 migrations neuves depuis le gel 39 ; aucune présente en staging ni en prod (lecture 19:56Z).
+20261113432990_e7_w1d1_buero_ueberlappung_server.sql
+20261113433050_e7_k3_meine_dokumente.sql
+20261113433090_d8_e6_zuweisungen_zu.sql
+20261113433100_d8_buero_tag_schicht_zeilen.sql
+20261113433110_d8_arbzg_schicht_zeilen.sql
+20261113433130_t38r16_s2_purge_siegel.sql
+20261113433000_ld7_lohnfreigabe_brutto_recht.sql
+20261113432360_a2_verlauf_austritt_stundenlohn.sql
+20261113433300_lot_l_stunden_eigene_fiche_wie_mitarbeiter.sql
+20261113432940_lauf4_wa_ohne_schluessel.sql
+20261113432950_d5_wa_ohne_umbenennen.sql
+20261113432951_d5_wa_ohne_leer_nichts_schreiben.sql
+20261111429943_abschluss_journal_nur_anfuegen.sql
+20261113432590_m1_unterkunft_probleme_fall.sql
