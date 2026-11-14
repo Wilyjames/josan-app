@@ -83,3 +83,8 @@ Suite : pour chaque « à vérifier », dire si c'est un coût réel de l'entrep
 - einsatzsteuerung (posten/summe, state:steuerfaelle, bareme) : chiffrage d'AIDE À LA DÉCISION (coût estimé d'un choix d'Einsatz), pas une dépense. bareme lu par StatistikBereich ; steuerfaelle non lu → normal.
 - fahrgemeinschaft : `betrag` = ÉCONOMIE de carburant estimée (kmErsparnis × prix), pas une dépense ; le carburant réel passe par fuelreq/fuhrpark, déjà lus. Remonte : rien à ajouter (au plus : afficher l'économie, hors règle des coûts).
 => Trou réel trouvé : PERSONALBUCH (aucune lecture Statistik). Point ouvert : le Beleg du Postfach sans Finanzen-Eintrag ; les Vorschüsse (si M5 dit qu'ils comptent).
+
+### ST-25 — décisions M5 (…x50o, 11:50Z) et cas du Postfach (candidat @a8be01e1b9)
+- Vorschüsse : PAS un coût à part (passent par le Lohn). DÉCIDÉ.
+- Cœur de ST-25 au 42 : le Personalbuch → Statistik, derrière AUS.
+- Beleg du Baustellen-Postfach : postfachGeld.js ne fait que MASQUER les montants selon le profil (« ••• »). Statistik ne lit ni state:dateien_archiv, ni dateien_status, ni baustellenfotos. Un Beleg compte donc seulement quand il devient une entrée Finanzen, Kraftstoff (fuelreq) ou Nachtrag ; resté dans le Postfach, il n'est pas compté. C'est voulu (pas de double compte) : j'inscris ce cas dans l'inventaire comme « compté à la saisie, pas au dépôt », sans code.
