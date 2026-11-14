@@ -38,3 +38,7 @@ Référence : prod origin/coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-111
 - **F1** : je porte aussi les 2 l. de StammdatenSchirm.jsx (l.70, l.74), accord de C9 donné par M4 ; clé stammdaten:start_suche AUS.
 - **P84** (M3.gf38) : 1 ligne remplacée dans GfCockpit.jsx et dans TeamleiterBereich.jsx (nkBewertungOffen à côté de nkFristUeberschritten), posée à mon passage au 41 ; dépend de m3/t41-qm-1114 (branche@commit à venir).
 - Clés validées (gf:cockpit_periode, gf:kachel_nicht_gemessen, stammdaten:start_suche) : dans docs/schalter/ETAT-CIBLE.json, par ma branche.
+
+## Mise à jour 11:15Z (M5 …s89y)
+- GF-04 revient au train 41 (rien ne change de train). Ni App.jsx ni roles.js dans ma branche : les 10 lignes sont dans travail/M4/lignes/T41/GF-04.txt (base @e0744362ca ; appliquées sur la base, elles redonnent App.jsx et roles.js de la fusion à l’identique). Code hors jeton : sur m3/gf-profil-38-l6-1113-wip @97460a1211, rebasé au gel. P84 et F1 au 41.
+- Au gel définitif : GF-07 en premier sur koordination/logic.js.
