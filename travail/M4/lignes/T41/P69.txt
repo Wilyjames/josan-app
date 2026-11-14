@@ -1,0 +1,13 @@
+P3 P69 (part V-04) — en-tete du fil a 390 px : le mot « Zurück » se masque sous 480 px, le chevron et le nom restent
+Couloir RAPPELS / C-KOMM (fenetre RAPPELS) · depose le 2026-11-14 11:29Z
+Base : origin/m4/train39-gel-1114 @e0744362ca · source a/rev-chat-1111 @5d57ec4b53 (V-04)
+Pourquoi une ligne : le balisage est a moi (chat/components/MaChatSchichten.jsx, deja ecrit sur ma branche), la feuille est a styles.js (jeton). Le banc de la source le dit lui-meme : « la feuille de A peut masquer sous 480 px ».
+ROUGE tant que la ligne n est pas appliquee : src/__tests__/design.klassen-existieren.test.js dit « ces classes n existent pas : .cfh-zurueck-t ».
+UN SEUL REMPLACEMENT, aucune insertion : les deux regles sont ajoutees A LA FIN de la ligne existante.
+
+fichier : src/styles.js
+ligne   : 1055
+ancienne:
+.cfh-titel .fns{font-size:var(--fs-xs)}
+nouvelle:
+.cfh-titel .fns{font-size:var(--fs-xs)}.cfh-zurueck{display:inline-flex;align-items:center;gap:4px}@media(max-width:480px){.cfh-zurueck-t{display:none}}
