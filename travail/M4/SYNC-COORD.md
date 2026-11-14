@@ -493,3 +493,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Après l'extinction, des clients lisent encore plan_wochen deleted_at (M6 sdlh : 10 lectures entre 23:20 et 23:30Z) : ce sont des clients ouverts qui gardent l'ancien read_from. → Le propriétaire est invité à fermer TOUT le navigateur, puis à rouvrir.
 - CAUSE VISIBLE de la lenteur du Wochenplan : 18 paires kv_zeilen_lesen → kv_tabellen_lesen EN SÉRIE, environ 14 s (M4, kh7m). PERF doit trouver la boucle et le remède avant 00:05Z. Hotfix possible sur FEU M4, au titre de la force majeure (prod inutilisable).
 - M3 et M5 : en veille, rien à décider.
+
+## 23:46Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 0 erreur (info, warnings de connexion).
+- Hotfix-uk recadré rendu @78957eb079 : revert 8 commits, témoin 7/7 avec mutations. Pas de pose ; le test ira en cerise 41/42.
+- Hotfix lecture en série : socle-reseau a établi le mécanisme (une paire = get unitaire zeilen puis tables), mais pas encore la boucle. M4 : les 18 clés sont de domaines zeilen, pas plan:week. Méthode donnée : une pile par clé au banc. OUI au correctif en 2 parties.
+- M3 et M5 : en veille.
