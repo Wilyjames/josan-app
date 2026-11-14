@@ -43,7 +43,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { faktenVerlaufLauf } from "./faktenVerlauf.js";   // GF-21 · K23.7 : le journal des faits, en fichier PUR — rien n'est inséré ici, les numéros de ce fichier sont cités par les registres
 import { schalterAn } from "../../data/backendFlag.js";
 // 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
 // `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
@@ -79,7 +79,7 @@ import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS
   // porte ne recopie aucune de ces regles : elle les lit.
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
   // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
-  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr,
+  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr, befundWiederkehrAn, wiederkehrAufgabe, WIEDERKEHR_REF_TABELLE,   /* GF-21 · K23.7 : la porte ne recopie NI le seuil NI le libellé — elle les lit */
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -172,9 +172,9 @@ const uid = () =>
 // celui-ci porte celles qui ne ferment rien. Les mêler aurait fait
 // disparaître de la file un fait simplement repoussé — « un refus répété
 // n'efface pas une obligation active », et un report encore moins.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] };
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [], faktenVerlauf: [] };   /* GF-21 · K23.7 : `faktenVerlauf` = par fait de la file, les JOURS où il a été vu. La seule mémoire que la répétition demande, et elle est bornée (fenêtre de quatre semaines, remise à zéro après un signalement). Dans LEER pour que les magasins d'avant aujourd'hui la lisent comme une liste VIDE, jamais `undefined`. */
 const norm = (s) => ({ ...LEER, ...(s || {}),
-  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [] });
+  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [], faktenVerlauf: (s && Array.isArray(s.faktenVerlauf)) ? s.faktenVerlauf : [] });   // GF-21 · K23.7
 const jetzt = () => new Date().toISOString();
 
 // ------------------------------------------------------------
@@ -203,7 +203,7 @@ function schonGelesenVon(liste, wer, rolle) {
     && (clean(e.rolle) || null) === (rolle || null));
 }
 
-const kv = {
+const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-21 · K23.7 — la porte qui se souvient ; son corps est en FIN DE FICHIER, et cet ajout tient sur la ligne existante : aucun numéro de ce fichier ne bouge */
   // ------------------------------------------------------------
   //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne
   //  peuvent être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
@@ -1988,7 +1988,7 @@ const kv = {
 // ============================================================
 //  Façade (miroir tables best-effort plus tard, comme les autres modules)
 // ============================================================
-const _koordinationRepositoryRoh = {
+const _koordinationRepositoryRoh = {   async faktenGesehen(a) { return kv.faktenGesehen(a); },   /* GF-21 · K23.7 : ce que le digest a VU, et la tâche qui naît de la répétition */
   // 05.09.2026 — la lecture porte désormais QUI lit (voir `kv.uebersicht`) :
   // sans argument elle rend tout, comme hier ; avec un `drole`, elle applique
   // le droit `berichte_lesen` aux rapports remontés.
@@ -2196,4 +2196,40 @@ async function zielAnAlleSchreiben(S, felder, alt, z) {
     : zielGesendetNotif(x.an, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum }))).filter(Boolean);
   try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch { /* notif indisponible */ }
   return plan.alle;
+}
+
+// ============================================================
+//  GF-21 · K23.7 — LA PORTE QUI SE SOUVIENT, ET CE QU'ELLE FAIT AU TROISIÈME JOUR.
+//  EN FIN DE FICHIER À DESSEIN : les numéros de `koordination/repository.js` sont cités par des
+//  milliers de références (registres, docs, bancs). Rien n'est inséré plus haut : LEER, norm, `kv`
+//  et le repository ne reçoivent qu'un ajout sur une ligne existante.
+//  Le calcul lui-même est PUR et vit dans ./faktenVerlauf.js ; ici il ne reste que la lecture du
+//  magasin, l'écriture, et le passage par la PORTE des tâches.
+//
+//  DERRIÈRE L'INTERRUPTEUR AUS `koordination:befund_wiederkehr` : AUS, cette porte n'écrit RIEN et
+//  ne pose AUCUNE Aufgabe — elle rend la même forme de réponse, vide. L'app d'aujourd'hui.
+// ============================================================
+async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
+  if (!befundWiederkehrAn()) return { neueAufgaben: [] };   // AUS : rien n'est écrit, rien n'est posé
+  const heute = clean(tag) || isoDay(new Date());
+  const S = norm(await sGet(KOORD_KEY, null));
+  const { verlauf, faellig } = faktenVerlaufLauf({ verlauf: S.faktenVerlauf, fakten, heute, jetzt });
+  if (!faellig.length && verlauf === S.faktenVerlauf) return { neueAufgaben: [] };
+  await sSet(KOORD_KEY, { ...S, faktenVerlauf: verlauf });
+  // Les tâches passent par la PORTE des tâches — mêmes règles, même trace, même cloche. Une tâche
+  // encore OUVERTE sur le même fait suffit : on n'en empile pas une seconde.
+  const neueAufgaben = [];
+  for (const e of faellig) {
+    const schonOffen = S.todos.some((t) => t && t.refTabelle === WIEDERKEHR_REF_TABELLE
+      && t.refId === e.faktId && !istEndzustand(t) && t.status !== "erledigt");
+    if (schonOffen) continue;
+    const vorlage = wiederkehrAufgabe(e);
+    if (!vorlage) continue;
+    try { neueAufgaben.push(await kv.todoSpeichern(vorlage)); }
+    catch (err) { console.warn("[koordination] K23.7 Aufgabe", err); }
+  }
+  // `todoSpeichern` rafraîchit déjà quand il a écrit ; le journal des faits vit dans la MÊME clef,
+  // donc l'écran le relit avec.
+  queryClient.invalidateQueries({ queryKey: ["koordination"] });
+  return { neueAufgaben };
 }
