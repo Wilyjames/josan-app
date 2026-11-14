@@ -8,7 +8,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 const code = zeile("const gesendet=()=>");
 function gesendet({ drole, darfConf = false, schreibrechte = null }) {
   const rufe = [];
-  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", setWaState: (x) => rufe.push(x) });
+  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", setWaState: (x) => rufe.push(x), mae: false });   // D5 (39) : la ligne lit l interrupteur mae:client du composant ; AUS = la marque du 38
   return rufe;
 }
 describe("LOT C · P077-1 — la marque « gesendet » ne part qu'avec le droit de l'écrire", () => {
