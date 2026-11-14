@@ -1,3 +1,7 @@
+# ⚠ REMPLACÉ PAR travail/M4/lignes/T41/VW-04-ProfilMaquette.txt — VW-03 et VW-04 restent au TRAIN-41
+#   (décision M4 du 14.11 à 20:39Z, relayée par M5 …8wg8). NE PAS POSER depuis ce fichier-ci :
+#   les lignes sont les mêmes, mais la branche qui porte la part hors App.jsx est désormais
+#   m5/t41-vw03-04-1114 (partie du gel 39), et non plus m5/t42-c9-1114.
 # VW-04 · volet 1 (K09.19) · train 42 · couloir C9 · déposé par M2.s-noms37 pour a2-ma
 # Décision M5 du 14.11 (…y74n) : src/modules/ma-profil/ProfilMaquette.jsx a UN SEUL écrivain,
 #   a2-ma. J'ai donc remis ce fichier tel qu'au gel sur ma branche (commit neuf @83ad2647a4,

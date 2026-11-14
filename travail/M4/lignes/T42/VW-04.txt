@@ -1,3 +1,7 @@
+# ⚠ REMPLACÉ PAR travail/M4/lignes/T41/VW-04.txt — VW-03 et VW-04 restent au TRAIN-41
+#   (décision M4 du 14.11 à 20:39Z, relayée par M5 …8wg8). NE PAS POSER depuis ce fichier-ci :
+#   les lignes sont les mêmes, mais la branche qui porte la part hors App.jsx est désormais
+#   m5/t41-vw03-04-1114 (partie du gel 39), et non plus m5/t42-c9-1114.
 # VW-04 · volets 1 (K09.19) ET 2 (K26.7e) · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
 # « Contact d'urgence : qui le voit ? » → a) corriger le TEXTE selon la règle du serveur,
 #   SANS TOUCHER AUX DROITS. L'ancienne phrase nommait l'EINSATZLEITUNG, qui n'a jamais eu

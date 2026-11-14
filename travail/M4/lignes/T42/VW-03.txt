@@ -1,3 +1,7 @@
+# ⚠ REMPLACÉ PAR travail/M4/lignes/T41/VW-03.txt — VW-03 et VW-04 restent au TRAIN-41
+#   (décision M4 du 14.11 à 20:39Z, relayée par M5 …8wg8). NE PAS POSER depuis ce fichier-ci :
+#   les lignes sont les mêmes, mais la branche qui porte la part hors App.jsx est désormais
+#   m5/t41-vw03-04-1114 (partie du gel 39), et non plus m5/t42-c9-1114.
 # VW-03 · AV-18 · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
 # « Le journal propre de la Verwaltung montre aussi le domaine stammdaten. »
 # Fichier à LIGNES : src/legacy/App.jsx. UN SEUL REMPLACEMENT, 0 insertion, 0 suppression :
