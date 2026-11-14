@@ -9,11 +9,11 @@
 //  liste vient de ce que l'écran tient déjà (meineUnterschriften.js).
 // ============================================================
 import { tt } from "../../i18n.js";
-import { meineUnterschriften } from "./meineUnterschriften.js";
+import { meineUnterschriften, PSA_STRENG_SCHALTER } from "./meineUnterschriften.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-34
 
 export default function MeineUnterschriften({ dokumente, person, psaq = null, weeks = null, onOeffnen = null }) {
   // Sans mémo : quelques dizaines de documents au plus, et le Profil se rend rarement.
-  const r = meineUnterschriften({ dokumente, person, psaq, weeks });
+  const r = meineUnterschriften({ dokumente, person, psaq, weeks, psaStreng: (() => { try { return schalterAn(PSA_STRENG_SCHALTER); } catch { return false; } })() });   // FAUTE-A2-partiels-34 : sous EIN, la PSA se rapproche par maId d'abord
   return (
     <section className="sec" data-anker="ma-profil.meine-unterschriften">
       <div className="sec-h"><span className="sec-n">✍</span><span className="sec-t">{tt("MEINE UNTERSCHRIFTEN")}</span></div>

@@ -159,9 +159,9 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
       if (archiviert.current) return;
       archiviert.current = true; setBusy(true);
       try {
-        await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
+        const ar = await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
         auffrischen();
-        if (toast) toast(tt("Unterhaltung archiviert"));
+        if (toast) toast(ar && ar.fehler ? tt("Unterhaltung nicht gefunden — nichts archiviert") : ar && ar.schon ? tt("Unterhaltung war schon archiviert") : tt("Unterhaltung archiviert"), ar && ar.fehler ? "warn" : undefined);   // FAUTE-A2-partiels-36 (13.11) : la porte rend `{fehler:"keinFaden"}` ou `{schon:true}` (chat/repository.js) — le toast dit ce qui s'est passé
       } catch (e) { console.warn("[mitteilungen] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }
       finally { archiviert.current = false; setBusy(false); }
       return;

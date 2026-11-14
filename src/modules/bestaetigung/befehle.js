@@ -127,7 +127,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   },
 
   // ② Ce que le métier interdit, quel que soit le profil.
-  pruefen: ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
+  pruefen: async ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
     if (!week || !einsatz) return tt("Schicht oder Woche fehlt");
     if (!STATI.includes(status)) return tt("Unbekannte Antwort");
     // Un refus fait passer la relance au niveau `ersatz` : l'Einsatzleitung
@@ -157,7 +157,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
       if (!clean(erfasstVon))
         return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
       const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
-      if (rFehler) return tt(rFehler);
+      if (rFehler) return tt(rFehler); const { abschlussRepository } = await import("../abschluss/repository.js"); const mon = monthKey(dayDate(week.monday, einsatz.tag)); if (mon && await abschlussRepository.istGeschlossen(mon)) return tt("Monat abgeschlossen: keine Änderung mehr möglich.");   // AUDIT2-1113 A2-gestes-03 : la procuration ne rouvre pas un mois clos
     }
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le

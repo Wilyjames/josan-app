@@ -61,7 +61,7 @@ import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-13 (13.11) : interrupteur en fin de fichier
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
@@ -717,15 +717,15 @@ const _kettenRoh = {
     // qui ne change rien se dit `unveraendert`, elle ne disparaît pas du récit).
     if (da && !geaendert) return { neu: false, geaendert: false, unveraendert: true,
       kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };
-    if (da) {
+    if (da) { const jaZurueck = !angefangen && jaAnErsatzAn() && txt(da.kontext && da.kontext.ersatz).toLowerCase() !== txt(neuKtx && neuKtx.ersatz).toLowerCase() ? nurListe(da.schritte).filter((s) => s && s.freigabe).map((s) => s.code) : [];   /* FAUTE-A2-partiels-13 (13.11, OUI M1) : sous EIN, un oui donné pour l'ancien remplaçant ne vaut pas pour le nouveau */
       await sSet(KETTEN_KEY, alt.map((k) => (k.id === da.id
         ? { ...k, id: zielId, ...(zielId !== da.id ? { vorherId: da.id } : null),
-          kontext: neuKtx, basis, geaendertAm: am } : k)));
+          kontext: neuKtx, basis, geaendertAm: am, ...(jaZurueck.length ? { schritte: nurListe(k.schritte).map((s) => (s && s.freigabe ? { ...s, freigabe: null, stand: s.stand === "zu_genehmigen" ? "offen" : s.stand } : s)) } : null) } : k)));
       await spure({ aktion: "kette_kontext_geaendert", akteur: person,
         rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null) } });
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf, et qui peut redonner le oui est prévenu (cloche)
       const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
@@ -1245,4 +1245,4 @@ function lektionTitel(kette, code) {
 function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
-}
+} export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md

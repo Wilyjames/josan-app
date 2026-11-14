@@ -15,7 +15,7 @@ import { useRef, useState } from "react"; import { secIkone } from "../../gemein
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-10 (13.11) : interrupteur du motif ✗→✓ (fin de fichier ; les numéros de ce fichier sont cités)
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
@@ -233,7 +233,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     try {
       await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
-        status, akteur, drole, baustelle: z.baustelle,
+        status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
         // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
         // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
@@ -299,7 +299,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     // qu'il écrase, mais reprendre une note demande de savoir DE QUI : les
     // constats écrits avant cette date ne portent pas encore leur maId. On le
     // donne donc ici aussi, comme le fait `setze` ligne par ligne.
-    const offene = machbareOffene.map((z) => ({ ...z, maId: maIdVon(z.name) }));
+    const offene = machbareOffene.map((z) => ({ ...z, maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
     if (!offene.length) return;
     // Un constat en lot engage la paie de plusieurs personnes : la boîte les
     // nomme, pour qu'on voie CE QU'ON valide avant de le valider.
@@ -315,7 +315,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       // Schichten non traitées ferait croire que tout est fait.
       const ueber = (res && res.uebersprungen ? res.uebersprungen.length : 0);
       toast && toast("✓ " + tt("Alle als durchgeführt erfasst") + ` (${(res && res.anzahl) || 0})`
-        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : ""));
+        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : ""));   // FAUTE-A2-partiels-22
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
@@ -553,7 +553,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                         title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                         onClick={() => (imAbschluss(z)
                           ? (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund(""))
-                          : setze(z, "durchgefuehrt"))}>
+                          : hakenSetzen(z, { setze, zeileText }))}>
                         ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
@@ -653,4 +653,31 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-10 — ✗ → ✓ EST AUSSI UN RETOUR SUR UN
+//  CONSTAT DE PAIE. A1-8 (feststellungZuruecknehmen) : défaire un constat
+//  tranché, « dans les deux sens », demande un motif. ✗→offen le demandait ;
+//  ✗→✓ (qui repaie la Schicht et retire la note et la cloche) partait sur un
+//  clic, Verlauf `grund: null`. Interrupteur
+//  read_from["durchfuehrung.haken_mit_grund"] = "an"
+//  (docs/schalter/durchfuehrung-haken-mit-grund.md). Absent = AUS : le même
+//  appel qu'avant, mot pour mot. Une ligne « offen » ne change jamais.
+//  Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
+// ============================================================
+export const HAKEN_MIT_GRUND_SCHALTER = "durchfuehrung.haken_mit_grund";
+export const hakenMitGrundAn = () => { try { return schalterAn(HAKEN_MIT_GRUND_SCHALTER); } catch { return false; } };
+export async function hakenSetzen(z, { setze, zeileText, frageFn = frage }) {
+  if (!z || z.status !== "nicht_durchgefuehrt" || !hakenMitGrundAn()) return setze(z, "durchgefuehrt");
+  const a = await frageFn({
+    titel: tt("Schicht doch als durchgeführt festhalten?"),
+    text: zeileText(z),
+    details: tt("Die Schicht wird wieder vergütet. Die Feststellung „nicht durchgeführt“ und ihr Grund fallen weg."),
+    gefahr: true,
+    eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+    okLabel: tt("Durchgeführt festhalten"),
+  });
+  if (!a || !a.ok || !String(a.text || "").trim()) return false;
+  return setze(z, "durchgefuehrt", { notiz: String(a.text).trim() });
 }

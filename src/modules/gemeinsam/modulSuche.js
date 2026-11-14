@@ -71,11 +71,11 @@ export function suchGewicht(felder, anfrage) {
  */
 export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
   if (!suchAktiv(anfrage)) return [];
-  const gruppen = [];
+  const gruppen = []; const stumm = [];   // FAUTE-A2-partiels-16 (13.11) : les sources qui n'ont pas pu lire
   for (const quelle of quellen || []) {
     if (!quelle || typeof quelle.lesen !== "function") continue;
     let objekte;
-    try { objekte = quelle.lesen() || []; } catch { objekte = []; }
+    try { objekte = quelle.lesen() || []; } catch { objekte = []; stumm.push({ id: quelle.id, titel: quelle.titel || quelle.id || "" }); }   // FAUTE-A2-partiels-16 : « ok:false ≠ rien » (§3.1) — la source muette est NOMMÉE
     const gefunden = [];
     objekte.forEach((o, i) => {
       if (o == null) return;
@@ -100,7 +100,7 @@ export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
     }
     if (treffer.length) gruppen.push({ id: quelle.id, titel: quelle.titel, gesamt: gefunden.length - kaputt, treffer });
   }
-  return gruppen;
+  return Object.defineProperty(gruppen, "stumm", { value: stumm, enumerable: false });   // FAUTE-A2-partiels-16 : `gruppen.stumm`, hors des index (le contrat du tableau ne bouge pas)
 }
 
 /** Les résultats à plat, dans l'ordre affiché (pour ↑ ↓ et l'option active). */
