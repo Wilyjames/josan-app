@@ -57,3 +57,9 @@ les aides RLS (famille B) restent pour l'étape 2 (elles seront RÉÉCRITES, pas
 - whatsapp_eingang_benachrichtigen : déclencheur de la table whatsapp_rueckmeldungen_17_07 (table de juillet).
 - VIVANTE : push_nicht_stoeren_lage (push-dispatch, service_role) → 433080.
 → Lot ② et reste du ③ : ABANDON proposé (les réécrire ne changerait rien ; ils deviennent inertes à l'étape 6).
+
+## Correction 14.11 03:08Z — buero_tag_nicht_doppelt n'est PAS « E pur »
+Corps prod depuis 432800 (train 38) : refuse (23514) un jour d'absence Büro si le MA est sur une Baustelle ce jour-là,
+lu dans zuweisungen SEULEMENT. zuweisungen vide → la garde NE REFUSE JAMAIS en prod (même constat que ArbZG strict).
+Retirer la branche = garde morte pour toujours ; la relire sur schicht_zeilen = REFUS NEUF (décision du propriétaire, sous AUS).
+→ Sortie de l'étape 3 ; rejoint le constat ArbZG (relecture sur schicht_zeilen, décision propriétaire, colonne « affecté » = décision ① de l'étape 2).
