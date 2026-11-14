@@ -1393,15 +1393,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "datencenter:nur_sichtbare_quellen",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/datencenter-nur-sichtbare-quellen.md",
-   "migration": null
-  },
-  {
-   "quelle": "read_from",
    "cle": "lohn:buero_ueberlappung_server",
    "prod": null,
    "staging": null,

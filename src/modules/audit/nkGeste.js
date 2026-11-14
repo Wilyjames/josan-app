@@ -38,3 +38,25 @@ export const NK_GESTE_WORT = Object.freeze({
   wiedereroeffnen: "Abweichung wiedereröffnet",
 });
 export const nkGesteWort = (nom) => NK_GESTE_WORT[nom] || "Gespeichert";
+
+// ============================================================
+//  LÜCKE G20 · Audit 24 #7 — EIN SERVER-REFUS IN DEUTSCHEN WORTEN.
+//  Die Wache der Teilrechte wirft « Keine Berechtigung — dieser Teil von
+//  state:nichtkonformitaeten gehört nicht … (nichtkonformitaet_melden: Eintrag
+//  NK-1: ergaenzungen: …) » : Schlüssel, Bereiche und Teilnamen. Das Register
+//  zeigte diesen Text roh. Hier wird er zu einem Satz ; der Rohtext bleibt
+//  der Konsole. Pur : nur die Form des Fehlers wird gelesen.
+// ============================================================
+export const NK_SCHREIB_REFUS = {
+  keine_berechtigung: "Keine Berechtigung: dein Profil darf diesen Teil der Nichtkonformität nicht ändern. Nichts wurde gespeichert.",
+  kollision: "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
+  abgelehnt: "Speichern abgelehnt – bitte neu laden.",
+};
+export function nkSchreibFehler(e) {
+  const code = String((e && e.code) || "");
+  const st = Number(e && e.status);
+  const text = String((e && e.message) || e || "");
+  if (e && e.kollision) return { code: "kollision", text: NK_SCHREIB_REFUS.kollision };
+  if (code === "42501" || st === 403 || /Keine Berechtigung/i.test(text)) return { code: "keine_berechtigung", text: NK_SCHREIB_REFUS.keine_berechtigung };
+  return { code: "abgelehnt", text: NK_SCHREIB_REFUS.abgelehnt };
+}
