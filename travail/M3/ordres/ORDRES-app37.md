@@ -1,6 +1,20 @@
-# ORDRES-app37 · AUDIT AXE 2 (par les ordres) · M3 · 1er rendu 14.11 ~05:40Z
+# ORDRES-app37 · AUDIT AXE 2 (par les ordres) · M3 · 1er rendu, v1.1 · 14.11 ~05:55Z
 
 Lecture seule. Prod de référence : @86cba9abef (n°9). Train 39 : a/train39b-1113 @e62014b12c. Aucun nom, aucun montant.
+
+## À retenir (lots de M3 qui manquent à la prod ET au 39, avec des fichiers propres à ajouter)
+
+- **T28** : m3/t28-37-1113@c8d52e866e (4 fichiers) ; aussi t28-38, t28-39.
+- **T31** : m3/t31-37-1113@e091301889 (10 propres, 4 en conflit).
+- **T33** : m3/t33-1112@96f8797043 (1 propre, 3 en conflit). Reverté au 37, porteur nommé au 38.
+- **T36 W1** : m3/t36-w1-37-1113@709dfbf88f (3 fichiers). Arrêté par la HALTE 04:47Z.
+- **Profil GF L1–L6** : m3/gf-profil-38-1113, -l5-1113, -l6-1113-wip (4 à 12 fichiers, migrations de L5).
+- **Paie 39 en cours, rendue sur branche** (HALTE) : D1 m3/d1-lohn-mineurs-39-1113@734d02c181, B5 m3/b5-entscheidung-39-1113@704907f1ed, T40 e5 m3/t40-e5-39-1113@7600c78db4, D13 m3/paie-39-d13-1113@4a470c5e4e, D15 m3/paie-39-d15-1113@bff1f868d8 (2 lignes).
+- **ba-03 paie** (rouges du 38) : m3/paie-38-rouges-1113@5617f5c754 (39 fichiers), porté seulement par D1 et D13.
+- **LN ordre w1…w7** : lnOrdre.js, LnManagementView.jsx, LnPostfach.jsx, encore ajoutés (w5 et w5b-3 sont en prod).
+- **Migration 431200** (verlauf_seite_brut) : m3/perf-w1-verlauf-1112, non posée.
+- **CSS M3** : css-cibles, css-cibles-modules, css-navfaden, css-var, perf-team-rendu.
+- **REFUS du propriétaire** (ne pas remonter) : T45 et prorata.
 
 ## Méthode et preuve
 
@@ -11,6 +25,7 @@ Lecture seule. Prod de référence : @86cba9abef (n°9). Train 39 : a/train39b-1
   - PAS EN PROD : la fusion ajouterait N fichiers d'app, même au 39. La liste des fichiers est donnée.
 - **« Fichiers d'app »** : hors docs/, RAPPORT*, __tests__/, supabase/baseline/, scripts/. Les migrations sont comptées.
 - **Ordre sans branche citée** (ni dans lui, ni dans ses réponses sur 2 niveaux) : NON PROUVÉ, avec l'état de la réponse (répondu / accusé / SANS RÉPONSE ni accusé).
+- **Propre / conflit :** un fichier « en conflit » a pu être monté autrement, puis changé ensuite. Un fichier « propre » manque vraiment au 39 (et donc à la prod), sauf si la branche est abandonnée.
 - **Limite :** « PAS EN PROD » veut dire que la fusion CHANGERAIT ces fichiers. Une branche abandonnée ou remplacée par une autre voie y tombe aussi : elle est à trier par son porteur (wip, sim, doubles 37/38/39).
 - **Pas encore lu, pour le rendu de 09:30Z :** passation/M3, passation/M1-M3, travail/M3.*, l'historique d'etat/M3.md, et les anciens canaux (coord/audit-*, preuves…) confiés à M3 par M4 04:51Z.
 
@@ -20,98 +35,98 @@ Lecture seule. Prod de référence : @86cba9abef (n°9). Train 39 : a/train39b-1
 
 ## 1. Branches absentes de la prod ET du 39 (77 citées par des ordres, plus 13 m3/* non citées)
 
-| branche@tête | fichiers d'app ajoutés au 39 | fichiers (début) | ordres qui la citent (nb : derniers ids) |
+| branche@tête | fichiers d'app ajoutés au 39 (dont propres / en conflit) | fichiers (début) | ordres qui la citent (nb : derniers ids) |
 |---|---|---|---|
-| a/chef-uniques-magold-1111@7bbb5a99e1 | 1 | src/styles/ma-app.js | 1 : 7ebz |
-| a/d8-1114@0c43792ded | 5 | supabase/migrations/20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql,supabase/migrations/20261113433080_d8_e3_push_nicht_stoeren_ohne_zuweisungen.sql,supabase/migrations/20261113433090_d8_… | 3 : w3u6, u63u, ik7w |
-| a/l-perf-1111@3fadf21efd | 3 | src/lib/imLeerlauf.js,src/lib/kraftstoffVorladen.js,src/main.jsx | 3 : fkso, lxei, wwpk |
-| a/mig-1111@5893dce5b7 | 10 | FILE-34.txt,LISTE-POSE-32b.txt,LISTE-POSE-33.txt,PATCH-a-mig-421970-fuite.patch,PATCH-a-mig-424110.patch,PATCH-a-mig-bancs-32b.patch,PATCH-a-mig-l9-greffe-421980.patch,PATCH-a-mig-r35-32b.patch,PATCH-… | 6 : r364, igla, kcut, edfx |
-| a/mod-tutorial-1111@aa7ba1d191 | 1 | src/modules/tutorial/hostGesten.js | 2 : wlem, w3ks |
-| a/perf-plan-2-verlauf-1111@78bc3693bc | 1 | src/lib/verlaufTabelle.js | 1 : k6j3 |
-| a/rev-chat-1111@5d57ec4b53 | 8 | src/modules/chat/__vorschau__/VAbteilungFilKopf.jsx,src/modules/chat/alleKanal.js,src/modules/chat/components/AlleMitarbeiterKanal.jsx,src/modules/chat/components/MaChatSchichten.jsx,src/modules/chat/… | 1 : 44su |
-| a/train39b-1113@536a7f2678 | 12 | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 56 : kinu, kuot, t8ai, o449 |
-| a/u-app1-f-1111@806a725da7 | 1 | src/legacy/App.jsx | 1 : kb0a |
-| a/u-app3-t34t45-1112@343e98cd34 | 1 | src/legacy/App.jsx | 4 : ssdx, degz, ybk7, 98tt |
-| coord/bus-1111@4cc47e0b16 | 321 | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 6 : 2ahw, uecl, rlyx, q3dj |
-| coord/bus@0819c0a5a7 | 321 | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : q3dj, 7ydj |
-| coord/lohn-mineurs@14af4c53ce | 21 | src/legacy/App.jsx,src/lib/geld.js,src/lib/kvEigen.js,src/lib/lohn.js,src/lib/vertrag.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/abschluss/dialogTexte.js,src/modules/abschluss… | 4 : wd6g, qipd, tzbb, q1zn |
-| coord/lohn-ouverts@cfc21c8bb1 | 18 | src/legacy/App.jsx,src/lib/kvEigen.js,src/lib/lohn.js,src/lib/vertrag.js,src/lib/vertragVerlaufNachtrag.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/abschluss/dialogTexte.js,src… | 1 : 7tkb |
-| coord/uebergabe@33333e3848 | 321 | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : q3dj, 7ydj |
-| m1/ba-01-edge-version-1112@4344852522 | 4 | supabase/functions/FUNKTION_VERSIONEN.json,supabase/functions/admin-accounts/index.ts,supabase/functions/backfill/index.ts,supabase/functions/notify/index.ts | 1 : u6rp |
-| m1/ba-03-paie-1111@b1283eea7a | 38 | src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung.js,src/modules/ln/components/LnDossier.js… | 1 : u6rp |
-| m1/ba-04-chantier-1111@0e9e7fe4dd | 15 | src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/dokumentation/buecher/lohn.js,src/modules/dokumentation/buecher/projekte.js,src/modules/durchfuehrung/krankZurueck.js,src/modules/durch… | 1 : w2x8 |
-| m1/ba-07-gf-1111@54d60e0245 | 3 | src/modules/assistent/components/AssistentFrage.jsx,src/modules/statistik/components/KostenInventar.jsx,src/modules/todo/components/AufgabePanel.jsx | 1 : bhtc |
-| m1/ba-13-t06-37-1113@94e6a0b13a | 1 | src/modules/abwesenheit/components/MaUrlaubAenderung.jsx | 1 : ohoj |
-| m1/ba-20-t48-v2-1113@5eb5aae7b2 | 3 | src/modules/bautagebuch/logic.js,src/modules/bautagebuch/repository.js,supabase/migrations/20261113432260_t48_bautagebuch_eintrag.sql | 1 : wjzq |
-| m1/ba-22-d5-39-1113@a25007278a | 26 | src/legacy/App.jsx,src/lib/backup.js,src/lib/befehle.js,src/lib/bugs947/umbenennen.js,src/lib/sitzung-tot.js,src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/components/ErinnerungVermerk.j… | 1 : j037 |
-| m1/ba-ordres-1111@b4d51820ec | 11 | ordres-ba/ORDRE-M1.ba-01.md,ordres-ba/ORDRE-M1.ba-02.md,ordres-ba/ORDRE-M1.ba-03.md,ordres-ba/ORDRE-M1.ba-04.md,ordres-ba/ORDRE-M1.ba-05.md,ordres-ba/ORDRE-M1.ba-06.md,ordres-ba/ORDRE-M1.ba-07.md,ordr… | 1 : 0vnu |
-| m2/chef-profils-2-1111@595b8e2a80 | 43 | RELEVE-M2.chef-profils-b.md,outils-chef-profils/ADRESSES.md,outils-chef-profils/EIN-31q-partiel.txt,outils-chef-profils/attendu-sondes.txt,outils-chef-profils/banc-sondes.mjs.modele,outils-chef-profil… | 6 : t0gw, 2ahw, uecl, rlyx |
-| m2/design-stamm5-refus-1112@743ee530fd | 1 | src/modules/stammdaten/StammdatenSchirm.jsx | 2 : eoo2, 6gyk |
-| m2/filtre-nav-1112@f020af9521 | 321 | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : gidv, yl4q |
-| m2/fix-nach-versand-client-1111@6578e2aa0a | 5 | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/components/SchichtBestaetigung.jsx,src/modules/einsatzsteuerung/nachVersandStreng.js,src/modules/einsatzsteuerung/planSenden.js,src/modules… | 1 : w6iu |
-| m2/fix-plansperre-client-2-1111@b7cd07dc23 | 3 | src/data/repositories/planung.js,src/modules/papierkorb/logic.js,src/supabase.js | 1 : w6iu |
-| m2/fix-verw-2-1111@bfbfabd15b | 12 | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/diagnose/components/DiagnoseView.jsx,src/modules/verwaltung/ablaufPrioritaet.js,src/modules/verwaltung/componen… | 2 : 5hsn, 644h |
-| m2/hotfix-team-css-1111@598069c11f | 541 | HOTFIX-TEAM-CSS/1-dispoteam-aufgaben-uebernehmen.RETIRE-voir-30b.patch,HOTFIX-TEAM-CSS/2-dispoteam-kopfleiste-ohne-bande.patch,HOTFIX-TEAM-CSS/3-dispoteam-rahmenhoehe-vollbild.patch,HOTFIX-TEAM-CSS/4-… | 2 : 5z4c, ylc1 |
-| m2/lohn-entscheide-1111@f430fb0cae | 9 | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/modules/lohn/buero.js,src/modules/lohn/bueroPlausi.js,… | 1 : hjo0 |
-| m2/s-koord-d3-39-1113@d1daac97e4 | 2 | src/lib/rechteKatalog.js,supabase/migrations/20261113432920_t1_koord_aufgaben_garde.sql | 1 : 1qpl |
-| m2/s-lohn04-paie-1113@60fd119355 | 39 | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 2 : eit2, tgo9 |
-| m2/verwaltung-ad4-prorata-1111@825dde3edb | 8 | src/modules/abwesenheit/useUrlaubVorschau.js,src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/maDesign2/stunden/Stunden.jsx,src/modules/verwaltung/components/Ve… | 1 : 4y7c |
-| m2/zero-verwaltung-av-1111@85772f5042 | 4 | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/verwaltung/logic.js,src/modules/verwaltung/repository.js | 6 : p6c2, 4sxc, bhtc, n1wg |
-| m3/audit-admin-1111@d51e569a54 | 1 | pilote-modales-admin.mjs | 5 : l2an, 6t08, ugty, yiy4 |
-| m3/audit-ma-1111@a608311bd3 | 3 | outils-m3-audit-ma/liste-modales-finale.json,outils-m3-audit-ma/pilote-modale.mjs,outils-m3-audit-ma/pilote-photo.mjs | 6 : lbat, xwn0, yiy4, 3ylb |
-| m3/b5-entscheidung-39-1113@704907f1ed | 18 | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 5 : szzw, d7hc, cvn6, qvyg |
-| m3/css-balayage-1111@307c3bc25b | 9 | m3-css-balayage/DEFAUTS-v3-clair.md,m3-css-balayage/DEFAUTS.md,m3-css-balayage/defauts-v3-clair.json,m3-css-balayage/defauts.json,m3-css-balayage/postes/p-audit-admin.md,m3-css-balayage/postes/p-audit… | 15 : 3ylb, 3uhr, wmga, qoq5 |
-| m3/css-cibles-1111@b26f00f934 | 4 | src/modules/audit/components/NkRegister.jsx,src/modules/audit/components/nkInfoZiel.css,src/modules/koordination/components/Entscheidungsfeld.jsx,src/modules/koordination/components/entscheidungsfeldZ… | 5 : 2txs, xubh, w2x8, wxgl |
-| m3/css-cibles-modules-1111@9cf262fa10 | 7 | src/modules/assistent/components/HeuteReiter.jsx,src/modules/assistent/components/assistentZiele.css,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/components/fuhrparkZiele.c… | 3 : nsv1, epps, w2x8 |
-| m3/css-ma-1111@ff23b4da2d | 1 | FAUTE-ma-gold.patch | 6 : m6dm, 7ifm, n1aa, qloh |
-| m3/css-navfaden-1112@f14222bbc0 | 2 | src/modules/navigation/NavFaden.jsx,src/modules/navigation/navFadenCibles.css | 4 : 8m3c, 5434, q384, doi1 |
-| m3/d1-lohn-mineurs-39-1113@734d02c181 | 52 | src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lohn.js,src/lib/lohnMineurs.js,src/lib/schalterKarte.js,src/lib/vertrag.js,src/lib/woche.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/mo… | 13 : pas2, ykn9, epi6, spx5 |
-| m3/d13-sim5-39-1114@c4bae9bcea | 56 | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,… | 5 : ejrt, t6z1, a7by, pas2 |
-| m3/d15-rendu-39-1113@b8085ba7d7 | 2 | src/modules/rechte/RechteJeKonto.jsx,src/modules/rechte/RechteMatrix.jsx | 5 : 5zcz, t2cj, r1zt, 30e4 |
-| m3/design-stamm5-39-1113@568eb9e620 | 1 | src/modules/stammdaten/StammdatenSchirm.jsx | 2 : 6gyk, 034v |
-| m3/fix-verw-2-reste-39-1113@f2213a7a23 | 8 | src/modules/verwaltung/ablaufPrioritaet.js,src/modules/verwaltung/components/VerwaltungBereich.jsx,src/modules/verwaltung/freigabeMelden.js,src/modules/verwaltung/medizinOriginal.js,src/modules/verwal… | 3 : 644h, k9s8, yzop |
-| m3/gf-profil-38-1113@dd8a57159c | 4 | src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordination/components/GfKontrolle.jsx,src/modules/koordination/gfKontrolle.js | 9 : 41hu, 9raj, ux6q, ltgd |
-| m3/gf-profil-38-l5-1113@5839139f7c | 12 | src/lib/backup.js,src/lib/echtzeitKarte.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordination/component… | 15 : sg6j, iw0y, zc7t, ltgd |
-| m3/ln-ordre-w4-1112@61684f6d97 | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 :  |
-| m3/ln-ordre-w5-1112@a2d1512533 | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 :  |
-| m3/lohnein-t1-40-1114@6295d9404d | 17 | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 3 : kinu, o449, ilfs |
-| m3/paie-38-rouges-1113@5617f5c754 | 39 | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 11 : 771r, ykn9, epi6, 73qt |
-| m3/paie-39-d13-1113-wip@c616a8733f | 56 | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,… | 2 : 7ibx, w1zs |
-| m3/paie-39-d13-1113@4a470c5e4e | 55 | src/data/backendFlag.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,src/lib/woche.js,src/modu… | 7 : hjlz, a7by, 08v9, q8q9 |
-| m3/paie-39-d15-1113@bff1f868d8 | 2 | src/modules/rechte/RechteJeKonto.jsx,src/modules/rechte/RechteMatrix.jsx | 11 : dc01, p0x5, lyfp, t8ai |
-| m3/paie-rouges-38-1113@9a72ad28b3 | 39 | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 3 : 2v13, levd, 9eln |
-| m3/perf-team-rendu-1112@438012487e | 1 | src/modules/dispoteam/komm/KommVollbild.jsx | 1 : opni |
-| m3/r2-purge-38-1113@e29b453286 | 1 | supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql | 5 : 92tj, d6zw, s3qh, kuot |
-| m3/t28-37-1113@c8d52e866e | 4 | src/legacy/App.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfCockpit.jsx,src/modules/statistik/components/StatistikBereich.jsx | 1 : 2kml |
-| m3/t28-38-1113@13bacaf384 | 4 | src/legacy/App.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfCockpit.jsx,src/modules/statistik/components/StatistikBereich.jsx | 3 : 6ph6, u9v6, o52g |
-| m3/t28-39-1114@96ccacf84f | 14 | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/comp… | 2 : o52g, srkr |
-| m3/t31-37-1113@e091301889 | 14 | src/components/Bestaetigen.jsx,src/components/GlobalSearch.jsx,src/components/MaSearch.jsx,src/legacy/App.jsx,src/lib/dialogFokus.js,src/modules/dateien/components/BaustellenPostfach.jsx,src/modules/d… | 2 : fcxp, 1d0u |
-| m3/t31-39-1113@1a31f73280 | 15 | src/components/Bestaetigen.jsx,src/components/GlobalSearch.jsx,src/components/MaSearch.jsx,src/legacy/App.jsx,src/lib/dialogFokus.js,src/modules/dateien/components/BaustellenPostfach.jsx,src/modules/d… | 9 : oz36, cotd, 1d0u, k26d |
-| m3/t31-t32-reste-38-1113@133a11abf9 | 9 | src/modules/antraege/components/SonstigeAntraegeBereich.jsx,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/suche/FuhrparkSuche.jsx,src/modules/gemeinsam/barrierefrei.js,src/m… | 1 : fcxp |
-| m3/t33-1112@96f8797043 | 4 | src/modules/tutorial-integriert/TutorialAnstoss.jsx,src/modules/tutorial/TutorialHost.jsx,src/modules/tutorial/kapitel/domaenen.js,src/modules/tutorial/kapitel/index.js | 4 : nua2, 0z6x, yxls, bgz5 |
-| m3/t36-w1-37-1113@709dfbf88f | 3 | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js | 10 : 61h6, 1err, sxgf, rgh2 |
-| m3/t36-w2-37-1113-wip@26cc4ec7c2 | 4 | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js,src/modules/statistik/MonatView.jsx | 5 : 89hg, icbv, r0ve, 96lp |
-| m3/t36-w2-38-1113-wip@13a47f4fc1 | 4 | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js,src/modules/statistik/MonatView.jsx | 2 : sxgf, rgh2 |
-| m3/t40-e5-39-1113@7600c78db4 | 38 | src/data/backendFlag.js,src/lib/akteurKarte.js,src/lib/arbzgSchreiben.js,src/lib/datevPersonalnr.js,src/lib/geldSicht.js,src/lib/geo.js,src/lib/geoNaehe.js,src/lib/lnOptimierung.js,src/lib/ohnePauseSc… | 7 : 5suh, 5589, c0tq, yqrv |
-| m3/t45-37-1113@e7ad8b75dc | 1 | src/legacy/App.jsx | 2 : 2ewz, 4ele |
-| m3/t46-1112@a56d1a588f | 2 | src/modules/tutorial-integriert/TutorialAnstoss.jsx,src/modules/tutorial/TutorialHost.jsx | 4 : nua2, 0z6x, yxls, ckqk |
-| m3/t50-38-voie-i-1113@6e517939a5 | 2 | src/modules/kraftstoff/chatZuruecknehmen.js,src/modules/kraftstoff/repository.js | 1 : 58gp |
-| m3/wip-b5-kuerzung-1113@3e4916fc11 | 2 | src/modules/lohn/abwesenheitHinweise.js,src/modules/lohn/components/AbwesenheitHinweise.jsx | 2 : ktg1, 71t8 |
-| m4/r-paie-d14-39-1113@649e5ef7a2 | 60 | src/data/backendFlag.js,src/lib/dates.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lnw.js,src/lib/lnwMaterial.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohn… | 5 : un6f, qork, hjo0, ofh0 |
-| m4/r-paie-ld7-39-1113@11e86fb780 | 2 | src/lib/kvEigen.js,supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql | 1 : ofh0 |
-| m3/css-var-1112@36b3475d66 | 1 | src/styles.js | 0 (aucun ordre ne la cite) |
-| m3/gf-profil-38-l6-1113-wip@980f30a712 | 13 | src/legacy/App.jsx,src/lib/backup.js,src/lib/echtzeitKarte.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koo | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w1-1112@bc4ce9fa4e | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w1-2-1112@c6bf3ec98b | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w2-1112@461291ca88 | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w2-2-1112@0e10269cac | 2 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w3-1112@3faa6d5c39 | 3 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w3-2-1112@aadf1f73f9 | 3 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w6-1112@2092874656 | 3 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w6-2-1112@e9de79d0e9 | 3 | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/ln-ordre-w7-1112@18b35cd6d7 | 1 | src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
-| m3/perf-w1-verlauf-1112@2331a52873 | 1 | supabase/migrations/20261112431200_m3_verlauf_seite_brut.sql | 0 (aucun ordre ne la cite) |
-| m3/sicht-38-ui-1113@b33a6a75e8 | 9 | src/modules/antraege/components/SonstigeAntraegeBereich.jsx,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/suche/FuhrparkSuche.jsx,src/modules/gemeinsam/barrierefrei.js,src/m | 0 (aucun ordre ne la cite) |
+| a/chef-uniques-magold-1111@7bbb5a99e1 | 1 (1 propres / 0 conflit) | src/styles/ma-app.js | 1 : 7ebz |
+| a/d8-1114@0c43792ded | 5 (5 propres / 0 conflit) | supabase/migrations/20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql,supabase/migrations/20261113433080_d8_e3_push_nicht_stoeren_ohne_zuweisungen.sql,supabase/migrations/20261113433090_d8_… | 3 : w3u6, u63u, ik7w |
+| a/l-perf-1111@3fadf21efd | 3 (3 propres / 0 conflit) | src/lib/imLeerlauf.js,src/lib/kraftstoffVorladen.js,src/main.jsx | 3 : fkso, lxei, wwpk |
+| a/mig-1111@5893dce5b7 | 10 (10 propres / 0 conflit) | FILE-34.txt,LISTE-POSE-32b.txt,LISTE-POSE-33.txt,PATCH-a-mig-421970-fuite.patch,PATCH-a-mig-424110.patch,PATCH-a-mig-bancs-32b.patch,PATCH-a-mig-l9-greffe-421980.patch,PATCH-a-mig-r35-32b.patch,PATCH-… | 6 : r364, igla, kcut, edfx |
+| a/mod-tutorial-1111@aa7ba1d191 | 1 (0 propres / 1 conflit) | src/modules/tutorial/hostGesten.js | 2 : wlem, w3ks |
+| a/perf-plan-2-verlauf-1111@78bc3693bc | 1 (1 propres / 0 conflit) | src/lib/verlaufTabelle.js | 1 : k6j3 |
+| a/rev-chat-1111@5d57ec4b53 | 8 (6 propres / 2 conflit) | src/modules/chat/__vorschau__/VAbteilungFilKopf.jsx,src/modules/chat/alleKanal.js,src/modules/chat/components/AlleMitarbeiterKanal.jsx,src/modules/chat/components/MaChatSchichten.jsx,src/modules/chat/… | 1 : 44su |
+| a/train39b-1113@536a7f2678 | 12 (12 propres / 0 conflit) | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 56 : kinu, kuot, t8ai, o449 |
+| a/u-app1-f-1111@806a725da7 | 1 (0 propres / 1 conflit) | src/legacy/App.jsx | 1 : kb0a |
+| a/u-app3-t34t45-1112@343e98cd34 | 1 (0 propres / 1 conflit) | src/legacy/App.jsx | 4 : ssdx, degz, ybk7, 98tt |
+| coord/bus-1111@4cc47e0b16 | 321 (321 propres / 0 conflit) | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 6 : 2ahw, uecl, rlyx, q3dj |
+| coord/bus@0819c0a5a7 | 321 (321 propres / 0 conflit) | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : q3dj, 7ydj |
+| coord/lohn-mineurs@14af4c53ce | 21 (16 propres / 5 conflit) | src/legacy/App.jsx,src/lib/geld.js,src/lib/kvEigen.js,src/lib/lohn.js,src/lib/vertrag.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/abschluss/dialogTexte.js,src/modules/abschluss… | 4 : wd6g, qipd, tzbb, q1zn |
+| coord/lohn-ouverts@cfc21c8bb1 | 18 (11 propres / 7 conflit) | src/legacy/App.jsx,src/lib/kvEigen.js,src/lib/lohn.js,src/lib/vertrag.js,src/lib/vertragVerlaufNachtrag.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/abschluss/dialogTexte.js,src… | 1 : 7tkb |
+| coord/uebergabe@33333e3848 | 321 (321 propres / 0 conflit) | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : q3dj, 7ydj |
+| m1/ba-01-edge-version-1112@4344852522 | 4 (2 propres / 2 conflit) | supabase/functions/FUNKTION_VERSIONEN.json,supabase/functions/admin-accounts/index.ts,supabase/functions/backfill/index.ts,supabase/functions/notify/index.ts | 1 : u6rp |
+| m1/ba-03-paie-1111@b1283eea7a | 38 (34 propres / 4 conflit) | src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung.js,src/modules/ln/components/LnDossier.js… | 1 : u6rp |
+| m1/ba-04-chantier-1111@0e9e7fe4dd | 15 (12 propres / 3 conflit) | src/modules/abschluss/components/MonatsAbschluss.jsx,src/modules/dokumentation/buecher/lohn.js,src/modules/dokumentation/buecher/projekte.js,src/modules/durchfuehrung/krankZurueck.js,src/modules/durch… | 1 : w2x8 |
+| m1/ba-07-gf-1111@54d60e0245 | 3 (0 propres / 3 conflit) | src/modules/assistent/components/AssistentFrage.jsx,src/modules/statistik/components/KostenInventar.jsx,src/modules/todo/components/AufgabePanel.jsx | 1 : bhtc |
+| m1/ba-13-t06-37-1113@94e6a0b13a | 1 (0 propres / 1 conflit) | src/modules/abwesenheit/components/MaUrlaubAenderung.jsx | 1 : ohoj |
+| m1/ba-20-t48-v2-1113@5eb5aae7b2 | 3 (1 propres / 2 conflit) | src/modules/bautagebuch/logic.js,src/modules/bautagebuch/repository.js,supabase/migrations/20261113432260_t48_bautagebuch_eintrag.sql | 1 : wjzq |
+| m1/ba-22-d5-39-1113@a25007278a | 26 (26 propres / 0 conflit) | src/legacy/App.jsx,src/lib/backup.js,src/lib/befehle.js,src/lib/bugs947/umbenennen.js,src/lib/sitzung-tot.js,src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/components/ErinnerungVermerk.j… | 1 : j037 |
+| m1/ba-ordres-1111@b4d51820ec | 11 (11 propres / 0 conflit) | ordres-ba/ORDRE-M1.ba-01.md,ordres-ba/ORDRE-M1.ba-02.md,ordres-ba/ORDRE-M1.ba-03.md,ordres-ba/ORDRE-M1.ba-04.md,ordres-ba/ORDRE-M1.ba-05.md,ordres-ba/ORDRE-M1.ba-06.md,ordres-ba/ORDRE-M1.ba-07.md,ordr… | 1 : 0vnu |
+| m2/chef-profils-2-1111@595b8e2a80 | 43 (43 propres / 0 conflit) | RELEVE-M2.chef-profils-b.md,outils-chef-profils/ADRESSES.md,outils-chef-profils/EIN-31q-partiel.txt,outils-chef-profils/attendu-sondes.txt,outils-chef-profils/banc-sondes.mjs.modele,outils-chef-profil… | 6 : t0gw, 2ahw, uecl, rlyx |
+| m2/design-stamm5-refus-1112@743ee530fd | 1 (1 propres / 0 conflit) | src/modules/stammdaten/StammdatenSchirm.jsx | 2 : eoo2, 6gyk |
+| m2/filtre-nav-1112@f020af9521 | 321 (321 propres / 0 conflit) | src/AuthGate.jsx,src/diagnose/gate-sweep.json,src/legacy/App.jsx,src/lib/akte.js,src/lib/arbzg.js,src/lib/arbzgSchreiben.js,src/lib/assistent/assistCtx.js,src/lib/assistent/auftragAusSatz.js,src/lib/a… | 2 : gidv, yl4q |
+| m2/fix-nach-versand-client-1111@6578e2aa0a | 5 (5 propres / 0 conflit) | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/components/SchichtBestaetigung.jsx,src/modules/einsatzsteuerung/nachVersandStreng.js,src/modules/einsatzsteuerung/planSenden.js,src/modules… | 1 : w6iu |
+| m2/fix-plansperre-client-2-1111@b7cd07dc23 | 3 (2 propres / 1 conflit) | src/data/repositories/planung.js,src/modules/papierkorb/logic.js,src/supabase.js | 1 : w6iu |
+| m2/fix-verw-2-1111@bfbfabd15b | 12 (9 propres / 3 conflit) | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/diagnose/components/DiagnoseView.jsx,src/modules/verwaltung/ablaufPrioritaet.js,src/modules/verwaltung/componen… | 2 : 5hsn, 644h |
+| m2/hotfix-team-css-1111@598069c11f | 541 (540 propres / 1 conflit) | HOTFIX-TEAM-CSS/1-dispoteam-aufgaben-uebernehmen.RETIRE-voir-30b.patch,HOTFIX-TEAM-CSS/2-dispoteam-kopfleiste-ohne-bande.patch,HOTFIX-TEAM-CSS/3-dispoteam-rahmenhoehe-vollbild.patch,HOTFIX-TEAM-CSS/4-… | 2 : 5z4c, ylc1 |
+| m2/lohn-entscheide-1111@f430fb0cae | 9 (4 propres / 5 conflit) | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/modules/lohn/buero.js,src/modules/lohn/bueroPlausi.js,… | 1 : hjo0 |
+| m2/s-koord-d3-39-1113@d1daac97e4 | 2 (2 propres / 0 conflit) | src/lib/rechteKatalog.js,supabase/migrations/20261113432920_t1_koord_aufgaben_garde.sql | 1 : 1qpl |
+| m2/s-lohn04-paie-1113@60fd119355 | 39 (37 propres / 2 conflit) | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 2 : eit2, tgo9 |
+| m2/verwaltung-ad4-prorata-1111@825dde3edb ⛔ REFUS du propriétaire (M4 04:46Z : vidéo, prorata, 030100, T45) | 8 (3 propres / 5 conflit) | src/modules/abwesenheit/useUrlaubVorschau.js,src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/maDesign2/stunden/Stunden.jsx,src/modules/verwaltung/components/Ve… | 1 : 4y7c |
+| m2/zero-verwaltung-av-1111@85772f5042 | 4 (2 propres / 2 conflit) | src/modules/bestaetigung/befehle.js,src/modules/bestaetigung/boardMonatZu.js,src/modules/verwaltung/logic.js,src/modules/verwaltung/repository.js | 6 : p6c2, 4sxc, bhtc, n1wg |
+| m3/audit-admin-1111@d51e569a54 | 1 (1 propres / 0 conflit) | pilote-modales-admin.mjs | 5 : l2an, 6t08, ugty, yiy4 |
+| m3/audit-ma-1111@a608311bd3 | 3 (3 propres / 0 conflit) | outils-m3-audit-ma/liste-modales-finale.json,outils-m3-audit-ma/pilote-modale.mjs,outils-m3-audit-ma/pilote-photo.mjs | 6 : lbat, xwn0, yiy4, 3ylb |
+| m3/b5-entscheidung-39-1113@704907f1ed | 18 (18 propres / 0 conflit) | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 5 : szzw, d7hc, cvn6, qvyg |
+| m3/css-balayage-1111@307c3bc25b | 9 (9 propres / 0 conflit) | m3-css-balayage/DEFAUTS-v3-clair.md,m3-css-balayage/DEFAUTS.md,m3-css-balayage/defauts-v3-clair.json,m3-css-balayage/defauts.json,m3-css-balayage/postes/p-audit-admin.md,m3-css-balayage/postes/p-audit… | 15 : 3ylb, 3uhr, wmga, qoq5 |
+| m3/css-cibles-1111@b26f00f934 | 4 (3 propres / 1 conflit) | src/modules/audit/components/NkRegister.jsx,src/modules/audit/components/nkInfoZiel.css,src/modules/koordination/components/Entscheidungsfeld.jsx,src/modules/koordination/components/entscheidungsfeldZ… | 5 : 2txs, xubh, w2x8, wxgl |
+| m3/css-cibles-modules-1111@9cf262fa10 | 7 (3 propres / 4 conflit) | src/modules/assistent/components/HeuteReiter.jsx,src/modules/assistent/components/assistentZiele.css,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/components/fuhrparkZiele.c… | 3 : nsv1, epps, w2x8 |
+| m3/css-ma-1111@ff23b4da2d | 1 (1 propres / 0 conflit) | FAUTE-ma-gold.patch | 6 : m6dm, 7ifm, n1aa, qloh |
+| m3/css-navfaden-1112@f14222bbc0 | 2 (2 propres / 0 conflit) | src/modules/navigation/NavFaden.jsx,src/modules/navigation/navFadenCibles.css | 4 : 8m3c, 5434, q384, doi1 |
+| m3/d1-lohn-mineurs-39-1113@734d02c181 | 52 (51 propres / 1 conflit) | src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lohn.js,src/lib/lohnMineurs.js,src/lib/schalterKarte.js,src/lib/vertrag.js,src/lib/woche.js,src/modules/abschluss/components/MonatsAbschluss.jsx,src/mo… | 13 : pas2, ykn9, epi6, spx5 |
+| m3/d13-sim5-39-1114@c4bae9bcea | 56 (54 propres / 2 conflit) | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,… | 5 : ejrt, t6z1, a7by, pas2 |
+| m3/d15-rendu-39-1113@b8085ba7d7 | 2 (2 propres / 0 conflit) | src/modules/rechte/RechteJeKonto.jsx,src/modules/rechte/RechteMatrix.jsx | 5 : 5zcz, t2cj, r1zt, 30e4 |
+| m3/design-stamm5-39-1113@568eb9e620 | 1 (1 propres / 0 conflit) | src/modules/stammdaten/StammdatenSchirm.jsx | 2 : 6gyk, 034v |
+| m3/fix-verw-2-reste-39-1113@f2213a7a23 | 8 (7 propres / 1 conflit) | src/modules/verwaltung/ablaufPrioritaet.js,src/modules/verwaltung/components/VerwaltungBereich.jsx,src/modules/verwaltung/freigabeMelden.js,src/modules/verwaltung/medizinOriginal.js,src/modules/verwal… | 3 : 644h, k9s8, yzop |
+| m3/gf-profil-38-1113@dd8a57159c | 4 (4 propres / 0 conflit) | src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordination/components/GfKontrolle.jsx,src/modules/koordination/gfKontrolle.js | 9 : 41hu, 9raj, ux6q, ltgd |
+| m3/gf-profil-38-l5-1113@5839139f7c | 12 (11 propres / 1 conflit) | src/lib/backup.js,src/lib/echtzeitKarte.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordination/component… | 15 : sg6j, iw0y, zc7t, ltgd |
+| m3/ln-ordre-w4-1112@61684f6d97 | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 :  |
+| m3/ln-ordre-w5-1112@a2d1512533 | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 :  |
+| m3/lohnein-t1-40-1114@6295d9404d | 17 (17 propres / 0 conflit) | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordin… | 3 : kinu, o449, ilfs |
+| m3/paie-38-rouges-1113@5617f5c754 | 39 (38 propres / 1 conflit) | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 11 : 771r, ykn9, epi6, 73qt |
+| m3/paie-39-d13-1113-wip@c616a8733f | 56 (54 propres / 2 conflit) | src/data/backendFlag.js,src/lib/echtzeitKarte.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,… | 2 : 7ibx, w1zs |
+| m3/paie-39-d13-1113@4a470c5e4e | 55 (55 propres / 0 conflit) | src/data/backendFlag.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohnMineurs.js,src/lib/vertrag.js,src/lib/woche.js,src/modu… | 7 : hjlz, a7by, 08v9, q8q9 |
+| m3/paie-39-d15-1113@bff1f868d8 | 2 (2 propres / 0 conflit) | src/modules/rechte/RechteJeKonto.jsx,src/modules/rechte/RechteMatrix.jsx | 11 : dc01, p0x5, lyfp, t8ai |
+| m3/paie-rouges-38-1113@9a72ad28b3 | 39 (37 propres / 2 conflit) | src/lib/echtzeitKarte.js,src/lib/woche.js,src/modules/abwesenheit/ausDurchfuehrung.js,src/modules/abwesenheit/repository.js,src/modules/abwesenheit/urlaubGenehmigung.js,src/modules/abwesenheit/wirkung… | 3 : 2v13, levd, 9eln |
+| m3/perf-team-rendu-1112@438012487e | 1 (0 propres / 1 conflit) | src/modules/dispoteam/komm/KommVollbild.jsx | 1 : opni |
+| m3/r2-purge-38-1113@e29b453286 | 1 (1 propres / 0 conflit) | supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql | 5 : 92tj, d6zw, s3qh, kuot |
+| m3/t28-37-1113@c8d52e866e | 4 (4 propres / 0 conflit) | src/legacy/App.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfCockpit.jsx,src/modules/statistik/components/StatistikBereich.jsx | 1 : 2kml |
+| m3/t28-38-1113@13bacaf384 | 4 (4 propres / 0 conflit) | src/legacy/App.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfCockpit.jsx,src/modules/statistik/components/StatistikBereich.jsx | 3 : 6ph6, u9v6, o52g |
+| m3/t28-39-1114@96ccacf84f | 14 (14 propres / 0 conflit) | src/lib/backup.js,src/lib/roles.js,src/modules/gemeinsam/ModulBereiche.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/comp… | 2 : o52g, srkr |
+| m3/t31-37-1113@e091301889 | 14 (10 propres / 4 conflit) | src/components/Bestaetigen.jsx,src/components/GlobalSearch.jsx,src/components/MaSearch.jsx,src/legacy/App.jsx,src/lib/dialogFokus.js,src/modules/dateien/components/BaustellenPostfach.jsx,src/modules/d… | 2 : fcxp, 1d0u |
+| m3/t31-39-1113@1a31f73280 | 15 (15 propres / 0 conflit) | src/components/Bestaetigen.jsx,src/components/GlobalSearch.jsx,src/components/MaSearch.jsx,src/legacy/App.jsx,src/lib/dialogFokus.js,src/modules/dateien/components/BaustellenPostfach.jsx,src/modules/d… | 9 : oz36, cotd, 1d0u, k26d |
+| m3/t31-t32-reste-38-1113@133a11abf9 | 9 (9 propres / 0 conflit) | src/modules/antraege/components/SonstigeAntraegeBereich.jsx,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/suche/FuhrparkSuche.jsx,src/modules/gemeinsam/barrierefrei.js,src/m… | 1 : fcxp |
+| m3/t33-1112@96f8797043 | 4 (1 propres / 3 conflit) | src/modules/tutorial-integriert/TutorialAnstoss.jsx,src/modules/tutorial/TutorialHost.jsx,src/modules/tutorial/kapitel/domaenen.js,src/modules/tutorial/kapitel/index.js | 4 : nua2, 0z6x, yxls, bgz5 |
+| m3/t36-w1-37-1113@709dfbf88f | 3 (3 propres / 0 conflit) | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js | 10 : 61h6, 1err, sxgf, rgh2 |
+| m3/t36-w2-37-1113-wip@26cc4ec7c2 | 4 (3 propres / 1 conflit) | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js,src/modules/statistik/MonatView.jsx | 5 : 89hg, icbv, r0ve, 96lp |
+| m3/t36-w2-38-1113-wip@13a47f4fc1 | 4 (4 propres / 0 conflit) | src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js,src/modules/statistik/MonatView.jsx | 2 : sxgf, rgh2 |
+| m3/t40-e5-39-1113@7600c78db4 | 38 (38 propres / 0 conflit) | src/data/backendFlag.js,src/lib/akteurKarte.js,src/lib/arbzgSchreiben.js,src/lib/datevPersonalnr.js,src/lib/geldSicht.js,src/lib/geo.js,src/lib/geoNaehe.js,src/lib/lnOptimierung.js,src/lib/ohnePauseSc… | 7 : 5suh, 5589, c0tq, yqrv |
+| m3/t45-37-1113@e7ad8b75dc ⛔ REFUS du propriétaire (M4 04:46Z : vidéo, prorata, 030100, T45) | 1 (1 propres / 0 conflit) | src/legacy/App.jsx | 2 : 2ewz, 4ele |
+| m3/t46-1112@a56d1a588f | 2 (0 propres / 2 conflit) | src/modules/tutorial-integriert/TutorialAnstoss.jsx,src/modules/tutorial/TutorialHost.jsx | 4 : nua2, 0z6x, yxls, ckqk |
+| m3/t50-38-voie-i-1113@6e517939a5 | 2 (1 propres / 1 conflit) | src/modules/kraftstoff/chatZuruecknehmen.js,src/modules/kraftstoff/repository.js | 1 : 58gp |
+| m3/wip-b5-kuerzung-1113@3e4916fc11 | 2 (2 propres / 0 conflit) | src/modules/lohn/abwesenheitHinweise.js,src/modules/lohn/components/AbwesenheitHinweise.jsx | 2 : ktg1, 71t8 |
+| m4/r-paie-d14-39-1113@649e5ef7a2 | 60 (60 propres / 0 conflit) | src/data/backendFlag.js,src/lib/dates.js,src/lib/geld.js,src/lib/lnAbgleich.js,src/lib/lnOptimierung.js,src/lib/lnw.js,src/lib/lnwMaterial.js,src/lib/lohn.js,src/lib/lohnEntscheide1111.js,src/lib/lohn… | 5 : un6f, qork, hjo0, ofh0 |
+| m4/r-paie-ld7-39-1113@11e86fb780 | 2 (2 propres / 0 conflit) | src/lib/kvEigen.js,supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql | 1 : ofh0 |
+| m3/css-var-1112@36b3475d66 | 1 (0 propres / 1 conflit) | src/styles.js | 0 (aucun ordre ne la cite) |
+| m3/gf-profil-38-l6-1113-wip@980f30a712 | 13 (12 propres / 1 conflit) | src/legacy/App.jsx,src/lib/backup.js,src/lib/echtzeitKarte.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koo | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w1-1112@bc4ce9fa4e | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w1-2-1112@c6bf3ec98b | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w2-1112@461291ca88 | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w2-2-1112@0e10269cac | 2 (0 propres / 2 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w3-1112@3faa6d5c39 | 3 (0 propres / 3 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w3-2-1112@aadf1f73f9 | 3 (0 propres / 3 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w6-1112@2092874656 | 3 (0 propres / 3 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w6-2-1112@e9de79d0e9 | 3 (0 propres / 3 conflit) | src/modules/ln/components/LnManagementView.jsx,src/modules/ln/components/LnPostfach.jsx,src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/ln-ordre-w7-1112@18b35cd6d7 | 1 (0 propres / 1 conflit) | src/modules/ln/lnOrdre.js | 0 (aucun ordre ne la cite) |
+| m3/perf-w1-verlauf-1112@2331a52873 | 1 (1 propres / 0 conflit) | supabase/migrations/20261112431200_m3_verlauf_seite_brut.sql | 0 (aucun ordre ne la cite) |
+| m3/sicht-38-ui-1113@b33a6a75e8 | 9 (9 propres / 0 conflit) | src/modules/antraege/components/SonstigeAntraegeBereich.jsx,src/modules/fuhrpark/components/FuhrparkBereich.jsx,src/modules/fuhrpark/suche/FuhrparkSuche.jsx,src/modules/gemeinsam/barrierefrei.js,src/m | 0 (aucun ordre ne la cite) |
 
 ## 2. Pas en prod, mais contenues dans le 39 (21)
 
@@ -296,6 +311,41 @@ Lecture seule. Prod de référence : @86cba9abef (n°9). Train 39 : a/train39b-1
 | 406 | App.jsx l.17228 → M3.rech | m3/rech-2025-39-1114@e8902c0214 | PAS EN PROD : contenu dans le 39 |
 | 412 | ohnePauseSchicht.js → M3.t40e5 | m3/t40-e5-39-1113@7600c78db4 | PAS EN PROD : 38 fichiers hors 39 (§1) |
 | 239 | styles.js → M3.css-finir ; 323 styles.js l.6737 → M3.rejeu37 | NON PROUVÉ : branche de css-finir/rejeu37 pas trouvée sous ce nom dans les ordres ; au rendu de 09:30Z |
+
+
+## 7. Lots confiés à M3 (passation/M1-M3/M1-VERS-M3.md, SUIVI-PROD-M3.md)
+
+| lot | contenu | branche@tête | statut |
+|---|---|---|---|
+| M3-L01 | T19 | m3/t19-37-1113@fc5181f2ba | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L01 | T28 | m3/t28-37-1113@c8d52e866e | PAS EN PROD : 4 fichier(s) ajouté(s) proprement, 0 en conflit, même contre le 39 (src/legacy/App.jsx,src/modules/gemeinsam/quelleGefallen.js,src/modules/koordination/components/GfCockpit.jsx,src/modules/statistik/components/Statisti) |
+| M3-L01 | T31 | m3/t31-37-1113@e091301889 | PAS EN PROD : 10 fichier(s) ajouté(s) proprement, 4 en conflit, même contre le 39 (src/components/Bestaetigen.jsx,src/components/GlobalSearch.jsx,src/components/MaSearch.jsx,src/lib/dialogFokus.js,src/modules/dateien/components/Baust) |
+| M3-L01 | T32 | m3/t32-38-1113@664cb7f53b | PAS EN PROD : contenu dans le 39 @e62014b12c |
+| M3-L01 | T33 (reverté au 37, porteur tuto37 au 38) | m3/t33-1112@96f8797043 | PAS EN PROD : 1 fichier(s) ajouté(s) proprement, 3 en conflit, même contre le 39 (src/modules/tutorial/kapitel/index.js) |
+| M3-L01 | T34 | m3/t34-37-1113@3ea5badb9f | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L01 | T35 | m3/t35-37-1113@3767d5a0e4 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L01 | T39 | m3/t39-37-1113@58f7132906 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L01 | T45 ⛔ refus du propriétaire | m3/t45-37-1113@e7ad8b75dc | PAS EN PROD : 1 fichier(s) ajouté(s) proprement, 0 en conflit, même contre le 39 (src/legacy/App.jsx) |
+| M3-L01 | T46 | m3/t46-37-1113@c936d7721f | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L02 | T36 W1 (HALTE 04:47Z : ne démarre pas) | m3/t36-w1-37-1113@709dfbf88f | PAS EN PROD : 3 fichier(s) ajouté(s) proprement, 0 en conflit, même contre le 39 (src/legacy/App.jsx,src/modules/dateien/SpeicherView.jsx,src/modules/dateien/speicherAlle.js) |
+| M3-L02 | T36 W3 | m3/t36-w3-38-1113@495ece9540 | PAS EN PROD : contenu dans le 39 @e62014b12c |
+| M3-L06 | Josan G1–G8 | m3/josan-g18-37-1113@d7e6df3295 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L07 | Josan G3 | m3/josan-g3-37-1113@d631e38201 | PAS EN PROD : contenu dans le 39 @e62014b12c |
+| M3-L08 | ma-l-03 | m3/ma-l-03-37-1113@459b486029 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L09 | aup-uk-03 | m3/aup-uk-03-37-1113@f263457763 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L10 | W10-glocke | m3/w10-glocke-37-1113@355cf9e1ba | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L11 | W3 Team | m3/w3-team-37-1113@70f74bacff | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L12 | koepfe-p1 | m3/koepfe-p1-37-1113@fd013a7799 | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| M3-L13 | LN papier phase 3 | m3/ln-papier-mehrfach-37-1113@d6e46184a3 | DÉJÀ EN PROD (contenu : la fusion n'ajoute rien) |
+| M3-L16 | Rechnungsausgang v5 (hotfix propriétaire) | m3/rechnung-register-v5-1113@2217856c8b | DÉJÀ EN PROD (ancêtre de 86cba9abef) |
+| L5 | mesure T50 | m3/t50-mesure-37-1113@ff5ea54c81 | DÉJÀ EN PROD (contenu : la fusion n'ajoute rien) |
+| — | T50 38 | m3/t50-38-1113@24e8426128 | DÉJÀ EN PROD (contenu : la fusion n'ajoute rien) |
+| L4 | plan d allumage 37 | m3/allumage-37-1113@1337d4d526 | DÉJÀ EN PROD (contenu : la fusion n'ajoute rien) |
+| M3-L21 | profil GF L1–L4 | m3/gf-profil-38-1113@dd8a57159c | PAS EN PROD : 4 fichier(s) ajouté(s) proprement, 0 en conflit, même contre le 39 (src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modules/koordination/components/GfKontro) |
+| M3-L21 | profil GF L5 | m3/gf-profil-38-l5-1113@5839139f7c | PAS EN PROD : 11 fichier(s) ajouté(s) proprement, 1 en conflit, même contre le 39 (src/lib/backup.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCockpit.jsx,src/modul) |
+| M3-L21 | profil GF L6 (wip) | m3/gf-profil-38-l6-1113-wip@980f30a712 | PAS EN PROD : 12 fichier(s) ajouté(s) proprement, 1 en conflit, même contre le 39 (src/legacy/App.jsx,src/lib/backup.js,src/lib/roles.js,src/modules/koordination/components/GfAufgabenblick.jsx,src/modules/koordination/components/GfCo) |
+| M3-L04, L04b | LN « tout allumer », LN papier express | — | NON PROUVÉ ici (allumage = clés app_config, pas de branche) ; SUIVI-PROD-M3 : ALLUMÉ en prod 07:54:50Z (13.11) |
+| M3-L05 | W1, W9, W11 (ERREURS-M2 n°14) | m3/vitesse-w1-37-1112@0cf27a05be | W1 DÉJÀ EN PROD (ancêtre) ; W9, W11 : NON PROUVÉ (branche non nommée dans la passation) ; migration 431200 : m3/perf-w1-verlauf-1112 PAS EN PROD (1 fichier, §1) |
 
 ## 6. Tableau complet des ordres (trié par date)
 
