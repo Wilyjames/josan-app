@@ -18,3 +18,4 @@ Build : vert.
 - 12:58Z : a1-stamm-konten-404 fermé au gel (nav37 @f4b69218c2, 3/3). Gel = @e5aa6faa42.
 - 13:02Z : t36 e1 ×2 fermés au gel (M5 s-maplan37 @192241bef1, fixtures régénérées, t36 39/39). Gel = @2e374e8ba3.
 | lauf4/rueckweg-im-passage ×3 | vert | vert | ROUGE NEUF (f09c18d6d6 → 2e374e8ba3) | DIAG (branche kontrollen) | même cause probable que kontrollen ③ / motif ④⑤ : régénération du gate-sweep par M5 B (0a577fedab) ; source : s-wagons37b @8aefe73c3c |
+- 13:30Z : domaene Tankbeleg = non-défaut ; banc témoin VERLAUF @055d0426d1 fusionné. Gel = @8c2971bf27.

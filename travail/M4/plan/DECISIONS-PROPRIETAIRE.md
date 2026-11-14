@@ -186,8 +186,8 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - plan.woche_archivieren : elle disparaît avec la correction de F6 (clé canonique planung:woche_archivieren).
 - 13:28Z · akteNoetig.js (41) : un seul écrivain, PERF (H7, PLAN-2 l.138 ; sa demande de 12:39Z listait akteNoetig.js « neuf » et 3 lignes en fin de rechte.js). PERF livre akteNoetig.js ET l'export rechteProfil de rechte.js (quatre yeux a2-droits) dans H7. C9 (P57, M5) RETIRE sa copie venue de la vieille branche K3 (fix/k3-ma-dokumente, jamais en prod) et n'importe que le fichier de PERF. Ordre de fusion au 41 : H7, puis C9.
 - 13:29Z · src/lib/geld.js : aucun autre écrivain aux trains 40–42 (PORTEURS et PLAN vérifiés). Règle src/lib : KS-12 (M5, chef-serveur-2) l'écrit LUI-MÊME dans sa branche du 41, inscrit dans PORTEURS comme écrivain unique, avec les quatre yeux d'a2-droits. Les lignes déposées dans lignes/T41/KS-12.txt ne servent plus.
-- 13:31Z · Domaene Tankbeleg : ce n'est PAS un défaut. ln/managementRepository.js a son propre logEreignis avec domaene « ln » (l.69-70), et la note de DIAG était un faux positif. Le banc témoin de VERLAUF (@055d0426d1, 3/3) entre au gel : il tient le domaine contre une régression.
-- 13:31Z · Constats de SOCLE hors de son item (d7-schreib-zeile) :
+- 13:30Z · Domaene Tankbeleg : ce n'est PAS un défaut. ln/managementRepository.js a son propre logEreignis avec domaene « ln » (l.69-70), et la note de DIAG était un faux positif. Le banc témoin de VERLAUF (@055d0426d1, 3/3) entre au gel : il tient le domaine contre une régression.
+- 13:30Z · Constats de SOCLE hors de son item (d7-schreib-zeile) :
   - (a) le cas (d) avale toute erreur par .catch(()=>[{r:{grund:"aus"}}]) et ne distingue pas AUS d'AN ;
   - (b) antraege et sonstige_antraege répondent « aus » sous EIN ;
   - (c) du code mort l.373 et l.441.
