@@ -1863,8 +1863,7 @@ const kv = {
 
   /** Le Kraftstoff-Manager fait remonter la dette dans la paie du mois.
    *  Il PROPOSE, il ne coupe pas : la paie n'est pas son domaine. */
-  async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund, rolle = null, schreibRechte = null }) {
-    const rf = entscheidungsRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);   // BA-05 · AB-60 : une retenue sur salaire est une décision d'ARGENT — même porte que `annehmen`
+  async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     if (!maId) throw new Error("Mitarbeiter fehlt");
     const schuld = schuldVon(S.bewegungen, maId);
