@@ -1052,7 +1052,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .chat-fil-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .cfh-titel{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
 .cfh-titel b{font-size:var(--fs-lg);color:${C.primDeep};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cfh-titel .fns{font-size:var(--fs-xs)}
+.cfh-titel .fns{font-size:var(--fs-xs)}.cfh-zurueck{display:inline-flex;align-items:center;gap:4px}@media(max-width:480px){.cfh-zurueck-t{display:none}}
 .chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
 .chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px;flex:0 0 auto}.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
