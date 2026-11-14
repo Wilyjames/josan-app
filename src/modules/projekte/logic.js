@@ -18,6 +18,9 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
+// PN-19 : interrupteur de la correction des périodes — AUS tant qu'il n'est pas allumé.
+import { schalterAn } from "../../data/backendFlag.js";
+export const PN19_SCHALTER = "projekte:ist_korrektur_perioden";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
@@ -154,7 +157,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
   // « classement KW par KW, par mois, par an » : on mémorise donc le premier
   // JOUR ISO rencontré de la période et on trie dessus.
   const periode = (map, key, label, ordnung = null) => {
-    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map() });
+    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map(), jeCode: new Map() });
     const p = map.get(key);
     if (ordnung && ordnung < p.ordnung) p.ordnung = ordnung;
     return p;
@@ -212,6 +215,9 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
       ]) {
         const p = periode(map, key, label, ordnung);
         p.schichten++; p.stunden = R2(p.stunden + h); p.verbraucht = R2(p.verbraucht + eur);
+        // PN-19 (14.11.2026) : la part de CHAQUE code dans la période, pour que
+        // `mitIstKorrektur` puisse y reporter une correction manuelle.
+        if (code) p.jeCode.set(code, R2((p.jeCode.get(code) || 0) + h));
         const bKey = `${w.tag}|${e.block}`;
         if (!p.baustellen.has(bKey))
           p.baustellen.set(bKey, { key: bKey, weekTag: w.tag, bi: e.block,
@@ -269,7 +275,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
   }
 
   const fertig = (map) => [...map.values()]
-    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
+    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()], jeCode: Object.fromEntries(p.jeCode) }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
   return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden, vorschau,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
@@ -280,7 +286,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = nul
  *  projekt.istKorrektur = { code: h } : une valeur saisie REMPLACE celle
  *  du plan pour CE code ; champ vidé = retour à l'automatique. Le budget
  *  consommé et les candidats suivent la valeur corrigée. */
-export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
+export function mitIstKorrektur(ist, projekt, katalogKunde = {}, mitPerioden = schalterAn(PN19_SCHALTER)) {
   const korr = (projekt && projekt.istKorrektur) || {};
   const stunden = { ...((ist && ist.stunden) || {}) };
   let korrigiert = false;
@@ -311,7 +317,40 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
     verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
     if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
   }
-  return { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
+  const basis = { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
+  if (!korrigiert || !mitPerioden || !basis.perioden) return basis;
+  return { ...basis, perioden: periodenKorrigiert(ist, korr, projekt, katalogKunde) };
+}
+
+/** PN-19 · PJ-04 (14.11.2026) — LES TABLEAUX KW / MONAT / JAHR SUIVENT LA CORRECTION.
+ *  `mitIstKorrektur` corrigeait le total mais rendait `perioden` tel quel : l'en-tête
+ *  du projet disait une chose, le tableau par période une autre, et le PDF qui part au
+ *  client sortait les lignes NON corrigées.
+ *  La correction porte sur UN CODE et sur TOUT le projet ; elle n'a pas de date. On la
+ *  répartit donc sur les périodes AU PRORATA des heures que ce code y avait déjà
+ *  (part par code gardée par `projektIst`). Un code dont le plan ne porte aucune heure
+ *  ne peut être posé nulle part : sa correction ne touche aucune période, et seul le
+ *  total la montre. Les heures SANS code ne bougent pas — elles ne sont pas ce code.
+ *  Derrière l'interrupteur `projekte:ist_korrektur_perioden`, AUS par défaut. */
+export function periodenKorrigiert(ist, korr, projekt, katalogKunde = {}) {
+  const refaire = (zeilen) => (zeilen || []).map((z) => {
+    const jeCode = { ...((z && z.jeCode) || {}) };
+    let stunden = z.stunden, verbraucht = z.verbraucht;
+    for (const [code, v] of Object.entries(korr || {})) {
+      if (v === "" || v == null) continue;
+      const alt = R2(+(((ist && ist.stunden) || {})[code]) || 0);
+      const avant = R2(jeCode[code] || 0);
+      if (!(alt > 0)) continue;              // rien à répartir : aucune heure de ce code au plan
+      const apres = R2((R2(+v || 0) * avant) / alt);
+      const preis = preisVon(projekt, katalogKunde, code);
+      stunden = R2(stunden - avant + apres);
+      verbraucht = R2(verbraucht - avant * preis + apres * preis);
+      jeCode[code] = apres;
+    }
+    return { ...z, stunden, verbraucht, jeCode };
+  });
+  const p = (ist && ist.perioden) || {};
+  return { kw: refaire(p.kw), monat: refaire(p.monat), jahr: refaire(p.jahr) };
 }
 
 /** L'état du budget — global d'abord, le détail vit dans le Soll.
