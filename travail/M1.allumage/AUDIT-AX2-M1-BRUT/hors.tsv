@@ -1,0 +1,307 @@
+2026-11-14T05:56:42+01:00	m1/ba-01-ma-39-1113	HORS	24ddf42099	396	396	168	ba-01 · V-19 à 1440 : MaPlan ne recentre plus la carte quand abschnitt = psa (sonde nav37 
+2026-11-14T05:48:13+01:00	a/mig-1111	HORS	5893dce5b7	238	225	10	E1 v3 : supabase_auth_admin (plateforme, 60000 ms) admis dans idle_tous_roles (M4 …zuiw)
+2026-11-14T05:28:53+01:00	a/train39b-1113	T39	536a7f2678	395	395	168	train39 : ANCIENS A3 (a2-ma) m1/a2-ma-anciens-39-1114 @e7a7347fe5 — onglet actif ramené da
+2026-11-14T05:11:34+01:00	m3/ln-papier-mehrfach-37-1113	HORS	d6e46184a3	2	2	0	lnp3 : le rendu compte les ✓ dans la carte de la box visée, sans repli sur tout l'écran (n
+2026-11-14T05:06:03+01:00	m1/rendu-37-1113	HORS	e1f30df800	7	7	0	merge prod 86cba9abef (n°9) dans rendu-37
+2026-11-14T04:36:16+01:00	m1/ba-18-t03-v2-1113	HORS	f70bdbf473	370	370	160	t03 v2 au 39 (verdict M4 tour 03:33Z) : merge de a/train39b-1113 @bfb0ff2e17 (prod d1566eb
+2026-11-14T04:36:14+01:00	m2/rouges-p4-39-1114	HORS	06885447c9	351	351	151	rouges-p4 : merge du 39 @bfb0ff2e17
+2026-11-14T04:35:44+01:00	m1/ba-22-d5-39-1113	HORS	ae60ad8765	413	413	175	merge a/train39b-1113 @bfb0ff2e17 (39 + prod du 38) dans D5
+2026-11-14T04:25:39+01:00	m1/a3-lib-38-1113	HORS	e1d37722ca	350	350	151	M1.a3-sql : merge a/train39b-1113 @bfb0ff2e17 (39 + 38 posé) dans a3-lib
+2026-11-14T04:25:04+01:00	m1/e7-qcm-1113	HORS	b6f33ab042	369	369	157	M1.a3-sql : merge a/train39b-1113 @bfb0ff2e17 (39 + 38 posé) dans E7
+2026-11-14T04:22:04+01:00	m1/a2-ma-fix-1113	HORS	fc57e972c6	350	350	151	a2-ma-fix au 39 : merge a/train39b-1113 @bfb0ff2e17 (39 avec le 38 posé) ; WORTLAUT-ABDECK
+2026-11-14T03:27:56+01:00	m3/josan-g3-38-1113	T39	df757e4e47	623	349	150	M3 josan37 : L07 G3 (39) — PATCH App.jsx au jeton n°10 du 39 (M2.chef-37 …ttm8) : 2 lignes
+2026-11-14T02:19:43+01:00	m3/t36-w3-38-1113	T39	495ece9540	547	267	117	T36 W3 : merge de a/train39b-1113 @d420a94717 (prod n°6) avant de rendre le jeton
+2026-11-13T23:24:43+01:00	m3/sicht-38-gel-1113	HORS	2f2628a1d2	295	13	2	M3.css37b : banc gel 38 — racine des écrans Plan = le Wochenplan (preuve qu'il est ouvert)
+2026-11-13T22:40:17+01:00	a/train39-1113	HORS	560eac8b99	439	162	65	train39 V1 : merge T01 (m3/t01-warteschlange-38-1113 @3023b2b2ae) — registres générés gard
+2026-11-13T21:23:14+01:00	m2/d11-39-1113	T39	95dd62a6b1	243	23	10	D11 (39) : css-mobile m2 — « Abmelden » se replie par son ancre schale-abmelden
+2026-11-13T21:15:12+01:00	m3/gf-profil-38-l5-1113	T39	5839139f7c	24	24	13	gf38 L5 : backup.js — state:gfleitlinien repliée sur la ligne existante de state:dokumenta
+2026-11-13T21:06:56+01:00	m1/ba-18-d5-mig-39-1113	HORS	119849b2d2	239	19	4	D5 (39) serveur : 20261113432940 (= ex-150500, md5 67660d7a, OUI A.mig …fse5) ; 2026111343
+2026-11-13T21:03:01+01:00	m2/a2-durch-ki-1113	T39	2cbfd289d0	232	21	9	smart-ki : migration 20261112420600 renumérotée 20261113432960 (VERDICT A.mig …z652, FILE-
+2026-11-13T20:50:21+01:00	m2/lot-j-39-1113	T39	cbc4410971	230	10	3	train39 lot j (D24, repris de a00889dcc4) : nurLesen={false} en clair à MitteilungenZentra
+2026-11-13T20:40:15+01:00	m1/d10-stunden-v5-1113	T39	0a613eb054	222	8	2	D10 (39) : Stunden v5 (d-1) couvert par MA-DESIGN-2 Stunden (8606ce0923, MQ2.stunden) — ba
+2026-11-13T20:36:05+01:00	m1/ba-18-d7-d9-1113	T39	fce614a889	224	10	4	D9 stat-mineurs (train 39) : « Kosten/Erlös je Mitarbeiterstunde » sur les heures du Lohn 
+2026-11-13T20:35:28+01:00	m1/ba-22-T10-37-1113	HORS	6d79a7e2e7	227	14	6	T10 au 38 (DEMANDE M4 …53d4) : merge a/train38-1113 @08b744651f — conflit ANKER-APP-A-POSE
+2026-11-13T20:22:58+01:00	m3/paie-38-rouges-1113	HORS	5617f5c754	295	86	40	paie 3 : merge a/train38-1113 @08b744651f (docs générés régénérés)
+2026-11-13T20:11:51+01:00	m3/sicht-38-ui-1113	HORS	b33a6a75e8	27	17	9	M3.css37b : banc visuel ui:barrierefrei / ui:zentrale_kopf (copie rendu-37 + écrans bf-*, 
+2026-11-13T20:08:55+01:00	m1/sicht-334-css-1113	HORS	c4fdd09bca	15	13	4	Merge remote-tracking branch 'origin/m4/hotfix-ln-css-1113' into m1/sicht-334-css-1113
+2026-11-13T19:43:14+01:00	m3/av02-38-1113	HORS	3238ef5132	194	37	13	R2 wagon 16 : banc de couverture AV-12 par A2-gestes-03
+2026-11-13T19:26:40+01:00	m3/t48-38-1113	HORS	417d1ba4af	230	27	15	T48 Bautagebuch v2 (38) : merge a/train38-1113 @1660dbedcb ; git mv 432260 → 2026111343276
+2026-11-13T19:26:30+01:00	m3/t28-38-1113	HORS	13bacaf384	172	14	8	M3.css37b : T28 → train 38, merge a/train38-1113 @f8e84593c7
+2026-11-13T18:34:14+01:00	m1/rendu-vorwarnung-1113	HORS	2dde60684a	8	8	0	allumage : contrôle visuel Lage — le sombre posé avant chaque mesure (nav37b q1eo)
+2026-11-13T18:11:18+01:00	m3/gf-profil-38-1113	T39	dd8a57159c	8	8	4	gf38 L1-L4 : GfAufgabenblick et GfKontrolle dans .kf-lt.ko-schirm — sans ce conteneur, .kf
+2026-11-13T17:54:21+01:00	m3/t31-t32-reste-38-1113	HORS	133a11abf9	15	13	9	reste-38 : merge de la prod 37 @3bba51ba4b (merge simple, sans conflit)
+2026-11-13T17:53:49+01:00	m1/a3-lib-fix-1113	HORS	f32dc0cf2f	30	30	13	A3-lib-13 (n°3) : la même correction repliée en remplacements seuls — machbarkeit.js 889 =
+2026-11-13T17:47:43+01:00	m3/t50-38-voie-i-1113	HORS	6e517939a5	7	4	2	Merge commit '24e8426128' into HEAD
+2026-11-13T17:44:12+01:00	m1/rendu-38-austritt-1113	HORS	b076ce644b	10	8	2	allumage : banc austritt v5 — les lignes écrites par l'app pendant la session (Wochenplan 
+2026-11-13T17:42:42+01:00	m3/t36-w1-37-1113	HORS	709dfbf88f	17	17	3	T36 W1 → train 38 : merge de la PROD du 37 @3bba51ba4b (revert A2-gestes-03, Gate Sweep, k
+2026-11-13T17:14:46+01:00	m3/t31-37-1113	HORS	e091301889	16	16	14	T31 : les 2 boutons edp-del épinglés (delP, del(i)) gardent leur source d'avant — rouges n
+2026-11-13T17:05:30+01:00	m1/a3-sql-fix-1113	HORS	63a584b228	8	6	2	a3-sql fix A3-01 : merge a/train37-1113 @3bba51ba4b (manifest-abweichungen en UNION : clés
+2026-11-13T17:04:51+01:00	m2/verw-c-38-1113	HORS	5963b21cbd	40	40	8	verw-c : merge a/train37-1113 @3bba51ba4b (conflit material/repository.js résolu en UNION 
+2026-11-13T17:00:22+01:00	m2/a2-droits-min37-1113	HORS	7b1149a1ea	15	15	8	Merge commit 'fca815c8fa' into HEAD
+2026-11-13T14:53:01+01:00	m1/allumage-1113	HORS	71fa63451f	12	12	0	lot 2 : ⑧ arbzg_tor éteint 13:50Z, rallumage après le wagon 36
+2026-11-13T14:40:13+01:00	m2/s-wagons37b-gemeldet390-38-1113	HORS	faf9dfb1ab	3	3	2	train38 wagon 36 (décision M1 13:36Z, ba-24 …e3e6) : jeton styles.js S1 — .nwahl-refus, 1 
+2026-11-13T13:55:36+01:00	m2/a2-plan-09-nacht-1113	HORS	a51c55cd1f	14	14	8	fiche duplikat_neu_zuordnen : consigne d'exploitation après échec partiel (ne relancer que
+2026-11-13T11:55:38+01:00	m1/a3-lib-ki-1113	T39	e7a04744df	17	17	8	smart-ki : retire la migration 20261112420800 (jamais posée), remplacée par 20261113432560
+2026-11-13T11:46:31+01:00	m3/paie-rouges-38-1113	HORS	9a72ad28b3	79	79	39	Paie 4 bis · n158 ⑦ (rouge neuf contre da87c48200) : abwesenheit.ausDurchfuehrungErledigen
+2026-11-13T10:41:49+01:00	m2/a2-plan-14-1113	HORS	117606bb42	6	6	4	FAUTE-A2-plan-14 : interrupteur renommé planung:duplikat_neu_zuordnen (le préfixe « plan: 
+2026-11-13T10:32:23+01:00	m1/ba-15-g20-1112	HORS	9329e34740	2	2	0	G20 : ETAT-CIBLE.json déclare la garde read_from « nk:zweite_meldung » (AUS = null, valeur
+2026-11-13T10:25:42+01:00	m2/a2-partiels-mineures-1113	HORS	12a982274a	55	55	28	régénération officielle (OUI M1 09:39Z) : node scripts/v10/loi/wortlaut-abdeckung.mjs et n
+2026-11-13T10:10:53+01:00	m2/a2-droits-verlauf-1113	HORS	7c8cb15515	6	6	2	432360 : ETAT-CIBLE.json + read_from|verlauf:austritt_satz_maske (prod/staging absents) ; 
+2026-11-13T09:59:01+01:00	m1/ba-13-t06-37-1113	HORS	94e6a0b13a	20	4	2	t06 : retrait déclaré de la copie p015 (5 fichiers remis à ee18 ; identiques à ee62bdb377,
+2026-11-13T09:13:57+01:00	m3/allumage-37-1113	HORS	1337d4d526	3	2	0	ALLUMAGE-37 : fiche postfach:domaenen (T39) ; la clé passe de D à A
+2026-11-13T09:10:47+01:00	m3/t50-mesure-37-1113	HORS	ff5ea54c81	2	1	0	T50 : mesure des portes reclassees par l'elargissement de IDIOM.anhaengen (18 portes, tout
+2026-11-13T09:07:48+01:00	m3/t45-37-1113	HORS	e7ad8b75dc	4	4	1	T45 (train 37) : import STATIQUE de KennzahlenSchirm à la l.699 (remplacement, jeton …medl
+2026-11-13T09:07:01+01:00	m1/a3-app-fix-1113	HORS	19d35428ca	23	8	1	a3-app-fix : LIENS-LAUF-4.json régénéré par son instrument seul (node scripts/v10/lauf4/li
+2026-11-13T09:00:34+01:00	m1/ba-23-T51-37-1113	HORS	1b1f2a83c7	5	5	5	T51-37 (URGENT chef-37 …ddr1) : feuilles du Tracker posées dans <head> par ?inline (tracke
+2026-11-13T08:51:58+01:00	m1/ba-20-t48-v2-1113	HORS	5eb5aae7b2	21	21	12	T48 v2 : le commentaire de l'import JosanWahl ne cite plus « Wortlaut 459 » (v10.loi ③c : 
+2026-11-13T08:49:18+01:00	m3/josan-g3-37-1113	T39	d631e38201	16	16	7	M3 josan37 : L07 — LIENS-LAUF-4.json régénéré par liens.mjs (G3)
+2026-11-13T08:45:21+01:00	m1/a3-lib-wagon37-1113	HORS	7665285d40	9	9	4	WORTLAUT-ABDECKUNG recalculé (node scripts/v10/loi/wortlaut-abdeckung.mjs)
+2026-11-13T08:40:08+01:00	m2/s-wagons37b-1113	HORS	ca94bc5303	14	14	3	train37 : REVERT DÉCLARÉ -m 1 de 9c05bca10b — T18 (m2/t18-worker-1112 @2c794a57a5) sort du
+2026-11-13T08:38:36+01:00	m2/s-lohn04-paie-1113	HORS	60fd119355	75	75	39	C6 #209 : le geste É1 (porte du planning, aktuelleVersion ≠ v) chiffré en euros, données i
+2026-11-13T08:29:29+01:00	m2/a2-droits-1113	HORS	fca815c8fa	15	15	8	FAUTE-A2-droits-04 (mineur) : le menu attend la table des droits, sous interrupteur AUS re
+2026-11-13T08:24:53+01:00	m2/s-lohn04-1113	T39	73b8e70f30	43	43	16	Train 37 · Q6 RechteJeKonto : la date de fin passe par DatumFeld (rouge neuf agenten-datum
+2026-11-13T08:01:00+01:00	m3/t28-37-1113	HORS	c8d52e866e	6	6	4	T28 (reste) : 16835 et 17494 restent <Empty> nus (épingles k3-fin-telefon ① et S34) — 23 é
+2026-11-13T07:37:57+01:00	m1/ba-19-t38r16-1113	HORS	b909d071fb	4	4	2	T38/R16 · R2 : la rétention S2 ne casse plus la chaîne — sceau « purge » (migration 202611
+2026-11-13T07:25:05+01:00	m1/a3-app-1113	HORS	343d6c40e7	14	6	0	audit3 a3-app : rapport docs/AUDIT3-1113/a3-app.md (12 MAJEUR, 25 moyennes, 23 mineures) +
+2026-11-13T07:19:01+01:00	m1/a3-lib-1113	HORS	c6042ee47c	14	14	0	audit3 a3-lib : fiche (1 MAJEUR, 12 moyennes, 7 mineures) ; bancs sans prénoms
+2026-11-13T06:58:16+01:00	m1/sans-npx-2-1113	HORS	e61b0dae91	54	54	33	sans-npx 2 : 54 fichiers (59 lignes) appellent vite/vitest par node node_modules/… au lieu
+2026-11-13T06:51:14+01:00	m1/sans-npx-1113	T39	cbbd44f3b8	5	5	1	sans-npx : 5 fichiers (6 bancs navigateur) appellent vite par node node_modules/vite/bin/v
+2026-11-13T05:56:30+01:00	m3/t36-37-1113	HORS	6563843d72	1	1	0	T36 train 37 : PLAN de sortie des écrans d'App.jsx (sans code), ordre W1–W17 du moins risq
+2026-11-13T05:50:19+01:00	m1/ba-21-T05-37-1113	HORS	2fc7d0d5d7	12	12	4	T05 (37) : 4 rouges neufs levés — ZeitMeldung.jsx prend DatumFeld (agenten-datumfeld ③, mê
+2026-11-13T05:49:20+01:00	m1/a2-outils-premier-tour-1113	HORS	7607b4f111	17	5	5	ba-08 : écran manquant « Divergenz aufheben » dans System-Health — une marque ouverte à la
+2026-11-13T05:32:14+01:00	m2/s-ki37-1113	T39	3af1091e43	18	18	9	s-ki37 : ANKER-APP-A-POSER.md régénéré par l'instrument seul (node scripts/v10/lauf4/leser
+2026-11-13T04:51:08+01:00	m2/a2-partiels-1113	HORS	1d80940371	8	7	0	audit A2-partiels : rapport docs/AUDIT-1113/partiels.md (11 MAJEUR, 25 mineur, 0 BLOQUANT)
+2026-11-13T04:49:39+01:00	m2/a2-sql-1113	HORS	d8dc095cc3	4	3	0	a2-sql : rapport §5, piste a2-plan (plan_woche_schreiben × semaine archivée) : vu juste so
+2026-11-13T04:36:14+01:00	m2/piege-proxys-1112	HORS	497c453ffc	6	6	3	lanceur-piège v2 : UNDICI-EHPA seul tu (OUI M2 03:40Z, train 37)
+2026-11-13T04:28:47+01:00	m3/vitesse-w2-37-1112	HORS	76c9396c97	3	3	0	W2 vitesse (pour M1.ba-17) : patch lohn.js:738 isoDay une fois par jour, banc grille 20944
+2026-11-13T01:43:04+01:00	m1/garder-rt-1111	HORS	f0048f45f0	14	14	14	preuves (M2 …dtdd, ordre M1 00:41Z) : garder-rt de l'incident navigateur du 11.11 (M1.ba-0
+2026-11-13T00:25:01+01:00	m1/ba-13-36-2-1112	HORS	852c9bb910	22	2	2	retrait déclaré : uk-06 et uk-07 sortent du train 36 (décision M1 23:17Z)
+2026-11-13T00:16:00+01:00	m2/q6-je-konto-1112	HORS	6602f2f88d	15	15	7	Q6 : WORTLAUT-ABDECKUNG régénéré après fusion de a/train36-1112 @b6c5681280 (écarts du 36 
+2026-11-13T00:11:02+01:00	m1/ba-04-arbeitsunfall-36-1112	HORS	e2b4227f67	48	10	7	train36 · arbeitsunfall refusionné sur a/train36-1112 @b6c5681280 (tête plus récente, ordr
+2026-11-12T23:44:04+01:00	m3/ln-ordre-1112	HORS	cc9e1c2233	6	6	0	rapport: point d'arret 22:44Z (base a5949920d9)
+2026-11-12T23:40:10+01:00	m3/vitesse-w1-1112	HORS	fcd265a9ee	9	7	0	W1 vitesse : rapport, point d'arret 22:40Z
+2026-11-12T23:27:12+01:00	a/chef-uniques-t38r16-36-1112	HORS	28b7c74965	1	1	0	T38/R16 : fiche pour le propriétaire — tables nur-anhängen × sauvegarde/restauration T25 (
+2026-11-12T22:09:38+01:00	m1/audit-ba04-1112	HORS	331c2b615e	2	2	0	audit métier 12.11 : fiche FAUTE-ARBEITSUNFALL-01c (state:fileindex liste la photo d'accid
+2026-11-12T22:09:29+01:00	m1/audit-ba17-1112	HORS	1393233f01	5	4	0	audit ba-17 : FAUTE-lohn-05, banc rouge PGlite — le décompte du Lohn-Manager s écrit par l
+2026-11-12T21:55:09+01:00	m1/audit-ba13-1112	HORS	2d4510de13	8	2	0	audit ba-13 : FAUTE-ln-08, banc rouge (le dépôt du Postfach par un profil non LN rend la b
+2026-11-12T21:52:12+01:00	m1/audit-ba14-1112	HORS	f7407d6fba	4	4	0	audit ba-14 : FAUTE-SICHT-03, banc rouge (la recherche MA range l'Antrag d'un homonyme sou
+2026-11-12T21:49:57+01:00	m1/audit-ba16-1112	HORS	df156644f1	5	5	0	audit ba-16 · FAUTE-MA-05/06 : bancs rouges (nom à double espace : chevauchement aveugle ;
+2026-11-12T21:48:04+01:00	m1/audit-ba01-1112	HORS	116d741549	2	1	0	audit ba-01 FAUTE-FAHRZEUGE-01 : 2e cas ROUGE — la même Übernahme signée s'écrit aussi deu
+2026-11-12T21:46:19+01:00	m1/audit-ba15-t48-1112	HORS	8dde0de135	1	1	0	AUDIT MÉTIER ba-15 : FAUTE-BTB-01, banc rouge (la file hors ligne du Bautagebuch part sous
+2026-11-12T21:42:20+01:00	m1/audit-ba15-1112	HORS	9df156ea17	1	1	0	AUDIT MÉTIER ba-15 : FAUTE-DOKU-01, banc rouge (la variante client du Bautagebuch porte le
+2026-11-12T20:45:13+01:00	m1/ba-13-t08-c502-1112	HORS	846867fef3	8	3	2	t08 au 36 : fusion de t08 @c2dcd679f8 sur c502a3e5b3 (revert du 35, sans rebase)
+2026-11-12T20:23:00+01:00	m1/ba-15-t48-train35-1112	HORS	b32f4dc35f	2	2	2	T48 au train 35 : les 2 rouges (BautagebuchEintrag « weekTag », bautagebuch/repository.js 
+2026-11-12T19:33:51+01:00	m2/koepfe-schluessel-1112	HORS	5d4a47e3d6	12	12	3	m2/koepfe-schluessel : fusion de m2/ketten-500-banc-1112 — clé app:stammdaten dans les ban
+2026-11-12T19:06:26+01:00	m3/uebergabe-1112	HORS	3e218d3aea	3	3	0	passation : partie automatique régénérée 18:06Z (suivi M2.josan-f5)
+2026-11-12T18:43:54+01:00	m1/ba-12-komm-c502-1112	HORS	f425acf9bd	35	4	1	komm-propre (@7f479eb0ec) sur la base c502 pour le train 36 ; WORTLAUT-ABDECKUNG.md regene
+2026-11-12T18:39:46+01:00	m2/verw-c-konflikt-1112	HORS	4f4ac58698	25	25	5	Merge prod c502a3e5b3 dans m2/verw-c-konflikt-1112
+2026-11-12T17:34:44+01:00	m2/t18-worker-1112	HORS	2c794a57a5	29	16	10	T18 (C) v3 : verdict chef-serveur-2 hodm — banc ⑬ (statement_timeout au plan → rien d'envo
+2026-11-12T17:20:28+01:00	m2/tri-boite-a-1112	HORS	56d7e77b73	6	6	0	tri boîte A : suites de M2 16:20Z (créneaux lus, 5svm à M1, tid4/zvje transmis, o4nd à A.m
+2026-11-12T17:14:42+01:00	m1/ba-01-sceau-mort-1112	HORS	4beb90ef8e	423	63	31	Merge train 34 en prod @c502a3e5b3 into m1/ba-01-sceau-mort-1112
+2026-11-12T16:52:33+01:00	m1/ba-14-supabase-repli-1112	HORS	0a34d925ab	423	62	30	Fusion de la base du 35 (a/train34-1112 @c502a3e5b3) dans ba-14-supabase-repli
+2026-11-12T16:47:59+01:00	m2/motiv-pflicht-1112	HORS	2fdef743eb	424	64	31	fusion de c502a3e5b3 (base du 35) dans m2/motiv-pflicht-1112 : c-eventlog 82 → 83 (UNION, 
+2026-11-12T16:11:57+01:00	a/g3-lib-1112	T39	02c25e87c1	4	4	3	lib G3 (M2.smart-f4, GO M2 14:36Z) : krank et material lus seulement sous zusatz ["antrag"
+2026-11-12T15:58:30+01:00	a/g13-demo-1112	HORS	9a69fcc873	4	4	2	G13 (décision M2 12.11 14:30Z) : la garde de la Globale Demo compte le défaut d'équipe du 
+2026-11-12T15:52:18+01:00	m1/ba-01-ma-1111	HORS	4847158c6a	66	66	14	RAPPORT ba-01 §29 : A, B, C de l'ordre M1 14:44Z ; point d'arrêt 14:52Z
+2026-11-12T15:44:09+01:00	m2/josan-g3-1112	T39	24ae038ff9	9	9	3	G3 : l'Assistant prépare aussi la Krankmeldung et la demande de Material (Sonstiger Antrag
+2026-11-12T15:26:12+01:00	m1/ba-05-suite-1111	HORS	b9d2a0f3b6	41	41	17	RAPPORT : volet MA pret pour le 35, a l arret (14:27Z)
+2026-11-12T14:22:36+01:00	m2/chef-preuves-1111	HORS	e0ac9fd333	29	29	2	preuves : correction 33f/33b — p050-lupe .rouge = copie périmée hors prod (fautes-app …abn
+2026-11-12T13:57:25+01:00	m2/reste-partiel-1112	HORS	9f8c840a07	8	8	0	Merge commit 'ed7fbec01e' into m2/reste-partiel-1112
+2026-11-12T13:54:14+01:00	m2/fautes-app-1112	HORS	0ca3da8a70	37	18	4	Merge m2/off-l-03-p2-isole-1112 (af8b2cc582 isolé sur prod ed7fbec01e) into m2/fautes-app-
+2026-11-12T13:53:19+01:00	m3/css-glocke-1112	HORS	0510cea356	8	3	2	Merge prod ed7fbec01e (coord/train-ecrans-5) dans m3/css-glocke-1112 — W10 au 35
+2026-11-12T13:52:03+01:00	a/u-app3-t51w1-1112	HORS	4d9eb12055	22	5	1	Merge prod ed7fbec01e (express Sipo=>425 + rafale ZF-04) dans a/u-app3-t51w1-1112 (M2.u-ap
+2026-11-12T11:50:06+01:00	m1/t51-nachtrag-1112	HORS	7b4ae95c56	1	1	0	T51-BANCS : arrondis corrigés — 46 830,25 / 138 000 = 33,93 % (et non 33,94 %, B-KPI-4, B-
+2026-11-12T11:49:03+01:00	m1/ba-04-t01-ohne-netz-1112	HORS	db2c8225ea	5	5	4	merge : fiche ma-arbeitsunfall (m1/ba-04-t01-1112 @8d15ab7aaa) dans ohne-netz
+2026-11-12T11:29:38+01:00	m3/css-balayage-1111	HORS	307c3bc25b	30	29	28	W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEINT S
+2026-11-12T11:25:15+01:00	a/zero35-1112	HORS	588f958a54	7	1	0	zero35 : r1-nachzug ② + r35 Matrix=Code (patch A.u-app3), perf-double posé avec son banc, 
+2026-11-12T11:10:45+01:00	m3/perf-mesure-1111	HORS	d531286e63	72	71	0	POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double)
+2026-11-12T11:09:02+01:00	a/zero-rouge-1112	HORS	33f0f6ea57	1	1	0	zero-rouge 12.11 (5e passe) : les 165 bancs navigateur joues, 3 rouges, une seule cause
+2026-11-12T11:08:18+01:00	m3/perf-team-rendu-1112	HORS	438012487e	9	1	1	perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; me
+2026-11-12T11:03:13+01:00	a/off-l-03-lib-1112	HORS	1bf1659c11	4	4	3	off-l-03 part 3 (M2.fautes-app) : storage.js ohneNetzJetzt lit aussi le réseau mort, supab
+2026-11-12T11:01:42+01:00	m3/audit-buero-1111	HORS	573ca2b0a1	3	3	0	audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420, 
+2026-11-12T10:34:49+01:00	m1/ba-01-ma-propre-1112	HORS	d6037fbe43	25	25	14	Merge commit '41e9dfc9f7' into m1/ba-01-ma-propre-1112
+2026-11-12T10:33:48+01:00	m1/ba-05-mat-verlust-1112	HORS	3ce9a4cbad	2	2	0	Passation M1.ba-05 (fenêtre arrêtée, décision M1 09:32Z)
+2026-11-12T10:32:43+01:00	m1/ba-01-ma-browser-1112	HORS	6274b96da3	1	1	0	Merge commit '41e9dfc9f7' into m1/ba-01-ma-browser-1112
+2026-11-12T10:32:36+01:00	m1/ba-01-eslint-profil-1112	HORS	7c75c0bd7e	1	1	1	Merge commit '41e9dfc9f7' into m1/ba-01-eslint-profil-1112
+2026-11-12T10:32:33+01:00	m1/t10-1112	HORS	7de99897b9	5	5	3	Merge commit '41e9dfc9f7' into m1/t10-1112
+2026-11-12T10:02:42+01:00	m3/css-navfaden-1112	HORS	f14222bbc0	4	4	2	W8-navfaden : RAPPORT — section 12, reprise par audit-dispo
+2026-11-12T09:44:32+01:00	m3/t34-1112	HORS	b29f0999cc	8	2	0	T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine)
+2026-11-12T09:44:01+01:00	m3/t45-1112	HORS	d39ff0aa8f	8	3	0	T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un
+2026-11-12T09:31:57+01:00	m3/t33-1112	HORS	96f8797043	9	5	3	T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et
+2026-11-12T09:31:43+01:00	m3/t46-1112	HORS	a56d1a588f	8	3	2	T46 : le rouge v10.oeil est mesure, et sa cause nommee
+2026-11-12T09:19:19+01:00	m2/chef-profils-2-1111	HORS	595b8e2a80	48	48	45	outils : rejeu-v / preuve4-g (exception = sortie 1 de node, base au choix), RENDU 4/4 et r
+2026-11-12T09:11:17+01:00	m2/zero-material-ma-t04banc-1112	HORS	fbea3c7fd3	1	1	0	banc 429305 : retirer aussi la migration T04 du monde (réécriture DÉCLARÉE du banc, demand
+2026-11-12T09:03:47+01:00	m3/css-fuhrpark-kw-1111	HORS	cb223dcf32	2	0	0	Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111
+2026-11-12T09:02:06+01:00	m3/t28-1112	HORS	aaec781365	6	4	0	WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour
+2026-11-12T09:00:30+01:00	a/t18-1112	HORS	0606383add	9	7	4	T18 : aucune fonction qui vide une table dans la migration ; remplacement en pg_temp dans 
+2026-11-12T08:59:36+01:00	m3/perf-rendu-1111	HORS	581592e6cd	3	1	0	Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111
+2026-11-12T08:59:34+01:00	m1/ba-04-chantier-2-1111	HORS	54bf442e1a	6	4	0	merge de la prod @bcf6e6d236 (33a, garde 6dfaaf9adb) dans m1/ba-04-chantier-2-1111
+2026-11-12T08:59:33+01:00	m3/perf-plan-1111	HORS	76e8b59bcc	7	3	0	Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111
+2026-11-12T08:58:47+01:00	m2/t15-1112	HORS	2dd756ef14	2	0	0	Merge origin/coord/train-ecrans-5 (33b @ed6b4c7ad0) into m2/t15-1112
+2026-11-12T08:35:03+01:00	m2/p-verw-c-1111	HORS	332e3971dd	15	15	2	verw-c : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 ta
+2026-11-12T08:35:01+01:00	m2/p-lohn-c-1111	HORS	548ca82e34	10	10	3	lohn-c : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 ta
+2026-11-12T08:34:59+01:00	m2/p-tl-l-1111	HORS	49cff6f9ee	12	12	6	tl-l : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tait
+2026-11-12T08:34:57+01:00	m2/p-off-l-1111	HORS	48a7c3a503	20	20	8	off-l : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tai
+2026-11-12T08:34:55+01:00	m2/p-off-c-1111	HORS	97d426c194	13	13	6	off-c : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tai
+2026-11-12T08:34:53+01:00	m2/p-gf-l-1111	HORS	fd6476e1d0	9	9	5	gf-l : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tait
+2026-11-12T08:34:51+01:00	m2/p-gf-f-1111	HORS	15186579fe	20	20	13	gf-f : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tait
+2026-11-12T08:34:49+01:00	m2/p-gf-c-1111	HORS	f4fa1f3dfc	27	27	10	gf-c : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 tait
+2026-11-12T08:34:47+01:00	m2/p-dispo-l-1111	HORS	cef1257a3a	26	26	7	dispo-l : banc des sondes — verdict de chaque sonde écrit dans SONDES_VERDICTS (vitest 4 t
+2026-11-12T08:33:53+01:00	m1/ba-02-f6-quelle-1111	HORS	b50ebcd30f	3	3	2	Merge commit 'bcf6e6d236' into m1/ba-02-f6-quelle-1111
+2026-11-12T08:33:35+01:00	m1/ba-02-plan-gesendet-1111	HORS	2e4974398f	2	2	1	Merge commit 'bcf6e6d236' into m1/ba-02-plan-gesendet-1111
+2026-11-12T08:32:19+01:00	a/ba11-e1-1111	HORS	f64f2b9738	3	3	2	M1.ba-11 DÉFAUT 1 · É1 (train 34) : torBestaetigt suit statusFuer sur aktuelleVersion ≠ v,
+2026-11-12T08:08:19+01:00	m1/ba-11-fz-1112	HORS	7b286c7904	1	1	0	lohn : banc FZ — fixe ce que l'app rend aujourd'hui (liste des fériés de l'app, Schicht à 
+2026-11-12T07:51:18+01:00	m2/p-dispo-f-1111	HORS	3349747494	10	10	4	dispo-f : bancs vitest navigateur sans executablePath (headless-shell), services de fond c
+2026-11-12T07:30:00+01:00	m2/p-lohn-l-1111	HORS	c7f970c1da	15	15	7	lohn-l : harnais navigateur sans executablePath (headless-shell), services de fond coupés,
+2026-11-12T07:29:58+01:00	m2/p-lohn-f-1111	HORS	4ab9e7fbc4	11	11	4	lohn-f : harnais navigateur sans executablePath (headless-shell), services de fond coupés,
+2026-11-12T07:29:55+01:00	m2/p-tl-c-1111	HORS	79c12face3	20	20	8	tl-c : harnais navigateur sans executablePath (headless-shell), services de fond coupés, s
+2026-11-12T07:29:48+01:00	m2/p-ma-c-1111	HORS	0a2c2afe59	14	14	2	ma-c : harnais navigateur sans executablePath (headless-shell), services de fond coupés, s
+2026-11-12T07:29:46+01:00	m2/p-ma-l-1111	HORS	6a509b106f	26	26	13	ma-l : harnais navigateur sans executablePath (headless-shell), services de fond coupés, s
+2026-11-12T07:29:44+01:00	m2/p-ma-f-1111	HORS	44999462c1	16	16	6	ma-f : harnais navigateur sans executablePath (headless-shell), services de fond coupés, s
+2026-11-12T07:29:27+01:00	m2/p-dispo-c-1111	HORS	b09edfbb49	42	42	21	dispo-c : harnais navigateur sans executablePath (headless-shell), services de fond coupés
+2026-11-12T07:29:20+01:00	m2/p-verw-l-1111	HORS	9e41e6c7a3	12	12	6	verw-l : harnais navigateur sans executablePath (headless-shell), services de fond coupés,
+2026-11-12T07:08:51+01:00	m2/fix-plansperre-client-2-1111	HORS	b7cd07dc23	9	9	3	Plansperre client 2 : drapeau local sous interrupteur, refus nicht_planbar de la voie KV r
+2026-11-12T06:37:16+01:00	a/l-audit-mix-1111	HORS	d2c7aba6e7	48	48	16	l-audit-mix : fusion du train 33 (coord/train-ecrans-5 @8ccb1e3112) ; dates.js en UNION — 
+2026-11-12T06:29:46+01:00	m2/fix-nach-versand-client-1111	HORS	6578e2aa0a	7	7	5	Schicht nach dem Versand : sous "an", le client juge comme le serveur
+2026-11-12T06:15:09+01:00	m1/ba-03-paie-1111	HORS	b1283eea7a	72	72	38	ba-03b : POINT D'ARRÊT final du RAPPORT — wagon @c754e9fe9b au TRAIN 34, revue 22-ln P032 
+2026-11-12T05:12:34+01:00	m2/fix-plansperre-client-1111	HORS	52fd805ddb	4	4	2	Banc nicht_planbar bout en bout : deux mondes selon les migrations, jamais sauté
+2026-11-12T04:07:57+01:00	m2/zero-lohn-exporte-check-1111	HORS	e5225555bf	1	1	0	zero-lohn-exporte: banc de garde suit le fix lohnexport-typ (gesamt = CSV, 8 pièces repris
+2026-11-12T04:04:05+01:00	m2/fix-lohnexport-typ-1111	HORS	3ced1f26d4	3	3	2	fix-lohnexport-typ 1111 : le fichier Gesamt se range en CSV, un type hors liste ne tombe p
+2026-11-12T03:47:30+01:00	m2/zero-a7-leer-1111	HORS	fe707645f0	1	1	0	banc rouge A7-leer : nichtErhaltenMelden sur article dérivé des Stammdaten (ligne absente 
+2026-11-12T03:29:13+01:00	m1/ba-07-terrain-1111	HORS	300607f811	3	3	1	ba-07 terrain : RAPPORT — rejeu F7 PARTIEL, F8 MARCHE
+2026-11-12T01:56:12+01:00	m1/ba-09-komm-1111	HORS	0790a53245	35	7	2	ba-09 : point d'arrêt final
+2026-11-12T01:55:24+01:00	m3/css-cibles-modules-1111	HORS	9cf262fa10	12	9	7	css-cibles W5b · RAPPORT : contrôles
+2026-11-12T01:39:32+01:00	m1/ba-06-buero-1111	HORS	507bf01d02	10	10	5	ba-06 BA06-B4 étape 2 : Nachweis-Paket du mois — « alle Wochen dieser Baustelle im Zeitrau
+2026-11-12T01:17:38+01:00	m3/css-cibles-1111	HORS	b26f00f934	9	7	4	css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée
+2026-11-12T01:09:48+01:00	a/u-app1-lotc-fusion-1111	HORS	08540317c0	153	23	10	lotc-fusion : merge prod 32q ; App.jsx l.5602 = candidat 33 (schirme du lot C + papierkorb
+2026-11-12T01:07:40+01:00	a/l-audit-lohn-3-1111	HORS	1128782475	5	5	2	a/l-audit-lohn-3-1111 : rapport — CSV davon VMA
+2026-11-12T00:57:17+01:00	m1/ba-05-material-1111	HORS	371e5ebea4	66	66	42	BA-05 · MATERIAL A2 ramené à la casse ; témoin L06 ⑦ inversé
+2026-11-12T00:50:42+01:00	a/l-refus-7-1111	HORS	2232965db2	3	3	1	L-REFUS-7 · ba04-7 : plus de 403 attendu à la 1re écriture d'une clé à part neuve
+2026-11-12T00:47:26+01:00	a/l-audit-lohn-1111	HORS	bdba06a317	15	15	5	a/l-audit-lohn-1111 : rapport — L20 posé derrière AUS
+2026-11-12T00:29:17+01:00	m3/css-ma-1111	HORS	ff23b4da2d	3	3	1	FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p
+2026-11-12T00:25:35+01:00	m1/ba-07-gf-1111	HORS	54d60e0245	10	6	3	ba-07 : RAPPORT — gestes terrain (carburant → coût GF : MARCHE ; Lohn provisoire affiché G
+2026-11-12T00:06:39+01:00	m1/ba-06-verwaltung-1111	HORS	5ca5f3908c	36	35	11	ba-06 : fusion de la tête du train
+2026-11-12T00:01:54+01:00	m1/ba-04-chantier-1111	HORS	0e9e7fe4dd	31	31	15	merge train coord/train-ecrans-5 @a2556406b4 dans m1/ba-04-chantier-1111
+2026-11-12T00:00:37+01:00	m2/fix-verw-2-1111	HORS	bfbfabd15b	48	48	18	AV-23 : priorité J-7 posée au point d'envoi du lot (ablaufPrioritaet.js), pour ne pas heur
+2026-11-11T23:50:08+01:00	m1/ba-10-transversal-1111	HORS	fbf5a8f5f9	4	4	1	Merge remote-tracking branch 'origin/coord/train-ecrans-5' into m1/ba-10-transversal-1111
+2026-11-11T23:41:12+01:00	m2/audit-parcours-1111	HORS	76f59c4e63	31	31	7	audit : parcours guidé — modifications neutres en lignes (fichiers cités par numéro)
+2026-11-11T23:34:27+01:00	m1/ba-02-avis-tag-1111	HORS	07776d297c	2	2	1	F-PLAN-11 · zuweisungAvise : l'avis d'affectation pointe sur le premier JOUR de la semaine
+2026-11-11T23:32:19+01:00	m1/ba-05-a7w03r01-abandon-1111	HORS	a2b0d5f2fc	39	39	26	ba-05 BLOQUANT TERRAIN A7 : le Mitarbeiter signale « Material nicht erhalten » (migration 
+2026-11-11T23:28:24+01:00	m1/ba-08-admin-1111	HORS	8ade29d59e	15	3	2	ba-08 : RAPPORT — POINT D'ARRÊT fini (train a8a8357607 fusionné, 87 f./839 verts)
+2026-11-11T23:22:34+01:00	m2/synthese-audits-1111	HORS	4bf2001373	138	125	0	docs(audit-1111): SYNTHESE des 9 audits M2 — table unique 186 fautes, doublons, sans porte
+2026-11-11T23:20:26+01:00	m2/hotfix-marge-1111	HORS	fb9014afdc	11	0	0	hotfix marge : la même marge sur tous les écrans (interrupteur wirtschaft:marge_rechnung, 
+2026-11-11T23:15:22+01:00	m2/zero-verwaltung-av-1111	HORS	85772f5042	33	33	11	AD-3 : le verrou « mois clos » de uebertragVerfallAufheben porte sur le mois de la déchéan
+2026-11-11T23:05:23+01:00	m2/audit-verwaltung-1111	HORS	e2ca7ac630	20	20	0	audit-verwaltung : section Anciens audits (185 refs), AV-22 et AV-23 bancs rouges
+2026-11-11T22:57:22+01:00	m2/audit-transverse-1111	HORS	5dfc9a1499	15	11	0	audit transverse : rapport docs/AUDIT-1111/transverse.md (14 fautes, anciens audits, non c
+2026-11-11T22:55:32+01:00	m2/audit-material-1111	HORS	e3a196db6e	7	7	0	audit material : anciens audits — 189 constats lus, 11 encore présents prouvés (RQ l.218, 
+2026-11-11T22:50:52+01:00	m2/audit-unterkunft-projekte-1111	HORS	5ae670b4f1	18	18	0	audit unterkunft-projekte : aup-pj-03 CONNUE (M1.ba-04 F7)
+2026-11-11T22:49:55+01:00	m2/audit-plan-1111	HORS	989609fa9b	13	10	0	audit plan 1111 : rapport docs/AUDIT-1111/plan.md, tables des anciens audits, 2 bancs roug
+2026-11-11T22:49:52+01:00	m2/audit-lohn-1111	HORS	690f24e74d	30	30	0	audit-lohn-1111 : rapport docs/AUDIT-1111/lohn.md (23 fautes neuves, 6 anciennes encore pr
+2026-11-11T22:48:25+01:00	m2/audit-flotte-1111	HORS	d5cf330308	16	16	0	audit flotte : anciens audits 5b + bancs VT2609 encore présents, point d'arrêt
+2026-11-11T22:46:33+01:00	m2/audit-komm-1111	HORS	f7685f92f8	15	9	0	audit-komm 1111 : rapport complet — anciens audits (156 constats), MT-c4
+2026-11-11T21:52:25+01:00	m2/lohn-entscheide-1111	HORS	f430fb0cae	13	13	9	m2 lohn-entscheide : décisions Lohn du propriétaire (A–G), chacune derrière son interrupte
+2026-11-11T20:46:59+01:00	a/lot-c-sid-1111	HORS	5a6fe4a7e4	170	37	12	Lot C : fusion lot-g @e4668b7f92 ; klaerung : ligne lot G (RPC E3 sûre, puis nummer_ziehen
+2026-11-11T20:41:41+01:00	m2/zero-pr-ma-f-05-1111	HORS	2adfff04dc	3	3	2	zero PR-ma-f-05 : Team MA, « stellen » du bouton Antrag se retire jusqu'a 389 px (date de 
+2026-11-11T20:35:29+01:00	a/l-revue-b-1111	HORS	4751b27e6e	32	32	13	P100-11 : la copie passwortFehlerText est retiree de kontenFehler.js
+2026-11-11T20:31:33+01:00	m1/lohn-algo-okt-1111	HORS	d549498862	8	8	4	lohn-algo-okt : règle des Stundenzettel réglable (défaut = prod), Prüfung des saisies, 3 b
+2026-11-11T19:42:54+01:00	a/inventaire-zero-32b-1111	HORS	9f184ab695	1	1	0	inventaire zéro 32b : tranche 4/4 et bilan — 6779 fichiers, 64 112 tests, 40 fichiers roug
+2026-11-11T19:39:45+01:00	m1/zero-responsive-1111	HORS	1f2f663324	4	0	0	zero-responsive : fusion (a) material + (b) kraft
+2026-11-11T19:29:10+01:00	m2/s-chantier-1111	HORS	3aeb4e0d23	4	2	1	JAMAIS : 421910, 421920, 421940, 421960 retirées (verdict A train 33, bus …v986 : elles ro
+2026-11-11T19:29:06+01:00	m2/mig32-pret-1111	HORS	485110a83f	8	4	1	JAMAIS : 421910, 421920, 421940, 421960 retirées (verdict A train 33, bus …v986 : elles ro
+2026-11-11T16:57:51+01:00	a/u-app1b-1111	HORS	92b630e573	16	6	1	Merge remote-tracking branch 'origin/coord/train-ecrans-5' into a/u-app1b-1111
+2026-11-11T16:36:11+01:00	a/rev-chat-1111	HORS	5d57ec4b53	69	23	9	rev-chat 33 : RAPPORT §14 — tranche rev-dispoteam pour le 32b (m2/rev-dispoteam-tranche-11
+2026-11-11T15:17:17+01:00	a/rev-fahrgemeinschaft-1111	HORS	432e0667d0	14	2	2	rev-fahrgemeinschaft 19 : RAPPORT — train 32a fusionné, P039-6 gelé
+2026-11-11T15:03:20+01:00	m1/lot-l-f-l2-2-1111	HORS	8ae9ab3bff	6	2	1	Merge remote-tracking branch 'origin/coord/train-ecrans-5' into m1/lot-l-f-l2-2-1111
+2026-11-11T14:54:23+01:00	a/train-32-chaine-31d-1111	HORS	0449ca1245	1048	185	74	train 32a : artefacts refabriqués par la chaîne après 31e
+2026-11-11T14:46:14+01:00	a/rev-unterkunft-1111	HORS	3c66bbd78c	8	8	4	r28 RAPPORT : PR-dispo-c-09/10/11 rendus, bancs
+2026-11-11T14:37:20+01:00	m1/c-antraege-1111	HORS	4ddda92845	5	5	1	PR-lohn-c-01 : lauf500.familie10 l.312 attend « bereits im Lohn … abgezogen » (tranché A.c
+2026-11-11T14:35:40+01:00	m2/s-lohn-freigabe-1111	HORS	d8f109400e	5	1	1	PR-lohn-c-02 : fiche de l'interrupteur, manifeste « ausstehend » (m02 vert), compte rendu
+2026-11-11T14:25:23+01:00	a/hotfix-ecrans-ma-1111	HORS	44e841a641	1	1	0	HOTFIX-ECRANS-MA : rapport — point d'arrêt, tout en prod (31b, 31c)
+2026-11-11T14:23:40+01:00	a/hotfix-ecrans-bureau-1111	HORS	d478431b3a	12	12	10	HOTFIX-ECRANS bureau : lot 3 rejoué sur la tête fusionnée (e7cd763130 + lot 3), 33 profils
+2026-11-11T13:33:47+01:00	a/lot-g-offline-nummern-1111	HORS	e4668b7f92	35	8	7	LOT G : express 31d fusionné, bancs du lot et anciens rouges de base verts
+2026-11-11T13:30:30+01:00	m2/hotfix-team-css-1111	HORS	598069c11f	561	552	542	VERDICT FINAL : les points de Wilfrid sont verts sur la prod du 31d — FINI
+2026-11-11T13:26:19+01:00	m2/s-flotte-1111	HORS	d8c5d1274d	31	8	3	Merge coord/train-ecrans-5 @eadc4e6a19 (express 31d) dans m2/s-flotte-1111 : manifeste du 
+2026-11-11T13:15:54+01:00	m2/v18-1111	HORS	9ae4bcbf28	22	22	0	rapport m2.v18 : compte du train 31 pour les parcours 006 a 100 et quatre lecons de mesure
+2026-11-11T12:45:12+01:00	m2/v01-1111	HORS	4fb4273b41	7	7	0	M2.v01 : rejeu au train 31 en prod, 10 rouges deviennent verts sur 001–005 (86/109)
+2026-11-11T11:06:20+01:00	m1/releve-m1-1111	HORS	851132460d	4	4	4	Relève M1 → M2 : t-chat transmise, plus aucune fenêtre vivante
+2026-11-11T11:01:16+01:00	a/l-revue-a-1111	HORS	b1fdf6de5f	2	2	1	l-revue-a 8 : R24-01 prête, non montée (attend a/l-f12 en prod) — patch + banc
+2026-11-11T10:55:53+01:00	a/rev-dispoteam-1111	HORS	ebd16172cc	133	22	11	WIP RAPPORT rev-dispoteam : point d'arrêt (transmission à M2)
+2026-11-11T10:55:49+01:00	m1/t-dispoteam-hotfix-1111	HORS	d620dbcf30	1	1	0	WIP RAPPORT hotfix Team CSS : point d'arrêt (transmission à M2)
+2026-11-11T10:55:13+01:00	a/rev-papierkorb-1111	HORS	cb3edd8c2c	1	1	0	WIP rev-papierkorb 20 : sauvegarde pour transmission (point d'arrêt, patch F22b en attente
+2026-11-11T10:53:51+01:00	a/rev-einsatzsteuerung-1111	HORS	76816d8c6c	1	1	0	Revue M1 einsatzsteuerung : POINT D'ARRÊT — patch F12d, épingle S128-6 et restes à poser (
+2026-11-11T10:47:24+01:00	a/rev-mateam-1111	HORS	ebbae51d4b	2	2	1	t-mateam 15 : sonde alle-faeden-breiten (15 fils × 390/820/1440, aucun débordement) ; rapp
+2026-11-11T10:32:39+01:00	a/rev-statistik-1111	HORS	75a62f2988	36	4	3	rev-statistik : POINT D'ARRÊT — poste fini, en attente du VERDICT et de C-STAT-08
+2026-11-11T10:31:36+01:00	m1/c-lohn2-1111	HORS	d0e30ea774	6	6	4	lohn2 · RAPPORT : lot 2 fini (P068-F2, Z-1..Z-5, I-1, S-1, L-1..L-3, Playwright 3 tailles)
+2026-11-11T10:30:38+01:00	a/rev-koordination-1111	HORS	8d00163456	15	10	6	rev-koordination : RAPPORT lot 2 (PR-gf-c-05, F22b, L2-1, X1–X3 routées, revue des 4 écran
+2026-11-11T10:25:14+01:00	a/rev-projekte-1111	HORS	32d822ed1c	1	1	0	rev-projekte 15 : POINT D'ARRÊT — constats F1–F15 de la revue en profondeur notés au rappo
+2026-11-11T10:23:33+01:00	a/rev-anforderungen-1111	HORS	64038d59f5	2	1	1	Merge origin/coord/train-ecrans-5 (train 30 @b8f4157fed) dans a/rev-anforderungen-1111 : M
+2026-11-11T10:05:58+01:00	a/rev-mab3-1111	HORS	9921755b78	1	1	0	rev-mab3 : WIP — sauvegarde §8, point d'arrêt mis à jour
+2026-11-11T10:04:20+01:00	a/rev-notifications-1111	HORS	b380568c79	116	48	21	WIP rev-notifications : sauvegarde §8 — point d'arrêt, boîte non traitée, constat temps ré
+2026-11-11T10:02:47+01:00	m1/r17b-1111	HORS	043f085e16	1	1	0	routage r17b : Vidéo V-01…V-31 répartie (15 messages) ; 16/16, POINT D'ARRÊT fini
+2026-11-11T10:00:57+01:00	a/corr-g3-divers-1111	HORS	28c8e4967b	23	16	9	rapport corr-g3 : lignes Co-Authored-By d'avant (27, laissées), état du wagon (un conflit 
+2026-11-11T10:00:36+01:00	a/rev-dateien-1111	HORS	c0e04acd4e	9	9	2	WIP rev-dateien 13-14 : P023-F4 (la phrase « Dokument hinzufügen » nomme les seules pièces
+2026-11-11T10:00:14+01:00	a/lot-h-banc-rapide-1111	HORS	56260f1a24	2	2	0	WIP Lot H : sauvegarde — POINT D'ARRÊT du rapport (wagon 1 @c7a39fe284 à −35 %, F-S5 écrit
+2026-11-11T09:43:54+01:00	m1/r16b-1111	HORS	941dc9dc2d	1	1	0	ROUTAGE M1.r16b : 12/12 parcours répartis, 10 messages 049–059 envoyés, POINT D'ARRÊT fini
+2026-11-11T09:34:35+01:00	a/u-styles-prep-1111	HORS	7e4727c506	11	11	2	WIP u-styles-prep : rapport et point d'arrêt (relève)
+2026-11-11T09:34:07+01:00	a/u-prep1-1111	HORS	0b81622137	33	31	16	A.u-prep1 WIP : lot 3 (P002-8, 026-4), épingles à respecter relevées, point d'arrêt pour l
+2026-11-11T09:34:07+01:00	a/fix-lib-3-1111	HORS	800e2270dd	1	1	0	RAPPORT a/fix-lib-3-1111 : fautes reçues non traitées au point d'arrêt
+2026-11-11T09:32:47+01:00	a/q-dette-1111	HORS	418a0288df	7	7	5	WIP q-dette 2 : sauvegarde et relève — point d'arrêt mis à jour (rien en cours, boîte vide
+2026-11-11T09:32:47+01:00	a/l-horsligne-1111	HORS	513a0d6041	1	1	0	RAPPORT a/l-horsligne-1111 : point d'arrêt pour la relève
+2026-11-11T05:21:19+01:00	m2/v06-1111	HORS	c652b604d4	27	27	0	v06 : avenants 1 et 2 — verdicts des trois bloquantes envoyés, corrections sans wagon sign
+2026-11-11T05:19:05+01:00	m2/v17-1111	HORS	a0ad5b4275	30	30	0	M2.v17 4 : P085-6 tranchée (le libellé de fix-lib-3 est le juste, banc à reprendre) et P08
+2026-11-11T05:18:50+01:00	m2/v10-1111	HORS	09a531d1e8	29	29	0	preuves 047 : F3 sondée à l'écran sur a/u-app1-1111 — Lage juste, le banc d'origine tombe 
+2026-11-11T05:18:37+01:00	m2/v11-1111	HORS	1f1b6ae770	29	28	0	M2.v11 : P055-F1 rendue en FAUTE à ses deux propriétaires, P053-1 signalée aux deux moitié
+2026-11-11T05:18:09+01:00	m2/v16-1111	HORS	6fefe89411	22	22	0	M2.v16 : avenants 1 et 2 — wagons des corrections hors train, quatre signalements aux prop
+2026-11-11T05:13:47+01:00	m2/v12-1111	HORS	d3e0ba3bcf	17	17	0	preuves 056-060 : avenant 2 noté (les 10 rouges de la candidate ne touchent pas ces parcou
+2026-11-11T05:13:41+01:00	m2/v04-1111	HORS	e80290cd01	30	28	0	m2/v04 5 : avenant 2 noté — point d'arrêt en attente de la tête finale du train 30
+2026-11-11T05:12:23+01:00	m2/v14-1111	HORS	cc8e23dcb9	45	44	0	RAPPORT v14 : verdict P070-01 au chef, signaux « sans wagon » (P069-03, P069-10, P069-11),
+2026-11-11T05:07:49+01:00	a/u-app1-1111	HORS	2d45e51239	1161	285	139	F-080-6, P049-F2 : Mein Zugang refuse une naissance future et un nom sans borne ; Ziel-Stu
+2026-11-11T05:05:33+01:00	m2/v13-1111	HORS	101d762a7f	24	24	0	Preuves 061–065 : avenant 1 — wagon de chaque correction hors train, P064-01…08 signalées 
+2026-11-11T05:05:05+01:00	m2/v15-1111	HORS	44c34b7789	25	24	0	v15 : avenant 1 — wagons des 18 « pas dans ce train », deux corrections sans wagon signalé
+2026-11-11T05:03:38+01:00	m2/v09-1111	HORS	0fc59e67e4	16	16	0	preuves 041–045 : avenant 1 appliqué — corrections sans wagon signalées à leur propriétair
+2026-11-11T04:52:08+01:00	a/l-p083-1111	HORS	8a9a77bd6f	6	1	1	RAPPORT a/l-p083-1111 : wagon 2
+2026-11-11T02:36:49+01:00	a/video-ma-1111	HORS	52bc451b7a	41	41	41	Vidéo MA : les 9 chapitres et le film d'ensemble (MP4)
+2026-11-11T02:33:27+01:00	a/parcours-068-1111	HORS	7e2708bc3d	11	10	0	parcours 068 RAPPORT FINAL : 5 fautes
+2026-11-11T02:27:40+01:00	a/parcours-040-1111	HORS	4bd0d51302	6	6	0	parcours 040 WIP : rapport de passation (fait : 6 fautes et leurs bancs ; reste : minuit, 
+2026-11-11T02:27:19+01:00	a/parcours-060-1111	HORS	79cb371d9a	2	2	0	parcours 060 2 : RAPPORT FINAL — fait : 6 fautes documentées ; reste : bancs rouges F1/F2/
+2026-11-11T02:27:08+01:00	a/parcours-038-1111	HORS	847d81d90c	3	3	0	parcours 038 WIP : fait P038-1..5 (2 bancs rouges) / reste sondes navigateur, compte sans 
+2026-11-11T02:26:48+01:00	a/parcours-037-1111	HORS	0478baea0c	4	4	0	WIP parcours 037 : fait 6 fautes + 2 bancs / reste sonde ②, banc F6, gestes non joués
+2026-11-11T02:26:33+01:00	a/parcours-051-1111	HORS	5b67d14e0a	8	4	0	parcours 051 WIP : rapport à la racine (fait : 6 fautes + bancs ; reste : minuit/fin de mo
+2026-11-11T02:26:32+01:00	a/parcours-090-1111	HORS	e0a944f530	3	3	0	parcours 090 WIP : fait — P090-01 (loupe, Anträge visibles au Lagerist) banc rouge et corr
+2026-11-11T02:26:03+01:00	a/parcours-041-1111	HORS	4706796604	5	5	0	parcours 041 WIP : fait (7 fautes, bancs rouges, rapport) / reste (deux onglets, PWA)
+2026-11-11T02:25:18+01:00	a/parcours-047-1111	HORS	196f59b0f5	4	4	0	WIP fait : parcours 047 complet (5 fautes, bancs rouges voulus, rapport) / reste : correct
+2026-11-11T02:24:35+01:00	a/parcours-039-1111	HORS	90662ab051	8	8	0	parcours 039 RAPPORT FINAL : 7 fautes
+2026-11-11T02:23:49+01:00	a/parcours-021-1111	HORS	9dbd1a85ac	5	5	0	parcours 021 RAPPORT FINAL : 5 fautes
+2026-11-11T02:23:39+01:00	a/parcours-026-1111	HORS	9ee16a370c	5	5	0	parcours 026 RAPPORT FINAL : 4 fautes
+2026-11-11T02:23:36+01:00	a/parcours-023-1111	HORS	e35b0ce85f	7	7	0	parcours 023 WIP : rapport — où je m'arrête et prochaine étape
+2026-11-11T02:23:33+01:00	a/parcours-022-1111	HORS	21d773e6a1	5	5	0	parcours 022 RAPPORT FINAL : 3 fautes
+2026-11-11T02:23:09+01:00	a/rev-lib-1111	HORS	1af4f418fd	91	42	18	rev-lib 29 : rapport de passation à la racine (fini, reste à faire, refus, bancs)
+2026-11-11T02:22:44+01:00	a/parcours-025-1111	HORS	2b093eaf31	9	9	0	parcours 025 WIP : fait = 7 fautes, bancs rouges, corrections éprouvées ; reste = applicat
+2026-11-11T02:22:36+01:00	a/parcours-024-1111	HORS	6f6cb13735	7	7	0	parcours 024 WIP : fait — 8 fautes, 8 bancs rouges, correction vérifiée ; reste — retours 
+2026-11-11T02:21:51+01:00	a/parcours-052-1111	HORS	2023b3b718	6	5	0	RAPPORT FINAL
+2026-11-11T02:21:09+01:00	a/parcours-043-1111	HORS	7955ab2088	4	3	0	RAPPORT FINAL
+2026-11-11T02:20:54+01:00	a/parcours-048-1111	HORS	1bb38a7339	4	4	0	RAPPORT FINAL — parcours 048 : où je m'arrête et prochaine étape en tête du rapport
+2026-11-11T02:15:46+01:00	a/parcours-034-1111	HORS	60c222f779	4	4	0	RAPPORT FINAL parcours 034 : Disposition, Material — demi-pièce au Lager (MAJEUR) ; gestes
+2026-11-11T02:12:43+01:00	a/parcours-028-1111	HORS	9f6c81ab08	3	3	0	parcours 028 RAPPORT FINAL : 3 fautes
+2026-11-11T02:12:37+01:00	a/parcours-032-1111	HORS	b497affe4a	5	5	0	parcours 032 RAPPORT FINAL : 6 fautes
+2026-11-11T02:11:43+01:00	a/parcours-053-1111	HORS	92a9ea3ed3	6	6	0	Parcours 053 2 : le rapport nomme la tête poussée
+2026-11-11T02:08:06+01:00	a/parcours-098-1111	HORS	4a7f94601f	9	9	0	parcours 098 8 : rapport — huit fautes, la Freigabe hors ligne est juste (fausse piste éca
+2026-11-11T02:07:37+01:00	a/parcours-033-1111	HORS	ddc8a80a9f	8	8	0	parcours 033 RAPPORT FINAL : 6 fautes (banc F1 sans erreur eslint)
+2026-11-11T02:07:14+01:00	a/parcours-056-1111	HORS	2e58218a09	3	3	0	parcours 056 RAPPORT FINAL : 5 fautes
+2026-11-11T01:53:52+01:00	a/parcours-055-1111	HORS	c2b84f4d76	8	6	0	parcours 055 1 : Lohnbuchhaltung · Anträge et Abwesenheit — six fautes et leurs bancs roug
+2026-11-11T01:50:19+01:00	a/parcours-094-1111	HORS	c5eacc2ff4	7	6	0	parcours 094 6 : une Rückgabe de « 2,5 » m par chantier ne doit plus en rentrer 25 (banc r
+2026-11-11T01:45:58+01:00	a/parcours-088-1111	HORS	51dbb188fb	2	2	0	Parcours 088 2 : rapport Material/Lager — Lohn, Statistik, Dokumentation : refus propres, 
+2026-11-11T01:43:02+01:00	a/parcours-063-1111	HORS	909ce72b36	5	5	0	Parcours 063 2 : rapport sans décision ouverte, F5 avec correction exacte, deux fautes de 
+2026-11-11T01:42:59+01:00	a/parcours-058-1111	HORS	f52db7b45c	5	4	0	PARCOURS 058 3 : recommandations sans décision ouverte, et l'artefact du monde de banc (lu
+2026-11-11T01:39:19+01:00	a/parcours-099-1111	HORS	085608be65	8	8	0	Parcours 099 8 : Fuhrpark — un permis posé à l'écran ne dit pas qui a contrôlé le papier (
+2026-11-11T01:36:03+01:00	a/parcours-075-1111	HORS	889dee2ddc	4	4	0	parcours 075 3 : rapport — numéros de ligne exacts de la saisie téléphonique
+2026-11-11T01:23:09+01:00	a/parcours-100-1111	HORS	c76cecc127	12	11	0	parcours 100 5 : trois bancs rouges de plus (UUID nu d'une Richtigstellung, la loupe ignor
+2026-11-11T01:14:24+01:00	a/parcours-096-1111	HORS	5906b3ceb6	6	6	0	PARCOURS 096 6 : hors ligne « gespeichert » à tort et boutons de contrôle collés — sonde r
+2026-11-11T01:08:12+01:00	a/parcours-070-1111	HORS	e9ef0b0f9b	10	10	0	parcours 070 3 : trois fautes de plus (clé interne dans le Verlauf, recherche des sous-tit
+2026-11-11T01:04:51+01:00	a/parcours-069-1111	HORS	0e0872b304	12	12	0	Parcours 069 12 : Stammdaten — « Anlegen » d'un Kunde sans réponse visible au téléphone (b
+2026-11-11T01:02:42+01:00	a/parcours-087-1111	HORS	2dff9c4f07	7	7	0	PARCOURS 087 4 : le Baustellen-Hinweis de la cloche dit « #1 » au lieu de la Baustelle — b
+2026-11-11T00:57:10+01:00	a/parcours-027-1111	HORS	5e9f74064b	4	4	0	parcours 027 : rapport complet — huit fautes du Team de l'Einsatzleitung (Retour, dates IS
+2026-11-11T00:55:11+01:00	a/parcours-089-1111	HORS	243e01d4af	2	1	0	parcours 089 : le Lagerist dans Fuhrpark/Unterkunft/Projekte/Stammdaten — refus propres, u
+2026-11-11T00:29:07+01:00	a/parcours-091-1111	HORS	de7ee76462	7	7	0	Parcours 091 7 : rapport du parcours Administrator · Plan, Einsätze, Schichten
+2026-11-11T00:27:00+01:00	a/parcours-046-1111	HORS	23245546e7	7	7	0	Parcours 046 3 : hors ligne, « Speichern » d'une pièce attend 14 s — cause isolée (reprise
+2026-11-11T00:12:54+01:00	a/parcours-009-1111	HORS	a2ca0ba216	6	6	0	Parcours 009 5 : rapport — tête poussée mise à jour
