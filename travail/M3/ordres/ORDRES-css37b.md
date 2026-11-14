@@ -585,4 +585,4 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 
 | source | lot (le sujet n'est pas recopié : noms possibles) | verdict |
 |---|---|---|
-| 20261113T061038Z-M2_chef-37-M3_css37-yl4q | lot t28 (voir le message source) | INDÉTERMINÉ — m2/filtre-nav-1112@f020af9521 ; mesure prod : ? (pas de base commune) |
+| 20261113T061038Z-M2_chef-37-M3_css37-yl4q | lot t28 (voir le message source) | OUTIL DU BUS (pas de code de l'app) — m2/filtre-nav-1112@f020af9521 est une branche de l'arbre du bus (PROTOCOLE.md, acks/…) : filtre transitif des bancs navigateur ; rien à monter en prod (vérifié par git ls-tree) |
