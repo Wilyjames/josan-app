@@ -17,3 +17,4 @@
 - FZ-07 : 13 lignes de fahrgemeinschaft/repository.js → travail/M1.a2-ma/FZ-07-10-fg.txt (base @e2a4323d6e) ; essai local 76 bancs 872/872, 0 sortie.
 - FZ-10 : DÉJÀ DANS LE GEL (fusion à 3 voies : 0 ligne restante, repository.js et FahrgemeinschaftBereich.jsx) → retrait proposé.
 - FZ-01 (12:16Z) : DÉJÀ AU GEL (REV-FUHRPARK 12 écran l.949-951, magasin repository.js l.1116 ; REV-15 droit GF) ; bancs rev-12/rev-15 8/8 → retrait proposé, aucune clé créée
+- FZ-02 (12:24Z) : RENDU m5/t41-fz02-1114@2fe11adfe9 — K1/K4/K5/K6 derrière fuhrpark:fz02_fristen_glocken ; pas de ligne ETAT-CIBLE (gardes serveur seules)
