@@ -1,6 +1,6 @@
 # ORDRES — LOT 13 (branches orphelines : rapports d'audit)
 
-branches lues 14 / 14 ; lignes 331 ; EN PROD 275 ; PAS EN PROD 56
+branches lues 14 / 14 ; lignes 331 ; EN PROD 276 ; PAS EN PROD 55 (une correction du 14.11, voir la note en fin de fichier)
 
 PROD = origin/coord/train-ecrans-5 @ 86cba9abef. « mig. X » = fichier supabase/migrations/X présent dans la prod. « commit X ancêtre » = X figure dans l'histoire de la prod (git rev-list).
 
@@ -229,7 +229,7 @@ Limite de lecture : les 12 branches audit-* ont été lues en entier (rapports, 
 | audit-notifications:AUDIT-notifications.md:167 | 2026-11-07 | audit | Condition de train : droits-fuites avec glocke-zwei-masken (140300) | EN PROD | mig. 20261106140300 + 20261106120500 |
 | audit-notifications:AUDIT-notifications.md:236 | 2026-11-07 | audit | m-A10 : banc « bereit:false, liste vide → rien fermé » | EN PROD | src/modules/notifications/telefonAufraeumen.js:18 (verdict f78d31b00) |
 | audit-notifications:AUDIT-notifications.md:237 | 2026-11-07 | audit | Point ⑨ : PushErreichbarkeit au train | EN PROD | src/modules/notifications/components/NotificationBell.jsx:15 |
-| audit-notifications:AUDIT-notifications.md:254 | 2026-11-07 | audit | m-R1 : après 3 jours, « Letzte Erinnerung » d'emblée sans palier 1 | PAS EN PROD | jamais écrit |
+| audit-notifications:AUDIT-notifications.md:254 | 2026-11-07 | audit | m-R1 : après 3 jours, « Letzte Erinnerung » d'emblée sans palier 1 | EN PROD | mig. 20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql l.330 et l.336 (CORRIGÉ le 14.11 — voir la note en fin de fichier) |
 | audit-notifications:AUDIT-notifications.md:257 | 2026-11-07 | audit | Comptage prod avant d'allumer les rappels serveur | EN PROD | le rapport :324 (comptage fait : 1 cloche, condition remplie) |
 | audit-notifications:AUDIT-notifications.md:261 | 2026-11-07 | audit | N1 : n'archiver que les Infos lues | EN PROD | src/modules/notifications/alter.js:73 |
 | audit-notifications:AUDIT-notifications.md:267 | 2026-11-07 | audit | G1 : le clic d'une Zentrale comptée ouvre l'écran qui porte le compte | EN PROD | src/legacy/App.jsx:283 (zentraleZiel) |
@@ -339,3 +339,40 @@ Limite de lecture : les 12 branches audit-* ont été lues en entier (rapports, 
 | bus-1111:PLAN-1111.md:26 | 2026-11-11 | coordinateur | P061-5 : heure du Kasten entière (styles) | EN PROD | src/__tests__/u-styles-1111/p061-5-uhrzeit-drei-groessen.test.js |
 | bus-1111:PLAN-1111.md:26 | 2026-11-11 | coordinateur | P019-F7 : ne pas ressemer GF/Teamleiter dans le seed | EN PROD | supabase/seed.sql:159 |
 | bus-1111:AGENTS-1111.md:108 | 2026-11-11 | coordinateur | Mietmaterial : trancher Buchhaltung, Kaution, fin de Baustelle selon le Wortlaut | EN PROD | mig. 20261111101000_lot_a_miete_zeilen.sql ; 20261111422400_s_flotte_miete_kaution_stand_geld_sicht_greffe.sql |
+
+---
+
+## CORRECTION du 14.11.2026, 19:00Z — ligne 232 (AUDIT-notifications.md:254, m-R1)
+
+Écrite par la fenêtre RAPPELS (compte M6), sur l'assignation du modérateur du 14.11 18:25Z.
+**La ligne disait « PAS EN PROD | jamais écrit ». C'est FAUX, et ce l'était déjà quand l'audit l'a écrite.**
+Le texte de la demande n'est pas touché ; seuls le verdict et la preuve le sont, et l'ancien verdict est
+reproduit ici pour que rien ne disparaisse :
+
+> ancien : `| … :254 | 2026-11-07 | audit | m-R1 : après 3 jours, « Letzte Erinnerung » d'emblée sans palier 1 | PAS EN PROD | jamais écrit |`
+
+**Mesure, par commande, pas de mémoire** — dans
+`supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql` (du **06.11**, donc
+écrite AVANT la ligne d'audit du 07.11) :
+- `l.329` : `v_tage := v_heute - (x.gesendet at time zone 'Europe/Berlin')::date`
+- `l.330` : `v_stufe := case when v_tage >= 3 then 2 when v_tage >= 1 then 1 else 0 end`
+- `l.333` : `v_stufe := greatest(v_stufe, coalesce(v_alt, 0))` — un palier ne redescend jamais et
+  `greatest` ne fait que MONTER : à J+3, une personne **jamais rappelée** reçoit le palier **2
+  directement**, sans passer par le palier 1. C'est exactement le « d'emblée sans palier 1 » demandé.
+- `l.336` : le titre `'Letzte Erinnerung: Schicht bestätigen'` quand `v_stufe = 2`.
+
+**Pourquoi « EN PROD » selon la convention de ce tableau** (en-tête : « mig. X = fichier
+supabase/migrations/X présent dans la prod ») : `git cat-file -e 86cba9abef:supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql`
+rend **0** — le fichier est présent à la référence de prod `86cba9abef`.
+**Limite dite franchement** : c'est une preuve de CONTENU, pas de déploiement. Que la fonction tourne
+réellement en prod se lit en prod, et cette fenêtre ne lit pas la prod ; le modérateur l'a lu le 14.11
+à 17:13Z du côté du cron (`team-anforderung-auto-erinnern` : 343 passages succeeded, 0 échec).
+
+**Témoin qui empêche le retour de l'erreur** : `src/__tests__/rappels-1114/p100-m-r1-letzte-erinnerung-d-emblee.test.js`
+(8 clauses, **8/8** mesurées le 14.11 à 18:59Z sur `m4/t41-sandkasten-1114@83792bbf4a`). Il ne code rien :
+il lit la migration et rougit si le seuil des 3 jours, le `greatest` ou le titre du palier 2 disparaissent.
+
+**Conséquence** : m-R1 n'est pas un trou de code, et aucune ligne n'est à écrire pour lui. Cela rejoint la
+décision du 12:05Z (« m-R1 est couvert ; L5 = la lecture seule ; pas de 3e étage, pas de texte "Letzte
+Erinnerung" ») et prive de base la note plus récente « reste m-R1 (code) », qui s'appuyait sur cette ligne
+d'audit fausse.
