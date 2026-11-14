@@ -14,3 +14,4 @@ Mesure M4 : mêmes fichiers joués sur la prod (86cba9abef), l'ancienne tête (c
 | w2-datenschicht P04 ×2 | vert | rouge | rouge | — | il faudrait régénérer echtzeitKarte.js ; la règle dure « jamais dans un lot » l'interdit ; rouge DÉCLARÉ, question posée au propriétaire. Conséquence : quelques clés relancent toutes les requêtes (au plus une fois par 15 s), pas de faute de donnée |
 | verw-c-sondes | absent | rouge | rouge | nav37 / porte | banc de lanceur (lanceur-sur.sh + SONDES_DIST), famille E66, ne se joue pas dans un vitest ordinaire |
 Build : vert.
+- 12:49Z : rollen-inventar-wache fermé au gel (m4/t39-rollen-1114 @158a2eebc2, quatre yeux SOCLE, 13/13). Gel = @cb0202b0ba.
