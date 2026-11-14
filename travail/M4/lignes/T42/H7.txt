@@ -1,0 +1,45 @@
+# H7 (42) · DEUX LIGNES, et aucune n'est App.jsx
+#
+# Pourquoi elles passent par le bus et non par ma branche : M4 (14.11 12:39Z,
+# condition 3) — src/modules/verwaltung/repository.js a déjà un écrivain au
+# train 41 (P43, repris par M5). Je n'y touche donc pas ; l'assembleuse applique
+# ces deux remplacements (E54).
+#
+# CE QU'ELLES FONT. `kv.uebersicht()` lit la Personalakte à CHAQUE passage, en
+# parallèle du reste. Pour un compte `mitarbeiter`, la base ne rend rien — la
+# politique juge cette lecture par `personal.akte_lesen` / `personal.select` :
+# c'est une requête perdue à chaque démarrage (K3 audit 04-13, registre TRAIN-42
+# l.46). Le module `akteNoetig()` répond « faut-il la demander ? ».
+#
+# RIEN NE CASSE SANS CES LIGNES. Sans elles, l'item H7 garde ses deux autres
+# morceaux (les 5 min du Profil) et la Personalakte se lit comme aujourd'hui.
+# Et AVEC elles, tant que `perf:akte_nur_mit_recht` n'est pas allumé,
+# `akteNoetig()` rend TOUJOURS true : le comportement est mot pour mot celui
+# d'avant. La clé est AUS par défaut, fiche docs/schalter/perf-akte-nur-mit-recht.md.
+#
+# PRUDENCE (c'est le coeur de l'item, et c'est dans akteNoetig.js, pas ici) : on
+# ne saute la lecture QUE quand on SAIT que le droit manque — droits chargés, un
+# acteur de session avec son drole, et ni l'un ni l'autre droit sous AUCUN de ses
+# roles (le serveur juge sur leur UNION, A03). Hors session la garde SE TAIT et
+# on lit, comme torwache rend null sans drole. Un doute fait lire.
+# `zusammenfuehren(norm(roh), null)` est un cas que le fichier connait deja :
+# `akteLesen()` rend null des que la Personalakte est hors de portee (F22b, l.489).
+#
+# ANCIENNES lues sur origin/m4/train41-cand-v2-1114 (le candidat 41 v2), le
+# 14.11 a 13:3xZ. Les deux sont des REMPLACEMENTS, aucune insertion.
+# Source : m4/t42-h7-1114 @1721ccb3de (module akteNoetig.js + bancs + fiche)
+# Banc du cote PERF : src/__tests__/perf-h7-1114/h7-boot-ma-sans-personalakte.test.js
+#   (11 cas : AUS mot pour mot, les deux noms de droit, l'UNION des roles, hors
+#    session, droits pas charges, demonstration, table fachee, aucun droit ecrit)
+
+src/modules/verwaltung/repository.js | 23
+--- ANCIENNE (exacte)
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
++++ NOUVELLE
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js"; import { akteNoetig } from "./akteNoetig.js";   /* H7 (42, PERF) · 04-13 : la Personalakte seulement si le compte peut la lire — fiche docs/schalter/perf-akte-nur-mit-recht.md, AUS par défaut */   // H3 (06.11.2026) : migrations du montage, lecture sûre
+
+src/modules/verwaltung/repository.js | 531
+--- ANCIENNE (exacte)
+    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteLesen()]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble
++++ NOUVELLE
+    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteNoetig() ? akteLesen() : null]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble · H7 04-13 : la Personalakte seulement si on peut la lire (AUS : akteNoetig rend toujours true)
