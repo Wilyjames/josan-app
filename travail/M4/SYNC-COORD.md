@@ -233,3 +233,7 @@ PROCHAINE ÉTAPE : kontrollen comparé, contrôlé, fusionné ; liens ; « gel 3
 ## 14:28Z — synchro des coordinateurs (M4 + M5)
 GEL 39 : kontrollen CONFORME (CTRL + témoin M4) ; fusionné en local @db9e585574, rejeu en cours, push dès que c'est vert ; puis liens régénéré, contrôle complet par CTRL, « gel 39 = ». SIGNAL de M5 : outil M4 kraftstoff-sans-source.mjs « non rangé » sur le gel (pas en prod, entré après cad) → à régler AU 39 par M4, banc demandé à M5. porte-escalier → 40 ; DIAG E66 ec6d92d53f → 41. Prod err24 : 0.
 PROCHAINE ÉTAPE : push du gel, liens, contrôle complet.
+
+## 14:47Z — synchro des coordinateurs (M4 + M5)
+GEL 39 POUSSÉ @db9e585574. Restent : liens (RAPPELS), kraftstoff-sans-source (M4), contrôle complet CTRL. 41 @0c36344ee6 conforme (SQL t41 + GF-04). Décidé : A22/P18 une ligne ; t12 clés client hors ETAT au 41 (A.mig) ; GF-06 MonatView = C1a ; ST-12 au 41 ; ST-14 au 42. Prod err24 : 0.
+PROCHAINE ÉTAPE : liens → contrôle complet → « gel 39 = » → staging → prod.
