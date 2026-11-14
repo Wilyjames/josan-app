@@ -378,6 +378,8 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
+// V-04 (rev-chat, 11.11) : à 390 px, le sous-titre d'une Abteilung prenait 5 lignes ; 2 au plus, le texte entier en title.
+const KOPF_ZWEI_ZEILEN = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" };
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
@@ -453,20 +455,20 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   // l'écran en a une ; à défaut, la bulle retirée reste visible et se
   // ré-écrit — le geste n'est donc pas terminal, ce que la règle du 04.09
   // exige de toute décision.
-  const sageRefus = (grund) => setHinweis(grund === "archiviert" ? "archiviert" : "nurLesen");
-  const speichereKorrektur = async (nachrichtId) => {
+  const sageRefus = useCallback((grund) => setHinweis(grund === "archiviert" ? "archiviert" : "nurLesen"), []);
+  const speichereKorrektur = useCallback(async (nachrichtId) => {
     const t = String(entwurf || "").trim();
     if (!t) return;
     let r; try { r = await konv.bearbeiten(nachrichtId, t, { nurLesen }); } catch (e) { console.warn("[chat] bearbeiten", e); setUmfrageFehlerText(tt("Das hat nicht geklappt — bitte erneut versuchen.")); return; } // 11.11 : l'échec se dit, le brouillon reste
     if (r && r.verboten) { sageRefus(r.verboten); return; }
     setBearbeite(null); setEntwurf(""); setHinweis(null); setUmfrageFehlerText("");
-  };
+  }, [entwurf, konv, nurLesen, tt, sageRefus]);   // rev-chat K3 : la porte est un useCallback (la relecture du fil ne la refait plus à chaque frappe)
   // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-29). Le 🗑 d'une bulle partait
   // sans un mot. Le geste est ATTÉNUÉ — le message reste visible, marqué
   // « Gelöscht », c'est le bon patron cité en §D de l'audit — donc pas de mot
   // d'irréversible ici : ce serait mentir dans l'autre sens. Mais un pouce
   // distrait sur un téléphone ne doit pas retirer la parole de quelqu'un.
-  const zieheZurueck = async (nachricht) => {
+  const zieheZurueck = useCallback(async (nachricht) => {
     const nachrichtId = nachricht && nachricht.id;
     // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la règle du 04.09 exige et
     // que la porte refuse désormais d'omettre. Avec `eingabe`, la boîte
@@ -485,7 +487,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (nachricht && nachricht.sprache && nachricht.sprache.id)
       spracheRepository.archivieren(nachricht.sprache.id).catch((e) => console.warn("[chat] sprache archivieren", e));
     setBearbeite(null); setHinweis(null);
-  };
+  }, [konv, nurLesen, tt, sageRefus]);
 
   const senden = async () => {
     const t = txt.trim();
@@ -618,6 +620,95 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
       : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
 
+  // rev-chat L1 (11.11, lenteur) : la saisie vit dans ce composant ; chaque lettre refaisait les 300 bulles (≈ 25 ms par
+  // frappe hors DOM, banc rev2-l1). La liste est gardée tant que rien de ce qu'une bulle lit n'a changé ; les gestes ✎/🗑/Speichern
+  // sont stabilisés par useCallback et lus directement (l'état du moment, sans effet à attendre).
+  const rkFest = useMemo(() => ({ von: rk.von, offen: rk.offen, setOffen: rk.setOffen, waehlen: rk.waehlen, gesten: rk.gesten, aus: rk.aus }),
+    [rk.von, rk.offen, rk.setOffen, rk.waehlen, rk.gesten, rk.aus]);
+  const { von: umVon, waehlen: umWaehlen, schliessen: umSchliessen } = um; const { von: terVon, zusagen: terZusagen, absagen: terAbsagen } = ter;
+  const blasen = useMemo(() => (
+        konv.list.length ? konv.list.map((m) => {
+          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
+          // messages « miens » quand les deux côtés étaient nuls/vides — le
+          // repli par le nom n'a de sens que si le nom du lecteur existe.
+          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
+          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
+          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
+          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
+          // etait dessine comme la bulle du lecteur. Quand le message NOMME
+          // son auteur par son id, cet id tranche seul ; le nom ne sert que
+          // s'il n'y a pas d'id a lire.
+          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
+          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
+          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
+          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
+          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
+          const korrigierbar = darfBearbeiten(m,
+            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache && !m.terminId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
+          return (
+            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rkFest.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
+              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
+              <div className="bub-t">
+                {m.dateiId
+                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
+                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
+                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
+                    homme se souviendrait d'une consigne que plus personne ne
+                    retrouve, et le doute retomberait sur lui. */}
+                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
+                  : m.sprache && m.sprache.id
+                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
+                  : m.terminId && terVon(m.terminId)
+                    ? <TerminKarte termin={terVon(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
+                        onZusagen={terZusagen} onAbsagen={terAbsagen} />
+                  : m.umfrageId && umVon(m.umfrageId)
+                    ? <UmfrageKarte um={umVon(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
+                        onWaehlen={umWaehlen} onSchliessen={umSchliessen} />
+                    : m.text}
+              </div>
+              <div className="bub-m">
+                {fmtZeit(m.ts)}
+                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
+                {korrigierbar && bearbeite !== m.id && (
+                  <span className="bub-akt no-print">
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
+                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
+                      onClick={() => zieheZurueck(m)}>🗑</button>
+                  </span>
+                )}
+              </div>
+              {korrigierbar && bearbeite === m.id && (
+                <div className="bub-edit no-print">
+                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
+                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
+                      accepte les retours à la ligne ; sa CORRECTION tenait sur
+                      une ligne d'`input`, où un message de trois lignes se lit
+                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
+                      pour ce cas exact. Shift+Entrée garde le retour à la
+                      ligne, comme dans le compose. */}
+                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
+                    aria-label={tt("Nachricht bearbeiten")}
+                    onChange={(e) => setEntwurf(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
+                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
+                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
+                </div>
+              )}
+              <ReaktionenUnter rk={rkFest} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />
+            </div>
+          );
+        }) : (
+          <div className="hint" style={{ marginTop: 12 }}>
+            {art === "direkt"
+              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
+              : art === "abteilung"
+                ? tt("Noch keine Nachricht")
+                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
+          </div>
+        )),
+  [konv.list, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt, zieheZurueck, speichereKorrektur]);
+
   return (
     /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles
        portaient déjà `ma-chat.nachricht.<id>` : une ancre CUITE, que rien ne
@@ -631,10 +722,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
        voyage à côté, en `data-id`. */
     <div className={"chatwrap" + (vollbild ? " chat-vollbild" : "")} data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
       <div className="chat-fil-head">
-        <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
+        <button className="linkbtn cfh-zurueck" aria-label={tt("Zurück")} onClick={onZurueck}>‹ <span className="cfh-zurueck-t">{tt("Zurück")}</span></button>{/* V-04 (rev-chat) : le mot se masque sous 480 px (feuille de A), le nom reste */}
         <div className="cfh-titel">
-          <b>{titel}</b>
-          <span className="fns">{untertitel}</span>
+          <b title={titel}>{titel}</b>
+          <span className="fns" title={untertitel} style={KOPF_ZWEI_ZEILEN}>{untertitel}</span>
         </div>
         {/* §16 : appel direct du destinataire d'une conversation privée. */}
         {art === "direkt" && partner && (partner.tel || partner.mail) && (
@@ -689,86 +780,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
       <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
-        {konv.list.length ? konv.list.map((m) => {
-          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
-          // messages « miens » quand les deux côtés étaient nuls/vides — le
-          // repli par le nom n'a de sens que si le nom du lecteur existe.
-          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
-          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
-          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
-          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
-          // etait dessine comme la bulle du lecteur. Quand le message NOMME
-          // son auteur par son id, cet id tranche seul ; le nom ne sert que
-          // s'il n'y a pas d'id a lire.
-          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
-          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
-          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
-          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
-          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
-          const korrigierbar = darfBearbeiten(m,
-            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache && !m.terminId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
-          return (
-            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
-              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
-              <div className="bub-t">
-                {m.dateiId
-                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
-                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
-                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
-                    homme se souviendrait d'une consigne que plus personne ne
-                    retrouve, et le doute retomberait sur lui. */}
-                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
-                  : m.sprache && m.sprache.id
-                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
-                  : m.terminId && ter.von(m.terminId)
-                    ? <TerminKarte termin={ter.von(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
-                        onZusagen={ter.zusagen} onAbsagen={ter.absagen} />
-                  : m.umfrageId && um.von(m.umfrageId)
-                    ? <UmfrageKarte um={um.von(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
-                        onWaehlen={um.waehlen} onSchliessen={um.schliessen} />
-                    : m.text}
-              </div>
-              <div className="bub-m">
-                {fmtZeit(m.ts)}
-                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
-                {korrigierbar && bearbeite !== m.id && (
-                  <span className="bub-akt no-print">
-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
-                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
-                      onClick={() => zieheZurueck(m)}>🗑</button>
-                  </span>
-                )}
-              </div>
-              {korrigierbar && bearbeite === m.id && (
-                <div className="bub-edit no-print">
-                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
-                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
-                      accepte les retours à la ligne ; sa CORRECTION tenait sur
-                      une ligne d'`input`, où un message de trois lignes se lit
-                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
-                      pour ce cas exact. Shift+Entrée garde le retour à la
-                      ligne, comme dans le compose. */}
-                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
-                    aria-label={tt("Nachricht bearbeiten")}
-                    onChange={(e) => setEntwurf(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
-                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
-                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
-                </div>
-              )}
-              <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />
-            </div>
-          );
-        }) : (
-          <div className="hint" style={{ marginTop: 12 }}>
-            {art === "direkt"
-              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
-              : art === "abteilung"
-                ? tt("Noch keine Nachricht")
-                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
-          </div>
-        )}
+        {blasen}
         <div ref={endRef} />
       </div>
 

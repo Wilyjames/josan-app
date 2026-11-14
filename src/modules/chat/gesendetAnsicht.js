@@ -34,6 +34,7 @@ export function urlaubArbeitstage(von, bis, sd = null) {
 }
 const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 /* AUDIT2-1113 A2-ma-13 : « gesendet am » = le jour de BERLIN de l'instant d'envoi (erstellt est un ISO UTC : 00:40 Berlin le 13.11 */ /* = 23:40Z le 12.11). Une date seule (« 2026-11-13 ») reste telle quelle. */ const sendeTag = (iso) => { const t = String(iso || ""); if (!/T\d{2}:\d{2}/.test(t)) return datum(t); const d = new Date(t); if (isNaN(d.getTime())) return datum(t); return datum(d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })); }; 
+
 export function gesendetKarte(a, sd = null) {
   const { st, res, mitte } = schritt(a.status);
   const von = datum(a.von), bis = datum(a.bis);
@@ -45,7 +46,7 @@ export function gesendetKarte(a, sd = null) {
     // audit 10.11.2026 · Urlaub M5 : deux congés en attente étaient indiscernables (« Urlaubsantrag · An Verwaltung ·
     // Gesendet » sans dates). La période, les jours ouvrés (lun–ven, comme l'Antrag) et le jour d'envoi se lisent sur la carte.
     tage: norm(a.typ) === "urlaub" && a.von ? urlaubArbeitstage(a.von, a.bis, sd) : null,   // P005-01 : 21.12.–04.01. = 9, pas 11 (25.12, 01.01)
-    schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
+    schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Ergebnis"],   // V-09 (rev-chat) : sans résultat, l'étape reste neutre ; « Erledigt » se lisait « réglé »
     st,
     abgelehnt: res === statusWort("abgelehnt"),
     // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund ;

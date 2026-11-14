@@ -49,7 +49,7 @@ import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
 import { logEreignis } from "../../lib/verlauf.js";
-import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // V-03 (rev-chat) : import DYNAMIQUE sous DEV, comme gruppen.js   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -196,6 +196,17 @@ export function istRejeuKollision(error) {
   const t = String(error.message || "") + " " + String(error.details || "");
   return /nachrichten_sende_schluessel_unique|sende_schluessel/i.test(t)
     && /duplicate|unique|bereits/i.test(t);
+}
+
+// V-03 (rev-chat, 11.11) : dans le monde palette (DEV, ?dev=ma&welt=palette), les fils annoncés par le seed Team
+// (SEED_MA_TEAM_B1.faeden[konvId]) montrent leurs messages, en plus de ceux qu'on y envoie. Rien n'est écrit au magasin.
+// paletteLaden est un import DYNAMIQUE sous DEV : en production il rend null, et le seed n'entre pas au bundle.
+async function mitPaletteFaden(konvId, liste) {
+  let faden;
+  try { const pm = await paletteLaden(); const pal = pm && pm.paletteTeam(); faden = pal && pal.faeden && pal.faeden[konvId]; } catch { faden = null; }
+  if (!Array.isArray(faden) || !faden.length) return liste;
+  const seed = faden.map((m, i) => ({ ...baueChatNachricht({ id: `pal-${slug(konvId)}-${i}`, text: m.text, vonName: m.von, vonId: m.von, ts: m.ts }), demo: true }));
+  return sortNachrichten({ messages: [...seed, ...liste.filter((m) => !String(m.id || "").startsWith("pal-"))] });
 }
 
 // ============================================================
@@ -382,12 +393,12 @@ const kv = {
   async nachrichten(konvId) {
     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
     const schonGelesen = vorrat ? await vorrat : null;
-    if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
+    if (schonGelesen) return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(schonGelesen)));
     const speicher = [];
     for (const id of await fadenIds(konvId)) {
       speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
     }
-    return sortNachrichten(zusammenLegen(speicher));
+    return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(speicher)));
   },
   async senden(konvId, msg) {
     // A5 — la règle du vide est PURE depuis le 02.09.2026 (les deux backends
@@ -877,7 +888,7 @@ const tables = {
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
-      .eq("konversation_id", kid).neq("autor_id", uid);
+      .eq("konversation_id", kid).or(`autor_id.is.null,autor_id.neq.${uid}`);   // S-KOMM-22 (rev-chat) : neq écartait autor_id NULL (compte supprimé) — ces messages n'étaient jamais non lus
     if (seit) q = q.gt("created_at", seit);
     // 02.09.2026 (agents) : un `count` undefined (requête refusée) devenait
     // « zéro non-lu ». Un refus n'est pas un zéro — on le dit.
