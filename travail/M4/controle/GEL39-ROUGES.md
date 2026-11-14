@@ -19,3 +19,4 @@ Build : vert.
 - 13:02Z : t36 e1 ×2 fermés au gel (M5 s-maplan37 @192241bef1, fixtures régénérées, t36 39/39). Gel = @2e374e8ba3.
 | lauf4/rueckweg-im-passage ×3 | vert | vert | ROUGE NEUF (f09c18d6d6 → 2e374e8ba3) | DIAG (branche kontrollen) | même cause probable que kontrollen ③ / motif ④⑤ : régénération du gate-sweep par M5 B (0a577fedab) ; source : s-wagons37b @8aefe73c3c |
 - 13:30Z : domaene Tankbeleg = non-défaut ; banc témoin VERLAUF @055d0426d1 fusionné. Gel = @8c2971bf27.
+- 13:36Z : w2-datenschicht P04 fermé au gel (echtzeitKarte.js régénéré une fois, accord du propriétaire 13:35Z, 23/23). Gel = @1d36fd43c5.
