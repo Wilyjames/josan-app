@@ -1202,3 +1202,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - VW-04 (41) T41/VW-04.txt recontrôlé : l.102 (avec eigeneBueroTage), 21835, 21898, 3289 IDENTIQUES au 41 @a7d49295c2 → CONFORME.
 - Hotfix abgerechnet : socle-reseau signale le DOUBLE SERVEUR (Wächter uk_bedarf, 20261111305000 l.82 repli gemeldet) → migration A.mig nécessaire pour « aucune Glocke » ; élargit le périmètre (« aucun autre fichier ») → décision M4.
 - ST-21 (42) m5/t42-st21-1114@b6c3ec29b9 : en attente des captures nav37 (après le hotfix).
+
+## 2026-11-14T22:55:25Z — passe 22:54Z : LENTEUR PROD après le 40 (M6.CTRL)
+- err24 prod +15 : 2 lignes, anciennes ou hors 40 (app_config déjà vue plusieurs fois ; dokumente_ketten_der_ids par anon = jeton expiré). Pas de rollback pour erreurs.
+- Piste M4 archivKvSperre (planung.js) : INACTIVE tant que read_from["planung:woche_archivieren"] n'est pas « an » (wocheArchivAn → false → aucune requête) ; cette clé n'a jamais été allumée (absente d'ALLUMAGES et de VERROU). Idem netzTot.js (clé start_wache_netz_tot AUS). → Piste peu probable ; à confirmer par PERF.
+- RETOUR DU FRONT à fd7fe7b181 : COMPATIBLE (contrôle par commande) — les révocations des 14 migrations portent sur des fonctions neuves ou non appelées par le front 39 (s2_aufbewahrung_purgen : seulement dans un inventaire de test) ; les triggers neufs (app_state buero_ueberlappung, zuweisungen d8, schicht_zeilen arbzg) restent côté serveur, communs aux deux fronts.
+- Hotfix abgerechnet : socle-reseau @18a7cf0c35 (client fait, 7 commits, E64 0) ; ajouts M4 0k6g (abMaId, textes « wie gemeldet », 3 cas) ; migration serveur à décider ; PASSE APRÈS la lenteur.
