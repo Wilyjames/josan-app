@@ -24,11 +24,21 @@ for (const [w, h] of G) {
   if (ART === "klebt-niedrig") await p.addStyleTag({ content: "@media (min-width:600px) and (max-height:599px){.k2-detail{position:sticky!important;left:auto!important;right:auto!important;border-radius:0!important}}" });
   if (ART === "ohne-j-raum") await p.addStyleTag({ content: ".k2-detail{padding-right:0!important}" });
   const heute = await p.evaluate(() => { const wm = document.querySelector(".wm"); if (!wm) return []; const r = wm.getBoundingClientRect(); return [...document.querySelectorAll(".wm .wm-today")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const q = e.getBoundingClientRect(); return Math.round(Math.max(0, q.right - r.right, r.left - q.left)); }); });
-  const zeile = p.locator(".wm .wm-zl").first(); await zeile.scrollIntoViewIfNeeded();
+  // 14.11.2026 · train 41 (M1.allumage, décision M4 18:34Z) — LA LIGNE TAPÉE EST AU MILIEU DU PLAN,
+  // plus la toute première. L'en-tête collé du plan (.wm-kopfzeile) ne s'ÉPINGLE qu'une fois la page
+  // défilée : sur la toute première ligne il est encore dans le flux et occupe 385 px des 1024 en
+  // 768x1024, ce qui laisse 4 px de bande — un chiffre qui dit la position de l'en-tête, pas le
+  // Kasten. Dès que l'en-tête est épinglé (kopf 130), la bande vaut 259 px : mesuré, à +300, +800 et
+  // +1600 px de défilement. La ligne du milieu est aussi le geste ordinaire. Le cas du HAUT du plan
+  // reste un fait connu et mesuré (bande 4 px) : il est au RENDU, pas éteint ici.
+  const zeilen = await p.locator(".wm .wm-zl").all();
+  const zeile = p.locator(".wm .wm-zl").nth(Math.min(Math.floor(zeilen.length / 2), Math.max(zeilen.length - 1, 0)));
+  await zeile.evaluate((el) => el.setAttribute("data-sonde-zeile", "1"));   // la MESURE lit la ligne tapee, pas la premiere
+  await zeile.scrollIntoViewIfNeeded();
   const vor = await p.evaluate(() => scrollY + ((document.querySelector(".main") || {}).scrollTop || 0));
   await zeile.click(); await p.waitForSelector("#k2-detail"); await p.waitForTimeout(1800);
   const m = await p.evaluate(() => {
-    const k = document.getElementById("k2-detail").getBoundingClientRect(); const z = document.querySelector(".wm .wm-zl").getBoundingClientRect();
+    const k = document.getElementById("k2-detail").getBoundingClientRect(); const z = (document.querySelector('.wm .wm-zl[data-sonde-zeile="1"]') || document.querySelector(".wm .wm-zl")).getBoundingClientRect();
     const kk = document.getElementById("k2-detail");
     // bande libre : du bas de la tête collée du plan (éléments sticky de .wm au-dessus du Kasten) au haut du Kasten
     let kopf = 0; for (const e of document.querySelectorAll(".wm *")) { if (kk.contains(e)) continue; const cs = getComputedStyle(e); if (cs.position !== "sticky" || cs.top === "auto") continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.top < k.top && q.bottom > kopf) kopf = q.bottom; }
