@@ -174,3 +174,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 13:25Z
 - M4 13:23Z : 433010 et 433130 ACCEPTÉES. La règle porte sur les DELETE : DELETE identiques à la prod, 0 ligne prod retirée, aucun DELETE dans les ajouts, chaque ajout tenu par son banc. La note de refus de 13:22Z est levée.
 - RAPPELS @7cfe050a34 (+1 banc ajout41b) annonce « E64 = 0 sur toute la branche ». FAUX par commande : 9 commits de e0744362ca..7cfe050a34 portent un trailer, dont 5 après 11:30Z. Corrigé auprès de RAPPELS.
+
+## 13:27Z — akteNoetig.js (ordre M4 13:26Z : aucune autre branche ne le crée ?)
+- Par commande, sur toutes les branches hors m3/* : akteNoetig.js existe sur 2 branches seulement.
+  - origin/fix/k3-ma-dokumente @0e909c3260 (K3, 30.10, pas en prod). Son rechte.js exporte rechteProfil (l.121).
+  - origin/m5/t41-c9-1114 @388b212188 (C9). Mêmes imports, mot pour mot.
+- PERF H7 (origin/m4/t41-perf-1114) ne porte PAS akteNoetig.js. Il n'est pas en prod (86cba9abef) non plus.
+- Lecture : C9 a repris le fichier de la vieille branche K3 sans l'export rechteProfil de rechte.js qui allait avec. D'où le build cassé.
