@@ -17,7 +17,7 @@ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 // 23.10.2026 · Wortlaut de Proprietaire — « uniquement et exclusivement en pdf ».
 // L'autorite du format est unique ; cet ecran ne recopie pas la regle.
-import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js";   /* P75 · QCM D9 (ln:foto_pdf) */
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -79,8 +79,8 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       // glisser-deposer et un sélecteur de téléphone passent à côté de lui.
       // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
       // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
-      await nurPdfPruefen(fs);
-      const ein = await einreichen(ziel, fs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
+      const pdfs = await lnFotosAlsPdf(fs); await nurPdfPruefen(pdfs);   // P75 · QCM D9 : sous AN ln:foto_pdf, une photo devient PDF avant ; AUS : fs tel quel
+      const ein = await einreichen(ziel, pdfs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
       toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
         : tt("Leistungsnachweis hochgeladen — danke!"));
@@ -263,11 +263,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
           23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en
           pdf ». L'`accept` vient de l'autorité du format, il ne se réécrit
           pas ici ; il ne garde rien non plus (`dateiWaehlen` garde). */}
-      <input ref={fileRef} type="file" accept={PDF_ACCEPT} multiple
+      <input ref={fileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} multiple
         style={{ display: "none" }} onChange={dateiWaehlen} />
 
       <div className="hint">
-        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
+        {lnFotoPdfAn() ? tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei oder als Foto hoch — ein Foto wird auf dem Gerät in ein PDF umgewandelt; das LN-Management prüft und hakt den LN auf der Baustelle ab.") : tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
       </div>
 
       {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et

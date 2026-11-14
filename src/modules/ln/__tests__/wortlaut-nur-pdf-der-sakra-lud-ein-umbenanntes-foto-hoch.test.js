@@ -144,7 +144,7 @@ describe("① `nurPdf` — le verdict se prend sur les octets", () => {
 describe("② `SakraLnBereich` — l'écran du Sakra ne propose plus que le PDF", () => {
   it("`accept` vient de l'autorité, et ne nomme plus `image/*`", () => {
     expect(SAKRA, "l'autorité est importée").toContain('from "../../../lib/dokument/nurPdf.js"');
-    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={PDF_ACCEPT}");
+    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT}");   // P75 · QCM D9 (14.11.2026, réécriture déclarée) : sous AUS ln:foto_pdf, PDF_ACCEPT seul
     expect(SAKRA, "plus aucune photo proposée au sélecteur").not.toContain('accept="image/*,application/pdf"');
     expect(PDF_ACCEPT).toBe("application/pdf,.pdf");
   });
