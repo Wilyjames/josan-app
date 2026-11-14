@@ -98,7 +98,7 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 | 48 | planung:arbzg_nacht = an | Juge le travail de nuit (ArbZG). | — (38/39) | — | arbzg-nacht.rouge | Wochenplan | D | HORS | choix 4_wochen/kalendermonat + jeton App.jsx |
 | 49 | unterkunft:meldung_status | Statut des signalements d'Unterkunft (T03 v2). | 38 (432590) | — | node 7270 | Unterkunft | A | HORS | jeton backup.js + 515 nav (répartition) |
 
-## COMPTAGES L4 (lignes 50–53) — à lancer par M4, staging puis prod, lecture seule, comptes seulement (aucun nom)
+## COMPTAGES L4 (lignes 50–53) — **REMPLACÉ par travail/M1.allumage/L4-COMPTAGES.sql (14.11 ~05:00Z ; la jointure rp.rolle = p.role ci-dessous était FAUSSE)** — ancien texte :, staging puis prod, lecture seule, comptes seulement (aucun nom)
 Rôle du compte = `profiles.role` ; droits = `role_permissions (rolle, permission)`. Comptes actifs = `aktiv is not false`. M4 vérifie les noms de colonnes avant (même réserve que L4-e42_40).
 ```sql
 -- l.50 material.ma_nicht_erhalten et l.51 kraftstoff.ma_doppel_lesen : comptes qui GAGNENT (les MA actifs)
