@@ -16,6 +16,19 @@ LES DEUX OUTILS DE MESURE sont deja sur ma branche m5/t41-plan-b-1114-r :
 Ils ne mesurent rien tant que les lignes ne sont pas posees — c'est voulu : un
 outil se lit et se rejoue, une mesure se date.
 
+LES DEUX OUTILS SONT RECALES SUR LA REGLE DU TRAIN 34, pas repris tels quels :
+la source les ecrivait en `require("playwright")` direct et sans porte. Le banc
+src/__tests__/sondes-garde/sonde-lauf.test.js l'interdit depuis le 12.11 —
+mesure : repris tels quels, il rougit 2 cas. Ils prennent donc chromium par
+scripts/lib/playwright-garde.mjs et commencent par scripts/sondes-garde/
+nur-vitest.cjs ; sentinelle verte, 7 cas. Lancement :
+  SONDE=scripts/css-mobil/wochenplan-kasten-klebt.mjs SONDE_ARGS="@BASIS /tmp/x.json [mutant]" \
+    bash scripts/profils-1111/lanceur-sur.sh node node_modules/vitest/vitest.mjs \
+      run src/__tests__/sondes-garde/sonde-lauf.test.js
+Toutes les mesures de ce dossier sont rejouees SOUS CETTE GARDE (piege M2 en
+place, « tentatives sortantes : 0 » a chaque fois), et donnent les memes
+chiffres que hors garde.
+
 CES MESURES SONT LES MIENNES, pas celles de la source.
 Je ne recopie pas les .json de coord/dispo-saldo-wochenplan : ils ont ete releves
 le 08.11 sur un AUTRE ecran. Je les ai rejoues le 14.11 sur un arbre detache du
