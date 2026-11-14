@@ -297,3 +297,22 @@ Un audit en lecture seule a relu tout le dossier contre DECISIONS et les boîtes
 - REFUSÉS par la garde de permission de LEUR session (publier un historique dans un dépôt), et ils ne l'ont pas contournée : ASM-40 (export local fait, 837 messages, relu) et DATENCENTER (export local fait, 466 messages, relu). Leur REPRISE est écrite et porte la substance. Pour qu'ils entrent au dépôt, il faut la permission du propriétaire DANS ces sessions. Sinon, la fenêtre neuve s'appuie sur la reprise.
 - VERLAUF : présent (@f864e32fc9). DIAG : écrit sur sa branche m4/t41-transfert-reprise-diag-1114 @8b2b014d06, recopié sur le bus par DIAG (demandé 17:44Z).
 - Outil durci 17:44Z (noms dans les slugs) ; DIAG repasse sa vérification sur tous les historiques.
+
+## 12. PASSATION SANS PERTE — protocole obligatoire avant tout archivage (propriétaire, 14.11 après 17:44Z)
+« Avant d'archiver, rassure-toi que toutes les fenêtres là-bas ont toutes les infos, sans perdre une information. M6 doit continuer exactement où M4 s'est arrêté. »
+Pour CHAQUE fenêtre X, dans cet ordre, sans sauter d'étape :
+1. **PRÊT X** (M6 → M4, bus) : M6.X a accusé (têtes d'origin, modèle conforme à la table, « REPRISE LUE », « VERLAUF LU » ou « verlauf refusé, reprise lue »).
+2. **GEL X** (M4 → ancienne X) : l'ancienne ne commence plus rien de neuf ; elle finit ou met en pause proprement le geste en cours.
+3. **FINAL X** (ancienne X) : elle pousse TOUT (git status propre, aucune branche locale non poussée, outils locaux sous travail/M4/outils-<X>/ ou controle/), puis AJOUTE à travail/M4/TRANSFERT/reprise/X.md une section « FINAL hh:mmZ » : branches@sha d'origin, le geste en cours et son point exact d'arrêt, la prochaine étape, les messages reçus non encore traités, ce qu'elle attend de qui. Elle répond à M4 « FINAL X @<sha du bus> ».
+4. **ACCUSÉ FINAL X** (M6.X → M6) : elle relit la section FINAL ; ses têtes = celles du FINAL ; elle redit en une ligne le geste en cours et la prochaine étape.
+5. **REPRIS X** (M6 → M4) : il cite le FINAL et l'ACCUSÉ FINAL. À partir de là, M6.X pousse.
+6. M4 vérifie en lecture (bus + têtes d'origin), puis SEULEMENT alors archive l'ancienne X.
+Ordre : CTRL d'abord (il tient le VERROU 39 : il le passe à M6.CTRL dans son FINAL, ou la prod 39 se fait avant), puis ASM-41-42, ASM-40, et les autres. Une fenêtre à la fois pour les couloirs du chemin critique ; les autres peuvent aller en parallèle.
+
+## 13. M4 À LA MINUTE (ce que M4 avait en vol au transfert, pour que M6 reprenne exactement)
+- PROD 39 : attend « VERROU prêt » de CTRL (nav37 : 60 captures 1440 + 2 cloche 390 sur fe28c08b14). Procédure : §4 et le texte du scheduled task M4 (copié ici) : (a) `REPO=<wt-gel39> LOGS=<logs> bash outils/m4/poser.sh production <liste pose39 = travail/M4/pose/logs, 030100 HORS prod>` ; relire le registre prod (seule 030100 absente) ; (b) `npm run deploy` dans le gel 39, curl https://josan-cockpit.de → index-B38gCppZ.js ; (c) err24 production ; (d) rendre le verrou ; (e) allumages 38 un par un (n°1, n°5 + `app_state_datei_waisen_berechnen()` tout de suite, n°6, n°7, n°8, notiz) selon controle/ALLUMAGES-38.md, chacun avec verrou CTRL et contrôle CSS avant, staging puis prod, err24 après ; puis lecture seule du résidu mn8 (compter seulement) ; informer le propriétaire. Qui : M4 si avant « REPRIS CTRL » ; sinon M6 avec le feu écrit de M4.
+- 15.11 après 01:30Z : vérifier le premier run de sicherung-taeglich (cron créé par 20261113432690) et la photo « taeglich ».
+- P107 / P1 P51 : quand le propriétaire a mis « P0 » sur les 2 Kästen Main KORIDOR de la KW47, M4 vérifie en lecture.
+- Routine 10 min de M4 (scheduled task « Synchro coordinateurs ») : M4 la garde pour la modération ; M6 a la sienne (PROMPT-M6 § routine).
+- Dernières décisions : DECISIONS-PROPRIETAIRE jusqu'à 17:42Z ; dernière synchro : SYNC-COORD 17:44Z.
+- Questions ouvertes au moment du transfert : aucune sans réponse (CTRL 17:43Z : toutes tranchées à 17:42Z).

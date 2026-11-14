@@ -303,3 +303,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 17:42Z · DÉCIDÉ ⑦ porte-rendu : correction 1 (schalterWort vrai + ensemble vide → NE SAIT PAS) par PERF au 41, puis cascade. Correction 2 et la fiche audit:mappe_pdf → TROUS.
 - 17:42Z · DÉCIDÉ I0 : le trou s'agrandit à 94 (I0-94-GESTES), un seul trou.
 - 17:42Z · Historiques ASM-40 et DATENCENTER : refusés par la garde de leur session ; pas de contournement. La reprise suffit ; ils entrent au dépôt seulement si le propriétaire le permet dans ces sessions.
+- 17:45Z · DÉCIDÉ (propriétaire : « rassure-toi que toutes les fenêtres là-bas ont toutes les infos … M6 doit continuer exactement où M4 s'est arrêté ») : protocole PRÊT → GEL → FINAL → ACCUSÉ FINAL → REPRIS → vérification M4 → archivage, une fenêtre à la fois (LISEZMOI §12). Aucun archivage hors de ce protocole. État de M4 à la minute : LISEZMOI §13.
