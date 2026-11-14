@@ -961,3 +961,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - H10 433760 : sans le grant, exécutable par postgres seul (ACL mesurée par PERF) ; les 3 sœurs accordent execute à service_role → M4 (a) aligner / (b) postgres seul. Reco (a).
 - HORS-LIGNE : fini (t40/t41 @a2c34dfba4, t42 @286c97045d). Règle du squash pour sw.js, _headers, vite.config.js (version HORS-LIGNE + ligne H8 DIAG).
 - VERLAUF : F8 (TRAIN-42 l.44) pas commencé → feu après la clause kunde et ⑦.
+
+## 17:29Z — ferme 4 du 40, kunde, P100
+- ASM-40 ferme 4 (18dd8c5534) : 498 joués, 487 verts, 11 rouges, tous dans lauf4. A (3, rouges aussi en prod) et B (5, déjà au gel 39) : pas neufs. C (7 fichiers neufs du 40) : cause lue dans le code, kontrollen.mjs l.475-477 (porte sans fiche → fehlendeFakten → tage {} → 0 geste). Pas de bisection : ASM-40 lit bericht.fehlendeFakten sur le 40, puis CTRL nomme les porteurs des fiches au 40. lot4-dispo absent du paquet 4 : à voir dans les paquets 1/2.
+- VERLAUF m4/t41-p52-kunde-1114 @a58cdfcf43 : 1 banc +26, E64 = 0, clause ⑧ (kunde) plus forte que a18 ⑤ (statistiker ajouté, mutant qui mord). CONFORME → 41 → cascade → retrait déclaré d'a18 du 42.
+- P100 (RAPPELS) : G4, m-S3b, b3-2, mn8 FAITES (avec shas) ; m-R1 PAS FAITE → feu de mesure. Résidu de données mn8 (avant le 29.10) dans TROUS, lecture en prod par M4.
+- ASM-41-42 : (i) confirmé (ETAT 189, t12 vert, push du 42).
