@@ -403,3 +403,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - M4 : documents générés régénérés à chaque gel (kontrollen DIAG ; carte, v10.loi, JOUBAR M4).
 
 ## 15:29Z — A11Y 5(c) edd793c20d : .sx-link retiré de P26 (clé existante smart.ziele_44), pas de clé neuve ; 7 cibles P26 restent sans clé → écart à la décision M4, soumis (reco accepter + (ii) clé P26 si règle AUS générale).
+
+## 15:31Z — bisection 41 (ASM) : banc-spielen → 60cd4d69f2 = bonne nouvelle (liste vide mesurée, DIAG f26c0df5f2 → 41) ; rollenlisten ⑥ → d9c0e7cda9 ligne P3 P68 (épingle texte périmée, AUS identique) ; fileindex → bf3d9a1ad9 VERLAUF 5C-R1 ; demo-welt-netz → 640a4ae931 SOCLE C5. 41 @f5001e8a38 (A22+base eabc9372b8, MT-09, P61 bancs, DIAG registre) conforme ; P67 renvoyé (banc écraserait P38 LU) ; règle siPose ? → M4. ASM : disque plein résolu.
