@@ -34,7 +34,7 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../lib/schalterKarte.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet", NACHWEIS_ZUSCHLAG_VERTRAG_TAG_SCHALTER = "lohn:nachweis_zuschlag_vertrag_tag", NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER = "lohn:nachweis_feiertag_unbezahlte_schicht", NACHWEIS_PAUSE_GELEBT_SCHALTER = "lohn:nachweis_pause_gelebt";   /* L19 (M1.ba-03) : la Pause imprimée = durée VÉCUE − net, comme netMinutes ; la nuit du changement d heure ne donne plus −0,5 h */ const nwSpanne = (von, bis, d, alt) => { const a = nwParseHM(von), b = nwParseHM(bis); const s0 = d && a != null ? minutenSeitBasis(d, 0, a) : null, e0 = d && b != null ? minutenSeitBasis(d, b <= a ? 1 : 0, b) : null; return s0 != null && e0 != null && e0 > s0 ? e0 - s0 : alt; };   /* M1.ba-03 11.11.2026 : L14 / L15 (audit M2 lohn.md), interrupteurs AUS (paie), docs/schalter/lohn-ba03-l14-l15.md */ const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { grundlohnLinie } from "./grundlohnVersionen.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { lohngruppeZeile, azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { grundlohnLinie } from "./grundlohnVersionen.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { lohngruppeZeile, azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -1162,12 +1162,12 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       von: b.von || "", bis: b.bis || "" });
     bueroImMonat++;
   }
-  const jeTag = (von, bis, f) => {
-    if (!von) return;
+  const jeTag = (von, bis, f, einzelTagGilt = false) => {   // P1 P21 (lohn:algo_okt_1114, AUS) : `einzelTagGilt` — ein EINZELNER, ausdrücklich datierter Tag (Einweisung am Samstag) zählt auch am Wochenende
+    if (!von) return; const einzeln = einzelTagGilt && algoOktAn() && String(bis || von).slice(0, 10) === String(von).slice(0, 10);
     const ende = [String(bis || von), `${monat}-31`].sort()[0], start = [String(von), `${monat}-01`].sort()[1];   // N3 (c-lohn1, 11.11) : borné au mois (un Antrag « bis 9999 » coûtait 18 s), mêmes jours rendus
     for (let d = new Date(start + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
       const wd = d.getDay();
-      if (wd === 0 || wd === 6) continue;           // Werktage
+      if ((wd === 0 || wd === 6) && !einzeln) continue;           // Werktage
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
@@ -1180,7 +1180,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
-    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // 23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
+    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag }), true); // P1 P21 : ein einzelner Schulungstag am Wochenende zählt (unter AUS nicht) ·  23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
   }
   // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
   //  Wortlaut 152, correction de Proprietaire, qui PRIME sur le défaut de la grille
@@ -1221,7 +1221,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     const iso = String(f || "");
     if (iso.slice(0, 7) !== monat) continue;
     const d = new Date(iso + "T00:00:00");
-    if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
+    if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; /* Werktage */ if (algoOktAn() && ((/^\d{4}-\d{2}-\d{2}/.test(String(ma && ma.eintritt || "")) && iso < String(ma.eintritt).slice(0, 10)) || (/^\d{4}-\d{2}-\d{2}/.test(String(ma && ma.austritt || "")) && iso > String(ma.austritt).slice(0, 10)))) continue;   // P1 P21 (AUS) : kein Feiertag vor dem Eintritt / nach dem Austritt
     if (!gearbeitet) gearbeitet = einsatzTageVon(nwSchalter(NACHWEIS_FEIERTAG_UNBEZAHLTE_SCHICHT_SCHALTER) ? (einsaetze || []).filter((e) => !(e && e.lohnZaehltNicht)) : einsaetze, ma && ma.name, monat);   // L15 (AN) : une Schicht que la paie ne compte pas (`lohnZaehltNicht`) n est pas un jour travaillé — le férié payé du Vollzeit reste
     if (gearbeitet.has(iso)) continue;   // ① travaillé : heures réelles + FZ
     out.push({ datum: iso, kuerzel: "Feiertag", stunden: lnFeiertag && !bueroSeite ? 8 : stundenProTag, ...(bueroSeite ? { buero: true } : {}) }); // LN-ABGLEICH : Baustelle 8 h · ③ (② chantier chômé : RIEN — sans jour Büro la boucle ne tourne pas)

@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
 import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze, bueroKeineStundenText, bueroBeginnGleichEnde } from "./bueroPlausi.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "../../lib/lohnEntscheide1111.js"; import { bueroAussendienstDazu, bueroAussendienstDatev } from "./bueroAussendienst.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag · 09.11.2026 LN-OPTIMIERUNG ⑦b : VMA Außendienst Büro
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -233,7 +233,7 @@ const _roh = {
     if (sperre) throw new Error(sperre); if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von, bis })) throw new Error(bueroKeineStundenText({ von, bis }));   // 11.11.2026 · ENTSCHEID (G), Schalter lohn:entscheide_1111_beginn_ende (AUS = wie heute) : Beginn = Ende wird ABGELEHNT — auch mit getippter Stundenzahl (bueroPlausi.js)
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
-      : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
+      : Math.round((netMinutes(von, bis, algoOktAn() ? (datum || null) : undefined) / 60) * 100) / 100;   // P1 P21 (lohn:algo_okt_1114, AUS) : MIT dem Tag — die Pausenregel des Tages ; AUS = ohne Tag wie bisher
     if (!(net > 0)) throw new Error(bueroKeineStundenText({ von, bis, stunden })); bueroStundenGrenze(net);   // 11.11 : 07:00–07:00 nennt seine Ursache (bueroPlausi.js) · W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
@@ -424,7 +424,7 @@ const _roh = {
     const uhr = (x) => String(x || ""), uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis)) && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis))), stundenGetippt = stunden != null && stunden !== "" && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert); const net = stundenGetippt   /* P052-1 (interrupteur lohn:buero_korrektur_uhr, AUS) : l'écran préremplit « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre recopié ne prime plus — les heures suivent l'horaire ; une Std. TAPÉE (différente de l'ancienne) reste prioritaire */
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
-        ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
+        ? Math.round((netMinutes(neuVon, neuBis, algoOktAn() ? (neuDatum || null) : undefined) / 60) * 100) / 100   // P1 P21 (AUS) : der Tag der Korrektur
         : (+e.stunden || 0);
     if (!(net > 0)) throw new Error(bueroKeineStundenText({ von: neuVon, bis: neuBis, stunden: stundenGetippt ? stunden : null })); bueroStundenGrenze(net);   // 11.11 : Beginn = Ende genannt · W1-d (16-H1) : dieselbe Grenze bei der Korrektur
     const jetzt = new Date().toISOString();
