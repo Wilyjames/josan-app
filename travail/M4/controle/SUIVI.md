@@ -994,3 +994,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 17:36Z — 40 : groupe C levé, 433000
 - ASM-40 : sur l'arbre figé 18dd8c5534, fehlendeFakten = 3 (abwesenheitTor.ausDurchfuehrungErledigen, gfLeitlinienRepository.speichern, lnManagementRepository.tankbelegDateiWiederherstellen) ; sur la tête du 40 @21fd57d120, fehlendeFakten = 0, tage = 16 (fiches 88723899cf, 8f006db6c7, b036af68fc du gel 39). Les 11 lauf4 rejoués : 7 verts / 4 rouges ; groupe C entièrement VERT ; restent kontrollen ① (au gel), liens ⑧ (B), leser-anker ⑬, liens ⑦, sceaux-morts ② (A, rouges en prod). 0 rouge neuf.
 - A.mig 433000 / t17 : NON voulu en prod, c'est un artefact du monde du banc (_welt.js recharge l'instantané du 03.11, sans le semis ② de 433000). ACTE refusé (il serait faux). Feu : une ligne dans _welt.js comme droits-fuites/_basis.js l.51 + mesure des 10 bancs avant/après.
+
+## 17:36Z — A5 cascadé, diagnostic ⑦
+- 41 @b581e09414 (+ 7ff78affff), 42 @4ed0c1aed5 (cascade), E64 = 0, 1038. CONFORME.
+- Diagnostic ⑦ (VERLAUF) : porte-rendu.mjs l.293-302, clés reconnues seulement en _SCHALTER + littéral ; faux vert muet si schalterAn( est présent et l'ensemble vide. 109 sites neufs, 99 invisibles ; 13 clés client hors vue (toutes avec fiche) ; audit:mappe_pdf sans fiche (dette d'avant le gel). Reco CTRL : correction 1 par PERF au 41 ; correction 2 et audit:mappe_pdf → TROUS. Décision M4.
+- VERLAUF : feu de lecture + plan pour F8 (TRAIN-42 l.44).
