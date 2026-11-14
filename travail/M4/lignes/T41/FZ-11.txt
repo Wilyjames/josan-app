@@ -1,0 +1,12 @@
+# T41 · FZ-11 (A#41-bis : « Verbrauch Bus » peut être vidé) — 1 ligne de src/legacy/App.jsx
+# Déposé par M1.a2-ma (couloir C6a), ordre M5 …dm3p. Source : a/u-app3-d-1111 @204b040fc4 (commit 1f2e70e3de, partie A#41-bis seule).
+# Base des numéros : candidat gel 39 e0744362ca. On REMPLACE la ligne entière. 1 ligne : App.jsx 1 ; styles.js, roles.js, backup.js 0.
+# Nouvelle ligne = celle de la source, à l'octet. Lecteurs vérifiés : l.12465 affiche `+sd.verbrauchBus||12` (vide → 12, comme avant).
+# Le reste de la source (T-08 maId, T-02 Passwort, AV-18, RETEST-216) N'EST PAS FZ-11 : hors de ce fichier.
+# Banc à porter dans la branche : src/__tests__/u-app3-1111/flotte-a41bis-verbrauch-bus.test.js (source 6d65f7ae7d). Interrupteur : aucun (plan : —).
+
+## ligne 12471 — FZ-11
+FICHIER: src/legacy/App.jsx
+LIGNE: 12471
+ANCIENNE:         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
+NOUVELLE:         onChange={e=>setStammdaten({...sd,verbrauchBus:e.target.value===""?"":+e.target.value})}/></label>
