@@ -42,3 +42,8 @@ Gel candidat actuel : origin/m4/train39-gel-1114 @e4e81dda84 (pas de code dessus
 - P24 : clé entscheidungen:quelle_label AUS OUI (fiche docs/schalter + ligne ETAT-CIBLE.json).
 - P19 : CLIENT seul (ma-profil/meineDokumente.js, ProfilMaquette.jsx) ; le SQL est le lot E7 d'A.mig (433010 → 432970 → 432980 → 432990 → 433050, numéros et md5 gardés) ; je ne pose aucun SQL ; commit A.mig transmis après le gel.
 - meineDokumente : décidé, ma-profil/.
+
+## E5 (train 41) — 12 lignes de ProfilMaquette.jsx (M5 …7ibz, M4 …n9j7), après le jeton E5 de M4
+- Source a/lot-c-sid-1111 @5a6fe4a7e4. Sur ProfilMaquette.jsx : 14 commits de la source absents du gel candidat (rev-ma-profil 1–9, mod-ma-profil 3–7) ; écart gel → source sur ce fichier : +27 / −58 lignes.
+- La liste EXACTE des 12 lignes n'est ni dans PLAN-2 l.101 ni dans travail/M4/controle/SUIVI.md (ligne P2 E5 : « ? ») → demandée à M5.
+- ma-profil/ = zone M3 (C-MA-b) : à confirmer que je pose ces 12 lignes moi-même (M4 le dit) alors que P19 client passe par M3.
