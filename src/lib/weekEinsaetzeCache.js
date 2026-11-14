@@ -15,7 +15,7 @@
 //  longueur en place, l'entrée est recalculée.
 // ============================================================
 import { weekEinsaetze } from "./woche.js";
-import { einsatzWeltStand } from "./einsatzWelt.js";
+import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./ohnePauseSchicht.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
 import { istEntwurf } from "./wocheEntwurf.js";
 
 const CACHE = new WeakMap();
@@ -29,7 +29,7 @@ const kopie = (e) => (e && typeof e === "object"
 export function weekEinsaetzeGemerkt(week) {
   // Un brouillon de geste (wocheAendern) change pendant le geste : jamais en cache.
   if (!week || typeof week !== "object" || istEntwurf(week)) return weekEinsaetze(week);
-  const stand = einsatzWeltStand();
+  const stand = einsatzWeltStand() + (ohnePauseSchichtAn() ? 0.5 : 0);   // hotfix 13.11 : AN/AUS fait partie de la clé (le stand est entier, +0.5 ne peut pas se confondre)
   const blocks = week.blocks;
   const n = Array.isArray(blocks) ? blocks.length : -1;
   let c = CACHE.get(week);

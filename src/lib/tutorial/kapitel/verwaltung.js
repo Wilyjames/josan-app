@@ -28,8 +28,7 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
         satz: "Die Vorschau zeigt die Nachweise, die bald ablaufen, und die Schichten, die sie betreffen." },
       { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen",
         satz: "Ein Tipp auf eine Zeile öffnet den Unterlagenkasten dieser Person." },
-      { id: "dokument", anker: "verwaltung.dokument", geste: "lesen",
-        satz: "Jeder Nachweis steht mit Typ, Datum und Stand. Die Farbe des Kastens folgt dem Stand." },
+      { id: "dokument", anker: "verwaltung.dokument", geste: "lesen", satz: "Jeder Nachweis steht mit Typ, Datum und Stand. Die Farbe des Kastens folgt dem Stand." },
       { id: "status", anker: "verwaltung.dokument.status", geste: "lesen",
         satz: "Die Pastille sagt, wie lange er noch gilt. Dreißig Tage vorher warnt die App, sieben Tage vorher sperrt sie." },
     ],
@@ -50,6 +49,7 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
         satz: "Der Unterlagenkasten zeigt die Nachweise einer Person." },
       { id: "wahl", anker: "verwaltung.ma-wahl", geste: "lesen",
         satz: "Wähle zuerst die Person. Ihr Kasten öffnet sich darunter." },
+      { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen", satz: "Ein Tipp auf eine Zeile der Übersicht wählt die Person auch.", beweis: { art: "anker_da", anker: "verwaltung.dokument-neu" } },   // 11.11.2026 (audit, mesuré à l'écran) : sans personne choisie, ni « Dokument hinzufügen » ni le formulaire n'existent ; un toucher sur une ligne de l'Übersicht choisit la personne.
       { id: "neu", anker: "verwaltung.dokument-neu", geste: "tippen",
         satz: "„Dokument hinzufügen“ öffnet das Formular.",
         beweis: { art: "anker_da", anker: "verwaltung.dokument-form" } },
@@ -70,10 +70,10 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
     titel: "Einen Nachweis prüfen",
     wozu: "Ein erfasster Nachweis ist noch kein geprüfter. Die Prüfung sagt, dass jemand das Original gesehen hat.",
     schritte: [
+      { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen", satz: "Wähle zuerst die Person: ein Tipp auf ihre Zeile öffnet ihren Unterlagenkasten.", beweis: { art: "anker_da", anker: "verwaltung.dokument" } },   // 11.11.2026 (audit, mesuré à l'écran) : une pièce n'est à l'écran qu'une fois la personne choisie.
       { id: "dokument", anker: "verwaltung.dokument", geste: "lesen",
-        satz: "Öffne den Nachweis, den du prüfen willst." },
-      { id: "geprueft", anker: "verwaltung.dokument-geprueft", geste: "lesen",
-        satz: "„Geprüft“ heißt: du hast das Original gesehen, und es stimmt. Dein Name und die Uhrzeit stehen dabei." },
+        satz: "Suche den Nachweis, den du prüfen willst." },
+      { id: "geprueft", anker: null, geste: "lesen", satz: "„Geprüft“ heißt: du hast das Original gesehen, und es stimmt. Der Knopf steht nur bei einem Nachweis, der noch nicht geprüft ist. Dein Name und die Uhrzeit stehen dabei." },   // 13.11.2026 (M3, poste 23) : le bouton « Geprüft » n'existe que pour une pièce pas encore prüft (VerwaltungBereich.jsx).
       { id: "unklar", anker: "verwaltung.dokument-unklar", geste: "lesen",
         satz: "„Unklar“ hält fest, dass eine Frage offen ist. Der Nachweis bleibt sichtbar, mit diesem Vermerk." },
       { id: "vorschau", anker: "vorschau.verwaltung", geste: "lesen",

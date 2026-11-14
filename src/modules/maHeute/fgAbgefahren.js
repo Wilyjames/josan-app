@@ -1,0 +1,20 @@
+// AUDIT2-1113 (remarque de la fiche M1.a2-ma, OUI M1 08:10Z) — Heute « Fahrgemeinschaft: Ich komme? · bis heute Abend »
+// restait pour une voiture d'AUJOURD'HUI déjà partie (départ passé). Interrupteur read_from["heute:fg_abgefahren_weg"] = "an"
+// (docs/schalter/heute-fg-abgefahren-weg.md). AUS (Standard, Prod) : rien ne change. EIN : la voiture du jour dont l'heure
+// de départ (fixée, sinon recommandée) est passée n'est plus une tâche « Ich komme? ». Les autres jours ne bougent pas.
+import { schalterAn } from "../../data/backendFlag.js";
+import { isoDay } from "../../lib/dates.js";
+
+export const FG_ABGEFAHREN_SCHALTER = "heute:fg_abgefahren_weg";
+export const fgAbgefahrenAn = () => { try { return schalterAn(FG_ABGEFAHREN_SCHALTER); } catch { return false; } };
+const zwei = (n) => String(n).padStart(2, "0");
+
+/** `fg` (fgOffen) sans les voitures du jour déjà parties — seulement sous EIN. Même horloge que isoDay (l'appareil). */
+export function ohneAbgefahrene(fg, zeit, an = fgAbgefahrenAn()) {
+  if (!an || !(zeit instanceof Date) || isNaN(zeit)) return fg;
+  const tag = isoDay(zeit), jetztHM = `${zwei(zeit.getHours())}:${zwei(zeit.getMinutes())}`;
+  return (fg || []).filter((f) => {
+    const ab = String((f && (f.abfahrtZeit || f.abfahrtEmpfohlen)) || "");
+    return !(String((f && f.datum) || "").slice(0, 10) === tag && /^\d{2}:\d{2}$/.test(ab) && ab <= jetztHM);
+  });
+}

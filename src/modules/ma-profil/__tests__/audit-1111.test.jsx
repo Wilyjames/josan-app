@@ -106,7 +106,7 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
 
   it("A3 mot de passe : le réseau LÈVE → un mot à l'écran, le bouton redevient actif ; double tap → un seul appel", async () => {
     const p = props();
-    tippe(p, "pw1", "geheim123"); tippe(p, "pw2", "geheim123");
+    tippe(p, "pw1", "geheim12345"); tippe(p, "pw2", "geheim12345");   // 11 caractères : le plancher est 10 (T-02b, AuthGate.jsx:974) ; ce banc teste la panne réseau, pas la longueur
     spy.pw.mockRejectedValueOnce(new Error("Failed to fetch"));
     await expect(knopf(Profil(p), /Passwort speichern|^…$/)[0].props.onClick()).resolves.not.toThrow();
     expect(p.toast).toHaveBeenCalledWith("Failed to fetch", "warn");
