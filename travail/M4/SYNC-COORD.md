@@ -422,7 +422,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - DÉCIDÉ : lnp3 ratifié pour A23/A24 ; D16 = (a). E4-04 → TROUS. P50 relancé (0c57aeeb6b) : comptes inchangés.
 - err24 0.
 
-## 21:25Z · M4 modérateur
+## 21:24Z · M4 modérateur
 - ARRÊT 32rc de M6 LEVÉ : le hotfix est au gel 40 @5fc8653fd6 en cerises -x (4d57afa948, e4f0a1111d, 8537f1aa97, 5e49d6b5d4) ; dispo.js = fd7fe7b181 + bloc ⑥ P36. Fausse alerte (test d'ascendance sur des cerises).
 - kontrollen DIAG FAIT sur 5fc8653fd6 (146/146, fehlendeFakten 0). nav37 attendu vers 22:00Z. M3 : B9 OUI DIAG.
 - err24 0.
