@@ -14,7 +14,7 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
@@ -171,9 +171,9 @@ const laufenderMonat = () => {
 const monatGeschlossen = (rec) => !!rec && rec.status !== "offen";
 
 const wennOffen = async (monat) => {
-  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
+  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {}); const sicher = !sperreFailClosedAn() || sperrSicher(BUERO_ABSCHLUSS_KEY, { streng: true });   // part P1 P27 (lohn:sperre_failclosed, AUS) : une lecture pas sûre n'ouvre pas, même hors ligne ; AUS = sicher, la ligne d'avant
   const rec = ab && ab[monat];
-  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
+  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`); if (!sicher) { sperreUnbekanntMelden(BUERO_ABSCHLUSS_KEY, monat); throw sperreUnbekanntFehler(tt("Büro-Monat"), monat); }   // part P1 P27
 };
 
 const _roh = {
@@ -216,8 +216,8 @@ const _roh = {
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
-  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!bueroEchtesDatum(datum)) throw new Error(tt("Datum ungültig"));   // L05 (M1.ba-03b) : un jour du CALENDRIER — « 2026-02-31 » n'existe pas   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
+  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null, sammel = null }) {   // part P1 P30 : `sammel` (Monat übernehmen en un envoi)
+    if (Array.isArray(sammel) && bueroSammelAn()) return eintragenVieleRoh(sammel, { akteur }); if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!bueroEchtesDatum(datum)) throw new Error(tt("Datum ungültig"));   // L05 (M1.ba-03b) : un jour du CALENDRIER — « 2026-02-31 » n'existe pas   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -1464,3 +1464,72 @@ async function freigabeTuer(e) {
 }
 /** Les heures d'une cloche, à l'allemande : « 7,5 » — jamais « 7.5 ». */
 const fh = (h) => String(Math.round((+h || 0) * 100) / 100).replace(".", ",");
+
+// ============================================================
+//  14.11.2026 · part P1 P30 (couloir LE-a, lohnein ; écrite par LM, écrivain de buero.js) — 16-M6
+//  « MONAT ÜBERNEHMEN » EN UN ENVOI, derrière buero:monat_uebernehmen_sammel (AUS).
+//  Source fix/k3-sperre-failclosed (f497b31eec, 94583ad99d, 3bbcae7ccc, 42ab6cff8b), partie buero.js.
+//  Le calendrier appelait `eintragen` jour après jour (≈ 21 × 5 allers-retours par homme). Sous AN,
+//  `eintragen({ sammel, akteur })` passe ici : les MÊMES gardes une fois par mois et par homme (verrou,
+//  Freigabe), chaque journée jugée comme `eintragen` (source connue, heures > 0 et ≤ borne, chevauchement
+//  sous P23, clef d'envoi ou contenu identique dans la minute → la ligne existante), UNE écriture, UNE trace.
+//  Rend `{ geschrieben: [ligne…], fehler: [{ datum, message }] }`. AUS : `sammel` est ignoré (comme avant).
+// ============================================================
+export const BUERO_SAMMEL_SCHALTER = "buero:monat_uebernehmen_sammel";
+function bueroSammelAn() { try { return p30SchalterAn(BUERO_SAMMEL_SCHALTER); } catch { return false; } }
+async function eintragenVieleRoh(eintraege, { akteur } = {}) {
+  // La pièce déjà écrite que ce geste REJOUE, ou null — les deux gardes de `eintragen` :
+  // la clef d'envoi, sinon (sans clef) le contenu entier dans la minute.
+  const schonGeschrieben = (ein, alt) => {
+    if (ein.clientRequestId) return alt.find((x) => x && x.clientRequestId === ein.clientRequestId) || null;
+    const jetztMs = Date.parse(ein.ts);
+    const wie = (x) => String(x == null ? "" : x).trim();
+    const gleicherInhalt = Number.isFinite(jetztMs) && alt.find((x) => x && !x.geloescht && !x.clientRequestId
+      && Math.abs(jetztMs - Date.parse(x.ts)) <= 60000 && x.maId === ein.maId && x.datum === ein.datum && +x.stunden === ein.stunden
+      && wie(x.von) === wie(ein.von) && wie(x.bis) === wie(ein.bis) && wie(x.notiz) === wie(ein.notiz)
+      && (x.quelle == null ? null : x.quelle) === (ein.quelle == null ? null : ein.quelle));
+    if (gleicherInhalt) return gleicherInhalt;
+    return null;
+  };
+  const liste = Array.isArray(eintraege) ? eintraege : [];
+  const fehler = [], neu = [], geschrieben = [];
+  const tor = new Map();   // "monat|maId" → message du refus, ou null
+  const alt = await _roh.alle();
+  const ts = new Date().toISOString();
+  for (const e of liste) {
+    const datum = String((e && e.datum) || "");
+    try {
+      if (!e || !e.maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+      if (e.quelle != null && !BUERO_QUELLEN.includes(e.quelle)) throw new Error(tt("Unbekannte Quelle"));
+      const monat = datum.slice(0, 7), torKey = monat + "|" + e.maId;
+      if (!tor.has(torKey)) {
+        let grund = null;
+        try { await wennOffen(monat); } catch (err) { grund = err.message; }
+        if (!grund) grund = await lohnRepository.freigabeSperre({ monat, mitarbeiterId: e.maId });
+        tor.set(torKey, grund || null);
+      }
+      if (tor.get(torKey)) throw new Error(tor.get(torKey));
+      const net = e.stunden != null && e.stunden !== ""
+        ? Math.max(0, +e.stunden || 0)
+        : Math.round((netMinutes(e.von || "", e.bis || "", algoOktAn() ? datum : undefined) / 60) * 100) / 100;   // P1 P21 (AUS) : comme eintragen
+      if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : la même borne que eintragen
+      const ruf = String(e.clientRequestId || "").trim() || null;
+      const ein = { id: rid(), maId: e.maId, datum, von: e.von || "", bis: e.bis || "", stunden: net, notiz: e.notiz || "", akteur: akteur || "Lohnbüro", ts };
+      if (e.quelle != null) ein.quelle = e.quelle;
+      if (ruf) ein.clientRequestId = ruf;
+      const schon = schonGeschrieben(ein, [...alt, ...neu]);   // même adresse que `eintragen` : clef d'envoi, sinon contenu entier dans la minute
+      if (schon) { geschrieben.push(schon); continue; }
+      bueroUeberlappungGrenze([...alt, ...neu], ein);   // P1 P23 (W1D.1, AUS) : comme eintragen, journée par journée
+      neu.push(ein); geschrieben.push(ein);
+    } catch (err) { fehler.push({ datum, message: err.message }); }
+  }
+  if (neu.length) {
+    await sSet(BUERO_KEY, [...alt, ...neu]);
+    const tage = neu.map((x) => x.datum).sort();
+    await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: akteur || "Lohnbüro",
+      ref: `${neu[0].maId}|${tage[0]}..${tage[tage.length - 1]}`,
+      details: { anzahl: neu.length, stunden: Math.round(neu.reduce((s, x) => s + x.stunden, 0) * 100) / 100, tage, sammel: true } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+  }
+  return { geschrieben, fehler };
+}
