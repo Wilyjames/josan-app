@@ -1,0 +1,377 @@
+
+> josan-app@0.0.0 deploy:staging
+> npm run build && node scripts/deploy-guard.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc && node scripts/deploy-zeuge.mjs
+
+
+> josan-app@0.0.0 build
+> vite build && node scripts/ocr-assets.mjs && node scripts/sw-version.mjs
+
+vite v8.1.4 building client environment for production...
+[2Ktransforming...✓ 2831 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                          12.06 kB │ gzip:     5.55 kB
+dist/assets/lnw-fwd-DnRDOy4n.pdf                         30.29 kB
+dist/assets/baustellen-checkliste-XS3Lh0jJ.pdf           88.36 kB
+dist/assets/interne-baustellenkontrolle-xh6xu8hD.pdf    231.13 kB
+dist/assets/lnw-infrago-C1TqNTUE.pdf                    267.22 kB
+dist/assets/pdf.worker.min-CLrFZWeq.mjs               1,312.45 kB
+dist/assets/KraftstoffEinstieg-BbvDHG6s.css               0.55 kB │ gzip:     0.23 kB
+dist/assets/LnManagementView-WSeqCGlK.css                 0.92 kB │ gzip:     0.35 kB
+dist/assets/KraftstoffLeitstand-BNvNwP51.css              1.51 kB │ gzip:     0.63 kB
+dist/assets/ZentraleBand-BTCMFGta.css                     2.71 kB │ gzip:     0.58 kB
+dist/assets/geteilt-ma-Ccfcqumn.css                      10.07 kB │ gzip:     2.08 kB
+dist/assets/TeamMaB1-BQnvfZbU.css                        16.48 kB │ gzip:     3.48 kB
+dist/assets/App-CMQ5Xuwx.css                             30.11 kB │ gzip:     6.53 kB
+dist/assets/geteilt-CDCyJfyI.css                        179.78 kB │ gzip:    26.80 kB
+dist/assets/pdf.worker.min-B4zcPW5M.js                    0.06 kB │ gzip:     0.08 kB
+dist/assets/krankDfSchalter-Bg-KwVjB.js                   0.16 kB │ gzip:     0.15 kB
+dist/assets/nachweisSammelPdf-DFtASYIN.js                 0.50 kB │ gzip:     0.38 kB
+dist/assets/dateiWarteIdb-BbKElS47.js                     1.00 kB │ gzip:     0.52 kB
+dist/assets/laden-BwjCxpor.js                             1.01 kB │ gzip:     0.51 kB
+dist/assets/rolldown-runtime-DAXXjFlN.js                  1.26 kB │ gzip:     0.70 kB
+dist/assets/MaterialAusgabeRueckgabe-CrWdgXgF.js          1.60 kB │ gzip:     0.80 kB
+dist/assets/kundenmodus-gastgeber-52bHBaFH.js             1.82 kB │ gzip:     0.82 kB
+dist/assets/ErsatzSimulation-52Nro4iA.js                  1.93 kB │ gzip:     0.86 kB
+dist/assets/ausDurchfuehrung-CwXRpXcp.js                  2.09 kB │ gzip:     1.11 kB
+dist/assets/liesZeile-Fqaq6Jfk.js                         2.37 kB │ gzip:     1.22 kB
+dist/assets/MaterialVerbrauchsart-jYJCncEu.js             2.60 kB │ gzip:     1.28 kB
+dist/assets/MaNkErklaerungen-CEO_X-5I.js                  2.65 kB │ gzip:     1.13 kB
+dist/assets/MaSchlank-Ch2D61yL.js                         2.66 kB │ gzip:     1.35 kB
+dist/assets/faulVorladen-CqtTZY3T.js                      3.00 kB │ gzip:     1.12 kB
+dist/assets/DispoGruppeProfil-DGxyjGY2.js                 3.02 kB │ gzip:     1.23 kB
+dist/assets/WochePruefen-C2EUVdP6.js                      3.06 kB │ gzip:     1.27 kB
+dist/assets/AssistentFrageSpaet-S_6Adsfb.js               3.09 kB │ gzip:     1.43 kB
+dist/assets/ZentraleBand-DlKnuQoe.js                      3.18 kB │ gzip:     1.35 kB
+dist/assets/demoWeltOktober-BiNrmdOp.js                   3.28 kB │ gzip:     1.16 kB
+dist/assets/MeineUnterschriften-BgKIG6Mb.js               3.46 kB │ gzip:     1.54 kB
+dist/assets/zip-Bglu61PB.js                               3.51 kB │ gzip:     1.68 kB
+dist/assets/DispoTeamLeiste-B6zzNHZO.js                   3.57 kB │ gzip:     1.58 kB
+dist/assets/bueroNachweisPdf-CfI96HOE.js                  3.70 kB │ gzip:     2.01 kB
+dist/assets/registerNachfuehrung-zJOM72ao.js              3.84 kB │ gzip:     1.42 kB
+dist/assets/notfallSakra-C4cUrqO-.js                      3.96 kB │ gzip:     1.73 kB
+dist/assets/maKatalog-wKElqzBR.js                         3.97 kB │ gzip:     1.77 kB
+dist/assets/KennzahlenSchirm-Dnl0DvHP.js                  3.97 kB │ gzip:     1.61 kB
+dist/assets/LohnkostenAblage-BSfBHsKr.js                  4.60 kB │ gzip:     1.83 kB
+dist/assets/MaTeamKanaele-DEJuf9An.js                     4.76 kB │ gzip:     2.14 kB
+dist/assets/DispoPosteingang-Dc2D4vXc.js                  5.35 kB │ gzip:     2.03 kB
+dist/assets/export-Dw9ZSNHq.js                            5.84 kB │ gzip:     2.49 kB
+dist/assets/nachweisPaketDokument-CWE9VrSo.js             6.46 kB │ gzip:     2.74 kB
+dist/assets/GeoLauf-DoJPQe1U.js                           7.61 kB │ gzip:     3.01 kB
+dist/assets/SaatPanel--4ZXN8Rn.js                         7.73 kB │ gzip:     3.01 kB
+dist/assets/MaterialLage-DlIOfFQl.js                      7.97 kB │ gzip:     2.47 kB
+dist/assets/ImportVorschau-aVFz9681.js                    8.59 kB │ gzip:     2.87 kB
+dist/assets/DispoAnforderungen-BKudpeEW.js                9.24 kB │ gzip:     3.07 kB
+dist/assets/LagerAbgleich-tJ7xnodR.js                     9.45 kB │ gzip:     2.81 kB
+dist/assets/SakraLnBereich-Ckhvkx1u.js                    9.46 kB │ gzip:     3.36 kB
+dist/assets/planFolger-DhdX6it2.js                       10.00 kB │ gzip:     3.99 kB
+dist/assets/KonditionenGueltigAb-AIVFkPO3.js             10.25 kB │ gzip:     3.28 kB
+dist/assets/KundenStammdaten-W0ZrsaJ_.js                 10.57 kB │ gzip:     3.22 kB
+dist/assets/demoWeltRest-BTsaYUrP.js                     10.57 kB │ gzip:     4.29 kB
+dist/assets/MitteilungenZentrale-BgGmWgHA.js             10.81 kB │ gzip:     3.82 kB
+dist/assets/SchwarzesBrett-DEbrE90E.js                   12.08 kB │ gzip:     4.01 kB
+dist/assets/VertragsWochenstunden-yeqvaZgr.js            12.16 kB │ gzip:     4.27 kB
+dist/assets/FunktionsListe-DzB1pO-e.js                   12.29 kB │ gzip:     3.67 kB
+dist/assets/MaDokument-eSsKud9J.js                       12.34 kB │ gzip:     4.76 kB
+dist/assets/MaterialLageVerbrauch-B2lb4lMn.js            12.36 kB │ gzip:     3.35 kB
+dist/assets/MaSonstigeAntraege-CEjOePsM.js               14.14 kB │ gzip:     4.60 kB
+dist/assets/excel-CROma5FK.js                            15.53 kB │ gzip:     6.40 kB
+dist/assets/LnDossier-Dl60AhIG.js                        16.46 kB │ gzip:     4.85 kB
+dist/assets/QmUebersicht-DoiAUS4Y.js                     16.72 kB │ gzip:     4.90 kB
+dist/assets/src-BHyPwket.js                              17.24 kB │ gzip:     7.31 kB
+dist/assets/SakraMappe-YsVfzvTE.js                       17.48 kB │ gzip:     4.15 kB
+dist/assets/AufgabeSchirm-CNDyici0.js                    17.80 kB │ gzip:     5.23 kB
+dist/assets/AssistentPanel-e-A7y_I-.js                   18.62 kB │ gzip:     6.09 kB
+dist/assets/AbwesenheitenView-XXH_dPti.js                19.86 kB │ gzip:     6.64 kB
+dist/assets/SonstigeAntraegeBereich-ynGqgPFQ.js          20.74 kB │ gzip:     5.76 kB
+dist/assets/DossierSchirm-CU8yp_CV.js                    21.11 kB │ gzip:     6.10 kB
+dist/assets/KatalogSchirm-Ce68d3As.js                    21.49 kB │ gzip:     6.29 kB
+dist/assets/KraftstoffBereich-C56b4zAP.js                22.17 kB │ gzip:     6.64 kB
+dist/assets/DurchfuehrungBoard-DVpTF2zk.js               22.34 kB │ gzip:     6.89 kB
+dist/assets/VerlaufView-CeuaS_3T.js                      26.32 kB │ gzip:     8.84 kB
+dist/assets/NkRegister-CLt7orxp.js                       26.72 kB │ gzip:     6.96 kB
+dist/assets/purify.es-B9QMXtAM.js                        26.93 kB │ gzip:    10.70 kB
+dist/assets/StellungnahmeBereich-73M7EsXY.js             29.64 kB │ gzip:     7.40 kB
+dist/assets/jspdf.plugin.autotable-GudEMuKW.js           29.92 kB │ gzip:     9.54 kB
+dist/assets/AuditMappe-BIUVm__D.js                       30.13 kB │ gzip:     9.19 kB
+dist/assets/dispoImport-DERrKfB9.js                      31.48 kB │ gzip:    11.33 kB
+dist/assets/MaterialMaEinstieg-DpiEOMR_.js               32.08 kB │ gzip:     8.94 kB
+dist/assets/demodata-DejFDC_S.js                         33.02 kB │ gzip:    11.86 kB
+dist/assets/PlanungsPanel-CHibkJrh.js                    38.34 kB │ gzip:    10.43 kB
+dist/assets/KraftstoffEinstieg-BueSqwBG.js               43.08 kB │ gzip:    11.89 kB
+dist/assets/LageMitarbeiter-BNNhGl7s.js                  43.80 kB │ gzip:    12.80 kB
+dist/assets/TeamleiterBereich-DRrERcSj.js                51.94 kB │ gzip:    13.06 kB
+dist/assets/GfCockpit-CJ722Sa8.js                        55.73 kB │ gzip:    16.64 kB
+dist/assets/DispoTeamPanel-DYtrNexK.js                   60.08 kB │ gzip:    19.18 kB
+dist/assets/BaustellenPostfach-CIyHhcOl.js               63.25 kB │ gzip:    19.19 kB
+dist/assets/ProfilMaquette-Ba21JFgd.js                   67.22 kB │ gzip:    21.13 kB
+dist/assets/FahrgemeinschaftBereich-D86BTuPW.js          68.08 kB │ gzip:    17.46 kB
+dist/assets/MaterialModulKopf-B5YltN_M.js                74.00 kB │ gzip:    19.31 kB
+dist/assets/TeamMaB1-C6I6WKLR.js                         76.05 kB │ gzip:    24.14 kB
+dist/assets/PhaseCSchirme-CdPB4GEV.js                    87.31 kB │ gzip:    25.12 kB
+dist/assets/DiagnoseView-DiUtNuDL.js                    104.87 kB │ gzip:    31.57 kB
+dist/assets/LnManagementView-Bdu7JP-H.js                105.80 kB │ gzip:    29.23 kB
+dist/assets/DatencenterView-BkJjH-fY.js                 117.73 kB │ gzip:    34.05 kB
+dist/assets/MaterialVerfolgung-BVv1Cixz.js              117.84 kB │ gzip:    31.77 kB
+dist/assets/FuhrparkBereich-BVBTQvnl.js                 122.18 kB │ gzip:    30.01 kB
+dist/assets/jsQR-c9YJYQxs.js                            129.99 kB │ gzip:    47.51 kB
+dist/assets/KraftstoffLeitstand-C251_lPh.js             136.69 kB │ gzip:    37.11 kB
+dist/assets/ProjekteBereich-BxhAiNBz.js                 140.34 kB │ gzip:    36.53 kB
+dist/assets/VerwaltungBereich-CBOI33cy.js               145.09 kB │ gzip:    36.41 kB
+dist/assets/index.es-CTh_J1ng.js                        151.36 kB │ gzip:    48.90 kB
+dist/assets/UnterkunftBereich-BNp5p_Rf.js               196.58 kB │ gzip:    51.29 kB
+dist/assets/html2canvas-CNGsUNfu.js                     199.56 kB │ gzip:    46.78 kB
+dist/assets/TeamChat-3MFKbCmx.js                        210.11 kB │ gzip:    63.77 kB
+dist/assets/sharepoint-DWQ5-vvx.js                      233.55 kB │ gzip:    59.10 kB
+dist/assets/LohnBereich-DBts3BcC.js                     283.36 kB │ gzip:    78.20 kB
+dist/assets/geteilt-ma-DnQXaJw4.js                      284.26 kB │ gzip:    82.61 kB
+dist/assets/AssistentFrage-DpcGhmRp.js                  317.78 kB │ gzip:    75.10 kB
+dist/assets/jspdf.es.min-eB1B68rL.js                    392.21 kB │ gzip:   126.15 kB
+dist/assets/original-DXdUtS16.js                        442.30 kB │ gzip:   183.78 kB
+dist/assets/vendor-start-DKqgc0Fa.js                    476.33 kB │ gzip:   138.05 kB
+dist/assets/index-CcEQojFT.js                           476.46 kB │ gzip:   147.62 kB
+dist/assets/pdf-uYSg1H-T.js                             482.53 kB │ gzip:   146.00 kB
+dist/assets/vendor-wPocRn7S.js                          543.67 kB │ gzip:   179.35 kB
+dist/assets/exceljs.min-BSnPgFSx.js                     929.90 kB │ gzip:   256.47 kB
+dist/assets/geteilt-spaet-fopSVK7S.js                 1,063.75 kB │ gzip:   309.11 kB
+dist/assets/App-DhzgVUZD.js                           1,590.79 kB │ gzip:   491.36 kB
+dist/assets/seiten-abdeckung-DQ-BkuS0.js              1,684.84 kB │ gzip:   252.82 kB
+dist/assets/stil-Co_ItpXy.js                          1,844.27 kB │ gzip:   314.92 kB
+dist/assets/gate-sweep-TLPn8ASH.js                    3,686.87 kB │ gzip:   249.85 kB
+dist/assets/geteilt-DkduQRGk.js                       4,084.04 kB │ gzip: 1,309.79 kB
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/storage.js, src/supabase.js, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/schonUnterwegsStreng.js, ... but also statically imported by src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/planLeerTuer.js, src/data/repositories/planung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentation/repository.js, src/modules/fuhrpark/abzugTuer.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/components/RichtigstellungMarke.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dokument/ablage.js, src/lib/lnPapier.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialVerfolgung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, src/modules/abwesenheit/components/UrlaubAenderungen.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+✓ built in 7.02s
+✓ Moteur OCR posé dans dist/ocr/ : 8 fichiers
+✓ Service Worker étampé : build CcEQojFT
+✓ Build unique vérifié : il porte les deux mondes (uvtruhrykxkvjutbzkup.supabase.co, sbiwnyrmfroabvnbjslj.supabase.co) et choisit par l'hôte — publication « staging » (josan-app-staging).
+✓ Deux clefs distinctes présentes (index-CcEQojFT.js) — jamais imprimées.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.162.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 172 files from the assets directory /home/user/hls/dist
+🌀 Starting asset upload...
+🌀 Found 97 new or modified static assets to upload. Proceeding with upload...
++ /assets/krankDfSchalter-Bg-KwVjB.js
++ /assets/kundenmodus-gastgeber-52bHBaFH.js
++ /assets/liesZeile-Fqaq6Jfk.js
++ /assets/MaSchlank-Ch2D61yL.js
++ /assets/WochePruefen-C2EUVdP6.js
++ /assets/demoWeltOktober-BiNrmdOp.js
++ /assets/bueroNachweisPdf-CfI96HOE.js
++ /assets/maKatalog-wKElqzBR.js
++ /assets/MaTeamKanaele-DEJuf9An.js
++ /assets/nachweisPaketDokument-CWE9VrSo.js
++ /assets/MaterialLage-DlIOfFQl.js
++ /assets/LagerAbgleich-tJ7xnodR.js
++ /assets/KonditionenGueltigAb-AIVFkPO3.js
++ /assets/MitteilungenZentrale-BgGmWgHA.js
++ /assets/VertragsWochenstunden-yeqvaZgr.js
++ /assets/MaterialLageVerbrauch-B2lb4lMn.js
++ /assets/LnDossier-Dl60AhIG.js
++ /assets/AufgabeSchirm-CNDyici0.js
++ /assets/SonstigeAntraegeBereich-ynGqgPFQ.js
++ /assets/KraftstoffBereich-C56b4zAP.js
++ /assets/NkRegister-CLt7orxp.js
++ /assets/dispoImport-DERrKfB9.js
++ /assets/PlanungsPanel-CHibkJrh.js
++ /assets/LageMitarbeiter-BNNhGl7s.js
++ /assets/DispoTeamPanel-DYtrNexK.js
++ /assets/FahrgemeinschaftBereich-D86BTuPW.js
++ /assets/PhaseCSchirme-CdPB4GEV.js
++ /assets/DatencenterView-BkJjH-fY.js
++ /assets/KraftstoffLeitstand-C251_lPh.js
++ /assets/UnterkunftBereich-BNp5p_Rf.js
++ /assets/geteilt-ma-DnQXaJw4.js
++ /assets/index-CcEQojFT.js
++ /assets/geteilt-DkduQRGk.js
++ /assets/nachweisSammelPdf-DFtASYIN.js
++ /assets/ErsatzSimulation-52Nro4iA.js
++ /assets/MaterialVerbrauchsart-jYJCncEu.js
++ /assets/faulVorladen-CqtTZY3T.js
++ /assets/AssistentFrageSpaet-S_6Adsfb.js
++ /assets/MeineUnterschriften-BgKIG6Mb.js
++ /assets/registerNachfuehrung-zJOM72ao.js
++ /assets/KennzahlenSchirm-Dnl0DvHP.js
++ /assets/DispoPosteingang-Dc2D4vXc.js
++ /assets/GeoLauf-DoJPQe1U.js
++ /assets/ImportVorschau-aVFz9681.js
++ /assets/SakraLnBereich-Ckhvkx1u.js
++ /assets/KundenStammdaten-W0ZrsaJ_.js
++ /index.html
++ /assets/FunktionsListe-DzB1pO-e.js
++ /assets/MaSonstigeAntraege-CEjOePsM.js
++ /assets/QmUebersicht-DoiAUS4Y.js
++ /assets/AssistentPanel-e-A7y_I-.js
++ /assets/DossierSchirm-CU8yp_CV.js
++ /assets/DurchfuehrungBoard-DVpTF2zk.js
++ /assets/StellungnahmeBereich-73M7EsXY.js
++ /assets/MaterialMaEinstieg-DpiEOMR_.js
++ /sw.js
++ /assets/TeamleiterBereich-DRrERcSj.js
++ /assets/BaustellenPostfach-CIyHhcOl.js
++ /assets/MaterialModulKopf-B5YltN_M.js
++ /assets/DiagnoseView-DiUtNuDL.js
++ /assets/MaterialVerfolgung-BVv1Cixz.js
++ /assets/ProjekteBereich-BxhAiNBz.js
++ /assets/TeamChat-3MFKbCmx.js
++ /assets/AssistentFrage-DpcGhmRp.js
++ /assets/geteilt-spaet-fopSVK7S.js
++ /assets/MaterialAusgabeRueckgabe-CrWdgXgF.js
++ /assets/ausDurchfuehrung-CwXRpXcp.js
++ /assets/MaNkErklaerungen-CEO_X-5I.js
++ /assets/DispoGruppeProfil-DGxyjGY2.js
++ /assets/ZentraleBand-DlKnuQoe.js
++ /assets/DispoTeamLeiste-B6zzNHZO.js
++ /assets/notfallSakra-C4cUrqO-.js
++ /assets/LohnkostenAblage-BSfBHsKr.js
++ /assets/export-Dw9ZSNHq.js
++ /assets/SaatPanel--4ZXN8Rn.js
++ /assets/DispoAnforderungen-BKudpeEW.js
++ /assets/planFolger-DhdX6it2.js
++ /assets/demoWeltRest-BTsaYUrP.js
++ /assets/SchwarzesBrett-DEbrE90E.js
++ /assets/MaDokument-eSsKud9J.js
++ /assets/excel-CROma5FK.js
++ /assets/SakraMappe-YsVfzvTE.js
++ /assets/AbwesenheitenView-XXH_dPti.js
++ /assets/KatalogSchirm-Ce68d3As.js
++ /assets/VerlaufView-CeuaS_3T.js
++ /assets/AuditMappe-BIUVm__D.js
++ /assets/demodata-DejFDC_S.js
++ /assets/KraftstoffEinstieg-BueSqwBG.js
++ /assets/GfCockpit-CJ722Sa8.js
++ /assets/ProfilMaquette-Ba21JFgd.js
++ /assets/TeamMaB1-C6I6WKLR.js
++ /assets/LnManagementView-Bdu7JP-H.js
++ /assets/FuhrparkBereich-BVBTQvnl.js
++ /assets/VerwaltungBereich-CBOI33cy.js
++ /assets/LohnBereich-DBts3BcC.js
++ /assets/original-DXdUtS16.js
++ /assets/App-DhzgVUZD.js
+Uploaded 32 of 97 assets
+Uploaded 64 of 97 assets
+Uploaded 97 of 97 assets
+✨ Success! Uploaded 97 files (69 already uploaded) (2.24 sec)
+
+Total Upload: 0.35 KiB / gzip: 0.25 KiB
+Uploaded josan-app-staging (5.19 sec)
+Deployed josan-app-staging triggers (0.61 sec)
+  https://josan-app-staging.josan-cockpit.workers.dev
+Current Version ID: 98832758-afe5-42b4-b8c4-98e16fc6344d
+✓ Témoin écrit : le staging a reçu index-CcEQojFT.js (95cd3f36f8) à 2026-11-15T00:31:00.775Z.
+  La porte de production l'acceptera pendant trente minutes.
