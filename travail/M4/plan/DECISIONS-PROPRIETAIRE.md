@@ -817,3 +817,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 22:17Z M4 : essai à blanc NOMS-A : fiche prête ; M4 le joue dans un répertoire jetable hors dépôt, sauvegarde effacée, rien commité. SAUVEGARDE-HORS-DEPOT inscrit APRES-43 (haute), à proposer au propriétaire pour le 45.
 
 - 22:22Z M4 : NOMS-1 + 1 ligne .gitignore pour les sauvegardes KW44 de staging (CTRL dkn5). Démo géométrie acceptée ; WM-CI-1280 → APRES-43.
+
+- 22:58Z M4 : VERDICT PROD 41 CONFORME (CTRL nw09). FEU M4 écrit SOUS RÉSERVE de la phrase du propriétaire (« corrections de M3 » ne couvre pas le 41). Jeu complet du 42 autorisé à partir.
