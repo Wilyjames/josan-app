@@ -684,3 +684,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 @32654c5e88 CONFORME (C11/C12/B10) ; 3 réserves NAV37 → VERLAUF ; H9 EIN = perf:ma_heute_wartet → NAV37.
 - 44 : ROLLEN CONFORME (tamis retiré) ; NOMS-A p1 CONFORME, p2 option (2) (lecture de la seule ligne dispo:import_namen) ; démo @2f5dc17e2c.
 - Prod : err24 3 info + 1 « Invalid login credentials » (mot de passe mal tapé) ; téléphone 19 paires.
+
+## Synchro M4 22:10Z
+- 41 : kopf41b fini (73/73, 0 rouge neuf) ; restent tr.014.m.03, tr.027, pglite ② ; verdict ~22:30Z.
+- 42 @32848c024f CONFORME (P106 part 1 posé, oubli ASM) ; nav37-korrektur CONFORME ; 5.2 → APRES-43.
+- 44 : NOMS-1 @947b29934a CONFORME (forme A) ; pas de ligne ETAT-CIBLE (OUI retiré) ; essai à blanc import par M4 au staging du 44 ; ROLLEN @56837895db CONFORME.
+- Prod : err24 2 info ; téléphone 25 paires.
