@@ -47,3 +47,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T11:17:28Z | LENTEUR M3.urgence A1+A2 PRODUCTION (@3a9200d2d4) — VERROU M4 RENDU | prod 11:17:00Z ; err24 0,1 h voir ligne ; cerise OBLIGATOIRE au 41 et au 42 : 034dec9652, 3a9200d2d4. |
 | 2026-11-15T11:24:41Z | LENTEUR M3.urgence A3 recherche (@ff9364274e, sur la prod 3a9200d2d4) STAGING — VERROU M4 | banc s6 5/5 ; leser-anker ⑪ rouge AUSSI sur 3a9200d2d4 (vérifié M4) ; App.jsx 2 lignes remplacées (jeton déclaré par M3). Prod : phrase du propriétaire. |
 | 2026-11-15T11:36:26Z | LENTEUR M3.urgence A3 recherche (@ff9364274e) PRODUCTION — VERROU M4 | phrase du propriétaire « J'autorise la mise en prod de la correction de la recherche du Wochenplan ». |
+| 2026-11-15T11:37:12Z | A3 PRODUCTION (@ff9364274e) — VERROU M4 RENDU | prod 11:36:50Z ; cerise OBLIGATOIRE 41/42 : ff9364274e. |

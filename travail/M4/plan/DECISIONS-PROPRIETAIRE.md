@@ -677,3 +677,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - La boucle de présence (98 kv_zeilen_setzen sur la même ligne plan:praesenz, ≈394 ms, 2 min 10 s) : M3.urgence PRIORITÉ 1 aussi (effet de présence de PlanEdit relancé en boucle, à prouver au banc).
 - Double démarrage 11:20:57/11:21:02 : page de l'ancien build servie par le cache, juste après la prod de 11:17. Attendu après un déploiement ; à remesurer sur une ouverture hors déploiement.
 - Gel 41 (zbl7, avis CTRL) : OUI. PN-08 → réparation d'écrivain (entrée INVENTAR K4) par M1.liaison-m3 via M5, 1 commit, contrôle CTRL. UK-10 → gate-sweep régénéré UNE fois en fin de 41 par DIAG (outil lauf4), commit à part, contrôle CTRL (seuls des numéros de ligne bougent) ; UK ×5 poussé juste avant. Rien ne glisse.
+
+## 11:37:12Z · PROD FAITE — recherche du Wochenplan (@ff9364274e)
+- Phrase du propriétaire. Prod 11:36:50Z. Cerise OBLIGATOIRE 41/42 : ff9364274e.
