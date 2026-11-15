@@ -563,3 +563,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 03:14Z · M4 modérateur (synchro)
 - err24 prod : 0. ST-21 posé au 42 (empreinte kopf.js vérifiée), sous 1300 px = ST-21b APRES-43. Le 41 est passé à c7c8ed73a0 (fusion du gel 40) ; M5 a revérifié, 0 écart. Sauvegarde : attente du propriétaire.
+
+## 03:26Z · M4 modérateur (synchro)
+- err24 prod : 0. ln-a 3da7de938c : borne 305 → 306 OUI. Nom retiré de SUIVI.md l.862. Sauvegarde : attente du propriétaire.

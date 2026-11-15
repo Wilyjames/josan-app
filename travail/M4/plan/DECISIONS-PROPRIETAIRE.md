@@ -544,3 +544,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - On pose ST-21 tel quel au 42 (ASM), à condition que la tête de M5 porte le blob b979bce625 de kopf.js (empreinte vérifiée par CTRL).
 - La largeur sous 1300 px N'EST PAS ajoutée au 43 : c'est hors programme. Elle est déjà inscrite dans APRES-43 sous le nom ST-21b (02:53Z), avec la piste suivante : trouver quelle @media définit --rf-kopf-unten.
 - La sauvegarde attend toujours l'accord EXPLICITE du propriétaire, et aucun feu n'est donné.
+
+## 03:26Z · DÉCIDÉ (M4) · ln-a et noms sur le bus
+- gs0-d2 ④ : la borne passe de 305 à 306 → OUI. La fiche FAKTEN zuruecksetzen ajoute 1 NOTIFICATION, ce qui est légitime ; le précédent est le 41 (+2 fiches uk, OUI à 17:15Z). allumage la pose ; contrôle CTRL.
+- NOMS SUR LE BUS (incident M5 la80) : SUIVI.md l.862 (écrit par M4) citait un nom de persona de démo. Il est RETIRÉ à 03:26Z. Le message 4smh d'allumage citait 3 noms : sa copie est à nettoyer par son écrivain. L'historique git n'est PAS réécrit (pas de force-push, règle dure) ; c'est noté comme écart.
+- Rappel à TOUTES les fenêtres : aucun nom de personne, même pour dire qu'une personne est absente. On écrit des rôles ou des ids.
+- Les prénoms du Drehbuch dans kontrollen.mjs du 41 (l.2448-2453) sont antérieurs : inscrits dans TROUS (NOMS-KONTROLLEN-DREHBUCH), à remplacer par des rôles dans un lot suivant.
