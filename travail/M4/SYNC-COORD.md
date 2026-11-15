@@ -593,3 +593,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 05:07Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. DÉCIDÉ la règle des prénoms dans kontrollen.mjs (12 fiches → rôle NAMEN ; les jours ne partent qu'après). Envoyé à M6, M6.diag et M6.ctrl. VW-05 : s-noms37 travaille, M5 apportera la preuve. Sauvegarde : attente du propriétaire.
+
+## 05:19Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. VW-05 : OUI pour les 2 gardes (preuves de M5 et CTRL @e3de98470b). DÉCIDÉ : la migration qui élargit le CHECK kaskaden_art_liste part au 41, avec VW-05 (numéro par A.mig, écrite par a3-sql). Sauvegarde : attente du propriétaire.
