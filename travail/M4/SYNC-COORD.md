@@ -629,3 +629,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Frise 13 : pas de régression (reconnexion après 25 min, 6,8 s depuis le token).
 - 41 : fait a) = instrument (remède DIAG OUI) ; fait b) en instruction ; branche w-kw44-dispo (données de plan de prod) → question posée au propriétaire.
 - err24 : 429 (trop de requêtes) à 15:52Z, refait au prochain passage.
+
+### M4 synchro 16:24Z
+- Prod 16:10:30Z : 546b574955 + 3b16047f4d (têtes Dokumente sur l'appareil). Toutes les corrections de M3.urgence sont en prod. err24 0,6 h : 0.
+- Mois clos : correctifs d'app retirés par M5, contresignés par CTRL ; 3 remèdes d'instrument DIAG au 42.
+- 41 : a) et b) ne bloquent pas ; reste poses ASM, contrôles, tête finale, passage complet. Branche w-kw44-dispo : question au propriétaire en attente.
