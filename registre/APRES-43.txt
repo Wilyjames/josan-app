@@ -1,0 +1,1 @@
+NAMEN-ROLLEN-PRENOMS | M4 05:07Z 15.11 | étendre namen-rollen.mjs (B12) aux prénoms seuls + revue NOMS-MONDE-IDS | écrivain : DIAG

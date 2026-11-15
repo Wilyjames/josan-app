@@ -555,3 +555,13 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - VW-05 RESTE au 41. Pas de départ au 42 (RÈGLE DES TRAINS : le conflit se règle tout de suite par une fenêtre ; ce n'est pas un cas de force majeure).
 - Élargissement des 2 gardes exactes (e9-status-check-4 l.153 ; hotfix-kaskade-tour6 l.359 RB5) : OUI ou NON sur preuve. Il faut la raison de chaque ligne, la preuve dans les deux sens que c'est le seul ajout, et pour RB5 la preuve qu'il n'y a AUCUN déclencheur automatique (seulement un geste de l'utilisateur). Vérifier aussi kaskaden.werte l.145 pour l'art de la cascade Verwaltung.
 - L'ASM pose P37 + VW-18 pendant ce temps. Le gel 41 attend VW-05.
+
+## 05:07Z · RÈGLE DES PRÉNOMS dans kontrollen.mjs (gel 41) — DÉCIDÉ (M4 modérateur)
+Règle dure du propriétaire : aucun nom de personne dans le dépôt.
+1. Périmètre : les 12 fiches mesurées par DIAG (19 occurrences), pas seulement les 6 de TROUS.
+2. Remplacement : prénom → rôle du profil, par la table NAMEN (même règle que B12). Si deux personnes ont le même rôle : rôle + numéro (« <rôle> 2 »). Pas de « Mitarbeiter <n> ».
+   - sollIds / identifiants : si l'id est local à la fiche, le renommer partout où il est relu (dans le même commit) ; si l'id vient du jeu de données du monde (datensatz.json), le laisser au gel 41 et le noter dans TROUS (NOMS-MONDE-IDS).
+3. .tagBeleg : purger aussi. La citation reste mot pour mot, sauf le prénom, remplacé par « [rôle] ».
+4. Noms de famille dans baustelle / baustelleKey / sid / id (~585) : ce sont des noms de Baustelle ou de client, pas des personnes. Non touchés au gel 41. Revue notée dans TROUS (NOMS-MONDE-IDS).
+5. Étendre namen-rollen.mjs aux prénoms seuls : hors programme, donc registre APRES-43. Pour le gel 41, la mesure de DIAG fait foi.
+6. CTRL a raison : les 13 jours ne partent PAS tant que ce point n'est pas vert. Preuve : avant/après par fiche, 0 jeton de prénom dans les 12 fiches ET dans le diff des 13 jours, ③ vert, aucun nom affiché.
