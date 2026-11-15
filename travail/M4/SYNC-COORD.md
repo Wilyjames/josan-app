@@ -551,3 +551,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 02:29Z · M4 modérateur (synchro)
 - err24 prod : 0. Rien à trancher. Sauvegarde : attente du recontrôle CTRL @a392ffabc2, puis staging. Cerises 41/42 : l'ASM a rendu p2-p4 (41 @66beaf2564, 42 @cf2b0a2003). M3 et M5 : en veille.
+
+## 02:53Z · M4 modérateur (synchro)
+- err24 prod : 0.
+- Hotfix sauvegarde 433820 + 433830 : PAS de feu pour la prod. M4 attend l'accord EXPLICITE du propriétaire, demandé à 02:42Z. Rien n'est posé en prod.
+- La part de 105,7 Mo était une erreur de lecture de M6 (8rt3) : la borne est juste.
+- ST-21 validé à l'écran (M5 owmc) ; ST-21b inscrit au registre. L'ASM est bloquée sur la fusion du gel 40 (2 fichiers engendrés) : c'est chez M6.
