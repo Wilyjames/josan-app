@@ -785,3 +785,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 19:10Z M4 : 42 — p26 ③ : E4 433680 (inscription KERN, voulue) gagne sur P26 ; acte 1 pour 1 par A.mig (égalité exacte). backup-portee rouge au 42 seul → DIAG lecture seule. Règle : echtzeit --check dans tout CONFORME qui touche une clé de requête.
 
 - 19:14Z M4 : 42 — backup-portee + r25-dichtigkeit : state:lohneinstellungen (7482620b74) ajouté à BACKUP_KEYS par DIAG (pas STATE_KEYS). Sauvegarde de nuit toujours ARRÊTÉE.
+
+- 19:28Z M4 : 43 — nom neutre 7ab8d7f177 (139 fichiers) → CTRL puis ASM au 43. KONSTATE.jsonl : nom remplacé aussi, rescellé par l outil officiel V10 (sinon BLOQUE). Inventaire des autres noms du dépôt au 43, en comptes seulement. 42 — C11/C12/B10 CONFORMES, visuel NAV37 local demandé avant cueillette.
