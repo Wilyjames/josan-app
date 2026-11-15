@@ -35,38 +35,41 @@ const SD = mitStandardStammdaten({
   azkAuszahlung: { abbauBezahlt: true, aufbauAusgezahlt: false },
   zuschlaege: { feiertage: [], regeln: [] },
 });
-const woche = () => {
+const woche = (montag = new Date(2026, 11, 7), tag = "07.12-13.12.26") => {
   const b = emptyBlock();
   b.pers = [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
   [0, 1, 2, 3, 4].forEach((d) => { b.titles[d] = "B-SPEYER"; b.days[d] = { ...b.days[d], uhrzeit: "08:00-16:30", kunde: "K", anr: "A-1" };
     b.pers[0].perDay[d] = { funktion: "100 SI", gemeldet: "Lili", abgerechnet: "", auto: "" }; });
-  return { tag: "07.12-13.12.26", monday: new Date(2026, 11, 7).toISOString(), blocks: [b] };
+  return { tag, monday: montag.toISOString(), blocks: [b] };
 };
 const DATA = { stammdaten: SD, weeks: [woche()] };
+// M5 …8eet : un mois payé APRÈS le mois clos (novembre clos, décembre payé) — la clé « AAAA » n'a qu'un sens.
+const DATA_NACH = { stammdaten: SD, weeks: [woche(new Date(2026, 10, 2), "02.11-08.11.26"), woche()] };
 const QUELLEN = { antraege: [], schulungen: [], buero: [],
   bueroKonfig: { m3: { modus: "fix", fixgehalt: 3000, stundenTag: 8, von: "Lohnbüro", ts: "2026-11-03T09:00:00.000Z" } },
   azk: { merk: {}, azkKorrekturen: [{ id: "k1", maId: "m1", monat: "2026-12", stunden: 10, grund: "Übertrag", akteur: "Lohn" }], azkEinstellungen: [] } };
 const ANKER = "2026-12-15";
 // Les Schichten de décembre sont bestätigt : la paie les compte (« nur bestätigt »), la Statistik aussi (porte lohnPforte).
 const KONFIG = {};
-const STATUS = new Map(lohnEinsaetzeAus(DATA).map((e) => [e.id, { st: "bestaetigt" }]));
+const STATUS = new Map([...lohnEinsaetzeAus(DATA), ...lohnEinsaetzeAus(DATA_NACH)].map((e) => [e.id, { st: "bestaetigt" }]));
 
 // La formule de la Statistik (StatistikBereich.jsx:355-370) : agregatVon(roh.res.zeilen, fertig.lohnSeaue).
-function rentabDepot(periode) {
-  const geld = buildGeld(DATA, null, { ist: {}, lohnZaehlt: lohnPforte(KONFIG, STATUS) });
-  const roh = rentabilitaetGesamt({ geld, st: {}, periode, anker: ANKER });
+function rentabDepot(periode, data = DATA, anker = ANKER) {
+  const ANKER_ = anker; const DATA_ = data;
+  const geld = buildGeld(DATA_, null, { ist: {}, lohnZaehlt: lohnPforte(KONFIG, STATUS) });
+  const roh = rentabilitaetGesamt({ geld, st: {}, periode, anker: ANKER_ });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh);
-  const { lohnSeaue } = mitFirmenSeaue(roh, { geld, sd: SD, quellen: QUELLEN, lohnDatenFehlen, periode, anker: ANKER, ist: {}, befund: null });
+  const { lohnSeaue } = mitFirmenSeaue(roh, { geld, sd: SD, quellen: QUELLEN, lohnDatenFehlen, periode, anker: ANKER_, ist: {}, befund: null });
   return { key: roh.ankerKey, agregat: LK.agregatVon(roh.zeilen, lohnSeaue), lohnSeaue };
 }
 // Ce que le Lohn-Monat passe à la clôture. Avec le rechner de la clôture (lohnkosten.js), celui-ci, lectures
 // injectées ; sans lui (avant la correction), le calcul central tel que LohnBereich.jsx le passe (l.1308 :
 // lohnkostenJeBaustelle sur les Einsätze du Lohn-Monat, l.2653 et 2719 : lohnEinsaetzeAus puis lohnZaehltMarkiert).
-function lohnMonatRechne() {
+function lohnMonatRechne(data = DATA) {
   if (typeof LK.abschlussRechnerFuer === "function") {
-    return LK.abschlussRechnerFuer({ data: DATA, ist: {}, befund: null, konfig: KONFIG, statusMap: STATUS, lesen: { statistik: async () => ({}), quellen: async () => QUELLEN } });
+    return LK.abschlussRechnerFuer({ data, ist: {}, befund: null, konfig: KONFIG, statusMap: STATUS, lesen: { statistik: async () => ({}), quellen: async () => QUELLEN } });
   }
-  return ({ vonMonat, bisMonat }) => lohnkostenJeBaustelle({ einsaetze: lohnZaehltMarkiert(lohnEinsaetzeAus(DATA), KONFIG, STATUS), sd: SD, konfig: KONFIG, ist: {}, befund: null, vonMonat, bisMonat, statusMap: STATUS });
+  return ({ vonMonat, bisMonat }) => lohnkostenJeBaustelle({ einsaetze: lohnZaehltMarkiert(lohnEinsaetzeAus(data), KONFIG, STATUS), sd: SD, konfig: KONFIG, ist: {}, befund: null, vonMonat, bisMonat, statusMap: STATUS });
 }
 
 beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2027-01-10T10:00:00.000Z")); });
@@ -97,5 +100,14 @@ describe("ST-03 · la clôture dépose ce que la rentabilité dépose (Büro et 
     expect(LK.gleich(liste["2026-12"], M)).toBe(true);
     expect(ohneTs(liste["2026"]), "année").toEqual(J);
     expect(LK.gleich(liste["2026"], J)).toBe(true);
+  });
+  it("un mois payé après le mois clos : la clôture de novembre dépose l'année de la rentabilité (même plage)", async () => {
+    const rs = await LK.lohnkostenBeimAbschluss("2026-11", lohnMonatRechne(DATA_NACH));
+    expect(rs.map((r) => [r.key, r.geschrieben, r.fehler])).toEqual([["2026-11", true, null], ["2026", true, null]]);
+    const liste = await LK.lohnkostenRepository.liste();
+    const M = rentabDepot("monat", DATA_NACH, "2026-11-15").agregat, J = rentabDepot("jahr", DATA_NACH, "2026-11-15").agregat;
+    expect(J["B-SPEYER"], "prémisse : l'année porte décembre").toBeGreaterThan(M["B-SPEYER"]);
+    expect(LK.gleich(liste["2026-11"], M), "mois").toBe(true);
+    expect(LK.gleich(liste["2026"], J), "année").toBe(true);
   });
 });
