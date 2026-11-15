@@ -31,7 +31,7 @@ beforeAll(async () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), "r29a-fnl-"));
     const eintrag = path.join(dir, "eintrag.jsx");
     writeFileSync(eintrag, `import { createElement } from ${JSON.stringify(path.join(WURZEL, "node_modules/react/index.js"))}; import { createRoot } from ${JSON.stringify(path.join(WURZEL, "node_modules/react-dom/client.js"))};
-import F from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/components/FunktionsListe.jsx"))};
+import ${JSON.stringify(path.join(WURZEL, "src/data/backendFlag.js"))}; import F from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/components/FunktionsListe.jsx"))};
 window.__rufe = [];
 window.__start = (stamm, refus) => createRoot(document.getElementById("w")).render(createElement(F, { stammdaten: stamm, qualis: [], wochen: [], heute: "2026-11-11", maFunktionen: null, darfSchreiben: true, toast: () => {},
   onUebernehmen: async (a) => { window.__rufe.push(JSON.parse(JSON.stringify(a))); if (window.__refus) throw new Error(window.__refus); return {}; },
@@ -39,7 +39,7 @@ window.__start = (stamm, refus) => createRoot(document.getElementById("w")).rend
     const { build } = await import("rolldown");
     await build({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
       define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, output: { file: path.join(dir, "b.js"), format: "iife" } });
+      moduleTypes: { ".js": "jsx" }, output: { file: path.join(dir, "b.js"), format: "iife" } });   // r29a 16.11 : l'entrée tire backendFlag.js en STATIQUE — sinon rolldown garde un 2e chunk (supabase) et refuse le format IIFE ; mesuré : codeSplitting:false / inlineDynamicImports ne suffisent pas
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
