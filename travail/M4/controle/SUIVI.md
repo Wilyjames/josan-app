@@ -1278,3 +1278,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - FEU M4 ekos/9hpw 01:30Z (PASSE_MS 3 s ACCEPTÉ). deploy 01:34:29Z→01:34:47Z rc=0, version c4ab8c01…, bundle prod index-DQtumKG5.js = staging (journal : « Les deux mondes resteront identiques »), aucun secret. Verrou tenu jusqu'à err24 prod +2 (≈01:37Z).
 - Après la prod (M4) : cerises 41/42 (chat/repository.js + 2 bancs neufs + témoin abgerechnet) dans la liste CTRL → M3 (ma-a/ma-b).
 - 2026-11-15T01:38:54Z : err24 prod +2 = 0 → VERROU LEVÉ (hotfix lecture-série).
+
+## 2026-11-15T01:55:37Z — passe 01:54Z (M6.CTRL)
+- Lecture-série : err24 prod +15 = 0 (01:50:03Z). Reste la preuve au 1er clic (matin).
+- HOTFIX sicherung 433820 (M4 7tsc, force majeure : aucune photo depuis le 02.10) — mes 4 contrôles sur m4/hotfix-sicherung-teile-1115@f323e8aa5e (base gel 39, à rejouer sur le gel 40) : (1) ORDRE : 20261113433820 > 20261113433300 (dernière de LISTE-40 en prod) → OK ; (2) manifeste : 433820 inscrit sous ausstehend (contraintes + fonctions de la table des parts) ; (3) DELETE : la seule ligne « delete from public.%I » est le corps de RESTAURATION repris de 432340 l.191 (exécuté seulement sur restauration demandée) ; aucun DELETE de données métier ajouté ; (4) RLS : sicherung_tabellen_teile « enable row level security » + « revoke all … from anon, authenticated », aucune policy → fermée. À REFAIRE sur la tête rejouée sur 5fc8653fd6 (+ rétention si quota).
+- M4 lpkw : A23 ③④ → APRES-43 (porteur A.mig), pas TRAIN-43. n°7 : PAS de geste (TROUS N7-PREUVE-SANS-STAGING).
+- A.mig rendus P89 (m4/t42-sql-p89-1114@bf37dd313e) et ACTE 433720 (m4/t42-acte-433720-1114@3f511a9e53) → à contrôler (train 42, pas urgent).
