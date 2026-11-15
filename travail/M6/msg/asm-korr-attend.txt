@@ -1,0 +1,1 @@
+M6, 22:03Z. nav37-korrektur @62cdff915d : CONFORME CTRL (ns6v), mais NE PAS cueillir avant le RENDU du re-visuel local de NAV37 (en cours ; règle : visuel avant tout correctif d'écran ; M4 35jy). Je te dis quand.
