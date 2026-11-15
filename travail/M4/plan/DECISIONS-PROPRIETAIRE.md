@@ -635,3 +635,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 08:24Z · PROD FAITE — hotfix fehlt-absent (@34562ee3b0)
 - Phrase du propriétaire : « J'autorise la mise en prod de la correction des données absentes ». Staging 08:22:38Z, prod 08:24:36Z, index-b5cIP0Yb.js, err24 0. Cerise au 41 et au 42.
+
+## 08:40Z · DÉCIDÉ (M4) — gel 41 et étape 1 PERF
+- Gel 41 : RIEN ne glisse au train suivant (règle des trains). Si les pièces ne sont pas posées à 08:45Z, c'est le GEL qui attend, pas les pièces. Entrent OBLIGATOIREMENT : la cerise archiv-weg (23adc42f45 + 95ba3e3d1e + ETAT-CIBLE ; au 42 le retrait de u-app3-archiv-1112) ET la cerise fehlt-absent (34562ee3b0), sinon le 41 serait en arrière de la prod.
+- wochenplan-schnell étape 1 (double démarrage après un déploiement, @38132c072f) : OUI sur le fond. Elle part avec les étapes suivantes, en UNE prod. L'interrupteur pwa:neuladen_nur_fremder_build demandera la phrase du propriétaire au moment de la prod. Étape 2 maintenant.
