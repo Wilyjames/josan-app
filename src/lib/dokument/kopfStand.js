@@ -39,7 +39,7 @@
 //  comme avant (absente/refusée/sans `ganz` : plus redemandée).
 //  Bank : src/__tests__/lot-b2/lotb2-koepfe-delta-pglite.test.js
 // ============================================================
-import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js";
+import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken, kopfBasisGeneration } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 export const KOPF_FICHE_RPC = "dokumente_kopf_stand_fiche";   // K4-WELLE (20261031099600)
@@ -52,6 +52,7 @@ let letzter = null;     // { version, data, am, konto }
 let horcht = false;
 let seitTuerFehlt = false;   // LOT B2 : la porte delta manque (serveur d'avant)
 let basis = null;       // LOT B2 : { konto, zug, ids, liste } — la base du delta
+let geraetGefragt = null;   // 15.11 : le compte pour lequel la base gardée sur l'appareil a déjà été demandée (une fois par chargement)
 // Vereinigung (K3-QCM-2, Nachzug auf r363.3m): die Naht der Welle und der
 // Störungsgrund des Trains sind zwei verschiedene Dinge am selben Modul —
 // die eine sagt, woher der Kopf kommt, der andere, warum die letzte Lesung
@@ -80,7 +81,13 @@ const istFehlend = (error, status) => status === 404 || /PGRST202|42883/.test(St
 
 /** LOT B2 : les têtes depuis le zug de `basis` ; FEHLT = prendre la porte d'EXT-17. */
 async function holenSeit(rpc, konto) {
-  const b = basis && basis.konto === konto && basis.zug != null ? basis : null;
+  //  15.11.2026 · lenteur — au premier passage d'un chargement, la base gardée sur l'appareil (kopfBasisGeraet.js)
+  //  remplace la base absente : le serveur ne rend alors que le delta, plus la liste entière (2,2 Mo en prod).
+  if (!(basis && basis.konto === konto) && geraetGefragt !== konto && konto != null) {
+    geraetGefragt = konto;
+    try { const g = await kopfBasisLaden(konto); if (g && !(basis && basis.konto === konto) && kontoAktuell() === konto) basis = g; } catch { /* le chemin d'avant */ }
+  }
+  const b = basis && basis.konto === konto && basis.zug != null ? basis : null; const generation = kopfBasisGeneration();   // 15.11 (verdict CTRL) : la génération de l'appareil AVANT la requête — une sortie pendant le vol la fait avancer
   for (const zug of b ? [b.zug, null] : [null]) {
     const { data, error, status } = await rpc(KOPF_SEIT_RPC, { p_zug: zug });
     if (error) {
@@ -94,7 +101,7 @@ async function holenSeit(rpc, konto) {
     else if (zug != null) liste = mischen(b, data);
     if (!liste || !Number.isInteger(data.n) || data.n < 0) continue;   // le delta ne colle pas : lecture entière
     const ids = liste.map((k) => (k && typeof k === "object" ? String(k.id) : null));
-    basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null;
+    basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null; if (basis && !(b && b.zug === basis.zug) && kontoAktuell() === konto) kopfBasisMerken(basis, { generation });   // 15.11 : gardée sur l'appareil quand le zug a bougé — jamais pour un compte qui n'est plus connecté (réponse arrivée après la sortie)
     const out = { liste, n: data.n, version: data.version, am: data.am };
     letzter = { version: out.version, data: out, am: Date.now(), konto };
     return out;
@@ -229,5 +236,5 @@ async function naehen(basis, id, nach, konto) {
 // Vereinigung: das Vergessen muss ALLES vergessen, sonst trägt eine Bank den
 // Rest der vorigen in sich — die Naht der Welle und den Störungsgrund des
 // Trains.
-export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; seitTuerFehlt = false; basis = null; }
+export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; seitTuerFehlt = false; basis = null; geraetGefragt = null; }
 export function _kopfStandNahtRpc(fn) { nahtRpc = typeof fn === "function" ? fn : null; }

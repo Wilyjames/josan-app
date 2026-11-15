@@ -3816,9 +3816,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1268)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1268",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Einsatzleitung",
@@ -3828,7 +3828,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1356"
+    "quelle": "src/modules/zeitbefund/repository.js:1392"
    },
    "lesen": [
     {
@@ -3846,11 +3846,11 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1233",
+     "zeile": "src/modules/zeitbefund/repository.js:1269",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1356"
+     "quelle": "src/modules/zeitbefund/repository.js:1392"
     }
    ],
    "deckt": [
@@ -3869,7 +3869,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -3884,9 +3884,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1268)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1268",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Statistik",
@@ -3899,7 +3899,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:1248"
+     "quelle": "src/modules/zeitbefund/repository.js:1284"
     }
    },
    "erwartet": {
@@ -3923,7 +3923,7 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1370",
+     "zeile": "src/modules/zeitbefund/repository.js:1406",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -3948,7 +3948,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -3971,9 +3971,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1232)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1268)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1232",
+   "torOrt": "src/modules/zeitbefund/repository.js:1268",
    "eingabe": {
     "antragId": "<même id>",
     "akteur": "Lohnbuchhaltung",
@@ -3992,7 +3992,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1248"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1284"
      },
      {
       "was": "état final",
@@ -4022,7 +4022,7 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1248",
+     "zeile": "src/modules/zeitbefund/repository.js:1284",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
@@ -4031,7 +4031,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:antraege",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1248"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1284"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
@@ -4052,7 +4052,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
@@ -4981,6 +4981,40 @@
    "text": "Le Master appelle la porte de lecture « abschlussRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|abwesenheitTor.auNachreichen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.auNachreichen, src/modules/abwesenheit/repository.js:199)",
+   "tor": "abwesenheitTor.auNachreichen",
+   "torOrt": "src/modules/abwesenheit/repository.js:199",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:abwesenheitTor.auNachreichen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « abwesenheitTor.auNachreichen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|abwesenheitTor.entscheiden#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -5412,9 +5446,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:350)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:351)",
    "tor": "bestaetigungRepository.list",
-   "torOrt": "src/modules/bestaetigung/repository.js:350",
+   "torOrt": "src/modules/bestaetigung/repository.js:351",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5652,9 +5686,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1255)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1305)",
    "tor": "chatRepository.bilanz",
-   "torOrt": "src/modules/chat/repository.js:1255",
+   "torOrt": "src/modules/chat/repository.js:1305",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5697,9 +5731,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1420)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1493)",
    "tor": "chatRepository.meineAbteilungsFaeden",
-   "torOrt": "src/modules/chat/repository.js:1420",
+   "torOrt": "src/modules/chat/repository.js:1493",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5735,9 +5769,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:989)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:1039)",
    "tor": "chatRepository.nachrichten",
-   "torOrt": "src/modules/chat/repository.js:989",
+   "torOrt": "src/modules/chat/repository.js:1039",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5779,9 +5813,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1463)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1536)",
    "tor": "chatRepository.schichtKonvId",
-   "torOrt": "src/modules/chat/repository.js:1463",
+   "torOrt": "src/modules/chat/repository.js:1536",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7804,9 +7838,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuche, src/modules/kraftstoff/repository.js:2977)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuche, src/modules/kraftstoff/repository.js:3059)",
    "tor": "kraftstoffRepository.doppelVersuche",
-   "torOrt": "src/modules/kraftstoff/repository.js:2977",
+   "torOrt": "src/modules/kraftstoff/repository.js:3059",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7838,9 +7872,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.fahrzeuge, src/modules/kraftstoff/repository.js:2748)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.fahrzeuge, src/modules/kraftstoff/repository.js:2830)",
    "tor": "kraftstoffRepository.fahrzeuge",
-   "torOrt": "src/modules/kraftstoff/repository.js:2748",
+   "torOrt": "src/modules/kraftstoff/repository.js:2830",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7872,9 +7906,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.leitstand, src/modules/kraftstoff/repository.js:2757)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.leitstand, src/modules/kraftstoff/repository.js:2839)",
    "tor": "kraftstoffRepository.leitstand",
-   "torOrt": "src/modules/kraftstoff/repository.js:2757",
+   "torOrt": "src/modules/kraftstoff/repository.js:2839",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7906,9 +7940,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzuege, src/modules/kraftstoff/repository.js:2973)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzuege, src/modules/kraftstoff/repository.js:3055)",
    "tor": "kraftstoffRepository.lohnabzuege",
-   "torOrt": "src/modules/kraftstoff/repository.js:2973",
+   "torOrt": "src/modules/kraftstoff/repository.js:3055",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7942,9 +7976,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegPapierkorb, src/modules/kraftstoff/repository.js:2745)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegPapierkorb, src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.tankbelegPapierkorb",
-   "torOrt": "src/modules/kraftstoff/repository.js:2745",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7976,9 +8010,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.uebersicht, src/modules/kraftstoff/repository.js:2669)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.uebersicht, src/modules/kraftstoff/repository.js:2751)",
    "tor": "kraftstoffRepository.uebersicht",
-   "torOrt": "src/modules/kraftstoff/repository.js:2669",
+   "torOrt": "src/modules/kraftstoff/repository.js:2751",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8012,9 +8046,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegeln, src/modules/kraftstoff/repository.js:2956)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegeln, src/modules/kraftstoff/repository.js:3038)",
    "tor": "kraftstoffRepository.verbrauchRegeln",
-   "torOrt": "src/modules/kraftstoff/repository.js:2956",
+   "torOrt": "src/modules/kraftstoff/repository.js:3038",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8046,9 +8080,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenArchiv, src/modules/kraftstoff/repository.js:2965)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenArchiv, src/modules/kraftstoff/repository.js:3047)",
    "tor": "kraftstoffRepository.wochenArchiv",
-   "torOrt": "src/modules/kraftstoff/repository.js:2965",
+   "torOrt": "src/modules/kraftstoff/repository.js:3047",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8080,9 +8114,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenBuch, src/modules/kraftstoff/repository.js:2962)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kraftstoffRepository.wochenBuch, src/modules/kraftstoff/repository.js:3044)",
    "tor": "kraftstoffRepository.wochenBuch",
-   "torOrt": "src/modules/kraftstoff/repository.js:2962",
+   "torOrt": "src/modules/kraftstoff/repository.js:3044",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8524,6 +8558,40 @@
    "text": "Le Master appelle la porte de lecture « lnRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|lohnEinstellungenRepository.alle#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnEinstellungenRepository.alle, src/modules/lohn/einstellungen/repository.js:36)",
+   "tor": "lohnEinstellungenRepository.alle",
+   "torOrt": "src/modules/lohn/einstellungen/repository.js:36",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:lohnEinstellungenRepository.alle"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « lohnEinstellungenRepository.alle » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|lohnExportRepository.liste#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -8634,9 +8702,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:519)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:524)",
    "tor": "lohnRepository.dokumentSperre",
-   "torOrt": "src/modules/lohn/repository.js:519",
+   "torOrt": "src/modules/lohn/repository.js:524",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8672,9 +8740,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:484)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:489)",
    "tor": "lohnRepository.freigaben",
-   "torOrt": "src/modules/lohn/repository.js:484",
+   "torOrt": "src/modules/lohn/repository.js:489",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8706,9 +8774,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:493)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:498)",
    "tor": "lohnRepository.freigabeSperre",
-   "torOrt": "src/modules/lohn/repository.js:493",
+   "torOrt": "src/modules/lohn/repository.js:498",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8745,9 +8813,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:548)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:553)",
    "tor": "lohnRepository.klaerungSperre",
-   "torOrt": "src/modules/lohn/repository.js:548",
+   "torOrt": "src/modules/lohn/repository.js:553",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8784,9 +8852,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:853)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:857)",
    "tor": "lohnRepository.konditionen",
-   "torOrt": "src/modules/lohn/repository.js:853",
+   "torOrt": "src/modules/lohn/repository.js:857",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8818,9 +8886,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:481)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:486)",
    "tor": "lohnRepository.konfig",
-   "torOrt": "src/modules/lohn/repository.js:481",
+   "torOrt": "src/modules/lohn/repository.js:486",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8852,9 +8920,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:566)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:571)",
    "tor": "lohnRepository.ohneSatzSperre",
-   "torOrt": "src/modules/lohn/repository.js:566",
+   "torOrt": "src/modules/lohn/repository.js:571",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8963,9 +9031,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2822)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2897)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2822",
+   "torOrt": "src/modules/material/repository.js:2897",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9250,9 +9318,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2074)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2115)",
    "tor": "notificationsRepository.hatPushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2074",
+   "torOrt": "src/modules/notifications/repository.js:2115",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9286,9 +9354,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2076)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2117)",
    "tor": "notificationsRepository.istPushKetteBereit",
-   "torOrt": "src/modules/notifications/repository.js:2076",
+   "torOrt": "src/modules/notifications/repository.js:2117",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9320,9 +9388,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1915)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1956)",
    "tor": "notificationsRepository.list",
-   "torOrt": "src/modules/notifications/repository.js:1915",
+   "torOrt": "src/modules/notifications/repository.js:1956",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9359,9 +9427,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:2004)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:2045)",
    "tor": "notificationsRepository.meldungenVomTyp",
-   "torOrt": "src/modules/notifications/repository.js:2004",
+   "torOrt": "src/modules/notifications/repository.js:2045",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9673,9 +9741,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:175)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:176)",
    "tor": "rechnungRepository.list",
-   "torOrt": "src/modules/ln/rechnungRepository.js:175",
+   "torOrt": "src/modules/ln/rechnungRepository.js:176",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9707,9 +9775,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:626)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:627)",
    "tor": "rueckRepository.uebersicht",
-   "torOrt": "src/modules/bestaetigung/repository.js:626",
+   "torOrt": "src/modules/bestaetigung/repository.js:627",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9986,9 +10054,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.lesen, src/modules/unterkunft/repository.js:2318)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.lesen, src/modules/unterkunft/repository.js:2385)",
    "tor": "unterkunftEntscheidungRegelnRepository.lesen",
-   "torOrt": "src/modules/unterkunft/repository.js:2318",
+   "torOrt": "src/modules/unterkunft/repository.js:2385",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10012,6 +10080,40 @@
    "text": "Le Master appelle la porte de lecture « unterkunftEntscheidungRegelnRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|unterkunftEntscheidungRepository.beides#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.beides, src/modules/unterkunft/repository.js:2083)",
+   "tor": "unterkunftEntscheidungRepository.beides",
+   "torOrt": "src/modules/unterkunft/repository.js:2083",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:unterkunftEntscheidungRepository.beides"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « unterkunftEntscheidungRepository.beides » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|unterkunftEntscheidungRepository.kandidatenListe#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -10020,9 +10122,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatenListe, src/modules/unterkunft/repository.js:2024)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatenListe, src/modules/unterkunft/repository.js:2091)",
    "tor": "unterkunftEntscheidungRepository.kandidatenListe",
-   "torOrt": "src/modules/unterkunft/repository.js:2024",
+   "torOrt": "src/modules/unterkunft/repository.js:2091",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10054,9 +10156,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.liste, src/modules/unterkunft/repository.js:2017)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.liste, src/modules/unterkunft/repository.js:2074)",
    "tor": "unterkunftEntscheidungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:2017",
+   "torOrt": "src/modules/unterkunft/repository.js:2074",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10088,9 +10190,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRegelnRepository.lesen, src/modules/unterkunft/repository.js:1931)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRegelnRepository.lesen, src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftRegelnRepository.lesen",
-   "torOrt": "src/modules/unterkunft/repository.js:1931",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10122,9 +10224,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRepository.liste, src/modules/unterkunft/repository.js:95)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftRepository.liste, src/modules/unterkunft/repository.js:141)",
    "tor": "unterkunftRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:95",
+   "torOrt": "src/modules/unterkunft/repository.js:141",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10156,9 +10258,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftVertragRepository.liste, src/modules/unterkunft/repository.js:1448)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftVertragRepository.liste, src/modules/unterkunft/repository.js:1506)",
    "tor": "unterkunftVertragRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1448",
+   "torOrt": "src/modules/unterkunft/repository.js:1506",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10190,9 +10292,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZahlungRepository.liste, src/modules/unterkunft/repository.js:1662)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZahlungRepository.liste, src/modules/unterkunft/repository.js:1720)",
    "tor": "unterkunftZahlungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1662",
+   "torOrt": "src/modules/unterkunft/repository.js:1720",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10224,9 +10326,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.liste, src/modules/unterkunft/repository.js:1225)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.liste, src/modules/unterkunft/repository.js:1283)",
    "tor": "unterkunftZuordnungRepository.liste",
-   "torOrt": "src/modules/unterkunft/repository.js:1225",
+   "torOrt": "src/modules/unterkunft/repository.js:1283",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -10248,6 +10350,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « unterkunftZuordnungRepository.liste » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|urlaubKuerzungRepository.liste#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#urlaubKuerzungRepository.liste, src/modules/lohn/urlaubKuerzungRepository.js:33)",
+   "tor": "urlaubKuerzungRepository.liste",
+   "torOrt": "src/modules/lohn/urlaubKuerzungRepository.js:33",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:urlaubKuerzungRepository.liste"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « urlaubKuerzungRepository.liste » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|verwaltungRepository.einsatzFreigaben#kontrolle",
@@ -10394,9 +10530,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#zeitbefundRepository.list, src/modules/zeitbefund/repository.js:311)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#zeitbefundRepository.list, src/modules/zeitbefund/repository.js:312)",
    "tor": "zeitbefundRepository.list",
-   "torOrt": "src/modules/zeitbefund/repository.js:311",
+   "torOrt": "src/modules/zeitbefund/repository.js:312",
    "lesung": true,
    "eingabe": {
     "lesung": []

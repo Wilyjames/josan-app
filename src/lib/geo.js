@@ -456,3 +456,31 @@ export async function adressePruefen(adresse){
 // declaree inconnue (`grund === null`, ou une source a REPONDU : delta C, n°140 — Nominatim muet et Photon
 // « FR » ne rouvre pas la frontière). Seul le silence de TOUTES les sources continue comme hors ligne.
 export const adresseBlockiert=(r)=>!r||r.status==="leer"||(r.status!=="geprueft"&&(!r.grund||!!r.beantwortet));
+
+// ============================================================
+//  15.11.2026 · HOTFIX LENTEUR (Kraftstoff › Verbrauch / Bericht) — LES
+//  DISTANCES D'UNE LISTE DE TRAJETS SE PRÉPARENT EN DEUX LECTURES GROUPÉES.
+//  `distanceKm(von, nach)` lit, à la file : le cache de l'adresse de départ,
+//  celui de l'arrivée, puis celui de la route — trois allers-retours par
+//  trajet, N trajets = 3 N allers-retours l'un derrière l'autre.
+//  `distanzenVorladen(paare)` lit d'abord TOUTES les adresses en une fois
+//  (`geoCacheVorladen`), puis TOUTES les routes dont les deux bouts sont
+//  connus en une fois : `distanceKm` répond ensuite depuis la mémoire.
+//  Rien d'autre ne change : ce qui manque au cache suit le chemin d'avant
+//  (lecture, puis sources externes), et un échec ici se tait.
+//  Rend le nombre de routes trouvées au cache.
+// ============================================================
+export async function distanzenVorladen(paare){
+  const liste=(paare||[]).filter((p)=>Array.isArray(p)&&clean(p[0])&&clean(p[1]));
+  if(!liste.length)return 0;
+  try{await geoCacheVorladen(liste.flat());}catch{/* le chemin d'avant */}
+  const keys=[];
+  for(const [von,nach] of liste){
+    const a=GEO[await cacheSchluessel("geo:",slug(clean(von)))],b=GEO[await cacheSchluessel("geo:",slug(clean(nach)))];
+    if(!a||!b||typeof a.lat!=="number"||typeof a.lon!=="number"||typeof b.lat!=="number"||typeof b.lon!=="number")continue;
+    const k=await cacheSchluessel("route:",`${a.lat.toFixed(4)},${a.lon.toFixed(4)}_${b.lat.toFixed(4)},${b.lon.toFixed(4)}`);
+    if(GEO[k]===undefined&&!keys.includes(k))keys.push(k);}
+  if(!keys.length)return 0;
+  let werte;try{werte=(await sGetViele(keys,undefined))||{};}catch{return 0;}
+  let n=0;for(const k of keys){const v=werte[k];if(v!==undefined&&v!==null){GEO[k]=v;n++;}}
+  return n;}

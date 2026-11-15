@@ -25,7 +25,7 @@
 //  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
 // ============================================================
 import { istTeamModus, DEMO } from "./storage.js";
-import { modusFuer, verlaufKvAus, schreibZeile, schalterAn } from "../data/backendFlag.js";
+import { modusFuer, verlaufKvAus, schreibZeile, schalterAn } from "../data/backendFlag.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire)
 
 export const VERLAUF_DOMAENE = "verlauf";
 /** Plafond d'une lecture entière (pages de 500) : au-delà, on le DIT. */
@@ -117,7 +117,7 @@ export function aufTabellenEintrag(fn) {
 /** r3638 TEMPO Folge — les rectifications et les entrées qu'elles visent, de
  *  tout âge, par la porte `verlauf_richtigstellungen` (migration 20261101572000,
  *  même règle de lecture que verlauf_seite). Lève sur refus. */
-export async function tabelleRichtigstellungen(ziele = []) {
+export async function tabelleRichtigstellungen(ziele = []) { if (verlaufGanzAus()) return [];   // HOTFIX 15.11 (propriétaire) : journal éteint
   const supabase = await sb();
   const z = Array.isArray(ziele) ? [...new Set(ziele.filter((x) => typeof x === "string" && x))].slice(0, 500) : [];
   const { data, error } = await supabase.rpc("verlauf_richtigstellungen", z.length ? { p_ziele: z } : {});
@@ -126,7 +126,7 @@ export async function tabelleRichtigstellungen(ziele = []) {
 }
 
 /** r3638 Folge · Lage-Bilanz : die Zeilen zu genau diesen Bezügen (ref oder ref.entscheidung), Leseregel wie verlauf_seite. */
-export async function tabelleZuRefs(refs = []) {
+export async function tabelleZuRefs(refs = []) { if (verlaufGanzAus()) return [];
   const supabase = await sb();
   const { data, error } = await supabase.rpc("verlauf_zu_refs", { p_refs: refs });
   if (error) throw Object.assign(new Error("verlauf_zu_refs : " + (error.message || error.code)), { cause: error });
@@ -134,7 +134,7 @@ export async function tabelleZuRefs(refs = []) {
 }
 
 /** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
-export async function tabelleAnhaengen(eintraege) {
+export async function tabelleAnhaengen(eintraege) { if (verlaufGanzAus()) return { neu: 0, bereits: 0 };   // HOTFIX 15.11 (propriétaire, verlauf-aus)
   LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // AUD-D04-G2-004 : une lecture partie avant cette écriture ne sert personne après (dès l'appel, et encore à la réponse)
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
   const supabase = await sb();
@@ -155,7 +155,7 @@ export async function tabelleAnhaengen(eintraege) {
 // copie ; une écriture de cet onglet (`tabelleAnhaengen`) oublie les lectures
 // en vol. Rien n'est gardé après la réponse : ce n'est pas un cache.
 const LESEN_IM_FLUG = new Map();
-export function tabelleLesen(arg = {}) {
+export function tabelleLesen(arg = {}) { if (verlaufGanzAus()) return Promise.resolve({ eintraege: [], abgeschnitten: false });   // HOTFIX 15.11 (propriétaire, verlauf-aus)
   return tabelleLesenW1(arg);   // W1/H1 (12.11.2026, perf M3) : le corps est en FIN de fichier (ce fichier est cité par numéro de ligne)
   // Ce qu'il fait, AUS = exactement l'ancien corps : une lecture en vol est partagée (même clé
   // [domaene, von, bis, ref, max]), chaque appelant reçoit sa copie, une écriture oublie les vols.
@@ -271,7 +271,7 @@ export function verlaufZeileSchreiben() {
  *  que ces lignes : une requête. Porte absente (base plus ancienne que le
  *  client) : la lecture d'hier, filtrée de même — plus chère, jamais fausse.
  *  Rend `{ eintraege, abgeschnitten }` comme `tabelleLesen`. */
-export async function tabelleGezielt({ aktionen = [], ids = [], von = null, bis = null, max = TABELLE_LESE_MAX } = {}) {
+export async function tabelleGezielt({ aktionen = [], ids = [], von = null, bis = null, max = TABELLE_LESE_MAX } = {}) { if (verlaufGanzAus()) return { eintraege: [], abgeschnitten: false };
   const akt = [...new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String))];
   const idl = [...new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String))];
   if (!akt.length && !idl.length) return { eintraege: [], abgeschnitten: false };

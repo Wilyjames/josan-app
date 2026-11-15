@@ -69,7 +69,8 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(lesen[2]).toBe("");                       // aucun libellé d'action
     expect(STUNDEN).toContain(KACHEL);
     // App.jsx L20011 (jeton A 11:21Z) : Stunden reçoit nurLesen
-    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>');
+    // d9c0e7cda9 (T05) a allongé la ligne : la feuille reçoit aussi onMeldung, gardé par nurLesen lui aussi.
+    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>');
   });
   it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", async () => {
     expect(PLAN).toContain('value={von} readOnly={nurLesen}'); expect(PLAN).toContain('value={bis} readOnly={nurLesen}');
@@ -114,7 +115,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(STUNDEN).toContain(FUSS);
     expect(STUNDEN.replace(FUSS, "const fuss = false ? null")).not.toContain(FUSS);
     expect(STUNDEN.replace(KACHEL, '<span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>')).not.toContain(KACHEL);
-    expect(APP[20010].replace(" nurLesen={nurLesen}/>", "/>")).not.toContain("nurLesen={nurLesen}/>");
+    expect(APP[20010].replace(" nurLesen={nurLesen} onMeldung=", " onMeldung=")).not.toContain("nurLesen={nurLesen} onMeldung=");   // suit d9c0e7cda9 (sinon le mutant ne mord plus)
     expect(PLAN.replace("disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; ", "onClick={() => { ")).not.toMatch(SPEICHERN);
     expect(PLAN.replace("value={von} readOnly={nurLesen}", "value={von}")).not.toContain("value={von} readOnly={nurLesen}");
     expect(STUNDEN.replace("const ma = maByName(sd, name);", 'const ma = maByName(sd, "MA-2");')).not.toContain("const ma = maByName(sd, name);");

@@ -186,27 +186,11 @@ describe("④ Ganz-Löschung", () => {
     expect((await korb(T)).map((z) => z.eintrag_id).sort()).toEqual(P.map((p) => `sid-${p}-0`));
   }, 120000);
 
-  it("DELETE de plan_wochen / plan_bloecke hors écriture : chaque Kasten, zeile_geloescht, une fois", async () => {
-    const T = "2026-W46d", T2 = "2026-W46e";
-    const P = await neueWoche(T);
-    const vorher = (await lesenAls("administrator", T)).woche.blocks;
+  it("DELETE de plan_wochen / plan_bloecke hors écriture : RIEN au Papierkorb (HOTFIX 15.11, ordre du propriétaire : le Wochenplan n'archive plus)", async () => {
+    const T = "2026-W46d";
+    await neueWoche(T);
     await db.query("delete from public.plan_wochen where tag = $1", [T]);
-    const k = await korb(T);
-    expect(k.map((z) => z.eintrag_id).sort()).toEqual(P.map((p) => `sid-${p}-0`));
-    expect(k.every((z) => z.quelle === "zeile_geloescht")).toBe(true);
-    expect(k.find((z) => z.eintrag_id === `sid-${P[1]}-0`).daten).toEqual(vorher[1]);
-    // la cascade (baustelle_tabellen_loeschen) efface schichten puis plan_bloecke,
-    // dans une transaction, puis (cas 2) dans deux
-    const P2 = await neueWoche(T2, 3);
-    await db.exec("begin");
-    await db.query("delete from public.schichten where block_id in (select b.id from public.plan_bloecke b join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 and b.block_index = 2)", [T2]);
-    await db.query("delete from public.plan_bloecke b using public.plan_wochen w where w.id = b.woche_id and w.tag = $1 and b.block_index = 2", [T2]);
-    await db.exec("commit");
-    await db.query("delete from public.schichten where block_id in (select b.id from public.plan_bloecke b join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 and b.block_index = 0)", [T2]);
-    await db.query("delete from public.plan_bloecke b using public.plan_wochen w where w.id = b.woche_id and w.tag = $1 and b.block_index = 0", [T2]);
-    const k2 = await korb(T2);
-    expect(k2.map((z) => z.eintrag_id).sort()).toEqual([`sid-${P2[0]}-0`, `sid-${P2[2]}-0`]);
-    expect(k2.every((z) => z.daten.d.length === 7), "les jours, lus avant la première suppression").toBe(true);
+    expect(await korb(T), "trg_93_plan_bloecke_papierkorb est éteint (20261115100100)").toEqual([]);
   }, 120000);
 });
 
@@ -263,11 +247,7 @@ describe("⑦ refus nommés", () => {
     // la sid revient par un autre chemin (Kasten recopié) : rien n'est écrasé
     expect((await aendern(T, (b) => [...b, z.daten])).ok).toBe(true);
     expect((await zurueckAls("administrator", z.id)).grund).toBe("sid_vorhanden");
-    const T2 = "2026-W48w";
-    await neueWoche(T2, 1);
-    await db.query("delete from public.plan_wochen where tag = $1", [T2]);
-    const [z2] = await korb(T2);
-    expect((await zurueckAls("administrator", z2.id)).grund).toBe("woche_fehlt");
+    // HOTFIX 15.11 : une semaine supprimée hors écriture ne passe plus au Papierkorb (20261115100100) : plus de cas « woche_fehlt » par ce chemin
   }, 120000);
 });
 

@@ -507,7 +507,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
   const darfRest = luAn(LU_SCHALTER.RESTURLAUB_SPALTE) && darfResturlaubLesen(drole);   // P1 P40 : sous abwesenheit:resturlaub_spalte ; AUS = rien lu, pas de colonne
   const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
-  const bueroQ = useQuery({ queryKey: ["abwesenheit", "buero-fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest });
+  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest });   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
   const rest = useMemo(() => (darfRest && vwQ.data ? resturlaubJeName({
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
     urlaubKonto: vwQ.data.urlaubKonto || {}, antraege: antraege || [],

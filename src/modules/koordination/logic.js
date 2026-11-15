@@ -2368,3 +2368,74 @@ export function fristPflichtFuerAuftrag(t) {
   if (!von) return false;
   return clean(x.besitzerRolle) !== von;
 }
+
+// ============================================================
+//  GF-21 · COCKPIT-TEST K23.7 (train 41, C1b ; source feat/qcm-g1 @25a02790c4, réécrite sur la
+//  tête du jour) — « UN MÊME FAIT VU TROIS JOURS SUR VINGT-HUIT N'EST PLUS UN FAIT : C'EST UN
+//  PROBLÈME D'ORGANISATION ». Derrière read_from["koordination:befund_wiederkehr"] = "an".
+//
+//  AUS (défaut, carte vide) : `befundWiederkehrAn()` rend false. La porte `faktenGesehen` n'écrit
+//  aucun journal et ne pose aucune Aufgabe ; l'écran n'affiche pas la marque. L'app d'aujourd'hui,
+//  octet pour octet.
+//  EIN : le troisième jour DISTINCT dans la fenêtre, une Aufgabe « wichtig » naît pour le
+//  Teamleiter — puis le compteur de ce fait repart à zéro, sinon la condition resterait vraie des
+//  semaines et la tâche renaîtrait le lendemain de sa clôture.
+//
+//  Déclaré en fin de fichier (les numéros de ce fichier sont cités par les registres), lu plus haut
+//  à l'appel. Fiche : docs/schalter/koordination-befund-wiederkehr.md
+//  Banc : __tests__/gf21-befund-wiederkehr.test.js
+// ============================================================
+export const BEFUND_WIEDERKEHR_SCHALTER = "koordination:befund_wiederkehr";
+/** L'interrupteur de K23.7. Tant qu'il est AUS, rien de ce qui suit ne s'allume. */
+export function befundWiederkehrAn() { return schalterAn(BEFUND_WIEDERKEHR_SCHALTER); }
+
+export const WIEDERKEHR_REF_TABELLE = "koordination_wiederkehr";
+/** Combien de fois, et dans quelle fenêtre — les deux nombres de l'entscheid, nommés UNE fois pour
+ *  la porte, l'écran et le banc. Personne ne recopie le seuil. */
+export const WIEDERKEHR_MAL = 3;
+export const WIEDERKEHR_TAGE = 28;   // quatre semaines
+
+/** Les jours (ISO) d'un fait qui tombent dans la fenêtre, dédoublés et triés. */
+export function wiederkehrTage(tage, { jetzt = new Date(), fenster = WIEDERKEHR_TAGE } = {}) {
+  const ab = berlinTag(new Date(jetzt.getTime() - fenster * 24 * 3600 * 1000));
+  return [...new Set((Array.isArray(tage) ? tage : []).map((t) => clean(t)).filter((t) => t && t >= ab))].sort();
+}
+
+/** K23.7 — ce fait est-il WIEDERKEHREND ? Trois jours DISTINCTS dans les quatre dernières semaines.
+ *  Deux passages le même matin ne font pas deux occurrences. */
+export function istWiederkehrend(tage, opts = {}) {
+  return wiederkehrTage(tage, opts).length >= (opts.mal || WIEDERKEHR_MAL);
+}
+
+/** K23.7 — les faits du journal qui ont franchi le seuil, avec les jours qui le prouvent.
+ *  L'écran et la porte lisent la MÊME fonction. */
+export function wiederkehrendeFakten(verlauf, opts = {}) {
+  return (Array.isArray(verlauf) ? verlauf : [])
+    .map((e) => ({ ...e, tage: wiederkehrTage(e && e.tage, opts) }))
+    .filter((e) => istWiederkehrend(e.tage, opts))
+    .sort((a, b) => b.tage.length - a.tage.length || String(a.faktId || "").localeCompare(String(b.faktId || "")));
+}
+
+/** K23.7 — CE QUI NAÎT À LA PLACE D'UNE ÉNIÈME ALARME : une Aufgabe pour le Teamleiter, qui dit que
+ *  le problème n'est plus le fait mais sa RÉPÉTITION.
+ *  `quelle: "auto_vorschlag"` — elle naît d'une mesure, personne ne l'a confiée : K23.9 (GF-19) ne
+ *  lui demande donc pas de Termin, et le Teamleiter fixe la date quand il s'en saisit.
+ *  `refTabelle`/`refId` renvoient au FAIT : la porte s'en sert pour ne pas poser deux fois la même,
+ *  l'écran pour remonter à la source. */
+export function wiederkehrAufgabe(eintrag) {
+  const e = eintrag || {};
+  const faktId = clean(e.faktId);
+  if (!faktId) return null;
+  const was = clean(e.text) || faktId;
+  const tage = Array.isArray(e.tage) ? e.tage : [];
+  return {
+    titel: `Organisatorisches Problem klären: ${was}`,
+    beschreibung: `Derselbe Punkt ${tage.length}× in ${WIEDERKEHR_TAGE / 7} Wochen (${tage.join(", ")}).`
+      + " Nicht noch eine Erinnerung — die Wiederholung ist das Problem.",
+    besitzerRolle: "teamleiter",
+    prioritaet: "wichtig",
+    quelle: "auto_vorschlag",
+    refTabelle: WIEDERKEHR_REF_TABELLE,
+    refId: faktId,
+  };
+}

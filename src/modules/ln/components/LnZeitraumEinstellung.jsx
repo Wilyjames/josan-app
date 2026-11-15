@@ -14,12 +14,12 @@
 //  Sans porte ou sans droit d'écrire, le panneau se LIT et le dit.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
+import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; "Wird gespeichert …" et "Von liegt nach Bis" (audit/AuditParcours.jsx l.370 et l.366), "Nichts geändert" (unterkunft/UnterkunftHaeuser.jsx, dispoteam/komm/KommTeam.jsx)
 import {
   LN_ZEITRAUM, LN_ZEITRAUM_ARTEN, LN_ZEITRAUM_LABEL,
   lnZeitraumEinstellung, mitLnZeitraum, lnZeitraumAnzahl,
-} from "../../../lib/lnZeitraum.js";
+} from "../../../lib/lnZeitraum.js"; export const lnzMotiv = ({ laeuft, frei, fVon, fBis, freiFalsch, geaendert }, t = (x) => x) => laeuft ? t("Wird gespeichert …") : frei && !(fVon && fBis) ? t("Von und Bis wählen") : freiFalsch ? t("Von liegt nach Bis") : !geaendert ? t("Nichts geändert") : "";   // NAV37 5.1 (15.11.2026, RENDU 4ugh ; VERDICT M4 mpje) : le motif du bouton, sorti en fonction PURE pour qu'un banc le lise sans ecran. Avant, une periode libre SANS dates disait « Von liegt nach Bis » — on accusait la personne d'un ordre qu'elle n'avait pas saisi (freiFalsch est vrai des qu'UNE date manque, l.39). Mots deja a l'ecran : « Von » l.63, « Bis » l.66, et la tournure « ... wahlen » est celle de la maison.
 
 export default function LnZeitraumEinstellung({
   stammdaten = null, baustelle = "", tage = [], darfSchreiben = false,
@@ -61,10 +61,10 @@ export default function LnZeitraumEinstellung({
       </JosanWahl>
       {wahl === LN_ZEITRAUM.FREI && <>
         <label className="lbl" htmlFor="lnz-von">{tt("Von")}</label>
-        <input id="lnz-von" className="inp" type="date" value={fVon} data-anker="lnw.ln-zeitraum-von"
+        <DatumFeld id="lnz-von" className="inp" value={fVon} data-anker="lnw.ln-zeitraum-von"
           disabled={!darfSchreiben} onChange={(e) => setVon(e.target.value)} />
         <label className="lbl" htmlFor="lnz-bis">{tt("Bis")}</label>
-        <input id="lnz-bis" className="inp" type="date" value={fBis} data-anker="lnw.ln-zeitraum-bis"
+        <DatumFeld id="lnz-bis" className="inp" value={fBis} data-anker="lnw.ln-zeitraum-bis"
           disabled={!darfSchreiben} onChange={(e) => setBis(e.target.value)} />
       </>}
       <span className="empty-grund" data-testid="lnz-anzahl">
@@ -72,7 +72,7 @@ export default function LnZeitraumEinstellung({
       </span>
       {darfSchreiben && typeof mutiereStammdaten === "function"
         ? <button type="button" className="btn-prim" data-anker="lnw.ln-zeitraum-speichern" data-testid="lnz-speichern"
-          disabled={!kannSpeichern} onClick={speichern}>{tt("LN-Zeitraum speichern")}</button>
+          title={lnzMotiv({ laeuft, frei: wahl === LN_ZEITRAUM.FREI, fVon, fBis, freiFalsch, geaendert }, tt)} disabled={!kannSpeichern} onClick={speichern}>{tt("LN-Zeitraum speichern")}</button>
         : <span className="empty-grund">{tt("Dieses Profil darf den LN-Zeitraum nicht ändern.")}</span>}
     </div>
   );

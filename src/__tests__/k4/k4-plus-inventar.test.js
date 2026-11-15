@@ -116,6 +116,8 @@ const INVENTAR = {
   // 08.11.2026 · KOMM-10 (A 15:00Z, ordre de Proprietaire : tous les rouges) : le « + Option hinzufügen » du formulaire Umfrage de Team
   // (komm-design-8) n'est pas un bouton : c'est le texte d'attente d'un champ d'option. L'écriture est « Senden » du formulaire.
   "modules/dispoteam/komm/KommMenue.jsx | Option hinzufügen": "FORMULAR — placeholder d'un champ d'option (KommMenue.jsx:53), n'écrit rien ; l'envoi est « Senden » : BUSY (disabled={busy || !gueltig}, KommMenue.jsx:55) + ZUSTAND (onUmfrageNeu referme le panneau, setRechts(\"\"), KommTeam.jsx) ; garde mesurée par komm-design-10 (Umfrage · Senden)",
+  // 15.11.2026 · PN-08 (train 41, C3b) : le « ＋ Datei anhängen » de la carte du Nachtrag n'écrit pas la fiche : il ouvre le sélecteur de fichier.
+  "modules/projekte/components/NachtragNachweis.jsx | Datei anhängen": "FORMULAR — ouvre seulement le sélecteur (dateiRef.click(), NachtragNachweis.jsx:69), visible seulement avec darfSchreiben et le formulaire ouvert ; le fichier choisi rejoint la liste locale (setForm), le Nachtrag ne bouge pas. L'écriture est « Nachweis speichern » : PORTE + ZUSTAND — nachtragNachweisSetzen REMPLACE dateien/einsaetze/lnIds sous sSeriell (même saisie → même Nachtrag, rien ne s'ajoute deux fois, projekte/repository.js:900-911), derrière AUS projekte:nachtrag_zahlung et torWache ; le formulaire se referme (setOffen(false))",
 };
 
 describe("K4-PLUS · Inventar der « + … »-Gesten", () => {

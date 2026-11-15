@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const schalter = new Set();
-vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.has(d) }));
+vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.has(d) })); import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; schalterLeserSetzen(() => Object.fromEntries([...schalter].map((k) => [k, "an"]))); /* 15.11.2026 · VERLAUF n°4 : le module lit désormais le drapeau par le LECTEUR PUR de lib/schalterKarte.js (t40-regel-graph-rein). Dans l app, backendFlag.js pose ce lecteur ; ici, c est ce banc qui le pose, sur SA source, inchangée. La doublure de backendFlag reste pour les autres modules de ce banc. */
 const { abwesenheitUeberschneidung } = await import("../../modules/abwesenheit/logic.js");
 const { ZF_MINEURS_SCHALTER, zfMineursAn } = await import("../../modules/zeitbefund/zfMineurs.js");
 

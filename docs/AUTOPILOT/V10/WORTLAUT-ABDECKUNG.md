@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-14 21:56.
+Compile le 2026-11-15 18:17.
 
 ## Le compte
 
@@ -181,12 +181,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | Revier seul | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
-| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 45 | R06 |
+| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 46 | R06 |
 | 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | code | R19 | 36 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
-| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 24 | — |
+| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 25 | — |
 | 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 58 | — |
 | 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 44 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
@@ -271,7 +271,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 105 | L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE. | Revier seul | R19 | 0 | — |
 | 106 | LA SAISIE QUI S'EFFACE TOUTE SEULE — BUG RÉEL, CORRIGÉ À LA RACINE. | Revier seul | R19 | 0 | — |
 | 107 | LES NUMÉROS DE FACTURATION DANS LE BAUSTELLENKASTEN. | Revier seul | R19 | 0 | — |
-| 108 | PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ. | code | R19 | 1 | — |
+| 108 | PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ. | code | R19 | 2 | — |
 | 109 | L'IST SE CORRIGE À LA MAIN — ET LE MATÉRIEL A SON UNITÉ. | Revier seul | R10 | 0 | — |
 | 110 | LE GROS WARNUNG — LN ET TANKBELEG INEXISTANTS, TANT QUE PAS BEARBEITET. | Revier seul | R2 | 0 | — |
 | 111 | LE REGISTRE FUSIONNE CE QUI VA ENSEMBLE — CLASSEMENT STRICT. | Revier seul | R19 | 0 | — |
@@ -313,7 +313,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
 | 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 14 | R19 |
 | 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | code | R5 | 1 | — |
-| 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | code | R1 | 4 | — |
+| 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | code | R1 | 5 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | Revier seul | R1 | 0 | — |
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | code+dossier | R1 | 9 | R01 |
 | 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | code+dossier | R11 | 12 | R11 |
@@ -406,7 +406,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 247 | LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le | code | — | 8 | — |
 | 248 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ, | code | — | 14 | — |
 | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 33 | — |
-| 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 21 | — |
+| 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 23 | — |
 | 251 | « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un | code | — | 15 | — |
 | 252 | L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES. | code | — | 3 | — |
 | 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 19 | — |
@@ -526,7 +526,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 371 | LA MISE À JOUR DE L'APP SE FAIT SEULE, SANS QUE PERSONNE L'ACCEPTE. | code | — | 2 | — |
 | 372 | LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT | code | — | 11 | — |
 | 373 | LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT | code | — | 19 | — |
-| 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 40 | — |
+| 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 39 | — |
 | 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 7 | — |
 | 376 | LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA | code | — | 14 | — |
 | 377 | LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT | code | — | 10 | — |
@@ -551,7 +551,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 397 | LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX », | Revier seul | FENSTER-Wochenplan (Dispo-Leser fuer diese Datei; Beweis wortlaut-377-dieses-blatt) | 0 | — |
 | 398 | TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. | Revier seul | FENSTER-Koordination (Regel der Kette: alle Roten vor der Kette) | 0 | — |
 | 399 | LE WOCHENPLAN DISPOSE COMME LE CLASSEUR EXCEL : MINIATURES À ÉCART IDENTIQUE, DE MÊME TAILLE, PLUS PREMIUM, ET | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 2 | — |
-| 400 | LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 2 | — |
+| 400 | LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 3 | — |
 | 401 | LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 402 | LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 403 | L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
@@ -628,10 +628,10 @@ aller lire, et le compte ne doit pas monter en silence.
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 17 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 12 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
-| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 21 | — |
+| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 24 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
 | 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | code | FENSTER-Koordination (der Unternehmenstest von vierzehn Tagen wird fuer die App wieder aufgenommen, Konzept LAUF 3) | 1 | — |
-| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 27 | — |
+| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 29 | — |
 | 481 | LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, | Revier seul | FENSTER-Koordination (Unternehmenstest LAUF 3: Vorbereitung und Spiel durch Agenten) | 0 | — |
 | 482 | LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le | code | FENSTER-Koordination (Unternehmenstest LAUF 3: die Entscheidungen folgen dem Vorschlag) | 1 | — |
 | 483 | CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION | Revier seul | FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter) | 0 | — |

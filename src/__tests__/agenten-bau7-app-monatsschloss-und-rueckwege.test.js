@@ -451,16 +451,17 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
 // ------------------------------------------------------------
 //  ⑨ LA MARQUE DE RECTIFICATION ATTEINT ENFIN CELUI QU'ELLE CONCERNE
 // ------------------------------------------------------------
-describe("⑨ MaPlan — l'homme voit que la valeur qui le concerne est démentie", () => {
-  it("la marque est montée sur la carte de jour du Mitarbeiter, au bon repère", () => {
+describe("⑨ MaPlan — 15.11 : ordre du propriétaire, la marque « corrigé » est RETIRÉE du plan", () => {
+  // 15.11.2026 (propriétaire : « Retire ») : la marque lisait le Verlauf à l'ouverture du plan (lenteur mesurée en prod).
+  it("la carte de jour du Mitarbeiter ne monte plus la marque", () => {
     const i = APP.indexOf("<SchichtBestaetigung e={e} status={bst}");
     expect(i, "la carte du MA a changé de forme").toBeGreaterThan(-1);
     const bloc = bisMarke(APP, i, "</");
-    expect(bloc).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:e\.block,tag:d\}\}\/>/);
+    expect(bloc).not.toMatch(/<RichtigstellungMarke /);
   });
 
-  it("elle reste montée côté Dispo — on ajoute, on n'efface rien", () => {
+  it("aucun des trois montages (Dispo carte, Dispo jour, MA) ne reste", () => {
     const treffer = APP.match(/<RichtigstellungMarke /g) || [];
-    expect(treffer.length, "il en manque un des trois montages").toBeGreaterThanOrEqual(3);
+    expect(treffer.length).toBe(0);
   });
 });

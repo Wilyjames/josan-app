@@ -200,13 +200,13 @@ function Schnittstellen({ speicher }) {
 }
 
 export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], weeks = [], mitarbeiter = [],
-  baustellenAdr = {}, regeln = null, drole = "verwaltung", akteur = "Verwaltung", toast, speicher, schmal,
+  baustellenAdr = {}, regeln = null, drole = "verwaltung", schreibRechte = null, akteur = "Verwaltung", toast, speicher, schmal,
   onHaus, onNeu, onAdressen }) {
   const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal });
   const lage = useMemo(() => ukBedarf({ kw: nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln }),
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });
-  const darf = darfSchreiben("unterkunft", drole);
+  const darf = darfSchreiben("unterkunft", drole, schreibRechte);   // UK-07 (08-B7) : la surcharge des Stammdaten
   const [gewaehlt, setGewaehlt] = useState(() => new Set());
   const [laeuft, setLaeuft] = useState(false);
   const rufe = useRef({});

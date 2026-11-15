@@ -419,3 +419,120 @@ export async function lohnkostenLaden(monate = [], { rpc = null, an = lohnkosten
   }
   return out;
 }
+
+// ============================================================
+//  T41 · P1 P33 (= ST-03, QCM A4 du propriétaire, 30.10.2026) — « Archivage du
+//  coût salarial : a) Automatiquement, pour toutes les périodes, à la clôture
+//  du mois de paie ». Source feat/qcm-los-a1 @3074351c06, part A4, réécrite sur
+//  le gel. Couloir LE-a (lohnein), repris par M1.a3-sql (M5).
+//
+//  Jusqu'ici l'agrégat ne se déposait que si quelqu'un d'habilité OUVRAIT la
+//  rentabilité de la période : un mois que personne n'avait regardé restait
+//  sans photo, et le Statistiker y lisait « ? ». Sous l'interrupteur, la
+//  clôture du Lohn-Monat (MonatsAbschluss) dépose elle-même :
+//    · le MOIS clos (`AAAA-MM`) ;
+//    · l'ANNÉE (`AAAA`), de janvier jusqu'au mois clos.
+//  Le chiffre vient du calcul CENTRAL (`lohnkostenJeBaustelle`, lohn/logic.js),
+//  fourni par l'appelant qui tient les taux, et passe par la MÊME porte
+//  (`lohnkostenAblegen` : garde, idempotence, Verlauf). Jamais un nom, jamais
+//  un taux : des sommes par chantier.
+//  INTERRUPTEUR : read_from["abschluss:lohnkosten_beim_abschluss"] = "an".
+//  AUS (standard) : `lohnkostenBeimAbschluss` ne calcule rien et ne dépose
+//  rien — la clôture est celle d'aujourd'hui.
+// ============================================================
+export const LOHNKOSTEN_BEIM_ABSCHLUSS_SCHALTER = "abschluss:lohnkosten_beim_abschluss";
+export function lohnkostenBeimAbschlussAn() { try { return schalterAn(LOHNKOSTEN_BEIM_ABSCHLUSS_SCHALTER); } catch { return false; } }
+
+/** `lohnkostenJeBaustelle(...)` → agrégat `{ chantier: centimes, seaux }`. */
+export function lohnkostenAgregatVon(jeBaustelle) {
+  const r = jeBaustelle || {};
+  const zeilen = Object.values(r.baustellen || {}).map((g) => ({ baustelle: g && g.baustelle, lohn: g && g.gesamt }));
+  const o = r.ohneBaustelle || {};
+  return agregatVon(zeilen, { kategorien: o.kategorien || 0, mindest: o.mindest || 0 });
+}
+
+/** Les périodes que la clôture d'un mois dépose : le mois, puis l'année
+ *  jusqu'à lui. `[{ key, vonMonat, bisMonat }]`. Un mois illisible : rien. */
+export function abschlussPerioden(monat) {
+  const m = clean(monat);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) return [];
+  const jahr = m.slice(0, 4);
+  return [{ key: m, vonMonat: m, bisMonat: m }, { key: jahr, vonMonat: jahr + "-01", bisMonat: m }];
+}
+
+/** Le dépôt de la clôture. Relecture paie (NON, 15.11.2026) : le dépôt est
+ *  CELUI DE LA RENTABILITÉ, rien d'autre. `rechne({ vonMonat, bisMonat,
+ *  periode, anker })` rend le résultat de la rentabilité de la période
+ *  (`{ res, lohnSeaue, lohnDatenFehlen }`, voir `abschlussRechnerFuer`) ; le
+ *  dépôt est `abschlussAgregat` de ce résultat. Un résultat sans les seaux de
+ *  l'entreprise (ancienne forme, sources non lues) ne dépose RIEN. L'année est
+ *  l'année de la rentabilité (`jahr`, même plage), pas « janvier → mois clos ».
+ *  Ne jette jamais : la clôture est faite, le dépôt se DIT s'il échoue. AUS :
+ *  `[]`, sans appeler `rechne`. */
+export async function lohnkostenBeimAbschluss(monat, rechne) {
+  if (!lohnkostenBeimAbschlussAn() || typeof rechne !== "function") return [];
+  const ergebnisse = [];
+  const anker = `${clean(monat)}-15`;
+  for (const p of abschlussPerioden(monat)) {
+    try {
+      const erg = await rechne({ vonMonat: p.vonMonat, bisMonat: p.bisMonat, periode: p.key.length === 4 ? "jahr" : "monat", anker });
+      const agregat = abschlussAgregat(erg);
+      if (!agregat) { ergebnisse.push({ key: p.key, geschrieben: false, fehler: null, leer: true, ...(erg && erg.lohnSeaue ? {} : { ohneSeaue: true }) }); continue; }
+      const r = await lohnkostenAblegen(p.key, agregat);
+      ergebnisse.push({ key: p.key, geschrieben: !!(r && r.geschrieben), fehler: (r && r.fehler) || null });
+    } catch (e) { ergebnisse.push({ key: p.key, geschrieben: false, fehler: String((e && e.message) || e) }); }
+  }
+  return ergebnisse;
+}
+
+/** Les absences payées d'une SPANNE de mois, pour le seau `kategorien` :
+ *  `fuer(monat)` est la coupe d'un mois (Map nom → liste) que le Lohn-Monat
+ *  tient déjà ; on les met bout à bout, mois après mois. */
+export function kategorienSpanne(fuer, vonMonat, bisMonat) {
+  const out = new Map();
+  if (typeof fuer !== "function") return out;
+  const [vj, vm] = String(vonMonat || "").split("-").map(Number), [bj, bm] = String(bisMonat || "").split("-").map(Number);
+  if (!vj || !vm || !bj || !bm) return out;
+  for (let j = vj, m = vm; j < bj || (j === bj && m <= bm); m === 12 ? (j++, m = 1) : m++) {
+    const map = fuer(`${j}-${String(m).padStart(2, "0")}`);
+    for (const [name, kats] of (map instanceof Map ? map : [])) out.set(name, [...(out.get(name) || []), ...(kats || [])]);
+  }
+  return out;
+}
+
+/** Relecture paie (15.11.2026) : l'agrégat de la clôture, par la RÈGLE DE LA
+ *  RENTABILITÉ (StatistikBereich.jsx, dépôt de `useRentabilitaet`) :
+ *  `agregatVon(res.zeilen, lohnSeaue)`. Rien (`null`) si le Lohn manque, si
+ *  les seaux de l'entreprise n'ont pas été calculés (Büro, AZK, absences : un
+ *  agrégat partiel ne se dépose pas), ou s'il n'y a aucune ligne. */
+export function abschlussAgregat(erg) {
+  if (!erg || erg.lohnDatenFehlen || !erg.lohnSeaue || !erg.res || !(erg.res.zeilen || []).length) return null;
+  const a = agregatVon(erg.res.zeilen, erg.lohnSeaue);
+  return Object.keys(a).length ? a : null;
+}
+
+/** Le calcul que le Lohn-Monat passe à la clôture : LA RENTABILITÉ de la
+ *  période, avec les MÊMES entrées que la Statistik (buildGeld → rentabilité →
+ *  porte de la paie → seaux de l'entreprise, firmenkosten.js mitFirmenSeaue).
+ *  Les sources (Statistik, Büro, AZK, Anträge, Schulungen, Sonderfälle) se
+ *  lisent AU PREMIER APPEL, donc seulement à une clôture sous l'interrupteur
+ *  EIN : AUS ne lit rien de plus. Sources illisibles : le calcul jette, la
+ *  clôture le dit et ne dépose rien. `lesen` : pour le banc. */
+export function abschlussRechnerFuer({ data, fin = null, fuelwk = undefined, rechnreg = null, ist = {}, befund = null, konfig = null, statusMap = null, lesen = {} } = {}) {
+  let vorrat = null;
+  const laden = () => vorrat || (vorrat = (async () => {
+    const [{ buildGeld }, F, { lohnPforte }, H, Q] = await Promise.all([import("../../lib/geld.js"), import("./firmenkosten.js"),
+      import("./lohnPforte.js"), lesen.statistik ? null : import("./hooks.js"), lesen.quellen ? null : import("./firmenQuellen.js")]);
+    const [st, quellen] = await Promise.all([lesen.statistik ? lesen.statistik() : H.statistikDatenLaden(), lesen.quellen ? lesen.quellen() : Q.firmenQuellenLesen()]);
+    if (!quellen) throw new Error("Quellen der Firmenkosten nicht gelesen");
+    const lohnZaehlt = konfig ? lohnPforte(konfig, statusMap) : null;
+    return { F, st: st || {}, quellen, geld: buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt }) };
+  })());
+  return async ({ periode, anker }) => {
+    const { F, st, quellen, geld } = await laden();
+    const res = F.rentabilitaetGesamt({ geld, st, periode, anker });
+    const lohnDatenFehlen = F.lohnDatenFehlenIn(geld, res);
+    const { lohnSeaue } = F.mitFirmenSeaue(res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
+    return { res, lohnSeaue, lohnDatenFehlen };
+  };
+}

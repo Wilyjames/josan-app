@@ -25,7 +25,7 @@
 import { TABELLEN_WURZELN } from "../data/realtimeTabellenKarte.js";
 import { kanalZustand } from "./kanalstatus.js";
 import { gelesenVersion } from "./storage.js";
-import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";
+import { lesungenGefallenSeitLaden } from "./lesungGefallen.js"; import { schalterAn } from "../data/backendFlag.js";   // HOTFIX 15.11 wochenplan-schnell ②
 import { BOOT_ZUSTAND } from "./ladeplan.js";
 
 // LENTEUR 06.11 · relecture (PREUVE-LENTEUR-1, M-1) : les clés que le démarrage lit (App.jsx:1501-1636).
@@ -42,9 +42,20 @@ export const VERSIONS_TOUT_VOLL_MS = 30 * 60 * 1000;
 export const ECHTZEIT_WURZELN = ["chat", "chat-unread", "notifications"];
 
 const tabellenRtVerbunden = () => { const k = kanalZustand("tabellen_rt"); return !!k && k.status === "SUBSCRIBED"; };
+// HOTFIX 15.11 · wochenplan-schnell ② (M6.PERF, clé AUS read_from["versions_tout:gezielt"] = "an") — LE PREMIER FILET
+// RELISAIT CE QUI N'AVAIT PAS BOUGÉ. Mesuré au banc (95ba3e3d1e, CPU ×4, +300 ms) : le 1er filet (T+2 min) relisait les clés
+// du démarrage sans version connue (app:demoglobal, app:ui, app:stammdaten, state:lohn*, state:dokumente…), 27 appels.
+// Prod 07:06:00Z : la même salve (app:demoglobal + plan:index deux minutes après le démarrage de 07:04:11Z).
+// Clé allumée : au 1er filet, une clé du démarrage ABSENTE du relevé (marge 10 min, qui couvre le démarrage) n'a pas bougé
+// depuis qu'elle a été lue : elle n'est plus relue. Une lecture tombée (`gefallen`), un relevé plein ou sans version →
+// relecture complète, comme avant. NON TOUCHÉ, à dessein : l'invalidation des racines des tables au retour au premier plan —
+// le canal tabellen_rt qui les alimenterait n'est démarré nulle part (starteTabellenRealtime sans appelant), cette
+// invalidation est donc leur SEUL rafraîchissement.
+export const SCHALTER_GEZIELT = "versions_tout:gezielt";
 
 export function versionsTout({ storage, abgleich, planifie, versteckt = () => false, invalidieren = null, wurzeln = TABELLEN_WURZELN,
-  echtzeitVerbunden = tabellenRtVerbunden, jetztMs = () => Date.now(), vollMs = VERSIONS_TOUT_VOLL_MS, bekannt = gelesenVersion, gefallen = lesungGefallen, bootSchluessel = BOOT_SCHLUESSEL } = {}) {
+  echtzeitVerbunden = tabellenRtVerbunden, jetztMs = () => Date.now(), vollMs = VERSIONS_TOUT_VOLL_MS, bekannt = gelesenVersion, gefallen = lesungGefallen, bootSchluessel = BOOT_SCHLUESSEL,
+  gezielt = () => schalterAn(SCHALTER_GEZIELT) } = {}) {
   const tabellen = (sichtbar) => {
     if (typeof invalidieren !== "function") return;
     let ohne = false;
@@ -83,7 +94,8 @@ export function versionsTout({ storage, abgleich, planifie, versteckt = () => fa
           const b = mitVersion(z.key);
           if (!b || String(b.v) !== String(z.version)) ziel.push(z.key);
         }
-        for (const k of Array.isArray(bootSchluessel) ? bootSchluessel : []) if (!ziel.includes(k) && !mitVersion(k)) ziel.push(k);
+        let ohneBoot = false; try { ohneBoot = !!gezielt(); } catch { ohneBoot = false; }   // ② : absente du relevé = pas bougé depuis le démarrage
+        if (!ohneBoot) for (const k of Array.isArray(bootSchluessel) ? bootSchluessel : []) if (!ziel.includes(k) && !mitVersion(k)) ziel.push(k);
         for (const k of ziel) planifie({ key: k });
         tabellen(sichtbar);
         return { art: "gezielt", keys: ziel };

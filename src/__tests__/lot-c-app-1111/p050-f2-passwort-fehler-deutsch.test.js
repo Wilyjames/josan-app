@@ -4,7 +4,9 @@ import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
-const code = block("const save=async()=>{if(p1.length<6){setErr(tt(\"Passwort: mindestens 6 Zeichen\"));return;}", 'toast&&toast(tt("Passwort geändert"));onClose();};');
+// 15.11.2026 (gel 41, M4 8gr2, au 42) : ad71e0d932 (C6) ajoute la longueur minimale réglable (PASSWORT_MIN, gardée par
+// typeof) en tête de save ; l ancre suit la ligne, le scope n a rien à recevoir de plus, les attentes ne bougent pas.
+const code = block("const save=async()=>{if(p1.length<6||(typeof PASSWORT_MIN===\"function\"&&PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(typeof PASSWORT_MIN===\"function\"&&PASSWORT_MIN()>6?\"Passwort: mindestens 10 Zeichen\":\"Passwort: mindestens 6 Zeichen\"));return;}", 'toast&&toast(tt("Passwort geändert"));onClose();};');
 async function speichern(error) {
   const fehler = []; const toasts = []; let zu = 0;
   const save = ausfuehren(`${code}\nreturn save;`, { p1: "geheim-neu-1", p2: "geheim-neu-1", demo: false, tt: (x) => x, fehlerKlartext,

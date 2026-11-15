@@ -184,7 +184,6 @@ const DYNAMISCHE_STELLEN = [
   //    les retirer en fin de session ; il n'en crée pas.
   "AuthGate.jsx  k",
   "legacy/App.jsx  droleKey",
-  "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
   // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
   //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
@@ -235,8 +234,26 @@ const DYNAMISCHE_STELLEN = [
   //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
   //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
   "modules/bestaetigung/logic.js  marke.schluessel",
+  // 15.11.2026 · VERLAUF (M4 9c1a) — MÊME ACCÈS, AUTRE FICHIER : 5C-R1 a sorti
+  //  l écran Speicher d App.jsx vers src/modules/dateien/SpeicherView.jsx, et le
+  //  vidage du cache (`clearCache`) a déménagé avec lui. Relu à la main à sa
+  //  nouvelle ligne (SpeicherView.jsx:115) : `k` parcourt `Object.keys(localStorage)`,
+  //  c est-à-dire des clés DÉJÀ posées, et n en retire que celles que
+  //  `wirdVomCacheGeleert` (lib/geraete-schluessel.js) désigne. Il n invente aucun
+  //  magasin — exactement la même lecture qu au 13.09 pour « legacy/App.jsx  k »,
+  //  que cette ligne REMPLACE : une entrée pour une entrée, le compte ne bouge pas.
+  "modules/dateien/SpeicherView.jsx  k",
   // 06.11.2026 (K3/wiedervorlage-t4) : `zurueckKey()` vaut « josan.datencenter.zurueckgestellt.<drole|ohne-profil> »,
   //  et `lies(k)` ne reçoit que lui ou ZURUECK_KEY — préfixe admis « josan.datencenter. » — lu, sain.
+  // 15.11.2026 · VERLAUF (M4 46ss) — ARRIVÉ AVEC B5 DATENCENTER au 42 (@be0eb73f1f,
+  //  m4/t42-b5-1114@1163aaf437) ; son porteur n a pas de fenêtre ouverte, M4 m a
+  //  demandé de poser l entrée avec MA lecture. Lue à la main (planErledigt.js:36-40) :
+  //  `planErledigtKey()` rend « josan.datencenter.plan_erledigt.<profil> » — le profil
+  //  de l acteur, nettoyé ([^\\w-] → _), « ohne-profil » à défaut. La base est une
+  //  CONSTANTE du fichier, jamais une entrée de l utilisateur, et le préfixe
+  //  « josan.datencenter. » est déjà admis (sammler.js:136, posé pour zurueckstellung.js).
+  //  Elle n invente donc aucun magasin hors des préfixes admis — lue, saine.
+  "modules/datencenter/planErledigt.js  planErledigtKey(",
   "modules/datencenter/zurueckstellung.js  k",
   "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",

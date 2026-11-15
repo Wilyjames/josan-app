@@ -49,9 +49,22 @@ const ERLAUBT = {
   "src/lib/woche.js": [1, "effektiveZelle : le repli APRÈS abgerechnet (la règle même)"],
   "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
   "src/modules/dateien/components/DokumentAnsicht.jsx": [2, AUTRE_SENS],
+  //  Entrées du 15.11 (plan-b, commit 695dfa59b7 au 41) — L'ÉCRAN « ERSATZ ».
+  //  C'est le seul écran dont le SUJET est l'écart entre les deux colonnes :
+  //  qui était planifié, et qui a réellement fait la Schicht. `istErsatz`
+  //  (ersatzListe.js:41) exige les deux noms ET qu'ils diffèrent — la ligne
+  //  n'existe que pour cette différence. Lire « gemeldet » ici n'est donc pas
+  //  fonder une indication dessus : c'est nommer la personne REMPLACÉE, à côté
+  //  d'« abgerechnet », qui reste celle qui compte. Le composant le dit
+  //  lui-même en tête (ErsatzListe.jsx:8) : « ER RECHNET NICHTS ».
+  "src/modules/einsatzsteuerung/components/ErsatzListe.jsx": [1, "la colonne « gemeldet » de la table « wer für wen eingesprungen ist » : la personne PLANIFIÉE, affichée à côté d'abgerechnet, qui est en gras parce que c'est elle qui compte — aucun calcul, aucune heure, aucun paiement"],
   "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": [2, AUTRE_SENS],
+  "src/modules/einsatzsteuerung/ersatzListe.js": [1, "le compteur « für N Kollegen » de la phrase au-dessus de la liste (ersatzSatz) : COMBIEN de personnes planifiées ont été remplacées. Un dénombrement pour une phrase, rien d'autre n'en dépend"],
   "src/modules/einsatzsteuerung/logic.js": [1, "la personne de la colonne gemeldet quand on ÉCRIT cette colonne"],
   "src/modules/einsatzsteuerung/saat.js": [1, "semis de démonstration"],
+  //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
+  //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
+  "src/modules/koordination/faktenVerlauf.js": [1, AUTRE_SENS + " (GF-21 ee0ba7a072 : dates des signalements d'un fait)"],
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],

@@ -127,7 +127,9 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
 
   it("⑩ l'Einsatzleiter ne voit toujours que Urlaub et Krank — le « sonstige » est au Teamleiter", () => {
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
-    expect(APP).toContain("return siehtAltAntrag(drole,a.typ);");
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) fait passer Nachmeldung et Reklamation par
+    // darfZeitMeldungEntscheiden ; pour les autres types, dont « sonstige », c est toujours siehtAltAntrag.
+    expect(APP).toContain("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);");
     expect(siehtAltAntrag("einsatzleiter", "sonstige")).toBe(false);
     expect(siehtAltAntrag("einsatzleiter", "urlaub")).toBe(true);
     expect(siehtAltAntrag("einsatzleiter", "krank")).toBe(true);

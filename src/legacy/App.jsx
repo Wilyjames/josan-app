@@ -199,7 +199,7 @@ import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
-import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
+// 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
 //  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
@@ -273,7 +273,7 @@ import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
   dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
-import { kettenRepository } from "../lib/ketten/repository.js";
+import { kettenRepository } from "../lib/ketten/repository.js"; import SuchFeldSpaet from "../components/SuchFeldSpaet.jsx"; import { praesenzTakt } from "../lib/planPraesenzTakt.js";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
 import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
@@ -6695,7 +6695,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
                 {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls} title={tt(statusLabel(c.status))} aria-label={tt(statusLabel(c.status))}><span className="wm-sd"/></span>}
                 {/* n°160 : la marque se pose CONTRE le statut démenti — c'est
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
-                <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
+                {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
                   aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
@@ -7058,23 +7058,23 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   useEffect(()=>{
     if(!weekTag||!praesenzAn)return undefined;
     let lebt=true;
-    const schlag=async()=>{
-      try{
+    const stopp=praesenzTakt().start(weekTag,offenerKasten,{
+      schlag:async()=>{
         await planungRepository.praesenzSetzen(weekTag,offenerKasten);
-        const liste=await planungRepository.praesenzLesen(weekTag);
-        if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
-      }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
-        console.warn("[plan] Präsenz",e);}};
-    schlag();
-    const t=setInterval(schlag,30000);
+        return planungRepository.praesenzLesen(weekTag);},
+      verlassen:()=>planungRepository.praesenzVerlassen(weekTag),
+      hoerer:(liste)=>{if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);}});
+    // HOTFIX 15.11.2026 (lenteur, mesure prod : 98 écritures de plan:praesenz en 2 min, 15-25 lectures en série à
+    // l’ouverture) : le battement passe par lib/planPraesenzTakt.js. Une relance de cet effet (une lettre du nom du
+    // Kasten, un remontage) ne RETIRE plus la pastille pour la REPOSER : même Kasten = rien ; Kasten changé = un seul
+    // battement ; arrêt = départ après 400 ms, annulé par la relance. Rythme (30 s) et TTL (90 s) inchangés.
     // Le départ, deux fois : au démontage (changement de semaine, sortie de
-    // l'écran) et à `pagehide` (fermeture, rechargement, retour arrière).
-    // Sans lui, la pastille du collègue survit jusqu'au TTL.
-    const weg=()=>{planungRepository.praesenzVerlassen(weekTag).catch(()=>{});};
+    // l’écran — après 400 ms sans relance) et à `pagehide` (fermeture, rechargement,
+    // retour arrière — tout de suite). Sans lui, la pastille du collègue survit jusqu’au TTL.
+    const weg=()=>{praesenzTakt().sofortWeg();};
     if(typeof window!=="undefined")window.addEventListener("pagehide",weg);
-    return()=>{lebt=false;clearInterval(t);
-      if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);
-      weg();};
+    return()=>{lebt=false;
+      if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);stopp();};
   },[weekTag,offenerKasten,praesenzAn]);
   // La question posée par la miniature avant de supprimer une Schicht
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
@@ -9889,7 +9889,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       <div className="k2-head"><span className="k2-rail"/>
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
-          <StabilesFeld data-anker="kasten-titel" className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
+          <StabilesFeld data-anker="kasten-titel" spaetMs={400} className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
@@ -10083,7 +10083,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 onClick={()=>uebOeffnen(bi,d)}>⇄ {tt("Übertragen")}{n?<span className="k2-ueb-n">{n}</span>:null}</button>;})()}
             {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
                 ICI, là où la valeur démentie continue de s'afficher. */}
-            <RichtigstellungMarke bezug={{weekTag:week.tag,bi,tag:d}}/>
+            {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
             {/* Konzept Optimierung 08.08 §3.1 — SCHICHT-BEREITSCHAFT : la
                 Schicht est-elle PRÊTE ? Score + niveau + ce qui est ouvert,
                 solutions comprises, dans le title. */}
@@ -11934,7 +11934,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
       return(<div className="fsearch no-print">
         <div className="fsearch-bar"><span className="fsearch-ic"><LinienIcon name="suche" size={18}/></span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
+          <SuchFeldSpaet value={search} onChange={setSearch} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}><LinienIcon name="einstellungen" size={16}/> {tt("Filter")}{nf?` · ${nf}`:""}</button>
           {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
@@ -21328,7 +21328,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Proprieta
         const now=new Date();
         const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
-        const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
+        const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
         const anz=urlaubAnspruchAnzeige(konto,std);
         // VW-18 : `yr` vient de urlaubMaKonto (l.21331) — AUS : « uebernommen ? année courante : année écrite », comme avant.
         const total=anz.wert==null?0:anz.wert;

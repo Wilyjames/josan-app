@@ -9,7 +9,7 @@
 //  RIEN NE SE RECALCULE : `unterkunft/logic.js` (`koepfeAm`, `auslastungAm`,
 //  `monatsKostenAm`, `kostenJeKopf`, `vertragsEndeAm`).
 // ============================================================
-import { koepfeAm, monatsKostenAm, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";
+import { koepfeAm, monatsKostenAm, sollKostenMonat, mieteAnteiligAn, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";   // UK-05
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
@@ -96,7 +96,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     const koepfeAmEnde = koepfe.length ? koepfe[Math.min(koepfe.length - 1, Math.max(0, tage.indexOf(stichtag) >= 0 ? tage.indexOf(stichtag) : koepfe.length - 1))] : 0;
     koepfeEnde += koepfeAmEnde;
     let kostenU = 0;
-    for (const m of monateDer(spanne)) { try { kostenU += (Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0) * monatsQuote(m, tage); } catch { /* kein Vertrag */ } }   // aup-uk-03 : la part du mois qui tombe dans la période
+    for (const m of monateDer(spanne)) { try { kostenU += mieteAnteiligAn(m) ? (Number(sollKostenMonat(u, vertraege, m)) || 0) : (Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0) * monatsQuote(m, tage); } catch { /* kein Vertrag */ } }   // UK-05 · QCM A6 : allumé, la même règle que le Soll ; éteint, la quote-part d'avant, au centime (aup-u…)
     kostenSoll += kostenU;
     const bezahltU = summe(zahl, (z) => z.betrag) + summe(plan.filter((z) => /bezahlt/i.test(String(z.status)) || z.betragIst > 0), (z) => z.betragIst != null ? z.betragIst : z.betrag);
     bezahlt += bezahltU;

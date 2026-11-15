@@ -244,7 +244,7 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
 
   it("la poche est repliée UNE fois, en lecture, et tout le bloc lit ce compte-là", () => {
     // T41 VW-18 : le repli passe par l'aide urlaubMaKonto (verwaltung/urlaubMaAnzeige.js), UNE fois ; AUS = urlaubKontoAnzeige(kontoRoh, now) dedans.
-    expect(bloc()).toContain("const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
+    expect(bloc()).toContain("const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
     expect(HILFE).toContain("urlaubKontoAnzeige(roh, d)");
     // Le « Genommen » affiche ne peut plus venir d'un autre compte que le
     // « Rest » juste dessous : c'est la contradiction que le tableau de la

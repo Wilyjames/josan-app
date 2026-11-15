@@ -16,8 +16,8 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN, als, code } from "../m2-s-droits/_welt.js";
 
 const lies = (v) => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", v), "utf8");
-const M660 = () => lies("20261113433660_e3_zeile_c_blob_aus.sql");
-const M670 = () => lies("20261113433670_e3_blob_aus_freigabe.sql");
+const M660 = () => lies("20261115100400_e3_zeile_c_blob_aus.sql");   // ex-20261113433660 (renumérotée 15.11, M4 20nz)
+const M670 = () => lies("20261115100410_e3_blob_aus_freigabe.sql");   // ex-20261113433670
 const D = "azkkorrektur";
 const K = "state:azkkorrektur";
 let db;
@@ -133,5 +133,35 @@ describe("E3/E4 · 433660/433670/433680 · Blob aus (inerte)", () => {
     expect(await als(db, "anon", () => code(db.query("select public.kv_blob_aus_an('x')")))).toBe("42501");
     expect(await als(db, "chefin", () => code(db.query("select * from public.kv_blob_aus")))).toBe("42501");
     expect(await als(db, "chefin", () => code(db.query("select public.kv_blob_aus_setzen('azkkorrektur')")))).toBe("42501");
+  });
+
+  // A.mig 15.11 (M4 20nz) : 20261115100300 (porte des lignes directe, en prod) refait kv_zeilen_lesen avec l'ancre 2
+  // DEUX fois ; E3 (désormais 20261115100400, APRÈS 100300) greffe les deux. Sous Blob aus, une lecture qui ne peut
+  // pas se faire en lignes rend « fehler » (jamais le blob gelé), par le chemin direct comme par l'ancien.
+  const lesen = () => als(db, "chefin", async () => (await db.query("select quelle, grund from public.kv_zeilen_lesen(array[$1])", [K])).rows[0]);
+  it("⑥ Blob aus AN : forme manquante → fehler ; ligne qui s'écarte → fehler (chemin direct de 100300 compris)", async () => {
+    const v = JSON.stringify([{ id: "f1", minuten: 5 }, { id: "f2", minuten: 6 }]);
+    await schreiben(v);
+    await db.query("insert into public.kv_blob_aus (domaene) values ($1)", [D]);   // geste du propriétaire (banc)
+    try {
+      expect((await eins("select public.lies_zeile_an($1) l", [D])).l).toBe(true);
+      await db.query("select public.kv_zeilen_rueckfuellen($1, true)", [D]);
+      await db.query("update public.kv_zeilen set daten = null where schluessel = $1 and eintrag_id not in ('f1', 'f2')", [K]);   // restes des cas ③/④ : effacés (UPDATE, jamais DELETE)
+      await db.query("select public.kv_zeilen_form_rueckfuellen($1)", [D]);
+      expect(await lesen()).toEqual({ quelle: "zeilen", grund: null });
+      const f0 = (await eins("select kv_version from public.kv_zeilen_form where schluessel = $1", [K])).kv_version;
+      await db.query("update public.kv_zeilen_form set kv_version = -1 where schluessel = $1", [K]);   // forme en retard
+      expect(await lesen()).toEqual({ quelle: "fehler", grund: "form" });
+      await db.query("update public.kv_zeilen_form set kv_version = $2 where schluessel = $1", [K, f0]);
+      const d0 = (await eins("select daten from public.kv_zeilen where schluessel = $1 and eintrag_id = 'f2'", [K])).daten;
+      await db.query("update public.kv_zeilen set daten = '{\"id\":\"f2\",\"minuten\":7}'::jsonb where schluessel = $1 and eintrag_id = 'f2'", [K]);   // ligne trafiquée
+      expect(await lesen()).toEqual({ quelle: "fehler", grund: "abweichung" });
+      await db.query("update public.kv_zeilen set daten = $2 where schluessel = $1 and eintrag_id = 'f2'", [K, d0]);
+      const def = (await eins("select pg_get_functiondef('public.kv_zeilen_lesen(text[])'::regprocedure) d")).d;
+      expect(def.split("grund := 'abweichung'; if public.kv_blob_aus_an(v_dom.domaene) then quelle := 'fehler'; end if;").length - 1).toBe(2);
+      expect(def.split("grund := 'abweichung'; return next; continue;").length - 1).toBe(0);
+    } finally {
+      await db.query("update public.kv_blob_aus set aufgehoben_am = now() where domaene = $1 and aufgehoben_am is null", [D]);   // marque LEVÉE, jamais de DELETE
+    }
   });
 });

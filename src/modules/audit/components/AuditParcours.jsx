@@ -123,7 +123,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
 
   const mappen = Array.isArray(mappenQ.data) ? mappenQ.data : null;
   const mappe = neu || !mappen ? null : (mappen.find((m) => m.id === gewaehlt) || mappen[0] || null);
-  const darfHier = darf && !!mappe && !mappe.zurueckgezogen;
+  const darfHier = darf && !!mappe && !mappe.zurueckgezogen;   const grundGeste = !darf ? grund : (mappe && mappe.zurueckgezogen ? `${tt("Zurückgezogen")}: ${mappe.zurueckgezogen.grund}` : !mappe ? tt("Noch keine Audit-Mappe angelegt.") : "");   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; mot pour mot les deux phrases deja a l ecran de ce meme fichier (l.301 {grund} et l.303 Zurueckgezogen: grund). NAV37 5.3 (15.11.2026, RENDU 4ugh ; VERDICT M4 mpje) : le trou du cas « darf, mais pas de Mappe » est bouche — phrase deja a l ecran de ce meme fichier (l.306). MESURE : au bouton parcours.baustelle (l.395) ce cas est INATTEIGNABLE, sa section est gardee par « aktiv === 2 && mappe » (l.378) ; a parcours.anforderung (l.352) il l etait deja car !darf y donne grund. Le trou est donc bouche par precaution, pour que grundGeste soit total si la garde de la section changeait un jour.
   const projekte = projekteQ.isError ? null : (Array.isArray(projekteQ.data) ? projekteQ.data : undefined);
   const baustellen = useMemo(() => parcoursBaustellen(projekte, quellen), [projekte, quellen]);
   const kunden = useMemo(() => [...new Set((baustellen || []).map((b) => b.kunde).filter(Boolean))].sort(), [baustellen]);
@@ -349,7 +349,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                     const an = rahmen.anforderungen.includes(a.code);
                     return (
                       <li key={a.code}>
-                        <button type="button" className="amp-bs-kopf" aria-pressed={an} data-anker="parcours.anforderung" data-code={a.code}
+                        <button type="button" className="amp-bs-kopf" aria-pressed={an} data-anker="parcours.anforderung" data-code={a.code} title={grundGeste}
                           disabled={!(mappe ? darfHier : darf)} onClick={() => anforderungUmschalten(a.code)}>
                           <span className={`amp-stand amp-stand-${an ? "vorhanden" : "nicht_gemessen"}`}>{an ? "✓" : "–"}</span>
                           <b>{a.code}</b> <span className="amp-glied-t">{tt(a.anforderung)}</span>
@@ -392,7 +392,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                   const an = gewaehlteANr.includes(b.aNummer);
                   return (
                     <li key={b.aNummer} className="amp-bs">
-                      <button type="button" className="amp-bs-kopf" aria-pressed={an} data-anker="parcours.baustelle" data-anummer={b.aNummer}
+                      <button type="button" className="amp-bs-kopf" aria-pressed={an} data-anker="parcours.baustelle" data-anummer={b.aNummer} title={grundGeste}
                         disabled={!darfHier}
                         onClick={() => setWahl(an ? gewaehlteANr.filter((x) => x !== b.aNummer) : [...gewaehlteANr, b.aNummer])}>
                         <span className={`amp-stand amp-stand-${an ? "vorhanden" : "nicht_gemessen"}`}>{an ? "✓" : "–"}</span>
