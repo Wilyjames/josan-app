@@ -69,3 +69,4 @@ tr.024 verte.
 ## 18:25Z — M4 itqw + 37bw : les 2 « à regarder » + 15 + 3 mq2 NOMMÉS rouges connus du 41 ; correctifs au 42.
 - tr.032 : 1 ROUGE NEUF (seul : 41 rouge, prod vert) : verlauf/k1676-aktionen-sprechen-sechs-sprachen ② : 2 codes d'action sans libellé au Verlauf : nachtrag_nachweis_ergaenzt ← e31648e3f7 (PN-08, projekte/repository.js:913 ; le commentaire l.895 dit « libellé demandé à M4 VERLAUF ») et rueckzahlung_ausnahme_gewaehrt ← f4c4063eef (KS-04, derrière AUS kraftstoff:rueckzahlung_ausnahme). Effet visible : le Verlauf montre le code brut au lieu du libellé, pour PN-08 (vivant ?). À NOMMER par M4.
 - tr.033 verte. Reprise FINIE (FINI-REPRISE). Le delta --changed 3aaf77858c tourne.
+- 21:21Z — INSTABLE (décision M4 em19) : src/__tests__/rechte/c13-rolle-folgt-profilwechsel-pglite.test.js, rouge 1 fois sous charge (passage du 41 en parallèle), vert 2/2 seul sur 0ba29f945b et vert à 037b1441be. Sans lien avec ROLLEN.
