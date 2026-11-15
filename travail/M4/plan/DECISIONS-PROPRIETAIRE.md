@@ -771,3 +771,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 18:04Z M4 : 433660 (E3) contre 100300 (en prod 13:45:56Z, ancre 2 ×2) → remède (a) par M6.a-mig : greffe des 2 occurrences, numéro après 100300, banc E3 ⑤ qui joue 100300 avant. praefixliste : 29e clé planErledigtKey (B5) posée par VERLAUF.
 
 - 18:08Z M4 : 41 — nav37 60/0 écart nouveau (condition REMPLIE). 17 rouges neufs non nommés (tr.000-014) → tri DIAG en lecture seule, d abord faktenGesehen et UnterkunftBereich ; si chemin vivant en prod, M4 tranche (correctif au gel 41 avec restaging, ou 42).
+
+- 18:15Z M4 : 41 — faktenGesehen (banc ancré en début de ligne, ee0ba7a072) et UnterkunftBereich (mock sans select, 43dcda6438) = défauts d instrument, app saine → nommés, remèdes bancs au 42 par DIAG. Reste 15 en tri.
