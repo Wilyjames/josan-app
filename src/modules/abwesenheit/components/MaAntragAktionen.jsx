@@ -10,7 +10,7 @@
 //  deux temps). App.jsx monte les deux l'un après l'autre.
 //  Banc : src/modules/abwesenheit/__tests__/k3-ma-antraege-schirm.test.jsx
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; phrase de la maison pour ce meme nurLesen (dispoteam/komm/NeueGruppe.jsx l.58, komm/MaFaden.jsx l.48, chat/alleProfil.js l.42)
 import { maGrundText } from "../maAntragListe.js";
 
 export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = null }) {
@@ -22,7 +22,7 @@ export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = n
     <div className="ma-antrag-aktionen" data-anker="ma-antrag-aktionen" onClick={(ev) => ev.stopPropagation()}>
       {grund && <div className="hint" data-anker="ma-antrag-grund">
         <b>{tt(rueckfrage ? "Rückfrage" : "Begründung")}:</b> {grund}</div>}
-      {rueckfrage && zumChat && <button type="button" className="btn-ghost sm" data-anker="ma-antrag-antworten"
+      {rueckfrage && zumChat && <button type="button" className="btn-ghost sm" data-anker="ma-antrag-antworten" title={nurLesen ? tt("In der Ansicht nur lesen") : ""}
         disabled={nurLesen} onClick={() => zumChat(antrag)}>💬 {tt("Antworten")}</button>}
     </div>
   );
