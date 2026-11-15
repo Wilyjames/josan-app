@@ -82,3 +82,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T15:00:51Z | KRAFTSTOFF (@edcf72863f = prod ec0440f349 + distances groupées) STAGING — VERROU M4 | CTRL CONFORME rc1u ; 137 fichiers liés 1475/1475 ; ESLint 0 ; E64 0. Prod : phrase permanente du propriétaire. |
 | 2026-11-15T15:01:59Z | KRAFTSTOFF STAGING RENDU puis PRODUCTION (@edcf72863f) — VERROU M4 | staging 15:01:15Z ; visuel téléphone (8 cartes, 0 erreur) et connexion OK. Prod : phrase permanente du propriétaire (14:41Z). |
 | 2026-11-15T15:02:38Z | KRAFTSTOFF PRODUCTION (@edcf72863f) — VERROU M4 RENDU | prod 15:02:20Z ; cerise 41/42 ciblée : edcf72863f. |
+| 2026-11-15T16:07:49Z | TÊTES DOCUMENTS SUR L'APPAREIL (@3b16047f4d = prod edcf72863f + 546b574955 + 3b16047f4d) STAGING — VERROU M4 | CTRL CONFORME 6mxv (relecture K3/K4/B2 tenue t4fe) ; 168 fichiers liés 2021/2021 ; ESLint 0 ; E64 0. Décision du propriétaire « Corrige tt » + phrase permanente. |
