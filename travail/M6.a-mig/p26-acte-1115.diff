@@ -1,0 +1,17 @@
+diff --git a/src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js b/src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
+index 3d93adc43b..df2e349042 100644
+--- a/src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
++++ b/src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
+@@ -94,7 +94,11 @@ describe("P1 P26 · azkeinstellungen, miroir seul, sous kv_spiegel.azkeinstellun
+     expect(await eins("select schluessel, zeilen, tabelle from public.kv_lese_quellen where domaene = $1", [D]))
+       .toEqual({ schluessel: KV_LESE_QUELLEN[D].schluessel, zeilen: KV_LESE_QUELLEN[D].zeilen, tabelle: KV_LESE_QUELLEN[D].tabelle });
+     expect(KV_SPIEGEL[D]).toEqual({ quelle: "kv:" + KEY, tabelle: TABELLE, migration: MIGRATION });
+-    expect((await eins("select count(*)::int n from public.kv_zeilen_domaenen where domaene = $1", [D])).n).toBe(0);
++    // ACTE 15.11 (A.mig ; M4 2v2f) : au 42, E4 20261113433680 INSCRIT azkeinstellungen au KERN (décision transmise par CTRL
++    // 14.11 12:37Z), inerte tant que schreib_zeile/lies_zeile.azkeinstellungen sont AUS. « 0 inscription » (choix de d7, train 41)
++    // devient « exactement l'inscription d'E4 », 1 pour 1 : la spec du client SOCLE, mot pour mot.
++    expect(await q("select muster, spec, los from public.kv_zeilen_domaenen where domaene = $1", [D]))
++      .toEqual([{ muster: "^state:azkeinstellungen$", spec: [{ teil: "", pfad: [], form: "liste" }], los: "ZEILE-A" }]);
+     for (const f of [`kvs_${D}(text, text, bigint, text)`, `kvs_${D}_paritaet()`]) {
+       for (const r of ["anon", "authenticated"])
+         expect((await eins("select has_function_privilege($1, $2, 'execute') r", [r, "public." + f])).r, `${f} ${r}`).toBe(false);
