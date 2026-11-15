@@ -680,3 +680,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 11:37:12Z · PROD FAITE — recherche du Wochenplan (@ff9364274e)
 - Phrase du propriétaire. Prod 11:36:50Z. Cerise OBLIGATOIRE 41/42 : ff9364274e.
+
+## 11:45:54Z · PROD FAITE — carte du Kasten, nom de la Baustelle (@9f6868d3eb)
+- Phrase du propriétaire. Prod 11:45:32Z. Cerise OBLIGATOIRE 41/42 : 9f6868d3eb (8e groupe). 070c5afe06 NON posé.
