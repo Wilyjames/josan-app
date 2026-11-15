@@ -1490,3 +1490,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
   · APP (M5 fptr, vérifié dans le code) : anlegen avec un monat vide → monatVerriegelt rend null (klaerung.js l.456), aucune garde ; validieren avec angewendet vide réécrit state:warueck sans verrou. Défauts ANCIENS (en prod), confiés à M1.a2-ma (m5/t42-mois-clos-1115, clés AUS lohn:klaerung_monat_real et rueck:sperre_alle_schichten), avec un banc rouge d'abord et la relecture paie, puis CTRL. Visée : le 42.
 - VERDICT : a) et b) ne bloquent PAS la prod du 41. Ce sont des défauts anciens et nommés : instrument → DIAG ; app → a2-ma au 42.
 - ⑪ 0d147f8641 (m5/t42-krank-df-anker-1115, sur le 42 @7626da8b2a) : 1 fichier, +11 lignes, 0 retrait, E64 0. leser-anker-uebertragen : rouge 12/13 sur 7626da8b2a, 13/13 avec. CONFORME, l'ASM peut le prendre au 42.
+
+## 5yk7 (M5) — retrait des deux correctifs « mois clos » : CONTRESIGNÉ
+Lu au code de la tête 41 cb253a9d07 :
+- anlegen sans monat : `offeneFaelleImMonat` (klaerung.js l.91-92) filtre `f.monat === monat` ; un cas sans mois ne retient aucun mois clos. Avec un monat clos, `monatVerriegelt` refuse (l.481).
+- validieren sans Schicht changée : `angewendet` vide → `monatGeschlossenSperre` sort tout de suite (monatSperre.js l.9), `sSet(CONF2_KEY…)` n'est pas appelé (repository.js `if (angewendet.length)`). Seul le retour passe « validiert » + trace. Aucun euro ne bouge.
+Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 seront contrôlés à leur rendu.
