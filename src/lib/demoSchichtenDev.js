@@ -1,5 +1,5 @@
 // ============================================================
-//  DÉMO (dev) — trois Schichten pour le compte démo MA (Dorian Hellmann) :
+//  DÉMO (dev) — trois Schichten pour le compte démo MA (Mitarbeiter 115) :
 //  UNE À VENIR (vor), UNE EN COURS (während), UNE FINIE (nach).
 //
 //  Elles sont calées sur l'INSTANT courant, jamais sur une date en dur, et

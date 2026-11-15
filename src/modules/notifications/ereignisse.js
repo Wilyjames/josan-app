@@ -580,7 +580,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
 //  Test final 10.08 · S-077 — LA CLOCHE DEMANDAIT DE CONFIRMER UNE SCHICHT
 //  DÉJÀ ANNULÉE.
 //
-//  Mesuré sur l'écran de Dorian Hellmann, juste après l'annulation de
+//  Mesuré sur l'écran de Mitarbeiter 115, juste après l'annulation de
 //  FINALTEST-BAU-007. Son plan avait raison : pastille STORNIERT, boutons
 //  retirés. Sa cloche, elle, affichait DEUX lignes sur la même Schicht,
 //  toutes deux dans « ZU ERLEDIGEN » :

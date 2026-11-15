@@ -8,10 +8,10 @@
 //  dimensions.
 //
 //  CE QUE LA DÉMO RACONTE ICI.
-//   · LA CHAÎNE D'ABSENCE. Milan Alder s'est déclaré malade (la demande
+//   · LA CHAÎNE D'ABSENCE. Mitarbeiter 90 s'est déclaré malade (la demande
 //     « Krank » de la démo, encore à traiter). Sa Schicht du mercredi à
 //     Mannheim Rbf (200 ARB) doit être reprise : l'Einsatzleitung a ouvert la
-//     chaîne « Ersatz » avec Bertil Bornemann comme remplaçant. Le dossier est
+//     chaîne « Ersatz » avec Mitarbeiter 71 comme remplaçant. Le dossier est
 //     PRÉPARÉ, aucune étape n'est partie : chaque étape attend son oui, comme
 //     la maison l'exige (« un oui par étape », clause 393).
 //   · LA VARIANTE DU ZWILLING. Le client de Mannheim demande trois nuits de

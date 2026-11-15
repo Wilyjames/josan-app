@@ -115,7 +115,7 @@ export function idFuerName(sd, name) {
 //  Poser l'identifiant seulement quand le nom est univoque revient à
 //  l'écrire exactement quand il ne sert à rien, et jamais quand il sert.
 //  Le trou n'était pas dans la règle d'écriture : il était dans l'ÉCRAN.
-//  La liste `k2-manames` proposait « Dorian Hellmann » deux fois, à
+//  La liste `k2-manames` proposait « Mitarbeiter 115 » deux fois, à
 //  l'octet près — le planificateur n'avait aucun moyen de dire lequel.
 //
 //  Donc la liste distingue. Un nom porté par une seule personne reste
@@ -921,7 +921,7 @@ export function befund(kontext, entwurf) {
     // magasins ne l'ont pas ete — les re-cler par IDENTIFIANT reste un
     // chantier a part. Le n°393 n'a corrige que la CASSE de cette clé-ci
     // (`arbzgHinweise`, l'autorite du nom) : la lecture ci-dessous trouvait
-    // « Alain Pierre Nguemnang|5 » la ou le plan avait ecrit « alain pierre
+    // « Mitarbeiter 113|5 » la ou le plan avait ecrit « alain pierre
     // nguemnang|5 », et ne trouvait donc jamais rien. L'homonymie, elle, est
     // toujours tenue par le garde-fou ci-dessous.
     //
@@ -935,7 +935,7 @@ export function befund(kontext, entwurf) {
     // En attendant, on ne PRETE a personne ce qu'on ne sait pas lui
     // attribuer : quand le nom est porte par plusieurs personnes, ces deux
     // avertissements sont tus et la Datenlage dit pourquoi. Afficher
-    // « Dorian Hellmann a depasse 10 h » a celui qui en a fait six est une
+    // « Mitarbeiter 115 a depasse 10 h » a celui qui en a fait six est une
     // affirmation fausse sur une personne nommee.
     const namensDoppel = maSuchen(k.stammdaten, wer).length > 1;
     if (namensDoppel) {
@@ -1349,7 +1349,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // — d'anciennes fiches dont l'identifiant EST le slug, donc ça tombe juste
   // par accident. Les 5 autres ont un identifiant aleatoire (`6so0i53`,
   // `qj97n7h`…), le format des fiches recentes — dont DEUX vraies personnes,
-  // Michel Noute et Danel. Toute fiche creee desormais tombera du mauvais
+  // Mitarbeiter 13 et Danel. Toute fiche creee desormais tombera du mauvais
   // cote : le defaut s'aggrave avec le temps, il ne se resorbe pas.
   //
   // Ici on accepte les DEUX cles — l'identifiant d'abord, le slug ensuite
@@ -3924,7 +3924,7 @@ export function zellenEntscheidung({
   }
 
   // U0.1 : l identifiant AVANT tout le reste. La liste peut rendre
-  // « Dorian Hellmann · Hamburg » — qui designe quelqu un sans ambiguite
+  // « Mitarbeiter 115 · Hamburg » — qui designe quelqu un sans ambiguite
   // mais n est PAS un nom. Les verrous en aval travaillent sur le nom nu.
   const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
   const nameNu = ID_FELD[f] ? patch[f] : wert;

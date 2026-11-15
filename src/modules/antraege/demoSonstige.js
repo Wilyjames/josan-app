@@ -9,7 +9,7 @@
 //  EN PLUS deux copies dans l'ancien magasin (demo3 Tausch, demo4 Vorschuss),
 //  et le monde de banc (scripts/r33/boot-bank/welt.mjs, qui verse chaque clé de
 //  `demoStates`) n'avait QUE ces copies : menu « Anträge 2 », rail « 3 »,
-//  « Fabian Nack · Schicht-Tausch offen » d'un côté, « SCHICHT-TAUSCH (0 offen) »
+//  « Mitarbeiter 114 · Schicht-Tausch offen » d'un côté, « SCHICHT-TAUSCH (0 offen) »
 //  de l'autre.
 //
 //  Une seule source, pure : le semis du navigateur et `demoStates` la lisent.

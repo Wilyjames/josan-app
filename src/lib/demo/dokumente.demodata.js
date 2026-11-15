@@ -35,7 +35,7 @@ const HOECHSTENS = 3;
  *  n'a de SA planifié (150, 175), et deux n'ont pas d'Auftrag tranché : la
  *  démonstration ne portait AUCUNE Checklist qu'un Mitarbeiter puisse signer
  *  sur sa feuille. Kaiserslautern, le chantier où tout est tranché (Auftrag
- *  JOSAN, Fabian Nack en 150 SA), venait septième et n'était jamais semé.
+ *  JOSAN, Mitarbeiter 114 en 150 SA), venait septième et n'était jamais semé.
  *
  *  Une grappe dont l'Auftrag est tranché passe donc devant : elle va jusqu'à
  *  la signature. Les autres suivent, dans l'ordre du plan, et une fiche

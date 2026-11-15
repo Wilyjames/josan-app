@@ -1230,7 +1230,7 @@ export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
 //  Côté entrepôt tout est juste — `4 im Lager · 6 draußen`, et le juge
 //  d'unité dit « bereits im Lager ». Côté personne, rien n'a bougé :
 //  « NOCH BEI MIR (1) … seit 10:41 », badge d'onglet à 1, et l'aperçu du
-//  suivi donnait `1` à T4-MA-STORNO et `5` à Alex Nguefack — qui en portait
+//  suivi donnait `1` à T4-MA-STORNO et `5` à Mitarbeiter 67 — qui en portait
 //  SIX. La même unité est `im Lager` pour l'entrepôt et `bei mir` pour
 //  l'homme : invariants STATUS et IDENTITY.
 //
@@ -1621,8 +1621,8 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     //
     //  Mesuré en production le 18.08 (semis du n°261, article jetable) : deux
     //  Mitarbeiter portaient du matériel sur la MÊME Baustelle `T12-B` —
-    //  2 pièces chez Bertil Bornemann, 1 chez Chris Tekoh — et l'aperçu rendait
-    //  UNE ligne : `FINALTEST Funkgerät · 3 · Chris Tekoh · T12-B`. Le total des
+    //  2 pièces chez Mitarbeiter 71, 1 chez Mitarbeiter 117 — et l'aperçu rendait
+    //  UNE ligne : `FINALTEST Funkgerät · 3 · Mitarbeiter 117 · T12-B`. Le total des
     //  deux, au nom du DERNIER servi. Celui qui en portait le plus n'était nommé
     //  sur aucun écran de suivi, et celui qui était nommé s'en voyait attribuer
     //  trois fois sa part : qui réclame son matériel appelle la mauvaise
@@ -1842,7 +1842,7 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   //  l'Übergabe qui la mettait dans cet état — celle du 14.08 11:17 — est
   //  marquée FEHLGESCHLAGEN et son matériel a été rebooké au Lager à 11:44
   //  (`fehlschlagVerbuchen`, mouvement compensatoire). Six pièces étaient
-  //  réellement dehors, chez Alex Nguefack, et l'écran l'ignorait.
+  //  réellement dehors, chez Mitarbeiter 67, et l'écran l'ignorait.
   //
   //  `empfangBestaetigt` ne suffit pas à dire « on attend encore » : une
   //  Übergabe se ferme de QUATRE façons, et TROIS d'entre elles laissent ce
@@ -1879,7 +1879,7 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
     //  la DERNIÈRE `ausgabe` du couple article × Baustelle et affichait son
     //  `empfaenger` — `T14-MA-B`, servi le 20.08 à 15:35 d'UNE pièce et
     //  déchargé à 15:39 par la Rückgabe de la même unité (`e#3`). Les quatre
-    //  pièces réellement dehors sont chez Alex Nguefack, et son propre écran
+    //  pièces réellement dehors sont chez Mitarbeiter 67, et son propre écran
     //  le dit. Quatre surfaces répétaient le faux nom : la ligne « Plan
     //  (Mosaik) » de l'Echtzeit-Übersicht, la colonne STANDORT de
     //  l'Einsatztabelle, le placeholder du Wochenplan et le Material-Dossier
@@ -2308,7 +2308,7 @@ export function mengenJeEinheit(posten = [], inventar = []) {
  *
  *  Mesuré en production le 18.08 sur un article jetable : la boîte disait
  *  « FINALTEST Funkgerät · 3 · T12-B », et le geste a storné DEUX remises —
- *  dont les 2 pièces de Bertil Bornemann, nom absent de la boîte comme de la
+ *  dont les 2 pièces de Mitarbeiter 71, nom absent de la boîte comme de la
  *  ligne. La cible se calculait APRÈS la confirmation : famille (ii), une
  *  valeur que personne ne lit. Elle se calcule maintenant AVANT, et l'écran
  *  l'écrit.
@@ -2383,7 +2383,7 @@ export function stornoReichweite(bewegungen, position) {
 //  qu'un plafonnement de soldes fantômes, où l'ORDRE décidait qui existait.
 //
 //  Mesuré en production le 20.08 sur `P-TEST40-Kegel × T12-C` (6 dehors) :
-//  l'écran du magasin donnait « T4-MA-STORNO · 1 » + « Alex Nguefack · 5 »,
+//  l'écran du magasin donnait « T4-MA-STORNO · 1 » + « Mitarbeiter 67 · 5 »,
 //  la carte d'Alex disait « 6 Teile bei dir ». Les mouvements tranchent, et
 //  c'est la RÉPARTITION qui avait tort : l'Ausgabe de 11:09:05 à T4-MA-STORNO
 //  porte la note `P-n294-20260820-001 Kampagne Beleg`, et la Rückgabe de
@@ -2577,7 +2577,7 @@ export function entlastendeRueckgaben(bewegungen, { maName = "" } = {},
 //  Mesuré en production le 20.08 (11:53 puis rejoué à 13:13) : « 📦
 //  P-TEST40-Kegel · 🚧 T12-C · 6 draußen · 👤 zuletzt bei T4-MA-STORNO »,
 //  alors que sa pièce était rentrée au Lager et que les six étaient chez
-//  Alex Nguefack. Ce n'est pas une étiquette : la consigne du bloc dit
+//  Mitarbeiter 67. Ce n'est pas une étiquette : la consigne du bloc dit
 //  « Bei Nichtrückgabe direkt den Träger anschreiben » et c'est CE nom que
 //  l'écran résout en contact. On écrivait à qui a rendu, pendant que celui
 //  qui détient n'était pas nommé — et, T4-MA-STORNO n'ayant ni téléphone ni
@@ -2910,7 +2910,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
     // valait `min(le mien, tout ce qui est dehors sur ce chantier)` : il ne
     // retranchait pas ce que les AUTRES porteurs détiennent, donc deux hommes
     // pouvaient revendiquer chacun la totalité de la position. Mesuré en
-    // production le 20.08 sur `P-TEST40-Kegel × T12-C` : Alex Nguefack y lisait
+    // production le 20.08 sur `P-TEST40-Kegel × T12-C` : Mitarbeiter 67 y lisait
     // « 6 Teile bei dir » quand la ligne du magasin lui en donnait 5, et
     // T4-MA-STORNO gardait « 1 » alors qu'il l'avait rendue au comptoir à
     // 11:13 — sept pièces revendiquées sur une position qui en tient six.

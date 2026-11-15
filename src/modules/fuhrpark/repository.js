@@ -2004,7 +2004,7 @@ async function fuehrerscheinInsZiel(maId, neu) {
 //  Browser-Probe : « FÜHRERSCHEIN-DATENBANK (0/5) », drei fuhren trotzdem, und
 //  jede Protokoll-Übernahme war in der Demo gesperrt. Koordinator : gültige
 //  Führerscheine, realistische Klassen und Ablaufdaten, einer bald ablaufend
-//  (Fabian Nack, 40 Tage : « läuft … ab », orange, fahrbereit). Nur Demo-Daten,
+//  (Mitarbeiter 114, 40 Tage : « läuft … ab », orange, fahrbereit). Nur Demo-Daten,
 //  erfundene Nummern. Am Dateiende : die Datei wird nach Zeilen zitiert.
 // ============================================================
 function demoFuehrerscheine(jetzt = new Date()) {

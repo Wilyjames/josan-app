@@ -381,7 +381,7 @@ export function einsaetzeDesDokuments(data, dok) {
   //
   //  Mesuré sur la démo : le LN de Karlsruhe Gbf porte `baustelle` =
   //  « 28.09-04.10.26|0 », mais sa grappe a DEUX Kästen, sur deux semaines.
-  //  Cette fonction ne lisait que le premier : Bertil Bornemann, Sakra (325
+  //  Cette fonction ne lisait que le premier : Mitarbeiter 71, Sakra (325
   //  BÜP) de la seconde semaine, n'était ni destinataire ni compétent pour sa
   //  zone, et le Bauüberwacher ne pouvait pas signer sur son appareil. La
   //  porte `nachfuehren` reçoit pourtant tous les Kästen, mais ne s'en sert que

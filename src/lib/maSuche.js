@@ -7,7 +7,7 @@
 //  saisie : le Strg+F du navigateur ne le trouve pas. La recherche lit la
 //  fiche elle-même — nom, e-mail, téléphone, point de départ — et chaque mot
 //  tapé doit se retrouver au DÉBUT d'un mot de la fiche, dans n'importe quel
-//  ordre (« nzoupet hon » trouve « Honnore Nzoupet Kaptuemen »), sans tenir
+//  ordre (« nzoupet hon » trouve « Mitarbeiter 62 »), sans tenir
 //  compte des majuscules ni des accents (« ruhl » trouve « Dylan Rühl »).
 //  Les chiffres d'un téléphone se cherchent sans les espaces.
 // ============================================================

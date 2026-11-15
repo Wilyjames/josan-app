@@ -354,7 +354,7 @@ export function useMeineSchichten(name, sd) {
           // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
-          // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
+          // Comparaison INSENSIBLE à la casse et aux espaces : « Mitarbeiter 114 »
           // et « fabian  nack » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
           //

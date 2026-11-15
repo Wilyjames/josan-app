@@ -104,7 +104,7 @@ export function useAnfragen({ data = null, drole = null, ansichten = [], schreib
     [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey, takt]);   // eslint-disable-line react-hooks/exhaustive-deps
   // 09.11 (Proprietaire : « Anfragen reste juste avec les Anfragen des Mitarbeiter ») : les Nachrichten (fil MA → Abteilung, ancien
   //  brett msgs) ne sont plus une Anfrage — elles vivent dans Team (Postfach, fil du Mitarbeiter). La file Team ne les montre plus.
-  // 09.11 (capture de Proprietaire, « Unterkunft prüfen » de Behzad Khairi : « les Anfragen, c'est ce qu'envoient les Mitarbeiter ») :
+  // 09.11 (capture de Proprietaire, « Unterkunft prüfen » de Mitarbeiter 20 : « les Anfragen, c'est ce qu'envoient les Mitarbeiter ») :
   //  le besoin d'Unterkunft vient du PLAN, pas d'un Mitarbeiter — il se traite dans le module Unterkunft, pas dans Team.
   const zeilen = useMemo(() => schlange.zeilen.filter((x) => !NICHT_IN_TEAM.has(x.art)), [schlange.zeilen]);
   const arten = useMemo(() => schlange.arten.filter((a) => !NICHT_IN_TEAM.has(a)), [schlange.arten]);

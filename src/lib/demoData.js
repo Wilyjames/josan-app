@@ -132,8 +132,8 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
       4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SI","Dorian Hellmann",1],["200 ARB","Milan Alder"]]}},"Hafenbahn Wörth"),
     B("Speyer Bf",{
       1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Fabian Nack"],["200 ARB","Milan Alder"]]}},"Bahnhof Speyer"),
-    // B2 — Dorian Hellmann (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
-    // istSakra(data,"Dorian Hellmann") devient vrai → le Bereich ⭐ Leistungsnachweise
+    // B2 — Mitarbeiter 115 (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
+    // istSakra(data,"Mitarbeiter 115") devient vrai → le Bereich ⭐ Leistungsnachweise
     // apparaît dans son Konto (sinon invisible, aucun compte d'accueil n'était Sakra).
     B("Bf Landau",{
       3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Dorian Hellmann",1]]}},"Bahnhof Landau (Pfalz)"),
@@ -212,7 +212,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
     return {km:sKm,l:sL,eur:sEur,n:Object.keys(proTag).length,fails:0,
       proTag,proTagVollstaendig:true,undatiert:0,ts:iso2(heute)};})();
   // PLAN SENDEN pour le compte démo MA : depuis le hotfix du 07.11, `weltFuerMa` cache toute
-  // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Dorian Hellmann ouvrait ?dev=ma sur
+  // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Mitarbeiter 115 ouvrait ?dev=ma sur
   // « Keine Schicht geplant ». L'envoi date d'il y a trois jours : rien n'est « nach l'envoi ».
   const waGesendet=iso2(new Date(Date.now()-3*86400000));
   const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Dorian Hellmann")]=waGesendet;});

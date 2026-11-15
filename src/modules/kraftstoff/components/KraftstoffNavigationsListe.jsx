@@ -137,7 +137,7 @@ export default function KraftstoffNavigationsListe({ nav, daten, buch = null }) 
       <Zaehler z={daten.zaehler} />
       {daten.gruppen.map((g) => {
         // L'adresse n'a de sens que sur l'axe CHANTIER : un groupe « GG-JS 305 »
-        // ou « Milan Alder » n'en a pas, et en coller une serait un mensonge.
+        // ou « Mitarbeiter 90 » n'en a pas, et en coller une serait un mensonge.
         // Groupé par chantier, elle dit d'où à où va le trajet — sans elle,
         // « 165,8 km » ne se juge pas.
         const adr = daten.achse === "baustelle" && !g.ohne && buch

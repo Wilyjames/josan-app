@@ -1089,14 +1089,14 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
   // PLUS LE RÔLE. « Absperrposten » (KW 42, S26 et S27) contient « absperr »,
   // « Helfer ATWS » et « ATWS Helfer » contiennent « atws » : l'échelle du
   // texte en faisait des consignes, et les noms de la ligne (« Artem,
-  // Zuentin », « Annie Begue ») partaient « à classifier ». Une tête d'au
+  // Zuentin », « Mitarbeiter 86 ») partaient « à classifier ». Une tête d'au
   // plus trois mots que l'échelle ne lit QUE comme une consigne (ni
   // avertissement, ni matériel, ni contact) reste un rôle quand un nom suit.
   const kopfErkannt = clean(kopf) ? dispoTextErkennen(kopf) : null;
   const rolleWort = !kopfErkannt || (kopfErkannt.art === "hinweis" && clean(kopf).split(/\s+/).length <= 3);
   const unbekannteRolle = !!nameWert && !!clean(kopf) && !/\d/.test(clean(kopf)) && rolleWort;
   // 08.10.2026 · Wortlaut 440 : LA PERSONNE SANS FONCTION, AVEC SES CROIX.
-  // « | X | X | | Saron Afewerki | Saron Afewerki » : la cellule fonction est
+  // « | X | X | | Mitarbeiter 39 | Mitarbeiter 39 » : la cellule fonction est
   // vide, mais les croix et les deux noms disent une ligne de personnel. Elle
   // entre sans fonction (la Schicht se montre incomplète) au lieu de partir
   // deux fois « à classifier ».

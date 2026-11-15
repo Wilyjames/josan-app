@@ -3,7 +3,7 @@
 //
 //  Gemessen im Browser (Demo, Profil Qualitätsmanagement, 27.10.2026): der
 //  Reiter „Schulungen“ zeigte jede Zeile mit Mitarbeiter UND Kosten
-//  (« SiPO-Auffrischung · Dorian Hellmann · 320,00 € ») und darüber die
+//  (« SiPO-Auffrischung · Mitarbeiter 115 · 320,00 € ») und darüber die
 //  Summen. Inhaber-Entscheid: QM sieht alles lesend, aber ohne € je Person.
 //  Koordinator (Etappe 3, Befund 1): Anzeige, KEINE Rechte-Änderung.
 //

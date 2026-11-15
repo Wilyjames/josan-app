@@ -346,7 +346,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true 
   const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
   //  Plusieurs fiches proches, mais UNE SEULE porte tous les mots du classeur
   //  (« Ngassom Yves Fabrice » → « Yves Fabrice Ngassom Tchoukouassi », pas
-  //  « Yves Mendoza ») : c'est le nom incomplet de la clause 528, pas un choix.
+  //  « Mitarbeiter 10 ») : c'est le nom incomplet de la clause 528, pas un choix.
   const alleWoerter = (roh, kand) => {
     const m = fichesNachText.get(kand); if (!m) return false;
     const w = new Set(woerter(m.name)); return woerter(roh).every((x) => w.has(x));
