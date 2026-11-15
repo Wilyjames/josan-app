@@ -1151,7 +1151,7 @@ const _planungRepositoryRoh = {
    *  ajoutées à la fin. */
   async listWeeks() {
     // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①) · R3.5.5 EXT-27 H3b : lue PENDANT l'attente (indexMitEntscheidung)
-    return (await indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() }));   // 15.11 : archivage des semaines retiré
+    return (await _hfIndexEinFlug(() => indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() })));   // 15.11 : archivage des semaines retiré · HOTFIX 15.11 wochenplan-schnell ③ : une lecture d'index en vol à la fois (fin du fichier)
   },
 
   /** plan:index : écrit AUSSI en 'tables' — c'est lui qui porte les semaines
@@ -1978,3 +1978,23 @@ export const G13_DEMO_KV_SCHALTER = "planung:globale_demo_kv";
 export function g13DemoImKv() {
   try { return g13IstGlobalDemo() === true && g13SchalterAn(G13_DEMO_KV_SCHALTER) === true; } catch { return false; }
 }
+// ============================================================
+//  HOTFIX 15.11 · wochenplan-schnell ③ (M6.PERF) — L'INDEX DES SEMAINES LU DEUX FOIS EN MÊME TEMPS.
+//  Prod 07:08:00.224 et .363Z : plan:index ×2 et plan_wochen ×2 dans la même salve — plusieurs écrans
+//  (Kraftstoff, Wochenplan, Dokumentation…) demandent `listWeeks()` au même instant, chacun sa lecture.
+//  Maintenant : tant qu'une lecture est EN VOL, un nouvel appel la partage (chacun reçoit sa copie du
+//  tableau). Dès qu'elle est rendue, l'appel suivant relit. Une écriture locale de plan:index ou d'une
+//  semaine pendant le vol lâche la lecture partagée : l'appel suivant relit après l'écriture.
+// ============================================================
+let _hfIndexFlug = null;
+function _hfIndexEinFlug(lesen) {
+  const kopie = (a) => (Array.isArray(a) ? [...a] : a);
+  if (_hfIndexFlug) return _hfIndexFlug.then(kopie);
+  const p = Promise.resolve().then(lesen);
+  _hfIndexFlug = p;
+  const weg = () => { if (_hfIndexFlug === p) _hfIndexFlug = null; };
+  p.then(weg, weg);
+  return p.then(kopie);
+}
+try { aufSchreiben((k) => { const s = String(k || ""); if (s === "plan:index" || s.startsWith("plan:week:")) _hfIndexFlug = null; }); } catch { /* bancs avec storage.js doublé : le partage reste borné au vol */ }
+export function _hfIndexFlugFuerBank() { _hfIndexFlug = null; } export { _hfIndexEinFlug as _hfIndexEinFlugFuerBank };
