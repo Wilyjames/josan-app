@@ -1,0 +1,17 @@
+# différentiel pgss dokument% : T0 = Sat Nov 14 23:12:40 UTC 2026 → T55 = Sun Nov 15 00:08:22 UTC 2026
+# fonction | appels en plus | ms en plus | moyenne de la fenêtre
+dokumente_ketten_der_ids | 6 | 2088 | 348 ms
+dokument_version_archivieren | 0 | 0 | —
+dokument_setzen | 0 | 0 | —
+dokumente_wahlkoepfe_lesen | 8 | 54 | 7 ms
+dokumente_ma_koepfe_lesen | 8 | 4046 | 506 ms
+dokumente_koepfe_stand_lesen | 0 | 0 | —
+dokumente_ketten_lesen | 0 | 0 | —
+dokumente_zeilen_setzen | 0 | 0 | —
+dokumente_koepfe_stand_seit | 6 | 1251 | 209 ms
+dokumente_ma_koepfe_seit | 1 | 519 | 519 ms
+dokumente_offene_pflicht_zaehlen | 0 | 0 | —
+dokumente_koepfe_lesen | 0 | 0 | —
+dokument_lesen | 0 | 0 | —
+dokumente_versionen_lesen | 0 | 0 | —
+dokument_ma_setzen | 0 | 0 | —

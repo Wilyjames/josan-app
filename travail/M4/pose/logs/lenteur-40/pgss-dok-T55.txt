@@ -1,0 +1,123 @@
+Sun Nov 15 00:08:22 UTC 2026
+[
+ {
+  "fn": "dokumente_ketten_der_ids",
+  "queryid": "-7498304107625629424",
+  "calls": 1300,
+  "ms_total": 2867762,
+  "ms_moy": "2206",
+  "ms_max": "7954"
+ },
+ {
+  "fn": "dokument_version_archivieren",
+  "queryid": "-1566936089890654913",
+  "calls": 355,
+  "ms_total": 1327811,
+  "ms_moy": "3740",
+  "ms_max": "7994"
+ },
+ {
+  "fn": "dokument_setzen",
+  "queryid": "4817185314045083903",
+  "calls": 1156,
+  "ms_total": 721223,
+  "ms_moy": "624",
+  "ms_max": "7141"
+ },
+ {
+  "fn": "dokumente_wahlkoepfe_lesen",
+  "queryid": "5824289188563119673",
+  "calls": 2477,
+  "ms_total": 622781,
+  "ms_moy": "251",
+  "ms_max": "4499"
+ },
+ {
+  "fn": "dokumente_ma_koepfe_lesen",
+  "queryid": "807134837990270151",
+  "calls": 1566,
+  "ms_total": 618848,
+  "ms_moy": "395",
+  "ms_max": "5873"
+ },
+ {
+  "fn": "dokumente_koepfe_stand_lesen",
+  "queryid": "6936689947214018688",
+  "calls": 3356,
+  "ms_total": 511331,
+  "ms_moy": "152",
+  "ms_max": "1322"
+ },
+ {
+  "fn": "dokumente_ketten_lesen",
+  "queryid": "-987637972576432553",
+  "calls": 671,
+  "ms_total": 438050,
+  "ms_moy": "653",
+  "ms_max": "4554"
+ },
+ {
+  "fn": "dokumente_zeilen_setzen",
+  "queryid": "40174720508598056",
+  "calls": 433,
+  "ms_total": 292568,
+  "ms_moy": "676",
+  "ms_max": "4246"
+ },
+ {
+  "fn": "dokumente_koepfe_stand_seit",
+  "queryid": "6502178178522658092",
+  "calls": 2161,
+  "ms_total": 239743,
+  "ms_moy": "111",
+  "ms_max": "722"
+ },
+ {
+  "fn": "dokumente_ma_koepfe_seit",
+  "queryid": "-1455537370486480324",
+  "calls": 266,
+  "ms_total": 136139,
+  "ms_moy": "512",
+  "ms_max": "6679"
+ },
+ {
+  "fn": "dokumente_offene_pflicht_zaehlen",
+  "queryid": "-2523321913386209700",
+  "calls": 1185,
+  "ms_total": 108464,
+  "ms_moy": "92",
+  "ms_max": "764"
+ },
+ {
+  "fn": "dokumente_koepfe_lesen",
+  "queryid": "1147059426264271099",
+  "calls": 212,
+  "ms_total": 91920,
+  "ms_moy": "434",
+  "ms_max": "999"
+ },
+ {
+  "fn": "dokument_lesen",
+  "queryid": "-5254151133759988059",
+  "calls": 13,
+  "ms_total": 20927,
+  "ms_moy": "1610",
+  "ms_max": "1651"
+ },
+ {
+  "fn": "dokumente_versionen_lesen",
+  "queryid": "3735353969598239660",
+  "calls": 48,
+  "ms_total": 8577,
+  "ms_moy": "179",
+  "ms_max": "588"
+ },
+ {
+  "fn": "dokument_ma_setzen",
+  "queryid": "-3085561850788187822",
+  "calls": 5,
+  "ms_total": 8058,
+  "ms_moy": "1612",
+  "ms_max": "2872"
+ }
+]
