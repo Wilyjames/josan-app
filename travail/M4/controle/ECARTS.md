@@ -558,3 +558,8 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T07:27:36Z · 41 @f150aaddcb poussé avec echtzeit-karte --check « veraltet » (VW-05 : state:kaskade_journal + ["verwaltung"])
 - Déclaré par l'ASM ; corrigé au 41 @174ae37ea0 (1 ligne de src/lib/echtzeitKarte.js ; --check « aktuell » vérifié par CTRL ; E64 0).
 - Part CTRL : mon verdict CONFORME de 07:24Z sur f150aaddcb a été donné SANS lancer --check. Règle : --check à chaque tête contrôlée, sans exception.
+
+## 2026-11-15T07:54:45Z · CTRL : « 0 rouge neuf » faux sur archiv-weg @95ba3e3d1e (07:09Z)
+- m2-t12/t12-etat-cible-pglite.test.js : vert à 505f518d5d (6/6), ROUGE à 95ba3e3d1e (1/6). ETAT-CIBLE a 159 clés, les migrations en lisent 161 (402100 et 432890 restent dans le dépôt). Signalé par A.mig (tj6p).
+- Cause chez moi : mon banc base contre branche a pris une liste par grep, pas le dossier m2-t12. Règle : pour un retrait de clé, lancer m2-t12 et schalter en entier.
+- Pas d'effet en prod : c'est un fichier de doc et un banc, rien n'est servi.
