@@ -162,3 +162,13 @@ export const darfAusnahmeGewaehren = (drole, schreibRechte) =>
 /** VOIR : les profils nommés, plus le Tankmanager qui décide. */
 export const darfAusnahmeSehen = (drole, schreibRechte) =>
   darfSchreiben(AUSNAHME_EINSICHT, drole, schreibRechte) || darfAusnahmeGewaehren(drole, schreibRechte);
+
+/** KS-04 · correctif 15.11 (relecture paie NON) : une créance déjà TERMINÉE autrement — « erledigt »
+ *  (« mit Lohn aufgerechnet », Lohnzeile « bestaetigt », ou « zurückgezahlt ») — ferme la porte de l'exception.
+ *  Sinon une même Anfrage aurait deux terminaux : l'argent retenu sur la paie, et « Keine Rückzahlung nötig ».
+ *  Seule « ausnahme » (le rejeu du même geste) et « offen » (reprise) restent admises. */
+export const AUSNAHME_ERLEDIGT_TEXT = "Rückzahlung bereits erledigt — eine Ausnahme ist nicht mehr möglich";
+export function ausnahmeNachAbschluss(rueckzahlungen, anfrageId) {
+  return (rueckzahlungen || []).find((r) => r && r.anfrageId === anfrageId
+    && r.status !== "offen" && r.status !== AUSNAHME_STATUS && r.status !== "storniert") || null;
+}
