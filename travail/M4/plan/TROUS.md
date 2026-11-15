@@ -127,3 +127,6 @@ travail/M4/lignes/T41/VW-02-medizinSicht.txt est un fichier du bus entré dans l
 
 ## MIGRATIONS-SOUS-LA-TETE-PROD (15.11 07:37Z, M4, décision A(a))
 La prod porte 20261115100000/100100 (hotfix archiv-weg). Les migrations du 41 (2026111343xxxx) et du 42 sont sous cette tête. Accepté : pose fichier par fichier dans l'ordre de LISTE, sans renuméroter.
+
+## ARCHIV-WEG-ETAT-CIBLE-BRANCHE-PROD (15.11 07:58Z, ASM-41-42, remède CTRL m5of)
+Au 41 et au 42, les entrées planung:woche_archivieren et planung:archivierte_woche_gesperrt sont remises dans docs/schalter/ETAT-CIBLE.json, avec "fiche": null (commit à part, après la cerise archiv-weg), et m2-t12 est vert. La branche prod m4/hotfix-1115-archiv-weg n'a PAS ce commit : son m2-t12 y est rouge (159 clés au lieu de 161). C'est un doc, rien à reposer en prod ; M4 dit s'il veut le commit sur la branche prod.
