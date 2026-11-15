@@ -1527,6 +1527,24 @@
       "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
       "koerper:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
       "koerper:app_state_ma_verborgen(p_key text)"
+    ],
+    "20261115100200": [
+      "constraint:kv_zeilen_spur.kv_zeilen_spur_pkey",
+      "index:kv_zeilen_spur_pkey",
+      "recht:kv_zeilen_spur anon",
+      "recht:kv_zeilen_spur authenticated",
+      "recht:kv_zeilen_spur service_role",
+      "spalte:kv_zeilen_spur.aufgehoben_am",
+      "spalte:kv_zeilen_spur.daten",
+      "spalte:kv_zeilen_spur.domaene",
+      "spalte:kv_zeilen_spur.eintrag_id",
+      "spalte:kv_zeilen_spur.geaendert_am",
+      "spalte:kv_zeilen_spur.kopiert_am",
+      "spalte:kv_zeilen_spur.los",
+      "spalte:kv_zeilen_spur.schluessel",
+      "spalte:kv_zeilen_spur.teil",
+      "spalte:kv_zeilen_spur.version",
+      "tabelle:kv_zeilen_spur"
     ]
   },
   "jamais": {
