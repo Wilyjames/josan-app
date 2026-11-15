@@ -35,3 +35,9 @@ CLASSEMENT des 9 (avec tr.016/017) :
 - B, défaut du code neuf : 1+5 (IstOhnePerson.jsx : <select> natif + fenêtre système, 7e6cdbe0b0) ; 2 (433120 lève 40001, AUS).
 - C, cause inconnue : 4 (wortlaut-507 ⑤).
 - 17:36Z — M4 t27y + pzu5 : A (wortlaut-ein-klick ⑯, konf2-s37 ⑦, szenario-s37 ⑩, w3, s01 ②) et B (459, n124, 532) NOMMÉS rouges connus du 41, correctifs/épingles au 42. Gel 41 intact (aucune pose, même de banc). C (wortlaut-507 ⑤) : cause par DIAG avant le FEU.
+
+## 17:37Z — tranches tr.020/tr.021 : 3 ROUGES NEUFS de plus (seuls : rouges sur 643d, verts en prod)
+10. r33-lohn-sieht-urlaub-und-krank (4 cas) : « istZeitMeldung is not defined » ; le banc extrait sees/seesAntrag d'App.jsx sans le nouvel import ← d9c0e7cda9 (T05). Classe A (banc en retard).
+11. smart-a-die-sieben ① : REGEL_DIMENSION nomme nk_bewertung_offen, qui est dans SCHALTER_REGELN (entscheidungen.js l.1567), pas dans ENTSCHEIDUNG_REGELN ← e6728f94a6 (P84, M5.QM). Classe A (même famille que s4-kompass ac96065143 : bekannt = ENTSCHEIDUNG ∪ SCHALTER).
+12. wortlaut-477 ⑦ : faecherZusammenfassen rend 4 au lieu de 2 ← cceedc314c (P71). P71 dit : « aufgabe:<id>:<rôle>:status » est l'id PROPRE d'une Abteilung, pas une copie ; le banc (réécrit 11.11, P097-4) dit le contraire. Classe A, MAIS deux décisions se contredisent → à trancher par M4 (effet d'écran : l'Administrator voit 3 lignes au lieu d'1 pour une même Aufgabe).
+tr.022 verte.
