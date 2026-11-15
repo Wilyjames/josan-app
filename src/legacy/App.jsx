@@ -273,7 +273,7 @@ import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
   dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
-import { kettenRepository } from "../lib/ketten/repository.js"; import SuchFeldSpaet from "../components/SuchFeldSpaet.jsx";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
+import { kettenRepository } from "../lib/ketten/repository.js"; import SuchFeldSpaet from "../components/SuchFeldSpaet.jsx"; import { praesenzTakt } from "../lib/planPraesenzTakt.js";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
 import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
@@ -7058,23 +7058,23 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   useEffect(()=>{
     if(!weekTag||!praesenzAn)return undefined;
     let lebt=true;
-    const schlag=async()=>{
-      try{
+    const stopp=praesenzTakt().start(weekTag,offenerKasten,{
+      schlag:async()=>{
         await planungRepository.praesenzSetzen(weekTag,offenerKasten);
-        const liste=await planungRepository.praesenzLesen(weekTag);
-        if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
-      }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
-        console.warn("[plan] Präsenz",e);}};
-    schlag();
-    const t=setInterval(schlag,30000);
+        return planungRepository.praesenzLesen(weekTag);},
+      verlassen:()=>planungRepository.praesenzVerlassen(weekTag),
+      hoerer:(liste)=>{if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);}});
+    // HOTFIX 15.11.2026 (lenteur, mesure prod : 98 écritures de plan:praesenz en 2 min, 15-25 lectures en série à
+    // l’ouverture) : le battement passe par lib/planPraesenzTakt.js. Une relance de cet effet (une lettre du nom du
+    // Kasten, un remontage) ne RETIRE plus la pastille pour la REPOSER : même Kasten = rien ; Kasten changé = un seul
+    // battement ; arrêt = départ après 400 ms, annulé par la relance. Rythme (30 s) et TTL (90 s) inchangés.
     // Le départ, deux fois : au démontage (changement de semaine, sortie de
-    // l'écran) et à `pagehide` (fermeture, rechargement, retour arrière).
-    // Sans lui, la pastille du collègue survit jusqu'au TTL.
-    const weg=()=>{planungRepository.praesenzVerlassen(weekTag).catch(()=>{});};
+    // l’écran — après 400 ms sans relance) et à `pagehide` (fermeture, rechargement,
+    // retour arrière — tout de suite). Sans lui, la pastille du collègue survit jusqu’au TTL.
+    const weg=()=>{praesenzTakt().sofortWeg();};
     if(typeof window!=="undefined")window.addEventListener("pagehide",weg);
-    return()=>{lebt=false;clearInterval(t);
-      if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);
-      weg();};
+    return()=>{lebt=false;
+      if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);stopp();};
   },[weekTag,offenerKasten,praesenzAn]);
   // La question posée par la miniature avant de supprimer une Schicht
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
