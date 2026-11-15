@@ -36,3 +36,4 @@ PURGE-NOMS (vagues) | précisé 15.11 19:49Z : NOMS-1 = app 38 + démo 8 + chemi
 NOMS-MOTS-SEULS | 227 mots seuls (186 ambigus), 49 791 occ. ; jamais à l aveugle, cas par cas (M5 p7ya, inventaire-noms-2.txt) | après 44 | — | inscrit
 NOMS-A | table von/nach de wocheErsetzenPlan.js (import réel) → donnée derrière clé AUS ; remplissage prod = phrase du propriétaire | 44 | à désigner par M5 | ouvert
 DATUMFELD-9PX | DatumFeld en cellule à 1280 : 9 px dépassent au focus (règles CSS anciennes, révélées par C11) ; jeton styles.js (NAV37 4ugh, CTRL xyue) | après 43 | — | inscrit
+SAUVEGARDE-HORS-DEPOT | woche-ersetzen-tabellen écrit sa sauvegarde (vrais noms en staging/prod) DANS le dépôt (docs/AUTOPILOT/KW44-SAUVEGARDE-*) ; le passer à JOSAN_SICHERUNG_DIR comme woche-ersetzen (M5 mz72) — HAUTE (vie privée), proposé au propriétaire pour le 45 | 45 ? | — | inscrit

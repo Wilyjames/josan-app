@@ -813,3 +813,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 22:00Z M4 : 44 NOMS-A (A) 947b29934a ; ligne ETAT-CIBLE app_config:dispo:import_namen.an OUI sur preuve. 42 nav37-korrektur @62cdff915d CONFORME ; 5.2 (9 px DatumFeld, jeton styles.js) nommé → APRES-43. ROLLEN @56837895db CONFORME. P106 posé @32848c024f.
 
 - 22:09Z M4 : ETAT-CIBLE — OUI de 22:03Z RETIRÉ (preuve inversée : liste serveur seulement) → pas de ligne, trace TRAIN-44 + fiche. Essai à blanc import : par M4 au staging du 44.
+
+- 22:17Z M4 : essai à blanc NOMS-A : fiche prête ; M4 le joue dans un répertoire jetable hors dépôt, sauvegarde effacée, rien commité. SAUVEGARDE-HORS-DEPOT inscrit APRES-43 (haute), à proposer au propriétaire pour le 45.
