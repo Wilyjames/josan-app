@@ -1542,3 +1542,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Tête gelée : 643d1e3cc2 (origin/m4/train41-cand-v2-1114). Aucune pose de plus sans OUI M4 écrit ; toute pose = nouveau contrôle CTRL et le gel est rompu.
 - Les 6 dernières poses : CONFORMES (voir l'entrée précédente, patch-ids identiques).
 - Passage complet : tranches tr.000 à tr.014 (sauf tr.009.m.01) faites sur 3aaf77858c ; bascule à 16:51Z sur 643d1e3cc2 pour tr.014.m.03 à tr.033 + tr.009.m.01 ; puis vitest --changed 3aaf77858c sur 643d1e3cc2 (tous les bancs liés aux 77 fichiers changés, dont 13 bancs neufs). Verdict au bout.
+
+## 17:02Z — LISTE-41 FIGÉE (z28r) ; c8da24a375 CONFORME
+- LISTE-41.txt : 15 migrations, md5 au gel 643d1e3cc2 ; 433299/433312 en fin, à confirmer A.mig ; attention numéros 20261113 < 4 du 15.11 déjà au staging (pose hors ordre).
+- 42 : c8da24a375 (sur 423c6c9d50) : 1+/1-, doublon retiré, E64 = 0. Prendre 423c6c9d50 puis c8da24a375.
+- Passage : tr.009.m.01 rejouée sur 643d : 1 rouge perf (verlauf-lohn-kosten-pglite ②, AN 34,7 ms > 31,2) → à rejouer seul à la fin.
