@@ -768,15 +768,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "planung:woche_archivieren",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": null,
-   "migration": "20261112402100_t21_plan_woche_archivieren.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "push:abo_erinnerung",
    "prod": null,
    "staging": null,
@@ -1380,15 +1371,6 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/uebernahme-rueckgabe-gesperrt.md",
    "migration": "20261113432870_a2m_uebernahme_rueckgabe.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "planung:archivierte_woche_gesperrt",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/planung-archivierte-woche-gesperrt.md",
-   "migration": "20261113432890_a2m_plan_woche_archiv_garde.sql"
   },
   {
    "quelle": "read_from",
