@@ -506,3 +506,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Hotfix lecture en série : piste M4, praesenz → invalidation du chat (echtzeitKarte l.201) → boucles sérielles chat:konv (chat/repository.js). Attente de la preuve au banc (socle-reseau).
 - M5 (ackg) a raison : si le hotfix touche echtzeitKarte, la correction doit aller dans le GÉNÉRATEUR, ou dans sa règle. Sinon, la régénération du gel 42 l'écraserait. Consigne transmise à M6.
 - M3 et M5 : en veille.
+
+## 00:09Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 0 erreur.
+- Dokumente : CLOS. Le différentiel T0 → T55 (M6, kh8h) donne aujourd'hui 0,2 à 0,5 s par appel ; les secondes étaient historiques. La remarque de CTRL (qhxe) est levée par kh8h : les en-têtes différaient, et il n'y a eu aucun appel.
+- Hotfix lecture en série : aucun rendu de socle-reseau depuis la piste praesenz → chat (23:53Z). Point d'étape demandé.
+- M3 et M5 : en veille. M5 rappelle à r-paie-39 de faire pull --rebase sur le bus.
