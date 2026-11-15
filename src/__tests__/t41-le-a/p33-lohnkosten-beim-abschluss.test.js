@@ -60,16 +60,30 @@ describe("P33 · AN : le Lohn-Monatsabschluss dépose le coût par chantier", ()
     expect(s.get("anna")).toHaveLength(2);
     expect(s.get("ben")).toHaveLength(1);
   });
+  // REMPLACÉ le 15.11.2026 (relecture paie NON ; OUI de M5 …8eet) : le rechne rend le résultat de la
+  // RENTABILITÉ ({ res, lohnSeaue, lohnDatenFehlen }), et le dépôt est le sien (seaux compris).
   it("la clôture dépose le mois et l'année, sans geste dans la Statistik", async () => {
     SCH.an = true;
     setVerlaufAkteur({ name: "Chefin", rolle: "GF", drole: "chefin" });
     const aufrufe = [];
-    const rs = await LK.lohnkostenBeimAbschluss("2026-10", (p) => { aufrufe.push(p); return JE; });
-    expect(aufrufe).toEqual([{ vonMonat: "2026-10", bisMonat: "2026-10" }, { vonMonat: "2026-01", bisMonat: "2026-10" }]);
+    const ERG = { res: { zeilen: [{ baustelle: "BAU-A", lohn: 1234.56 }, { baustelle: "BAU-B", lohn: 100 }] }, lohnSeaue: { kategorien: 50, mindest: 0, buero: 0 }, lohnDatenFehlen: false };
+    const rs = await LK.lohnkostenBeimAbschluss("2026-10", (p) => { aufrufe.push(p); return ERG; });
+    expect(aufrufe).toEqual([{ vonMonat: "2026-10", bisMonat: "2026-10", periode: "monat", anker: "2026-10-15" },
+      { vonMonat: "2026-01", bisMonat: "2026-10", periode: "jahr", anker: "2026-10-15" }]);
     expect(rs.map((r) => [r.key, r.geschrieben, r.fehler])).toEqual([["2026-10", true, null], ["2026", true, null]]);
     const liste = await LK.lohnkostenRepository.liste();
-    expect(liste["2026-10"]).toMatchObject({ "BAU-A": 123456, "BAU-B": 10000 });
+    expect(liste["2026-10"]).toMatchObject({ "BAU-A": 123456, "BAU-B": 10000, "#ohneBaustelle:kategorien": 5000 });
     expect(liste["2026"]).toMatchObject({ "BAU-A": 123456 });
+  });
+  // AJOUTÉ le 15.11.2026 (M5 …8eet) : l'ancienne forme (le calcul central seul, sans les seaux de l'entreprise) ne dépose RIEN.
+  it("un rechne à l'ancienne forme (sans seaux de l'entreprise) : aucun dépôt", async () => {
+    SCH.an = true;
+    setVerlaufAkteur({ name: "Chefin", rolle: "GF", drole: "chefin" });
+    const rs = await LK.lohnkostenBeimAbschluss("2026-10", () => JE);
+    expect(rs.map((r) => [r.key, r.geschrieben, r.leer, r.ohneSeaue])).toEqual([["2026-10", false, true, true], ["2026", false, true, true]]);
+    expect(await LK.lohnkostenRepository.liste()).toEqual({});
+    expect(LK.abschlussAgregat({ res: { zeilen: [{ baustelle: "BAU-A", lohn: 1 }] }, lohnSeaue: null })).toBe(null);
+    expect(LK.abschlussAgregat({ res: { zeilen: [{ baustelle: "BAU-A", lohn: 1 }] }, lohnSeaue: { buero: 2 }, lohnDatenFehlen: true })).toBe(null);
   });
   it("une erreur de calcul ne casse pas la clôture : elle est dite", async () => {
     SCH.an = true;
@@ -77,9 +91,11 @@ describe("P33 · AN : le Lohn-Monatsabschluss dépose le coût par chantier", ()
     expect(rs.length).toBe(2);
     expect(rs.every((r) => r.fehler === "kaputt" && !r.geschrieben)).toBe(true);
   });
-  it("le Lohn-Monat passe le calcul central à la clôture", () => {
+  it("le Lohn-Monat passe la rentabilité à la clôture", () => {
     const lb = lies("src/modules/lohn/components/LohnBereich.jsx");
-    expect(lb).toMatch(/lohnkostenRechnen=\{\(\{ vonMonat, bisMonat \}\) => lohnkostenJeBaustelle\(\{ einsaetze, sd, konfig, ist, befund, vonMonat, bisMonat, statusMap, kategorienJeMa: kategorienSpanne\(kategorienJeMaFuer, vonMonat, bisMonat\), sonderfaelle \}\)\}/);
+    // REMPLACÉ le 15.11.2026 (OUI de M5 …8eet) : le Lohn-Monat passe la RENTABILITÉ (abschlussRechnerFuer), plus le calcul central seul.
+    expect(lb).toMatch(/lohnkostenRechnen: abschlussRechnerFuer\(\{ data, rechnreg, ist, befund, konfig: kfg, statusMap \}\)/);
+    expect(lb).toMatch(/goto=\{goto\} lohnkostenRechnen=\{lohnkostenRechnen\}/);
     const ma = lies("src/modules/abschluss/components/MonatsAbschluss.jsx");
     expect(ma).toMatch(/if \(lohnkostenRechnen\) lohnkostenBeimAbschluss\(monat, lohnkostenRechnen\)/);
   });
