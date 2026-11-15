@@ -97,6 +97,30 @@ async function monatSperrePruefen(monat, was) {
   }
 }
 
+// ============================================================
+//  UK-10 · 14.11.2026 (l4c-d1/d3) — UNE ÉCHÉANCE SANS MOIS ÉCHAPPAIT AU
+//  VERROU DU MOIS CLOS.
+//
+//  `planen` écrit `monat: daten.monat || ""` et `zahlungFehler` n'exige pas
+//  ce champ : une échéance peut donc naître SANS mois. `monatSperrePruefen`
+//  rend la main en silence sur une chaîne qui n'a pas la forme AAAA-MM
+//  (l.87) — encaisser, corriger ou supprimer une telle échéance passait
+//  donc à travers un mois CLOS, sans un mot. La date d'échéance, elle, est
+//  toujours là (`faelligAm`), et c'est le mois où l'argent est dû.
+//
+//  LE REFUS EST NEUF — il ferme un chemin qui passait hier — DONC IL PASSE
+//  PAR UN INTERRUPTEUR. AUS : exactement le comportement d'aujourd'hui.
+//  Une échéance qui PORTE son mois n'est jamais concernée : le repli ne
+//  joue que sur le vide.
+// ============================================================
+export const ZAHLUNG_MONAT_FALLBACK_SCHALTER = "unterkunft:zahlung_monat_fallback";
+function zahlungMonat(z) {
+  const m = String((z && z.monat) || "").slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(m)) return m;
+  try { if (!schalterAn(ZAHLUNG_MONAT_FALLBACK_SCHALTER)) return m; } catch { return m; }
+  return String((z && z.faelligAm) || "").slice(0, 7);
+}
+
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
@@ -1790,7 +1814,7 @@ const _zahlungenNeu = {
     // 17.09.2026 (Gate Sweep ④) — l'acompte s'ajoute au mois DE L'ECHEANCE
     // (`z.monat`, que la ligne de Verlauf nomme plus bas) : ses deux voisines,
     // `korrigieren` et `loeschen`, refusent deja sur un mois clos.
-    await monatSperrePruefen(z.monat, "Zahlung erfassen");
+    await monatSperrePruefen(zahlungMonat(z), "Zahlung erfassen");   // UK-10 : sans mois, le mois de l'échéance (AUS unterkunft:zahlung_monat_fallback)
     // ============================================================
     //  BUGS-947 · LA MEME MAIN, L'AUTRE PORTE — ET C'EST LA ROUTE NORMALE.
     //
@@ -1894,7 +1918,7 @@ const _zahlungenNeu = {
       korrigiertTs: new Date().toISOString() };
     if (betragIst === (+z.betragIst || 0) && monat === (z.monat || "")
       && bezahltAm === (z.bezahltAm || "")) return z; // non-geste : aucune trace
-    await monatSperrePruefen(z.monat, "Zahlung korrigieren");
+    await monatSperrePruefen(zahlungMonat(z), "Zahlung korrigieren");   // UK-10 : sans mois, le mois de l'échéance
     if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
     const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
     if (fehler) throw new Error(fehler);
@@ -1935,7 +1959,7 @@ const _zahlungenNeu = {
     const z = alt.find((x) => x.id === id);
     if (!z) return false;
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.");
-    await monatSperrePruefen(z.monat, "Zahlung löschen");
+    await monatSperrePruefen(zahlungMonat(z), "Zahlung löschen");   // UK-10 : sans mois, le mois de l'échéance
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.filter((x) => x.id !== id) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geloescht", akteur,
       grund: clean(grund), ref: id,
@@ -2512,6 +2536,38 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // est posé pour trois se retire pour trois, y compris par cascade.
 export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
+// ============================================================
+//  UK-10 · 14.11.2026 (l4c-d1) — LE MÊME PROBLÈME, SIGNALÉ DEUX FOIS,
+//  N'EST PAS DEUX PROBLÈMES.
+//
+//  Sous `unterkunft:problem_fall` (T03), le signalement devient un CAS et
+//  le cas OUVERT identique est rendu tel quel : rien ne s'empile, et la
+//  cloche porte alors un `id` stable (`ukProblemGlockenId`), donc `melde`
+//  la remplace au lieu de l'ajouter. INTERRUPTEUR ÉTEINT, il ne reste
+//  AUCUNE garde : deux clics, ou deux personnes qui décrivent la même
+//  panne, posaient deux fois trois cloches identiques.
+//
+//  Et cette porte ne peut pas se garder par un `id` : la seule clef stable
+//  serait le TEXTE LIBRE, et la maison n'a pas d'empreinte partagée pour
+//  en dériver une (en fabriquer une troisième copie privée serait
+//  exactement ce que la doctrine S-072 interdit). Elle se garde donc en
+//  LISANT sa boîte, comme `dokumentation#senden` : tant que la cloche
+//  identique y est encore, on n'en pose pas une seconde. Le problème
+//  traité et sa cloche retirée, le signaler à nouveau est un acte neuf —
+//  et il sonne.
+//
+//  Une lecture qui échoue ne fait taire personne : on sonne.
+// ============================================================
+export const PROBLEM_KEINE_DUBLETTE_SCHALTER = "unterkunft:problem_keine_dublette";
+async function ukProblemGlockeSchonDa(drole, titel, text) {
+  try { if (!schalterAn(PROBLEM_KEINE_DUBLETTE_SCHALTER)) return false; } catch { return false; }
+  try {
+    const l = await notificationsRepository.list({ art: "dispo", drole });
+    return (l || []).some((n) => n && n.typ === "unterkunft_problem"
+      && n.titel === titel && clean(n.text) === clean(text));
+  } catch (e) { console.warn("[unterkunft] Problem-Glocke lesen", e); return false; }
+}
+
 export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false, maId = null, fotoId = null }, akteur) {
   // 17.10.2026 (BUGS-947 · train 4, W1) — L'ECRAN CACHAIT, LA PORTE NE
   // REFUSAIT PAS. Le panneau MA desarme le bouton quand la vue est EMPRUNTEE
@@ -2525,10 +2581,12 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);  const { p, schon } = await ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }); if (schon) return schon;   // M1.ba-01 12.11 (T03) : sous l'interrupteur, le signalement devient un CAS (fin de fichier)
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
     ref: p ? p.id : (unterkunftId || null), details: { text: clean(text), haus: u ? u.name : null, ...(p ? { unterkunftId: unterkunftId || null } : {}) } });
-  for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
+  const titel = `Unterkunft-Problem${u ? ": " + u.name : ""}`;
+  for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER) {
+    if (!p && await ukProblemGlockeSchonDa(drole, titel, text)) continue;   // UK-10 : la même panne ne sonne pas deux fois (AUS unterkunft:problem_keine_dublette)
     await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
-      titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
-      text: clean(text), ziel: { view: "unterkunft" } });
+      titel, text: clean(text), ziel: { view: "unterkunft" } });
+  }
   if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); return p || true;
 }
 
