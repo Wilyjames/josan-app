@@ -1580,3 +1580,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Passage 41 : les rouges de tr.000-014 (sur 3aaf) n'étaient pas encore classés. Rejeu des 60 fichiers rouges du passage, seuls, sur 643d et prod : en cours.
 - 17:53Z — 42 : DIAG 5468e9d613 (smart-a ①, branche w3) : CONFORME. 1 import + 1 ligne (ENTSCHEIDUNG ∪ SCHALTER = regelVon l.874), 0 assert retiré, 18/18. Branche 1ee2f2dad1..5468e9d613 (8 commits) toute contrôlée.
 - 17:57Z — 42 @340f4c9260 (ASM rj4g + l9tq) : CONFORME. 7294b39e48 ancêtre (avance rapide) ; 340f4c9260 = a524259c07 par patch-id ; E64 = 0. 5468e9d613 (smart-a) CONFORME depuis 17:53Z (36fd) : à prendre.
+
+## 17:58Z — 42 : VERLAUF m4/t42-regel-graph-1114 @7cd701bb88 (t40-regel-graph-rein, 5 chemins) : CONFORME
+- 1 commit sur 449b0eb087, M6.VERLAUF, E64 = 0. 13 fichiers, 13 lignes remplacées, 0 ligne ajoutée.
+- App : 5 imports « schalterAn de data/backendFlag.js » → « de lib/schalterKarte.js ». Même valeur : backendFlag.js pose son readFromKarte comme lecteur (l.20, schalterLeserSetzen) ; sans lecteur = carte vide = AUS (défaut des 5 clés).
+- Bancs : 8 fichiers gardent leur doublure et posent en plus le lecteur pur (même ligne), 0 assert retiré, 0 skip.
+- Rejoué à 7cd701bb88 : t40 + 8 bancs = 9 fichiers, 85/85.
