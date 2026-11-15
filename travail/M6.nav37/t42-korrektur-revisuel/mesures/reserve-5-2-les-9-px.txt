@@ -1,0 +1,32 @@
+RÉSERVE 5.2 — le natif de DatumFeld dans une cellule de tableau, à 1280.
+Le correctif passe par un jeton styles.js NON POSÉ : rien n'est attendu ici tant que M4 ne l'a pas posé.
+Je mesure quand même, pour que le chiffre à effacer soit écrit.
+
+########## CORRIGÉ 62cdff915d
+  ein-f1-lnzfaux-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f2-lohneinst-1280-dunkel       boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f2-lohneinst-1280-hell         boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f3-kontojahr-1280-dunkel       boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f3-kontojahr-1280-hell         boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+
+########## BASE b25c30862e
+  ein-f1-lnzfaux-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzfaux-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-dunkel         boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f1-lnzvide-1280-hell           boîte   44 px | natif   44 px | dépasse en bas   1.0 px
+  ein-f2-lohneinst-1280-dunkel       boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f2-lohneinst-1280-hell         boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f3-kontojahr-1280-dunkel       boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+  ein-f3-kontojahr-1280-hell         boîte   36 px | natif   44 px | dépasse en bas   9.0 px
+

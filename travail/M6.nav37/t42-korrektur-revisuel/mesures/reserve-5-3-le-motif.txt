@@ -1,0 +1,39 @@
+RÉSERVE 5.3 — le parcours d'audit sous audit:parcours_gefuehrt = ein, vue auditmappe, 1280.
+État visé : darf VRAI et pas encore de Mappe.
+
+########## BASE b25c30862e
+  ein-r53-audit-neu-1280-hell
+    parcours présent=True | bouton « Neues Audit » visible=False
+    [data-anker="parcours.baustelle"] rendus : 0
+    [data-anker="parcours.anforderung"] rendus : 12
+    boutons DÉSACTIVÉS sans motif : 0
+      anforderung : désactivé=False | longueur du motif=0 | motif=''
+      anforderung : désactivé=False | longueur du motif=0 | motif=''
+  ein-r53-audit-repos-1280-hell
+    parcours présent=True | bouton « Neues Audit » visible=True
+    [data-anker="parcours.baustelle"] rendus : 0
+    [data-anker="parcours.anforderung"] rendus : 12
+    boutons DÉSACTIVÉS sans motif : 0
+      anforderung : désactivé=False | longueur du motif=0 | motif=''
+      anforderung : désactivé=False | longueur du motif=0 | motif=''
+
+########## CORRIGÉ 62cdff915d
+  ein-r53-audit-neu-1280-hell
+    parcours présent=True | bouton « Neues Audit » visible=False
+    [data-anker="parcours.baustelle"] rendus : 0
+    [data-anker="parcours.anforderung"] rendus : 12
+    boutons DÉSACTIVÉS sans motif : 0
+      anforderung : désactivé=False | longueur du motif=32 | motif='Noch keine Audit-Mappe angelegt.'
+      anforderung : désactivé=False | longueur du motif=32 | motif='Noch keine Audit-Mappe angelegt.'
+  ein-r53-audit-repos-1280-hell
+    parcours présent=True | bouton « Neues Audit » visible=True
+    [data-anker="parcours.baustelle"] rendus : 0
+    [data-anker="parcours.anforderung"] rendus : 12
+    boutons DÉSACTIVÉS sans motif : 0
+      anforderung : désactivé=False | longueur du motif=32 | motif='Noch keine Audit-Mappe angelegt.'
+      anforderung : désactivé=False | longueur du motif=32 | motif='Noch keine Audit-Mappe angelegt.'
+
+LECTURE : sur l'arbre corrigé, les 12 boutons « anforderung » portent le motif « Noch keine Audit-Mappe angelegt. »
+là où la base n'avait RIEN. La valeur grundGeste n'est donc plus vide dans l'état signalé.
+MAIS : les boutons « baustelle » — les seuls qui soient réellement DÉSACTIVÉS dans cet état — ne sont PAS rendus
+à ce pas du parcours (0 sur les deux arbres). Le bouton exact de ma réserve n'a donc pas été vu à l'écran.

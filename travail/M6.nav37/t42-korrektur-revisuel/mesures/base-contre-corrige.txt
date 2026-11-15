@@ -1,0 +1,24 @@
+==== ein-f1-lnzfaux-1280-dunkel — 0 écart(s)
+==== ein-f1-lnzfaux-1280-hell — 0 écart(s)
+==== ein-f1-lnzfaux-375-dunkel — 0 écart(s)
+==== ein-f1-lnzfaux-375-hell — 0 écart(s)
+==== ein-f1-lnzvide-1280-dunkel — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-1280-hell — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-375-dunkel — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-375-hell — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f2-lohneinst-1280-dunkel — 0 écart(s)
+==== ein-f2-lohneinst-1280-hell — 0 écart(s)
+==== ein-f2-lohneinst-375-dunkel — 0 écart(s)
+==== ein-f2-lohneinst-375-hell — 0 écart(s)
+==== ein-f3-kontojahr-1280-dunkel — 0 écart(s)
+==== ein-f3-kontojahr-1280-hell — 0 écart(s)
+==== ein-f3-kontojahr-375-dunkel — 0 écart(s)
+==== ein-f3-kontojahr-375-hell — 0 écart(s)
+==== ein-f4-zahlfeld-1280-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-1280-hell — 0 écart(s)
+==== ein-f4-zahlfeld-375-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-375-hell — 0 écart(s)

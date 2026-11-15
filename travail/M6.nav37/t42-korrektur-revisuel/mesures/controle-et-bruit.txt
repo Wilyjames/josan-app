@@ -1,0 +1,21 @@
+CONTRÔLE : la base b25c30862e rejouée à 22:27Z avec le harnais d'aujourd'hui, contre ma mesure de 20:00Z
+==== ein-f4-zahlfeld-1280-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-1280-hell — 0 écart(s)
+==== ein-f4-zahlfeld-375-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-375-hell — 0 écart(s)
+
+BRUIT de l'arbre corrigé 62cdff915d : passe 1 contre passe 2
+==== ein-f4-zahlfeld-1280-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-1280-hell — 0 écart(s)
+==== ein-f4-zahlfeld-375-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-375-hell — 0 écart(s)
+
+ÉCARTS base → corrigé, REPRODUITS en passe 2
+==== ein-f1-lnzvide-1280-dunkel — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-1280-hell — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-375-dunkel — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
+==== ein-f1-lnzvide-375-hell — 1 écart(s)
+  bouton "LN-Zeitraum speichern" : base aus=True title='Von liegt nach Bis' → 42 aus=True title='Von und Bis wählen'
