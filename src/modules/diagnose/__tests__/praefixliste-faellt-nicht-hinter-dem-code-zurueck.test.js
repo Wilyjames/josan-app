@@ -245,6 +245,15 @@ const DYNAMISCHE_STELLEN = [
   "modules/dateien/SpeicherView.jsx  k",
   // 06.11.2026 (K3/wiedervorlage-t4) : `zurueckKey()` vaut « josan.datencenter.zurueckgestellt.<drole|ohne-profil> »,
   //  et `lies(k)` ne reçoit que lui ou ZURUECK_KEY — préfixe admis « josan.datencenter. » — lu, sain.
+  // 15.11.2026 · VERLAUF (M4 46ss) — ARRIVÉ AVEC B5 DATENCENTER au 42 (@be0eb73f1f,
+  //  m4/t42-b5-1114@1163aaf437) ; son porteur n a pas de fenêtre ouverte, M4 m a
+  //  demandé de poser l entrée avec MA lecture. Lue à la main (planErledigt.js:36-40) :
+  //  `planErledigtKey()` rend « josan.datencenter.plan_erledigt.<profil> » — le profil
+  //  de l acteur, nettoyé ([^\\w-] → _), « ohne-profil » à défaut. La base est une
+  //  CONSTANTE du fichier, jamais une entrée de l utilisateur, et le préfixe
+  //  « josan.datencenter. » est déjà admis (sammler.js:136, posé pour zurueckstellung.js).
+  //  Elle n invente donc aucun magasin hors des préfixes admis — lue, saine.
+  "modules/datencenter/planErledigt.js  planErledigtKey(",
   "modules/datencenter/zurueckstellung.js  k",
   "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",
