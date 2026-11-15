@@ -31,3 +31,5 @@ PRAESENZ-CHAT-FRAICHEUR | voir TROUS.md § « PRAESENZ-CHAT-FRAICHEUR (00:32Z, M
 WAECHTER-UHR-MA2-GARDE-3-4 | voir CTRL qfqq (15.11 01:30Z) : banc A23 ③ ④, garde 120510 | après 43 | A.mig | inscrit
 ST-21b | en-tête de Wirtschaft caché sous 1300 px (M5 owmc, 15.11 02:43Z) ; pas une régression ; derrière un switch AUS | après 42 | M5 | inscrit
 NAMEN-ROLLEN-PRENOMS | étendre namen-rollen.mjs (B12) aux prénoms seuls + revue TROUS « NOMS-MONDE-IDS (15.11 05:07Z) » | après 43 | DIAG | inscrit
+ROLLEN-VRAIS-DROITS | les 10 Stellen où un droit pend à un nom de rôle, classées au 42 (DIAG 6d9e6bce9e) → rechtOderStandard, relecture a2-droits (M4 15.11 18:48Z) | après 43 | — | inscrit
+PURGE-NOMS (vagues) | précisé 15.11 19:49Z : NOMS-1 = app 38 + démo 8 + chemin masqué (47) au 44 ; puis bancs, scripts, docs, registres ; inventaire travail/M5/T43/inventaire-noms.txt | 44+ | M1.liaison-m3 | inscrit
