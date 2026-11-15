@@ -9,3 +9,9 @@ Un rouge n'est « connu » que s'il est aussi rouge en prod, ou déclaré ici av
 
 ## 14:18Z · koordinationRepository.faktenGesehen (GF-21, ee0ba7a072) — CAS rot, AUDIT rot
 - Blob entier réécrit sans version, sans audit. Derrière AUS koordination:befund_wiederkehr. Condition : pas d'allumage avant une écriture sous version avec audit, et la porte verte au Sweep.
+
+## 17:15Z — t40-regel-graph-rein (VERLAUF n°4) : le rouge connu a GRANDI, 3 → 5 chemins vers backendFlag
+- Passage complet tr.015.m.02 sur 643d1e3cc2. En prod 9f6868d3eb : 0/5 imports ; au 41 3aaf77858c et 643d1e3cc2 : 5/5.
+- Nommés hier (VERLAUF n°4, sur 2d4c8191ba) : fz02Schalter.js (55de415555), schichtFahrtNachtrag.js (674f850c85), zfMineurs.js (7e6cdbe0b0).
+- NOUVEAUX, non nommés : unterkunft/logic.js (a584361035, M1.ba-18 UK-05) ; verwaltung/medizinOriginal.js (f432274882, M1.ba-18 VW-02 part 1).
+- Remède connu (LISEZMOI 5) : lire via schalterKarte.schalterAn (lecteur pur), comme P76. Décision M4 : nommer les 2 pour la prod du 41, ou corriger.
