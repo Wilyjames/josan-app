@@ -2785,7 +2785,10 @@ export const AUFRUFER = {
   "lohnKlaerungRepository.anlegen": async (eingabe, ctx) => {
     const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : maDes(eingabe, ctx);
     if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
-    return { args: [{ name: ma.name, monat: String(datumDes(eingabe, ctx)).slice(0, 7),
+    // 15.11.2026 (remède 1, OUI M4 qowz) : le mois que le geste NOMME passe
+    // d abord ; le jour joué ne le remplace plus (la cellule monat-zu du 03.12
+    // nomme novembre clos, l adaptateur posait décembre ouvert).
+    return { args: [{ name: ma.name, monat: eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7),
       schicht: eingabe.schicht || null, grund: eingabe.grund, frist: eingabe.frist || null },
       ctx.akteur.name], objekt: { name: ma.name } };
   },
