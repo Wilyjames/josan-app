@@ -38,7 +38,7 @@ export function AusnahmeKnopf({ lt, drole, busy, nimm, gib, toast, schluessel, a
 }
 
 export default function AusnahmeRegister({ lt, drole }) {
-  const liste = useMemo(() => ausnahmen(lt && lt.rueckzahlungen), [lt && lt.rueckzahlungen]);
+  const rz = lt && lt.rueckzahlungen; const liste = useMemo(() => ausnahmen(rz), [rz]);
   if (!ausnahmeAn() || !darfAusnahmeSehen(drole, (lt && lt.schreibRechte) || null)) return null;
   // La section ne disparaît pas quand elle est vide : sa promesse la plus lourde est NÉGATIVE (aucun bouton ici).
   return (
