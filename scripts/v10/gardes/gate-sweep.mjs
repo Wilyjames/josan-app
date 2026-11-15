@@ -420,7 +420,11 @@ export function modulVon(rel) {
 export function hilfsObjekte(zeilen, nz) {
   const raus = new Map();
   for (let i = 0; i < nz.length; i++) {
-    const m = /^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\{\s*$/.exec(nz[i]);
+    // 15.11.2026 (M6.DIAG, gel 41) — la ligne d'ouverture peut déjà porter
+    // une méthode (GF-21, ee0ba7a072) : on n'exige plus qu'elle finisse par `{`.
+    // Un objet d'une ligne sans méthode (`{ a, b }`) reste dehors : sans
+    // méthode, il n'entre pas dans la table.
+    const m = /^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\{/.exec(nz[i]);
     if (!m) continue;
     const methoden = new Map();
     for (const me of methodenVonObjekt(zeilen, nz, i)) methoden.set(me.name, me);
