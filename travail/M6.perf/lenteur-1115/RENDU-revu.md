@@ -21,3 +21,10 @@ PROPOSITION CHIFFRÉE (hotfix, derrière une clé AUS, rien avant le OUI de M4) 
  Banc : rouge sur 505f518d5d puis vert, à l'échelle de la trace (18 fils, 16 écritures, +300 ms).
 
 À JOUER PAR M6 : travail/M6.perf/lenteur-1115/kit-M6-Q3.sql (SELECT seul) — quelles clés sont écrites à 05:46Z, et la forme suit-elle la version.
+
+AJOUT après Q3 (sortie @01e18a1b82) — à lire par M4 :
+- De 05:45:30 à 05:47:30Z, la base n'a reçu que 2 écritures : plan:week:09.11-15.11.26 (v368, hors porte) et state:dokumente (v7388, forme à jour à la même microseconde). Depuis 05:00Z, aucune clé chat:konv ni clé porte n'a été réécrite.
+- Donc la porte NE rate PAS à cause des écritures : l'hypothèse « forme en retard » est écartée. D1 et D2 restent, côté client.
+- Et les 16 kv_zeilen_setzen de 46:20-46:33 ne changent rien en base : refusés (CAS, réponse 200 avec refus dans le corps) ou sans effet. Le client n'envoie que s'il voit un écart avec SA base (schreibZeile.js l.66-71) ⇒ sa base locale est en écart avec le serveur. Chaque envoi local vide quand même l'étagère du chat (D2) et relance une relecture.
+- D3 (nouveau, à prouver au banc avant tout code) : boucle envoi refusé → relecture porte+blob → nouvel envoi. Même signature que les « kv_zeilen_setzen ×37 pour 4 lignes » de M4 (14.11, 23:00Z). Il me faut, côté client ou serveur, la réponse d'un de ces kv_zeilen_setzen (ok / refus / nichts) et sa p_key. Je le cherche d'abord au banc.
+- Chiffrage inchangé pour H1/H2. H2 couvre l'effet de D3 sur le chat (−80 req/min) ; D3 lui-même (−16 écritures/ouverture et leurs relectures) se chiffrera une fois prouvé.
