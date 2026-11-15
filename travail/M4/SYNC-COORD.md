@@ -665,3 +665,10 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 : backup, C11/C12/B10, p26, k1676 CONFORMES ; visuel NAV37 C11/C12/B10 demandé.
 - 43 : nom neutre 7ab8d7f177 vérifié par M5 ; KONSTATE rescellé par l'outil ; inventaire des autres noms (comptes).
 - Prod : err24 0 ligne ; téléphone 15 paires kv_zeilen→kv_tabellen sur 30 min (usage ce soir).
+
+## Synchro M4 20:37Z
+- TRAIN-44 OUVERT par le propriétaire (~20:27Z) : NOMS-1 (liaison-m3) + ROLLEN-VRAIS-DROITS (M6.verlauf). Registre TRAIN-44.txt. APRES-43 +2 lignes.
+- 41 : rejeu 41/73 à 20:21Z, 0 rouge neuf ; fin ~21:45Z.
+- 42 : visuel C11/C12/B10 — NAV37 bloquée, relancée ; repli DIAG à 20:45Z.
+- Prod : err24 0 ; téléphone 0 paire.
+- Écart M4 : heure d'ouverture du 44 annoncée au propriétaire sans date -u (21:37 au lieu de ~21:28 Berlin), avouée.
