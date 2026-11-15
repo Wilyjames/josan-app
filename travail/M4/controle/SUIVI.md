@@ -1482,3 +1482,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - b) (M5 fptr) : CONFIRMÉ ROUGE ANCIEN. M5 n'a pas trouvé 9f6868d3eb sur origin ; je l'ai en local : entre 9f6868d3eb et le 41, lohn/klaerung.js et bestaetigung/monatSperre.js ne changent PAS ; bestaetigung/repository.js ne change que par les clés A22 (wKeySuchen / wKeyFuerEintrag), pas la garde du mois. Les deux trous existent en prod : correctifs au 42 ou plus tard, avec un banc rouge d'abord et une clé AUS, porteur à nommer par M4.
 - DIAG 940d2ce43e (3 commits après e2dd1e1049, OUI M4 gtu2) : CONFORME. Les 2 expect retirés sont les épingles 30 → 29, suivies 1 pour 1 ; m4-rejeu ajoute la remesure 567 sans rien retirer ; ANKER-APP-A-POSER régénéré. banc-spielen + m4-rejeu + leser-anker-poser : 204/204. E64 0.
 - CONCLUSION pour la prod du 41 : a) et b) ne la bloquent PAS (a = instrument ; b = rouge ancien, nommé).
+
+## 16:10Z · gowu point 5 — VERDICT FINAL a) et b) ; ⑪ 0d147f8641 CONFORME
+- DIAG h6qx (rejeu sur l'arbre PROD 9f6868d3eb) : les 3 cellules donnent le même FAIL en prod et au 41 → ANCIENNES, aucune régression du 41. CONFIRMÉ par mon diff de fichiers (16:07Z).
+- Deux constats, vrais tous les deux, à ne pas confondre :
+  · INSTRUMENT (DIAG) : l'adaptateur aufrufer.mjs l.2787 remplace eingabe.monat par datumDes (le jour du jeu) ; l'essai de validieren ne touche aucune Schicht ; l'essai d'antragBearbeiten vise un Antrag absent. Les cellules ne mesurent donc pas la garde. Remèdes 1-3 de DIAG : OUI de M4 attendu.
+  · APP (M5 fptr, vérifié dans le code) : anlegen avec un monat vide → monatVerriegelt rend null (klaerung.js l.456), aucune garde ; validieren avec angewendet vide réécrit state:warueck sans verrou. Défauts ANCIENS (en prod), confiés à M1.a2-ma (m5/t42-mois-clos-1115, clés AUS lohn:klaerung_monat_real et rueck:sperre_alle_schichten), avec un banc rouge d'abord et la relecture paie, puis CTRL. Visée : le 42.
+- VERDICT : a) et b) ne bloquent PAS la prod du 41. Ce sont des défauts anciens et nommés : instrument → DIAG ; app → a2-ma au 42.
+- ⑪ 0d147f8641 (m5/t42-krank-df-anker-1115, sur le 42 @7626da8b2a) : 1 fichier, +11 lignes, 0 retrait, E64 0. leser-anker-uebertragen : rouge 12/13 sur 7626da8b2a, 13/13 avec. CONFORME, l'ASM peut le prendre au 42.
