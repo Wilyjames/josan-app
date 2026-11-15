@@ -14,7 +14,7 @@
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
 import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sSeriell, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
-import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
+import { torWache } from "../../lib/torwache.js";   // hotfix 15.11 : imFlugLesen retiré (plan:index / plan:week passent par la passe de lecture)
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
@@ -297,7 +297,7 @@ async function fragmenteVon(konvId) {
   if (!m) return [];
   try {
     const { slug } = await import("../../lib/format.js");
-    const idx = (await imFlugLesen("plan:index", () => sGet("plan:index", []))) || []; // W2 P11 (26.10.2026) : les badges de N fils du chantier partagent CETTE lecture en vol
+    const idx = (await planIndexDerPasse()) || []; // W2 P11 (26.10.2026) + hotfix 15.11 : les badges de N fils partagent CETTE lecture, en vol ET pendant la passe
     const tag = idx.find((t) => slug(t) === m[1]);
     if (!tag) return [];
     // 04.11.2026 · AUD-D20-G5-002 — la semaine que l'écran du plan a DÉJÀ lue au serveur (planBasis : la base de fusion,
@@ -305,7 +305,7 @@ async function fragmenteVon(konvId) {
     // deux fois (le plan, puis ce fil). Base inconnue (écran du plan jamais monté, démo) : la lecture d'avant.
     let basis = null;
     try { basis = (await import("../../data/repositories/planung.js")).planBasis(tag); } catch { basis = null; }
-    const roh = basis ? null : await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
+    const roh = basis ? null : await wocheDerPasse(tag, idx); // … et celle de la semaine (un blob par badge, avant ; hotfix 15.11 : groupée, une fois par passe)
     if (!basis && !roh) return [];
     const { unpackWeek } = await import("../../lib/woche.js");
     const w = { ...(basis || unpackWeek(roh)), tag };
@@ -329,6 +329,12 @@ async function fragmenteVon(konvId) {
 async function fadenIds(konvId) {
   return [konvId, ...(await fragmenteVon(konvId))];
 }
+/** HOTFIX 14-15.11.2026 (lecture en série au clic Wochenplan) : les fragments d'UNE conversation en un sGetViele (versions, miroir, file de sGet) ; plan:index et plan:week des fils lus UNE fois par PASSE (PASSE_MS, vidée à toute écriture locale), les semaines demandées ensemble partent groupées. Repli : sGet. LECTURE seule. */
+async function fadenLesen(ids) { const einzeln = () => Promise.all(ids.map(async (id) => ({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) }))); let werte; if (ids.length < 2) return einzeln(); try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
+  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } })); }
+const PASSE_MS = 3000, PASSE_VORAUS = 12; let passe = null, passeHorcht = false; function passeJetzt() { if (!passeHorcht) { try { aufSchreiben(() => { passe = null; }); passeHorcht = true; } catch { /* banc sans bus : la passe vit PASSE_MS au plus */ } } if (!passe || Date.now() - passe.ab > PASSE_MS) passe = { ab: Date.now(), index: null, wochen: new Map(), warte: null, fehl: 0 }; return passe; }
+function planIndexDerPasse() { const p = passeJetzt(); if (!p.index) p.index = sGetViele(["plan:index"], []).then((r) => (r && r["plan:index"]) || []).catch(() => sGet("plan:index", [])); return p.index; }
+function wocheDerPasse(tag, idx) { const p = passeJetzt(), wochen = p.wochen; if (wochen.has(tag)) return wochen.get(tag); if (!p.warte) { const set = new Set(); p.fehl += 1; if (p.fehl > 1) { const i0 = idx.indexOf(tag); idx.map((t, i) => [t, Math.abs(i - i0)]).filter(([t]) => !wochen.has(t)).sort((x, y) => x[1] - y[1]).slice(0, PASSE_VORAUS).forEach(([t]) => set.add(t)); } p.warte = { set, los: new Promise((ok) => setTimeout(ok, 0)).then(() => { if (p.warte && p.warte.set === set) p.warte = null; const tags = [...set], los = sGetViele(tags.map((t) => "plan:week:" + t), null).catch(() => null); for (const t of tags) wochen.set(t, los.then((r) => (r ? (r["plan:week:" + t] ?? null) : sGet("plan:week:" + t, null)))); }) }; } const w = p.warte; w.set.add(tag); return w.los.then(() => wochen.get(tag)); }
 
 /** Les messages de plusieurs magasins de fil, dédoublonnés par id. */
 function zusammenLegen(speicher) {
@@ -394,10 +400,7 @@ const kv = {
     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
     const schonGelesen = vorrat ? await vorrat : null;
     if (schonGelesen) return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(schonGelesen)));
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
     return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(speicher)));
   },
   async senden(konvId, msg) {
@@ -598,10 +601,7 @@ const kv = {
 
   // n°485 : le badge compte la conversation entière, celle que le fil montre.
   async bilanz(konvId, michId) {
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
     return chatBilanz(zusammenLegen(speicher), michId);
   },
   /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
