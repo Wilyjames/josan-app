@@ -1391,3 +1391,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - SM-15b fd2b3b62c2 : ancienne ligne unique à 3aaf77858c (1), nouvelle unique à d27c5584ea (1), ancienne disparue (0) ; styles.js 21440 = 21440. Le contrôle d'écran NAV37 reste à faire.
 - echtzeit --check à jour. 8 bancs (touchés + jd-band/SM-15) : 164/164.
 - RESTE pour le 41 : DIAG gate-sweep ; cerises ciblées ee547eee35, b17e98cc9a, 4f39795d54, 78667294d8 (+ 8030adcf8f après sa prod) ; NAV37 sur SM-15b ; delta du passage complet.
+
+## 13:15Z · cfe3aceb18 (LN, jour de Berlin une fois par minute) — CONFORME pour le staging
+- lib/lnw.js l.1025 : 1 ligne remplacée. Le formateur est bâti une fois, et le jour est relu quand la minute absolue (Date.now) change. Le jour de Berlin ne change qu'à une minute ronde (les changements d'heure décalent d'heures entières). Le catch et isoDay restent ; un jour donné en argument (heute) passe d'abord, comme avant.
+- s12 : rouge 2/3 sans, 3/3 avec. 80 fichiers (berlinHeuteIso / lnw) : 1106/1106. E64 0, 0 assertion retirée.
