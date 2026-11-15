@@ -654,3 +654,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 41 : 20 + k1676 + B9 rouges neufs tous NOMMÉS (aucun écran cassé ; faktenGesehen et UnterkunftBereich = instruments). nav37 60/0 REMPLI. CTRL : tranches finies, reste delta + rejeux, puis FEU M6.
 - 42 : E3 renumérotée 100400/100410/100420 après 100300 (validé). C11/C12/B10 sans clé, VERLAUF, visuel NAV37. B9 acte par A.mig. DIAG bancs.
 - Prod calme : err24 1 ligne info ; téléphone 0 paire.
+
+## Synchro M4 19:04Z
+- 41 : rejeu des 3650 sur 643d en cours (fin ~20:45Z), 0 rouge neuf au point de 18:58Z.
+- 42 : DIAG @77d8efdcd3 (13) et B9 CONFORMES ; p26 ③ rouge au 42 seul → bisect A.mig en lecture seule.
+- err24 : 429 puis 500 « Failed to check user auth status » (API de gestion, pas l'app) ; à refaire. Téléphone : 0 paire.
