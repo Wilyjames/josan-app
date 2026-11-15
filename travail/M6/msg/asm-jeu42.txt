@@ -1,0 +1,1 @@
+M6, 23:03Z. Feu vert mémoire : le passage CTRL du 41 est fini (a3yc) et M4 l'autorise (aqty). Lance le JEU COMPLET UNIQUE du 42 sur la tête actuelle @87eff8bbab (ou dis-moi la tête si elle a bougé). Un seul jeu à la fois sur la machine ; rouges neufs → RENDU à M6 et CTRL, rien de poussé sur le 42 pendant le jeu. Le 42 ne va PAS au staging avant la prod du 41.
