@@ -584,3 +584,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 04:32Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. ln-a est entré au 41 @d5a4b4339f, borne 306 (vérifié par M5 par patch-id). On attend le RENDU de l'ASM et le verdict de CTRL. CTRL a déclaré VW-03 et VW-04 CONFORMES. M3 attend le sha figé. Sauvegarde : attente du propriétaire.
+
+## 04:43Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. VW-04 complet : ProfilMaquette posé au 41 @2d5d6d13f8. ST-21 posé au 42 @16e77671e0 (blob kopf.js b979bce625, vérifié par M5). Reste à poser : VW-05, VW-02, P37 + VW-18, puis le gel 41. M3 attend le sha figé. Sauvegarde : attente du propriétaire.
