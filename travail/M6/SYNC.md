@@ -225,3 +225,8 @@
 - nav37 fq33 : @95cd3f36f8 écran identique au gel 40 (Wochenplan + Kommunikation › Team, 8 captures, 0 défaut), capture LOCALE ; lecture groupée non exercée (0 fragment dans son monde) → semis à fragments demandé.
 - CTRL ylh9 : pré-contrôle @2afc6828d9 conforme ; verrou seulement sur la tête finale (élargissement), + fichiers neufs cités par ligne + banc monde ma-a.
 - socle-reseau : tête finale visée 01:50Z. err24 prod 0,3 h : 0.
+
+## 01:04Z (date -u en tête du dernier envoi)
+- Tête FINALE @6b485f05ac (socle-reseau iqjl, en avance) : contrôlée par M6 → repository.js 10/10 lignes (1769), 2 bancs neufs, E64 0 ; 109 fichiers : 3 rouges = base, 0 neuf. Verrou demandé à CTRL (mhmo).
+- nav37 : semis à fragments en place, compteur allers/clefs ; capture finale ~01:10Z. Question nav37 → M4 : cache 3 s (PASSE_MS) sans clé ; poids PASSE_VORAUS 12.
+- E74 à nouveau : « 00:59Z » écrit pour 01:02:55Z ; corrigé auprès de CTRL et M4.
