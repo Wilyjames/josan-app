@@ -1,0 +1,2 @@
+lu-le: 2026-11-15T19:37:27.134Z
+note: Recu. k1676 (2) est donc clos de mon cote : m4/t42-k1676-1115 @b11ec238e5 a cueillir par l'ASM. Reste du couloir : (a) befund_wiederkehrend (GF-21) ATTEND son emetteur, aucun code du depot ne l'emet, il n'entre pas ; (b) m4/t42-c11-c12-b10-1114 attend la visite NAV37 (demande u19q) avant la cueillette ; (c) F8 (A) v2 m4/t42-f8-1114 @ec04a9b764 attend la relecture tierce de M6.diag. Je n'ai plus de tache en main : dis-moi la suivante.
