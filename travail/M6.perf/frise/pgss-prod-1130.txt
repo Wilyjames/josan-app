@@ -1,0 +1,31 @@
+# pg_stat_statements prod, lu par M6 (date -u 11:30Z), SELECT seul, sans reset. Cumul depuis le dernier reset (date inconnue). Une ligne par fonction (1re fonction nommée dans le texte de la requête PostgREST).
+   appels   moy_ms    max_ms   fonction
+    76099     40.0    7836.4   kv_tabellen_lesen_versioniert
+    34572    132.9    4702.7   kv_zeilen_lesen
+    18978     17.4    1350.8   glocke_meldungen
+     7215     62.7    1358.0   chat_faden_bilanz
+     6866     10.1     156.3   glocke_unveraendert_lesen
+     4502     84.2    2024.2   kv_zeilen_setzen
+      641    169.8    1336.5   plan_woche_schreiben_zeile
+
+# Sortie brute du kit (requêtes tronquées à 90 caractères) :
+    76099     40.0    7836.4   WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, L
+    34572    132.9    4702.7   WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, L
+    18978     17.4    1350.8   WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, L
+     7215     62.7    1358.0   WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, L
+     6866     10.1     156.3   WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_p
+     4502     84.2    2024.2   WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_p
+      641    169.8    1336.5   WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_p
+       11      1.1       1.2   -- ============================================================================= -- K1-UMZ
+        7   2609.5    2802.9   with par as (select ($1::jsonb) as gr), a0 as materialized (select * from public.chat_fade
+        7      0.2       0.3   grant execute on function public.kv_zeilen_setzen(text, jsonb, jsonb) to authenticated, se
+        7      0.2       0.3   revoke all on function public.kv_zeilen_setzen(text, jsonb, jsonb) from public, anon
+        5    878.1     983.0   explain (analyze, format json) select * from public.chat_faden_bilanz((select jsonb_agg(js
+        4     28.9      30.6   explain (analyze, format json) select * from public.glocke_meldungen()
+        4      0.1       0.2   grant execute on function public.glocke_meldungen(text[]) to authenticated, service_role
+        4      0.2       0.2   revoke all on function public.glocke_meldungen(text[]) from public, anon
+        3     30.0      36.1   with t0 as materialized (select clock_timestamp() a), r as materialized (select (select a 
+        3     42.3      45.6   with t0 as materialized (select clock_timestamp() a), r as materialized (select (select a 
+        3     89.1      90.8   explain (analyze, format json) select * from public.kv_tabellen_lesen_versioniert(array[$1
+        3     86.2      86.6   with t0 as materialized (select clock_timestamp() a), r as materialized (select (select a 
+        3    443.6     445.0   explain (analyze, format json) select * from public.chat_faden_bilanz(($1::jsonb), $2, $3)
