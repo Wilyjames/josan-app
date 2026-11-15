@@ -1364,3 +1364,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Épingle urgence-1410 ③ 2a3dd1067c (m3/hotfix-1115-praesenz) : 1 ligne remplacée, 4 ajoutées, rien de retiré. Sur la tête 3aaf77858c : rouge 6/7 sans, vert 7/7 avec. Elle est à poser au 41.
 - Material 4fc48f80e6 (20261115100200) : aucun DELETE, copie de retour avant le marquage, garde de parité qui annule tout, RLS + revoke, banc (7) : aucun grant client. Fusion propre sur la prod et sur le 41 ; numéro après 100100. Bancs pglite : 47/47 sur la fusion avec la prod (prod seule 39/39). Réserve mineure : au rejeu, une ligne Spur redevenue non nulle serait marquée sans nouvelle copie (impossible tant que la porte refuse ces parts avec 22023).
 - Note : un passage de bancs est tombé sur ENOSPC (disque plein) ; 5 worktrees scratch retirés, puis passage refait.
+
+## 12:44Z · présence ee547eee35 (PROD 12:12Z, a posteriori) CONFORME ; 4f39795d54 CONFORME
+- Présence : E64 0, 0 assertion retirée, App.jsx 22520 lignes. s9 : ⑦ rouge sans le câblage App.jsx, 7/7 avec. 236 bancs voisins (praesenz/presence) : fix 3670 verts et 1 rouge, prod 9f6868d3eb 3663 verts et 1 rouge ; le même rouge des deux côtés (lauf4/banc-spielen), 0 neuf, 0 tombé. Cerise 9 au 41 : ee547eee35.
+- 4f39795d54 (liesZeile getViele) : 133 = 133 lignes, E64 0. Même ensemble de clés lues qu'avant (les hors porte + celles de la porte non servies) ; un rejet remonte comme avant. s7 : rouge 2/5 sans le correctif, 5/5 avec. Dossier wochenplan-schnell 50/50. Bon pour le staging.
