@@ -66,10 +66,13 @@ describe("supabase.js · le câblage (source livré)", () => {
   it("les deux fonctions existent, au niveau du module, sur la DERNIÈRE ligne (aucune ligne citée ne bouge) ; 1189 lignes", () => {
     expect(PRUEFER, "keinRueckfallAufProduktion manque").not.toBe(null);
     expect(SCHIRM, "startSchirmSagt manque").not.toBe(null);
-    const letzte = ZEILEN[ZEILEN.length - 2];
+    // c7ae837361 (R3, L-REFUS-9 « ecrire:direkt_part ») a écrit 33 lignes APRÈS la l.1189 : la ligne
+    // des deux fonctions n'a pas bougé (l.1189, mot pour mot), elle n'est plus la dernière. Le banc
+    // pèse ce qu'il a toujours pesé : la ligne citée reste à sa place, et ce qui suit est ce bloc-là.
+    const letzte = ZEILEN[1188];
     expect(letzte).toContain("function keinRueckfallAufProduktion(");
     expect(letzte).toContain("function startSchirmSagt(");
-    expect(ZEILEN.length - 1).toBe(1189);
+    expect(ZEILEN[1189], "après la l.1189 : le bloc L-REFUS-9 (c7ae837361), rien d'autre").toMatch(/^\/\/ L-REFUS-9 · ba04-7/);
   });
   it("l.53 : l'appel suit le calcul de UMGEBUNG, AVANT `const welt` et AVANT createClient ; l'import d'umgebungVonHost reste mot pour mot", () => {
     expect(ZEILEN[52]).toMatch(/^\s*\{ dev: .*\}\); keinRueckfallAufProduktion\(UMGEBUNG, WELTEN, typeof location !== "undefined" \? location\.hostname : "", typeof window !== "undefined" \? window\.Capacitor : null\);/);
