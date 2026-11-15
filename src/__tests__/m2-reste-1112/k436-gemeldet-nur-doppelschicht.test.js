@@ -62,6 +62,9 @@ const ERLAUBT = {
   "src/modules/einsatzsteuerung/ersatzListe.js": [1, "le compteur « für N Kollegen » de la phrase au-dessus de la liste (ersatzSatz) : COMBIEN de personnes planifiées ont été remplacées. Un dénombrement pour une phrase, rien d'autre n'en dépend"],
   "src/modules/einsatzsteuerung/logic.js": [1, "la personne de la colonne gemeldet quand on ÉCRIT cette colonne"],
   "src/modules/einsatzsteuerung/saat.js": [1, "semis de démonstration"],
+  //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
+  //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
+  "src/modules/koordination/faktenVerlauf.js": [1, AUTRE_SENS + " (GF-21 ee0ba7a072 : dates des signalements d'un fait)"],
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
