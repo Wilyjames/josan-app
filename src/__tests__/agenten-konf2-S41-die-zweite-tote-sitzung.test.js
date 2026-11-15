@@ -133,8 +133,15 @@ describe("S41/KONF2 SOURCE — le mot du bandeau et le fait qu'il raconte", () =
       .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");zurueckgehalten++;');
     expect(SPEICHER, "et le motif de l'arrêt sort par la porte, pas seulement au Verlauf")
       .toContain("abbruchGrund:abbruch?abbruch.grund:null");
-    expect(SPEICHER, "« sitzung » n'est PLUS l'un des motifs qui RETIENNENT (14.10.2026)")
-      .toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
+    // G5 (ee5b7dcb3e, 14.11.2026) : « veraltet » a rejoint HALTEGRUENDE (QCM O3).
+    // Ce banc pèse ce qu'il a toujours pesé — « sitzung » n'est pas un motif
+    // retenu, les deux motifs du n°404 le restent — sur la liste telle qu'elle
+    // est écrite (même lecture que n404-die-tote-sitzung, même commit).
+    const m = /const HALTEGRUENDE=new Set\(\[([^\]]*)\]\)/.exec(SPEICHER);
+    expect(m, "HALTEGRUENDE doit rester lisible dans la source").toBeTruthy();
+    const halte = m[1].split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean);
+    expect(halte, "« sitzung » n'est PLUS l'un des motifs qui RETIENNENT (14.10.2026)").not.toContain("sitzung");
+    for (const g of ["kollision", "verweigert"]) expect(halte, "les deux motifs du n°404 restent retenus").toContain(g);
   });
 });
 
