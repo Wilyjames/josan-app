@@ -546,3 +546,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - Fait : M4 a posé lui-même staging (06:01:36Z) puis prod (06:02:12Z) de c46feaf0f4, avec l'accord écrit du propriétaire, sans verrou et sans contrôle CTRL préalable. Le verrou du registre portait la sauvegarde (sans geste en vol). Contrôle a posteriori : conforme.
 - Côté CTRL : j'avais signalé le conflit d'ordre des verrous à 05:59Z (3jn2), mais trop tard pour ce geste.
 - Règle : un geste prod, même autorisé par le propriétaire, passe par une ligne du registre AVANT (même « verrou levé exprès »). CTRL relit le registre à chaque passe.
+
+## 2026-11-15T06:29:36Z — 2 gestes prod de M4 sans ligne du registre (ordres du propriétaire)
+- Faits : retrait du hotfix Plan-Woche en prod (06:14:46Z) et arrêt du cron sicherung-taeglich en staging + prod (06:19:46Z). Ordre écrit du propriétaire. Inscrits a posteriori par CTRL.
+- Conséquence à suivre : le staging garde 433820 + 433830 (hotfix annulé), alors que les trains ne les portent pas. Toute comparaison staging ↔ prod, et toute pose 41 en staging, verra ces 2 migrations en trop.
