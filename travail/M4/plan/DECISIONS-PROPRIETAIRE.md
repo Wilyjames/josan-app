@@ -583,3 +583,8 @@ Règle dure du propriétaire : aucun nom de personne dans le dépôt.
 ## 05:48Z · Hotfix « Plan-Woche nicht übernommen » — DÉCIDÉ (M4 modérateur)
 - Constat : à 05:46:22Z, deux écritures parallèles du même client (42 ms d'écart). La 2e est refusée en kasten_geaendert. C'est un faux conflit avec soi-même. Le défaut est ancien (avant le hotfix lecture-serie).
 - Hotfix demandé à M6 : une seule écriture en vol par tag, une même valeur n'est pas un conflit, nommer la source du double départ. Banc rouge puis vert, staging, CTRL, nav, puis FEU. Accord prod à demander au propriétaire.
+
+## 06:02Z · Hotfix Plan-Woche en PROD — fait par M4
+- Phrase du propriétaire : « J'autorise la mise en prod du hotfix Plan-Woche. » (puis « Mets la correction on teste »).
+- m4/hotfix-1115-plan-doppel @c46feaf0f4 : staging 06:01:36Z, prod 06:02:12Z, index-Dqgk32tU.js, err24 0. Cerise au 41 et au 42.
+- Lenteur : mesure PERF demandée (326 requêtes/min à l'ouverture ; double aller-retour kv_zeilen_lesen → kv_tabellen_lesen).
