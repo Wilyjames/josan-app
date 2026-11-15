@@ -96,7 +96,7 @@ contenu, et le voici, dans ses mots :
 
 « tous les postes ouverts (fonction sans nom). Ludwigshafen, Kaiserslautern,
 Neustadt et Göppingen arrivent sans un seul poste » ; « SA ( KOORDINATOR ) :
-Antoine Kamdem disparaît de Lohr am Main (A639419) » ; « Fahrer Foko Yannick
+Mitarbeiter X disparaît de Lohr am Main (A639419) » ; « Fahrer Foko Yannick
 (Niederbrechen), Scheibensteller ? Blend Lushaku, BED Zöllner Honore Kaptuemen
 Nzoupet : trois personnes perdues » ; « une heure saisie en heure Excel
 (Offenbach, E30) arrive en 0.875 » ; « FA 55 M, FA 60 M, FA 300 M et ATWS 60 M
