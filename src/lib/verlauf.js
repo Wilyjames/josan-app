@@ -24,7 +24,7 @@
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
-import { queryClient } from "../data/queryClient.js";
+import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
 import { archivTabelleAn, archivTageLesen, archivGezieltLesen } from "./verlaufArchivTabelle.js"; /* T20 : read_from["verlauf:archiv_tabelle"], AUS = app_state par préfixe */ import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
@@ -330,7 +330,7 @@ async function archivStandLesen() {
  *  abgeschnitten }`. LÈVE si la lecture échoue : un appelant qui sauvegarde
  *  ou qui efface doit savoir qu'il ne sait pas, et non recevoir une liste
  *  vide qui se lirait « il n'y en a aucune ». */
-export async function archivScheiben() {
+export async function archivScheiben() { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   return sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
 }
 
@@ -379,7 +379,7 @@ export const liveTagKey = (ts) => EVENTLOG_TAG_PRAEFIX + liveTag(ts);
 /** Les tranches vives qui existent, pour la sauvegarde et la sortie d'usine —
  *  même raison que `archivScheiben`, et elle LÈVE pour la même raison : un
  *  appelant qui sauvegarde doit savoir qu'il ne sait pas. */
-export async function liveScheiben() {
+export async function liveScheiben() { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   return sGetPraefix(EVENTLOG_TAG_PRAEFIX);
 }
 
@@ -428,7 +428,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   vorher = null, nachher = null, grund = null, dateien = null, demo = false, id = null, ts = null }) {
   const eid = id || rid();
   const ets = ts || new Date().toISOString();
-  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
+  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets }; if (verlaufGanzAus()) return Promise.resolve(e);   // HOTFIX 15.11 : rien n'est écrit
   // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
   // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
   // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est
@@ -938,13 +938,13 @@ export function richtigstellungsArchiv(archiv, vive = []) {
  *  rectification, et le Wochenplan réaffichait « AUSFALL · UNBEZAHLT » sans un
  *  mot — le défaut n°160 revenait tout seul. Ce point d'entrée-ci apporte les
  *  DEUX sources ; il ne réécrit rien, il retrouve la paire. */
-export async function richtigstellungenMitArchiv(bezug) {
+export async function richtigstellungenMitArchiv(bezug) { if (verlaufGanzAus()) return [];
   const vive = verlaufListe(), archiv = await richtigstellungsArchivGezielt(vive);   // W2 P16 : l'archive CIBLÉE (fin de fichier) — la même paire, sans les 33 Mo
   return richtigstellungenZu(await vive, bezug, archiv);
 }
 
 /** La fenêtre vive du KV, le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+export async function verlaufListeKv(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
@@ -1015,7 +1015,7 @@ export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-0
 // ============================================================
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null, spanne = null) {
+export async function verlaufListe(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];
   if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
   // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
   // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
@@ -1026,7 +1026,7 @@ export async function verlaufListe(domaene = null, spanne = null) {
   return tabellenTeil(domaene, spanne, liveGrenze(), null);
 }
 
-export async function verlaufArchiv(domaene = null, spanne = null) {
+export async function verlaufArchiv(domaene = null, spanne = null) { if (verlaufGanzAus()) return [];
   if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
   return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
 }
@@ -1320,7 +1320,7 @@ async function verlaufBereit(lesen) {
 /** Rejoue les lignes qui attendent. Une ligne déjà en route est ATTENDUE, pas
  *  doublée. Rend le NOMBRE de lignes écrites pendant l'appel — ce qui a été
  *  fait, pas ce qu'on comptait faire. */
-export async function verlaufNachholen() {
+export async function verlaufNachholen() { if (verlaufGanzAus()) return;
   let n = 0;
   for (const ok of await Promise.all([...VERLAUF_UNTERWEGS.values()])) if (ok) n++;
   for (const z of verlaufOffeneListe()) {
@@ -1559,7 +1559,7 @@ const TABELLE_ALLEIN = Symbol("verlauf:tabelle-allein");
 const nachTsAbsteigend = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
 /** Les entrées de l'archive dont l'action est dans `aktionen` ou l'id dans
  *  `ids`, comme `verlaufArchiv()` les rendrait, filtrées. Tableau, jamais null. */
-export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
+export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) { if (verlaufGanzAus()) return [];
   const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
   const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
   if (!akt.size && !idSet.size) return [];
@@ -1737,7 +1737,7 @@ export function _torPauseFuerBank() { torGefallenAm = 0; }
  *  (`verlauf_gezielt`, voir verlaufTabelle.js) au lieu de feuilleter toute la
  *  fenêtre ; ailleurs, la lecture d'hier filtrée. Tableau, jamais null ; une
  *  lecture incomplète le dit (`unvollstaendig`). */
-export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) {
+export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) { if (verlaufGanzAus()) return [];
   const akt = new Set((Array.isArray(aktionen) ? aktionen : []).filter(Boolean).map(String));
   const idSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
   if (!akt.size && !idSet.size) return [];
