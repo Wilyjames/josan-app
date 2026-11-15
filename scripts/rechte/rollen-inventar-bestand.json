@@ -6,7 +6,7 @@
   "tor": 57,
   "admin_fest": 16,
   "empfaenger": 65,
-  "kein_recht": 34,
+  "kein_recht": 30,
   "standardliste": 35,
   "zuordnung": 22
  },
@@ -2536,17 +2536,6 @@
    "notiz": "A14 20261113433270 : nom d'affichage du rôle dans le message d'erreur « Dieses Recht kann der Rolle „%“ nicht entzogen werden » — libellé d'affichage, pas une autorisation (décision M4 14.11 12:50Z)"
   },
   {
-   "sig": "src/lib/roles.js#vergleich#drole===\"chefin\"#1",
-   "art": "vergleich",
-   "ort": "src/lib/roles.js:670",
-   "rollen": [
-    "chefin"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-04 (0c36344ee6) : Startbildschirm der GF unter gf:profil_v2 — gfcockpit nur, wenn das Menü (role_permissions) es schon zeigt ; kein Zugang"
-  },
-  {
    "sig": "src/modules/fuhrpark/reparaturFreigabe.js#konstante#REPARATUR_FREIGABE_STANDARD = [\"master\", \"chefin\"]#1",
    "art": "konstante",
    "ort": "src/modules/fuhrpark/reparaturFreigabe.js:32",
@@ -2557,39 +2546,6 @@
    "einordnung": "standardliste",
    "recht": "bestehend: sonder.reparatur_freigeben",
    "notiz": "FZ-07 (62f5a88bbe) : Rückfall von darfReparaturFreigeben an rechtOderStandard (rechteKatalog.js:104)"
-  },
-  {
-   "sig": "src/modules/koordination/gfKontrolle.js#vergleich#akteur === \"chefin\"#1",
-   "art": "vergleich",
-   "ort": "src/modules/koordination/gfKontrolle.js:199",
-   "rollen": [
-    "chefin"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-04 (badb93e753) : gfReiterAktiv — Form der Reiter des GF-Cockpits unter gf:profil_v2 ; die Ansicht gfcockpit bleibt über role_permissions ; kein Zugang"
-  },
-  {
-   "sig": "src/modules/koordination/gfKontrolle.js#vergleich#drole !== \"chefin\"#1",
-   "art": "vergleich",
-   "ort": "src/modules/koordination/gfKontrolle.js:206",
-   "rollen": [
-    "chefin"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-04 (badb93e753) : gfMenuGruppe — Menü-Form der GF unter gf:profil_v2, nimmt nur Gruppen weg ; kein Zugang"
-  },
-  {
-   "sig": "src/modules/koordination/gfKontrolle.js#vergleich#drole !== \"chefin\"#2",
-   "art": "vergleich",
-   "ort": "src/modules/koordination/gfKontrolle.js:214",
-   "rollen": [
-    "chefin"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-04code (ad89c48d36) : gfNav — Menü-Form der GF unter gf:profil_v2, nimmt nur Gruppen weg ; kein Zugang"
   },
   {
    "sig": "src/modules/koordination/logic.js#konstante#KACHEL_GELD_ROLLEN = [\"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"statistiker\"]#1",

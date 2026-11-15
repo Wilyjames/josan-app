@@ -19,7 +19,7 @@
 //  Écran derrière read_from["gf:profil_v2"] (AUS par défaut) : sans
 //  l'interrupteur, rien de ce fichier n'est rendu.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // T44 ROLLEN-VRAIS-DROITS (15.11.2026) : le nom de role ne decide plus la forme du poste de la direction — droit nomme sonder.gf_cockpit_profil, repli ecrit dans l'appel = ["chefin"], donc le comportement d'aujourd'hui mot pour mot tant que le serveur ne connait pas le droit (patron FZ-07). Aucun acces en jeu : le menu vivant garde l'entree (App.jsx:4040 filtre par allow = ansichtenVon). Banc src/__tests__/rechte/rollen-inventar-wache.test.js
 import { abteilungsKacheln, abteilungIc, ABTEILUNG_VIEW, istUeberfaellig, berichtStatus } from "./logic.js";
 
 export const GF_PROFIL_SCHALTER = "gf:profil_v2";
@@ -196,14 +196,14 @@ export const GF_REITER_START = "gfaufgaben";   // la GF arrive sur son Aufgabenb
  *  montre le menu GF (`gfReiter`, posé par App.jsx). Sans l'hôte, le cockpit reste celui
  *  d'aujourd'hui même EIN (banc gf38-aus-bit-genau, L3-L4). */
 export function gfReiterAktiv(view, akteur, an = gfProfilV2An, gastgeber = true) {
-  return gastgeber === true && view === "gfcockpit" && akteur === "chefin" && an() === true;
+  return gastgeber === true && view === "gfcockpit" && rechtOderStandard("sonder.gf_cockpit_profil", akteur, ["chefin"]) && an() === true;
 }
 /** Le même menu que gfNav, groupe par groupe, pour la ligne `const NAV=NAVG.map(…)` d'App.jsx
  *  (le texte de cette ligne est épinglé) : AUS ou autre profil = `items` lui-même ; "an" + chefin :
  *  le cockpit GF seul pour GESCHÄFTSFÜHRUNG, les groupes gardés tels quels, les autres vides (la
  *  ligne les retire, `.filter(g=>g[1].length)`). Ordre : celui de NAVG (SMART sort, la GF est en tête). */
 export function gfMenuGruppe(drole, grp, items, I = {}, an = gfProfilV2An) {
-  if (drole !== "chefin" || !an()) return items;
+  if (!rechtOderStandard("sonder.gf_cockpit_profil", drole, ["chefin"]) || !an()) return items;
   if (grp === GF_NAV_GRUPPE) return gfNavKopf(I)[1];
   return GF_NAV_BLEIBEN.includes(grp) ? items : [];
 }
@@ -211,7 +211,7 @@ export function gfNavKopf(I = {}) {
   return [GF_NAV_GRUPPE, [["gfcockpit", "Geschäftsführung", I.chart]]];
 }
 export function gfNav(drole, navg, I = {}, an = gfProfilV2An) {
-  if (drole !== "chefin" || !an()) return navg;
+  if (!rechtOderStandard("sonder.gf_cockpit_profil", drole, ["chefin"]) || !an()) return navg;
   return [gfNavKopf(I), ...(Array.isArray(navg) ? navg : []).filter((g) => GF_NAV_BLEIBEN.includes(g && g[0]))];
 }
 /** Pour NOMMER une vue (libellé, fil d'Ariane, refus) : le menu GF d'abord,
