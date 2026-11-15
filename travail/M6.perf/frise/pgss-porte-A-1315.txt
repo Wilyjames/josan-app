@@ -1,0 +1,106 @@
+# relevé A, prod, 13:15:06Z (kit kit-porte-M6.sql + variante avec le nom de fonction). SELECT seul, sans reset.
+# releve | fonction | calls | total_ms | moy_cumul_ms | max_ms
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 76170 | 3046913 | 40.0 | 7836
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 55317 | 6625173 | 119.8 | 7953
+2026-11-15 13:15:06.328997+00 | kv_zeilen_lesen | 35162 | 4778564 | 135.9 | 4703
+2026-11-15 13:15:06.328997+00 | chat_faden_bilanz | 7309 | 453794 | 62.1 | 1358
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 75 | 4659 | 62.1 | 379
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 34 | 1480 | 43.5 | 133
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 8 | 676 | 84.5 | 369
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 8 | 122 | 15.2 | 29
+2026-11-15 13:15:06.328997+00 | chat_faden_bilanz | 7 | 18267 | 2609.5 | 2803
+2026-11-15 13:15:06.328997+00 | kv_tabellen_lesen | 7 | 1 | 0.1 | 0
+
+# kit tel quel (requête tronquée à 60 caractères, indistincte) :
+[
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 ",
+  "calls": 76170,
+  "total_ms": "3046913",
+  "moy_cumul_ms": "40.0",
+  "ecart_ms": "223.3",
+  "max_ms": "7836"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 ",
+  "calls": 55317,
+  "total_ms": "6625173",
+  "moy_cumul_ms": "119.8",
+  "ecart_ms": "360.9",
+  "max_ms": "7953"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 ",
+  "calls": 35162,
+  "total_ms": "4778564",
+  "moy_cumul_ms": "135.9",
+  "ecart_ms": "214.9",
+  "max_ms": "4703"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 ",
+  "calls": 7309,
+  "total_ms": "453794",
+  "moy_cumul_ms": "62.1",
+  "ecart_ms": "164.2",
+  "max_ms": "1358"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "explain (analyze, format json) select key, quelle, abweichun",
+  "calls": 75,
+  "total_ms": "4659",
+  "moy_cumul_ms": "62.1",
+  "ecart_ms": "82.4",
+  "max_ms": "379"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "with c as materialized (select set_config($1, $2, $3) as x) ",
+  "calls": 34,
+  "total_ms": "1480",
+  "moy_cumul_ms": "43.5",
+  "ecart_ms": "33.4",
+  "max_ms": "133"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "explain analyze select * from public.kv_tabellen_lesen(array",
+  "calls": 8,
+  "total_ms": "676",
+  "moy_cumul_ms": "84.5",
+  "ecart_ms": "117.4",
+  "max_ms": "369"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "explain (analyze, buffers, format json) select public.kv_tab",
+  "calls": 8,
+  "total_ms": "122",
+  "moy_cumul_ms": "15.2",
+  "ecart_ms": "6.7",
+  "max_ms": "29"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "with par as (select ($1::jsonb) as gr), a0 as materialized (",
+  "calls": 7,
+  "total_ms": "18267",
+  "moy_cumul_ms": "2609.5",
+  "ecart_ms": "84.8",
+  "max_ms": "2803"
+ },
+ {
+  "releve": "2026-11-15 13:14:56.744973+00",
+  "requete": "revoke all on function public.kv_tabellen_lesen(text[]) from",
+  "calls": 7,
+  "total_ms": "1",
+  "moy_cumul_ms": "0.1",
+  "ecart_ms": "0.1",
+  "max_ms": "0"
+ }
+]
