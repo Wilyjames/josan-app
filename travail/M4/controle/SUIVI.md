@@ -1606,3 +1606,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Tranches tr.000 à tr.033 faites ; tous les rouges sortis sont classés et NOMMÉS (21 rouges, M4).
 - Le delta « vitest --changed 3aaf77858c » a dépassé 1500 s sans résultat : App.jsx, supabase.js et styles.js changent entre 3aaf et 643d, donc presque tous les bancs sont « liés » (5603).
 - Décision CTRL : rejouer sur 643d1e3cc2 les 3650 fichiers des tranches d'avant la bascule (tr.000-tr.014.m.02, joués sur 3aaf), par paquets de 50 (voll/kopf41b, 73 paquets), après tr.014.m.03 et tr.026 (timeouts). Durée estimée : ~2 h. Chaque paquet rouge est rejoué seul sur 643d et sur la prod.
+- 18:43Z — 42 @6e61496638 (ASM qowl) : CONFORME. Avance rapide depuis a2f975a5b8 ; 2 patch-ids identiques (c752f68065, 1fa97c9858) ; 100400/100410/100420 présents, plus aucun 433660/670/860 ; E64 = 0. B9 8bad710ec4 CONFORME (vkbc) : à prendre.
