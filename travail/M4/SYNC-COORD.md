@@ -538,3 +538,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - err24 prod : 0 erreur. Lecture-serie : err24 +2 et +15 = 0. 1re activité du propriétaire à 01:50Z : plus de chaîne collée, les lectures partent par 4, en 0,06 à 0,1 s.
 - Sauvegarde : 433820 en HOTFIX (force majeure). Le quota passe d'abord, puis le gel 40, staging et le FEU. L'export R2 va dans TROUS.
 - M3 attend la liste des cerises 41/42 de CTRL ; M5 est en veille.
+
+## 02:06Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. Lecture-serie : la chaîne collée a disparu (M6 11xn) ; pas de retour du front.
+- Sauvegarde : CTRL a vérifié 433820 (wklq), quota de 8 Go dont 1,19 pris. Option (i) : R2 en parts, en hotfix, après 433820/433830. Surveillance disque quotidienne.
+- Cerises 41/42 : l'ASM seul pose (M3 9skz).
