@@ -651,3 +651,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 ## 09:32:32Z · PROD FAITE — marques « corrigé » retirées du Wochenplan (@b210df4e0a), SEUL
 - Phrase du propriétaire : « J'autorise la mise en prod du retrait des marques « corrigé » du Wochenplan ». Elle ne couvre pas wochenplan-schnell : b210df4e0a posé seul. Staging 09:31:31Z, prod 09:31:57Z, index-BSH1jgRh.js. Cerise au 41 et au 42 (b210df4e0a).
 - wochenplan-schnell (5d769a177b, déjà fusionné sur b5a4fc3ad4) attend sa phrase ; staging à reposer à ce moment-là.
+
+## 09:37:40Z · PROD FAITE — accélération du Wochenplan (@b5a4fc3ad4)
+- Phrase du propriétaire : « J'autorise la mise en prod de l'accélération du Wochenplan ». Staging 09:36:39Z, prod 09:37:06Z, index-CC8xv-Wz.js, err24 0. Les 2 clés AUS (pwa:neuladen_nur_fremder_build, versions_tout:gezielt) restent ÉTEINTES : leur allumage demandera une phrase à part.
+- Cerises OBLIGATOIRES au 41 et au 42 : 38132c072f, 0f0243b5b9, f36fcfbba2, 5d769a177b, b210df4e0a (patch-id, CTRL).
