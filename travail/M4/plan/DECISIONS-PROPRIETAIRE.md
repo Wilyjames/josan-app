@@ -565,3 +565,11 @@ Règle dure du propriétaire : aucun nom de personne dans le dépôt.
 4. Noms de famille dans baustelle / baustelleKey / sid / id (~585) : ce sont des noms de Baustelle ou de client, pas des personnes. Non touchés au gel 41. Revue notée dans TROUS (NOMS-MONDE-IDS).
 5. Étendre namen-rollen.mjs aux prénoms seuls : hors programme, donc registre APRES-43. Pour le gel 41, la mesure de DIAG fait foi.
 6. CTRL a raison : les 13 jours ne partent PAS tant que ce point n'est pas vert. Preuve : avant/après par fiche, 0 jeton de prénom dans les 12 fiches ET dans le diff des 13 jours, ③ vert, aucun nom affiché.
+
+## 05:19Z · VW-05 part 3 : gardes + CHECK kaskaden_art_liste — DÉCIDÉ (M4 modérateur)
+- Gardes : OUI pour les 2 (e9-status-check-4 l.153 → 3 appelants ; hotfix-kaskade-tour6 l.359 RB5 → 3 appels). Preuves de M5 et de CTRL sur m5/t41-vw05-1115@e3de98470b : grep dans les deux sens, aucun appelant de verwaltungKaskadenWiederaufnehmen, l.145 non élargie (juste).
+- CHECK kaskaden_art_liste : la migration qui l'élargit à 'mitarbeiter_entfernt' part AU 41, avec VW-05 (RÈGLE DES TRAINS : le conflit se règle tout de suite ; on ne livre pas une écriture qu'on sait refusée). PAS de VW-05 sans la part 3 : ce serait sortir une pièce du train.
+  - Numéro : A.mig. Écrivain : a3-sql (M5).
+  - Forme : additive seulement. Le nouveau CHECK garde 'baustelle_geloescht' et ajoute 'mitarbeiter_entfernt' (ADD … NOT VALID puis VALIDATE, comme 090000/090200). Aucune donnée touchée, pas de DELETE.
+  - Preuve : banc pglite (insert 'mitarbeiter_entfernt' accepté, autre art refusé, lignes existantes valides) ; staging avant prod ; ③ vert.
+- Le gel 41 attend VW-05 + cette migration + la règle des prénoms.
