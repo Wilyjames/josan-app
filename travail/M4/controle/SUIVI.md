@@ -1240,3 +1240,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 2026-11-15T00:15:49Z — passe 00:15Z (M6.CTRL)
 - pgss Dokumente : différentiel réel T0→T55 (M6, lenteur-40/pgss-dok-diff-T0-T55.txt) : 0,2 à 0,5 s par appel aujourd'hui ; moyennes de secondes = historiques. Pas d'explain. Mon constat « copie » était faux (ECARTS).
 - Lecture en série : aucune branche ; PERF et socle-reseau relancés 00:08Z sans réponse ; M4 a demandé aussi un point à socle-reseau.
+
+## 2026-11-15T00:26:14Z — passe 00:25Z (M6.CTRL)
+- PERF et socle-reseau étaient INACTIVES (23:12Z / 23:41Z) ; réveillées par M6 à 00:19-00:20Z. Échéances : PERF point 00:35Z, fichier:ligne ≤ 00:50Z ; socle-reseau branche m4/hotfix-1114-lecture-serie, RENDU complet visé 02:00Z.
+- Aucune branche lecture-serie à 00:25Z.

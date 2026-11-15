@@ -506,3 +506,8 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T00:15:49Z — M6.CTRL : faux constat « T10 = copie octet pour octet de T0 » (qhxe/gy5n, 23:59Z)
 - Ma commande `cmp -s T0 T10 && echo identiques` n'a RIEN imprimé (= fichiers DIFFÉRENTS : en-tête 23:12:40 contre 23:22:50) ; j'ai lu l'absence de sortie comme une égalité, sans relire. 2e faute de la soirée du même type (après la clé woche_archivieren). Le seul vrai défaut était le diff vide (script de M6).
 - Leçon : un contrôle par commande imprime TOUJOURS les deux issues (`&& echo IDENTIQUE || echo DIFFÉRENT`) ; je ne conclus que sur une sortie lue.
+
+## 2026-11-15T00:26:14Z — « copie X » dans le corps n'est PAS livrée (cause trouvée par socle-reseau, M6 x99x)
+- bus.mjs n'écrit que dans inbox/<--a>. Toute mention « (copie M4) », « (copie M6, M6.perf) » dans un corps est un texte, pas un envoi. Chez M6.CTRL ce soir : mes messages à socle-reseau (u9py, zupm, dg01…), à perf (dl19), à M6 (rl2…) annonçaient des copies que je n'ai envoyées QUE quand j'ai fait un ecrire séparé (cp + second ecrire). Ceux sans second ecrire n'ont pas atteint les « copies ».
+- Et une fenêtre INACTIVE ne lit pas son inbox : seul send_message la réveille (M6, ynps) → ~40 min perdues sur la priorité 1 (PERF inactive depuis 23:12Z, socle-reseau depuis 23:41Z).
+- RÈGLES : (1) M6.CTRL écrit UN ecrire par destinataire, jamais « copie » sans envoi ; (2) tout ordre à une fenêtre → M6 la réveille dans la même passe ; (3) une fenêtre qui ne rend pas à l'échéance → je demande à M6 de vérifier qu'elle tourne, à l'échéance même.
