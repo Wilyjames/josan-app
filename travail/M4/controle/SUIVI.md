@@ -1496,3 +1496,8 @@ Lu au code de la tête 41 cb253a9d07 :
 - anlegen sans monat : `offeneFaelleImMonat` (klaerung.js l.91-92) filtre `f.monat === monat` ; un cas sans mois ne retient aucun mois clos. Avec un monat clos, `monatVerriegelt` refuse (l.481).
 - validieren sans Schicht changée : `angewendet` vide → `monatGeschlossenSperre` sort tout de suite (monatSperre.js l.9), `sSet(CONF2_KEY…)` n'est pas appelé (repository.js `if (angewendet.length)`). Seul le retour passe « validiert » + trace. Aucun euro ne bouge.
 Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 seront contrôlés à leur rendu.
+
+## 16:28Z — écarts 41 / prod
+- 546b574955 + 3b16047f4d : en prod depuis 16:10:30Z (M6 j7md), absents du 41 @cb253a9d07 (patch-id). À poser ensemble avant staging/prod du 41.
+- ec0440f349 absent du 41 alors que 4a265a5dc5 (bb7243cce7) y est. À poser.
+- Envoyé M6 tqnd, M4 bn6g, ASM h7hs.
