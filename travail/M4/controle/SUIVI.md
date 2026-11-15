@@ -1579,3 +1579,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Avis CTRL sur ⑪ (kv_blob_aus_trg, commentaire « jamais 40001 ») : (a) greffe qui réécrit le commentaire, avec banc. Pas (b) : affaiblir le banc est refusé.
 - Passage 41 : les rouges de tr.000-014 (sur 3aaf) n'étaient pas encore classés. Rejeu des 60 fichiers rouges du passage, seuls, sur 643d et prod : en cours.
 - 17:53Z — 42 : DIAG 5468e9d613 (smart-a ①, branche w3) : CONFORME. 1 import + 1 ligne (ENTSCHEIDUNG ∪ SCHALTER = regelVon l.874), 0 assert retiré, 18/18. Branche 1ee2f2dad1..5468e9d613 (8 commits) toute contrôlée.
+- 17:57Z — 42 @340f4c9260 (ASM rj4g + l9tq) : CONFORME. 7294b39e48 ancêtre (avance rapide) ; 340f4c9260 = a524259c07 par patch-id ; E64 = 0. 5468e9d613 (smart-a) CONFORME depuis 17:53Z (36fd) : à prendre.
