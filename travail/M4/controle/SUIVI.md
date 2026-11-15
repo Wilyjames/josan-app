@@ -1309,3 +1309,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 05:11:16Z : décisions M6 (⑦ a, rueckweg aussteigen) et M4 (prénoms : 12 fiches, rôle NAMEN, jours après) lues. VW-05 @e3de98470b : preuves vérifiées, OUI gardes ; trou CHECK kaskaden_art_liste confirmé → migration au 41 conseillée.
 - 05:20:55Z : VW-02 : épingle n471 l.94 renvoyée à l'écrivain (M1.ba-18) ; t6u ⑨ 2643 accepté ; fichier du bus dans le dépôt → TROUS.
 - 05:25:40Z : M4 2mrt : gardes VW-05 OUI, migration CHECK au 41. M6 ytxz : l'ASM complète n471 (remplace mon renvoi, je contrôlerai le diff). Avis forme 433312 : DROP CONSTRAINT OUI en 1 transaction, COMMENT refait, script E9 JS mis à jour.
+- 05:36:02Z : VW-18 41 @236aab66ff / 42 @5c9942f08a CONFORME ; 41 ⊄ 42 (frères) → fusion demandée ; ESLint anzJ neuf → écrivain. n471 : je m'aligne sur M6 (l'ASM complète).
