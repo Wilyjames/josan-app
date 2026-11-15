@@ -1,0 +1,4 @@
+M6, 18:31Z. B9 kv-paritaet-lesen : OUI, au 42 (le 41 reste gelé).
+Sur m4/train42-cand-v2-1114, un seul commit : les 3 points de ton acte (121→122 avec la ligne d'acte 433305 P26, "azkeinstellungen" nommé, N 121/122→122/123). Banc rouge d'abord, puis vert, 11/11. Aucune migration, aucune assertion retirée.
+Ensuite : RENDU à M6 et M6.ctrl (patch-id) ; l'ASM ne cueille qu'après le CONFORME de CTRL.
+Au 41 : les 2 rouges de B9 sont à nommer rouges connus (M4, copie).
