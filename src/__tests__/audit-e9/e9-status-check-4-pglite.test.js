@@ -30,6 +30,16 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 const fehler = (p) => p.then(() => null, (e) => ({ code: e.code, message: String(e.message || e) }));
 const P = Object.fromEntries(PRUEFUNGEN.map((p) => [p.tabelle, p]));
+// 15.11.2026 · train 41 · VW-05 part 3 — LE SCRIPT PORTE LA RÈGLE COURANTE, CE BANC
+// JUGE L'ÉTAT DE 20261105090000. Depuis la migration 20261113433312, la liste de
+// kaskaden.art compte DEUX arts ('mitarbeiter_entfernt' s'ajoute), et
+// status-check-e9-trocken.mjs les porte tous les deux : une règle en SQL = la même
+// en JS. Mais ce banc-ci ne joue les migrations que JUSQU'À 090000 : à cet état-là,
+// la contrainte posée n'admet encore que 'baustelle_geloescht'. Les deux vérités
+// cohabitent, et il faut les distinguer au lieu de les confondre — sinon le banc
+// mesurerait le script au lieu de mesurer la base.
+const BEI_090000 = Object.freeze({ kaskaden: { werte: ["baustelle_geloescht"], ausdruck: "art is null or art in ('baustelle_geloescht')" } });
+const alsPose = (p) => ({ ...p, ...(BEI_090000[p.tabelle] || {}) });
 let nr = 0;
 const id = () => `e9-${++nr}`;
 
@@ -71,7 +81,8 @@ describe("① les 4 contraintes", () => {
     for (const x of r) expect(x.convalidated, x.conname).toBe(false);
   });
   it("la définition posée = l'expression que compte le script lecture seule", async () => {
-    for (const p of PRUEFUNGEN) {
+    for (const p0 of PRUEFUNGEN) {
+      const p = alsPose(p0);   // VW-05 part 3 : pour kaskaden, l'expression de 090000, pas celle d'aujourd'hui
       const t = `e9_kopie_${p.tabelle}`;
       await db.exec(`create temporary table ${t} (like public.${p.tabelle})`);
       await db.exec(`alter table ${t} add constraint ${p.name} check (${p.ausdruck}) not valid`);
@@ -126,7 +137,13 @@ describe("② NOT VALID : la ligne d'avant survit, le script la compte", () => {
 describe("③ chaque valeur passe, une valeur hors liste est refusée, NULL comme décidé", () => {
   for (const p of PRUEFUNGEN) {
     it(p.name, async () => {
-      for (const w of p.werte) expect(await fehler(zeile(p.tabelle, w)), w).toBe(null);
+      for (const w of alsPose(p).werte) expect(await fehler(zeile(p.tabelle, w)), w).toBe(null);
+      // VW-05 part 3 : les arts que le script porte EN PLUS de l'état 090000 sont
+      // refusés ici, et c'est le défaut même — la migration 20261113433312 les ouvre.
+      for (const w of p.werte.filter((x) => !alsPose(p).werte.includes(x))) {
+        const e = await fehler(zeile(p.tabelle, w));
+        expect(e && e.code, `${w} : refusé tant que 20261113433312 n'est pas jouée`).toBe("23514");
+      }
       const e = await fehler(zeile(p.tabelle, "E9-faux"));
       expect(e && e.code).toBe("23514");
       expect(e.message).toMatch(new RegExp(p.name));
@@ -141,8 +158,11 @@ describe("④ les listes = les constantes des écrivains", () => {
   it("fahrgemeinschaft_probleme.typ = FG_PROBLEM_TYPEN", () => {
     expect([...P.fahrgemeinschaft_probleme.werte].sort()).toEqual([...FG_PROBLEM_TYPEN].sort());
   });
-  it("kaskaden.art = KASKADE_ART_BAUSTELLE, seul appelant d'absichtSchreiben", () => {
-    expect(P.kaskaden.werte).toEqual([KASKADE_ART_BAUSTELLE]);
+  it("kaskaden.art = KASKADE_ART_BAUSTELLE (liste SQL) ; les écrivains d'absichtSchreiben — VW-05 : le retrait d'un MA en est un, son art n'est PAS encore dans le CHECK", () => {
+    const austritt = (fs.readFileSync(path.join(ROOT, "src/modules/verwaltung/repository.js"), "utf8")
+      .match(/const KASKADE_ART_AUSTRITT = "([^"]+)"/) || [])[1];   // non exportée : lue dans la source, comme lohn_exporte plus bas
+    expect(austritt, "KASKADE_ART_AUSTRITT (verwaltung/repository.js:4013)").toBe("mitarbeiter_entfernt");
+    expect(P.kaskaden.werte).toEqual([KASKADE_ART_BAUSTELLE, austritt]);   // VW-05 part 3, migration 20261113433312 : les DEUX arts
     const aufrufe = [];
     const lauf = (d) => { for (const n of fs.readdirSync(d, { withFileTypes: true })) {
       const f = path.join(d, n.name);
@@ -150,7 +170,7 @@ describe("④ les listes = les constantes des écrivains", () => {
       else if (/\.(js|jsx)$/.test(n.name) && /absichtSchreiben\(\{/.test(fs.readFileSync(f, "utf8"))) aufrufe.push(path.relative(ROOT, f));
     } };
     lauf(path.join(ROOT, "src"));
-    expect(aufrufe.sort()).toEqual(["src/lib/baustelleCascade.js", "src/lib/kaskade-journal.js"]);
+    expect(aufrufe.sort()).toEqual(["src/lib/baustelleCascade.js", "src/lib/kaskade-journal.js", "src/modules/verwaltung/repository.js"]);   // VW-05 part 3 (t41, 15.11.2026) : la cascade du RETRAIT d'un MA écrit désormais son intention dans le même journal (verwaltung/repository.js#austrittAbsicht) — elle est le TROISIÈME écrivain, et le second à poser un `art`. ATTENTION, la l.145 ci-dessus reste vraie et c'est un TROU : le CHECK `kaskaden_art_liste` (20261105090000, VALIDÉ par 20261105090200) n'admet que 'baustelle_geloescht', donc une intention de retrait sera REFUSÉE par le serveur (23514) le jour où le miroir KV écrira sa ligne — la table, elle, nommait déjà « 'baustelle_geloescht', 'mitarbeiter_entfernt', … » en commentaire (20260912230000_j1, l.234). Migration à poser par a3-sql/M4 AVANT la mise en service ; ce banc-ci ne la remplace pas.
   });
   it("lohn_exporte.art = les arts d'exportSpur (LohnBereich.jsx)", () => {
     const s = fs.readFileSync(path.join(ROOT, "src/modules/lohn/components/LohnBereich.jsx"), "utf8");

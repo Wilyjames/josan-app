@@ -140,7 +140,7 @@ export const ECHTZEIT_KARTE = {
   "state:gfleitlinien": [["gfleitlinien"]],
   "state:hinweise": [["abschluss"],["akten"],["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:ist": [["abschluss"],["bestaetigung"],["durchfuehrung"],["lohn"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
-  "state:kaskade_journal": [["chat-unread"],["datencenter"],["fahrgemeinschaft"],["kraftstoff"]],
+  "state:kaskade_journal": [["chat-unread"],["datencenter"],["fahrgemeinschaft"],["kraftstoff"],["verwaltung"]],
   "state:ketten": [["ketten"]],
   "state:koordination": [["dateien"],["datencenter"],["eventlog"],["koordination"],["ln"],["smart"],["statistik"]],
   "state:kundenkataloge": [["akten"],["projekte"],["qm-freigaben"],["unterkunft"]],
