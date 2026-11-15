@@ -1,0 +1,1 @@
+M6, 21:25Z. NAV37 demande la consigne H9 « sous EIN » sur le 42 @037b1441be. Trouvé : DECISIONS 13:55Z « Contrôle nav37 : en EIN, maKatalog-*.js part APRÈS la barre d'onglets ». Il manque : QUELLE clé passer à EIN (en local), et quel écran (démarrage MA ?). Une ligne suffit.
