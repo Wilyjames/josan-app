@@ -1438,3 +1438,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 14:44Z · heritage ⑧ 4efc005ef6 (VERLAUF) CONFORME — mon « rouge d'app » de 14:26Z était FAUX
 - Le bouton « App-Cache leeren & neu laden » n'est pas perdu : au 41 @f6ce3dc4cb, il vit dans src/modules/dateien/SpeicherView.jsx (clearCache l.106, bouton l.160) ; App.jsx l'importe (l.14839) et le rend (l.5932, view « speicher »). Même texte qu'en prod (App.jsx l.14919 / l.14973). 5C-R1 l'a déplacé, c'est voulu.
 - 4efc005ef6 : 1 valeur de chaîne dans HERITAGE-LAUF-4.json (datei App.jsx → SpeicherView.jsx). heritage 12/12. E64 0. À poser au 41.
+
+## 14:49Z · 7bec9c0fc5 (LN-Management au repos), fdcb6cca28 (démo ⚠), ec0440f349 (connexion efface le tampon) — CONFORMES
+- 7bec9c0fc5 : planLuecken se calcule au repos (requestIdleCallback, délai max 1,5 s ; sinon setTimeout 300 ms) ; hors navigateur, tout de suite comme avant. Pendant l'attente le composant rend null, c'est-à-dire le même écran que « aucun trou » : aucun état faux. Le bandeau finit par venir (bereit → true). s15 : rouge 1/3 sans, 3/3 avec.
+- fdcb6cca28 : une ligne de demoData.js (une ligne remplacée, sans décalage) ; un Schein échu pour une personne de la démo qui existe déjà (bertil-bornemann). Rend son ⚠ au banc de contraste. Données de démo seulement.
+- ec0440f349 : lève ma réserve de 4a265a5dc5. Après « await signInWithPassword » (AuthGate l.728), anmeldung() efface le tampon et clôt le verdict de la porte : une connexion fraîche n'est plus fermée par un vieux tampon. 1 ligne d'AuthGate complétée, sans décalage. À poser AVEC 4a265a5dc5.
+- E64 0, 0 assertion retirée sur les 3. 197 fichiers liés (LN, imLeerlauf, demoData, AuthGate, la porte, planung-lesbar) : 1958/1958.
