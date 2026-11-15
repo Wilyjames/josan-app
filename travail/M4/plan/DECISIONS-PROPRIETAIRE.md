@@ -664,3 +664,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 ## 10:23:06Z · PROD FAITE — les 2 réglages de vitesse allumés
 - Phrase du propriétaire : « J'autorise l'allumage des deux réglages de vitesse ». read_from pwa:neuladen_nur_fremder_build=an et versions_tout:gezielt=an, staging 10:22:50Z, prod 10:22:52Z (md5 2dea098a… → 4a20a02f…). Écart déclaré : pas d'attente entre staging et prod.
 - M3.urgence (Fable, session_016ocQJZqZtppXgpdFT2hZ5E), ordre du propriétaire : la chaîne des 15 kv_zeilen_lesen du chat à l'ouverture. PERF ne code pas ce point.
+
+## 11:16:08Z · DÉCIDÉ PAR LE PROPRIÉTAIRE — trace serveur des Schichten : « Laisse coupé »
+- Question M5 (oiua) : 20261115100100 a éteint trg_99_audit sur schichten, plan_bloecke, plan_wochen (06:47Z). Une Schicht modifiée dans un mois ouvert ne laisse plus de ligne d'audit serveur. Droits, CAS et garde du mois clos (T14 431130) restent allumés.
+- Réponse du propriétaire : « Laisse coupé » (vitesse). Rien ne change. Retour arrière possible (enable trigger, en-tête de la migration) sur ordre du propriétaire seulement.
