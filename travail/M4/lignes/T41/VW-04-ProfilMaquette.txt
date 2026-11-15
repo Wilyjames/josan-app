@@ -1,14 +1,19 @@
 # VW-04 · volet 1 (K09.19) · train 41 · couloir C9 · déposé par M2.s-noms37 pour a2-ma
 # DÉPLACÉ DU T42 AU T41 le 14.11 (décision M4 20:39Z, relayée par M5 …8wg8). Ce fichier
 #   REMPLACE travail/M4/lignes/T42/VW-04-ProfilMaquette.txt.
-# NUMÉROS VÉRIFIÉS SUR LE CANDIDAT 41 (m4/train41-cand-v2-1114 @a7d49295c2, lu le 14.11 à 21:2xZ) :
-#   ProfilMaquette.jsx y fait 769 lignes, son DERNIER import est à la ligne 53 et la ligne 574
-#   porte exactement le texte « ANCIENNE » ci-dessous — mêmes numéros qu'au gel.
+# NUMÉROS RECALÉS SUR LE CANDIDAT 41 @9ca080c5f8 (m4/train41-cand-v2-1114, cascade ASM-41-42 du
+#   15.11 à 03:26, qui a ajouté 17 lignes à ce fichier — « Meine Dokumente », E7 433050). Mesuré
+#   par ÉGALITÉ DE LIGNE ENTIÈRE le 15.11 à 02:34Z : ProfilMaquette.jsx y fait 786 lignes, son
+#   DERNIER import est à la ligne 54 (avant : 53) et la ligne 591 (avant : 574) porte exactement
+#   le texte « ANCIENNE » ci-dessous, une seule fois dans le fichier ; NOTFALL_SICHT_TEXT n'y est
+#   pas encore. Les deux blocs ci-dessous portent ces numéros-là.
+#   (Dépôt précédent : @a7d49295c2, l.53 et l.574 — périmé, la cascade du 40 est passée depuis.)
 # Décision M5 du 14.11 (…y74n) : src/modules/ma-profil/ProfilMaquette.jsx a UN SEUL écrivain,
 #   a2-ma. J'ai donc remis ce fichier tel qu'au gel sur ma branche (commit neuf @83ad2647a4,
 #   pas de réécriture d'histoire, pas de force-push) et je dépose ici mon remplacement.
-# Fichier : src/modules/ma-profil/ProfilMaquette.jsx — 769 lignes au gel fe28c08b14.
-#   DEUX changements : 1 insertion (l'import) + 1 remplacement (la ligne). 769 → 770 lignes.
+# Fichier : src/modules/ma-profil/ProfilMaquette.jsx — 786 lignes sur le candidat 41 @9ca080c5f8
+#   (769 au gel fe28c08b14 : la cascade du 40 en a ajouté 17).
+#   DEUX changements : 1 insertion (l'import) + 1 remplacement (la ligne). 786 → 787 lignes.
 #   Si l'insertion ne convient pas, l'import peut être accroché en fin d'une ligne d'import
 #   existante : le fichier n'est cité par aucun numéro de ligne (vérifié : aucun banc ne
 #   l'épingle).
@@ -21,11 +26,11 @@
 #   Ses 3 imports existent au gel : rechtOderStandard (lib/rechteSpeicher.js), DROLE_LABEL et
 #   MITARBEITER_WRITE_SERVER (lib/roles.js).
 
---- INSERTION · après la DERNIÈRE ligne d'import du fichier (ligne 53 au gel)
+--- INSERTION · après la DERNIÈRE ligne d'import du fichier (ligne 54 sur @9ca080c5f8 ; 53 au gel)
 NOUVELLE LIGNE :
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
---- REMPLACEMENT · ligne 574 au gel (1 ligne → 1 ligne)
+--- REMPLACEMENT · ligne 591 sur @9ca080c5f8 (574 au gel) — 1 ligne → 1 ligne
 ANCIENNE :
         <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
 NOUVELLE :
