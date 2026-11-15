@@ -1265,3 +1265,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 2026-11-15T01:12:31Z — VERROU STAGING hotfix lecture-série posé (M6.CTRL)
 - @505f518d5d = 6b485f05ac + l.17 seule (import imFlugLesen retiré) ; 1769 lignes ; ESLint 0 (vérifié en worktree) ; E64 0. CONFORME. Verrou posé ; M6 déploie le staging.
+
+## 2026-11-15T01:19:54Z — staging lecture-série contrôlé (M6.CTRL)
+- Bundle index-DQtumKG5.js @505f518d5d ; err24 staging 0 ; 3 rouges = base ; poids plan:week prod (pire aller de 12 ≈ 0,98 Mo) : condition M4 tenue. Verrou GARDÉ ; reste nav37 puis FEU M4 avant 01:43Z (sinon deploy:staging refait).
