@@ -77,7 +77,10 @@ vi.mock("@tanstack/react-query", () => {
     const k = cleVon(o.queryKey);
     if (o.queryFn && !REGISTRE.has(k)) REGISTRE.set(k, o.queryFn);
     const da = CACHE.has(k);
-    const data = da ? CACHE.get(k) : (o.initialData !== undefined ? o.initialData : undefined);
+    const brut = da ? CACHE.get(k) : (o.initialData !== undefined ? o.initialData : undefined);
+    // 15.11.2026 (gel 41, M4 jvsx, au 42) : comme react-query, `select` transforme la donnée lue (UK-08, 43dcda6438 :
+    // une lecture `beides()`, chaque écran tire sa liste par select). Sans lui, l écran recevait l objet brut.
+    const data = brut !== undefined && typeof o.select === "function" ? o.select(brut) : brut;
     return { data, isLoading: !da, isPending: !da, isFetching: false, isError: false,
       error: null, status: da ? "success" : "pending", isSuccess: da,
       refetch: async () => ({ data }), dataUpdatedAt: 0 };
