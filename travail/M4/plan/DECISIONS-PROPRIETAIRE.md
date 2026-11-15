@@ -724,3 +724,8 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 12:50:51Z · PROD FAITE — lectures du chat en lots parallèles (@78667294d8)
 - Ordre du propriétaire (« Qu'est-ce que tu attends pour mettre le correctif en prod ? »). Prod 12:50:30Z. Cerise 41/42 ciblée : 78667294d8.
+
+## 12:54Z · DÉCIDÉ (M4) — remède (a) du chat ; lenteur des autres modules (ordre du propriétaire à M3)
+- PERF frise 5 : gain de 4f39 CONFIRMÉ au démarrage (ZL→KTL 130-575 ms en série → 40 ms ensemble ; n=1).
+- (a) : on NE croit PAS le bilan pour « absent » sur une clé lue par une table (faux par construction, CTRL v5gy). On RETIENT l'absence pour les domaines de lignes (la porte dit « fehlt » = absente sûre) : une clé absente n'est plus relue à chaque ouverture tant qu'aucune écriture ne la touche. M3.urgence code, commit seul, banc rouge sans ; CTRL avant staging.
+- Autres modules (relevé M3 a4ks, 6 h de journal) : ORDRE ACCEPTÉ : (ii) le remède (a) ; (iii) serveur, porte des lignes (app_state_lesbar par clé ≈2,8 ms, reconstruction des gros blocs comme state:dokumente) ; (iv) Dokumente (têtes par salarié, chaînes) ; (v) plan_wochen_lesen. (iii)-(v) sont des migrations : M3.urgence les prépare, staging, contrôle CTRL, mesure avant/après, puis prod sur la phrase du propriétaire. Lecture en lignes GARDÉE partout.
