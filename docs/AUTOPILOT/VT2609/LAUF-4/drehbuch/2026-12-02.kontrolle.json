@@ -8532,9 +8532,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnExportRepository.liste, src/modules/dateien/lohnexport.js:336)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnExportRepository.liste, src/modules/dateien/lohnexport.js:383)",
    "tor": "lohnExportRepository.liste",
-   "torOrt": "src/modules/dateien/lohnexport.js:336",
+   "torOrt": "src/modules/dateien/lohnexport.js:383",
    "lesung": true,
    "eingabe": {
     "lesung": []
