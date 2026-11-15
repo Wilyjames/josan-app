@@ -809,3 +809,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 21:45Z M4 : NOMS-A p2 → choix (A) : interrupteur DANS la ligne app_config dispo:import_namen (an:true), une seule requête ; remplace la clé read_from de 20:55Z (aucun chemin vers read_from). Garde okt 4 lignes OUI.
 
 - 21:53Z M4 : P106 absent du 42 (oubli ASM déclaré) → 7467e061d5 SEUL (phrase Sakra-Kanal, texte, SANS clé) posé au 42, auteur remis à M6.ASM-41-42 avant push (sans citer l ancien nom). e37822eac1 reste en TROUS P106-KARTEN. P108 COUVERT (sakra-team ancêtre du 41/42).
+
+- 22:00Z M4 : 44 NOMS-A (A) 947b29934a ; ligne ETAT-CIBLE app_config:dispo:import_namen.an OUI sur preuve. 42 nav37-korrektur @62cdff915d CONFORME ; 5.2 (9 px DatumFeld, jeton styles.js) nommé → APRES-43. ROLLEN @56837895db CONFORME. P106 posé @32848c024f.
