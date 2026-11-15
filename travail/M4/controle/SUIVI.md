@@ -1595,3 +1595,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - praefixliste (VERLAUF 2ebdb36da0) : CONFORME pour sa part (1 entrée pour 1, App.jsx → SpeicherView.jsx, 28). Le banc reste rouge 6/7 : 1 entrée B5 (planErledigt.js planErledigtKey, be0eb73f1f, 42 seulement) → 29e entrée à poser (M4 « 29 OK »).
 - s01 (VERLAUF f300592b06) : CONFORME. 1 ligne du registre, motif plus fort (porte par défaut verlauf_seite ET rpc(porte)) ; 7/7.
 - 18:18Z — 42 : praefixliste @4950735bee : CONFORME. +1 entrée (planErledigt.js, B5), 0 retirée, E64 = 0 ; 7/7 vert.
+- 18:25Z — 42 @0e1b382057 (ASM 0hp2 + 0dvu) : CONFORME. Avance rapide depuis 840e7f4d3c ; 3 patch-ids identiques (f300592b06, 2ebdb36da0, 4950735bee) ; E64 = 0.
+- 18:25Z — DIAG 0cb50659a0..57cdb507e1 (repository-methodes (i) + mutant ; mock select) : CONFORME. Bancs seuls, E64 = 0, 0 expect retiré, +4 (cellule mutant). Rejoué : 2 fichiers, 398/398.

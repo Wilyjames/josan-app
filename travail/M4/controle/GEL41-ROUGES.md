@@ -65,3 +65,7 @@ tr.024 verte.
 - UnterkunftBereich : VÉRIFIÉ que le useQuery simulé d'audit-schirm-rendu (l.70-90) n'applique pas select (0 occurrence) → défaut du mock. App saine (DIAG : prod 375/375).
 - tr.028 verte, tr.030 verte. tr.031 : stamm-oeffnen-browser = ANCIEN (rouge aussi en prod).
 - tr.029 : 3 ROUGES NEUFS (seuls : rouges sur 643d, verts en prod) : mq2-nurlesen-schreiben ①, mq2-stunden, mq2-woche-urlaub-app ②. Épingles de la ligne App.jsx « tab==="stunden" » : d9c0e7cda9 ajoute « onMeldung={nurLesen?null:submit} ». La garde nurLesen est GARDÉE (onUrlaub et onMeldung nuls sous nurLesen). Classe A, même famille que les autres de d9c0e7cda9.
+
+## 18:25Z — M4 itqw + 37bw : les 2 « à regarder » + 15 + 3 mq2 NOMMÉS rouges connus du 41 ; correctifs au 42.
+- tr.032 : 1 ROUGE NEUF (seul : 41 rouge, prod vert) : verlauf/k1676-aktionen-sprechen-sechs-sprachen ② : 2 codes d'action sans libellé au Verlauf : nachtrag_nachweis_ergaenzt ← e31648e3f7 (PN-08, projekte/repository.js:913 ; le commentaire l.895 dit « libellé demandé à M4 VERLAUF ») et rueckzahlung_ausnahme_gewaehrt ← f4c4063eef (KS-04, derrière AUS kraftstoff:rueckzahlung_ausnahme). Effet visible : le Verlauf montre le code brut au lieu du libellé, pour PN-08 (vivant ?). À NOMMER par M4.
+- tr.033 verte. Reprise FINIE (FINI-REPRISE). Le delta --changed 3aaf77858c tourne.
