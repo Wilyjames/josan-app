@@ -632,3 +632,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 08:11Z · Semaine 28.08-03.09.56 cachée — ordre du propriétaire (« supprime-la »)
 - Vérifié vide : 0 Kasten, 0 Schicht, blob « blocks:[] ». Pas de DELETE (règle dure) : plan_wochen.deleted_at = now() (garde : aucun Kasten) et plan:index v32 → v33 sans ce tag (10 semaines). 08:10:56Z. err24 0.
+
+## 08:24Z · PROD FAITE — hotfix fehlt-absent (@34562ee3b0)
+- Phrase du propriétaire : « J'autorise la mise en prod de la correction des données absentes ». Staging 08:22:38Z, prod 08:24:36Z, index-b5cIP0Yb.js, err24 0. Cerise au 41 et au 42.
