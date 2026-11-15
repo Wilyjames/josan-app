@@ -15,7 +15,7 @@ import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
-import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus
+import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -429,7 +429,17 @@ export function schichtVergangen(n, now = new Date()) {
   //  pose ici — on désarme, on n'enferme pas.
   // ------------------------------------------------------------
   if (n.nurAnsicht) {
-    const nav = out.filter((a) => a.kind === "nav");
+    //  14.11.2026 (décision M4, couloir RAPPELS) — le « Im Plan öffnen » de
+    //  REMPLACEMENT ne survit pas à la consultation. Il n'est pas la cible de
+    //  l'avis : c'est le REPLI posé plus haut parce que l'avis n'a AUCUN ziel
+    //  (SCHICHT_OHNE_ZIEL, fin de fichier), et son seul emploi est « va dans
+    //  le plan DONNER la Bestätigung » — un geste d'écriture. Dans la boîte
+    //  d'un autre, ce geste est précisément celui qu'on interdit : le bouton
+    //  mènerait à un écran où le lecteur ne peut rien faire pour cet avis. On
+    //  n'enferme personne pour autant : un avis qui porte SA cible garde son
+    //  ouverture (cas juste en dessous, et le banc sim5-postfach-profile).
+    const ersatzWeg = ohneZielKeinPlanAn(opts);   // AUS = l'écran d'hier, le repli reste
+    const nav = out.filter((a) => a.kind === "nav" && !(ersatzWeg && istErsatzNav(n, a)));
     if (nav.length) return nav;
     return n.ziel && (n.ziel.view || n.ziel.tab)
       ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
@@ -701,10 +711,46 @@ const SCHICHT_OHNE_ZIEL = Object.freeze([
 //  été mesurée en prod ni sur le staging ; l'écarter demanderait de réécrire
 //  les trois bancs ci-dessus, dont deux hors de mon couloir. Non fait sans
 //  décision.
-function registerAktionen(n) {
+//
+//  DÉCIDÉ LE 14.11.2026 (M4) — et ce n'est PAS la question ci-dessus, qui
+//  reste ouverte : sous `nurAnsicht`, ce repli n'est pas offert du tout. La
+//  raison est son emploi, pas sa forme : « Im Plan öffnen » sans cible ne
+//  sert qu'à aller DONNER la Bestätigung dans le plan, et dans la boîte d'un
+//  autre c'est l'écriture même qu'on interdit. Un avis qui porte SA cible
+//  garde son ouverture. Posé par `istErsatzNav`, lu par `aktionenFuer`.
+//
+//  ET DERRIÈRE UN INTERRUPTEUR, `POSTFACH_OHNE_ZIEL_SCHALTER` (14.11, 18:07Z).
+//  J'avais écrit que la clé était inutile « parce que rien ne monte cet écran ».
+//  C'ÉTAIT FAUX, et DIAG l'a mesuré : `src/legacy/App.jsx` monte
+//  `<NotificationBell>` (l.5580, l.19833) ; `NotificationBell.jsx` l.14 et l.60
+//  appelle `usePostfach` — qui vit DANS `postfach.js` (l.300), le fichier que
+//  mon grep avait exclu, d'où mon erreur ; `postfach.js:120` estampille
+//  `nurAnsicht` ; `NotificationCenter.jsx:231` appelle `aktionenFuer`. La chaîne
+//  est entière : c'est bien un comportement d'écran neuf, donc il a sa clé AUS.
+/** Aucune cible du tout : absente, nulle, ou objet vide. Un ziel PARTIEL n'est pas « sans cible ». */
+function ohneZielFuer(n) {
   const z = (n && n.ziel) || null;
-  const ohneZiel = !z || typeof z !== "object" || Object.keys(z).length === 0;
-  if (FRIST_TYPEN.includes(n.typ) && ohneZiel)
+  return !z || typeof z !== "object" || Object.keys(z).length === 0;
+}
+/** L'INTERRUPTEUR du retrait du repli sous `nurAnsicht` (décision M4 du 14.11.2026).
+ *  AUS (absent, ou toute autre valeur) = l'écran d'aujourd'hui, octet pour octet : le repli
+ *  « Im Plan öffnen » survit dans la boîte d'un autre. AN = la décision : il est retiré.
+ *  Clé PUREMENT CLIENT (aucune migration ne la lit) : elle n'entre pas dans ETAT-CIBLE.json.
+ *  Fiche : docs/schalter/notifications-postfach-ohne-ziel-kein-plan.md. */
+export const POSTFACH_OHNE_ZIEL_SCHALTER = "notifications:postfach_ohne_ziel_kein_plan";
+function ohneZielKeinPlanAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(POSTFACH_OHNE_ZIEL_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Vrai si cette action est le REPLI posé faute de cible (SCHICHT_OHNE_ZIEL), et non la cible de l'avis.
+ *  Lu par `aktionenFuer` sous `nurAnsicht` (décision M4 du 14.11.2026) : on ne propose pas, dans la boîte
+ *  d'un autre, un écran dont le seul emploi est d'y écrire. Nommé par la liste elle-même, jamais par une
+ *  copie de son contenu : si le repli change, ceci suit. */
+function istErsatzNav(n, a) {
+  return ohneZielFuer(n) && SCHICHT_OHNE_ZIEL.some((e) => e.key === a.key);
+}
+function registerAktionen(n) {
+  if (FRIST_TYPEN.includes(n.typ) && ohneZielFuer(n))
     return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
   return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
 }

@@ -320,7 +320,8 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
 //  Verlauf `notification_erinnerung` qui NOMME le lecteur — l'inverse exact
 //  de « toutes les traces de l'admin sont invisibles ».
 // ============================================================
-import { aktionenFuer } from "../modules/notifications/logic.js";
+import { aktionenFuer, POSTFACH_OHNE_ZIEL_SCHALTER } from "../modules/notifications/logic.js";
+import { _readFromFuerBank } from "../data/backendFlag.js";
 import { _kvBackend } from "../modules/notifications/repository.js";
 
 const KRITISCH = { id: "p-samir", an: "ma:samir-khaled", typ: "schicht_aenderung",
@@ -336,33 +337,97 @@ describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", 
     const k = arten(aktionenFuer(KRITISCH));
     expect(k, "un kritisch sans accusé reçoit « Zur Kenntnis genommen »").toContain("bestaetigen");
     expect(k).toContain("snooze");
-    const zuweisung = arten(aktionenFuer({ id: "z1", an: "ma:samir-khaled",
-      typ: "schicht_zuweisung", prioritaet: "wichtig", titel: "Schicht",
-      deadline: "2099-01-01T00:00:00.000Z" }));
-    expect(zuweisung, "une Zuweisung à venir offre les trois").toContain("bestaetigen");
+    //  RÉÉCRITURE DÉCLARÉE — 14.11.2026, couloir RAPPELS. Ce cas portait sur une
+    //  `schicht_zuweisung` SANS `ziel` et affirmait qu'elle « offre les trois ».
+    //  Le code ne l'a jamais fait depuis l'exception du 14.11 (logic.js,
+    //  SCHICHT_OHNE_ZIEL) : sans cible de Schicht, ni Bestätigen ni Ablehnen,
+    //  seulement le repli « Im Plan öffnen ». Mon décor était faux, pas le code.
+    //  Le contrôle négatif n'est pas perdu, il est DOUBLÉ : la Zuweisung qui
+    //  porte sa cible offre bien les trois (c'est le Wortlaut du 18.07, registre
+    //  logic.test.js l.282), et celle qui n'en a pas est mesurée telle qu'elle est.
+    const mitZiel = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung",
+      prioritaet: "wichtig", titel: "Schicht", ziel: { tab: "plan" },
+      deadline: "2099-01-01T00:00:00.000Z" };
+    const zuweisung = arten(aktionenFuer(mitZiel));
+    expect(zuweisung, "une Zuweisung à venir QUI PORTE SA CIBLE offre les trois").toContain("bestaetigen");
     expect(zuweisung).toContain("ablehnen");
     expect(zuweisung).toContain("snooze");
+    const { ziel, ...ohneZiel } = mitZiel;
+    const sansCible = arten(aktionenFuer(ohneZiel));
+    expect(sansCible, "sans cible, on n'offre pas ce qu'on ne sait pas tenir").not.toContain("bestaetigen");
+    expect(sansCible).not.toContain("ablehnen");
+    expect(sansCible, "mais le repli « Im Plan öffnen » EST peint, et un snooze avec").toEqual(["nav", "snooze"]);
   });
 
   it("estampillé `nurAnsicht`, plus AUCUN geste d'écriture — et l'ouverture reste", () => {
-    for (const n of [{ ...POST[0], gelesen_am: null }, KRITISCH,
+    //  14.11.2026 : les deux décors de Schicht portent désormais leur `ziel`.
+    //  Sans cela, le retrait du repli (décision M4) les rendrait VIDES et le
+    //  `every` ci-dessous serait vrai faute de contenu — un garde qui devient
+    //  vert par accident ne garde rien. Le cas sans cible est mesuré, lui, par
+    //  le cas suivant. La dernière ligne de la boucle l'exige explicitement.
+    for (const n of [{ ...POST[0], gelesen_am: null }, { ...KRITISCH, ziel: { tab: "schichten" } },
       { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
-        titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" }]) {
+        titel: "Schicht", ziel: { tab: "plan" }, deadline: "2099-01-01T00:00:00.000Z" }]) {
       const a = arten(aktionenFuer({ ...n, nurAnsicht: true }));
       expect(a, `bestaetigen encore offert sur ${n.id}`).not.toContain("bestaetigen");
       expect(a, `ablehnen encore offert sur ${n.id}`).not.toContain("ablehnen");
       expect(a, `snooze encore offert sur ${n.id}`).not.toContain("snooze");
       expect(a, `antworten encore offert sur ${n.id}`).not.toContain("antworten");
       expect(a.every((k) => k === "nav"), "seule l'ouverture survit").toBe(true);
+      if (n.ziel) expect(a, `l'ouverture a disparu sur ${n.id}`).toEqual(["nav"]);
     }
   });
 
-  it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen »", () => {
+  it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen » — DANS LES DEUX ÉTATS", () => {
+    //  Un avis qui porte SA cible n'est pas concerné par l'interrupteur : son
+    //  ouverture survit sous AUS comme sous AN.
     const mitZiel = { ...KRITISCH, ziel: { tab: "schichten" } };
-    expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }))).toEqual(["nav"]);
-    expect(aktionenFuer({ ...mitZiel, nurAnsicht: true })[0].ziel).toEqual({ tab: "schichten" });
-    // sans cible, rien à ouvrir — donc rien, et surtout pas un geste d'écriture
-    expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true })).toEqual([]);
+    for (const an of [false, true]) {
+      expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }, { an })), `état an=${an}`).toEqual(["nav"]);
+      expect(aktionenFuer({ ...mitZiel, nurAnsicht: true }, { an })[0].ziel).toEqual({ tab: "schichten" });
+    }
+  });
+
+  //  ------------------------------------------------------------
+  //  L'INTERRUPTEUR `notifications:postfach_ohne_ziel_kein_plan` (14.11, 18:07Z).
+  //  J'avais soutenu qu'aucune clé n'était nécessaire « parce que rien ne monte
+  //  cet écran ». FAUX, mesuré par DIAG : App.jsx monte <NotificationBell>
+  //  (l.5580, l.19833) → NotificationBell.jsx l.14/60 appelle usePostfach, qui
+  //  vit DANS postfach.js (l.300) — le fichier que mon grep avait exclu, d'où mon
+  //  erreur → postfach.js:120 estampille nurAnsicht → NotificationCenter.jsx:231
+  //  appelle aktionenFuer. C'est donc un comportement d'écran neuf : clé AUS.
+  //  AUS = l'écran d'aujourd'hui, octet pour octet. AN = la décision de M4.
+  //  ------------------------------------------------------------
+  it("AUS (le Standard) : l'écran d'aujourd'hui — le repli « Im Plan öffnen » SURVIT", () => {
+    const a = aktionenFuer({ ...KRITISCH, nurAnsicht: true }, { an: false });
+    expect(arten(a), "sous AUS, l'ouverture de repli reste").toEqual(["nav"]);
+    expect(a[0].key).toBe("plan");
+    expect(a[0].ziel).toEqual({ tab: "plan" });
+    const z = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" };
+    expect(arten(aktionenFuer({ ...z, nurAnsicht: true }, { an: false }))).toEqual(["nav"]);
+  });
+
+  it("AN : la décision de M4 — sans cible, plus rien, et surtout pas un geste d'écriture", () => {
+    expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true }, { an: true })).toEqual([]);
+    const z = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" };
+    expect(arten(aktionenFuer(z)), "dans SA boîte le repli reste, dans les deux états").toContain("nav");
+    expect(aktionenFuer({ ...z, nurAnsicht: true }, { an: true }), "dans celle d'un autre, plus rien").toEqual([]);
+  });
+
+  it("la VRAIE porte est bien la clé : sans surcharge, c'est `read_from` qui décide", () => {
+    //  Pas seulement la surcharge d'essai : on passe par le même chemin que l'app
+    //  (schalterAn → read_from), pour qu'un banc vert ne prouve pas qu'une option.
+    try {
+      _readFromFuerBank(null);
+      expect(arten(aktionenFuer({ ...KRITISCH, nurAnsicht: true })), "read_from absent = AUS").toEqual(["nav"]);
+      _readFromFuerBank({ [POSTFACH_OHNE_ZIEL_SCHALTER]: "aus" });
+      expect(arten(aktionenFuer({ ...KRITISCH, nurAnsicht: true })), "toute autre valeur = AUS").toEqual(["nav"]);
+      _readFromFuerBank({ [POSTFACH_OHNE_ZIEL_SCHALTER]: "an" });
+      expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true }), "la valeur EIN est « an »").toEqual([]);
+    } finally { _readFromFuerBank(null); }
+    expect(POSTFACH_OHNE_ZIEL_SCHALTER, "le nom de la clé est déclaré, pas deviné").toBe("notifications:postfach_ohne_ziel_kein_plan");
   });
 
   it("l'estampille vit sur la COPIE de lecture, jamais dans le magasin", async () => {
