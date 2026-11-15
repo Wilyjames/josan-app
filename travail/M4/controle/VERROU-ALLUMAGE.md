@@ -81,3 +81,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T14:54:58Z | LOT M3 PRODUCTION (@ec0440f349) — VERROU M4 RENDU | prod 14:54:45Z ; cerises 41/42 ciblées : 7bec9c0fc5, fdcb6cca28, ec0440f349. |
 | 2026-11-15T15:00:51Z | KRAFTSTOFF (@edcf72863f = prod ec0440f349 + distances groupées) STAGING — VERROU M4 | CTRL CONFORME rc1u ; 137 fichiers liés 1475/1475 ; ESLint 0 ; E64 0. Prod : phrase permanente du propriétaire. |
 | 2026-11-15T15:01:59Z | KRAFTSTOFF STAGING RENDU puis PRODUCTION (@edcf72863f) — VERROU M4 | staging 15:01:15Z ; visuel téléphone (8 cartes, 0 erreur) et connexion OK. Prod : phrase permanente du propriétaire (14:41Z). |
+| 2026-11-15T15:02:38Z | KRAFTSTOFF PRODUCTION (@edcf72863f) — VERROU M4 RENDU | prod 15:02:20Z ; cerise 41/42 ciblée : edcf72863f. |
