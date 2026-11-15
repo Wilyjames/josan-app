@@ -1,0 +1,64 @@
+########## PASSE 1 — @e518edeb4f, 768 et 1280, clair
+  ein-p26-datencenter-1280-hell coarse=False 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0  OK
+  ein-p26-datencenter-768-hell coarse=False 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0  OK
+  ein-p26-material-miete-1280-hell coarse=False 
+  ein-p26-material-miete-768-hell coarse=False 
+  ein-p26-postfach-1280-hell coarse=False 
+      .ca-btn.ca-sm      n=12  sous44=12  hauteurs=[23.4] largeur min=32 hors écran=0 texte rogné=0  ⚠ 12/12 SOUS 44 px
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0  OK
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=906 hors écran=0 texte rogné=0  OK
+  ein-p26-postfach-768-hell coarse=False 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=32 hors écran=0 texte rogné=0  OK
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0  OK
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=698 hors écran=0 texte rogné=0  OK
+  ein-p26-qm-1280-hell coarse=False 
+      .qmu-btn           n=9   sous44=9   hauteurs=[28] largeur min=88 hors écran=0 texte rogné=0  ⚠ 9/9 SOUS 44 px
+  ein-p26-qm-768-hell coarse=False 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=88 hors écran=0 texte rogné=0  OK
+  ein-p26-stamm-1280-hell coarse=False | console 1 | rest POST /functions/v1/admin-accounts 404
+      .btn-addp          n=2   sous44=1   hauteurs=[38, 44] largeur min=104 hors écran=0 texte rogné=0  ⚠ 1/2 SOUS 44 px
+  ein-p26-stamm-768-hell coarse=False | console 1 | rest POST /functions/v1/admin-accounts 404
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0  OK
+  ein-p26-unbest-1280-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=4   hauteurs=[29] largeur min=90 hors écran=0 texte rogné=0  ⚠ 4/4 SOUS 44 px
+  ein-p26-unbest-768-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0  OK
+  ein-p26-wa-unbest-1280-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=4   hauteurs=[29] largeur min=90 hors écran=0 texte rogné=0  ⚠ 4/4 SOUS 44 px
+  ein-p26-wa-unbest-768-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0  OK
+########## PASSE 2 — @e518edeb4f, 768 et 1280, clair
+  ein-p26-datencenter-1280-hell coarse=False 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0  OK
+  ein-p26-datencenter-768-hell coarse=False 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0  OK
+  ein-p26-material-miete-1280-hell coarse=False 
+  ein-p26-material-miete-768-hell coarse=False 
+  ein-p26-postfach-1280-hell coarse=False 
+      .ca-btn.ca-sm      n=12  sous44=12  hauteurs=[23.4] largeur min=32 hors écran=0 texte rogné=0  ⚠ 12/12 SOUS 44 px
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0  OK
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=906 hors écran=0 texte rogné=0  OK
+  ein-p26-postfach-768-hell coarse=False 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=32 hors écran=0 texte rogné=0  OK
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0  OK
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=698 hors écran=0 texte rogné=0  OK
+  ein-p26-qm-1280-hell coarse=False 
+      .qmu-btn           n=9   sous44=9   hauteurs=[28] largeur min=88 hors écran=0 texte rogné=0  ⚠ 9/9 SOUS 44 px
+  ein-p26-qm-768-hell coarse=False 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=88 hors écran=0 texte rogné=0  OK
+  ein-p26-stamm-1280-hell coarse=False | console 1 | rest POST /functions/v1/admin-accounts 404
+      .btn-addp          n=2   sous44=1   hauteurs=[38, 44] largeur min=104 hors écran=0 texte rogné=0  ⚠ 1/2 SOUS 44 px
+  ein-p26-stamm-768-hell coarse=False | console 1 | rest POST /functions/v1/admin-accounts 404
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0  OK
+  ein-p26-unbest-1280-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=4   hauteurs=[29] largeur min=90 hors écran=0 texte rogné=0  ⚠ 4/4 SOUS 44 px
+  ein-p26-unbest-768-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0  OK
+  ein-p26-wa-unbest-1280-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=4   hauteurs=[29] largeur min=90 hors écran=0 texte rogné=0  ⚠ 4/4 SOUS 44 px
+  ein-p26-wa-unbest-768-hell coarse=False 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0  OK
+
+BRUIT : tags comparés 14 | tags avec écart 0
