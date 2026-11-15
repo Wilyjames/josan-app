@@ -1347,3 +1347,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 11:46Z : PN-08 + acea05ef76 CONFORME (à blanc au 41 : k4 3/3) ; écart d'ordre g5ks sans effet.
 - 11:52Z : prod carte 9f6868d3eb CONFORME a posteriori (s8 rouge sans, 1808/1808) ; réserve S01 (collision sautée si envoi au blur) ; 8e cerise.
 - 11:58Z : 7lad : avis geler les PRODS jusqu'au 41 (une prod avant le 41 doit être dans le 41).
+
+## 12:19Z · urgence-1410 ③ (kraftstoff) — verdict CTRL sur le comportement
+- Le rouge est l'épingle TEXTUELLE seule (l.79, chaîne « .catch(() => null))); »). Le code a maintenant « )))); », à cause du repli enveloppé.
+- Comportement TENU, au 41 ccec5f29ac ET en prod 9f6868d3eb. Les bancs de comportement sont verts sur les deux arbres (23/24, le seul rouge est l'épingle) : r33-perf-wochen-lesen, s-index-08-wochenlesen-werfen, s-index-07-11-lectures-groupees, s3-index-semaines, ks-schaetz-quellen, urgence-1410 ①②.
+- Lecture du code : une semaine en échec donne null pour elle seule (try/catch par tag, werfen faux). Si le groupe échoue, on passe par einzeln (readWeek.catch(null)), puis le .catch externe ; hooks.js saute les null (if (!week) continue).
+- Pas de défaut en prod. M3.urgence suit l'épingle (M4 vf5a), 1 pour 1 ; CTRL contrôle.
