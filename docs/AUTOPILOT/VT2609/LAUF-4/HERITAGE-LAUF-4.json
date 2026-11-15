@@ -12707,7 +12707,7 @@
       ],
       "symbole": [
         {
-          "datei": "src/legacy/App.jsx",
+          "datei": "src/modules/dateien/SpeicherView.jsx",
           "symbol": "clearCache"
         }
       ],
