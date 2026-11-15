@@ -74,7 +74,7 @@ import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen, namenTabellenAusZeilen, IMPORT_KONFIG_SQL } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
 import { uid, clean } from "../../src/lib/format.js";
@@ -239,10 +239,10 @@ async function main() {
   const neu = unpackWeek(packWeek(ausKlassor.week));
   if (!neu.monday) neu.monday = montagIso;
   if (!neu.tag) neu.tag = tag;
-  const entschieden = namenAnwenden(neu);
-  const aufgeloest = alleNamenAufloesen(neu, mitarbeiter, uid, { anlegen: false });
+  const NT = namenTabellenAusZeilen(await sql(welt, IMPORT_KONFIG_SQL));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
+  const aufgeloest = alleNamenAufloesen(neu, mitarbeiter, uid, { anlegen: false, tabellen: NT });
   if (aufgeloest.neueFiches.length) { console.error("REFUS : la passe des noms a voulu créer une fiche alors que l'ordre du 24.10 l'interdit. Rien n'est touché."); process.exit(1); }
-  const namen = namenZuordnen(neu, mitarbeiter);
+  const namen = namenZuordnen(neu, mitarbeiter, NT);
   const sids = sidsUebernehmen(alt, neu);
 
   //  Le matériel, rattaché par l'autorité de la clause 555 — précédée des

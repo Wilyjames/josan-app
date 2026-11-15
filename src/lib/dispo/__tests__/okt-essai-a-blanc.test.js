@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
 import * as XLSX from "xlsx";
-import { packWeek } from "../../woche.js";
+import { packWeek } from "../../woche.js"; const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen' union all select key, jsonb_build_object('dispo:import_alias_aus_daten', value -> 'dispo:import_alias_aus_daten') as value from public.app_config where key = 'read_from'";   // NOMS-A : la requête attendue, ÉCRITE ICI (pas importée) — un code qui l'élargit rend la garde rouge
 import { main, dateiSql, schluesselListe, ANWENDEN_FREIGEGEBEN } from "../../../../scripts/dispo/woche-ersetzen.mjs";
 
 const TAG = "12.10-18.10.26";
@@ -45,7 +45,7 @@ const DATEN = {
 
 /** Un bouchon de sql() écrit SANS dateiSql : il reconnaît la lecture d'une clé. */
 const bouchon = (daten, journal) => async (_w, q) => {
-  journal.push(q);
+  journal.push(q); if (/^select key, value from public\.app_config/.test(q)) return [];   // NOMS-A : aucune ligne app_config = AUS
   const m = /where key = '((?:[^']|'')*)'/.exec(q);
   if (/^select value, version from public\.app_state/.test(q) && m) { const e = daten[m[1].replace(/''/g, "'")]; return e ? [{ value: e.value, version: e.version }] : []; }
   throw new Error(`bouchon : requête inattendue ${q.slice(0, 30)}`);
@@ -84,9 +84,9 @@ describe("--lesen-aus : l'essai à blanc", () => {
     expect(a.out.join("\n")).toMatch(/Rien n'a été écrit/);
     //  Le plan a bien recalé l'heure réelle : Zora passe de la ligne 0 à la ligne 1.
     expect(a.out.join("\n")).toContain(`${TAG}_0_0_0  ⇒  ${TAG}_0_0_1`);
-    expect(journal.every((q) => /^select value, version from public\.app_state where key = /.test(q))).toBe(true);
+    expect(journal.every((q) => /^select value, version from public\.app_state where key = /.test(q) || q === IMPORT_KONFIG_SQL)).toBe(true);   // NOMS-A (M4 p4jd) : UNE requête de plus, exacte
     //  Chaque clé lue est dans la liste --schluessel-liste.
-    const liste = new Set(schluesselListe(TAG).appState);
+    const liste = new Set([...schluesselListe(TAG).appState, ...schluesselListe(TAG).appConfig]);   // NOMS-A : les clés d'app_config entrent dans --schluessel-liste
     for (const q of journal) expect(liste.has(/'((?:[^']|'')*)'/.exec(q)[1])).toBe(true);
   });
 

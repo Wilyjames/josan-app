@@ -394,7 +394,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true,
 // ============================================================
 export const IMPORT_ALIAS_SCHALTER = "dispo:import_alias_aus_daten";
 export const IMPORT_NAMEN_KEY = "dispo:import_namen";
-export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key in ('read_from', 'dispo:import_namen')";
+export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen' union all select key, jsonb_build_object('dispo:import_alias_aus_daten', value -> 'dispo:import_alias_aus_daten') as value from public.app_config where key = 'read_from'";   // les SEULES deux clés : la donnée, et ce seul interrupteur de read_from
 
 /** Les 4 tables : sous AUS les constantes (repli), sous EIN la donnée validée. */
 export function namenTabellen(daten, an) {
