@@ -572,3 +572,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 03:47Z · M4 modérateur (synchro)
 - err24 prod : 0. CTRL (c3gg) : schalterAn-import conforme ; escalade echtzeitKarte 41 → l'ASM est réveillée et la fait d'abord (M6 kimz). ln-a prêt @fc0cbebf0b (M5). Sauvegarde : attente du propriétaire. Rien à trancher.
+
+## 03:58Z · M4 modérateur (synchro)
+- echtzeitKarte régénéré au 41 @2f3789476b et au 42 @c2831fff72 (--check vert). L'ASM pose ensuite VW-03/04, ln-a et ST-21. Sauvegarde : attente du propriétaire.
