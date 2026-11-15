@@ -1601,3 +1601,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:32Z — B9 (A.mig 7c0l) : avis CTRL OUI à l'acte 1 pour 1 (121→122, nommer azkeinstellungen, N 122/123) ; le mutant redevient tué. Décision M4.
 - 18:33Z — 42 @a2f975a5b8 (ASM lpr8) : CONFORME. Avance rapide depuis 0e1b382057 ; 2 patch-ids identiques (40821c0139, 57cdb507e1) ; E64 = 0. E3 @1fa97c9858 : CONFORME depuis 18:32Z (bcld).
 - 18:39Z — 42 : B9 A.mig @8bad710ec4 : CONFORME. 1 fichier de banc, 3 lignes remplacées 1 pour 1 (121→122, + azkeinstellungen nommé, N 122/123), 0 assert retiré, E64 = 0 ; 11/11.
+
+## 18:43Z — passage complet du 41 : état
+- Tranches tr.000 à tr.033 faites ; tous les rouges sortis sont classés et NOMMÉS (21 rouges, M4).
+- Le delta « vitest --changed 3aaf77858c » a dépassé 1500 s sans résultat : App.jsx, supabase.js et styles.js changent entre 3aaf et 643d, donc presque tous les bancs sont « liés » (5603).
+- Décision CTRL : rejouer sur 643d1e3cc2 les 3650 fichiers des tranches d'avant la bascule (tr.000-tr.014.m.02, joués sur 3aaf), par paquets de 50 (voll/kopf41b, 73 paquets), après tr.014.m.03 et tr.026 (timeouts). Durée estimée : ~2 h. Chaque paquet rouge est rejoué seul sur 643d et sur la prod.
