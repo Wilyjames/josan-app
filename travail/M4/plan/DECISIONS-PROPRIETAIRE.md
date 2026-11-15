@@ -710,3 +710,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - Chaîne du chat (frise 4 : 21 kv_zeilen_lesen en série, 7,2 s, « un par fil » après chat_faden_bilanz ×5) : M3.urgence cherche encore 30 min dans le code ; sinon M4 demande au propriétaire la sonde serveur temporaire.
 - Rouges du 41 (yqt6) : szenario.27b C1 → l'écrivain de RAPPELS (60cd4d69f2) ; rollenlisten ⑥ → l'ASM (T05 d9c0e7cda9) ; épingles 1 pour 1, contrôle CTRL. Passage complet en tranches à la tête ET en prod avant la tête finale : OUI.
 - Lecture en lignes de la paie : SÛR (M5/paiea39-r 8sjl). La clé 1/120 de ce matin = material (abweichung, servie par le bloc).
+
+## 12:43:43Z · PROD FAITE — lot M3 (carte S01 b17e98cc9a + lecture porte/reste ensemble 4f39795d54)
+- Phrase du propriétaire. Prod 12:43:19Z. PERF mesure le gain de 4f39 ; s'il n'y en a pas, on le retire. Cerises 41/42 ciblées : b17e98cc9a, 4f39795d54.
