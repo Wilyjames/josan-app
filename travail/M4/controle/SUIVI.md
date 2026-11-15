@@ -1297,3 +1297,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 02:53Z : M4 fq5e : pas de FEU prod sauvegarde avant l'accord du propriétaire ; verrou gardé ; aucun geste prod.
 - 02:54Z : ln-a posé au 41 @fa5b2ec8ad (1 ligne lnL1Schalter.js, patch-id = 26985207cd, E64 0) et au 42 @bb55d02e34 (41 ⊂ 42) : CONFORME. FAKTEN rechnung renvoyé à M5 (o803). Fusion gel 40 (b) en cours chez l'ASM.
 - 03:08:50Z : fusion gel 40 au 41 @c7c8ed73a0 CONFORME (cherry = les 2 cerises résolues ; 7 FAIL = base). echtzeit-karte --check rouge au 41 (base aussi) → régénération, condition dure du gel 41. ST-21 : défaut à 1280/1024 hors périmètre, signalé.
+- 03:21:18Z : J1 41 @da32967458 / 42 @789be662e5 CONFORME ; P89+ACTE 42 @558b627f9a CONFORME (manifeste : 1 ajout, 0 perte). echtzeitKarte pas encore régénéré malgré vzbc → relancé à l'ASM.
