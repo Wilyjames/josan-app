@@ -1262,3 +1262,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Par commande : tête origin = 6b485f05ac ; BASE OK ; E64 0 ; 6 commits M6.SOCLE-RESEAU ; numstat : repository.js 10/10 (LIGNES ÉGALES 1769), 2 bancs neufs ; seulement src/modules/chat/ ; 0 assertion retirée ; bancs-final base/branche : 3 rouges IDENTIQUES (diff des FAIL vide) ; kontrollen dans la liste.
 - DÉFAUT NEUF : ESLint src/modules/chat/repository.js — base 0 erreur ; branche 1 erreur « 17:60 'imFlugLesen' is defined but never used (no-unused-vars) ». → NON CONFORME jusqu'au remplacement de la l.17 (1 ligne → 1 ligne, 1769 lignes gardées).
 - Comportement déclaré à noter : PASSE_MS = 3 s de mémoire de plan:index/plan:week, vidée à toute écriture LOCALE ; une écriture d'un AUTRE appareil peut être vue jusqu'à 3 s plus tard dans le chat.
+
+## 2026-11-15T01:12:31Z — VERROU STAGING hotfix lecture-série posé (M6.CTRL)
+- @505f518d5d = 6b485f05ac + l.17 seule (import imFlugLesen retiré) ; 1769 lignes ; ESLint 0 (vérifié en worktree) ; E64 0. CONFORME. Verrou posé ; M6 déploie le staging.
