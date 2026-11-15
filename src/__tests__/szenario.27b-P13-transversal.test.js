@@ -169,7 +169,7 @@ describe("B · priorités, accusés & la cloche", () => {
 // ============================================================
 describe("C · les actions dynamiques (Wortlaut : « proposer une action à faire »)", () => {
   it("C1 · Schicht zugewiesen → Bestätigen (principal) + Ablehnen, sans quitter la cloche", () => {
-    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig" });
+    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan", block: 0, tag: 1 } });   // K11.7 (60cd4d69f2) : une cloche de Schicht SANS cible n'offre plus que « Im Plan öffnen » — voulu. Le décor porte donc la cible que le producteur écrit TOUJOURS (ereignisse.js:464 `ziel: { tab: "plan", ...ziel }`, appelé par App.jsx:7959 avec { wi, weekTag, block, tag }). Le cas sans cible reste épinglé par rappels-1114/p49-schichtglocke-ohne-ziel.
     expect(a.find((x) => x.kind === "bestaetigen").prim).toBe(true);
     expect(a.some((x) => x.kind === "ablehnen")).toBe(true);
   });
