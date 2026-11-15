@@ -618,3 +618,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Prod 14:38:55Z : 4a265a5dc5 (double démarrage). Phrase permanente du propriétaire (14:41Z) : toutes les corrections de M3, migrations comprises, en prod après CTRL + staging.
 - Lot en attente de CTRL : 7bec9c0fc5 (LN), fdcb6cca28 (démo), ec0440f349 (tampon), edcf72863f (Kraftstoff).
 - 41 : heritage ⑧ 4efc005ef6 CONFORME (clearCache pas perdu) ; s4-kompass ac96065143 CONFORME ; registres DIAG en cours.
+
+### M4 synchro 15:21Z
+- Prods 14:54:45Z (ec0440f349 : LN, démo, tampon) et 15:02:20Z (edcf72863f Kraftstoff) ; err24 +15 = 0 pour les deux. err24 0,6 h : 0.
+- 546b574955 (têtes des Dokumente en IndexedDB, « Corrige tt » du propriétaire) : CTRL renforcé + relecture K3/K4/B2, puis staging/prod.
+- 41 : cerise obligatoire 4fc48f80e6 (100200) OUI ; registres DIAG en cours.
