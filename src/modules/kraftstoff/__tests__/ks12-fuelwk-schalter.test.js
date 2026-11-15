@@ -32,8 +32,8 @@ function welt({ tp = "", verbrauch = 8 } = {}) {
     days: Array(7).fill(null).map(() => leerTag(tp)),
     pers: [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }], mat: [],
   };
-  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Erika Beispiel", abgerechnet: "", auto: "x" };
-  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Erika Beispiel", start: "Speyer Hbf" }], verbrauch, preis: 2 });
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Fiktiv Mitarbeiterin", abgerechnet: "", auto: "x" };
+  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Fiktiv Mitarbeiterin", start: "Speyer Hbf" }], verbrauch, preis: 2 });
   return { data: { weeks: [{ tag: WT, monday: new Date(2026, 10, 2).toISOString(), blocks: [b] }], stammdaten: sd }, sd };
 }
 const TP = "Treffpunkt: 07:00 Bahnhofstraße 10, 76137 Karlsruhe";

@@ -152,13 +152,13 @@ describe("② les trois refus : sans motif, sans droit, mois clos", () => {
 
   it("un mois clos verrouille l'exception comme il verrouille la créance", async () => {
     const a = await bisZumGeld();
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Fiktiv Inhaberin", rolle: "master" });
     await expect(kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren({
       anfrageId: a.id, grund: MOTIF, ...KF }),
       "exonérer touche le mois de paie, comme réclamer")
       .rejects.toThrow(new RegExp(MONAT));
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Ausnahme nachtragen",
-      akteur: "Frau Josan", rolle: "master" });
+      akteur: "Fiktiv Inhaberin", rolle: "master" });
     await kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren({ anfrageId: a.id, grund: MOTIF, ...KF });
     expect(await zahlungen()).toHaveLength(1);
   });
