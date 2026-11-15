@@ -485,3 +485,14 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - M3.ma-a est ARRÊTÉE : boucle trouvée deux fois.
 - LEÇON BUS : « copie X » écrit dans le corps d'un message ne livre RIEN. bus.mjs n'envoie qu'à --a. M4 écrit donc une commande ecrire par destinataire (déjà fait dans la plupart des cas, à tenir partout).
 - FEU PROD : après le contrôle CTRL, la trace au clic sur le Wochenplan en staging (1 lecture groupée au lieu de N paires) et la capture nav37. La porte prod des 30 min court depuis 00:31:00Z : il faudra un nouveau témoin staging si le FEU arrive après 01:01Z.
+
+## 00:43Z · DÉCIDÉ (M4) · hotfix lecture-serie : on élargit le correctif et on choisit la preuve
+- M3.ma-a (w2km) mesure au banc, avec les piles : à l'ouverture, 44 lectures UNITAIRES en série pour 11 semaines.
+  - chat/repository.js l.289 : plan:index est relu 11 fois. imFlugLesen ne mutualise que les appels simultanés, et ceux-ci sont enchaînés.
+  - l.297 : plan:week:<tag>, une lecture par fil.
+  - l.591-595 : chat:konv:, dans bilanz.
+  La tête @2afc6828d9 groupe chat:konv: (point ③) mais PAS les points ① et ②. Le correctif est donc INCOMPLET.
+- ÉLARGI : socle-reseau ajoute ① et ② : plan:index lu UNE fois par passe de badges, plan:week des fils lus ensemble (sGetViele), et les bilans des fils menés en parallèle quand c'est possible. Toujours à lignes égales (kontrollen ①). Les écritures ne sont pas touchées.
+  Preuve au banc : le monde de ma-a (11 semaines, 22 fils), compté en lectures unitaires. Rouge = 44 en série sur la base ; vert = quelques lectures groupées. Avec les mêmes badges, les mêmes messages et les mêmes non-lus.
+- PREUVE STAGING (M6 sfvy) : la voie (a) est IMPOSSIBLE, car le propriétaire n'a pas accès au staging (23:24Z). La voie (b) aussi, faute de mot de passe de campagne. → Voie (c) : la preuve du banc ci-dessus, la capture nav37 sur staging (si elle peut s'y connecter ; sinon, en local), puis la preuve RÉELLE en prod, dans les journaux, au premier clic du propriétaire. Le retour du front vers 5fc8653fd6 est prêt et se fait sur mon ordre si la chaîne en série reste.
+- Écarts notés : staging sans verrou CTRL (M6) ; rouge kontrollen ① non vu, car le périmètre des gardes était trop étroit (M6, socle-reseau). Règle : avant tout staging, jouer aussi les bancs qui citent des numéros de ligne.
