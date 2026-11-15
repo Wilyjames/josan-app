@@ -329,19 +329,12 @@ async function fragmenteVon(konvId) {
 async function fadenIds(konvId) {
   return [konvId, ...(await fragmenteVon(konvId))];
 }
-/** HOTFIX 14.11.2026 (lecture en série au clic Wochenplan, ordre du propriétaire) —
- *  les magasins des fils d'UNE conversation, lus ENSEMBLE : un `sGetViele` pour tous
- *  les fragments (mêmes versions, miroir et file que `sGet`), au lieu d'un `sGet`
- *  attendu par fragment (N Kästen = N paires porte des lignes → blob, en série).
- *  Un fil seul : le `sGet` d'avant. Lecture groupée tombée : chaque fil par `sGet`,
- *  en parallèle. LECTURE seulement : les portes d'écriture relisent fil par fil. */
+/** HOTFIX 14.11.2026 (lecture en série au clic Wochenplan) : les fragments d'UNE conversation lus ENSEMBLE (un sGetViele : versions,
+ *  miroir et file de sGet), plus un sGet attendu par fragment. Fil seul ou lecture groupée tombée : sGet, en parallèle. LECTURE seule. */
 async function fadenLesen(ids) {
   const einzeln = () => Promise.all(ids.map(async (id) => ({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) })));
-  if (ids.length < 2) return einzeln();
-  let werte;
-  try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
-  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } }));
-}
+  let werte; if (ids.length < 2) return einzeln(); try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
+  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } })); }
 
 /** Les messages de plusieurs magasins de fil, dédoublonnés par id. */
 function zusammenLegen(speicher) {
