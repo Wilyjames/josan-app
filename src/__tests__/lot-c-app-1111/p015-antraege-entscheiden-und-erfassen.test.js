@@ -10,8 +10,11 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
-const codeDarf = block("const darfEntscheiden=(t)=>(", 'rechtOderStandard("sonder.antrag_sonstige"');
-const darfEntscheiden = (drole) => ausfuehren(`${codeDarf}\nreturn darfEntscheiden;`, { drole, darfSchreiben, rechtOderStandard, schreibRechteAktuell: () => null });
+// 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) ouvre darfEntscheiden par istZeitMeldung(t) ? darfZeitMeldungEntscheiden : …
+// (App.jsx:601 importe les deux) ; l ancre suit la ligne et le scope reçoit les deux noms. Les types jugés ici ne sont pas des ZeitMeldungen.
+import { istZeitMeldung, darfZeitMeldungEntscheiden } from "../../modules/zeitMeldung/logic.js";
+const codeDarf = block("const darfEntscheiden=(t)=>istZeitMeldung(t)?darfZeitMeldungEntscheiden(drole,t):(", 'rechtOderStandard("sonder.antrag_sonstige"');
+const darfEntscheiden = (drole) => ausfuehren(`${codeDarf}\nreturn darfEntscheiden;`, { drole, darfSchreiben, rechtOderStandard, istZeitMeldung, darfZeitMeldungEntscheiden, schreibRechteAktuell: () => null });
 
 describe("LOT C · P015-F1 — le bouton de décision suit la porte des Abwesenheiten", () => {
   it("Teamleiter (sans `abwesenheit`) : ni Gespräch, ni sonstige, ni Urlaub, ni Krank", () => {
