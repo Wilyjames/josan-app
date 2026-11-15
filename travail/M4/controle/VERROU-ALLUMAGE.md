@@ -51,3 +51,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T11:39:23Z | LENTEUR CARTE (nom de la Baustelle, @9f6868d3eb, sur la prod ff9364274e) STAGING — VERROU M4 | ordre direct du propriétaire à M3.urgence 11:23Z ; banc s8 6/6 ; 23 fichiers liés 380/380 ; App.jsx l.9892 remplacée. Prod : phrase du propriétaire. 070c5afe06 (getViele) NON posé. |
 | 2026-11-15T11:45:08Z | CARTE (nom de la Baustelle, @9f6868d3eb) PRODUCTION — VERROU M4 | phrase du propriétaire « J'autorise la mise en prod de la correction de la carte du Kasten. » |
 | 2026-11-15T11:45:54Z | CARTE PRODUCTION (@9f6868d3eb) — VERROU M4 RENDU | prod 11:45:32Z ; cerise OBLIGATOIRE 41/42 : 9f6868d3eb. |
+| 2026-11-15T12:02:43Z | PRÉSENCE (@ee547eee35 = 9f6868d3eb prod + 1 commit) STAGING — VERROU M4 | 170 fichiers liés 2283/2284 (seul rouge lauf4/banc-spielen, connu) ; E64 0. Prod : phrase du propriétaire. |

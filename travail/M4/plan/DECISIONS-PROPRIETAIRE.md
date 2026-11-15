@@ -683,3 +683,9 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 11:45:54Z · PROD FAITE — carte du Kasten, nom de la Baustelle (@9f6868d3eb)
 - Phrase du propriétaire. Prod 11:45:32Z. Cerise OBLIGATOIRE 41/42 : 9f6868d3eb (8e groupe). 070c5afe06 NON posé.
+
+## 12:02Z · DÉCIDÉ (M4) — présence, KS-04, gel des cerises
+- Présence (M3.urgence ee547eee35, sans 070c5afe06) : staging posé ; prod sur la phrase du propriétaire. Si la chaîne de 25 kv_zeilen_lesen reste après, M4 demande au propriétaire une sonde serveur temporaire (domaine + nombre de clés).
+- KS-04 (d65a) : OUI à M5. Le code part au 41 ÉTEINT ; personne n'allume kraftstoff:rueckzahlung_ausnahme. Le correctif suit : au 41 s'il est contrôlé avant la tête finale, sinon au 43.
+- Gel des cerises (l6r9) : la liste du jeu de bancs complet est GELÉE à 8 groupes. MAIS un train ne peut pas partir en prod SANS un hotfix déjà en prod (il le retirerait) : toute prod d'après est ajoutée au 41/42 comme cerise juste avant le staging du train, avec un jeu de bancs CIBLÉ (fichiers touchés + bancs qui les citent), pas la pile entière. Contrôle CTRL par patch-id.
+- Réserve CTRL S01 (oz6s) sur 9f6868d3eb : notée, M3 l'inscrit aux TROUS ; pas de geste.
