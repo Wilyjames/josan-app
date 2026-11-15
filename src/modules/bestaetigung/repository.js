@@ -833,7 +833,7 @@ const _rueckRepositoryRoh = {
     // 12.10.2026 — Wortlaut 477, « la cloche tombe quand la réponse est
     // donnée, quel que soit le chemin » : la carte du plan, la cloche et
     // « Ganze Woche » la soldaient, la réponse inscrite ici par l'Einsatzleitung
-    // non. Vérifié en production : Antoine Kamdem confirmé par l'Einsatzleitung
+    // non. Vérifié en production : une personne confirmée par l'Einsatzleitung
     // gardait « Bitte bestätigen » et ses boutons dans son app. Toute Schicht
     // couverte est répondue (appliquée, ou sautée parce qu'une réponse plus
     // récente existe déjà). Best-effort, comme ailleurs (doctrine B).

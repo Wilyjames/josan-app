@@ -1042,7 +1042,7 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
   // « à classifier » alors que la maison sait exactement les lire.
   // 07.10.2026 · Wortlaut 377 — « SA ( KOORDINATOR ) » : la fonction, puis un
   // rôle entre parenthèses. Le rôle ne fait pas la fonction ; il se garde en
-  // remarque de la Schicht (`rolle`), et Antoine Kamdem ne disparaît plus de
+  // remarque de la Schicht (`rolle`), et Mitarbeiter X ne disparaît plus de
   // Lohr am Main.
   const klammer = !etikett && /^(.*?)\s*\(\s*([^)]*?)\s*\)\s*$/.exec(clean(kopf));
   let kopfKern = klammer && clean(klammer[1]) ? clean(klammer[1]) : clean(kopf);
