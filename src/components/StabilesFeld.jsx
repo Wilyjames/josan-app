@@ -52,6 +52,7 @@
 import { useEffect, useRef, useState } from "react";
 import { uebernehmen } from "../lib/feldEcho.js";
 import { tt } from "../i18n.js";
+import { spaeter } from "../lib/sucheSpaet.js";
 
 // FAUTE StabilesFeld (A.l-revue-b, sœur de PR-dispo-c-13 ; Wortlaut l. 5569-5572 ② : la collision « se voit »).
 // La règle S01 reste : à la sortie du champ, la vérité est celle du magasin. Mais quand le magasin a reçu PENDANT
@@ -60,7 +61,13 @@ import { tt } from "../i18n.js";
 // perdu et « Meinen Text behalten » (qui le réécrit et rend le focus : la sortie normale du champ suit).
 const feldSchluessel = (v) => String(v == null ? "" : v).trim().replace(/\s+/g, " ").toLowerCase();
 
-export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzeilig = false, ...rest }) {
+// HOTFIX 15.11.2026 (lenteur : « quand on remplit la carte il y a trop de latence », propriétaire) — `spaetMs`.
+// Mesuré (app locale, téléphone, 430 clés de prod) : le nom de la Baustelle émettait à CHAQUE lettre → tout le
+// plan recalculé (230 à 400 ms par lettre) et 54 appels réseau pour 6 lettres (semaine, présence, cloches).
+// Avec `spaetMs` > 0 : la lettre s’affiche tout de suite (texte local, comme toujours), l’hôte ne reçoit la
+// valeur que `spaetMs` après la DERNIÈRE touche, et TOUJOURS à la sortie du champ et au démontage (rien ne se
+// perd). Sans `spaetMs` : le champ d’avant, à l’identique.
+export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzeilig = false, spaetMs = 0, ...rest }) {
   const extern = value == null ? "" : String(value);
   const [lokal, setLokal] = useState(extern);
   const hatFokus = useRef(false);
@@ -69,6 +76,23 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
   const fremd = useRef(false);   // une valeur d'ailleurs est arrivée pendant la frappe
   const feld = useRef(null);
   const [kollision, setKollision] = useState(null);   // { jetzt, mein } — dit une fois, sous le champ
+  const melden = useRef(onChange);
+  const spaet = useRef(null);
+  const [nachBlur, setNachBlur] = useState(0);   // spaetMs : la sortie du champ vient d’envoyer la valeur — la vérité du magasin se lit au rendu suivant
+  useEffect(() => { melden.current = onChange; }, [onChange]);
+  useEffect(() => () => { if (spaet.current) spaet.current.jetzt(); }, []);   // démontage (Zuklappen pendant la frappe) : l’envoi en attente part
+  const spaeterMelden = (v) => {
+    if (!spaet.current) spaet.current = spaeter((w) => { if (melden.current) melden.current({ target: { value: w }, currentTarget: { value: w } }); }, spaetMs);
+    spaet.current(v);
+  };
+  // spaetMs, après la sortie du champ : la règle S01 inchangée (`uebernehmen`, hatFokus faux), au rendu qui suit l’envoi —
+  // valeur prise par le magasin : rien ne bouge ; refusée : le champ revient à ce qui est enregistré.
+  useEffect(() => {
+    if (!nachBlur || hatFokus.current) return;
+    if (!uebernehmen({ extern, letzteEmission: letzteEmission.current, hatFokus: false })) return;
+    setLokal(extern);
+    letzteEmission.current = extern;
+  }, [nachBlur, extern]);
 
   useEffect(() => {
     if (hatFokus.current && extern !== letzteEmission.current && !eigene.current.has(feldSchluessel(extern))) fremd.current = true;
@@ -81,8 +105,10 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
     value: lokal,
     onFocus: (e) => { hatFokus.current = true; eigene.current = new Set([feldSchluessel(extern), feldSchluessel(letzteEmission.current)]); fremd.current = false; if (onFocus) onFocus(e); },
     onBlur: (e) => {
+      const gespuelt = !!(spaet.current && spaet.current.jetzt());   // spaetMs : l’envoi en attente part AVANT le onBlur de l’hôte
       hatFokus.current = false;
       if (onBlur) onBlur(e);
+      if (gespuelt) { fremd.current = false; setNachBlur((n) => n + 1); return; }
       // S01 (05.09.2026) : le focus parti, la vérité est celle du magasin.
       // MÊME règle, second instant — un refus ne reste pas à l'écran.
       const verdraengt = fremd.current && !eigene.current.has(feldSchluessel(extern)) && feldSchluessel(lokal) !== feldSchluessel(extern) ? lokal : null; fremd.current = false;
@@ -94,7 +120,7 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
     onChange: (e) => {
       letzteEmission.current = e.target.value; eigene.current.add(feldSchluessel(e.target.value)); if (kollision) setKollision(null);
       setLokal(e.target.value);
-      if (onChange) onChange(e);
+      if (onChange) { if (spaetMs > 0) spaeterMelden(e.target.value); else onChange(e); }
     },
   };
   const meinenBehalten = () => {
