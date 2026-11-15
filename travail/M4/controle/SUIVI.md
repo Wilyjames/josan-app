@@ -1320,3 +1320,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 07:11Z : VW-02 cascade 42 @632e330d07 CONFORME (41⊂42, E64 0, 2 remplacements d'expect justifiés).
 - 07:24Z : 41 @f150aaddcb (VW-05+433312) CONFORME, patch-id ×5 ; ST-03 attend paie (pose 1 commit OK) ; avis M4 lies-zeile (a) oui (b)(c) non cette nuit.
 - 07:27Z : 41 @174ae37ea0 (echtzeitKarte régénérée) CONFORME, --check aktuell ; écart f150aaddcb déclaré (ASM + CTRL).
+- 07:38Z : ST-03 @1ab096b3ba CONFORME (42/42, 0 prénom, pose 1 commit) ; M4 4qi9 : ordre accepté, B voulu, C OUI retrait, D pause.
