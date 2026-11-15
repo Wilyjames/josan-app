@@ -611,3 +611,10 @@ Mots : « Vous devez activer les lignes et les domaines. Ça ne doit plus être 
 - Constat (prod, 06:4xZ) : schreib_zeile ein pour 120 domaines, mais lies_zeile ein pour 7 seulement ; 74 domaines sans forme de lecture (form_fehlt), 35 vides.
 - Fait par M4. Staging : kv_zeilen_form_rueckfuellen sur 109 domaines (107 formes, 0 illisible), parité 97 PRÊTS + 11 vides, lies_zeile.<d>=ein pour 108, contrôle 180/180 clés identiques ligne = bloc, err24 0. Prod : rueckfuellen 06:58:01Z (84 formes, 0 illisible), parité 73 PRÊTS + 35 vides, UPDATE read_from lies_zeile.<d>=ein pour 108 domaines à 06:58:25Z → 115/116 domaines lus en lignes ; contrôle 119/120 clés identiques (la 120e = material), err24 0.
 - RESTE : (1) material : 1 clé « abweichend » → à réparer, puis allumer ; (2) clés SANS domaine (nicht_angemeldet) : plan:week:* (19), plan:index, state:chatindex, state:fileindex, state:unterkunft_probleme → les déclarer en domaine (migration) puis allumer. Ne sont PAS des données à lignes : photos, fichiers, caches geo/route, journaux eventlog, anciennes copies backup:*.
+
+## 07:37Z · DÉCIDÉ (M4) — ordre des migrations, effets de 100100, banc orphelin, phase 2 en pause
+- A. Ordre : (a). Les migrations du 41 et du 42 restent sous 20261115100100 ; pose fichier par fichier dans l'ordre de LISTE ; écrit dans TROUS. Les numéros c8y8 (433313/314/316) sont CADUCS : rien n'est renommé. 433840 (A.mig) : CADUC, jamais posé.
+- B. trg_74_chat_archiv et corbeilles plan_bloecke/schichten éteints : VOULU (ordre du propriétaire « le Wochenplan ne doit rien enregistrer ni rien archiver », annoncé au propriétaire).
+- C. Banc orphelin u-app3-archiv-1112/woche-archivieren-app.test.js au 42 : OUI au retrait, dans la cerise archiv-weg (la fonction est retirée par le propriétaire).
+- D. Lecture en lignes, reste (material, domaines nouveaux) : EN PAUSE. Le propriétaire veut finir d'abord la PHASE 1, le Wochenplan (« Ne mélange pas les choses »). Rien n'est posé d'ici là ; le kit material est gardé.
+- CTRL point 1 (gestes sans verrou) : reçu. Désormais, staging et prod passent par le registre VERROU, même pour M4.

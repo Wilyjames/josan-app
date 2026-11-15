@@ -124,3 +124,6 @@ Après le gel 41 : (a) les identifiants venus de datensatz.json (monde VT2609) q
 
 ## VW-02-FICHIER-BUS-DANS-LE-DEPOT (15.11 05:34Z, M5, avis CTRL a3in §3)
 travail/M4/lignes/T41/VW-02-medizinSicht.txt est un fichier du bus entré dans le DÉPÔT avec la cerise VW-02. Il est gardé pour que la cerise reste identique. Vérifié par M5 : 39 lignes, 0 nom, 0 secret. À retirer du dépôt APRÈS le gel 41, par un commit de ménage.
+
+## MIGRATIONS-SOUS-LA-TETE-PROD (15.11 07:37Z, M4, décision A(a))
+La prod porte 20261115100000/100100 (hotfix archiv-weg). Les migrations du 41 (2026111343xxxx) et du 42 sont sous cette tête. Accepté : pose fichier par fichier dans l'ordre de LISTE, sans renuméroter.
