@@ -1527,6 +1527,29 @@
       "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
       "koerper:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
       "koerper:app_state_ma_verborgen(p_key text)"
+    ],
+    "20261113433820": [
+      "constraint:sicherung_tabellen_teile.sicherung_tabellen_teile_pkey",
+      "constraint:sicherung_tabellen_teile.sicherung_tabellen_teile_sicherung_id_fkey",
+      "constraint:sicherung_tabellen_teile.sicherung_tabellen_teile_tabelle_fkey",
+      "constraint:sicherung_tabellen_teile.sicherung_tabellen_teile_teil_check",
+      "funktion:sicherung_tabelle_ablegen(p_sicherung_id uuid, p_tabelle text)",
+      "funktion:sicherung_tabelle_zeilen(p_sicherung_id uuid, p_tabelle text)",
+      "index:sicherung_tabellen_teile_pkey",
+      "koerper:sicherung_tabelle_ablegen(p_sicherung_id uuid, p_tabelle text)",
+      "koerper:sicherung_tabelle_zeilen(p_sicherung_id uuid, p_tabelle text)",
+      "koerper:sicherung_tabellen_schreiben(p_sicherung_id uuid)",
+      "recht:sicherung_tabellen_teile anon",
+      "recht:sicherung_tabellen_teile authenticated",
+      "recht:sicherung_tabellen_teile service_role",
+      "spalte:sicherung_tabellen.teile",
+      "spalte:sicherung_tabellen_teile.anzahl",
+      "spalte:sicherung_tabellen_teile.erstellt_am",
+      "spalte:sicherung_tabellen_teile.sicherung_id",
+      "spalte:sicherung_tabellen_teile.tabelle",
+      "spalte:sicherung_tabellen_teile.teil",
+      "spalte:sicherung_tabellen_teile.zeilen",
+      "tabelle:sicherung_tabellen_teile"
     ]
   },
   "jamais": {
