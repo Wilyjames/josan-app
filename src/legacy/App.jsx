@@ -273,7 +273,7 @@ import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
   dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
-import { kettenRepository } from "../lib/ketten/repository.js";
+import { kettenRepository } from "../lib/ketten/repository.js"; import SuchFeldSpaet from "../components/SuchFeldSpaet.jsx";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
 import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
@@ -11934,7 +11934,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
       return(<div className="fsearch no-print">
         <div className="fsearch-bar"><span className="fsearch-ic"><LinienIcon name="suche" size={18}/></span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
+          <SuchFeldSpaet value={search} onChange={setSearch} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}><LinienIcon name="einstellungen" size={16}/> {tt("Filter")}{nf?` · ${nf}`:""}</button>
           {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
