@@ -1291,3 +1291,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Lecture-série prod : chaîne collée disparue ; 10 paires isolées (1,5–3,3 s) à expliquer (trace navigateur).
 - hha5 : résolution ASM au 41 (2 conflits de contexte) → OUI sous conditions.
 - 2026-11-15T02:34:58Z : staging sauvegarde CONFORME (39r3), verrou GARDÉ pour la prod. Condition : en prod, la preuve se fait PART PAR PART (empreinte par part + somme des anzahl). Ne pas recoller event_log en un seul jsonb : à environ 284 Mo et plus, ça dépasse la limite de 256 Mo.
+- 02:37Z : hha5 41 @72c62b9251 / 42 @453a1ea97d CONFORME. Recascade 40 (41 @9ca080c5f8) INCOMPLÈTE : il manque 0ba69a60e1 (echtzeitKarte.js), 6534be05d0, c4d7070473 et 5fc8653fd6. Demandé : fusionner le gel 40 @5fc8653fd6.
