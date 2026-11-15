@@ -639,3 +639,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 41 GELÉ @643d1e3cc2 (CTRL), écarts prod fermés. Staging : attend LISTE-41 figée (15 migrations absentes du staging). Prod : après le passage complet.
 - 42 : liste confirmée (cdpr). 43 : remède 3, R2 (b), nettoyage du nom (96 fichiers), APRES-43.
 - Branche w-kw44-dispo : suppression décidée, bloquée par la garde de session ; le propriétaire la supprime sur GitHub.
+
+### M4 synchro 17:28Z
+- TRAIN 41 EN STAGING 17:10:14Z (15 migrations LISTE-41 + front @643d1e3cc2) ; err24 staging 0. PROD : fin du passage complet CTRL + captures nav37 locales sur le gel + FEU + phrase du propriétaire.
+- regel-graph (5 chemins backendFlag) : rouge connu du 41, correctif au 42 par M6.verlauf.
+- 42 @449b0eb087 pile CONFORME ; registres DIAG 1ee2f2dad1 en contrôle.
