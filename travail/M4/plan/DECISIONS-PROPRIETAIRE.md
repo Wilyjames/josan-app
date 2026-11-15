@@ -573,3 +573,9 @@ Règle dure du propriétaire : aucun nom de personne dans le dépôt.
   - Forme : additive seulement. Le nouveau CHECK garde 'baustelle_geloescht' et ajoute 'mitarbeiter_entfernt' (ADD … NOT VALID puis VALIDATE, comme 090000/090200). Aucune donnée touchée, pas de DELETE.
   - Preuve : banc pglite (insert 'mitarbeiter_entfernt' accepté, autre art refusé, lignes existantes valides) ; staging avant prod ; ③ vert.
 - Le gel 41 attend VW-05 + cette migration + la règle des prénoms.
+
+## 05:31Z · Forme de la migration 20261113433312 (CHECK kaskaden_art_liste) — DÉCIDÉ (M4 modérateur)
+- OUI à la forme de CTRL (hrbr). DROP CONSTRAINT est admis ici : c'est une règle, pas une table, et aucune ligne n'est touchée. Conditions : (a) un seul fichier et une seule transaction : drop, add … not valid, validate ; (b) « art is null or art in ('baustelle_geloescht', 'mitarbeiter_entfernt') » mot pour mot ; (c) COMMENT ON CONSTRAINT refait et juste ; (d) RÜCKWEG seulement s'il n'existe aucune ligne 'mitarbeiter_entfernt'.
+- Même lot : scripts/status-check-e9-trocken.mjs l.29-30 passe aux 2 valeurs. Une règle en SQL = la même en JS.
+- Banc : accepté / autre art refusée (23514) / lignes existantes valides / rejouable / une seule transaction / commentaire posé / e9 vert.
+- Écrivain : allumage (choix de M5, a3-sql est muet). N° 433312 (A.mig, vérifié par CTRL).
