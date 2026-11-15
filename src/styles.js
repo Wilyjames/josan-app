@@ -18944,9 +18944,9 @@ html[data-tut-leiste] [data-anker]{scroll-margin-top:72px}
    var(--x) resolus en valeurs. Le comparateur porte son temoin positif : on
    abime une declaration expres et il doit le voir. La preuve d ECRAN reste
    due par-dessus : un resolveur voit la REGLE, jamais le pixel. */
-.jd-band{gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
- border-left:2px solid var(--akzent);border-radius:var(--r-m);box-shadow:var(--sh-1)}
-.jd-band-stumm{border-left-color:var(--linie)}
+.jd-band{position:relative;gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
+ border-left:1px solid var(--linie);border-radius:var(--r-m);box-shadow:var(--sh-1)}.jd-band::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:var(--r-m) var(--r-m) 0 0;background:var(--akzent)}   /* SM-15 : le filet d'or passe en tete ; le lisere de gauche redevient une bordure comme les autres. */
+.jd-band-stumm::before{background:var(--linie)}   /* SM-15 : la bande muette eteint le filet, comme elle eteignait le lisere. */
 .jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted);padding-bottom:var(--sp-2)}
 .jd-kopf>b{font-weight:var(--fw-text)}
 .jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
