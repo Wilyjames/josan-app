@@ -1547,3 +1547,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - LISTE-41.txt : 15 migrations, md5 au gel 643d1e3cc2 ; 433299/433312 en fin, à confirmer A.mig ; attention numéros 20261113 < 4 du 15.11 déjà au staging (pose hors ordre).
 - 42 : c8da24a375 (sur 423c6c9d50) : 1+/1-, doublon retiré, E64 = 0. Prendre 423c6c9d50 puis c8da24a375.
 - Passage : tr.009.m.01 rejouée sur 643d : 1 rouge perf (verlauf-lohn-kosten-pglite ②, AN 34,7 ms > 31,2) → à rejouer seul à la fin.
+
+## 17:02Z — 42 : 0ab2e7c1c6 (R2 défaut connu déclaré) : CONFORME
+- 1 fichier (kontrollen.mjs), 1 ligne : texte du zweifel seul, eingabe R2 inchangée. E64 = 0. timeline.js:75 vérifié : genehmigt → abgezogen/umgesetzt/entfallen seulement.
+- Branche 42 DIAG a2f9a94803..0ab2e7c1c6 : toute contrôlée (remède a, remède 1, R2). Prête pour l'ASM.
