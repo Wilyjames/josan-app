@@ -779,3 +779,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 18:29Z M4 : 42 — C11/C12/B10 = correctif de conformité SANS clé AUS neuve (reste sous la clé d origine s il y en a une), visuel NAV37 local. k1676 (2 libellés Verlauf PN-08/KS-04) nommé au 41, libellés au 42 par VERLAUF. E3 renumérotée validée : 433660→20261115100400, 433670→100410, 433860→100420, posées après 100300 dans cet ordre ; LISTE-42 à figer par CTRL avec cet ordre.
 
 - 18:44Z M4 : 41 — CTRL rejoue 3650 fichiers (tr.000-014) sur 643d au lieu de 3aaf (~2 h). Le 41 passe avant le 42 ; pas de jeu complet 42 en parallèle. B9 @8bad710ec4 CONFORME.
+
+- 18:48Z M4 : 42 — DIAG @77d8efdcd3 (13 commits) CONFORME. B8 : 10 lignes classées (au lieu de 3), acceptées ; relecture a2-droits des 10 au lot APRÈS-43 (vrais droits).
