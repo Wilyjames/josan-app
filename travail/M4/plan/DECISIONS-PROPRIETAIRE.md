@@ -503,3 +503,10 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - PASSE_VORAUS = 12 : accepté SOUS CONDITION que le poids mesuré par nav37 reste raisonnable : un seul aller ne doit pas dépasser environ 1 Mo, et il doit être plus rapide que la série. Sinon, on baisse à 4.
 - STAGING : OUI, SOUS LE VERROU CTRL. Puis capture nav37 locale (semis à fragments), RENDU, et mon FEU.
 - sicherung-taeglich : le cron est planifié à « 17 1 * * * » (01:17Z). Aucun passage à 01:07Z, ce qui est normal. À vérifier après 01:17Z.
+
+## 01:19Z · CONSTAT (M4) · le 1er passage de sicherung-taeglich a ÉCHOUÉ
+- cron.job_run_details : le job a démarré à 01:17:00Z et s'est terminé à 01:17:13Z, statut « failed ».
+- Message : « total size of jsonb array elements exceeds the maximum of 268435455 bytes ». Contexte : « select jsonb_agg(to_jsonb(t)) from public.event_log t », dans sicherung_tabellen_schreiben_intern(uuid) l.15, appelé par sicherung_taeglich(date) l.12.
+- public.sicherungen ne contient aucune photo « taeglich » : la seule ligne est un admin_reset du 02.10.
+- Aucune donnée n'est perdue. C'est la sauvegarde quotidienne du 40 qui ne passe pas : event_log est trop gros pour être agrégé en un seul jsonb.
+- DÉCIDÉ : inscrit dans TROUS (SICHERUNG-EVENTLOG-256MB). Diagnostic EN LECTURE SEULE par M6/A.mig, avec une proposition : découper par partition ou par mois, ou exclure les partitions déjà archivées par eventlog_archiv. Le choix entre hotfix et train se fera sur ce diagnostic. Aucun geste prod d'ici là, aucun DELETE.

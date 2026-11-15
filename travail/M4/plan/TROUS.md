@@ -100,3 +100,6 @@ Retirer complètement l'archivage des semaines. Côté client : archivierteWoche
 
 ## PRAESENZ-CHAT-FRAICHEUR (00:32Z, M4)
 (b) chat/repository.js l.356 : vider l'étagère seulement sur une écriture chat:konv:*. (c) echtzeitKarte : plan:praesenz: ne doit plus invalider les requêtes du chat. La correction se fait dans le GÉNÉRATEUR, sinon la régénération l'écrase. Hors du hotfix lecture-serie : le correctif (a) suffit à la vitesse.
+
+## SICHERUNG-EVENTLOG-256MB (01:19Z, M4)
+Le 1er passage du cron sicherung-taeglich (15.11, 01:17Z) a échoué. La fonction sicherung_tabellen_schreiben_intern fait jsonb_agg(to_jsonb(t)) sur public.event_log entier, et dépasse la limite jsonb de 256 Mo. Aucune photo « taeglich » n'existe. Diagnostic et correctif à décider : découper par partition ou par mois, ou exclure ce qui est déjà archivé.
