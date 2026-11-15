@@ -44,3 +44,7 @@ tr.022 verte.
 - 17:38Z — 4. wortlaut-507 ⑤ (DIAG rk0g, vérifié par CTRL) : 845d5629fa (lignes styles.js P3 P87, au 41) ajoute ${CSS_RESPONSIVE_GESAMT} après « fin WORTLAUT 517 ». Ordre de blocs. La feuille responsive-gesamt.js porte ses règles sous html[data-r311] (51 sélecteurs), posé au démarrage sous la clé ui:responsive_gesamt (responsiveGesamtStart.js). Je n'ai pas relu chaque règle une à une. À NOMMER par M4.
 - 3. w3 : DIAG confirme défaut du banc (adressSchluessel hors portée), comme mon constat.
 - 17:43Z — M4 vf7v : 507, w3, r33, smart-a et 477 (P71 gagne) NOMMÉS rouges connus du 41 ; remèdes au 42. Les 12 rouges neufs du passage sont tous nommés.
+
+## 17:44Z — tranche tr.023 : 1 ROUGE NEUF (seul : rouge sur 643d, vert en prod)
+13. praefixliste-faellt-nicht-hinter-dem-code-zurueck : la liste des clés calculées attend « legacy/App.jsx k », reçoit « modules/dateien/SpeicherView.jsx k ». C'est la boucle clearCache déplacée d'App.jsx vers SpeicherView.jsx ← bf3d9a1ad9 (5C-R1, VERLAUF ; même déplacement que heritage ⑧, épinglé 4efc005ef6). Classe A : épingle en retard, même nombre de clés (28).
+tr.024 verte.
