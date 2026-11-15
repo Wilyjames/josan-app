@@ -80,7 +80,7 @@ import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
@@ -21326,17 +21326,17 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Proprieta
         // ============================================================
         const kontoRoh=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
         const now=new Date();
-        const anzJ=urlaubKontoAnzeige(kontoRoh,now);
-        const konto=anzJ.konto;
         const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
+        const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+        const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
         const anz=urlaubAnspruchAnzeige(konto,std);
-        const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
+        // VW-18 : `yr` vient de urlaubMaKonto (l.21331) — AUS : « uebernommen ? année courante : année écrite », comme avant.
         const total=anz.wert==null?0:anz.wert;
         // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou
         // par une journée de bureau n'est pas un congé pris. Même autorité que
         // le Nachweis, pour que les deux écrans disent le même nombre.
-        const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
-          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus
+        // VW-18 : `belegtU` est calculé l.21330, avant l'affichage du compte
+        //   (même appel, même autorité que le Nachweis : n°235, R3.2, audit 10.11 Urlaub B1).
         const genU=urlaubGenommenEffektiv(konto,belegtU);
         const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
