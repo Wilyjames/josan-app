@@ -1,0 +1,190 @@
+==== ein-f1-lnzfaux-1280-dunkel — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(238, 241, 245)'
+      contraste: base 14.13 → 42 15.09
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 38 → 42 44
+      bord: base '1px/1px/1px/1px rgb(212, 188, 133)' → 42 '1px/1px/1px/1px rgb(58, 70, 86)'
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(238, 241, 245)'
+      contraste: base 14.13 → 42 15.09
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzfaux-1280-hell — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 38 → 42 44
+      bord: base '1px/1px/1px/1px rgb(201, 164, 76)' → 42 '1px/1px/1px/1px rgb(226, 217, 200)'
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzfaux-375-dunkel — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(238, 241, 245)'
+      contraste: base 14.13 → 42 15.09
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 46 → 42 44
+      bord: base '1px/1px/1px/1px rgb(212, 188, 133)' → 42 '1px/1px/1px/1px color(srgb 0.894118 0.917647 0.94902 / 0.16)'
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(238, 241, 245)'
+      contraste: base 14.13 → 42 15.09
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzfaux-375-hell — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 46 → 42 44
+      bord: base '1px/1px/1px/1px rgb(201, 164, 76)' → 42 '1px/1px/1px/1px color(srgb 0.109804 0.12549 0.152941 / 0.15)'
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzvide-1280-dunkel — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzvide-1280-hell — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 38 → 42 44
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzvide-375-dunkel — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f1-lnzvide-375-hell — 3 écart(s)
+  cible [data-anker="lnw.ln-zeitraum-von"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  cible [data-anker="lnw.ln-zeitraum-bis"]
+      boite_h: base 46 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  bouton "LN-Zeitraum speichern" : base aus=True title=None → 42 aus=True title='Von liegt nach Bis'
+==== ein-f2-lohneinst-1280-dunkel — 2 écart(s)
+  cible [aria-label="Neuer Wert"]
+      boite_w: base 152 → 42 189
+      boite_h: base 38 → 42 36
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      largeurCSS: base '152px' → 42 '189px'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  bouton "Speichern" : base aus=True title=None → 42 aus=True title='Zuerst die Vorschau rechnen'
+==== ein-f2-lohneinst-1280-hell — 2 écart(s)
+  cible [aria-label="Neuer Wert"]
+      boite_w: base 152 → 42 189
+      boite_h: base 38 → 42 36
+      pad: base '7px 12px' → 42 '11px 12px'
+      minH: base 'auto' → 42 'min(100%, 178px)'
+      largeurCSS: base '152px' → 42 '189px'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  bouton "Speichern" : base aus=True title=None → 42 aus=True title='Zuerst die Vorschau rechnen'
+==== ein-f2-lohneinst-375-dunkel — 3 écart(s)
+  horsEcran: base 3 → 42 4
+  cible [aria-label="Neuer Wert"]
+      boite_h: base 50.6 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+  bouton "Speichern" : base aus=True title=None → 42 aus=True title='Zuerst die Vorschau rechnen'
+==== ein-f2-lohneinst-375-hell — 3 écart(s)
+  horsEcran: base 3 → 42 4
+  cible [aria-label="Neuer Wert"]
+      boite_h: base 50.6 → 42 44
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+  bouton "Speichern" : base aus=True title=None → 42 aus=True title='Zuerst die Vorschau rechnen'
+==== ein-f3-kontojahr-1280-dunkel — 1 écart(s)
+  cible [data-testid="verwaltung-urlaub-hinweis"]
+      boite_w: base 152 → 42 180
+      boite_h: base 38 → 42 36
+      minH: base '0px' → 42 'min(100%, 178px)'
+      largeurCSS: base '152px' → 42 '180px'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+==== ein-f3-kontojahr-1280-hell — 1 écart(s)
+  cible [data-testid="verwaltung-urlaub-hinweis"]
+      boite_w: base 152 → 42 180
+      boite_h: base 38 → 42 36
+      minH: base '0px' → 42 'min(100%, 178px)'
+      largeurCSS: base '152px' → 42 '180px'
+      texte_fs: base '13.5px' → 42 '13px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+==== ein-f3-kontojahr-375-dunkel — 1 écart(s)
+  cible [data-testid="verwaltung-urlaub-hinweis"]
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(228, 234, 242)' → 42 'rgb(154, 164, 178)'
+      contraste: base 14.13 → 42 6.78
+==== ein-f3-kontojahr-375-hell — 1 écart(s)
+  cible [data-testid="verwaltung-urlaub-hinweis"]
+      minH: base '44px' → 42 'min(100%, 206px)'
+      texte_fs: base '17px' → 42 '14px'
+      texte_col: base 'rgb(28, 32, 39)' → 42 'rgb(95, 102, 114)'
+      contraste: base 16.34 → 42 5.78
+==== ein-f4-zahlfeld-1280-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-1280-hell — 0 écart(s)
+==== ein-f4-zahlfeld-375-dunkel — 0 écart(s)
+==== ein-f4-zahlfeld-375-hell — 0 écart(s)

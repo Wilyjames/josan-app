@@ -1,0 +1,190 @@
+######## 42 @b25c30862e
+== ein-g1-vide-375-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+== ein-g1-vide-1280-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+== ein-g1-plein-375-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='2026-11-10' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='2026-11-20' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+== ein-g1-plein-1280-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='2026-11-10' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='2026-11-20' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input', 'estCible': True, 'dansEnv': True} gauche={'el': 'input', 'estCible': True, 'dansEnv': True} droite={'el': 'input', 'estCible': True, 'dansEnv': True}
+     pointer-events calque=none icone=none ; calque opacite repos=1 focus=0 ; input couleur repos=rgba(0, 0, 0, 0) focus=rgb(28, 32, 39)
+== ein-g2-virgule-375-hell
+   input.inp[inputmode="decimal"] : val='1.234,56' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-1280-hell
+   input.inp[inputmode="decimal"] : val='1.234,56' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-flou-375-hell
+   input.inp[inputmode="decimal"] : val='7,5' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-flou-1280-hell
+   input.inp[inputmode="decimal"] : val='7,5' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-illisible-375-hell
+   input.inp[inputmode="decimal"] : val='abc' aria-invalid='true' title='Keine gültige Zahl (z. B. 7,5 oder 1.234,56)' showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+     erreurs ZahlFeld: ['Keine gültige Zahl (z. B. 7,5 oder 1.234,56)']
+== ein-g2-illisible-1280-hell
+   input.inp[inputmode="decimal"] : val='abc' aria-invalid='true' title='Keine gültige Zahl (z. B. 7,5 oder 1.234,56)' showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+     erreurs ZahlFeld: ['Keine gültige Zahl (z. B. 7,5 oder 1.234,56)']
+== ein-h1-ln-375-hell
+   hauteurs des champs: [44] | écart max: 0 | milieux: [451.7, 525.2, 526.2, 598.7, 599.7]
+       button.jw-knopf type=button 325x44 haut=429.7 bas=473.7 mid=451.7 minh=44px fs=14px
+     * span.datum-feld.inp.leer type=None 325x44 haut=503.2 bas=547.2 mid=525.2 minh=44px fs=17px
+     * input type=date 323x44 haut=504.2 bas=548.2 mid=526.2 minh=44px fs=17px
+       span.datum-feld.inp.leer type=None 325x44 haut=576.7 bas=620.7 mid=598.7 minh=44px fs=17px
+       input type=date 323x44 haut=577.7 bas=621.7 mid=599.7 minh=44px fs=17px
+       button.btn-prim type=button 325x47 haut=660.2 bas=707.2 mid=683.7 minh=44px fs=15px
+== ein-h1-ln-1280-hell
+   hauteurs des champs: [44] | écart max: 0 | milieux: [746.1, 802.1, 803.1, 858.1, 859.1]
+       button.jw-knopf type=button 420x44 haut=724.1 bas=768.1 mid=746.1 minh=36px fs=13px
+     * span.datum-feld.inp.leer type=None 420x44 haut=780.1 bas=824.1 mid=802.1 minh=44px fs=13.5px
+     * input type=date 418x44 haut=781.1 bas=825.1 mid=803.1 minh=44px fs=13.5px
+       span.datum-feld.inp.leer type=None 420x44 haut=836.1 bas=880.1 mid=858.1 minh=44px fs=13.5px
+       input type=date 418x44 haut=837.1 bas=881.1 mid=859.1 minh=44px fs=13.5px
+       button.btn-prim type=button 728x47 haut=892.1 bas=939.1 mid=915.6 minh=44px fs=15px
+== ein-h2-lohn-375-hell
+   hauteurs des champs: [24, 44, 48.6, 50.6] | écart max: 26.6 | milieux: [1834, 1835, 1889.3, 1946.9, 2012.3]
+     * span.datum-feld.inp.leer type=None 1992.4x44 haut=1812 bas=1856 mid=1834 minh=44px fs=17px
+     * input type=date 1990.4x44 haut=1813 bas=1857 mid=1835 minh=44px fs=17px
+       input.inp type=month 1992.4x50.6 haut=1864 bas=1914.6 mid=1889.3 minh=44px fs=17px
+       input.inp.w-text type=None 1992.4x48.6 haut=1922.6 bas=1971.3 mid=1946.9 minh=44px fs=17px
+       button.btn-ghost.sm type=button 87.5x44 haut=1986.3 bas=2030.3 mid=2008.3 minh=44px fs=13px
+       input type=checkbox 24x24 haut=2000.3 bas=2024.3 mid=2012.3 minh=24px fs=14px
+       button.btn.sm type=button 98.6x44 haut=1986.3 bas=2030.3 mid=2008.3 minh=44px fs=14px
+== ein-h2-lohn-1280-hell
+   hauteurs des champs: [13, 36, 38, 44] | écart max: 31 | milieux: [2162.9, 2167.9, 2208.9, 2263.4]
+     * span.datum-feld.inp.leer type=None 189x36 haut=2144.9 bas=2180.9 mid=2162.9 minh=36px fs=13.5px
+     * input type=date 187x44 haut=2145.9 bas=2189.9 mid=2167.9 minh=44px fs=13.5px
+       input.inp type=month 179x38 haut=2143.9 bas=2181.9 mid=2162.9 minh=38px fs=13.5px
+       input.inp.w-text type=None 841x38 haut=2189.9 bas=2227.9 mid=2208.9 minh=38px fs=13.5px
+       button.btn-ghost.sm type=button 77.5x28 haut=2246.7 bas=2274.7 mid=2260.7 minh=28px fs=12px
+       input type=checkbox 13x13 haut=2256.9 bas=2269.9 mid=2263.4 minh=0px fs=13px
+       button.btn.sm type=button 90.6x36 haut=2242.7 bas=2278.7 mid=2260.7 minh=36px fs=13px
+== ein-h3-verw-375-hell
+   hauteurs des champs: [44] | écart max: 0 | milieux: [1309, 1421.1, 1422.1]
+       input.inp.cell.w-menge type=number 296x44 haut=1287 bas=1331 mid=1309 minh=44px fs=17px
+     * span.datum-feld.inp.cell type=None 296x44 haut=1399.1 bas=1443.1 mid=1421.1 minh=44px fs=17px
+     * input type=date 294x44 haut=1400.1 bas=1444.1 mid=1422.1 minh=44px fs=17px
+== ein-h3-verw-1280-hell
+   hauteurs des champs: [36, 38, 44] | écart max: 8 | milieux: [719, 775.6, 780.6]
+       input.inp.cell.w-menge type=number 78x38 haut=700 bas=738 mid=719 minh=38px fs=13.5px
+     * span.datum-feld.inp.cell type=None 180x36 haut=757.6 bas=793.6 mid=775.6 minh=36px fs=13.5px
+     * input type=date 178x44 haut=758.6 bas=802.6 mid=780.6 minh=44px fs=13.5px
+######## BASE @0e1b382057
+== ein-g1-vide-375-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g1-vide-1280-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g1-plein-375-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='2026-11-10' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='2026-11-20' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g1-plein-1280-hell
+   [data-anker="lnw.ln-zeitraum-von"] : val='2026-11-10' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+   [data-anker="lnw.ln-zeitraum-bis"] : val='2026-11-20' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-375-hell
+   input.inp[inputmode="decimal"] : val='1.234,56' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-1280-hell
+   input.inp[inputmode="decimal"] : val='1.234,56' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-flou-375-hell
+   input.inp[inputmode="decimal"] : val='7,5' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-virgule-flou-1280-hell
+   input.inp[inputmode="decimal"] : val='7,5' aria-invalid=None title=None showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+== ein-g2-illisible-375-hell
+   input.inp[inputmode="decimal"] : val='abc' aria-invalid='true' title='Keine gültige Zahl (z. B. 7,5 oder 1.234,56)' showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+     erreurs ZahlFeld: ['Keine gültige Zahl (z. B. 7,5 oder 1.234,56)']
+== ein-g2-illisible-1280-hell
+   input.inp[inputmode="decimal"] : val='abc' aria-invalid='true' title='Keine gültige Zahl (z. B. 7,5 oder 1.234,56)' showPicker=True
+     clic centre={'el': 'input.inp', 'estCible': True, 'dansEnv': False} gauche={'el': 'input.inp', 'estCible': True, 'dansEnv': False} droite={'el': 'input.inp', 'estCible': True, 'dansEnv': False}
+     pointer-events calque=None icone=None ; calque opacite repos=None focus=None ; input couleur repos=rgb(28, 32, 39) focus=rgb(28, 32, 39)
+     erreurs ZahlFeld: ['Keine gültige Zahl (z. B. 7,5 oder 1.234,56)']
+== ein-h1-ln-375-hell
+   hauteurs des champs: [44, 46] | écart max: 2 | milieux: [451.7, 526.2, 601.7]
+       button.jw-knopf type=button 325x44 haut=429.7 bas=473.7 mid=451.7 minh=44px fs=14px
+     * input.inp type=date 325x46 haut=503.2 bas=549.2 mid=526.2 minh=44px fs=17px
+       input.inp type=date 325x46 haut=578.7 bas=624.7 mid=601.7 minh=44px fs=17px
+       button.btn-prim type=button 325x47 haut=664.2 bas=711.2 mid=687.7 minh=44px fs=15px
+== ein-h1-ln-1280-hell
+   hauteurs des champs: [38, 44] | écart max: 6 | milieux: [746.1, 799.1, 849.1]
+       button.jw-knopf type=button 420x44 haut=724.1 bas=768.1 mid=746.1 minh=36px fs=13px
+     * input.inp type=date 420x38 haut=780.1 bas=818.1 mid=799.1 minh=38px fs=13.5px
+       input.inp type=date 420x38 haut=830.1 bas=868.1 mid=849.1 minh=38px fs=13.5px
+       button.btn-prim type=button 728x47 haut=880.1 bas=927.1 mid=903.6 minh=44px fs=15px
+== ein-h2-lohn-375-hell
+   hauteurs des champs: [24, 48.6, 50.6] | écart max: 26.6 | milieux: [1837.3, 1895.9, 1953.6, 2018.9]
+     * input.inp type=date 1992.4x50.6 haut=1812 bas=1862.6 mid=1837.3 minh=44px fs=17px
+       input.inp type=month 1992.4x50.6 haut=1870.6 bas=1921.3 mid=1895.9 minh=44px fs=17px
+       input.inp.w-text type=None 1992.4x48.6 haut=1929.3 bas=1977.9 mid=1953.6 minh=44px fs=17px
+       button.btn-ghost.sm type=button 87.5x44 haut=1992.9 bas=2036.9 mid=2014.9 minh=44px fs=13px
+       input type=checkbox 24x24 haut=2006.9 bas=2030.9 mid=2018.9 minh=24px fs=14px
+       button.btn.sm type=button 98.6x44 haut=1992.9 bas=2036.9 mid=2014.9 minh=44px fs=14px
+== ein-h2-lohn-1280-hell
+   hauteurs des champs: [13, 38] | écart max: 25 | milieux: [2162.9, 2208.9, 2263.4]
+     * input.inp type=date 152x38 haut=2143.9 bas=2181.9 mid=2162.9 minh=38px fs=13.5px
+       input.inp type=month 179x38 haut=2143.9 bas=2181.9 mid=2162.9 minh=38px fs=13.5px
+       input.inp.w-text type=None 841x38 haut=2189.9 bas=2227.9 mid=2208.9 minh=38px fs=13.5px
+       button.btn-ghost.sm type=button 77.5x28 haut=2246.7 bas=2274.7 mid=2260.7 minh=28px fs=12px
+       input type=checkbox 13x13 haut=2256.9 bas=2269.9 mid=2263.4 minh=0px fs=13px
+       button.btn.sm type=button 90.6x36 haut=2242.7 bas=2278.7 mid=2260.7 minh=36px fs=13px
+== ein-h3-verw-375-hell
+   hauteurs des champs: [44] | écart max: 0 | milieux: [1309, 1421.1]
+       input.inp.cell.w-menge type=number 296x44 haut=1287 bas=1331 mid=1309 minh=44px fs=17px
+     * input.inp.cell type=date 296x44 haut=1399.1 bas=1443.1 mid=1421.1 minh=44px fs=17px
+== ein-h3-verw-1280-hell
+   hauteurs des champs: [38] | écart max: 0 | milieux: [719, 776.6]
+       input.inp.cell.w-menge type=number 78x38 haut=700 bas=738 mid=719 minh=38px fs=13.5px
+     * input.inp.cell type=date 152x38 haut=757.6 bas=795.6 mid=776.6 minh=38px fs=13.5px

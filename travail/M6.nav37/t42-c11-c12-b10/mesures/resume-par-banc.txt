@@ -1,0 +1,45 @@
+=== 42 ===
+################ log-b10-p1.txt
+  ein-f1-lnzvide-375-hell → rien à signaler
+  ein-f1-lnzvide-375-dunkel → rien à signaler
+  ein-f1-lnzvide-1280-hell → rien à signaler
+  ein-f1-lnzvide-1280-dunkel → rien à signaler
+  ein-f1-lnzfaux-375-hell → rien à signaler
+  ein-f1-lnzfaux-375-dunkel → rien à signaler
+  ein-f1-lnzfaux-1280-hell → rien à signaler
+  ein-f1-lnzfaux-1280-dunkel → rien à signaler
+  ein-f2-lohneinst-375-hell → HORS-ÉCRAN 4
+  ein-f2-lohneinst-375-dunkel → HORS-ÉCRAN 4
+  ein-f2-lohneinst-1280-hell → rien à signaler
+  ein-f2-lohneinst-1280-dunkel → rien à signaler
+  ein-f3-kontojahr-375-hell → rien à signaler
+  ein-f3-kontojahr-375-dunkel → rien à signaler
+  ein-f3-kontojahr-1280-hell → rien à signaler
+  ein-f3-kontojahr-1280-dunkel → rien à signaler
+  ein-f4-zahlfeld-375-hell → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-375-dunkel → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-1280-hell → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-1280-dunkel → CIBLE ABSENTE input.w-betrag
+
+=== BASE ===
+################ log-b10base-p1.txt
+  ein-f1-lnzvide-375-hell → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzvide-375-dunkel → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzvide-1280-hell → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzvide-1280-dunkel → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzfaux-375-hell → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzfaux-375-dunkel → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzfaux-1280-hell → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f1-lnzfaux-1280-dunkel → TITLE VIDE sur bouton désactivé "LN-Zeitraum speichern"
+  ein-f2-lohneinst-375-hell → HORS-ÉCRAN 3; TITLE VIDE sur bouton désactivé "Speichern"
+  ein-f2-lohneinst-375-dunkel → HORS-ÉCRAN 3; TITLE VIDE sur bouton désactivé "Speichern"
+  ein-f2-lohneinst-1280-hell → TITLE VIDE sur bouton désactivé "Speichern"
+  ein-f2-lohneinst-1280-dunkel → TITLE VIDE sur bouton désactivé "Speichern"
+  ein-f3-kontojahr-375-hell → rien à signaler
+  ein-f3-kontojahr-375-dunkel → rien à signaler
+  ein-f3-kontojahr-1280-hell → rien à signaler
+  ein-f3-kontojahr-1280-dunkel → rien à signaler
+  ein-f4-zahlfeld-375-hell → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-375-dunkel → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-1280-hell → CIBLE ABSENTE input.w-betrag
+  ein-f4-zahlfeld-1280-dunkel → CIBLE ABSENTE input.w-betrag
