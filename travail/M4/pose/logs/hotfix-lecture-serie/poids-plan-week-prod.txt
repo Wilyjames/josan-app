@@ -1,0 +1,5 @@
+# Lecture prod M6, 2026-11-15T01:16:07Z (lecture seule, aucune donnée de contenu)
+# plan:week:* dans app_state : nombre, octets (value::text)
+n = 19 ; total = 985 725 o ; max = 238 348 o ; moyenne = 51 880 o
+12 plus lourds : 238348, 206331, 189252, 127503, 75399, 73637, 38279, 34596, 1660, 72, 72, 72  → somme ≈ 984 921 o
+→ pire aller groupé PASSE_VORAUS 12 ≈ 0,98 Mo (critère M4 sbah : ≈ 1 Mo ou moins)
