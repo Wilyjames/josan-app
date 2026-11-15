@@ -1337,3 +1337,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 09:41Z : prod b5a4fc3ad4 (marques + wochenplan-schnell) CONFORME a posteriori, registre tenu par M4 ; cerises obligatoires listées (4 groupes).
 - 09:54Z : passe ; 41 @cca2605977 et 42 @7626da8b2a sans push depuis 09:33Z ; err24 b5a4fc3ad4 = 0 erreur app.
 - 10:35Z : prod verlauf-aus 85b3a441c0 CONFORME a posteriori (rouge sans 2/4 ; paie sûre ; diag backup « aucune ») ; 5e cerise obligatoire. 41/42 sans push.
+- 10:36Z : cerise archiv-weg 41 @8375f6bb06 CONFORME (patch-id ×2, ETAT-CIBLE, m2-t12 vert 277/277).
