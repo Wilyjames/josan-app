@@ -32,9 +32,11 @@
 --  ligne, aucun droit, aucun rôle, aucune colonne ne change, et à aucun
 --  instant la table n'est sans règle pour une autre session — la transaction
 --  prend un ACCESS EXCLUSIVE sur kaskaden et ne publie que l'état final.
---  Forme et numéro : A.mig, 15.11.2026 05:24Z. Le DROP CONSTRAINT demande le
---  OUI explicite de CTRL/M4 devant la règle « 0 DROP » : il est demandé, et
---  ce fichier n'est posé qu'après.
+--  Forme et numéro : A.mig, 15.11.2026 05:24Z. Le DROP CONSTRAINT a reçu le
+--  OUI explicite de M4 le 15.11.2026 à 05:31Z, sur la forme de CTRL, devant la
+--  règle « 0 DROP » : un seul fichier, une seule transaction, la table n'est
+--  jamais sans CHECK, l'expression mot pour mot, le COMMENT refait, et le
+--  RÜCKWEG borné. Ce fichier suit ces quatre conditions.
 --
 -- NOT VALID PUIS VALIDATE, comme 090000 puis 090200 :
 --  NOT VALID d'abord, pour que l'ajout ne lise pas la table sous verrou long ;
@@ -71,6 +73,6 @@ alter table public.kaskaden add constraint kaskaden_art_liste
 alter table public.kaskaden validate constraint kaskaden_art_liste;
 
 comment on constraint kaskaden_art_liste on public.kaskaden is
-  'AUD-BACK-G6-013 (E9, 05.11.2026), élargi le 15.11.2026 (train 41, VW-05 part 3) : KASKADE_ART_BAUSTELLE (lib/baustelleCascade.js) ET l''art du retrait d''un Mitarbeiter (verwaltung/repository.js#austrittAbsicht) ; NULL admis.';
+  'AUD-BACK-G6-013 (E9, 05.11.2026), élargi le 15.11.2026 (train 41, VW-05 part 3) : KASKADE_ART_BAUSTELLE (lib/baustelleCascade.js) ET KASKADE_ART_AUSTRITT (verwaltung/repository.js:4013), l''art du retrait d''un Mitarbeiter. Plus de « seul appelant » : absichtSchreiben en a plusieurs, et deux d''entre eux posent un art. NULL admis.';
 
 commit;
