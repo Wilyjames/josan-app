@@ -1,0 +1,1853 @@
+{
+ "menuMs": 4497,
+ "ouvertureMs": 14029,
+ "vues": [
+  "lage",
+  "assistent",
+  "entscheidungen",
+  "auditmappe",
+  "gfcockpit",
+  "berichte",
+  "koord",
+  "todosall",
+  "ziele",
+  "ueberwachung",
+  "cockpit",
+  "monat",
+  "finanzen",
+  "rentab",
+  "statzuord",
+  "statkosten",
+  "defizit",
+  "plan",
+  "quartal",
+  "bilanz",
+  "postfach",
+  "datencenter",
+  "ln",
+  "notation",
+  "material",
+  "matverfolgung",
+  "fuel",
+  "showroom",
+  "wa",
+  "unbest",
+  "durchfuehrung",
+  "antr",
+  "abwesenheiten",
+  "todos",
+  "unterkunft",
+  "fahrgemeinschaft",
+  "fzliste",
+  "fzzuord",
+  "fzprotokoll",
+  "fzpostfach",
+  "fzfuehrerschein",
+  "fzadac",
+  "fzwartung",
+  "fzereignis",
+  "fzfahrten",
+  "fzversicherung",
+  "fzkosten",
+  "dokumente",
+  "schulungen",
+  "urlaubverw",
+  "bestaetigungen",
+  "kosten",
+  "psakleidung",
+  "medizinisch",
+  "lohnauto",
+  "lohn",
+  "lohnmonat",
+  "loehne",
+  "speicher",
+  "stamm",
+  "projekte",
+  "qmcockpit",
+  "abweichungen",
+  "auditmappe",
+  "dokumentation",
+  "verlauf",
+  "diagnose",
+  "konto",
+  "lage",
+  "assistent",
+  "entscheidungen"
+ ],
+ "vorherKlick": "<button data-view=\"stamm\" data-anker=\"menue-eintrag-stamm\" data-zentrale=\"system\" data-zentrale-kopf=\"ja\" class=\"\" title",
+ "vorherMs": 2259,
+ "zentraleMs": 2167,
+ "a_klick": "<button type=\"button\" class=\"zentrale-glied\" title=\"Die Woche planen: Baustellen, Teams, Schichten.\" data-anker=\"zentrale.planung.plan\"><span class=\"zentrale-glied-ic\" aria-hidden=\"true\"><svg width=\"1",
+ "a_visibleMs": 1502,
+ "a_calmeMs": 1111,
+ "a_lt": {
+  "n": 8,
+  "ms": 1524,
+  "max": 677
+ },
+ "a_noeuds": 512,
+ "b_feld": {
+  "n": 3,
+  "tag": "INPUT",
+  "name": "Wer arbeitet am 2. Oktober?",
+  "v": ""
+ },
+ "b_frappes": [
+  {
+   "bisMut": 148,
+   "bisFrame": 10
+  }
+ ],
+ "b_lt": {
+  "n": 1,
+  "ms": 130,
+  "max": 130
+ },
+ "c_calmeMs": 1365,
+ "c_lt": {
+  "n": 1,
+  "ms": 161,
+  "max": 161
+ },
+ "d_mut": [
+  [
+   20415,
+   10
+  ],
+  [
+   22017,
+   10
+  ],
+  [
+   25370,
+   10
+  ]
+ ],
+ "d_lt": [
+  [
+   60058,
+   110
+  ],
+  [
+   61620,
+   150
+  ],
+  [
+   64974,
+   150
+  ]
+ ],
+ "stacks": [
+  {
+   "phase": "zentrale",
+   "t": 834,
+   "url": "/rest/v1/rpc/kv_zeilen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "zentrale",
+   "t": 834,
+   "url": "/rest/v1/rpc/kv_zeilen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "zentrale",
+   "t": 873,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "zentrale",
+   "t": 873,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "zentrale",
+   "t": 1161,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "zentrale",
+   "t": 1161,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "zentrale",
+   "t": 1491,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aln_postfach%2Cstate%3Adateien_s",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "zentrale",
+   "t": 1491,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aln_postfach%2Cstate%3Adateien_s",
+   "stack": null
+  },
+  {
+   "phase": "zentrale",
+   "t": 1814,
+   "url": "/rest/v1/rpc/app_state_eigen_viele_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "zentrale",
+   "t": 1815,
+   "url": "/rest/v1/rpc/app_state_eigen_viele_lesen",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 674,
+   "url": "/rest/v1/rpc/verlauf_richtigstellungen",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 676,
+   "url": "/rest/v1/rpc/verlauf_seite",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 678,
+   "url": "/rest/v1/rpc/verlauf_seite",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 724,
+   "url": "/rest/v1/rpc/verlauf_richtigstellungen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13242",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 724,
+   "url": "/rest/v1/rpc/verlauf_seite",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 724,
+   "url": "/rest/v1/rpc/verlauf_seite",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 975,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 975,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 992,
+   "url": "/rest/v1/rpc/kv_zeilen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 993,
+   "url": "/rest/v1/rpc/kv_zeilen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 1698,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aketten%2Cstate%3Asteuerfaelle%2",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 1699,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aketten%2Cstate%3Asteuerfaelle%2",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 1705,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen_versioniert",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 1716,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen_versioniert",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 2033,
+   "url": "/rest/v1/rpc/app_state_eigen_viele_lesen",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 2034,
+   "url": "/rest/v1/rpc/app_state_eigen_viele_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 2043,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aplanungsfaelle%29",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 2043,
+   "url": "/rest/v1/app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aplanungsfaelle%29",
+   "stack": null
+  },
+  {
+   "phase": "a_clic",
+   "t": 4310,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "a_clic",
+   "t": 4310,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 83,
+   "url": "/rest/v1/rpc/josan_rueckmeldung_lesen",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 88,
+   "url": "/rest/v1/rpc/josan_rueckmeldung_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 156,
+   "url": "/rest/v1/app_state?select=version",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 156,
+   "url": "/rest/v1/app_state?select=version",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13242",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 502,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 502,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 833,
+   "url": "/rest/v1/rpc/kv_zeilen_setzen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13242",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 834,
+   "url": "/rest/v1/rpc/kv_zeilen_setzen",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 1184,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen_versioniert",
+   "stack": null
+  },
+  {
+   "phase": "b_frappe",
+   "t": 1187,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen_versioniert",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 1515,
+   "url": "/rest/v1/rpc/kv_zeilen_setzen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13242",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  },
+  {
+   "phase": "b_frappe",
+   "t": 1515,
+   "url": "/rest/v1/rpc/kv_zeilen_setzen",
+   "stack": null
+  },
+  {
+   "phase": "d_repos",
+   "t": 19990,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": null
+  },
+  {
+   "phase": "d_repos",
+   "t": 19990,
+   "url": "/rest/v1/rpc/kv_tabellen_lesen",
+   "stack": [
+    "demoWeltWache@index-h-TXOT0X.js:13720",
+    "wachFetch@index-h-TXOT0X.js:13661",
+    "?@index-h-TXOT0X.js:13248",
+    "?@vendor-start-CubyQ1xy.js:20122",
+    "?@vendor-start-CubyQ1xy.js:20148"
+   ]
+  }
+ ],
+ "appels": [
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 49,
+   "ms": 304,
+   "m": "POST",
+   "was": "/auth/v1/token",
+   "cles": "?grant_type=password",
+   "s": 200,
+   "ko": 0.6
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 533,
+   "ms": 311,
+   "m": "GET",
+   "was": "/rechte_katalog",
+   "cles": "?select=recht&order=recht.asc&offset=0&limit=1000",
+   "s": 200,
+   "ko": 10.4
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 543,
+   "ms": 315,
+   "m": "GET",
+   "was": "/role_permissions",
+   "cles": "?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000",
+   "s": 200,
+   "ko": 60.3
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 561,
+   "ms": 309,
+   "m": "GET",
+   "was": "/role_permissions",
+   "cles": "?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000",
+   "s": 200,
+   "ko": 51.5
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 609,
+   "ms": 309,
+   "m": "GET",
+   "was": "/profiles",
+   "cles": "?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045056",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1428,
+   "ms": 311,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(app:demoglobal,plan:index)",
+   "s": 200,
+   "ko": 0.5
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1438,
+   "ms": 307,
+   "m": "GET",
+   "was": "/plan_wochen",
+   "cles": "?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc",
+   "s": 200,
+   "ko": 1.5
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1448,
+   "ms": 306,
+   "m": "GET",
+   "was": "/app_config",
+   "cles": "(read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+   "s": 200,
+   "ko": 13.1
+  },
+  {
+   "gr": [
+    "state:conf2=fehlt",
+    "state:fuelwk=form",
+    "state:ln=form"
+   ],
+   "phase": "ouverture",
+   "debut": 1825,
+   "ms": 314,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:conf2\",\"state:fuelwk\",\"state:ln\"]",
+   "s": 200,
+   "ko": 0.3
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1836,
+   "ms": 355,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:week:10.08-16.08.26,plan:week:17.08-23.08.26,plan:week",
+   "s": 200,
+   "ko": 91.7
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1872,
+   "ms": 320,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:lohnkonfig\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 1878,
+   "ms": 530,
+   "m": "POST",
+   "was": "/rpc/plan_wochen_lesen",
+   "cles": "p_tags",
+   "s": 200,
+   "ko": 70.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2156,
+   "ms": 336,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:antraege\",\"state:hinweise\",\"state:conf\",\"state:conf2\",\"state:wa\",\"state:msgs\",\"state:fuelwk\",\"state:lohnabschluss\",\"state:qualis\",\"state:rechnreg\",\"stat",
+   "s": 200,
+   "ko": 82.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2227,
+   "ms": 307,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+   "s": 200,
+   "ko": 2.9
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2514,
+   "ms": 310,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:lohn,state:finanzen,state:abschluss,state:brett,state:brettack,state:anwesen,state:showroom,state:durchfuehrung)",
+   "s": 200,
+   "ko": 2.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2644,
+   "ms": 310,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+   "s": 200,
+   "ko": 0.4
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2654,
+   "ms": 307,
+   "m": "POST",
+   "was": "/rpc/stammdaten_fichen_lesen",
+   "cles": "p_refs",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2669,
+   "ms": 305,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:verwaltung",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2698,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen_versioniert",
+   "cles": "[\"state:antraege\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2840,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:durchfuehrung\"]",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2963,
+   "ms": 306,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:anschlaege\",\"state:anschlag_lesungen\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 2983,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_lesen",
+   "cles": "\"state:verwaltung\"",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 3022,
+   "ms": 308,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:anwesen)",
+   "s": 200,
+   "ko": 0.2
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4140,
+   "ms": 307,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:dokumente",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": [
+    "state:fuelreq=fehlt",
+    "state:conf2=fehlt",
+    "state:ln=form"
+   ],
+   "phase": "ouverture",
+   "debut": 4159,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:fuelreq\",\"state:conf2\",\"state:ln\"]",
+   "s": 200,
+   "ko": 0.3
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4175,
+   "ms": 305,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(foto:d:p-rolle-master@bank.test,foto:bertil-bornemann,foto:dorian-hellmann,foto:fabian-nack,foto:milan-alder,foto:timon-neuber)",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4210,
+   "ms": 331,
+   "m": "POST",
+   "was": "/rpc/waechter_uhr_stand",
+   "cles": "",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4225,
+   "ms": 316,
+   "m": "POST",
+   "was": "/rpc/dispo_gruppe_seit_lesen",
+   "cles": "p_seit",
+   "s": 200,
+   "ko": 1.9
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4241,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/audit_probe_lage",
+   "cles": "",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4250,
+   "ms": 313,
+   "m": "POST",
+   "was": "/rpc/smart_relais_lage",
+   "cles": "",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4261,
+   "ms": 644,
+   "m": "POST",
+   "was": "/rpc/dokumente_koepfe_stand_seit",
+   "cles": "",
+   "s": 200,
+   "ko": 7990.6
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4379,
+   "ms": 526,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4406,
+   "ms": 499,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4411,
+   "ms": 494,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4420,
+   "ms": 486,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4435,
+   "ms": 471,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:ketten\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4514,
+   "ms": 392,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen_versioniert",
+   "cles": "[\"state:kaskade_journal\",\"state:unterkunft_entscheidungen\",\"state:rechnreg\",\"state:rechnungzuordnung\",\"state:notifstatus\",\"state:notation\",\"state:sonstige_antra",
+   "s": 200,
+   "ko": 3.4
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 4910,
+   "ms": 320,
+   "m": "POST",
+   "was": "/rpc/verlauf_nutzung",
+   "cles": "p_rolle,p_von,p_ohne_ids",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5356,
+   "ms": 308,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_entscheidung_regeln,state:fahrgemeinschaften,state:fahrgemeinschaft_vorschlaege,state:distanzmat",
+   "s": 200,
+   "ko": 0.4
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5361,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:anschlaege\"]",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5538,
+   "ms": 305,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_lesen",
+   "cles": "\"state:verwaltung\"",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5542,
+   "ms": 303,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:verwaltung",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5544,
+   "ms": 310,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5689,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:unterkunft\",\"state:fahrgemeinschaften\",\"state:fahrgemeinschaft_vorschlaege\",\"state:nichtkonformitaeten\",\"state:lnklaerung\",\"state:chatindex\"]",
+   "s": 200,
+   "ko": 0.2
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5921,
+   "ms": 316,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 5938,
+   "ms": 314,
+   "m": "POST",
+   "was": "/rpc/verlauf_anhaengen",
+   "cles": "p_eintraege",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 6118,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/chat_faden_bilanz",
+   "cles": "p_gruppen,p_mich,p_dedup",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": [
+    "state:fuelreq=fehlt"
+   ],
+   "phase": "ouverture",
+   "debut": 6140,
+   "ms": 305,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:fuelreq\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 6791,
+   "ms": 320,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 6815,
+   "ms": 323,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": [
+    "chat:konv:a_einsatzleitung_dorian-hellmann=fehlt",
+    "chat:konv:a_einsatzleitung_timon-neuber=fehlt",
+    "chat:konv:a_einsatzleitung_fabian-nack=fehlt",
+    "chat:konv:a_einsatzleitung_milan-alder=fehlt",
+    "chat:konv:a_einsatzleitung_bertil-bornemann=fehlt",
+    "chat:konv:a_lohn_dorian-hellmann=fehlt",
+    "chat:konv:a_lohn_timon-neuber=fehlt",
+    "chat:konv:a_lohn_fabian-nack=fehlt",
+    "chat:konv:a_lohn_milan-alder=fehlt",
+    "chat:konv:a_lohn_bertil-bornemann=fehlt",
+    "chat:konv:a_kraftstoff_dorian-hellmann=fehlt",
+    "chat:konv:a_kraftstoff_timon-neuber=fehlt",
+    "chat:konv:a_kraftstoff_fabian-nack=fehlt",
+    "chat:konv:a_kraftstoff_milan-alder=fehlt",
+    "chat:konv:a_kraftstoff_bertil-bornemann=fehlt",
+    "chat:konv:a_material_dorian-hellmann=fehlt",
+    "chat:konv:a_material_timon-neuber=fehlt",
+    "chat:konv:a_material_fabian-nack=fehlt",
+    "chat:konv:a_material_milan-alder=fehlt",
+    "chat:konv:a_material_bertil-bornemann=fehlt",
+    "chat:konv:a_fuhrpark_dorian-hellmann=fehlt",
+    "chat:konv:a_fuhrpark_timon-neuber=fehlt",
+    "chat:konv:a_fuhrpark_fabian-nack=fehlt",
+    "chat:konv:a_fuhrpark_milan-alder=fehlt",
+    "chat:konv:a_fuhrpark_bertil-bornemann=fehlt",
+    "chat:konv:a_verwaltung_dorian-hellmann=fehlt",
+    "chat:konv:a_verwaltung_timon-neuber=fehlt",
+    "chat:konv:a_verwaltung_fabian-nack=fehlt",
+    "chat:konv:a_verwaltung_milan-alder=fehlt",
+    "chat:konv:a_verwaltung_bertil-bornemann=fehlt",
+    "chat:konv:a_ln_dorian-hellmann=fehlt",
+    "chat:konv:a_ln_timon-neuber=fehlt",
+    "chat:konv:a_ln_fabian-nack=fehlt",
+    "chat:konv:a_ln_milan-alder=fehlt",
+    "chat:konv:a_ln_bertil-bornemann=fehlt",
+    "chat:konv:a_unterkunft_dorian-hellmann=fehlt",
+    "chat:konv:a_unterkunft_timon-neuber=fehlt",
+    "chat:konv:a_unterkunft_fabian-nack=fehlt",
+    "chat:konv:a_unterkunft_milan-alder=fehlt",
+    "chat:konv:a_unterkunft_bertil-bornemann=fehlt",
+    "chat:konv:a_fahrgemeinschaft_dorian-hellmann=fehlt",
+    "chat:konv:a_fahrgemeinschaft_timon-neuber=fehlt",
+    "chat:konv:a_fahrgemeinschaft_fabian-nack=fehlt",
+    "chat:konv:a_fahrgemeinschaft_milan-alder=fehlt",
+    "chat:konv:a_fahrgemeinschaft_bertil-bornemann=fehlt",
+    "chat:konv:a_chefin_dorian-hellmann=fehlt",
+    "chat:konv:a_chefin_timon-neuber=fehlt",
+    "chat:konv:a_chefin_fabian-nack=fehlt",
+    "chat:konv:a_chefin_milan-alder=fehlt",
+    "chat:konv:a_chefin_bertil-bornemann=fehlt"
+   ],
+   "phase": "ouverture",
+   "debut": 7049,
+   "ms": 360,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"chat:konv:a_einsatzleitung_dorian-hellmann\",\"chat:konv:a_einsatzleitung_timon-neuber\",\"chat:konv:a_einsatzleitung_fabian-nack\",\"chat:konv:a_einsatzleitung_mil",
+   "s": 200,
+   "ko": 6.2
+  },
+  {
+   "gr": [
+    "state:dokumente=form"
+   ],
+   "phase": "ouverture",
+   "debut": 7113,
+   "ms": 306,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:dokumente\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7118,
+   "ms": 305,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:fuelreq\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7175,
+   "ms": 341,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7436,
+   "ms": 382,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"chat:konv:a_einsatzleitung_dorian-hellmann\",\"chat:konv:a_einsatzleitung_timon-neuber\",\"chat:konv:a_einsatzleitung_fabian-nack\",\"chat:konv:a_einsatzleitung_mil",
+   "s": 200,
+   "ko": 5.7
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7518,
+   "ms": 305,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:verwaltung)",
+   "s": 200,
+   "ko": 3.6
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7523,
+   "ms": 312,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:verwaltung\"]",
+   "s": 200,
+   "ko": 3.7
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7534,
+   "ms": 305,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:personalakte\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 7554,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 8166,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 8193,
+   "ms": 546,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:dokumente,state:smart-bilanz)",
+   "s": 200,
+   "ko": 8130.6
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 8370,
+   "ms": 370,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 8378,
+   "ms": 363,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:unterkunft_entscheidungen\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 10286,
+   "ms": 1067,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 10359,
+   "ms": 995,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 10432,
+   "ms": 922,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:unterkunft_entscheidungen\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 10444,
+   "ms": 1193,
+   "m": "POST",
+   "was": "/rpc/dokumente_zeilen_setzen",
+   "cles": "\"state:dokumente\"",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 11460,
+   "ms": 309,
+   "m": "POST",
+   "was": "/rpc/verlauf_anhaengen",
+   "cles": "p_eintraege",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 11789,
+   "ms": 311,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 11886,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/verlauf_anhaengen",
+   "cles": "p_eintraege",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 12385,
+   "ms": 306,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:smart-bilanz",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 12403,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/verlauf_anhaengen",
+   "cles": "p_eintraege",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": [
+    "state:dokumente=abweichung"
+   ],
+   "phase": "ouverture",
+   "debut": 12411,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:dokumente\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 12796,
+   "ms": 595,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:dokumente",
+   "s": 200,
+   "ko": 8137
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 12875,
+   "ms": 516,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 12880,
+   "ms": 511,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:unterkunft_entscheidungen\"]",
+   "s": 200,
+   "ko": 0.5
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 14605,
+   "ms": 691,
+   "m": "POST",
+   "was": "/rpc/dokument_setzen",
+   "cles": "\"state:dokumente\"",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 14996,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/glocke_unveraendert_lesen",
+   "cles": "p_liste",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 15475,
+   "ms": 309,
+   "m": "POST",
+   "was": "/rpc/verlauf_anhaengen",
+   "cles": "p_eintraege",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 15482,
+   "ms": 306,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "state:dokumente",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 15633,
+   "ms": 607,
+   "m": "POST",
+   "was": "/rpc/dokumente_koepfe_stand_seit",
+   "cles": "",
+   "s": 200,
+   "ko": 7995.2
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 15737,
+   "ms": 506,
+   "m": "POST",
+   "was": "/rpc/glocke_senden",
+   "cles": "p_liste",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 16801,
+   "ms": 303,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 16868,
+   "ms": 309,
+   "m": "POST",
+   "was": "/rpc/glocke_meldungen",
+   "cles": "p_typen",
+   "s": 200,
+   "ko": 0.4
+  },
+  {
+   "gr": null,
+   "phase": "ouverture",
+   "debut": 18169,
+   "ms": 302,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 734,
+   "ms": 303,
+   "m": "POST",
+   "was": "/functions/v1/admin-accounts",
+   "cles": "",
+   "s": 404,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 920,
+   "ms": 302,
+   "m": "GET",
+   "was": "/notifications",
+   "cles": "?select=id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,a",
+   "s": 400,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 932,
+   "ms": 312,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen_versioniert",
+   "cles": "[\"state:dispoprofiles\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 942,
+   "ms": 307,
+   "m": "GET",
+   "was": "/app_config",
+   "cles": "read_from",
+   "s": 200,
+   "ko": 13.1
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 1733,
+   "ms": 306,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:buerokonfig)",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "vorher",
+   "debut": 2362,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:buerokonfig\"]",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": [
+    "state:tankbelegzuordnung=fehlt",
+    "state:fuelreq=fehlt"
+   ],
+   "phase": "zentrale",
+   "debut": 838,
+   "ms": 318,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:tankbelegzuordnung\",\"state:fuelreq\"]",
+   "s": 200,
+   "ko": 0.2
+  },
+  {
+   "gr": null,
+   "phase": "zentrale",
+   "debut": 875,
+   "ms": 306,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:rechnungzuordnung\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "zentrale",
+   "debut": 1165,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:tankbelegzuordnung\",\"state:notation\",\"state:fuelreq\"]",
+   "s": 200,
+   "ko": 0.3
+  },
+  {
+   "gr": null,
+   "phase": "zentrale",
+   "debut": 1493,
+   "ms": 312,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:ln_postfach,state:dateien_status,state:baustellenfotos,state:anschlaege,state:fahrgemeinschaft,state:sakrakanal,state:finanzen,state:baustellenfotos_papi",
+   "s": 200,
+   "ko": 1.2
+  },
+  {
+   "gr": null,
+   "phase": "zentrale",
+   "debut": 1816,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:fahrgemeinschaft\",\"state:sakrakanal\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 681,
+   "ms": 323,
+   "m": "POST",
+   "was": "/rpc/verlauf_richtigstellungen",
+   "cles": "",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 698,
+   "ms": 312,
+   "m": "POST",
+   "was": "/rpc/verlauf_seite",
+   "cles": "p_domaene,p_von,p_bis,p_ref,p_vor_am,p_vor_id,p_limit",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 715,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/verlauf_seite",
+   "cles": "p_domaene,p_von,p_bis,p_ref,p_vor_am,p_vor_id,p_limit",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 978,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:bareme\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": [
+    "state:conf2=fehlt"
+   ],
+   "phase": "a_clic",
+   "debut": 995,
+   "ms": 313,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_lesen",
+   "cles": "[\"state:conf2\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 1707,
+   "ms": 310,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:ketten,state:steuerfaelle,state:unterkunft:elmarke,state:monatsabschluss)",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 1717,
+   "ms": 313,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen_versioniert",
+   "cles": "[\"plan:praesenz:09.11-15.11.26\",\"state:conf\",\"state:conf2\"]",
+   "s": 200,
+   "ko": 0.3
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 2035,
+   "ms": 311,
+   "m": "POST",
+   "was": "/rpc/app_state_eigen_viele_lesen",
+   "cles": "[\"state:monatsabschluss\"]",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": 2044,
+   "ms": 305,
+   "m": "GET",
+   "was": "/app_state",
+   "cles": "(state:planungsfaelle)",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "a_clic",
+   "debut": -184,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:sentinelle\"]",
+   "s": 200,
+   "ko": 0.1
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 89,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/josan_rueckmeldung_lesen",
+   "cles": "p_profil",
+   "s": 200,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 157,
+   "ms": 315,
+   "m": "POST",
+   "was": "/app_state",
+   "cles": "?select=version",
+   "s": 201,
+   "ko": 0
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 504,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"state:sentinelle\"]",
+   "s": 200,
+   "ko": 0.3
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 835,
+   "ms": 329,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_setzen",
+   "cles": "\"state:sentinelle\"",
+   "s": 200,
+   "ko": 0.2
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 1189,
+   "ms": 310,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen_versioniert",
+   "cles": "[\"state:sentinelle\"]",
+   "s": 200,
+   "ko": 0.5
+  },
+  {
+   "gr": null,
+   "phase": "b_frappe",
+   "debut": 1516,
+   "ms": 321,
+   "m": "POST",
+   "was": "/rpc/kv_zeilen_setzen",
+   "cles": "\"state:sentinelle\"",
+   "s": 200,
+   "ko": 0.2
+  },
+  {
+   "gr": null,
+   "phase": "d_repos",
+   "debut": 19991,
+   "ms": 308,
+   "m": "POST",
+   "was": "/rpc/kv_tabellen_lesen",
+   "cles": "[\"plan:praesenz:09.11-15.11.26\"]",
+   "s": 200,
+   "ko": 0.1
+  }
+ ]
+}
