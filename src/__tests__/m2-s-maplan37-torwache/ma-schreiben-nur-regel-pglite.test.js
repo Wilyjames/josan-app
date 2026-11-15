@@ -125,8 +125,22 @@ describe("④ la greffe (consigne A.mig …o2u7) : une ligne, rejouable, le rest
     //   bae6b6ed922996498b3e2622443e03bf = ced15f33… + la greffe de 20261113433300 (P07 = D6, ex-428600, posée APRÈS
     //   432530) : « if v_u is false and public.app_state_stunden_fiche_eigen(p_key) then v_u := … ; -- 428600 ».
     //   Ce corps n'est admis QUE si cette ligne de 433300 est bien dans le corps (assertion ajoutée ci-dessous).
-    expect(["3bd9779b3e974f9655ffb16e113e8f09", "ced15f3384097690c10b5940d080a5f6", "bae6b6ed922996498b3e2622443e03bf"]).toContain(md5);
+    // ACTE A.mig 15.11.2026 01:5xZ (feu M6.ctrl 14.11 19:05Z, …yix7) : 4e corps LÉGITIME
+    //   9c65c9e4689a00ef73cc2b49f9529ce5 = bae6b6ed… + la greffe de 20261113433720 (A20, train 42) : deux lignes
+    //   posées en tête de l'ancre 432350 (« -- 433720 A20 … » et « if v_gk like 'file:%' and
+    //   public.app_state_a20_rolle_fehlt() then return false; end if; »). Admis SEULEMENT si, ces deux lignes
+    //   retirées, le corps est EXACTEMENT bae6b6ed… (assertion ajoutée ci-dessous). Aucune assertion retirée.
+    expect(["3bd9779b3e974f9655ffb16e113e8f09", "ced15f3384097690c10b5940d080a5f6", "bae6b6ed922996498b3e2622443e03bf",
+      "9c65c9e4689a00ef73cc2b49f9529ce5"]).toContain(md5);
     if (md5 === "bae6b6ed922996498b3e2622443e03bf") expect(await prosrc()).toContain("public.app_state_stunden_fiche_eigen(p_key) then v_u := public.app_state_lesbar(p_key); end if;   -- 428600");
+    if (md5 === "9c65c9e4689a00ef73cc2b49f9529ce5") {
+      const A20 = "  -- 433720 A20 (14.11.2026) : file:* refusé à des claims sans rôle sous read_from[\"datei:eigene_mit_rolle\"] = \"an\"\n"
+        + "  if v_gk like 'file:%' and public.app_state_a20_rolle_fehlt() then return false; end if;\n";
+      const p = await prosrc();
+      expect(p.split(A20).length - 1).toBe(1);
+      expect(p).toContain(A20 + "  v_u := public.app_state_fileindex_dispo_schreib_urteil(p_key);");
+      expect((await q("select md5(replace(replace($1, $2, ''), $3, '')) m", [p, GREFFE, A20]))[0].m).toBe("bae6b6ed922996498b3e2622443e03bf");
+    }
   });
   it("rejouer la migration ne change rien (marque déjà là)", async () => {
     const fs = await import("node:fs");
