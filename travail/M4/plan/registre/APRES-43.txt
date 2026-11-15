@@ -30,3 +30,4 @@ ARCHIV-ENTFERNEN | voir TROUS.md § « ARCHIV-ENTFERNEN (23:47Z, ordre du propri
 PRAESENZ-CHAT-FRAICHEUR | voir TROUS.md § « PRAESENZ-CHAT-FRAICHEUR (00:32Z, M4) » | après 43 | — | inscrit
 WAECHTER-UHR-MA2-GARDE-3-4 | voir CTRL qfqq (15.11 01:30Z) : banc A23 ③ ④, garde 120510 | après 43 | A.mig | inscrit
 ST-21b | en-tête de Wirtschaft caché sous 1300 px (M5 owmc, 15.11 02:43Z) ; pas une régression ; derrière un switch AUS | après 42 | M5 | inscrit
+NAMEN-ROLLEN-PRENOMS | étendre namen-rollen.mjs (B12) aux prénoms seuls + revue TROUS « NOMS-MONDE-IDS (15.11 05:07Z) » | après 43 | DIAG | inscrit
