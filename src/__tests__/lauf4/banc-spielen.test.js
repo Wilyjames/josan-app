@@ -2122,7 +2122,7 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U01 Mannheim").id);
   });
 
-  it("LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel", async () => {
+  it("LA MESURE · les 29 gestes réels des quatre portes, sur le monde réel", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const PORTES = ["unterkunftRepository.belegen", "unterkunftRepository.tagSetzen",
       "unterkunftRepository.zahlungErfassen", "unterkunft.problemMelden"];
@@ -2159,7 +2159,29 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     //  MESURE : 28 sur la base seule, 30 avec le lot GS③, les deux listes
     //  comparees nom par nom ; l'ecart est exactement ces deux ids.
     //  ----------------------------------------------------------------
-    expect(miens).toHaveLength(30);
+    //  ----------------------------------------------------------------
+    //  RE-VISEE DU 15.11.2026 — 30 -> 29, PAR UN GAIN DE LA PORTE (rouge
+    //  connu depuis le train 37, « wagon T03 v2 : banc-spielen 30→29 »,
+    //  parti au 38 et jamais recale ; ordre du proprietaire 15.11 : « ce
+    //  rouge doit egalement etre corrige »). MESURE, les deux listes
+    //  comparees nom par nom (cahier de b404d2c3d1^ contre celui-ci) :
+    //  unterkunft.problemMelden a recu au 38 sa garde des deux appels en vol
+    //  et son retour. Ses deux controles « SANS » (ils disaient un MANQUE et
+    //  attendaient « ok ») ne naissent donc plus :
+    //    2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle
+    //    2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle
+    //  et UN controle reel est ne, la collision / l etat perime :
+    //    2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden#kontrolle
+    //  (le geste « passage » compte en plus « ecritures apres deux appels en
+    //  vol : 1 »). 36 gestes dont 30 jouables -> 35 dont 29. Le compte est
+    //  epingle, ET les trois noms le sont maintenant aussi : un retour des
+    //  deux « sans », ou la perte du « veraltet », rougit ici.
+    //  ----------------------------------------------------------------
+    expect(miens).toHaveLength(29);
+    const idsMiens = miens.map((g) => g.id);
+    expect(idsMiens).toContain("2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden#kontrolle");
+    expect(idsMiens).not.toContain("2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle");
+    expect(idsMiens).not.toContain("2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle");
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {
       const c = { tag: g.tag || "2026-11-28", geste: g,
@@ -2181,7 +2203,9 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     //  tombe dans le repli a un seul argument, `compte.objet` reste 0) et
     //  aucun ne manque au monde (`compte.monde` reste vide). Deux gestes de
     //  plus, et pas un seul de plus a la peine.
-    expect(compte.adaptateur).toBe(30);
+    //  RE-VISEE DU 15.11.2026, MEME CAUSE : 30 -> 29 (voir plus haut). Les 29
+    //  passent tous par l ADAPTATEUR, aucun ne manque au monde.
+    expect(compte.adaptateur).toBe(29);
     expect(compte.monde).toEqual([]);
     // Les injouables sont ceux dont l'auteur n'a nommé ni la date ni le
     // montant : ce n'est pas au banc de les inventer. Toute autre valeur ici
