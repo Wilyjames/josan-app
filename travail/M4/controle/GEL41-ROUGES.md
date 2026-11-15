@@ -16,3 +16,11 @@ Un rouge n'est « connu » que s'il est aussi rouge en prod, ou déclaré ici av
 - NOUVEAUX, non nommés : unterkunft/logic.js (a584361035, M1.ba-18 UK-05) ; verwaltung/medizinOriginal.js (f432274882, M1.ba-18 VW-02 part 1).
 - Remède connu (LISEZMOI 5) : lire via schalterKarte.schalterAn (lecteur pur), comme P76. Décision M4 : nommer les 2 pour la prod du 41, ou corriger.
 - 17:25Z — NOMMÉS rouge connu du 41 par M4 (bus 74e3, 17:19Z) : unterkunft/logic.js (a584361035) et verwaltung/medizinOriginal.js (f432274882). Famille VERLAUF n°4 = 5 chemins. Correctif des 5 au 42, écrivain M6.verlauf (62xe). Ne bloque plus la prod du 41.
+
+## 17:28Z — passage complet du 41 (gel 643d1e3cc2), tranches tr.016/tr.017 : 4 ROUGES NEUFS, NON NOMMÉS
+Rejoués SEULS (maxWorkers=1) : rouges sur 643d1e3cc2, VERTS sur la prod 9f6868d3eb. Pas des rouges de charge.
+1. wortlaut-459-keine-nativen-listen : zeitbefund/components/IstOhnePerson.jsx a un <select> natif sans exception nommée. ← 7e6cdbe0b0 (t41 rech P17, M3.rech).
+2. wortlaut-532-stammdaten-fiche-pglite ⑪ : la fonction ist_person_zuordnen lève 40001 (au lieu de PT409). ← migration 20261113433120 (D6), arrivée par d2db6353a1 (SQL-v2, A.mig). Fonction derrière AUS zeit:ist_person_zuordnen.
+3. u-app1-w3 w3-umbenennen-adresse-nur-mit-recht : « adressSchluessel is not defined ». App.jsx l.8772 l'utilise et l'importe (l.34) ; le banc extrait la ligne sans l'import → défaut probable du banc. ← d9c0e7cda9 (lignes App.jsx vague 1, même commit que rollenlisten ⑥).
+4. wortlaut-507-ln-unterschrift-scroll ⑤ : la feuille CSS ne finit plus par un bloc « fin WORTLAUT N ». Cause pas encore trouvée (fin de styles.js : ${CSS_RESPONSIVE_GESAMT}+TABLET_CSS+QUALITAET_CSS). À diagnostiquer.
+Ancien (rouge aussi en prod, pas bloquant) : v10.loi ③c (document committé dérivé de sa source).
