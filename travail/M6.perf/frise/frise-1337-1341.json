@@ -1,0 +1,306 @@
+[
+ {
+  "ouverture": "13:38:17.318",
+  "double_demarrage": false,
+  "appels": 29,
+  "jusqu_au_calme_ms": 6596,
+  "vagues_en_serie": 6,
+  "vagues": [
+   "13:38:17.318 ×1 app_state[app:demoglobal]",
+   "13:38:17.506 ×4 rpc:kv_zeilen_lesen,rpc:kv_tabellen_lesen,rpc:plan_wochen_lesen",
+   "13:38:18.183 ×1 lohn_stundensaetze",
+   "13:38:18.897 ×2 lohn_funktionszusaetze,app_state[state:anwesen]",
+   "13:38:20.692 ×16 app_state[<v>],rpc:kv_zeilen_lesen,rpc:kv_tabellen_lesen_versioniert,rpc:dokumente_koepfe_stand_seit,rpc:glocke_meldungen,notifications",
+   "13:38:23.785 ×5 app_config[read_from],profiles,rechte_katalog,role_permissions,plan_wochen"
+  ],
+  "plus_longues_attentes": [
+   {
+    "apres": "app_state[<v>]",
+    "avant": "app_config[read_from]",
+    "ms": 2925,
+    "a": "13:38:20.860"
+   },
+   {
+    "apres": "app_state[state:anwesen]",
+    "avant": "app_state[<v>]",
+    "ms": 1784,
+    "a": "13:38:18.908"
+   },
+   {
+    "apres": "lohn_stundensaetze",
+    "avant": "lohn_funktionszusaetze",
+    "ms": 714,
+    "a": "13:38:18.183"
+   },
+   {
+    "apres": "rpc:plan_wochen_lesen",
+    "avant": "lohn_stundensaetze",
+    "ms": 605,
+    "a": "13:38:17.578"
+   },
+   {
+    "apres": "app_state[app:demoglobal]",
+    "avant": "rpc:kv_zeilen_lesen",
+    "ms": 188,
+    "a": "13:38:17.318"
+   }
+  ],
+  "par_nom": [
+   [
+    "rpc:kv_zeilen_lesen",
+    5
+   ],
+   [
+    "app_state[<v>]",
+    2
+   ],
+   [
+    "app_state[foto:<x>]",
+    2
+   ],
+   [
+    "app_state[app:demoglobal]",
+    1
+   ],
+   [
+    "rpc:kv_tabellen_lesen",
+    1
+   ],
+   [
+    "rpc:plan_wochen_lesen",
+    1
+   ],
+   [
+    "lohn_stundensaetze",
+    1
+   ],
+   [
+    "lohn_funktionszusaetze",
+    1
+   ],
+   [
+    "app_state[state:anwesen]",
+    1
+   ],
+   [
+    "rpc:kv_tabellen_lesen_versioniert",
+    1
+   ],
+   [
+    "rpc:dokumente_koepfe_stand_seit",
+    1
+   ],
+   [
+    "rpc:glocke_meldungen",
+    1
+   ],
+   [
+    "notifications",
+    1
+   ],
+   [
+    "rpc:smart_relais_lage",
+    1
+   ],
+   [
+    "rpc:waechter_uhr_stand",
+    1
+   ],
+   [
+    "rpc:stammdaten_fichen_lesen",
+    1
+   ],
+   [
+    "rpc:audit_probe_lage",
+    1
+   ],
+   [
+    "rpc:dispo_gruppe_seit_lesen",
+    1
+   ],
+   [
+    "app_config[read_from]",
+    1
+   ],
+   [
+    "profiles",
+    1
+   ]
+  ],
+  "premier_filet": {
+   "a": "13:40:18.145",
+   "appels": 38,
+   "noms": [
+    "notifications",
+    "profiles",
+    "app_state[relevé]",
+    "rpc:dispo_gruppe_seit_lesen",
+    "rpc:kv_tabellen_lesen_versioniert",
+    "rpc:kv_zeilen_lesen",
+    "app_state[<v>]",
+    "plan_wochen",
+    "app_state[plan:week:…]",
+    "rpc:plan_wochen_lesen",
+    "app_state[state:anwesen]",
+    "rpc:glocke_meldungen",
+    "app_state[state:chatindex]"
+   ]
+  }
+ },
+ {
+  "ouverture": "13:38:24.020",
+  "double_demarrage": true,
+  "appels": 38,
+  "jusqu_au_calme_ms": 6435,
+  "vagues_en_serie": 14,
+  "vagues": [
+   "13:38:24.020 ×7 app_state[app:demoglobal],rpc:plan_wochen_lesen,rpc:kv_zeilen_lesen,app_state[app:stammdaten],app_state[plan:week:…],rpc:kv_tabellen_lesen",
+   "13:38:24.477 ×1 lohn_stundensaetze",
+   "13:38:24.909 ×1 lohn_funktionszusaetze",
+   "13:38:25.175 ×1 app_state[state:anwesen]",
+   "13:38:27.939 ×1 rpc:stammdaten_fichen_lesen",
+   "13:38:28.121 ×9 rpc:kv_zeilen_lesen,rpc:glocke_meldungen,notifications,rpc:dispo_gruppe_seit_lesen,rpc:audit_probe_lage,rpc:smart_relais_lage",
+   "13:38:28.322 ×1 rpc:kv_zeilen_lesen",
+   "13:38:28.611 ×1 notifications",
+   "13:38:28.864 ×2 rpc:kv_tabellen_lesen_versioniert,app_state[state:verwaltung]",
+   "13:38:29.149 ×2 rpc:kv_zeilen_lesen,app_state[state:anwesen]",
+   "13:38:29.320 ×1 rpc:chat_faden_bilanz",
+   "13:38:29.907 ×4 rpc:glocke_unveraendert_lesen,rpc:glocke_meldungen",
+   "13:38:30.121 ×1 rpc:glocke_meldungen",
+   "13:38:30.209 ×6 rpc:glocke_meldungen,rpc:chat_faden_bilanz,rpc:kv_zeilen_lesen"
+  ],
+  "plus_longues_attentes": [
+   {
+    "apres": "app_state[state:anwesen]",
+    "avant": "rpc:stammdaten_fichen_lesen",
+    "ms": 2764,
+    "a": "13:38:25.175"
+   },
+   {
+    "apres": "rpc:chat_faden_bilanz",
+    "avant": "rpc:glocke_unveraendert_lesen",
+    "ms": 587,
+    "a": "13:38:29.320"
+   },
+   {
+    "apres": "lohn_stundensaetze",
+    "avant": "lohn_funktionszusaetze",
+    "ms": 432,
+    "a": "13:38:24.477"
+   },
+   {
+    "apres": "rpc:kv_tabellen_lesen",
+    "avant": "lohn_stundensaetze",
+    "ms": 311,
+    "a": "13:38:24.166"
+   },
+   {
+    "apres": "rpc:kv_zeilen_lesen",
+    "avant": "notifications",
+    "ms": 289,
+    "a": "13:38:28.322"
+   }
+  ],
+  "par_nom": [
+   [
+    "rpc:kv_zeilen_lesen",
+    7
+   ],
+   [
+    "rpc:glocke_meldungen",
+    5
+   ],
+   [
+    "rpc:chat_faden_bilanz",
+    4
+   ],
+   [
+    "rpc:glocke_unveraendert_lesen",
+    3
+   ],
+   [
+    "app_state[state:anwesen]",
+    2
+   ],
+   [
+    "notifications",
+    2
+   ],
+   [
+    "rpc:kv_tabellen_lesen_versioniert",
+    2
+   ],
+   [
+    "app_state[app:demoglobal]",
+    1
+   ],
+   [
+    "rpc:plan_wochen_lesen",
+    1
+   ],
+   [
+    "app_state[app:stammdaten]",
+    1
+   ],
+   [
+    "app_state[plan:week:…]",
+    1
+   ],
+   [
+    "rpc:kv_tabellen_lesen",
+    1
+   ],
+   [
+    "lohn_stundensaetze",
+    1
+   ],
+   [
+    "lohn_funktionszusaetze",
+    1
+   ],
+   [
+    "rpc:stammdaten_fichen_lesen",
+    1
+   ],
+   [
+    "rpc:dispo_gruppe_seit_lesen",
+    1
+   ],
+   [
+    "rpc:audit_probe_lage",
+    1
+   ],
+   [
+    "rpc:smart_relais_lage",
+    1
+   ],
+   [
+    "app_state[foto:<x>]",
+    1
+   ],
+   [
+    "app_state[state:verwaltung]",
+    1
+   ]
+  ],
+  "premier_filet": {
+   "a": "13:40:18.145",
+   "appels": 38,
+   "noms": [
+    "notifications",
+    "profiles",
+    "app_state[relevé]",
+    "rpc:dispo_gruppe_seit_lesen",
+    "rpc:kv_tabellen_lesen_versioniert",
+    "rpc:kv_zeilen_lesen",
+    "app_state[<v>]",
+    "plan_wochen",
+    "app_state[plan:week:…]",
+    "rpc:plan_wochen_lesen",
+    "app_state[state:anwesen]",
+    "rpc:glocke_meldungen",
+    "app_state[state:chatindex]"
+   ]
+  }
+ }
+]
