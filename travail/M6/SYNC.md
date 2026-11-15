@@ -235,3 +235,8 @@
 - CTRL : verrou NON posé, @6b485f05ac a 1 erreur ESLint neuve (repository.js 17:60 imFlugLesen inutilisé ; base 0). Confirmé par M6. socle-reseau réveillé pour remplacer la seule l.17.
 - Trou dans MES contrôles : ESLint non joué. Liste avant staging désormais : E64, numstat/lignes égales, ESLint des fichiers touchés (base 0), bancs transversaux + cités par ligne base/branche.
 - nav37 : RENDU ~01:45Z (tour 2 sur 6b485f05ac avec octets).
+
+## 01:15Z (date -u)
+- Tête @505f518d5d (l.17 ESLint) contrôlée par M6 : ESLint 0, 1769 lignes, 109 fichiers = base. M4 sbah : OUI cache 3 s ; VORAUS 12 si ≈ 1 Mo ; staging OUI sous verrou.
+- VERROU CTRL posé 01:12Z ; STAGING fait 01:13:15Z (index-DQtumKG5.js, err24 staging 0). Porte prod jusqu'à 01:43Z.
+- nav37 : l.17 vérifiée par contenu ; poids + diff des builds à venir, puis DEMANDE de FEU.
