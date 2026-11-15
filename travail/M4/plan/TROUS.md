@@ -106,3 +106,6 @@ Le 1er passage du cron sicherung-taeglich (15.11, 01:17Z) a échoué. La fonctio
 
 ## N7-PREUVE-SANS-STAGING (01:41Z, M4)
 Le n°7 (fuhrpark:schaden_jedes_fahrzeug) attend une preuve faite avec un compte MA. Le propriétaire n'a pas accès au staging (14.11, 23:24Z), et il n'existe aucun compte de test sur staging. Trouver une voie sans le compte d'une personne : par exemple un compte de test créé sur STAGING seulement, avec l'accord du propriétaire.
+
+## SICHERUNG-R2-EXPORT-TEILE (01:53Z, M4)
+L'export R2 sicherung_export_buendel met toutes les tables dans un seul jsonb, environ 398 Mo, au-dessus de la limite de 268 Mo. Il faut un export par part, comme 433820. Il n'est pas dans le hotfix 433820.
