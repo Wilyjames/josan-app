@@ -8,7 +8,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { planungRepository } from "../../data/repositories/planung.js";
+import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
@@ -344,8 +344,8 @@ export function useMeineSchichten(name, sd) {
       // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
       // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
       // ignorée sans emporter les autres.
-      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
-        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      const wochen = await wochenLesen(schichtWochenImFenster(tags, ab), { basis: false }).catch(() => Promise.all(schichtWochenImFenster(tags, ab)   // HOTFIX 15.11 wochenplan-schnell ③ : les semaines de la fenêtre en UN plan_wochen_lesen (+ KV groupé) au lieu d'un plan_woche_lesen par semaine (prod 07:06:05Z : 6 dans la même ms)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null))));   // repli : la lecture groupée a rejeté → semaine par semaine, comme avant ; même contrat (ordre des tags, null pour une semaine illisible) — lignes égales, le fichier est cité par numéro
       for (const week of wochen) {
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
