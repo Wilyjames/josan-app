@@ -248,16 +248,22 @@ describe("477 · ⑥ ⑦ lecteurs et compteur", () => {
   it("⑦ chez l'Administrator, un fait éventaillé se lit une fois, et la copie à traiter passe devant", () => {
     const basis = { typ: "aufgabe_geprueft", titel: "T", text: "x" };
     const l = [
-      { ...basis, id: "aufgabe:1:lohn:status", an: "dispo:lohn", gelesen_am: "2026-10-08" },
-      { ...basis, id: "aufgabe:1:verwaltung:status", an: "dispo:verwaltung" },
-      { ...basis, id: "aufgabe:1:chefin:status", an: "dispo:chefin", gelesen_am: "2026-10-08" },
+      { ...basis, id: "uk-bedarf:lohn:1", an: "dispo:lohn", gelesen_am: "2026-10-08" },
+      { ...basis, id: "uk-bedarf:verwaltung:1", an: "dispo:verwaltung" },
+      { ...basis, id: "uk-bedarf:chefin:1", an: "dispo:chefin", gelesen_am: "2026-10-08" },
       { id: "solo", an: "dispo", typ: "x", titel: "Y" },
     ];
     // RÉÉCRITURE DÉCLARÉE (A.chef-lib, 11.11.2026) : P097-4 a tranché depuis — le profil peut être AU MILIEU de
     // l'id (« :lohn: », notifications/repository.js faecherBasis) ; les trois copies du même fait se replient,
     // « solo » reste seul. Le sens du cas est gardé : un fait éventaillé se lit UNE fois, la copie à traiter passe devant.
+    // 15.11.2026 (gel 41, M4 8gr2 : P71 GAGNE, au 42) : P71 (cceedc314c, notifications/repository.js faecherBasis)
+    // ne replie le profil « au milieu » que JUSTE après le préfixe (<préfixe>:<profil>:<objet>) ; aufgabe:<id>:<rôle>:status
+    // est l id PROPRE de chaque Abteilung porteuse et ne se replie plus. Le cas garde son sens sur la forme éventaillée
+    // de P71, et la règle P71 est dite à part.
     expect(faecherZusammenfassen(l)).toHaveLength(2);
-    expect(faecherZusammenfassen(l).find((n) => n.typ === basis.typ).id).toBe("aufgabe:1:verwaltung:status");
+    expect(faecherZusammenfassen(l).find((n) => n.typ === basis.typ).id).toBe("uk-bedarf:verwaltung:1");
+    const eigen = l.map((n) => ({ ...n, id: n.id.replace(/^uk-bedarf:(\w+):1$/, "aufgabe:1:$1:status") }));
+    expect(faecherZusammenfassen(eigen).map((n) => n.id)).toEqual(["aufgabe:1:lohn:status", "aufgabe:1:verwaltung:status", "aufgabe:1:chefin:status", "solo"]);
     const f = [
       { ...basis, id: "k:1:lohn", an: "dispo:lohn", gelesen_am: "2026-10-08" },
       { ...basis, id: "k:1:verwaltung", an: "dispo:verwaltung" },
