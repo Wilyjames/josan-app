@@ -49,3 +49,13 @@ tr.022 verte.
 13. praefixliste-faellt-nicht-hinter-dem-code-zurueck : la liste des clés calculées attend « legacy/App.jsx k », reçoit « modules/dateien/SpeicherView.jsx k ». C'est la boucle clearCache déplacée d'App.jsx vers SpeicherView.jsx ← bf3d9a1ad9 (5C-R1, VERLAUF ; même déplacement que heritage ⑧, épinglé 4efc005ef6). Classe A : épingle en retard, même nombre de clés (28).
 tr.024 verte.
 - 17:53Z — M4 ot17 : 13 (praefixliste) NOMMÉ ; p050 : nommé au 41 s'il rougit au 41 (rejeu des 60 en cours le dira).
+
+## 18:03Z — REJEU des 60 fichiers rouges du passage, SEULS (maxWorkers=1), sur 643d1e3cc2 et sur la prod 9f6868d3eb
+- 643d : 45 rouges / 60. Prod : 13 rouges / 60. Rouges des deux côtés (ANCIENS, pas du 41) : leser-anker ⑪, garde-p015, tl-abwesenheiten-schirm, tl-antraege-schirm, p068-azk, verw-c-sondes, v10.loi ③c.
+- Rouges au 41 SEULEMENT : 38 fichiers. Déjà nommés : t40 (5 chemins), 459, 532, w3, 507, n124, ein-klick ⑯, s37 ⑦/⑩, s01 ②, r33, smart-a, 477 ⑦, praefixliste, p050, kontrollen ⑦, eventlog-direkt-garde, qcm-f8 ③, audit-gesten ③ (VERLAUF n°3).
+- 15 rejoués verts seuls = rouges de CHARGE (dont verlauf-lohn-kosten-pglite, gate-sweep, sceaux-morts, heritage…).
+- NON NOMMÉS (17 fichiers, venus des tranches tr.000-014 sur 3aaf que je n'avais pas encore classées — mon écart) :
+  · banc qui extrait App.jsx sans le scope neuf (classe A probable) : audit1011-teamleiter ①② (istZeitMeldung), l16-routes X18 (seesAntrag), p005-02 (luAn), p015-antraege (darfEntscheiden), woche-anlegen-schreibt-eine (jahrFrei), konf2-S41 ③ (HALTEGRUENDE), kein-rueckfall-auf-prod (dernière ligne de supabase.js) ;
+  · registres/inventaires qui comptent un de plus : kv-paritaet-lesen (122 ≠ 121 domaines), k436 (25 ≠ 24 lectures), rollen-inventar-wache (Stelle neuve), audit-knopf-ohne-grund (5 boutons) ;
+  · RÈGLES DE L'APP enfreintes par du code neuf : agenten-datumfeld (input date nu : LnZeitraumEinstellung.jsx:64/67, VerwaltungBereich.jsx:2100), aud-d10-301 (champ décimal en type=number : NachtragZahlung.jsx:44), n176 (le champ « typ » manque au jeu partagé création/correction), QUESTIONS Q2 (identifiant non-ASCII : GfReiter.jsx:20 « hôte »), design.kein-backtick (2 backticks dans responsiveGesamtSchalter.js l.28/33), interaktion.invalidation (abwesenheit lu par AbwesenheitenView.jsx sans invalidation ciblée) ;
+  · À REGARDER EN PREMIER : interaktion.repository-methodes : koordinationRepository.faktenGesehen() appelé dans koordination/hooks.js mais absent du repository → l'appel lève et devient liste vide (GF-21, clé AUS ?) ; audit-schirm-rendu : unterkunft/UnterkunftBereich TOMBE au rendu sans droits (« (qKand.data || []).filter is not a function »).
