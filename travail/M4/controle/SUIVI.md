@@ -1317,3 +1317,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 06:31:17Z : ordres du propriétaire (av3s) : Plan-Woche retiré, sauvegarde arrêtée, hotfix 433820 annulé → verrou RENDU (AUCUN) ; staging porte encore 433820+433830 (à décider, M4). Reprises T41 CONFORMES : PN-07/08, KS-04/12, UK-05/07/10, ST-08/03 (paie), SM-15 (nav37 après), k436 ②. Hotfix archiv-weg (SOCLE-RESEAU) : RENDU attendu.
 - 06:48Z : 433840 @c60b43ca59 CONFORME (serveur, 108/108, 0 DELETE, droits gardés) ; client SOCLE-RESEAU pas poussé ; ST-08 seul @663ad81b93 (ST-03 RETENU) ; 5 acks.
 - 07:09Z : archiv-weg prod @95ba3e3d1e a posteriori CONFORME technique (72/72, 0 rouge neuf, cerise 41/42 propre) ; 5 points (ordre migrations train, trg_74, 433840 caduc, banc orphelin 42). lies_zeile prod hors registre.
+- 07:11Z : VW-02 cascade 42 @632e330d07 CONFORME (41⊂42, E64 0, 2 remplacements d'expect justifiés).
