@@ -647,3 +647,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - Cerise au 41 et au 42 après la prod : b210df4e0a + les commits de wochenplan-schnell (38132c072f, 0f0243b5b9, f36fcfbba2, 5d769a177b), contrôle CTRL par patch-id.
 - tabellen_rt : NON. C'est un comportement neuf ; la phase 1 n'ajoute rien. L'invalidation au retour au premier plan reste.
 - Étape 6 PERF (phase 1, Wochenplan) : (a) identifier et grouper la chaîne d'environ 15 kv_zeilen_lesen unitaires en série après le démarrage (prod 08:41:29.8–35.3Z et 08:42:24.7–28.4Z) ; (b) l'enregistrement d'une Schicht (5,7 s, 8 appels en série) : ne plus écrire verlauf_anhaengen depuis le Wochenplan (ordre du propriétaire : « Le Wochenplan ne doit rien enregistrer ni rien archiver ») et ne plus relire plan:week après une écriture qui a rendu sa version ; (c) recherche du plan : filtrer ≈ 150 ms après la dernière touche. Sentinelle groupée : plus tard.
+
+## 09:32:32Z · PROD FAITE — marques « corrigé » retirées du Wochenplan (@b210df4e0a), SEUL
+- Phrase du propriétaire : « J'autorise la mise en prod du retrait des marques « corrigé » du Wochenplan ». Elle ne couvre pas wochenplan-schnell : b210df4e0a posé seul. Staging 09:31:31Z, prod 09:31:57Z, index-BSH1jgRh.js. Cerise au 41 et au 42 (b210df4e0a).
+- wochenplan-schnell (5d769a177b, déjà fusionné sur b5a4fc3ad4) attend sa phrase ; staging à reposer à ce moment-là.
