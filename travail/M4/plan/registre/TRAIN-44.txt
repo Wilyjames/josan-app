@@ -5,3 +5,5 @@ NOMS-1 | noms de personnes : app (38) + monde de démo (8) + chemin masqué (git
 ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rechtOderStandard ; comportement par défaut identique (le standard = le rôle d'aujourd'hui) ; relecture a2-droits ; ligne retirée de rollen-inventar-bestand.json pour chaque Stelle convertie | porteur choisi par M6 | tête du 42 m4/train42-cand-v2-1114 | ouvert
 # Gardes : petits bancs seulement tant que le 41 et le 42 tournent (mémoire) ; banc rouge d'abord ; E64 = 0 ; CTRL puis ASM ; staging et prod du 44 seulement après le 43.
 # GARDE 44 (M4 22:04Z) : NOMS-A — essai à blanc des 2 outils d import au STAGING avec le rôle réel des scripts (lecture app_config permise) AVANT la prod du 44.
+# INTERRUPTEUR D'OUTIL (M4 22:09Z) : app_config « dispo:import_namen ».an (forme A, NOMS-A) — HORS ETAT-CIBLE (gardes serveur seulement) ; trace = docs/schalter/dispo-import-alias-aus-daten.md + ce registre. Allumage = écrire la ligne en prod = PHRASE du propriétaire.
+# GARDE 44 précisée : l'essai à blanc staging des 2 outils d'import est fait par M4 (verrou), commande et sortie attendue écrites par liaison-m3.
