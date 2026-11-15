@@ -205,3 +205,9 @@
 - SOCLE-RESEAU (inactive depuis 23:41Z) et PERF (depuis 23:12Z) n'avaient pas lu les ordres M4 de 23:34-23:57Z. FAUTE M6 : pas de réveil par send_message. Réveillées 00:19Z (fw4e / ynps).
 - CTRL 56am : sa lecture de T10 était fausse, écart noté chez lui.
 - Règle : tout ordre adressé à une fenêtre → send_message de réveil dans la même passe.
+
+## 00:36Z (date -u 00:35:37Z)
+- Hotfix lecture-série : staging @95cd3f36f8 (index-CcEQojFT.js) à 00:31Z ; CTRL conforme mais trace staging exigée → BLOQUÉ (pas de compte de test), voies a/b/c à M4.
+- ROUGE NEUF trouvé APRÈS staging : lauf4/kontrollen ① (vert 10/10 au gel 40). FAUTE M6 : seuls les bancs chat passés avant staging. Remède : version à lignes égales (PERF) chez socle-reseau ; nouveau staging ensuite.
+- M4 oiqf : (a) seul ; (b)(c) après 43 ; ma-a arrêtée ; « copie » = une commande ecrire par destinataire.
+- nav37 : RENDU 01:15Z, gel 40 déjà validé par CTRL (pas de repasse 60 captures).
