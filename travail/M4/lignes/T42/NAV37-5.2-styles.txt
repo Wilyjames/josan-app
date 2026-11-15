@@ -1,0 +1,35 @@
+# NAV37 5.2 (42) · LE CHAMP DE DATE EN CELLULE DE TABLEAU NE DEPASSE PLUS SON CADRE AU FOCUS
+# base b25c30862e (m4/t42-c11-c12-b10-1114 ; la branche de C11 qui amene DatumFeld dans ces deux cellules) · styles.js 21440 lignes INCHANGE · REMPLACER, jamais inserer
+# depose par M6.VERLAUF le 15.11.2026 · reserve 5.2 du RENDU visuel de NAV37 (4ugh), ordonnee par M4 (mpje, point 2) · styles.js est un fichier a jeton (CONSIGNE-PLAN.md l.14)
+#
+# CE QUI SE VOIT (mesure de NAV37, 4 bancs, clair et sombre, 1280) : .tbl td .datum-feld.inp (l.5198) serre
+# l'enveloppe a 36 px, mais .datum-feld.inp input[type=date] (l.5051) garde min-height:44px sur le natif.
+# Au repos on ne voit rien (le natif est transparent). AU FOCUS, l.5056 peint un rectangle OPAQUE
+# (#fff, et var(--hd-nacht-1) en sombre) qui sort de 9 px SOUS un cadre arrondi a 10 px.
+# Ecrans vus : Verwaltung Kontojahr et Lohn-Einstellungen.
+#
+# MA MESURE, refaite avec Chromium et les REGLES REELLES de styles.js (lignes 149, 5047, 5048, 5049,
+# 5051+5052, 5056, 5059, 5183, 5187, 5198 et la regle 7263 dans son @media(max-width:820px)), sur la
+# meme structure .tbl td > label.datum-feld.inp > input[type=date], champ au FOCUS, deviceScaleFactor 1 :
+#   1280  AVANT : boite 36 · natif 44 · depasse de 9 px en bas          <- le defaut de NAV37, reproduit
+#   1280  APRES : boite 36 · natif 34 · 0 depassement (1 px DEDANS)
+#   820   AVANT = APRES : boite 44 · natif 44  (inchange)
+#   375   AVANT = APRES : boite 44 · natif 44  (inchange)
+# POURQUOI min-height:0 ET PAS min-height:inherit : avec inherit le natif prend 36 px, mais il est
+# position:absolute;inset:0, donc son bloc contenant est la boite de PADDING (la bordure de 1,5 px est
+# deja retiree) : il depassait encore de 1 px. Avec 0, inset:0 + height:100% le posent exactement dans
+# le cadre : 34 px, entierement dedans.
+# POURQUOI @media(min-width:821px) ET PAS la regle nue : le commentaire de styles.js:5053-5055 dit que
+# min-height:44px existe pour la cible du doigt (loi du pouce, a9-r08, banc F2 (6) a 375 px), et la
+# regle 7263 remet l'enveloppe a var(--tap) sous 820 px. La regle nue aurait donc rabote le natif a
+# 41 px en cellule de tableau sur un telephone. Bornee a 821 px et plus, la loi du pouce est intacte :
+# mesure ci-dessus a 820 et a 375, identique avant et apres.
+# RESTE, ET JE NE LE TOUCHE PAS (hors de l'ordre de M4) : a 820 et 375 le natif depasse deja de 1 px en
+# bas, aujourd'hui comme avant ; et au focus l'icone calendrier disparait (l.5058 + l.5057), ce que
+# NAV37 signale « au passage ». Deux points anterieurs a cette branche : a dire a M4, pas a corriger ici.
+
+src/styles.js | 5198
+--- ANCIENNE (exacte)
+.tbl td .datum-feld.inp{min-height:36px}
++++ NOUVELLE
+.tbl td .datum-feld.inp{min-height:36px}@media(min-width:821px){.tbl td .datum-feld.inp input[type=date]{min-height:0}}   /* NAV37 5.2 (15.11.2026) : au focus, le natif peint un fond opaque ; sans ceci il garde 44 px dans une boite de 36 et sort de 9 px sous un cadre arrondi a 10 px. Borne a 821 px et plus : sous 820 px l'enveloppe revient a var(--tap) (l.7263) et la cible du doigt (a9-r08) reste 44 px. Mesure Chromium 1280 : 44 -> 34, depassement 9 px -> 0 ; 820 et 375 inchanges. */
