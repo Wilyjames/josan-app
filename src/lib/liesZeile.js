@@ -119,11 +119,11 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
     speicher.getViele = async function getViele(keys, opts) {
       const sig = opts && opts.signal;
       const liste = Array.isArray(keys) ? keys : [];
-      const zk = liste.filter(kandidat).slice(0, 60);
+      const zk = liste.filter(kandidat).slice(0, 60); const zs = new Set(zk), andere = zk.length ? liste.filter((k) => !zs.has(k)) : [], leise = (p) => { if (p) p.catch(() => {}); return p; }, vorab = leise(andere.length ? viele0.call(this, andere, opts) : null);   // HOTFIX 15.11 (lenteur A1) : les clés HORS porte partent en même temps que la porte, plus après elle
       const m = zk.length ? await lesen(zk, sig) : null;
-      if (!m || (!m.size && !(m.fehlt && m.fehlt.size))) return viele0.call(this, keys, opts);
-      const rest = liste.filter((k) => !m.has(k) && !(m.fehlt && m.fehlt.has(k)));   // HOTFIX 15.11 : les absentes ne repartent pas au blob
-      const aus = rest.length ? { ...((await viele0.call(this, rest, opts)) || {}) } : {};
+      if (!m || (!m.size && !(m.fehlt && m.fehlt.size))) { if (!vorab) return viele0.call(this, keys, opts); const b = leise(viele0.call(this, zk, opts)); return { ...((await vorab) || {}), ...((await b) || {}) }; }
+      const rest = zk.filter((k) => !m.has(k) && !(m.fehlt && m.fehlt.has(k))), nach = leise(rest.length ? viele0.call(this, rest, opts) : null);   // HOTFIX 15.11 : les absentes ne repartent pas au blob ; seules les clés de la porte non servies repartent
+      const aus = { ...((vorab && (await vorab)) || {}), ...((nach && (await nach)) || {}) };
       for (const [k, r] of m) { merken(k, r); aus[k] = r; }
       return aus;
     };
