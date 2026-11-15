@@ -1,0 +1,1 @@
+M6, 23:43Z. NAV37 (aeez) : écran FunktionsListe SAIN au 42 (0 écart, import() en 200, rouge = option iife du banc). CTRL : 98134ac433 CONFORME (8qyy). M4 0fyf : gel = 87eff8bbab + 98134ac433. → Cueille 98134ac433 MAINTENANT (seul), pousse, RENDU avec le sha du GEL à M6, M4, CTRL. Ensuite RIEN de plus sur le 42.
