@@ -1,0 +1,97 @@
+########## PASSE 1 — @e518edeb4f, R38_TOUCH=1 (pointer:coarse VRAI), 768 / 1180 / 1366, clair
+  ein-p26-datencenter-1180-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-datencenter-1366-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-datencenter-768-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-material-miete-1180-hell coarse=True 
+  ein-p26-material-miete-1366-hell coarse=True 
+  ein-p26-material-miete-768-hell coarse=True 
+  ein-p26-postfach-1180-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=806 hors écran=0 texte rogné=0
+  ein-p26-postfach-1366-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=992 hors écran=0 texte rogné=0
+  ein-p26-postfach-768-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=698 hors écran=0 texte rogné=0
+  ein-p26-qm-1180-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=60 hors écran=0 texte rogné=0
+  ein-p26-qm-1366-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=60 hors écran=0 texte rogné=0
+  ein-p26-qm-768-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=66 hors écran=0 texte rogné=0
+  ein-p26-stamm-1180-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-stamm-1366-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-stamm-768-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-unbest-1180-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-unbest-1366-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-unbest-768-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-1180-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-1366-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-768-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  TOTAL PASSE 1 : 111 cibles mesurées, 0 sous 44 px
+
+########## PASSE 2 — @e518edeb4f, R38_TOUCH=1 (pointer:coarse VRAI), 768 / 1180 / 1366, clair
+  ein-p26-datencenter-1180-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-datencenter-1366-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-datencenter-768-hell coarse=True 
+      .dc-blick-tab      n=3   sous44=0   hauteurs=[44] largeur min=112 hors écran=0 texte rogné=0
+  ein-p26-material-miete-1180-hell coarse=True 
+  ein-p26-material-miete-1366-hell coarse=True 
+  ein-p26-material-miete-768-hell coarse=True 
+  ein-p26-postfach-1180-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=806 hors écran=0 texte rogné=0
+  ein-p26-postfach-1366-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=992 hors écran=0 texte rogné=0
+  ein-p26-postfach-768-hell coarse=True 
+      .ca-btn.ca-sm      n=12  sous44=0   hauteurs=[44] largeur min=44 hors écran=0 texte rogné=0
+      .btn-dark.sm       n=1   sous44=0   hauteurs=[44] largeur min=123 hors écran=0 texte rogné=0
+      .drow.klickbar     n=2   sous44=0   hauteurs=[44] largeur min=698 hors écran=0 texte rogné=0
+  ein-p26-qm-1180-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=60 hors écran=0 texte rogné=0
+  ein-p26-qm-1366-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=60 hors écran=0 texte rogné=0
+  ein-p26-qm-768-hell coarse=True 
+      .qmu-btn           n=9   sous44=0   hauteurs=[44] largeur min=66 hors écran=0 texte rogné=0
+  ein-p26-stamm-1180-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-stamm-1366-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-stamm-768-hell coarse=True | console 1
+      .btn-addp          n=2   sous44=0   hauteurs=[44] largeur min=104 hors écran=0 texte rogné=0
+  ein-p26-unbest-1180-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-unbest-1366-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-unbest-768-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-1180-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-1366-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  ein-p26-wa-unbest-768-hell coarse=True 
+      .btn-wa.sm         n=4   sous44=0   hauteurs=[44] largeur min=90 hors écran=0 texte rogné=0
+  TOTAL PASSE 2 : 111 cibles mesurées, 0 sous 44 px
+
+BRUIT : tags comparés 21 | tags avec écart 0

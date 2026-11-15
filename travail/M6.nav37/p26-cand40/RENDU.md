@@ -45,9 +45,17 @@ Donc « bureau 1280 + tablette » nomme **les écrans visés**, pas « 44 px à 
 
 La règle ne s'applique pas là, par construction : `@media (pointer:coarse)`.
 
-## CE QUI MANQUE ENCORE, ET QUE JE MESURE
+## LA PROMESSE DE P26 ① SUR L'iPAD : VÉRIFIÉE, ELLE TIENT
 
-P26 ① affirme lui-même tenir « sur un iPad paysage à 1180 ou 1366 px ». **Personne ne l'a vérifié** : les seuls bancs en pointeur grossier existaient à 375. Je mesure donc les 7 familles en **pointeur grossier** à **768, 1180 et 1366**, deux passes. C'est le seul banc qui juge P26 ① sur sa propre promesse.
+P26 ① affirme lui-même tenir « sur un iPad paysage à 1180 ou 1366 px ». Personne ne l'avait vérifié : les seuls bancs en pointeur grossier existaient à 375. Je l'ai mesuré, `R38_TOUCH=1` donc `pointer:coarse` VRAI, à **768, 1180 et 1366**, deux passes :
+
+| largeur, pointeur grossier | cibles | sous 44 px | hors écran | texte rogné | débordement |
+|---|---|---|---|---|---|
+| 768 | 37 | **0** | 0 | 0 | 0 |
+| 1180 (iPad paysage) | 37 | **0** | 0 | 0 | 0 |
+| 1366 (iPad paysage) | 37 | **0** | 0 | 0 | 0 |
+
+**111 cibles mesurées, pas une seule sous 44 px**, les 7 familles, sur les 7 écrans. Toutes à exactement 44 px. **Bruit : 0 écart sur 21 bancs.** La promesse de la ligne 6 — « un iPad paysage à 1180 ou 1366 px aussi » — est tenue, mesurée, et elle ne l'avait jamais été.
 
 Ma mesure de 768 déjà déposée a été faite avec `pointer:coarse` **faux** — à la souris sur une largeur de tablette. Tout y mesurait 44 px, ce qui montre qu'une AUTRE règle (de largeur) les relève déjà ; ce n'est pas une mesure de P26 ①. Elle est conservée, étiquetée **hors critère**.
 
@@ -65,6 +73,7 @@ Ma mesure de 768 déjà déposée a été faite avec `pointer:coarse` **faux** �
 
 - `mesures/p26-7-cibles.txt` — la mesure du critère (375 en pointeur grossier, 1280 à la souris), deux passes.
 - `mesures/p26-768-et-1280.txt` — **hors critère** : 768 et 1280 à la souris, avec le nombre de cibles sous 44 px et la distribution des hauteurs.
+- `mesures/p26-pointeur-grossier-768-1180-1366.txt` — **le banc du critère sur sa propre promesse** : `pointer:coarse` vrai à 768, 1180 et 1366, deux passes.
 - `mesures/bruit.txt` — le terme de bruit.
 
 Aucune vignette : la mesure est chiffrée, et l'écran entier porterait des prénoms du monde de démo (E78).
