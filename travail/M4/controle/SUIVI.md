@@ -1561,3 +1561,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Cerises : 12 patch-ids identiques (⑪, l.836 ×2, DIAG ×9 jusqu'à 0ab2e7c1c6).
 - Migrations : toutes celles du 41 gelé sont dans le 42 (0 manquante).
 - Passage 41 : tr.014.m.03 rc=124 sur 643d → recouper et rejouer à la fin.
+
+## 17:25Z — 42 : registres DIAG m6/diag-t42-registres-1115 (449b0eb087..1ee2f2dad1) : CONFORME
+- 10 commits, M6.DIAG, E64 = 0, 0 assert retiré, aucun code d'app (docs, drehbuch, kontrollen.mjs +1, gate-sweep.json).
+- drehbuch 26.11/02.12/03.12/04.12 : 0 geste perdu, 8 neufs (5+1+2+0) → pas de sceau mort.
+- gate-sweep porte par porte : 763 → 765, 0 retirée, 0 stand changé ; neuves lohnEinstellungenRepository.alle (l.36, tout « ohne ») et .setzen (l.39).
+- Fiche setzen : motifs lus à leur ligne (regel.js:20 GESCHLOSSEN, :22 GLEICH, :96 ; repository.js:40 refus AUS).
+- kontrollen --pruefen : 3911 gestes, 0 faute, 0 à régénérer ; echtzeit aktuell.
+- À suivre (non bloquant, derrière AUS lohn:einstellungen) : setzen IDEMPOTENCE = rot au Sweep ; à nommer avant l'allumage de la clé (comme faktenGesehen).
