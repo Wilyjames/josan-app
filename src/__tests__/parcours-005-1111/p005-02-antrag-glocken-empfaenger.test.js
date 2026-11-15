@@ -36,6 +36,9 @@ import process from "node:process";
 import * as antraegeLogic from "../../modules/antraege/logic.js";
 import * as einreichenZiel from "../../modules/chat/einreichenZiel.js";
 import { KRANK_AU_OHNE_NETZ_GLOCKE } from "../../lib/files.js";
+// 15.11.2026 (gel 41, M4 w5ja A3, au 42) : d9c0e7cda9 (P1 P39) fait sonner le Gespräch par luAn(LU_SCHALTER.GESPRAECH_GLOCKE)
+// (App.jsx:404 les importe) ; la portée du bloc les reçoit. Clé AUS par défaut : le repli d avant.
+import { luAn, LU_SCHALTER } from "../../modules/abwesenheit/luSchalter.js";
 
 const APP = readFileSync(process.env.LOTC_APP || new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const START = 'logEreignis({domaene:"antraege",aktion:"antrag_eingereicht"';
@@ -54,11 +57,14 @@ function glockenBlock() {
 /** Joue le bloc pour un dépôt du Mitarbeiter ; rend les cloches envoyées. */
 async function glocken(typ, payload = {}) {
   const gesendet = [];
-  const notificationsRepository = { sende: async (n) => { gesendet.push(n); return n; } };
+  // 15.11.2026 (gel 41, M4 w5ja, au 42) : P67 (5d9c80a6e2, Audit 02-M6) envoie les cloches en UN lot par sendeAlle ;
+  // le double note chaque cloche du lot comme sende le faisait une à une.
+  const notificationsRepository = { sende: async (n) => { gesendet.push(n); return n; },
+    sendeAlle: async (liste) => { for (const n of liste || []) gesendet.push(n); return liste; } };
   const S = {
     ...antraegeLogic, ...einreichenZiel,
     typ, name: "Test Person", antragId: "p005-a1", payload: { von: "2026-11-12", ...payload },
-    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository,
+    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository, luAn, LU_SCHALTER,
     tt: (s) => s, console: { ...console, warn: () => {} },
   };
   // sloppy mode exprès : `with` donne au bloc la même portée de noms que dans App.jsx
