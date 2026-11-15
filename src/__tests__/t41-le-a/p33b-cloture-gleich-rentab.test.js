@@ -30,7 +30,7 @@ const { lohnEinsaetzeAus, lohnZaehltMarkiert } = await import("../../modules/loh
 const LK = await import("../../modules/statistik/lohnkosten.js");
 
 const SD = mitStandardStammdaten({
-  mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "teilzeit_80" }, { id: "m3", name: "Bea Buero", vertrag: "vollzeit_168", einsatzbereich: "buero" }],
+  mitarbeiter: [{ id: "m1", name: "MA-T80", vertrag: "teilzeit_80" }, { id: "m3", name: "MA-BUERO", vertrag: "vollzeit_168", einsatzbereich: "buero" }],
   loehne: { m1: { std: 15, zusaetze: { 100: 3 } } },
   azkAuszahlung: { abbauBezahlt: true, aufbauAusgezahlt: false },
   zuschlaege: { feiertage: [], regeln: [] },
@@ -39,7 +39,7 @@ const woche = (montag = new Date(2026, 11, 7), tag = "07.12-13.12.26") => {
   const b = emptyBlock();
   b.pers = [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
   [0, 1, 2, 3, 4].forEach((d) => { b.titles[d] = "B-SPEYER"; b.days[d] = { ...b.days[d], uhrzeit: "08:00-16:30", kunde: "K", anr: "A-1" };
-    b.pers[0].perDay[d] = { funktion: "100 SI", gemeldet: "Lili", abgerechnet: "", auto: "" }; });
+    b.pers[0].perDay[d] = { funktion: "100 SI", gemeldet: "MA-T80", abgerechnet: "", auto: "" }; });
   return { tag, monday: montag.toISOString(), blocks: [b] };
 };
 const DATA = { stammdaten: SD, weeks: [woche()] };

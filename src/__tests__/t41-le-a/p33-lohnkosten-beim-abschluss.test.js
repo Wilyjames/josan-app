@@ -94,7 +94,8 @@ describe("P33 · AN : le Lohn-Monatsabschluss dépose le coût par chantier", ()
   it("le Lohn-Monat passe la rentabilité à la clôture", () => {
     const lb = lies("src/modules/lohn/components/LohnBereich.jsx");
     // REMPLACÉ le 15.11.2026 (OUI de M5 …8eet) : le Lohn-Monat passe la RENTABILITÉ (abschlussRechnerFuer), plus le calcul central seul.
-    expect(lb).toMatch(/lohnkostenRechnen: abschlussRechnerFuer\(\{ data, rechnreg, ist, befund, konfig: kfg, statusMap \}\)/);
+    expect(lb).toMatch(/const lohnkostenRechnen = abschlussRechnerFuer\(\{ data, rechnreg, ist, befund, konfig: kfg, statusMap \}\);/);
+    expect(lb).toMatch(/const gemein = \{ einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen, toast,/);
     expect(lb).toMatch(/goto=\{goto\} lohnkostenRechnen=\{lohnkostenRechnen\}/);
     const ma = lies("src/modules/abschluss/components/MonatsAbschluss.jsx");
     expect(ma).toMatch(/if \(lohnkostenRechnen\) lohnkostenBeimAbschluss\(monat, lohnkostenRechnen\)/);

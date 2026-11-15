@@ -2754,8 +2754,8 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
     }
     if (onZiel) onZiel(z);
   };
-
-  const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen: abschlussRechnerFuer({ data, rechnreg, ist, befund, konfig: kfg, statusMap }), toast, drole, suche,
+  const lohnkostenRechnen = abschlussRechnerFuer({ data, rechnreg, ist, befund, konfig: kfg, statusMap });   // T41 ST-03 (relecture paie) : la clôture dépose ce que la rentabilité dépose (lohnkosten.js)
+  const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen, toast, drole, suche,
     goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
