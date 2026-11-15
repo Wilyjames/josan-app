@@ -659,3 +659,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 41 : rejeu des 3650 sur 643d en cours (fin ~20:45Z), 0 rouge neuf au point de 18:58Z.
 - 42 : DIAG @77d8efdcd3 (13) et B9 CONFORMES ; p26 ③ rouge au 42 seul → bisect A.mig en lecture seule.
 - err24 : 429 puis 500 « Failed to check user auth status » (API de gestion, pas l'app) ; à refaire. Téléphone : 0 paire.
+
+## Synchro M4 19:35Z
+- 41 : rejeu 20/73 à 19:27Z, 0 rouge neuf ; fin ~21:00Z.
+- 42 : backup, C11/C12/B10, p26, k1676 CONFORMES ; visuel NAV37 C11/C12/B10 demandé.
+- 43 : nom neutre 7ab8d7f177 vérifié par M5 ; KONSTATE rescellé par l'outil ; inventaire des autres noms (comptes).
+- Prod : err24 0 ligne ; téléphone 15 paires kv_zeilen→kv_tabellen sur 30 min (usage ce soir).
