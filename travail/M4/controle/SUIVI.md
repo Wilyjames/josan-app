@@ -1530,3 +1530,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Portée : 19 gestes lohnKlaerungRepository.anlegen dans les drehbuch ; 2 seulement nomment un mois ≠ jour (03.12 monat-zu et recht-entzogen). Les 17 autres ne bougent pas.
 - recht-entzogen rend MONDE « aucun Mitarbeiter » : sort avant la ligne du mois, pas dû au remède (constat DIAG, à suivre).
 - B (validieren) et C (R2) : avis CTRL donné, décision M4.
+
+## 16:50Z — 41 @643d1e3cc2 (6 pièces de lenteur) : CONFORME
+- abdfa973a7..643d1e3cc2 avance rapide, 6 commits, auteur M3.urgence, E64 = 0, 0 assert retiré. 12 fichiers, +478/-15.
+- patch-ids identiques : 7bec9c0fc5→a262f0951d, fdcb6cca28→17ba56db26, ec0440f349→5456c8d487 (avec 4a265a5dc5 déjà là), edcf72863f→c5d48d63b2, 546b574955→0ab6aeff63 + 3b16047f4d→643d1e3cc2 (ensemble).
+- kontrollen --pruefen (après le monde de démo de fdcb) : 3903 gestes, 0 faute, 0 à régénérer. echtzeit aktuell.
+- Bancs des pièces s14/s15/s16/s17 : 4/4 fichiers, 22/22. Bancs de l'ASM : 221 fichiers, 0 rouge neuf (lu).
+- Écarts 41/prod de 16:28Z (bn6g) : FERMÉS.
