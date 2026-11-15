@@ -49,7 +49,7 @@
 //     seconde. L'unicité ne dépend plus de personne.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../lib/schalterKarte.js";
 
 /** KS-04 : INTERRUPTEUR `read_from["kraftstoff:rueckzahlung_ausnahme"] = "ein"`, STANDARD AUS (absent, toute autre
@@ -88,7 +88,7 @@ export const AUSNAHME_EINSICHT = "berichte_lesen";
 //  KS-04 (C5, train 41, VERDICT M5 voie A) : l'Einsatzleitung n'a PAS la vue « fuel » (la borne de vues de
 //  qm1-das-fuenfzehnte-profil ne monte pas) ; elle ne peut donc pas ouvrir le registre, et elle n'en reçoit pas
 //  la cloche — un avis vers un écran fermé serait un mensonge. ÉCART À L'ORDRE, dit en clair : trois témoins sur quatre.
-export const AUSNAHME_ZEUGEN = ["chefin", "teamleiter", "qm"];
+export const AUSNAHME_ZEUGEN = ["chefin", "teamleiter", "qm"]; export const AUSNAHME_ZEUGEN_RECHT = "sonder.tank_ausnahme_sehen"; export const ausnahmeZeugen = () => ALLE_PROFILE.filter((d) => rechtOderStandard(AUSNAHME_ZEUGEN_RECHT, d, AUSNAHME_ZEUGEN));   // T44 ROLLEN-VRAIS-DROITS (15.11.2026) : les temoins de l'exception ne sont plus trois noms de role adresses en dur — ils passent par le droit nomme sonder.tank_ausnahme_sehen, repli = AUSNAHME_ZEUGEN, la liste d'aujourd'hui. MESURE : sans le droit au serveur, ausnahmeZeugen() rend exactement ["chefin","teamleiter","qm"], DANS L'ORDRE DE LA PHRASE du proprietaire (ALLE_PROFILE = master, chefin, teamleiter, ... , qm). La constante RESTE : elle est le repli ecrit, et elle est le sujet d'un assert existant (t10-die-ausnahme-des-tankmanagers.test.js:188) que l'ordre interdit de retirer. Banc src/__tests__/rechte/rollen-inventar-wache.test.js
 
 /** `ausnahme:<anfrageId>` — la Kennung déterministe (I1). Deux appels du même
  *  geste portent la même, donc écrivent la même ligne. */

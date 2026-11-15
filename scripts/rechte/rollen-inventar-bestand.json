@@ -5,9 +5,9 @@
  "zaehler": {
   "tor": 57,
   "admin_fest": 16,
-  "empfaenger": 65,
+  "empfaenger": 64,
   "kein_recht": 30,
-  "standardliste": 35,
+  "standardliste": 36,
   "zuordnung": 22
  },
  "stellen": [
@@ -2571,9 +2571,9 @@
     "teamleiter",
     "qm"
    ],
-   "einordnung": "empfaenger",
-   "recht": "bestehend: schreiben.berichte_lesen",
-   "notiz": "KS-04 (f4c4063eef) : Zeugen der Tank-Ausnahme, je eine Glocke (repository.js:3799) ; lesen über berichte_lesen (AUSNAHME_EINSICHT)"
+   "einordnung": "standardliste",
+   "recht": "neu: sonder.tank_ausnahme_sehen",
+   "notiz": "KS-04 (f4c4063eef) : Zeugen der Tank-Ausnahme, je eine Glocke (repository.js:3799). T44 (15.11.2026) : die Glocke haengt nicht mehr an drei Rollennamen — repository.js:3799 ruft ausnahmeZeugen(), das ALLE_PROFILE durch rechtOderStandard(\"sonder.tank_ausnahme_sehen\", d, AUSNAHME_ZEUGEN) siebt. Ohne das Recht am Server genau die drei von heute, in der Reihenfolge des Satzes des Inhabers. Die Konstante BLEIBT als geschriebener Rueckfall und weil ein bestehender Assert sie prueft (t10-die-ausnahme-des-tankmanagers.test.js:188) — darum jetzt standardliste statt empfaenger. berichte_lesen waere falsch: es traegt Profile ohne die Ansicht fuel, und eine Glocke auf einen geschlossenen Schirm waere eine Luege (Kommentar rueckzahlungAusnahme.js:85-90). SQL (rechte_katalog + Saat) : OUI von M4 noetig."
   },
   {
    "sig": "src/modules/lohn/einstellungen/katalog.js#konstante#LOHN_EINSTELLUNGEN_RECHT_STANDARD = [\"master\", \"lohn\"]#1",
