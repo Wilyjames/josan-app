@@ -38,3 +38,4 @@ NOMS-A | table von/nach de wocheErsetzenPlan.js (import réel) → donnée derri
 DATUMFELD-9PX | DatumFeld en cellule à 1280 : 9 px dépassent au focus (règles CSS anciennes, révélées par C11) ; jeton styles.js (NAV37 4ugh, CTRL xyue) | après 43 | — | inscrit
 SAUVEGARDE-HORS-DEPOT | woche-ersetzen-tabellen écrit sa sauvegarde (vrais noms en staging/prod) DANS le dépôt (docs/AUTOPILOT/KW44-SAUVEGARDE-*) ; le passer à JOSAN_SICHERUNG_DIR comme woche-ersetzen (M5 mz72) — HAUTE (vie privée), proposé au propriétaire pour le 45 | 45 ? | — | inscrit
 WM-CI-1280 | Wochenplan 1280 : pastilles de nom coupées par la largeur de .wm-ci (conteneur), touche aussi les vrais noms longs (M5 7f2z, NAV37 noms1-bcd) | après 43 (lot CSS) | — | inscrit
+A7-VERLUST-DATE | a7-und-verlust-browser rouge partout (prod comprise) depuis minuit Berlin 16.11 ; peut-être un vrai défaut lié à la date (bouton Material nicht erhalten) — DIAG de jour (CTRL k3yl) | à regarder 16.11 | M6.diag | inscrit
