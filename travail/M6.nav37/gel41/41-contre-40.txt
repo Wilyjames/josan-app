@@ -1,0 +1,49 @@
+===== GEL 41 @643d1e3cc2 contre GEL 40 @5fc8653fd6 — 15 ecrans, 375 et 1280 px, clair et sombre =====
+captures : 41 -> 60 · 40 -> 60
+
+type d ecart                         gel 41   gel 40
+------------------------------------------------------
+colle REEL                                8        8
+colle [SOI-MEME] faux positif            16       16
+
+--- capture par capture, la ou il y a quelque chose ---
+
+ein-s02-fzzuord-1280-dunkel
+   colles REELS      41: 0   40: 0   -> pre-existant (meme compte au 40)
+   faux positifs     41: 6   40: 6
+
+ein-s02-fzzuord-1280-hell
+   colles REELS      41: 0   40: 0   -> pre-existant (meme compte au 40)
+   faux positifs     41: 6   40: 6
+
+ein-s02-fzzuord-375-dunkel
+   colles REELS      41: 0   40: 0   -> pre-existant (meme compte au 40)
+   faux positifs     41: 2   40: 2
+
+ein-s02-fzzuord-375-hell
+   colles REELS      41: 0   40: 0   -> pre-existant (meme compte au 40)
+   faux positifs     41: 2   40: 2
+
+ein-s10-dispo-plan-1280-dunkel
+   colles REELS      41: 4   40: 4   -> pre-existant (meme compte au 40)
+   faux positifs     41: 0   40: 0
+      41 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      41 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      41 reel : b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»
+      41 reel : b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»
+      40 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      40 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      40 reel : b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»
+      40 reel : b.bst-nm-rot «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»
+
+ein-s10-dispo-plan-1280-hell
+   colles REELS      41: 4   40: 4   -> pre-existant (meme compte au 40)
+   faux positifs     41: 0   40: 0
+      41 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      41 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      41 reel : b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»
+      41 reel : b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»
+      40 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      40 reel : b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»
+      40 reel : b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»
+      40 reel : b.bst-nm-rot «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»
