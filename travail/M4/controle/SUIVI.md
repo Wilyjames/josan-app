@@ -1368,3 +1368,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 12:44Z · présence ee547eee35 (PROD 12:12Z, a posteriori) CONFORME ; 4f39795d54 CONFORME
 - Présence : E64 0, 0 assertion retirée, App.jsx 22520 lignes. s9 : ⑦ rouge sans le câblage App.jsx, 7/7 avec. 236 bancs voisins (praesenz/presence) : fix 3670 verts et 1 rouge, prod 9f6868d3eb 3663 verts et 1 rouge ; le même rouge des deux côtés (lauf4/banc-spielen), 0 neuf, 0 tombé. Cerise 9 au 41 : ee547eee35.
 - 4f39795d54 (liesZeile getViele) : 133 = 133 lignes, E64 0. Même ensemble de clés lues qu'avant (les hors porte + celles de la porte non servies) ; un rejet remonte comme avant. s7 : rouge 2/5 sans le correctif, 5/5 avec. Dossier wochenplan-schnell 50/50. Bon pour le staging.
+
+## 12:51Z · b17e98cc9a (PROD 12:43Z, a posteriori) CONFORME ; 78667294d8 (sGetViele en parallèle) CONFORME pour le staging
+- b17e98cc9a (StabilesFeld, ma réserve oz6s) : si un collègue a écrit pendant ma frappe, mon envoi en attente est annulé et la règle S01 joue. s8 : rouge 6/7 sans, 7/7 avec. E64 0, 0 assertion retirée. Réserve oz6s LEVÉE.
+- 78667294d8 : corps de boucle déplacé dans einLos ; il n'a que des continue (même sens) et des return dans le callback forEach (inchangés), aucun break ; garde de compte gen/kontoGen à chaque lot. s10 : rouge 4/5 sans, 5/5 avec. 71 bancs (sGetViele/getViele/StabilesFeld) : 763/763 ; prod 752/752. E64 0.
+- Passage complet (M4 xsd0 OUI) lancé en tranches, tête du 41 et prod.
