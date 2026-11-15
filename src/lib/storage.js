@@ -536,7 +536,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   return aus;
   async function gruppenLesen(liste){
   const max=Number(window.storage.VIELE_MAX)||60;
-  for(let i=0;i<liste.length;i+=max){
+  const lose=[];for(let i=0;i<liste.length;i+=max)lose.push(i);const einLos=async(los)=>{for(const i of [los]){   // HOTFIX 15.11 (lenteur, chaîne du journal de prod 12:24Z) : les lots de 60 partent GRUPPEN_PARALLEL à la fois, plus l'un après l'autre (16 lots de fils de chat en série ≈ 6,5 s au téléphone)
     const teil=liste.slice(i,i+max);
     const echt=teil.map(echteKey);
     const losAm=Date.now(),losZ=zeileUhr();const fremde=echt.map(key=>gesteFremd(key));   // PR-dispo-c-08 : le rôle (geste / relecture) se décide au DÉPART de la lecture, comme dans `sGet`
@@ -551,7 +551,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
       if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});if(nachlesen.length)await einzeln(nachlesen);
-  }}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
+  }};const warten=[...lose];await Promise.all(Array.from({length:Math.min(GRUPPEN_PARALLEL,warten.length)},async()=>{while(warten.length)await einLos(warten.shift());}));}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
 export function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return Promise.resolve(null);if(key===FRISCHE_KOPF&&frischeAn())return frischLesen("kv:kopf:"+key,()=>sKopfGeteilt(key));return sKopfGeteilt(key);}const FRISCHE_KOPF="state:dokumente";   // LOT FRAÎCHEUR (PR-tl-l-03, 11.11) : interrupteur lesen:frische_15s allumé, la tête de state:dokumente rendue est resservie ≤ 15 s (src/lib/frische.js) ; éteint, le partage en vol seul, comme avant
 function sKopfGeteilt(key){const fl=kopfImFlug.get(key);if(fl&&fl.konto===kontoGen)return fl.p.then(r=>r&&{...r});const p=sKopfRoh(key).finally(()=>{if(kopfImFlug.get(key)===eintrag)kopfImFlug.delete(key);});const eintrag={p,konto:kontoGen};kopfImFlug.set(key,eintrag);return p;}
 async function sKopfRoh(key){try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
@@ -3464,3 +3464,6 @@ function nachPruefungGrund(key,lage){
   }
   return null;
 }
+
+/** HOTFIX 15.11 (lenteur) : combien de lots de sGetViele (60 clés chacun) sont en vol à la fois. */
+export const GRUPPEN_PARALLEL=6;
