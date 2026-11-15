@@ -141,7 +141,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // savoir QUI parle (Verlauf) et sous quel rôle (garde de la porte) ; le
   // toast dit ce qui s'est passé. Sans ces trois-là, le panneau ne serait
   // qu'une lecture de plus.
-  toast = null, akteur = "Unterkunft", drole = "unterkunft" }) {
+  toast = null, akteur = "Unterkunft", drole = "unterkunft", schreibRechte = null }) {   /* UK-07 (08-B7) : la surcharge des Stammdaten, AUS unterkunft:schreibrechte */
   /** La ligne d'alerte devient une porte — seulement si elle porte un id
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
@@ -817,7 +817,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               </div>))}
           </div>
         </section>}
-      <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
+      <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
       {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
           sans maison rendait une page blanche avec une phrase grise au milieu.
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien

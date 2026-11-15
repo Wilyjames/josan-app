@@ -47,12 +47,12 @@ import { hausZuordnenMitRuf, schonUntergebrachtText, sucheUnterbringung } from "
 // séjour pris au dossier. Une clef par geste : un double clic ne pose pas
 // deux séjours (même garde que la carte de la maison, 26.10).
 const neuerRuf = () => "r-uk-suche-" + Math.random().toString(36).slice(2, 12);
-function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
+function HausZuordnen({ suche, haeuser, akteur, drole, schreibRechte = null, toast }) {
   const aktive = (Array.isArray(haeuser) ? haeuser : []).filter((u) => u && u.id
     && !["Beendet", "Nicht verfügbar"].includes(u.status || ""));
   const [haus, setHaus] = useState("");
   const ruf = useRef("");
-  if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole)) return null;
+  if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole, schreibRechte)) return null;   // UK-07 (08-B7) : la surcharge des Stammdaten
   if (!aktive.length)
     return <span className="hint" data-anker="unterkunft.uebersicht.suche.kein-haus">{tt("Noch kein Haus angelegt — unter „Häuser“ anlegen.")}</span>;
   const schon = hausKonflikte(haeuser, suche.belegung, haus ? { ausserHaus: haus } : {});
@@ -105,7 +105,7 @@ function SucheKoerper({ suche, ...zuordnung }) {
 
 /** LE PANNEAU, PUR : les tâches en props, du balisage en retour. Rien à lire,
  *  rien à calculer — et donc mesurable sans navigateur. */
-export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", drole = "", toast = null }) {
+export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", drole = "", schreibRechte = null, toast = null }) {
   const liste = Array.isArray(aufgaben) ? aufgaben.filter(Boolean) : [];
   if (!liste.length) return null;
   return (
@@ -137,7 +137,7 @@ export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", d
               ? tt("offen")
               : `${a.naechte} ${tt("Nächte")}`}</span>
           </summary>
-          <SucheKoerper suche={a.suche} haeuser={haeuser} akteur={akteur} drole={drole} toast={toast} />
+          <SucheKoerper suche={a.suche} haeuser={haeuser} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />
           </details>))}
       </div>
     </section>

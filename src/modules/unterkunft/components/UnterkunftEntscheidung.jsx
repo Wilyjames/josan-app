@@ -982,7 +982,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
 export default function UnterkunftEntscheidung({
   faelle = [], unterkuenfte = [], messen = null, toast,
-  akteur = "Verwaltung", geladen = true,
+  akteur = "Verwaltung", geladen = true, schreibRechte = null,   /* UK-07 (08-B7) : la surcharge des Stammdaten, AUS unterkunft:schreibrechte */
   mitarbeiterNamen = [], baustellenNamen = [],
   baustellenAdr = {}, tankAnfragen = null, weeks = [],
   // CONCEPT §8 : juger si la maison choisie est encore disponible demande ses
@@ -998,7 +998,7 @@ export default function UnterkunftEntscheidung({
   // hors session) rien n'est jugé — même règle que la porte.
   drole = null,
 }) {
-  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole);
+  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole, schreibRechte);
   const [rueckblicke, setRueckblicke] = useState({});
   const [filter, setFilter] = useState("alle");
   const [seite, setSeite] = useState({ filter: "alle", n: FALL_SEITE });
