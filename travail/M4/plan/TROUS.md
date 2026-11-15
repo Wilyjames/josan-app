@@ -109,3 +109,6 @@ Le n°7 (fuhrpark:schaden_jedes_fahrzeug) attend une preuve faite avec un compte
 
 ## SICHERUNG-R2-EXPORT-TEILE (01:53Z, M4)
 L'export R2 sicherung_export_buendel met toutes les tables dans un seul jsonb, environ 398 Mo, au-dessus de la limite de 268 Mo. Il faut un export par part, comme 433820. Il n'est pas dans le hotfix 433820.
+
+## GEL41-ENGENDRES-A-REGENERER (03:14Z, M6.ASM-41-42, décision M6 02:44Z)
+À la fusion du gel 40 (5fc8653fd6) dans le 41 (@c7c8ed73a0), deux documents engendrés en conflit ont été gardés côté 41 : docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-27.kontrolle.json et src/diagnose/gate-sweep.json. À régénérer au gel 41 dans l'ordre fiches → jours → gate-sweep → LESEPLAN → PROFIL-TAGE, après la fiche rechnungRepository.zuruecksetzen (M5). Aussi : src/lib/echtzeitKarte.js est « veraltet » au 41 (déjà avant la fusion, il manque les clés ln:* et lohn:* du 41) → node scripts/echtzeit-karte.mjs au gel 41.
