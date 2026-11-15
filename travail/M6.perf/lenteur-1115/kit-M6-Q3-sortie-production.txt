@@ -1,0 +1,3 @@
+##### production kit-M6-Q3.sql (2 requêtes)
+-- [1] [{"key":"plan:week:09.11-15.11.26","version":368,"updated_at":"2026-11-15 05:46:22.71998+00","form_version":null,"form_am":null,"form_a_jour":null},{"key":"state:dokumente","version":7388,"updated_at":"2026-11-15 05:47:00.030138+00","form_version":7388,"form_am":"2026-11-15 05:47:00.030138+00","form_a_jour":true}]
+-- [2] [{"key":"state:dokumente","version":7388,"updated_at":"2026-11-15 05:47:00.030138+00","form_version":7388,"form_a_jour":true}]
