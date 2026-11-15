@@ -141,7 +141,7 @@ describe("④ les listes = les constantes des écrivains", () => {
   it("fahrgemeinschaft_probleme.typ = FG_PROBLEM_TYPEN", () => {
     expect([...P.fahrgemeinschaft_probleme.werte].sort()).toEqual([...FG_PROBLEM_TYPEN].sort());
   });
-  it("kaskaden.art = KASKADE_ART_BAUSTELLE, seul appelant d'absichtSchreiben", () => {
+  it("kaskaden.art = KASKADE_ART_BAUSTELLE (liste SQL) ; les écrivains d'absichtSchreiben — VW-05 : le retrait d'un MA en est un, son art n'est PAS encore dans le CHECK", () => {
     expect(P.kaskaden.werte).toEqual([KASKADE_ART_BAUSTELLE]);
     const aufrufe = [];
     const lauf = (d) => { for (const n of fs.readdirSync(d, { withFileTypes: true })) {
@@ -150,7 +150,7 @@ describe("④ les listes = les constantes des écrivains", () => {
       else if (/\.(js|jsx)$/.test(n.name) && /absichtSchreiben\(\{/.test(fs.readFileSync(f, "utf8"))) aufrufe.push(path.relative(ROOT, f));
     } };
     lauf(path.join(ROOT, "src"));
-    expect(aufrufe.sort()).toEqual(["src/lib/baustelleCascade.js", "src/lib/kaskade-journal.js"]);
+    expect(aufrufe.sort()).toEqual(["src/lib/baustelleCascade.js", "src/lib/kaskade-journal.js", "src/modules/verwaltung/repository.js"]);   // VW-05 part 3 (t41, 15.11.2026) : la cascade du RETRAIT d'un MA écrit désormais son intention dans le même journal (verwaltung/repository.js#austrittAbsicht) — elle est le TROISIÈME écrivain, et le second à poser un `art`. ATTENTION, la l.145 ci-dessus reste vraie et c'est un TROU : le CHECK `kaskaden_art_liste` (20261105090000, VALIDÉ par 20261105090200) n'admet que 'baustelle_geloescht', donc une intention de retrait sera REFUSÉE par le serveur (23514) le jour où le miroir KV écrira sa ligne — la table, elle, nommait déjà « 'baustelle_geloescht', 'mitarbeiter_entfernt', … » en commentaire (20260912230000_j1, l.234). Migration à poser par a3-sql/M4 AVANT la mise en service ; ce banc-ci ne la remplace pas.
   });
   it("lohn_exporte.art = les arts d'exportSpur (LohnBereich.jsx)", () => {
     const s = fs.readFileSync(path.join(ROOT, "src/modules/lohn/components/LohnBereich.jsx"), "utf8");
