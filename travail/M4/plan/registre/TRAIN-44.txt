@@ -1,0 +1,6 @@
+# TRAIN-44 — ouvert par le propriétaire le 15.11 à 20:28Z (« super il faut déjà commencer le 44 également »), sur la proposition de M4.
+# Contenu validé : 2 lots. Rien d'autre sans phrase du propriétaire (règle des trains).
+# Format : clé | quoi | porteur | base | état
+NOMS-1 | noms de personnes : app (38) + monde de démo (8) + chemin masqué (git mv) = 47 fichiers ; noms fictifs neutres et stables, table HORS dépôt ; garde : aucun nom ne sert de clé, de rôle ou de droit (sinon BLOQUE) ; visuel des écrans de démo | M1.liaison-m3 (via M5) | m5/t43-nom-neutre-1115 @c0c600b2a1 | ouvert
+ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rechtOderStandard ; comportement par défaut identique (le standard = le rôle d'aujourd'hui) ; relecture a2-droits ; ligne retirée de rollen-inventar-bestand.json pour chaque Stelle convertie | porteur choisi par M6 | tête du 42 m4/train42-cand-v2-1114 | ouvert
+# Gardes : petits bancs seulement tant que le 41 et le 42 tournent (mémoire) ; banc rouge d'abord ; E64 = 0 ; CTRL puis ASM ; staging et prod du 44 seulement après le 43.

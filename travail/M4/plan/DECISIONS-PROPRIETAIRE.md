@@ -791,3 +791,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 19:39Z M4 : 43 — KONSTATE.jsonl n est pas scellé (append-only) : OUI à neutraliser le champ was de K-0076/K-0117 + entrée berichtigung par schreibeEintrag ; règle dure > append-only ; pas de réécriture git.
 
 - 19:49Z M4 : noms de personnes — inventaire 647 fichiers / ~20 500 occ. / 118 noms réels (démo comprise). 43 inchangé. NOMS-1 au 44 : app+démo+chemin masqué (47), écrivain unique liaison-m3, garde comportement + visuel. Puis bancs, scripts, docs, registres (berichtigung). Pas de réécriture git.
+
+- 20:28Z M4 : TRAIN-44 OUVERT par le propriétaire (« super il faut déjà commencer le 44 également ») : NOMS-1 (47 fichiers, liaison-m3) + ROLLEN-VRAIS-DROITS (10 Stellen → rechtOderStandard, a2-droits). Registre TRAIN-44.txt.
