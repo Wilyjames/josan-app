@@ -56,6 +56,8 @@ function bank(n = 20) {
   };
   const addWeek = ausApp("const addWeek=", "  // n°105 : « ce n'est plus", {
     ...gemeinsam, frisch: { current: d }, normSd: (x) => x,
+    // d9c0e7cda9 : addWeek lit jahrFrei et la clé AUS plan:woche_jahr_garde (absente = aus).
+    jahrFrei: { current: null }, kastenKarte: () => ({}),
   });
   const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
     ...gemeinsam, logEreignis: async () => {}, kopieDurchDieTuer, wocheMitNeuenSids, zeilenIdsVergeben,
