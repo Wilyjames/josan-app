@@ -139,6 +139,13 @@ describe("④ la migration elle-même", () => {
     expect(iNotValid).toBeGreaterThan(iAdd);
     expect(iNotValid).toBeLessThan(iValidate);
     expect(iValidate).toBeLessThan(iCommit);
+    // UNE seule transaction : un seul begin, un seul commit, rien après.
+    expect(corps.match(/\bbegin\b/gi) || [], "un seul begin").toHaveLength(1);
+    expect(corps.match(/\bcommit\b/gi) || [], "un seul commit").toHaveLength(1);
+    expect(corps.match(/\brollback\b/gi) || [], "aucun rollback").toHaveLength(0);
+    // la table n'est donc JAMAIS sans CHECK pour une autre session : le drop et
+    // l'add sont dans la même transaction, qui ne publie que son état final.
+    expect(corps.slice(iDrop, iAdd), "rien entre le drop et l'add").not.toMatch(/\bcommit\b/i);
   });
   it("son numéro suit la dernière du 41 et précède la première du 42", () => {
     const alle = migrationsListe();
@@ -149,6 +156,8 @@ describe("④ la migration elle-même", () => {
     const r = await q(`select obj_description(oid, 'pg_constraint') as t from pg_constraint
                          where conname = $1 and conrelid = 'public.kaskaden'::regclass`, [CONTRAINTE]);
     expect(r[0].t).toMatch(/15\.11\.2026/);
-    expect(r[0].t).toMatch(/austrittAbsicht/);
+    expect(r[0].t).toMatch(/KASKADE_ART_AUSTRITT/);
+    expect(r[0].t).toMatch(/repository\.js:4013/);
+    expect(r[0].t, "le COMMENT ne dit plus « seul appelant »").not.toMatch(/seul appelant d/);
   });
 });
