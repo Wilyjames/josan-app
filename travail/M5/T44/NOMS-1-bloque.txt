@@ -1,0 +1,151 @@
+# NOMS-1 · ce qui n'est PAS remplacé (GARDE : clé, identifiant, rôle, recherche, ou généré). M1.liaison-m3 pour M5 et M4. Aucun nom ici.
+# Base c0c600b2a1, branche m5/t44-noms-1-1115 @c1834bcb8c. Format : catégorie · fichier:ligne · occurrences.
+# B, C, D ne concernent QUE les 5 personnes du monde de démo (les mêmes 5 partout). A ne concerne que d'autres noms (réels). G mélange les deux.
+
+A · src/lib/dispo/wocheErsetzenPlan.js:44 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:45 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:47 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:49 · 2
+A · src/lib/dispo/wocheErsetzenPlan.js:51 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:55 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:58 · 1
+A · src/lib/dispo/wocheErsetzenPlan.js:59 · 1
+B · src/lib/demoData.js:239 · 1
+B · src/lib/demoData.js:247 · 1
+B · src/lib/demoData.js:248 · 1
+B · src/lib/demoData.js:249 · 1
+B · src/lib/demoData.js:250 · 1
+B · src/lib/demoData.js:256 · 1
+B · src/lib/demoData.js:261 · 1
+B · src/lib/demoData.js:375 · 1
+B · src/lib/demoData.js:376 · 1
+B · src/lib/demoData.js:377 · 1
+B · src/lib/demoData.js:378 · 1
+B · src/lib/demoData.js:379 · 1
+B · src/lib/demoData.js:382 · 1
+B · src/modules/antraege/demoSonstige.js:32 · 1
+B · src/modules/antraege/demoSonstige.js:36 · 1
+B · src/modules/bestaetigung/repository.js:1088 · 1
+B · src/modules/bestaetigung/repository.js:1094 · 1
+B · src/modules/dateien/repository.js:759 · 1
+B · src/modules/dateien/repository.js:760 · 1
+B · src/modules/dateien/repository.js:761 · 1
+B · src/modules/fahrgemeinschaft/repository.js:534 · 1
+B · src/modules/fahrgemeinschaft/repository.js:536 · 1
+B · src/modules/fahrgemeinschaft/repository.js:540 · 1
+B · src/modules/fahrgemeinschaft/repository.js:542 · 2
+B · src/modules/kraftstoff/repository.js:3119 · 1
+B · src/modules/kraftstoff/repository.js:3129 · 1
+B · src/modules/kraftstoff/repository.js:3139 · 1
+B · src/modules/kraftstoff/repository.js:3162 · 1
+B · src/modules/kraftstoff/repository.js:3171 · 1
+B · src/modules/kraftstoff/repository.js:3184 · 1
+B · src/modules/kraftstoff/repository.js:3205 · 1
+B · src/modules/kraftstoff/repository.js:3220 · 1
+B · src/modules/kraftstoff/repository.js:3235 · 1
+B · src/modules/kraftstoff/repository.js:3249 · 1
+B · src/modules/kraftstoff/repository.js:3272 · 1
+B · src/modules/ln/managementRepository.js:1447 · 1
+B · src/modules/lohn/repository.js:1094 · 1
+B · src/modules/lohn/repository.js:1102 · 1
+B · src/modules/lohn/repository.js:1112 · 1
+B · src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx:6 · 1
+B · src/modules/material/repository.js:3027 · 1
+B · src/modules/material/repository.js:3028 · 1
+B · src/modules/material/repository.js:3029 · 1
+B · src/modules/material/repository.js:3030 · 1
+B · src/modules/material/repository.js:3031 · 1
+B · src/modules/material/repository.js:3032 · 1
+B · src/modules/material/repository.js:3033 · 1
+B · src/modules/material/repository.js:3051 · 1
+B · src/modules/unterkunft/repository.js:957 · 1
+B · src/modules/unterkunft/repository.js:958 · 1
+C · src/lib/demoData.js:218 · 1
+C · src/lib/demoData.js:274 · 1
+C · src/lib/demoData.js:328 · 1
+C · src/lib/tutorial/welt.js:80 · 1
+C · src/modules/bestaetigung/repository.js:1066 · 1
+C · src/modules/bestaetigung/repository.js:1076 · 1
+C · src/modules/bestaetigung/repository.js:1087 · 1
+C · src/modules/bestaetigung/repository.js:1092 · 1
+C · src/modules/chat/repository.js:1618 · 1
+C · src/modules/ln/kanalRepository.js:230 · 1
+C · src/modules/ln/kanalRepository.js:231 · 1
+D · src/lib/demo/auditMappe.demodata.js:80 · 1
+D · src/lib/demo/auditMappe.demodata.js:81 · 1
+D · src/lib/demo/auditMappe.demodata.js:85 · 1
+D · src/lib/demo/zwillingKette.demodata.js:49 · 1
+D · src/lib/demo/zwillingKette.demodata.js:51 · 1
+D · src/lib/demo/zwillingKette.demodata.js:52 · 1
+D · src/lib/demoData.js:95 · 2
+D · src/lib/demoData.js:99 · 3
+D · src/lib/demoData.js:101 · 1
+D · src/lib/demoData.js:107 · 2
+D · src/lib/demoData.js:110 · 2
+D · src/lib/demoData.js:111 · 1
+D · src/lib/demoData.js:116 · 2
+D · src/lib/demoData.js:118 · 1
+D · src/lib/demoData.js:120 · 2
+D · src/lib/demoData.js:125 · 1
+D · src/lib/demoData.js:127 · 1
+D · src/lib/demoData.js:128 · 1
+D · src/lib/demoData.js:130 · 2
+D · src/lib/demoData.js:132 · 2
+D · src/lib/demoData.js:134 · 2
+D · src/lib/demoData.js:139 · 1
+D · src/lib/demoData.js:149 · 1
+D · src/lib/demoData.js:159 · 2
+D · src/lib/demoData.js:160 · 1
+D · src/lib/demoData.js:164 · 2
+D · src/lib/demoData.js:165 · 1
+D · src/lib/demoData.js:166 · 1
+D · src/lib/demoData.js:167 · 1
+D · src/lib/demoData.js:168 · 1
+D · src/lib/demoData.js:169 · 1
+D · src/lib/demoData.js:170 · 2
+D · src/lib/demoData.js:238 · 1
+D · src/lib/demoData.js:245 · 1
+D · src/lib/demoData.js:257 · 1
+D · src/lib/demoData.js:264 · 1
+D · src/lib/demoData.js:268 · 1
+D · src/lib/demoData.js:269 · 1
+D · src/lib/demoData.js:380 · 1
+D · src/lib/demoSchichtenDev.js:33 · 2
+D · src/modules/bestaetigung/repository.js:1062 · 1
+D · src/modules/bestaetigung/repository.js:1063 · 1
+D · src/modules/bestaetigung/repository.js:1064 · 1
+D · src/modules/fuhrpark/repository.js:1899 · 1
+D · src/modules/fuhrpark/repository.js:1901 · 1
+D · src/modules/fuhrpark/repository.js:1903 · 1
+D · src/modules/fuhrpark/repository.js:1905 · 1
+D · src/modules/ln/managementRepository.js:1498 · 1
+D · src/modules/ln/managementRepository.js:1500 · 1
+D · src/modules/notifications/repository.js:110 · 3
+D · src/modules/notifications/repository.js:114 · 1
+D · src/modules/notifications/repository.js:118 · 1
+D · src/modules/notifications/repository.js:122 · 1
+D · src/modules/notifications/repository.js:126 · 1
+D · src/modules/notifications/repository.js:130 · 1
+D · src/modules/notifications/repository.js:134 · 1
+D · src/modules/notifications/repository.js:150 · 1
+G · src/diagnose/gate-sweep.json:243 · 2
+G · src/diagnose/seiten-abdeckung.json:288 · 2
+G · src/diagnose/seiten-abdeckung.json:536 · 1
+G · src/diagnose/seiten-abdeckung.json:542 · 1
+G · src/diagnose/seiten-abdeckung.json:556 · 1
+G · src/diagnose/seiten-abdeckung.json:771 · 1
+G · src/diagnose/seiten-abdeckung.json:775 · 3
+G · src/diagnose/seiten-abdeckung.json:777 · 1
+G · src/diagnose/seiten-abdeckung.json:779 · 1
+G · src/diagnose/seiten-abdeckung.json:782 · 1
+
+H · le fichier dont le CHEMIN porte un nom (docs/TEST-ULTIME/FRAGEN-<nom-masqué>.md) : NON renommé.
+    Son nom de fichier est cité par 17 fichiers : le hook scripts/githooks/pre-commit, scripts/fragen-register.mjs, 4 bancs, 9 docs de TEST-ULTIME, KAMPAGNE-STAND.json et le registre KONSTATE.jsonl (append-only).
+    Le chemin sert de clé à l'outillage : le renommer casse le hook et le registre.
+
+Légende :
+  A · table d'import réelle (von/nach) : le nom EST la clé de correspondance des feuilles de dispo
+  B · le nom est à côté d'un identifiant fait du nom (maId « prenom-nom ») : clé de magasin
+  C · le nom sert de clé de recherche (comparaison, valeur par défaut qui choisit une personne)
+  D · donnée de démo affichée (nom d'une fiche ou d'un texte) : lue par les bancs et les écrans de démo
+  G · fichier de diagnostic généré (json) : à régénérer, pas à éditer

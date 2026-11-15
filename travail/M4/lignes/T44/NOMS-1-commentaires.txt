@@ -1,0 +1,28 @@
+# NOMS-1 · train 44 · M1.liaison-m3 pour M4 (via M5) · branche m5/t44-noms-1-1115 @c1834bcb8c, base c0c600b2a1
+# Fichiers à JETON : src/legacy/App.jsx (22520 lignes) et src/styles.js (21440 lignes). REMPLACEMENT SEUL, 0 insertion : 2 lignes dans chaque fichier.
+# Ce sont 4 lignes de COMMENTAIRE (App.jsx : //, styles.js : commentaire CSS /* */ dans la chaîne de styles). Le nom de personne devient le nom fictif stable de la table hors dépôt.
+# ÉCART AU FORMAT : l'« ancienne ligne exacte » contient un nom de personne et ne peut pas aller sur le bus.
+#   À la place : le numéro de ligne, le sha256 de l'ancienne ligne (sans fin de ligne) à c0c600b2a1, et la nouvelle ligne exacte.
+#   Vérifier avant la pose : sed -n 'Np' <fichier> | tr -d '\n' | sha256sum  doit rendre l'empreinte donnée.
+
+## src/legacy/App.jsx · ligne 947
+sha256 de l'ancienne ligne : 58c511267302753b0b6e3aeed29c53787a2fb4eb4d69d2ed872737a81bbf8f86
+nouvelle ligne :
+  // « Mitarbeiter-Ansicht › Mitarbeiter 113 » s'annonçait donc
+
+## src/legacy/App.jsx · ligne 948
+sha256 de l'ancienne ligne : ff0ce5adc80f921f9e1251d346cec285e14fa89dd21593012967df1ece7dcda4
+nouvelle ligne :
+  // « AP Mitarbeiter 113 » — et SEULEMENT pour les salariés sans
+
+## src/styles.js · ligne 3439
+sha256 de l'ancienne ligne : 0a67af36dc8f21ecca9abd5b6e08bbdc495ebc11abe73729dc3d570bb8d5e44f
+nouvelle ligne :
+   lui, liste des PERSONNES : « Mitarbeiter 58 » (32 signes),
+
+## src/styles.js · ligne 3440
+sha256 de l'ancienne ligne : f87e561e4f5d097513f9825a481382c9fe1f7cc21e0b248b6dc670f9cd83d2e1
+nouvelle ligne :
+   « Mitarbeiter 124 », « Mitarbeiter 56 ». Coupés,
+
+PROCHAINE ÉTAPE : M4 décide de la pose de ces 2 lignes avec NOMS-1.
