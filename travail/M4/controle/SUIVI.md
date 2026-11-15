@@ -1587,3 +1587,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Bancs : 8 fichiers gardent leur doublure et posent en plus le lecteur pur (même ligne), 0 assert retiré, 0 skip.
 - Rejoué à 7cd701bb88 : t40 + 8 bancs = 9 fichiers, 85/85.
 - 18:01Z — 42 @43c48e388d (smart-a, ASM va5u) : CONFORME, patch-id = 5468e9d613. DIAG 5468e9d613..0cb50659a0 (477 ⑦ suit P71, p050 ancre C6) : CONFORME, bancs seuls, E64 = 0, 1 expect remplacé + 1 ajouté (règle P71), p050 0 attente touchée ; rejoué 2 fichiers 18/18.
+
+## 18:07Z — 42 : plusieurs contrôles
+- 42 @840e7f4d3c (ASM 4bf7/43u0/4fz5) : CONFORME. Avance rapide depuis 43c48e388d ; 3 patch-ids identiques (343b77a82f, 0cb50659a0, 7cd701bb88) ; E64 = 0.
+- 433860 (m4/t42-ist-person-pt409-1115 @c752f68065) : CONFORME. Greffe d'un commentaire seul dans kv_blob_aus_trg (« jamais 40001 » → « jamais le code de rejeu serialization_failure ») ; revoke identique à 433660 l.440 ; 0 DELETE/DROP. Rejoué : kv-blob-aus-kommentar + wortlaut-532 = 23/23 (⑪ vert).
+- Conflit 433660 / 100300 (A.mig 6tgh, M4 egzk) : VÉRIFIÉ dans 100300 au gel 41 : ancre 2 « grund := 'abweichung'; return next; continue; » 2 fois (l.75, l.92) ; ancre 1 « grund := 'form'… » 1 fois (l.63). Remède (a) + renuméro après 100300 : à contrôler au rendu.
+- praefixliste (VERLAUF 2ebdb36da0) : CONFORME pour sa part (1 entrée pour 1, App.jsx → SpeicherView.jsx, 28). Le banc reste rouge 6/7 : 1 entrée B5 (planErledigt.js planErledigtKey, be0eb73f1f, 42 seulement) → 29e entrée à poser (M4 « 29 OK »).
+- s01 (VERLAUF f300592b06) : CONFORME. 1 ligne du registre, motif plus fort (porte par défaut verlauf_seite ET rpc(porte)) ; 7/7.
