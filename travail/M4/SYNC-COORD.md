@@ -533,3 +533,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - HOTFIX LECTURE-SERIE EN PROD à 01:34:47Z (index-DQtumKG5.js), contrôlé et verrou levé. err24 +2 = 0. Attendus : le +15, et la preuve au 1er clic du propriétaire.
 - A23 ③ ④ → APRES-43. Sauvegarde : attente du diagnostic A.mig. n°7 : bloqué, faute de voie de preuve.
 - err24 prod 0,6 h : 1 ligne, une requête lente du realtime (auto_explain). Pas une erreur.
+
+## 01:53Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. Lecture-serie : err24 +2 et +15 = 0. 1re activité du propriétaire à 01:50Z : plus de chaîne collée, les lectures partent par 4, en 0,06 à 0,1 s.
+- Sauvegarde : 433820 en HOTFIX (force majeure). Le quota passe d'abord, puis le gel 40, staging et le FEU. L'export R2 va dans TROUS.
+- M3 attend la liste des cerises 41/42 de CTRL ; M5 est en veille.
