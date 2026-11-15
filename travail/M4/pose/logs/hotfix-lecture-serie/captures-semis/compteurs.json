@@ -1,0 +1,1128 @@
+{
+ "hotfix-95cd3f36f8-p2": {
+  "ein-saat-wochenplan-390-hell": {
+   "lesungen": {
+    "appStateAller": 31,
+    "appStateClefs": 54,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "groesserAller": 11
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 23,
+    "appStateClefs": 52,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "groesserAller": 11
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "groesserAller": 11
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "groesserAller": 11
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 49,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1
+    },
+    "groesserAller": 8
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1
+    },
+    "groesserAller": 8
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-hell": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1
+    },
+    "groesserAller": 8
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1
+    },
+    "groesserAller": 8
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  }
+ },
+ "gel40-5fc8653fd6-tour1-p2": {
+  "ein-saat-wochenplan-390-hell": {
+   "lesungen": {
+    "appStateAller": 31,
+    "appStateClefs": 54,
+    "appStateOktett": 8614412,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 8325758
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 23,
+    "appStateClefs": 52,
+    "appStateOktett": 289488,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "appStateOktett": 289486,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "appStateOktett": 289486,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 49,
+    "appStateOktett": 308638,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-hell": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  }
+ },
+ "hotfix-6b485f05ac-p2": {
+  "ein-saat-wochenplan-390-hell": {
+   "lesungen": {
+    "appStateAller": 31,
+    "appStateClefs": 54,
+    "appStateOktett": 8614412,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 8325758
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 23,
+    "appStateClefs": 52,
+    "appStateOktett": 289488,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-hell": {
+   "lesungen": {
+    "appStateAller": 21,
+    "appStateClefs": 52,
+    "appStateOktett": 289484,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 21,
+    "appStateClefs": 52,
+    "appStateOktett": 289484,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 49,
+    "appStateOktett": 308657,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1124
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308513,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1124
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-hell": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308513,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1124
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308513,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1124
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  }
+ },
+ "gel40-5fc8653fd6-tour2-p2": {
+  "ein-saat-wochenplan-390-hell": {
+   "lesungen": {
+    "appStateAller": 31,
+    "appStateClefs": 54,
+    "appStateOktett": 8614412,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 8325758
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 23,
+    "appStateClefs": 52,
+    "appStateOktett": 289488,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "appStateOktett": 289486,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-wochenplan-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 52,
+    "appStateOktett": 289486,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 49,
+    "appStateOktett": 308638,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-hell": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  },
+  "ein-saat-komm-team-1440-dunkel": {
+   "lesungen": {
+    "appStateAller": 18,
+    "appStateClefs": 46,
+    "appStateOktett": 308494,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1105
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  }
+ },
+ "hotfix-505f518d5d-1passe": {
+  "ein-saat-wochenplan-390-hell": {
+   "lesungen": {
+    "appStateAller": 31,
+    "appStateClefs": 54,
+    "appStateOktett": 8614412,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 5,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 562
+    },
+    "groesserAller": 11,
+    "schwersterAller": 8325758
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Wochenplan ✓"
+   ]
+  },
+  "ein-saat-komm-team-390-hell": {
+   "lesungen": {
+    "appStateAller": 22,
+    "appStateClefs": 49,
+    "appStateOktett": 308657,
+    "chatKonv": {
+     "aller": 1,
+     "clefs": 1,
+     "oktett": 2
+    },
+    "planWeek": {
+     "aller": 0,
+     "clefs": 0,
+     "oktett": 0
+    },
+    "planIndex": {
+     "aller": 2,
+     "clefs": 1,
+     "oktett": 1124
+    },
+    "groesserAller": 8,
+    "schwersterAller": 201242
+   },
+   "restFehler": [],
+   "konsole": 0,
+   "sortantes": 0,
+   "kahl": 0,
+   "kleber": 0,
+   "navigiert": true,
+   "wurzel": true,
+   "schritte": [
+    "tab:Team ✓"
+   ]
+  }
+ }
+}

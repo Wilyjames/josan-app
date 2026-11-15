@@ -1,0 +1,13 @@
+DIFF DES BUILDS — hotfix lecture-serie, deux têtes
+  dist-hlec2 <- /home/user/wt/hlec2 @6b485f05ac (vite build 01:07Z)
+  dist-hlec3 <- /home/user/wt/hlec3 @505f518d5d (vite build 01:16Z)
+
+noms de fichiers : 159 contre 159, listes identiques (0 nom en écart)
+contenus : 159 fichiers comparés, 0 différent (identiques octet pour octet)
+
+CONTRÔLE (il doit différer, sinon mes builds seraient faux) :
+  dist-hlec2 contre dist-g40b @5fc8653fd6 : 64 noms communs seulement sur 159, dont 2 fichiers différents
+  dist-hlec  @95cd3f36f8 contre dist-g40b : idem, 64 communs, 2 différents
+
+LECTURE : retirer l'import mort de la l.17 ne change pas une ligne du bundle.
+La mesure faite sur 6b485f05ac est donc une mesure de 505f518d5d.
