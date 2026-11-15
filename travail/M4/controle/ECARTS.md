@@ -529,3 +529,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T02:54:44Z — M6.CTRL : 3 messages de l'ASM lus avec 14 à 19 min de retard
 - Fait : g89y (02:34Z), dvml (02:36Z) et kupo (02:39Z) sont restés hors de ma liste. Mon filtre grep « 20261115T0(2[4-9]|3) » ne prenait pas 02:3x. M6 a tranché kupo par (b) sans mon avis ; il n'y a pas eu de dommage.
 - Règle : lire la boîte ENTIÈRE (lire --moi M6.ctrl, sans filtre d'heure). Le filtre ne sert qu'à l'affichage, après le comptage.
+
+## 2026-11-15T02:55:03Z — M6.CTRL : heure tapée à la main dans un send_message (3e fois cette nuit)
+- Fait : mon message à M6 porte « date -u 02:56Z ». L'outil donnait now = 02:54:56Z. Dans un send_message, je n'ai pas $(date -u) : j'ai deviné.
+- Règle : avant chaque send_message qui porte une heure, lancer date -u et recopier sa sortie ; sinon ne pas écrire d'heure.
