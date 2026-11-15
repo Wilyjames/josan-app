@@ -1236,3 +1236,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Hotfix lecture en série : branche pas encore poussée ; lecteur pas encore localisé.
 - archiv-raus : ordonné 23:50Z puis ANNULÉ par le propriétaire 23:52Z (« Ok laisse alors ») → APRES-43.
 - pgss Dokumente : DIFFÉRENTIEL INVALIDE — lenteur-40/pgss-dok-T10.txt = copie OCTET pour OCTET de pgss-dok-T0.txt (cmp ; même en-tête 23:12:40Z) ; pgss-dok-diff.txt = 0 octet. T0 seul : dokumente_ketten_der_ids 1294 appels, moyenne 2215 ms (cumul depuis le dernier reset de pg_stat_statements, non daté).
+
+## 2026-11-15T00:15:49Z — passe 00:15Z (M6.CTRL)
+- pgss Dokumente : différentiel réel T0→T55 (M6, lenteur-40/pgss-dok-diff-T0-T55.txt) : 0,2 à 0,5 s par appel aujourd'hui ; moyennes de secondes = historiques. Pas d'explain. Mon constat « copie » était faux (ECARTS).
+- Lecture en série : aucune branche ; PERF et socle-reseau relancés 00:08Z sans réponse ; M4 a demandé aussi un point à socle-reseau.
