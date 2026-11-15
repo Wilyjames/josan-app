@@ -105,7 +105,11 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
     value: lokal,
     onFocus: (e) => { hatFokus.current = true; eigene.current = new Set([feldSchluessel(extern), feldSchluessel(letzteEmission.current)]); fremd.current = false; if (onFocus) onFocus(e); },
     onBlur: (e) => {
-      const gespuelt = !!(spaet.current && spaet.current.jetzt());   // spaetMs : l’envoi en attente part AVANT le onBlur de l’hôte
+      // spaetMs (réserve du contrôle oz6s, 15.11) : un COLLÈGUE a écrit ce champ pendant ma frappe → mon envoi en attente ne part PAS
+      // (il écraserait le sien sans un mot) ; la règle d’avant joue telle quelle plus bas : sa valeur est adoptée, mon texte est DIT.
+      const kollege = fremd.current && !eigene.current.has(feldSchluessel(extern)) && feldSchluessel(lokal) !== feldSchluessel(extern);
+      if (kollege && spaet.current) spaet.current.ab();
+      const gespuelt = !kollege && !!(spaet.current && spaet.current.jetzt());   // spaetMs : l’envoi en attente part AVANT le onBlur de l’hôte
       hatFokus.current = false;
       if (onBlur) onBlur(e);
       if (gespuelt) { fremd.current = false; setNachBlur((n) => n + 1); return; }
