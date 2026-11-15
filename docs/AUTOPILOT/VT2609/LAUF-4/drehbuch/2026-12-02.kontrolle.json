@@ -8558,6 +8558,40 @@
    "text": "Le Master appelle la porte de lecture « lnRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|lohnEinstellungenRepository.alle#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnEinstellungenRepository.alle, src/modules/lohn/einstellungen/repository.js:36)",
+   "tor": "lohnEinstellungenRepository.alle",
+   "torOrt": "src/modules/lohn/einstellungen/repository.js:36",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:lohnEinstellungenRepository.alle"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « lohnEinstellungenRepository.alle » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|lohnExportRepository.liste#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
