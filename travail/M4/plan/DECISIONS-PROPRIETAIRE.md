@@ -789,3 +789,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 19:28Z M4 : 43 — nom neutre 7ab8d7f177 (139 fichiers) → CTRL puis ASM au 43. KONSTATE.jsonl : nom remplacé aussi, rescellé par l outil officiel V10 (sinon BLOQUE). Inventaire des autres noms du dépôt au 43, en comptes seulement. 42 — C11/C12/B10 CONFORMES, visuel NAV37 local demandé avant cueillette.
 
 - 19:39Z M4 : 43 — KONSTATE.jsonl n est pas scellé (append-only) : OUI à neutraliser le champ was de K-0076/K-0117 + entrée berichtigung par schreibeEintrag ; règle dure > append-only ; pas de réécriture git.
+
+- 19:49Z M4 : noms de personnes — inventaire 647 fichiers / ~20 500 occ. / 118 noms réels (démo comprise). 43 inchangé. NOMS-1 au 44 : app+démo+chemin masqué (47), écrivain unique liaison-m3, garde comportement + visuel. Puis bancs, scripts, docs, registres (berichtigung). Pas de réécriture git.
