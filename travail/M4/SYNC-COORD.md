@@ -581,3 +581,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 04:21Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. Rien de neuf. Sauvegarde : attente du propriétaire.
+
+## 04:32Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. ln-a est entré au 41 @d5a4b4339f, borne 306 (vérifié par M5 par patch-id). On attend le RENDU de l'ASM et le verdict de CTRL. CTRL a déclaré VW-03 et VW-04 CONFORMES. M3 attend le sha figé. Sauvegarde : attente du propriétaire.
