@@ -1359,7 +1359,7 @@
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
-   "fiche": "docs/schalter/planung-archivierte-woche-gesperrt.md",
+   "fiche": null,
    "migration": "20261113432890_a2m_plan_woche_archiv_garde.sql"
   },
   {

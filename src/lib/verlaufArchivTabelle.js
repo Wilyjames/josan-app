@@ -15,7 +15,7 @@
 //  seulement APRÈS avoir remis les valeurs (ROLLBACK ① de la migration) si le
 //  geste a été posé.
 // ============================================================
-import { readFromKarte } from "../data/backendFlag.js";
+import { readFromKarte } from "../data/backendFlag.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire)
 import { DEMO, istTeamModus, sGetPraefixMit } from "./storage.js";
 
 export const ARCHIV_TABELLE_SCHALTER = "verlauf:archiv_tabelle";
@@ -29,7 +29,7 @@ export function archivTabelleAn() {
 /** Les tranches de jour, `{ zeilen: [{key, wert}], abgeschnitten }`, comme
  *  `sGetPraefix` / `sGetBereich` / `sGetPraefixMit` (jetons = sur-ensemble).
  *  LÈVE si la lecture échoue : l'appelant le dit (jamais un vide muet). */
-export async function archivTageLesen({ von = null, bis = null, jetons = null } = {}) {
+export async function archivTageLesen({ von = null, bis = null, jetons = null } = {}) { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   const { supabase } = await import("../supabase.js");
   const arg = {};
   if (von != null) arg.p_von = String(von);
@@ -48,7 +48,7 @@ export async function archivTageLesen({ von = null, bis = null, jetons = null } 
 
 /** `sGetPraefixMit(EVENTLOG_ARCHIV_KEY, jetons)` sous l'interrupteur : l'ancienne
  *  clef unique reste lue dans app_state, les tranches de jour par la table. */
-export async function archivGezieltLesen(archivKey, jetons) {
+export async function archivGezieltLesen(archivKey, jetons) { if (verlaufGanzAus()) return { zeilen: [], abgeschnitten: false };
   const [kv, tage] = await Promise.all([sGetPraefixMit(archivKey, jetons), archivTageLesen({ jetons })]);
   const zeilen = [...kv.zeilen.filter((z) => z && !String(z.key).startsWith(TAG_PRAEFIX)), ...tage.zeilen]
     .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));

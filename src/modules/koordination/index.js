@@ -70,7 +70,10 @@ export {
   BERICHT_ANLAGE_MAX, BERICHT_ANLAGE_TYPEN, anlageFehler, darfAnlageNachreichen,
   berichtAnlageNachgereichtNotifs,
   berichtAufgabeVorlage, berichtAufgabeVerweis,
-  FRIST_PFLICHT_SCHALTER, fristPflichtFuerAuftrag,   // GF-19 · K23.9 : la Frist obligatoire d'une tâche confiée à un autre service — la MÊME fonction que la porte
+  FRIST_PFLICHT_SCHALTER, fristPflichtFuerAuftrag,
+  // GF-21 · K23.7 : la répétition d'un fait de la file, et la tâche qui naît à sa place.
+  BEFUND_WIEDERKEHR_SCHALTER, befundWiederkehrAn, WIEDERKEHR_REF_TABELLE, WIEDERKEHR_MAL, WIEDERKEHR_TAGE,
+  wiederkehrTage, istWiederkehrend, wiederkehrendeFakten, wiederkehrAufgabe,   // GF-19 · K23.9 : la Frist obligatoire d'une tâche confiée à un autre service — la MÊME fonction que la porte
   LESER_BREITE_KEY, LESER_BREITE_MIN, LESER_BREITE_MAX, LESER_BREITE_STANDARD,
   leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,

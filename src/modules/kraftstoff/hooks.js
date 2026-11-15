@@ -8,11 +8,11 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { planungRepository } from "../../data/repositories/planung.js";
+import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository, kraftstoffKorrektur } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
@@ -257,7 +257,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
@@ -344,8 +344,8 @@ export function useMeineSchichten(name, sd) {
       // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
       // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
       // ignorée sans emporter les autres.
-      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
-        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      const wochen = await wochenLesen(schichtWochenImFenster(tags, ab), { basis: false }).catch(() => Promise.all(schichtWochenImFenster(tags, ab)   // HOTFIX 15.11 wochenplan-schnell ③ : les semaines de la fenêtre en UN plan_wochen_lesen (+ KV groupé) au lieu d'un plan_woche_lesen par semaine (prod 07:06:05Z : 6 dans la même ms)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null))));   // repli : la lecture groupée a rejeté → semaine par semaine, comme avant ; même contrat (ordre des tags, null pour une semaine illisible) — lignes égales, le fichier est cité par numéro
       for (const week of wochen) {
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
@@ -476,7 +476,7 @@ async function orteAufloesen(ziele) {
 async function distanzenErgaenzen(paare) {
   const out = {};
   if (DEMO || !paare.length) return out;
-  const geo = await import("../../lib/geo.js");
+  const geo = await import("../../lib/geo.js"); try { await geo.distanzenVorladen(paare); } catch { /* le chemin d'avant */ }   // 15.11 lenteur : adresses et routes connues lues en deux lectures groupées, plus 3 par trajet à la file
   for (const [von, nach] of paare) {
     try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
   }

@@ -2159,7 +2159,12 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     //  MESURE : 28 sur la base seule, 30 avec le lot GS③, les deux listes
     //  comparees nom par nom ; l'ecart est exactement ces deux ids.
     //  ----------------------------------------------------------------
-    expect(miens).toHaveLength(30);
+    //  15.11.2026 · gel 41 (M6.DIAG, OUI M4 gtu2) — 30 → 29, SUIVI 1 POUR 1.
+    //  La régénération des jours du gel (d940b27728) aligne le Drehbuch sur
+    //  le registre : unterkunft.problemMelden perd ses gestes « ohne-s3 » et
+    //  « ohne-r2 » (STALE VERSION/CAS gruen, RÜCKWEG jugé au passage) et gagne
+    //  « veraltet ». Aucune des trois autres portes ne bouge.
+    expect(miens).toHaveLength(29);
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {
       const c = { tag: g.tag || "2026-11-28", geste: g,
@@ -2181,7 +2186,7 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     //  tombe dans le repli a un seul argument, `compte.objet` reste 0) et
     //  aucun ne manque au monde (`compte.monde` reste vide). Deux gestes de
     //  plus, et pas un seul de plus a la peine.
-    expect(compte.adaptateur).toBe(30);
+    expect(compte.adaptateur).toBe(29);   // gel 41 (OUI M4 gtu2) : 30 → 29, même cause que la longueur ci-dessus
     expect(compte.monde).toEqual([]);
     // Les injouables sont ceux dont l'auteur n'a nommé ni la date ni le
     // montant : ce n'est pas au banc de les inventer. Toute autre valeur ici

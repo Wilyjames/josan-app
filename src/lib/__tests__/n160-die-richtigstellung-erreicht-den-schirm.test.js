@@ -127,33 +127,12 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     expect(MARKE).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*LOG_CACHE\s*=\s*null;?\s*\}\)/);
   });
 
-  it("⑧ composant → écran : la marque est posée AUX DEUX endroits qui montrent le statut", () => {
-    expect(APP).toMatch(/import RichtigstellungMarke from "\.\.\/components\/RichtigstellungMarke\.jsx"/);
-    // ① la carte compacte de la mosaïque — celle qui affiche « AUSFALL ·
-    //    UNBEZAHLT » sans qu'on ait rien à déplier. C'est l'écran mesuré au
-    //    TEST 6 ; une marque posée seulement dans le Kasten déplié aurait
-    //    laissé la clause 5 sans réponse (piège : les panneaux k2-day
-    //    n'existent pas tant que le Kasten est fermé).
-    expect(APP).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:c\.bi,tag:d\}\}\/>/);
-    const iCard = APP.indexOf('bezug={{weekTag:week.tag,bi:c.bi,tag:d}}');
-    expect(APP.slice(Math.max(0, iCard - 400), iCard)).toMatch(/wm-state/);
-    // ② l'en-tête du jour, dans le Kasten ouvert
-    expect(APP).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi,tag:d\}\}\/>/);
-    const iTag = APP.indexOf("bezug={{weekTag:week.tag,bi,tag:d}}");
-    // 07.10.2026 (Wortlaut 374 et 424) : le bouton « Tag duplizieren » s'est
-    // glissé entre l'ouverture de l'en-tête et la marque. Ce qui est jugé ici
-    // n'est pas une distance en caractères mais l'appartenance : la marque
-    // vit dans l'en-tête du jour, donc l'en-tête ouvert le plus proche avant
-    // elle est `k2-dayh`, et aucun autre bloc n'a été ouvert entre les deux.
-    const iKopf = APP.lastIndexOf('className="k2-dayh"', iTag);
-    expect(iKopf, "aucun en-tête k2-dayh avant la marque").toBeGreaterThan(-1);
-    const entreDeux = APP.slice(iKopf, iTag);
-    // 16.10.2026 : le bouton « ⟳ Zwilling » du jour s'est posé dans l'en-tête
-    // (Wortlaut du 16.10, le Zwilling par Kasten et par jour) — la borne de
-    // santé suit, l'appartenance reste le vrai juge.
-    expect(entreDeux.length, "la marque s'est éloignée de l'en-tête du jour").toBeLessThan(1800);
-    expect(entreDeux, "un autre bloc s'est ouvert entre l'en-tête et la marque")
-      .not.toMatch(/<div className="k2-(?!dn)/);
+  it("⑧ composant → écran — 15.11 : ordre du propriétaire, la marque « corrigé » est RETIRÉE du Wochenplan", () => {
+    // 15.11.2026 (propriétaire : « Retire ») : chaque marque lisait le Verlauf au clic sur le Wochenplan
+    // (13 verlauf_seite en série, ≈ 3,5 s mesurés en prod 08:41Z). Le plan n'importe plus le composant
+    // et ne le monte plus, ni sur la carte compacte ni dans l'en-tête du jour. Le composant reste (⑦, ⑨, ⑪).
+    expect(APP).not.toMatch(/import RichtigstellungMarke from/);
+    expect(APP).not.toMatch(/<RichtigstellungMarke /);
   });
 
   it("⑨ le motif voyage : la marque montre grund, auteur et l'écart démenti", () => {

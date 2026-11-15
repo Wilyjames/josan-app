@@ -11,14 +11,21 @@
 //  s'affiche. Classes existantes (`warn-gross`, `hint`), comme le bandeau
 //  voisin « Schicht(en) ohne LN in ANDEREN Wochen ».
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";   // 15.11 lenteur : le calcul attend le premier affichage (lib/imLeerlauf.js)
+import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { tt } from "../../../i18n.js";
 import { planLuecken, planLueckeText } from "../../../lib/lnwPlanEingaben.js";
 
 export default function LnPlanLuecken({ data }) {
   const weeks = data && data.weeks;
   const stammdaten = data && data.stammdaten;
-  const liste = useMemo(() => planLuecken({ weeks, stammdaten }), [weeks, stammdaten]);
+  //  15.11.2026 · lenteur — `planLuecken` rejoue la fassung du planFolger pour CHAQUE grappe du plan
+  //  (profil : 333 ms à l'ouverture du LN-Management, sur petites données). Ce bandeau est un avis,
+  //  pas la page : il se calcule au repos, après le premier affichage. Hors navigateur (rendu
+  //  statique, bancs), il se calcule tout de suite, comme avant.
+  const [bereit, setBereit] = useState(() => typeof window === "undefined");
+  useEffect(() => (bereit ? undefined : imLeerlauf(() => setBereit(true))), [bereit]);
+  const liste = useMemo(() => (bereit ? planLuecken({ weeks, stammdaten }) : null), [bereit, weeks, stammdaten]);
   if (!Array.isArray(liste) || !liste.length) return null;
   return (
     <div className="warn-gross" role="status" data-anker="ln-mgmt.plan-luecken">
