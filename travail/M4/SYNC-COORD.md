@@ -590,3 +590,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 04:55Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. VW-05 part 3 renvoyé par l'ASM (2 gardes exactes rouges). DÉCIDÉ : VW-05 reste au 41, il n'y a pas de départ au 42. Les gardes seront élargies ou non sur preuve, que fournira s-noms37. Verdict envoyé à M6 et M5. Sauvegarde : attente du propriétaire.
+
+## 05:07Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. DÉCIDÉ la règle des prénoms dans kontrollen.mjs (12 fiches → rôle NAMEN ; les jours ne partent qu'après). Envoyé à M6, M6.diag et M6.ctrl. VW-05 : s-noms37 travaille, M5 apportera la preuve. Sauvegarde : attente du propriétaire.
