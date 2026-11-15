@@ -605,3 +605,9 @@ Mots du propriétaire : « Supprime tout ce qui est enregistrement dans le code.
 - Phrase du propriétaire : « J'autorise la mise en prod de la suppression de l'archivage et de l'enregistrement du Wochenplan »
 - m4/hotfix-1115-archiv-weg @95ba3e3d1e. Migrations prod 20261115100000 + 20261115100100 rc=0 (06:47:54Z) ; relu : plan_woche_archivieren absente, garde T21 0, 6 déclencheurs à D. Front : staging 06:48:24Z, prod 06:48:44Z, index-BlCxU4QD.js.
 - Cerise au 41 et au 42 (ASM, après contrôle CTRL).
+
+## 06:59Z · LECTURE LIGNE PAR LIGNE ALLUMÉE — ordre du propriétaire
+Mots : « Vous devez activer les lignes et les domaines. Ça ne doit plus être éteint. L'app ne doit plus lire sur le gros bloc. Tout doit être activé ligne par ligne, domaine par domaine. »
+- Constat (prod, 06:4xZ) : schreib_zeile ein pour 120 domaines, mais lies_zeile ein pour 7 seulement ; 74 domaines sans forme de lecture (form_fehlt), 35 vides.
+- Fait par M4. Staging : kv_zeilen_form_rueckfuellen sur 109 domaines (107 formes, 0 illisible), parité 97 PRÊTS + 11 vides, lies_zeile.<d>=ein pour 108, contrôle 180/180 clés identiques ligne = bloc, err24 0. Prod : rueckfuellen 06:58:01Z (84 formes, 0 illisible), parité 73 PRÊTS + 35 vides, UPDATE read_from lies_zeile.<d>=ein pour 108 domaines à 06:58:25Z → 115/116 domaines lus en lignes ; contrôle 119/120 clés identiques (la 120e = material), err24 0.
+- RESTE : (1) material : 1 clé « abweichend » → à réparer, puis allumer ; (2) clés SANS domaine (nicht_angemeldet) : plan:week:* (19), plan:index, state:chatindex, state:fileindex, state:unterkunft_probleme → les déclarer en domaine (migration) puis allumer. Ne sont PAS des données à lignes : photos, fichiers, caches geo/route, journaux eventlog, anciennes copies backup:*.
