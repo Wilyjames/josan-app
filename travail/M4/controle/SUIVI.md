@@ -1373,3 +1373,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - b17e98cc9a (StabilesFeld, ma réserve oz6s) : si un collègue a écrit pendant ma frappe, mon envoi en attente est annulé et la règle S01 joue. s8 : rouge 6/7 sans, 7/7 avec. E64 0, 0 assertion retirée. Réserve oz6s LEVÉE.
 - 78667294d8 : corps de boucle déplacé dans einLos ; il n'a que des continue (même sens) et des return dans le callback forEach (inchangés), aucun break ; garde de compte gen/kontoGen à chaque lot. s10 : rouge 4/5 sans, 5/5 avec. 71 bancs (sGetViele/getViele/StabilesFeld) : 763/763 ; prod 752/752. E64 0.
 - Passage complet (M4 xsd0 OUI) lancé en tranches, tête du 41 et prod.
+
+## 12:55Z · épingle C1 bac4bc72ba (m4/t41-27b-c1-1115) CONFORME
+- Parent 3aaf77858c. 1 ligne de banc remplacée : le décor porte ziel {tab, block, tag}, et les 2 assertions restent identiques. E64 0. 50/50 (sans elle : 49/50). À poser au 41.
+- 78667294d8 en prod à 12:50:30Z : couvert par mon verdict de 12:51Z (CONFORME, 6jfk).
