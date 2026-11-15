@@ -819,3 +819,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 22:22Z M4 : NOMS-1 + 1 ligne .gitignore pour les sauvegardes KW44 de staging (CTRL dkn5). Démo géométrie acceptée ; WM-CI-1280 → APRES-43.
 
 - 22:58Z M4 : VERDICT PROD 41 CONFORME (CTRL nw09). FEU M4 écrit SOUS RÉSERVE de la phrase du propriétaire (« corrections de M3 » ne couvre pas le 41). Jeu complet du 42 autorisé à partir.
+
+- 23:23Z M4 : 42 rouge neuf r29a-funktionsliste (840e7f4d3c, banc IIFE) → VERLAUF corrige le banc (branche à part) ; NAV37 vérifie l écran FunktionsListe en local ; si l écran casse → correctif d app, le 42 attend.
