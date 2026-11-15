@@ -668,3 +668,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 ## 11:16:08Z · DÉCIDÉ PAR LE PROPRIÉTAIRE — trace serveur des Schichten : « Laisse coupé »
 - Question M5 (oiua) : 20261115100100 a éteint trg_99_audit sur schichten, plan_bloecke, plan_wochen (06:47Z). Une Schicht modifiée dans un mois ouvert ne laisse plus de ligne d'audit serveur. Droits, CAS et garde du mois clos (T14 431130) restent allumés.
 - Réponse du propriétaire : « Laisse coupé » (vitesse). Rien ne change. Retour arrière possible (enable trigger, en-tête de la migration) sur ordre du propriétaire seulement.
+
+## 11:17:28Z · PROD FAITE — lenteur M3.urgence A1+A2 (@3a9200d2d4)
+- Phrase : « J'autorise la mise en prod des deux corrections de lenteur de M3. » Prod 11:17:00Z. Fragments du chat en un aller (034dec9652) + carte read_from gelée (3a9200d2d4). Cerises OBLIGATOIRES 41/42 : 034dec9652, 3a9200d2d4.
