@@ -274,6 +274,13 @@ const CONNUS = new Map(Object.entries({
   "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.validieren#kontrolle": "rueck (CLOSED MONTH couvert ; banc rejoué, remplaçant monat-zu BEWEIS-BANC-2026-12-03.jsonl:509, verdict CHANGÉ PASS → FAIL : « l'oracle attend refus, le banc obtient ok », la porte écrit dans le mois clos au banc alors que le registre dit gruen — à instruire, pas de marque)",
   "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle": "lohn (CLOSED MONTH couvert ; banc rejoué, remplaçant monat-zu BEWEIS-BANC-2026-12-03.jsonl:510, verdict CHANGÉ PASS → FAIL : « l'oracle attend refus, le banc obtient ok », même constat — à instruire, pas de marque)",
   "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle": "rueck (CLOSED MONTH couvert ; banc rejoué, FAIL comme avant) [rejeu: 2026-12-03|einsatzleiter|monat-zu|rueckRepository.zuruecknehmen#kontrolle]",
+  // 15.11.2026, gel 41 (M6.DIAG) — TROIS CLEFS DE PLUS, NÉES DE LA RÉGÉNÉRATION DES JOURS DU GEL (fca626dae5).
+  // Les jours committés étaient en retard sur le registre : la porte était déjà couverte au Sweep, son
+  // geste « ohne-* » ne sort qu'à la régénération. Banc et écran. Remplaçants au Drehbuch, PAS ENCORE
+  // REJOUÉS (le jour ne se rejoue qu'à la course) ; pas de marque.
+  "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle": "unterkunft (STALE VERSION/CAS gruen au registre ; remplaçant 2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden, non rejoué)",
+  "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle": "unterkunft (RÜCKWEG rot R1 au registre, jugé dans le passage ; remplaçant 2026-11-27|mitarbeiter|passage|unterkunft.problemMelden, non rejoué)",
+  "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle": "fahrgemeinschaft (bloc rueckweg tor = aussteigen, 28dda0a054 ; remplaçant 2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen, non rejoué)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit
