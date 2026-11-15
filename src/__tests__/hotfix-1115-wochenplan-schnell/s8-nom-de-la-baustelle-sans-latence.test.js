@@ -13,7 +13,9 @@
 //      ce qui est enregistré (règle S01 inchangée) ;
 //   ④ la carte se ferme pendant la frappe (démontage) : la valeur part quand même ;
 //   ⑤ sans `spaetMs` : le champ d'avant, une émission par lettre ;
-//   ⑥ App.jsx : le nom de la Baustelle porte spaetMs={400}, 22520 lignes.
+//   ⑥ App.jsx : le nom de la Baustelle porte spaetMs={400}, 22520 lignes ;
+//   ⑦ un collègue écrit le même champ pendant ma frappe : à la sortie, son nom
+//      reste et le mien est dit (« Meinen Text behalten »), comme avant spaetMs.
 //  ROUGE SANS LE FIX : ①②④ (une émission par lettre), ⑥.
 //  Harnais : crochets minimaux (pas de DOM), modèle de components/__tests__/stabiles-feld-kollege-sichtbar.test.js.
 // ============================================================
@@ -95,6 +97,25 @@ describe("hotfix 15.11 · le nom de la Baustelle ne recalcule plus le plan à ch
     let txt = "Halle";
     for (const c of " Ost") { txt += c; input(feld(magasin, {})).props.onChange({ target: { value: txt } }); magasin = txt; }
     expect(emis).toEqual(["Halle ", "Halle O", "Halle Os", "Halle Ost"]);
+  });
+
+  it("⑦ un collègue renomme la même Baustelle pendant ma frappe, je sors du champ avant la pause : son nom reste, le mien est DIT (réserve du contrôle oz6s)", () => {
+    let magasin = "Halle";
+    input(feld(magasin)).props.onFocus({});
+    taper(" Nord", "Halle", () => magasin);
+    magasin = "Depot Süd";                               // le collègue écrit le MÊME Kasten ; mon envoi attend encore
+    feld(magasin);
+    input(feld(magasin)).props.onBlur({ target: { value: "Halle Nord" } });
+    expect(emis, "mon nom n’écrase pas le sien").toEqual([]);
+    const r = feld(magasin);
+    expect(input(r).props.value).toBe("Depot Süd");
+    const avis = r.props && Array.isArray(r.props.children) ? r.props.children[1] : null;
+    expect(avis, "la collision se voit").toBeTruthy();
+    const texte = (n) => (n == null ? "" : typeof n === "string" || typeof n === "number" ? String(n) : Array.isArray(n) ? n.map(texte).join("") : n.props ? texte(n.props.children) : "");
+    expect(texte(avis)).toContain("Halle Nord");
+    vi.advanceTimersByTime(5000); expect(emis).toEqual([]);       // l’envoi en attente a bien été annulé
+    avis.props.children.find((c) => c && c.type === "button").props.onClick();   // « Meinen Text behalten »
+    expect(emis).toEqual(["Halle Nord"]);
   });
 
   it("⑥ App.jsx : le nom de la Baustelle attend la fin de la frappe (ligne remplacée, 22520 lignes)", () => {
