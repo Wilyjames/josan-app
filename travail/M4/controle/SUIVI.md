@@ -1327,3 +1327,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 08:22Z : 42 @afdcf3f32b CONFORME (arbre = merge-tree auto, --check aktuell).
 - 08:33Z : 42 @7626da8b2a (ST-08) CONFORME (merge-tree, --check).
 - 08:41Z : fehlt-absent prod CONFORME a posteriori (rouge sans 3/4) ; wochenplan-schnell ① CONFORME (5/5 rouge sans, 567/567), rebase sur 34562ee3b0 demandé ; registre : fehlt-absent inscrit a posteriori.
+- 08:57Z : wochenplan-schnell ② + fusion 5b8488adeb CONFORMES (633/633, merge-tree) ; réserve ② lecture de démarrage depuis la copie de l'appareil. 41/42 sans push depuis 08:32Z.
