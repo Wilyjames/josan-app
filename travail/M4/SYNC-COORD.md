@@ -557,3 +557,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Hotfix sauvegarde 433820 + 433830 : PAS de feu pour la prod. M4 attend l'accord EXPLICITE du propriétaire, demandé à 02:42Z. Rien n'est posé en prod.
 - La part de 105,7 Mo était une erreur de lecture de M6 (8rt3) : la borne est juste.
 - ST-21 validé à l'écran (M5 owmc) ; ST-21b inscrit au registre. L'ASM est bloquée sur la fusion du gel 40 (2 fichiers engendrés) : c'est chez M6.
+
+## 03:03Z · M4 modérateur (synchro)
+- err24 prod : 0. Sauvegarde : attente de l'accord du propriétaire, verrou CTRL gardé. L'OK paie tient sur 41 @fa5b2ec8ad et 42 @bb55d02e34 (M5). ST-21b est déjà inscrit (02:53Z). M3 en veille.
