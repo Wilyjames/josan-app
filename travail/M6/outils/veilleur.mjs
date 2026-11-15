@@ -8,7 +8,10 @@ import path from "node:path";
 const BUS = process.env.BUS_DIR || process.cwd();
 const ETAT = process.env.ETAT || `/tmp/veilleur-etat-${process.env.COORD || "M6"}.json`;
 const AGE_MIN = +(process.env.AGE_MIN || 3), FENETRE_H = +(process.env.FENETRE_H || 6), RAPPEL_MIN = +(process.env.RAPPEL_MIN || 30);
-const marquer = process.argv.includes("--marquer");
+const iM = process.argv.indexOf("--marquer"), marquer = iM >= 0;
+// --marquer <id1,id2,...> : ne marque QUE ces ids (ceux qu'on a vraiment transmis). Sans liste : refus.
+const aMarquer = new Set(marquer ? (process.argv[iM + 1] || "").split(",").filter(Boolean) : []);
+if (marquer && !aMarquer.size) { console.error("--marquer exige la liste des ids transmis"); process.exit(2); }
 const COORD = process.env.COORD || "M6";
 const ann = readFileSync(path.join(BUS, `annuaire/${COORD}.md`), "utf8").split("\n")
   .map((l) => l.match(/^\|\s*([A-Z]\d[\w.-]*)\s*\|\s*(session_\w+)\s*\|/)).filter(Boolean).map((m) => [m[1], m[2]]);
@@ -24,7 +27,7 @@ for (const [adr, ses] of ann) {
     if (!(age >= AGE_MIN && age <= FENETRE_H * 60)) return false;
     const vu = etat[id]; return !vu || (now - vu) / 60000 >= RAPPEL_MIN;
   });
-  if (ids.length) { out.push(`${adr} ${ses} ${ids.length} ${ids.join(",")}`); if (marquer) for (const id of ids) etat[id] = now; }
+  if (ids.length) { out.push(`${adr} ${ses} ${ids.length} ${ids.join(",")}`); if (marquer) for (const id of ids) if (aMarquer.has(id)) etat[id] = now; }
 }
 if (marquer) writeFileSync(ETAT, JSON.stringify(etat));
 if (out.length) console.log(out.join("\n"));
