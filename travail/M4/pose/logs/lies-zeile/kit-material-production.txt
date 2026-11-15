@@ -1,0 +1,6 @@
+##### production kit-material-paritaet-1115.sql (5 requêtes)
+-- [1] [{"domaene":"material","muster":"^state:material$","teile_spec":4,"spec":[{"form":"liste","pfad":["audit"],"teil":"audit"},{"form":"objekt","pfad":["vorschlagEntscheidungen"],"teil":"vorschlagEntscheidungen"},{"form":"objekt","pfad":["qrEinzelKategorien"],"teil":"qrEinzelKategorien"},{"form":"wert","pfad":["geloeschteStammdaten"],"teil":"geloeschteStammdaten"}],"paritaet":{"ganz":0,"gleich":0,"domaene":"material","bytes_kv":0,"mit_rest":0,"unlesbar":0,"abweichend":1,"form_fehlt":0,"schluessel":1,"bytes_zeilen":0,"lies_zeile_an":false,"schreib_zeile_an":true}}]
+-- [2] [{"key":"state:material","version":452,"form_version":452,"n_rows":97,"n_null":0,"abdruck_ok":false,"gleich":true,"mit_rest":true,"ganz":false}]
+-- [3] []
+-- [4] []
+-- [5] []
