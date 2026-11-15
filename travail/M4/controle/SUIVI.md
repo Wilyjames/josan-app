@@ -1578,3 +1578,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - A.mig : 1 migration (greffe du corps : 2 × 40001 → PT409, garde si motif ≠ 2) + 1 banc. 0 DELETE/TRUNCATE/DROP hors commentaire ; grant/revoke comme 433120. Banc 7/7 ; sans la migration 4/7 rouges.
 - Avis CTRL sur ⑪ (kv_blob_aus_trg, commentaire « jamais 40001 ») : (a) greffe qui réécrit le commentaire, avec banc. Pas (b) : affaiblir le banc est refusé.
 - Passage 41 : les rouges de tr.000-014 (sur 3aaf) n'étaient pas encore classés. Rejeu des 60 fichiers rouges du passage, seuls, sur 643d et prod : en cours.
+- 17:53Z — 42 : DIAG 5468e9d613 (smart-a ①, branche w3) : CONFORME. 1 import + 1 ligne (ENTSCHEIDUNG ∪ SCHALTER = regelVon l.874), 0 assert retiré, 18/18. Branche 1ee2f2dad1..5468e9d613 (8 commits) toute contrôlée.

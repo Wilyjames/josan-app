@@ -48,3 +48,4 @@ tr.022 verte.
 ## 17:44Z — tranche tr.023 : 1 ROUGE NEUF (seul : rouge sur 643d, vert en prod)
 13. praefixliste-faellt-nicht-hinter-dem-code-zurueck : la liste des clés calculées attend « legacy/App.jsx k », reçoit « modules/dateien/SpeicherView.jsx k ». C'est la boucle clearCache déplacée d'App.jsx vers SpeicherView.jsx ← bf3d9a1ad9 (5C-R1, VERLAUF ; même déplacement que heritage ⑧, épinglé 4efc005ef6). Classe A : épingle en retard, même nombre de clés (28).
 tr.024 verte.
+- 17:53Z — M4 ot17 : 13 (praefixliste) NOMMÉ ; p050 : nommé au 41 s'il rougit au 41 (rejeu des 60 en cours le dira).
