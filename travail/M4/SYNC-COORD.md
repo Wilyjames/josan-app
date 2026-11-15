@@ -608,3 +608,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Reste : double démarrage de l'ouverture → M3.urgence en priorité.
 - 41 @1e604d3b43 CONFORME ; cerises 8030adcf8f, cfe3aceb18, 3408d9f556 à ajouter ; puis gate-sweep DIAG, staging. Prod du 41 après le passage complet.
 - Aveu : mon VERDICT à M3.urgence porte « 13:50Z », l'heure réelle était 13:47Z.
+
+### M4 synchro 14:19Z
+- Lenteur : frises 8 et 9 = calme 4,5 s et 5,3 s (24 s ce midi). err24 0,6 h : 0 erreur d'app.
+- Double démarrage = garde d'inactivité lu après le démarrage ; correctif 4a265a5dc5 (M3.urgence) → CTRL, staging, phrase.
+- 41 : gate-sweep bloqué (kontrollen 0 geste) chez DIAG ; JOUBAR/LIENS régénérés par DIAG ; bc9d21491a cerise OUI.
