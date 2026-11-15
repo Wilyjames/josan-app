@@ -815,3 +815,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 22:09Z M4 : ETAT-CIBLE — OUI de 22:03Z RETIRÉ (preuve inversée : liste serveur seulement) → pas de ligne, trace TRAIN-44 + fiche. Essai à blanc import : par M4 au staging du 44.
 
 - 22:17Z M4 : essai à blanc NOMS-A : fiche prête ; M4 le joue dans un répertoire jetable hors dépôt, sauvegarde effacée, rien commité. SAUVEGARDE-HORS-DEPOT inscrit APRES-43 (haute), à proposer au propriétaire pour le 45.
+
+- 22:22Z M4 : NOMS-1 + 1 ligne .gitignore pour les sauvegardes KW44 de staging (CTRL dkn5). Démo géométrie acceptée ; WM-CI-1280 → APRES-43.

@@ -7,3 +7,4 @@ ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rec
 # GARDE 44 (M4 22:04Z) : NOMS-A — essai à blanc des 2 outils d import au STAGING avec le rôle réel des scripts (lecture app_config permise) AVANT la prod du 44.
 # INTERRUPTEUR D'OUTIL (M4 22:09Z) : app_config « dispo:import_namen ».an (forme A, NOMS-A) — HORS ETAT-CIBLE (gardes serveur seulement) ; trace = docs/schalter/dispo-import-alias-aus-daten.md + ce registre. Allumage = écrire la ligne en prod = PHRASE du propriétaire.
 # GARDE 44 précisée : l'essai à blanc staging des 2 outils d'import est fait par M4 (verrou), commande et sortie attendue écrites par liaison-m3.
+# NOMS-1 + (M4 22:22Z) : 1 ligne .gitignore « docs/AUTOPILOT/KW44-SAUVEGARDE-*.json » (preuve git check-ignore) — même but que NOMS-1.
