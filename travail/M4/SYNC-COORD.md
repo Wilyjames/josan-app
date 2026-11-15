@@ -587,3 +587,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 04:43Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. VW-04 complet : ProfilMaquette posé au 41 @2d5d6d13f8. ST-21 posé au 42 @16e77671e0 (blob kopf.js b979bce625, vérifié par M5). Reste à poser : VW-05, VW-02, P37 + VW-18, puis le gel 41. M3 attend le sha figé. Sauvegarde : attente du propriétaire.
+
+## 04:55Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur. VW-05 part 3 renvoyé par l'ASM (2 gardes exactes rouges). DÉCIDÉ : VW-05 reste au 41, il n'y a pas de départ au 42. Les gardes seront élargies ou non sur preuve, que fournira s-noms37. Verdict envoyé à M6 et M5. Sauvegarde : attente du propriétaire.
