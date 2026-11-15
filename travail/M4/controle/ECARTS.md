@@ -517,3 +517,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-15T00:36:34Z — M6.CTRL : verdict « CONFORME » sur lecture-série @95cd3f36f8 malgré un rouge neuf (kontrollen ①)
 - Je n'ai pas cherché les bancs TRANSVERSAUX qui citent les lignes du fichier touché (lauf4/kontrollen ① lit des numéros de ligne de chat/repository.js via les documents engendrés). M6 l'a trouvé après le staging. Règle ajoutée à mon contrôle : pour chaque fichier touché, `git grep -l <fichier>` dans les bancs et les documents engendrés, et ces bancs joués base/branche ; lauf4/kontrollen fait partie de TOUT contrôle de hotfix.
+
+## 2026-11-15T02:29:19Z — M6.CTRL : cerises 41/42 envoyées mot pour mot à 3 fenêtres
+- Fait : ekos/hha5, j56x, o0d3 (01:56Z) portaient le même ordre de pose à M6.asm-41-42, M3.ma-a et M3.ma-b → risque de triple pose et de conflits sur origin. M3 a arrêté ma-a/ma-b ; rien posé chez elles. M4 rc4s : cerises = ASM seule.
+- Règle : un ordre de pose = UN porteur nommé, avec le sha du candidat. Les autres reçoivent une INFO « ne posez pas ».

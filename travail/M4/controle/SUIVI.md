@@ -1284,3 +1284,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - HOTFIX sicherung 433820 (M4 7tsc, force majeure : aucune photo depuis le 02.10) — mes 4 contrôles sur m4/hotfix-sicherung-teile-1115@f323e8aa5e (base gel 39, à rejouer sur le gel 40) : (1) ORDRE : 20261113433820 > 20261113433300 (dernière de LISTE-40 en prod) → OK ; (2) manifeste : 433820 inscrit sous ausstehend (contraintes + fonctions de la table des parts) ; (3) DELETE : la seule ligne « delete from public.%I » est le corps de RESTAURATION repris de 432340 l.191 (exécuté seulement sur restauration demandée) ; aucun DELETE de données métier ajouté ; (4) RLS : sicherung_tabellen_teile « enable row level security » + « revoke all … from anon, authenticated », aucune policy → fermée. À REFAIRE sur la tête rejouée sur 5fc8653fd6 (+ rétention si quota).
 - M4 lpkw : A23 ③④ → APRES-43 (porteur A.mig), pas TRAIN-43. n°7 : PAS de geste (TROUS N7-PREUVE-SANS-STAGING).
 - A.mig rendus P89 (m4/t42-sql-p89-1114@bf37dd313e) et ACTE 433720 (m4/t42-acte-433720-1114@3f511a9e53) → à contrôler (train 42, pas urgent).
+
+## 2026-11-15T02:29:19Z — passe CTRL
+- 433820+433830 @a392ffabc2 : CONFORME (détail dans VERROU). Verrou staging POSÉ. Point pour 41/42 : leurs migrations 433305…433810 ont des numéros < 433830 déjà posé → LISTE-41/42 doit le dire, les candidats doivent porter les 2 hotfix (cascade), pose fichier par fichier.
+- Disque : sans R2 aucune photo vidée (A.mig rj04, M6 fd8h) ; M4 rc4s : option (i) R2 en parts, sous 7 j.
+- Lecture-série prod : chaîne collée disparue ; 10 paires isolées (1,5–3,3 s) à expliquer (trace navigateur).
+- hha5 : résolution ASM au 41 (2 conflits de contexte) → OUI sous conditions.
