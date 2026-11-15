@@ -32,7 +32,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
 import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
@@ -1796,7 +1796,7 @@ const _zahlungenNeu = {
     const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
     const { fertig: erzeugt, uebersprungen } = await zahlungenPlanenMehrereMit({ liste: () => _zahlungenNeu.liste(), planen: (d, a) => _zahlungenNeu.planen(d, a), stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen, speicher: sSet, schluessel: UNTERKUNFT_ZAHLUNG_KEY, spur: logEreignis, invalidiere },
       monateVon(proxy, bisMonat).map((monat) => ({ unterkunftId: v.unterkunftId, vertragId: v.id,
-        monat, faelligAm: `${monat}-01`, betragSoll: soll })),
+        monat, faelligAm: `${monat}-01`, betragSoll: planSollImMonat(v, monat) })),   // UK-05 · QCM A6 + K17.8 : au jour près et selon le cycle ; éteint, c'est `soll`, au centime
       akteur);
     // Toute autre panne (forme de l'échéance) s'arrête comme avant — ici AVANT toute écriture : le plan est
     // posé entier ou pas du tout (avant : les mois déjà plantés restaient, sans les suivants).
