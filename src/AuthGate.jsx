@@ -51,7 +51,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js"; import { anzeigeBeiKon
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
-import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js";
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
 import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
@@ -420,7 +420,7 @@ export default function AuthGate() {
         // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
         // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
         profilVergessen(); startseiteBeiAbmeldung();   // 05.11 (Inhaber) : nach der Abmeldung immer erst die Startseite (lib/startAnsicht.js)
-        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
+        weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — le monde part avec la session · 09.11 Audit K4 G32 (31 #3) : le miroir aussi, départ voulu OU subi (après un rechargement, werteKontoAngleichen ne voit plus l'ancien compte)
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
         sitzungWarDa.current = false;
@@ -447,7 +447,7 @@ export default function AuthGate() {
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
       profilVergessen(); startseiteBeiAbmeldung();   // 05.11 : Startseite (lib/startAnsicht.js) · S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
-      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
+      weltVergessen(); weltRef.current = null; setWelt(null); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // 14.10 — et le monde choisi à la porte · 09.11 G32 : le miroir part avec la session morte (401)
       setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
     };
@@ -918,7 +918,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //
