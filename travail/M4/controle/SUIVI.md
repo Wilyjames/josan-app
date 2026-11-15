@@ -1324,3 +1324,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 07:55Z : rouge neuf m2-t12 à 95ba3e3d1e trouvé (A.mig), mon oubli → ECARTS ; remède = remettre 2 entrées ETAT-CIBLE (83/83) ; avis PERF : remède 1 après preuve edge, 2 et 4 d'abord.
 - 08:10Z : 380s : cerise archiv-weg = condition dure du gel 41/42 (code + 2 migrations en prod) ; egm3 wochenplan-schnell OUI M4 reçu. 41/42 sans push.
 - 08:17Z : ST-08 41 @bc61137f8c CONFORME (patch-id f359a7fad0, --check aktuell).
+- 08:22Z : 42 @afdcf3f32b CONFORME (arbre = merge-tree auto, --check aktuell).
