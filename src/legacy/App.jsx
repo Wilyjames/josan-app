@@ -199,7 +199,7 @@ import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
-import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
+// 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
 //  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
@@ -6695,7 +6695,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
                 {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls} title={tt(statusLabel(c.status))} aria-label={tt(statusLabel(c.status))}><span className="wm-sd"/></span>}
                 {/* n°160 : la marque se pose CONTRE le statut démenti — c'est
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
-                <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
+                {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
                   aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
@@ -10083,7 +10083,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 onClick={()=>uebOeffnen(bi,d)}>⇄ {tt("Übertragen")}{n?<span className="k2-ueb-n">{n}</span>:null}</button>;})()}
             {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
                 ICI, là où la valeur démentie continue de s'afficher. */}
-            <RichtigstellungMarke bezug={{weekTag:week.tag,bi,tag:d}}/>
+            {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
             {/* Konzept Optimierung 08.08 §3.1 — SCHICHT-BEREITSCHAFT : la
                 Schicht est-elle PRÊTE ? Score + niveau + ce qui est ouvert,
                 solutions comprises, dans le title. */}
