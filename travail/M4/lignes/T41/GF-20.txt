@@ -1,6 +1,6 @@
 # T41 · GF-20 (K23.13b : le Bericht joint les chiffres de la tuile ; sous koordination:bericht_kennzahlen) — lignes de src/legacy/App.jsx
 # Déposé par M2.a2-durch (couloir C1a). Source : feat/qcm-g1 @25a02790c4 (partie K23.13b), réécrite sur le gel ; reste de l'item sur m5/t41-c1a-2-1114.
-# Base des numéros : tête du gel 39 2e374e8ba3. On REMPLACE la ligne entière, on n'insère jamais.
+# Base des numéros : tête du 41 236aab66ff (ANCIENNE vérifiée, ligne entière ; identique à 2e374e8ba3). On REMPLACE la ligne entière, on n'insère jamais.
 # 1 lignes.
 
 ## ligne 6127 — GF-20
