@@ -1569,3 +1569,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Fiche setzen : motifs lus à leur ligne (regel.js:20 GESCHLOSSEN, :22 GLEICH, :96 ; repository.js:40 refus AUS).
 - kontrollen --pruefen : 3911 gestes, 0 faute, 0 à régénérer ; echtzeit aktuell.
 - À suivre (non bloquant, derrière AUS lohn:einstellungen) : setzen IDEMPOTENCE = rot au Sweep ; à nommer avant l'allumage de la clé (comme faktenGesehen).
+
+## 17:38Z — 42 @1ee2f2dad1 (ASM oas3) : CONFORME
+- Tête 42 = exactement 1ee2f2dad1, la branche DIAG des registres que j'ai contrôlée (rytd). Avance rapide depuis 449b0eb087.
