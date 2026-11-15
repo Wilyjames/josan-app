@@ -1,0 +1,21 @@
+# FIGÉE par M6.CTRL 2026-11-15T17:01:27Z contre le GEL du 41 m4/train41-cand-v2-1114 @643d1e3cc2 (DEMANDE M4 a213).
+# Mesure par commande : ls-tree supabase/migrations/ gel 41 contre gel 40 5fc8653fd6 → 19 ajoutées, 0 retirée, 0 modifiée.
+# Déjà au staging (M4 a213) et donc HORS liste : 20261115100000, 100100, 100200, 100300 (md5 213a545fab2b, cb3eb98deeae, 319f582227d8, 24c33d75b6cf).
+# Ordre de pose : ORDRE-SQL-40-41-42.md, train 41 (item 1 dans l'ordre des numéros : les 3 fichiers ne se citent pas). 433299 et 433312 ne sont pas dans la section : placés en fin, ordre des numéros, À CONFIRMER par A.mig (si A.mig les déplace, CTRL ré-ancre ; md5 inchangés).
+# DELETE/DROP : 432970 et 433230 = « drop table » en commentaire (retour arrière) ; 433010 = delete dans le corps de rechte_setzen (exécuté à l'appel, pas à la pose). Aucun autre. Paie par SQL : confirmation A.mig attendue.
+# md5 de chaque fichier au gel en fin de ligne.
+20261113432970_e7_k26_notation_dispo_zusammenfassung.sql  33535172aeb5
+20261113432980_e7_k27_6b_note_korrigieren_server.sql  7774508a6403
+20261113433010_e7_k1_ma_schutz_kontoart.sql  8f8d94e51c05
+20261113433210_f94_gf_fuehrerschein_standard.sql  bc14a17a5cbe
+20261113433220_g38_eine_fiche_ein_konto.sql  c19b44c3719d
+20261113433230_g42_kv_spiegel_fehler_alarm.sql  6881710fd23b
+20261113433260_m3_verlauf_seite_brut.sql  7460bd6ad5df
+20261113433305_p26_kvs_azkeinstellungen.sql  432bd79d2580
+20261113433270_a14_rechte_setzen_rollenname.sql  ef7cb9cbc187
+20261113433310_b5_urlaubkuerzung_entscheidung.sql  5dc29eda6433
+20261113433120_d6_ist_person_zuordnen.sql  23e4426b88a5
+20261113433297_t41_gf11_reparatur_freigabe_recht.sql  a0416ed9d6d8
+20261113433298_t41_uk09_waechter_glocke_nur_mit_recht.sql  80feca43c3df
+20261113433299_t41_st12_lohnkosten_je_baustelle.sql  eecdedc68f44
+20261113433312_vw05_kaskaden_art_mitarbeiter_entfernt.sql  c68e725d156f
