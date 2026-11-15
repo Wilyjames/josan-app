@@ -599,3 +599,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 05:30Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur. OUI à la forme de la migration 433312 (CTRL hrbr) : drop, add et validate dans une seule transaction, le COMMENT refait, et le script JS e9 aligné dans le même lot. Écrivain : allumage. VW-02 : l'épingle n471 est confiée à ba-18. Sauvegarde : attente du propriétaire.
+
+## 05:42Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur (un 500 passager de l'API des journaux, 0 au 2e essai). Migration 433312 en cours chez allumage @999897c881 ; il manque le script JS e9, signalé par M5. VW-02 n471 complété (ba-18 @c3f84a0426). Candidats : 41 @236aab66ff, 42 @5c9942f08a. Sauvegarde : attente du propriétaire.
