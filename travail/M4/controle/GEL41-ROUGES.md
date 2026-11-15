@@ -24,3 +24,13 @@ Rejoués SEULS (maxWorkers=1) : rouges sur 643d1e3cc2, VERTS sur la prod 9f6868d
 3. u-app1-w3 w3-umbenennen-adresse-nur-mit-recht : « adressSchluessel is not defined ». App.jsx l.8772 l'utilise et l'importe (l.34) ; le banc extrait la ligne sans l'import → défaut probable du banc. ← d9c0e7cda9 (lignes App.jsx vague 1, même commit que rollenlisten ⑥).
 4. wortlaut-507-ln-unterschrift-scroll ⑤ : la feuille CSS ne finit plus par un bloc « fin WORTLAUT N ». Cause pas encore trouvée (fin de styles.js : ${CSS_RESPONSIVE_GESAMT}+TABLET_CSS+QUALITAET_CSS). À diagnostiquer.
 Ancien (rouge aussi en prod, pas bloquant) : v10.loi ③c (document committé dérivé de sa source).
+
+## 17:29Z — tranche tr.018 : 5 ROUGES NEUFS de plus (seuls : rouges sur 643d, verts en prod)
+5. n124-keine-systemfenster ① : IstOhnePerson.jsx ouvre une fenêtre système (prompt/confirm/alert) ← 7e6cdbe0b0 (P17, même fichier que le 459).
+6. wortlaut-ein-klick ⑯ : la ligne « const down=… getFile » a changé (dateiLaden, 04-11, voulu) ← d9c0e7cda9. Épingle en retard.
+7. agenten-konf2-s37 ⑦ et 8. agenten-szenario-s37 ⑩ : sonstige → + nachmeldung/reklamation, siehtAltAntrag → istZeitMeldung ? … (T05, voulu) ← d9c0e7cda9. Épingles en retard (même famille que rollenlisten ⑥).
+9. s01-quellen-register ② : verlaufTabelle.js n'appelle plus rpc("verlauf_seite") ← ae6df3e1dc (VERLAUF F3/H1). Registre en retard ou vrai écart : à VERLAUF.
+CLASSEMENT des 9 (avec tr.016/017) :
+- A, épingle/banc en retard sur un changement voulu : 6, 7, 8, 3 (w3), 9 (à confirmer).
+- B, défaut du code neuf : 1+5 (IstOhnePerson.jsx : <select> natif + fenêtre système, 7e6cdbe0b0) ; 2 (433120 lève 40001, AUS).
+- C, cause inconnue : 4 (wortlaut-507 ⑤).
