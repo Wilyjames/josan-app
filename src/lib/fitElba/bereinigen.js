@@ -107,7 +107,7 @@ export function fitAufJahresende(verwaltung, ziel = FIT_JAHRESENDE) {
 }
 
 /** ③ Le doublon : deux fiches pour une personne (09.10, « Callicles Merlo
- *  Nietcho » de l'import et « Nietcho Callicles Merlo » plus ancienne). On
+ *  Nietcho » de l'import et « Mitarbeiter 25 » plus ancienne). On
  *  garde `behalten`, on y reporte les champs qu'elle n'a pas, on retire
  *  `weg`. Rien n'est écrasé : un champ déjà rempli garde sa valeur. */
 export function dubletteZusammenfuehren(stammdaten, behaltenId, wegId, felder = ["pin", "sprache", "vertrag", "notfallName", "notfallTel"]) {

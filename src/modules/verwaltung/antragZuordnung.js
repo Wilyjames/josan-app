@@ -3,7 +3,7 @@
 //
 //  L'Urlaub-Verwaltung rattachait les Anträge à un homme par son NOM : la
 //  fiche individuelle par `clean(a.name) === clean(m.name)` (sensible à la
-//  casse — « milan alder » ne retrouvait pas « Milan Alder »), le décompte
+//  casse — « milan alder » ne retrouvait pas « Mitarbeiter 90 »), le décompte
 //  des jours déclassés (`belegteTageAusFakten`) par `gleicherName`. Deux
 //  hommes au même nom se prenaient leurs Krank l'un à l'autre, et une
 //  saisie en minuscules faisait disparaître la demande de sa fiche.

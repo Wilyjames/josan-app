@@ -3077,7 +3077,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
 
 // ============================================================
 //  Seed DÉMO — recette réaliste, DEUX perspectives :
-//  · MA (Dorian Hellmann) : les 3 statuts visibles + le cycle Beleg.
+//  · MA (Mitarbeiter 115) : les 3 statuts visibles + le cycle Beleg.
 //    a1 eingereicht  → chip orange, « wird geprüft »
 //    a2 angenommen   → chip verte, Vorschlag 24,80 € / freigegeben 24,00 €,
 //                      transaction 24,00 € SANS Beleg → badge rouge

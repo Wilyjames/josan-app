@@ -5,7 +5,7 @@
 //  les dossiers par objet, et ce qui reste à clarifier. Le troisième ne se
 //  remplit que si Josan a PROPOSÉ des rattachements qu'un humain doit
 //  confirmer : « ce Tankbeleg appartient sans doute au chantier de Mannheim »,
-//  « ce scan de Leistungsnachweis est probablement celui de Dorian Hellmann
+//  « ce scan de Leistungsnachweis est probablement celui de Mitarbeiter 115
 //  pour mardi ». Sans proposition, le regard « Zu klären » s'ouvrait vide et
 //  ne montrait rien de ce qu'il sait faire.
 //

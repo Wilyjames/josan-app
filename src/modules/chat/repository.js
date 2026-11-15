@@ -1611,7 +1611,7 @@ export const chatRepository = seriellesRepository("chat:schreiben", _chatReposit
 });
 
 // ============================================================
-//  Seed DÉMO — Dorian Hellmann, 2 Schichten AVEC équipe → 2 chats de groupe
+//  Seed DÉMO — Mitarbeiter 115, 2 Schichten AVEC équipe → 2 chats de groupe
 //  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
 //  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
 // ============================================================

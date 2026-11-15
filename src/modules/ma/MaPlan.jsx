@@ -392,7 +392,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       //  SUR LA MÊME CARTE, ET AUCUN DES DEUX N'ÉTAIT LE BON JOUR.
       //
       //  `Math.floor(diff/864e5)` mesure une DURÉE, pas une distance de jours.
-      //  Mesuré sur l'écran de Dorian Hellmann, dimanche 23:55, pour une
+      //  Mesuré sur l'écran de Mitarbeiter 115, dimanche 23:55, pour une
       //  Schicht le mercredi 07:00 : la durée vaut 2 j 7 h, donc la carte
       //  titrait « IN 2 TAGEN » — c'est-à-dire mardi. Il est attendu mercredi.
       //

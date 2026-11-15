@@ -1265,7 +1265,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
 //
 //  Wortlaut (grand scénario n°8) : « Fahrgemeinschaft → dissoute /
 //  invalide ». Mesuré avant correction, sur FINALTEST-BAU-009 passée en
-//  Storniert avec une FG confirmée (Dorian Hellmann conducteur, Milan
+//  Storniert avec une FG confirmée (Mitarbeiter 115 conducteur, Milan
 //  Alder passager) :
 //
 //      maFgStatusAm(Dorian)  →  « fahrer »      (inchangé)
@@ -1321,7 +1321,7 @@ function stornoWirkungRoh(x, eintraege) {
  *  l'Einsatzplanung crée à la main — l'autre moitié du même écran, celle
  *  que le Fuhrpark lit. Sur une Schicht annulée à 01:29, la carte
  *  affichait encore, sans un mot : « 🚗 FINALTEST-BAU-007 · 05:30 ·
- *  Fahrer Dorian Hellmann · DA-AB 1070 · FINALTEST-MA-04 ». Deux hommes
+ *  Fahrer Mitarbeiter 115 · DA-AB 1070 · FINALTEST-MA-04 ». Deux hommes
  *  et une voiture de société pointés sur un chantier qui n'existe plus.
  *
  *  Une Fahrt n'a pas de statut : rien à basculer, donc rien à purger. On

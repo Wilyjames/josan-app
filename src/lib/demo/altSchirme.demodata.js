@@ -10,14 +10,14 @@
 //  ① LA BOÎTE DES ABTEILUNGEN (« Noch keine Nachricht von einem Mitarbeiter
 //    an deine Abteilung », sur neuf profils, et « Noch keine Nachricht » dans
 //    l'onglet Chat du Mitarbeiter). Les hommes de la démo écrivent à leur
-//    Abteilung, chacun avec une vraie question de chantier : Dorian Hellmann
+//    Abteilung, chacun avec une vraie question de chantier : Mitarbeiter 115
 //    demande à la Lohnbuchhaltung pourquoi son supplément de nuit manque, et
-//    la Lohnbuchhaltung lui RÉPOND (le fil montre les deux sens) ; Milan Alder
-//    signale au Kraftstoff que la carte carburant est refusée ; Timon Neuber
+//    la Lohnbuchhaltung lui RÉPOND (le fil montre les deux sens) ; Mitarbeiter 90
+//    signale au Kraftstoff que la carte carburant est refusée ; Mitarbeiter 84
 //    dit au Fuhrpark que le Crafter fait un bruit au freinage ; Bertil
 //    Bornemann demande à l'Unterkunft s'il garde sa chambre à Wiesloch ;
-//    Fabian Nack envoie à la Verwaltung la question de son permis qui expire ;
-//    Dorian Hellmann demande à la Fahrgemeinschaft s'il peut prendre Milan.
+//    Mitarbeiter 114 envoie à la Verwaltung la question de son permis qui expire ;
+//    Mitarbeiter 115 demande à la Fahrgemeinschaft s'il peut prendre Milan.
 //    Chaque message passe par la porte du chat (`senden`, et `dispoSenden`
 //    pour la réponse) : il sonne dans l'Abteilung comme un vrai message.
 //

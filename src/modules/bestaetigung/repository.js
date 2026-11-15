@@ -1041,12 +1041,12 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
-//    Dorian Hellmann  → bestätigt (vert, cohérent avec state:conf seedé)
-//    Timon Neuber     → pendeln (orange)
-//    Milan Alder      → abgelehnt + motif (rouge — colle à sa Krankmeldung)
-//    Fabian Nack      → bestätigt sur une ANCIENNE version → geändert (orange,
+//    Mitarbeiter 115  → bestätigt (vert, cohérent avec state:conf seedé)
+//    Mitarbeiter 84     → pendeln (orange)
+//    Mitarbeiter 90      → abgelehnt + motif (rouge — colle à sa Krankmeldung)
+//    Mitarbeiter 114      → bestätigt sur une ANCIENNE version → geändert (orange,
 //                       bandeau « Geändert » : Uhrzeit puis Ort modifiés)
-//    Bertil Bornemann → aucune réponse → offen (rouge « non répondu »)
+//    Mitarbeiter 71 → aucune réponse → offen (rouge « non répondu »)
 // ============================================================
 export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   if (!week || !week.tag) return;
@@ -1068,7 +1068,7 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   setz("Dorian Hellmann", "bestaetigt", {}, vor(26));
   setz("Timon Neuber", "pendeln", {}, vor(3));
   setz("Milan Alder", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
-  // Fabian Nack : confirmé AVANT la modification du plan → geändert.
+  // Mitarbeiter 114 : confirmé AVANT la modification du plan → geändert.
   const fn = E.filter((e) => e.name === "Fabian Nack");
   if (fn.length) {
     const schichten = {};
@@ -1081,7 +1081,7 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
     });
     conf2[wKey(week.tag, "Fabian Nack")] = { ts: vor(30), schichten };
   }
-  // Bertil Bornemann : volontairement absent → offen.
+  // Mitarbeiter 71 : volontairement absent → offen.
   sSet(CONF2_KEY, conf2);
   // ---- Retours WhatsApp en attente de validation (recette Einsatzleiter) :
   //   Timon — « Woche bestätigt » reçu APRÈS son pendeln → validable sans conflit.
