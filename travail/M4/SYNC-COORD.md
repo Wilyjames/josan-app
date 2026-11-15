@@ -566,3 +566,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 03:26Z · M4 modérateur (synchro)
 - err24 prod : 0. ln-a 3da7de938c : borne 305 → 306 OUI. Nom retiré de SUIVI.md l.862. Sauvegarde : attente du propriétaire.
+
+## 03:36Z · M4 modérateur (synchro)
+- err24 prod : 0. Noms : 0 occurrence sur le bus (M5 4cm2). La fusion du gel 40 est posée (41 @c7c8ed73a0, 42 @ddb910203e). Sauvegarde : attente du propriétaire. Rien à trancher.
