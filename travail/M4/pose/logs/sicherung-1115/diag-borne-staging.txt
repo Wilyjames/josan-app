@@ -1,0 +1,4 @@
+##### staging diag-borne-staging-1115.sql (3 requêtes)
+-- [1] [{"teil":0,"anzahl":51297,"stocke":10568740,"somme_elements":67107373,"texte":66780414,"plus_grosse_ligne":76739},{"teil":1,"anzahl":24405,"stocke":7068907,"somme_elements":42353807,"texte":42349959,"plus_grosse_ligne":41616}]
+-- [2] [{"anzahl":75702,"teile":2,"erstellt_am":"2026-11-15 02:32:13.714996+00","pg":"17.6","toast":"pglz"}]
+-- [3] [{"borne_session":"(vide → 67108864)"}]
