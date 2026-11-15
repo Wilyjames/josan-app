@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero · B10 : un bouton qui refuse dit pourquoi (banc src/__tests__/audit-knopf-ohne-grund.test.js) — mots deja a l ecran de ce fichier (l.137 et l.145 "Vorschau", l.137 "Grund (Pflicht)", l.138 la case "Ich habe die Änderung gelesen und will sie"), aucun calcul ni ecriture de paie touche
 import { heuteIso } from "../../../lib/dates.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -136,7 +136,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                         <input className="inp w-text" value={form.grund} onChange={(ev) => setForm({ ...form, grund: ev.target.value })} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} />
                         <button type="button" className="btn-ghost sm" onClick={() => vorschauRechnen(e)}>{tt("Vorschau")}</button>
                         {e.bestaetigen ? <label className="hint"><input type="checkbox" checked={form.bestaetigt} onChange={(ev) => setForm({ ...form, bestaetigt: ev.target.checked })} data-testid="lohn-einstellungen-bestaetigen" /> {tt("Ich habe die Änderung gelesen und will sie")}</label> : null}
-                        <button type="button" className="btn sm" disabled={laeuft || !vorschau || vorschau.fuer !== eingabeSchluessel(e) || !vorschau.ergebnis || !form.grund.trim() || (e.bestaetigen && !form.bestaetigt)} onClick={() => speichern(e)}>{tt("Speichern")}</button>
+                        <button type="button" className="btn sm" disabled={laeuft || !vorschau || vorschau.fuer !== eingabeSchluessel(e) || !vorschau.ergebnis || !form.grund.trim() || (e.bestaetigen && !form.bestaetigt)} title={laeuft ? tt("Wird gespeichert …") : (!vorschau || vorschau.fuer !== eingabeSchluessel(e) || !vorschau.ergebnis) ? tt("Zuerst die Vorschau rechnen") : !form.grund.trim() ? tt("Grund (Pflicht)") : (e.bestaetigen && !form.bestaetigt) ? tt("Zuerst die Änderung bestätigen") : ""} onClick={() => speichern(e)}>{tt("Speichern")}</button>
                       </div>
                       {e.warnung ? <p className="hint">⚠ {tt(e.warnung)}</p> : null}
                       {vorschau && vorschau.fehler ? <p className="hint rot">{vorschau.fehler.map(tt).join(" · ")}</p> : null}

@@ -15,7 +15,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; "Wird gespeichert …" et "Von liegt nach Bis" (audit/AuditParcours.jsx l.370 et l.366), "Nichts geändert" (unterkunft/UnterkunftHaeuser.jsx, dispoteam/komm/KommTeam.jsx)
 import {
   LN_ZEITRAUM, LN_ZEITRAUM_ARTEN, LN_ZEITRAUM_LABEL,
   lnZeitraumEinstellung, mitLnZeitraum, lnZeitraumAnzahl,
@@ -72,7 +72,7 @@ export default function LnZeitraumEinstellung({
       </span>
       {darfSchreiben && typeof mutiereStammdaten === "function"
         ? <button type="button" className="btn-prim" data-anker="lnw.ln-zeitraum-speichern" data-testid="lnz-speichern"
-          disabled={!kannSpeichern} onClick={speichern}>{tt("LN-Zeitraum speichern")}</button>
+          title={laeuft ? tt("Wird gespeichert …") : freiFalsch ? tt("Von liegt nach Bis") : !geaendert ? tt("Nichts geändert") : ""} disabled={!kannSpeichern} onClick={speichern}>{tt("LN-Zeitraum speichern")}</button>
         : <span className="empty-grund">{tt("Dieses Profil darf den LN-Zeitraum nicht ändern.")}</span>}
     </div>
   );
