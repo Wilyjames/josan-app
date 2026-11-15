@@ -1434,3 +1434,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 14:32Z · s4-kompass ac96065143 CONFORME ; 2e686643f9 (WORTLAUT-ABDECKUNG) : à régénérer sur l'arbre, pas à reprendre
 - ac96065143 (sur f6ce3dc4cb) : la garde « bekannt » passe de ENTSCHEIDUNG_REGELN à ENTSCHEIDUNG_REGELN ∪ SCHALTER_REGELN, soit exactement ce que résout regelVon (entscheidungen.js l.874 : REGEL_INDEX || schalterRegelVon). nk_bewertung_offen est une règle à interrupteur (l.1567, qm:nk_bewertung_offen). La garde suit le code de résolution, elle n'est pas affaiblie : une règle inconnue des deux listes reste refusée. 2 lignes, 0 expect retiré, E64 0. 45/45. À poser au 41.
 - 2e686643f9 (branche de prod) : WORTLAUT-ABDECKUNG.md régénéré ; la ligne 374 passe de « 40 » à « 39 », ce qui dépend de l'arbre. Comme JOUBAR et LIENS : au 42, il faut le RÉGÉNÉRER sur la tête du 42 (wortlaut-abdeckung.mjs), pas reprendre le commit.
+
+## 14:44Z · heritage ⑧ 4efc005ef6 (VERLAUF) CONFORME — mon « rouge d'app » de 14:26Z était FAUX
+- Le bouton « App-Cache leeren & neu laden » n'est pas perdu : au 41 @f6ce3dc4cb, il vit dans src/modules/dateien/SpeicherView.jsx (clearCache l.106, bouton l.160) ; App.jsx l'importe (l.14839) et le rend (l.5932, view « speicher »). Même texte qu'en prod (App.jsx l.14919 / l.14973). 5C-R1 l'a déplacé, c'est voulu.
+- 4efc005ef6 : 1 valeur de chaîne dans HERITAGE-LAUF-4.json (datei App.jsx → SpeicherView.jsx). heritage 12/12. E64 0. À poser au 41.

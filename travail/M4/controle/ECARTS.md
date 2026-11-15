@@ -572,3 +572,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 12:26Z · CTRL n'a pas vu 3 rouges neufs au 41 (urgence-1410 ③, szenario.27b C1, rollenlisten ⑥)
 - Mes contrôles du 41 ont pris des jeux de bancs ciblés par commit, jamais la suite entière contre la prod. Les bancs qui épinglent par texte un fichier touché, mais sans le citer par son chemin dans le même module, ont échappé.
 - Règle : avant la tête finale du 41, un passage complet en tranches (moins de 590 s chacune) à la tête ET en prod 9f6868d3eb, avec la liste des rouges écrite des deux côtés ; un rouge n'est « ancien » que s'il est rouge en prod.
+
+## 14:44Z · CTRL a annoncé un « ROUGE D'APP » (heritage ⑧, clearCache) sans chercher où le symbole était parti
+- J'ai cherché clearCache dans App.jsx seul. Le bouton avait été déplacé dans SpeicherView.jsx (5C-R1), avec le même texte. Ma question a fait courir VERLAUF et M4 pour rien.
+- Règle : avant d'annoncer qu'un symbole est perdu, un git grep sur tout src à la tête, puis comparer avec la prod.
