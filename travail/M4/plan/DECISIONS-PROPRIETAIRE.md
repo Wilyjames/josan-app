@@ -713,3 +713,11 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 12:43:43Z · PROD FAITE — lot M3 (carte S01 b17e98cc9a + lecture porte/reste ensemble 4f39795d54)
 - Phrase du propriétaire. Prod 12:43:19Z. PERF mesure le gain de 4f39 ; s'il n'y en a pas, on le retire. Cerises 41/42 ciblées : b17e98cc9a, 4f39795d54.
+
+## 12:48Z · Le propriétaire : « J'ai ouvert l'app, c'est rapide » (après la prod 12:43Z) ; DÉCIDÉ (M4) — chaîne du chat
+- Cause trouvée par M3.urgence au journal d'API (j9l2) : la boîte des Abteilungen du chat relit ≈960 fils candidats par lots de 60, EN SÉRIE (16 lots, ≈6,5 s). 78667294d8 : lots 6 à la fois → staging posé ; prod sur la phrase du propriétaire.
+- (a) ne plus relire les ≈940 fils qui n'existent pas (croire le bilan serveur pour « absent ») : OUI à coder par M3.urgence, VERDICT CTRL sur la règle « unsicher » avant la pose.
+- (b) sortie rapide serveur pour clés absentes : NON (M3 lui-même le déconseille, 2gz8).
+- (c) state:dokumente par la porte (7,3 Mo, 1,4-1,65 s serveur par lecture contre 60 ms au bloc) : M3.urgence étudie un remède SERVEUR qui garde la lecture en lignes (ordre « tout ligne par ligne »), mesure à l'appui ; pas d'extinction sans le propriétaire.
+- material en prod 12:42:52Z par M3.urgence : 116/116 domaines lus en lignes.
+- sceaux-morts-aucun-de-plus ② (rouge sur la base et au 41) : M6 l'attribue à une fenêtre qui a le staging (cellules côté écran à rejouer).
