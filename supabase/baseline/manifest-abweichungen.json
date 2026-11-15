@@ -1620,6 +1620,9 @@
       "spalte:e7_432970_zusatz.aufgehoben_am",
       "spalte:e7_432970_zusatz.aufgehoben_von",
       "spalte:e7_432970_zusatz.id"
+    ],
+    "20261115100300": [
+      "koerper:kv_zeilen_lesen(p_keys text[])"
     ]
   },
   "jamais": {
