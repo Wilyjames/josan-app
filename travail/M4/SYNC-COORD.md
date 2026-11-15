@@ -678,3 +678,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 : NAV37 revenue, RENDU visuel ~21:15Z.
 - 44 : NOMS-1 c1834bcb8c CONFORME ; H abandonné ; NOMS-A OUI ; B/C/D lancé (prénom + nom, src). Question au propriétaire : démo réelle ou fictive.
 - Perf : trou 2,9 s pas dû à 546b (M3). Prod : err24 0, téléphone 0.
+
+## Synchro M4 21:39Z
+- 41 : rejeu 57/73 à 21:14Z, 0 rouge neuf ; verdict ~22:30Z.
+- 42 @32654c5e88 CONFORME (C11/C12/B10) ; 3 réserves NAV37 → VERLAUF ; H9 EIN = perf:ma_heute_wartet → NAV37.
+- 44 : ROLLEN CONFORME (tamis retiré) ; NOMS-A p1 CONFORME, p2 option (2) (lecture de la seule ligne dispo:import_namen) ; démo @2f5dc17e2c.
+- Prod : err24 3 info + 1 « Invalid login credentials » (mot de passe mal tapé) ; téléphone 19 paires.

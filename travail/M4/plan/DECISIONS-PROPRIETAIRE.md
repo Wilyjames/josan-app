@@ -803,3 +803,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 21:17Z M4 : 44 ROLLEN @0ba29f945b CONFORME ; réserve tamis fuel → (b) retiré (comportement exact). 42 : 3 réserves NAV37 (motif date manquante, 9 px DatumFeld, motif parcours.baustelle) corrigées au 42 par VERLAUF, visuel NAV37 après.
 
 - 21:33Z M4 : NOMS-A p2 → (a) : garde okt l.87 + 1 requête exacte (select dispo:import_namen / dispo:import_alias_aus_daten), mutant rouge. H9 sous EIN = perf:ma_heute_wartet (PERF). 42 @32654c5e88 CONFORME.
+
+- 21:39Z M4 : NOMS-A p2 — correction de 21:33Z : IMPORT_KONFIG_SQL ne lit que la ligne dispo:import_namen ; read_from lu par le chemin existant de --schluessel-liste (option 2 CTRL u8ch).
