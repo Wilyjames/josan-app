@@ -4,6 +4,7 @@
 # Ordre de pose : ORDRE-SQL-40-41-42.md, train 41 (item 1 dans l'ordre des numéros : les 3 fichiers ne se citent pas). 433299 et 433312 ne sont pas dans la section : placés en fin, ordre des numéros, À CONFIRMER par A.mig (si A.mig les déplace, CTRL ré-ancre ; md5 inchangés).
 # DELETE/DROP : 432970 et 433230 = « drop table » en commentaire (retour arrière) ; 433010 = delete dans le corps de rechte_setzen (exécuté à l'appel, pas à la pose). Aucun autre. Paie par SQL : confirmation A.mig attendue.
 # md5 de chaque fichier au gel en fin de ligne.
+# CONFIRMÉE par A.mig 2026-11-15T17:07:16Z (bus 5aog) : ordre tel quel, md5 recalculés identiques ; 0 DELETE à la pose ; 0 paie par SQL. Seule dépendance : 433270 après 433010 (respecté). Pose hors suite acceptée (28yn A(a)).
 20261113432970_e7_k26_notation_dispo_zusammenfassung.sql  33535172aeb5
 20261113432980_e7_k27_6b_note_korrigieren_server.sql  7774508a6403
 20261113433010_e7_k1_ma_schutz_kontoart.sql  8f8d94e51c05

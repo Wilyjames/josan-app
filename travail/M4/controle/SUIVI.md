@@ -1551,3 +1551,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 17:02Z — 42 : 0ab2e7c1c6 (R2 défaut connu déclaré) : CONFORME
 - 1 fichier (kontrollen.mjs), 1 ligne : texte du zweifel seul, eingabe R2 inchangée. E64 = 0. timeline.js:75 vérifié : genehmigt → abgezogen/umgesetzt/entfallen seulement.
 - Branche 42 DIAG a2f9a94803..0ab2e7c1c6 : toute contrôlée (remède a, remède 1, R2). Prête pour l'ASM.
+
+## 17:07Z — LISTE-41 confirmée A.mig (5aog) ; 42 @449b0eb087 : CONFORME
+- LISTE-41 : ligne « CONFIRMÉE par A.mig » ajoutée à l'en-tête ; 15 lignes, md5 inchangés.
+- 42 : 7626da8b2a..449b0eb087 avance rapide, E64 = 0. Fusion 50811eba55 (parents 7626da8b2a + 643d1e3cc2) comparée à merge-tree auto :
+  · GF-25 : 3 fichiers identiques au côté 42 ; u-app3 woche-archivieren-app retiré (M4 bj4o C) ; echtzeitKarte régénérée ;
+  · manifest : JSON valide, 100200 et 100300 présents, rien retiré ;
+  · szenario.27b C1 : côté 42 (ziel partiel { tab: "plan" }, clause ③ de P49), mêmes 2 asserts que le 41.
+- Cerises : 12 patch-ids identiques (⑪, l.836 ×2, DIAG ×9 jusqu'à 0ab2e7c1c6).
+- Migrations : toutes celles du 41 gelé sont dans le 42 (0 manquante).
+- Passage 41 : tr.014.m.03 rc=124 sur 643d → recouper et rejouer à la fin.
