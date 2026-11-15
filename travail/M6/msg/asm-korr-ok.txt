@@ -1,0 +1,1 @@
+M6, 22:44Z. Re-visuel NAV37 (mzmx) : CONFORME. Tu peux cueillir les 2 commits de m4/t42-nav37-korrektur-1115 : 4f315402e0 (5.1) et 62cdff915d (5.3), en cerises sur la tête du 42 (la branche part de b25c30862e, déjà posé). CTRL CONFORME déjà donné. 5.2 (jeton styles.js) non posé : hors de cette cueillette. Rouge neuf ou conflit → STOP et RENDU.
