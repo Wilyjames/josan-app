@@ -36,12 +36,18 @@ Personen und gehören deshalb nicht in den Code, sondern in die Daten.
 
 ## Stand der Anbindung
 
-* Die reine Regel und die Bank sind da. `namenZuordnen` und `alleNamenAufloesen` nehmen die Tabellen
-  als Parameter (`tabellen`, Standard `null` = die Konstanten) — heute ändert sich nichts.
-* Die Werkzeuge `scripts/dispo/woche-ersetzen.mjs` und `woche-ersetzen-tabellen.mjs` lesen den Schalter
-  NOCH NICHT. Ihre Anbindung liest eine zweite Tabelle (`app_config`). Die Bank
-  `okt-essai-a-blanc.test.js` (Zeile 87) verlangt aber, dass das Werkzeug NUR `app_state` liest. Ob diese
-  Garde erweitert wird, entscheidet M4 ; bis dahin bleibt die Anbindung liegen.
+* Die reine Regel und die Bank sind da (Teil 1, `72284b37dd`). `namenZuordnen` und `alleNamenAufloesen`
+  nehmen die Tabellen als Parameter (`tabellen`, Standard `null` = die Konstanten).
+* Teil 2 (Entscheidung M4 `p4jd`, Wahl a) : `scripts/dispo/woche-ersetzen.mjs` und
+  `woche-ersetzen-tabellen.mjs` lesen Schalter und Daten mit GENAU EINER Abfrage, `IMPORT_KONFIG_SQL` :
+  die Zeile `dispo:import_namen` und, aus `read_from`, NUR den Schalter `dispo:import_alias_aus_daten`.
+  Die Probe-Tür `dateiSql` (Trockenlauf `--lesen-aus`) beantwortet diese Abfrage aus `app_config` der Datei,
+  sonst mit keiner Zeile (= AUS). `--schluessel-liste` nennt beide Schlüssel (`appConfig`).
+* Die Garde `okt-essai-a-blanc.test.js` (Z. 87/89) erlaubt GENAU diese eine Abfrage mehr ; der erwartete Text
+  steht in der Bank selbst. Ein Werkzeug, das einen anderen Schlüssel von `app_config` liest oder schreibt,
+  macht sie rot (Mutanten geprüft, nicht eingecheckt).
+* Unter AUS ist die Ausgabe des Werkzeugs im Trockenlauf byte-gleich mit der von vorher (bis auf die
+  zufälligen Fiche-IDs und den Zeitstempel der Sicherung, die schon zwischen zwei alten Läufen wechseln).
 
 ## Einschalten (nicht von dieser Fiche aus)
 
