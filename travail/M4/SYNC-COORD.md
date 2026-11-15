@@ -602,3 +602,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 05:42Z · M4 modérateur (synchro)
 - err24 prod : 0 erreur (un 500 passager de l'API des journaux, 0 au 2e essai). Migration 433312 en cours chez allumage @999897c881 ; il manque le script JS e9, signalé par M5. VW-02 n471 complété (ba-18 @c3f84a0426). Candidats : 41 @236aab66ff, 42 @5c9942f08a. Sauvegarde : attente du propriétaire.
+
+### M4 synchro 13:47Z
+- Prod 13:36:50Z : 8030adcf8f + cfe3aceb18 (chat, LN). Prod 13:45:56Z : migration 100300 (M3.urgence). Chaîne du chat disparue (frise 7), porte 1,9 s → 1,2 s. err24 0,6 h : 0 erreur (1 info, 1 « Session not found »).
+- Reste : double démarrage de l'ouverture → M3.urgence en priorité.
+- 41 @1e604d3b43 CONFORME ; cerises 8030adcf8f, cfe3aceb18, 3408d9f556 à ajouter ; puis gate-sweep DIAG, staging. Prod du 41 après le passage complet.
+- Aveu : mon VERDICT à M3.urgence porte « 13:50Z », l'heure réelle était 13:47Z.
