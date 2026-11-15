@@ -550,3 +550,8 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - NOMS SUR LE BUS (incident M5 la80) : SUIVI.md l.862 (écrit par M4) citait un nom de persona de démo. Il est RETIRÉ à 03:26Z. Le message 4smh d'allumage citait 3 noms : sa copie est à nettoyer par son écrivain. L'historique git n'est PAS réécrit (pas de force-push, règle dure) ; c'est noté comme écart.
 - Rappel à TOUTES les fenêtres : aucun nom de personne, même pour dire qu'une personne est absente. On écrit des rôles ou des ids.
 - Les prénoms du Drehbuch dans kontrollen.mjs du 41 (l.2448-2453) sont antérieurs : inscrits dans TROUS (NOMS-KONTROLLEN-DREHBUCH), à remplacer par des rôles dans un lot suivant.
+
+## 04:55Z · VW-05 part 3 — DÉCIDÉ (M4 modérateur)
+- VW-05 RESTE au 41. Pas de départ au 42 (RÈGLE DES TRAINS : le conflit se règle tout de suite par une fenêtre ; ce n'est pas un cas de force majeure).
+- Élargissement des 2 gardes exactes (e9-status-check-4 l.153 ; hotfix-kaskade-tour6 l.359 RB5) : OUI ou NON sur preuve. Il faut la raison de chaque ligne, la preuve dans les deux sens que c'est le seul ajout, et pour RB5 la preuve qu'il n'y a AUCUN déclencheur automatique (seulement un geste de l'utilisateur). Vérifier aussi kaskaden.werte l.145 pour l'art de la cascade Verwaltung.
+- L'ASM pose P37 + VW-18 pendant ce temps. Le gel 41 attend VW-05.
