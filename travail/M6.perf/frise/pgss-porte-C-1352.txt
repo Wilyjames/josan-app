@@ -1,0 +1,93 @@
+# relevé C, prod, 13:52:01Z (kit corrigé de PERF). Couvre 8030+cfe3 (13:36:50Z) ET 100300 (13:45:56Z).
+[
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen_versioniert",
+  "calls": 76180,
+  "total_ms": "3048427",
+  "moy_cumul_ms": "40.0",
+  "ecart_ms": "223.3",
+  "max_ms": "7836"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 55321,
+  "total_ms": "6626369",
+  "moy_cumul_ms": "119.8",
+  "ecart_ms": "360.9",
+  "max_ms": "7953"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_zeilen_lesen",
+  "calls": 35204,
+  "total_ms": "4784477",
+  "moy_cumul_ms": "135.9",
+  "ecart_ms": "214.9",
+  "max_ms": "4703"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "chat_faden_bilanz",
+  "calls": 7319,
+  "total_ms": "453972",
+  "moy_cumul_ms": "62.0",
+  "ecart_ms": "164.1",
+  "max_ms": "1358"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 75,
+  "total_ms": "4659",
+  "moy_cumul_ms": "62.1",
+  "ecart_ms": "82.4",
+  "max_ms": "379"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 34,
+  "total_ms": "1480",
+  "moy_cumul_ms": "43.5",
+  "ecart_ms": "33.4",
+  "max_ms": "133"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 8,
+  "total_ms": "676",
+  "moy_cumul_ms": "84.5",
+  "ecart_ms": "117.4",
+  "max_ms": "369"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 8,
+  "total_ms": "122",
+  "moy_cumul_ms": "15.2",
+  "ecart_ms": "6.7",
+  "max_ms": "29"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "chat_faden_bilanz",
+  "calls": 7,
+  "total_ms": "18267",
+  "moy_cumul_ms": "2609.5",
+  "ecart_ms": "84.8",
+  "max_ms": "2803"
+ },
+ {
+  "releve": "2026-11-15 13:52:01.472229+00",
+  "fonction": "kv_tabellen_lesen",
+  "calls": 7,
+  "total_ms": "1",
+  "moy_cumul_ms": "0.1",
+  "ecart_ms": "0.1",
+  "max_ms": "0"
+ }
+]
