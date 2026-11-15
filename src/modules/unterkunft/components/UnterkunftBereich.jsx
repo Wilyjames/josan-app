@@ -18,7 +18,7 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
-import { REGELN_STANDARD } from "../logic.js";
+import { REGELN_STANDARD } from "../logic.js"; import { ukSchreibRechte } from "../ukSchreibRechte.js";   /* UK-07 · 14.11.2026 : la surcharge des Stammdaten descend aux onglets (AUS unterkunft:schreibrechte) */
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
@@ -56,7 +56,7 @@ import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baus
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null }) {
+  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null, schreibRechte = null }) { const ukRechte = ukSchreibRechte(schreibRechte);   /* UK-07 (08-B7/B8) : AUS → null, l'onglet juge comme hier */
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
+      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
@@ -321,9 +321,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              tableau vide : sinon la reevaluation dirait « la maison a disparu »
              alors qu elle n a rien lu. */
           zuordnungen={qZ.isSuccess ? zuordnungen : null}
-          kraftstoffWerte={kraftstoffWerte} drole={drole} />}
+          schreibRechte={ukRechte} kraftstoffWerte={kraftstoffWerte} drole={drole} />}
       {alleGeladen && seg === "uebersicht" &&
-        <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+        <UnterkunftUebersicht schreibRechte={ukRechte} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
           // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
           // ses sources ont abouti. `isSuccess` et non `!isLoading` : une
@@ -342,21 +342,21 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
-          toast={toast} akteur={akteur} drole={drole}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte}
           fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
-          regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}
       {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
+          drole={drole} schreibRechte={ukRechte} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} schreibRechte={ukRechte} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
     </div>
   );
 }
