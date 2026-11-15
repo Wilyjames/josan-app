@@ -93,7 +93,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, inNamenListe, namenTabellenAusZeilen, IMPORT_KONFIG_SQL, IMPORT_NAMEN_KEY, IMPORT_ALIAS_SCHALTER } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, inNamenListe, namenTabellenAusZeilen, IMPORT_KONFIG_SQL, IMPORT_NAMEN_KEY } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen, schreibReihenfolge } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
@@ -154,7 +154,7 @@ export function schluesselListe(tag) {
   return { appState: [...new Set(["plan:index", "app:stammdaten", `plan:week:${tag}`, ...umschluesselnZuLesen(tag)])],
     //  Le plan à blanc n'appelle aucune RPC : plan_woche_lesen n'est appelée
     //  que par l'écriture des tables (--anwenden), refusée avec --lesen-aus.
-    rpc: [], appConfig: [IMPORT_NAMEN_KEY, `read_from.${IMPORT_ALIAS_SCHALTER}`] };   // NOMS-A : la seule lecture d'app_config (IMPORT_KONFIG_SQL)
+    rpc: [], appConfig: [IMPORT_NAMEN_KEY] };   // NOMS-A : la seule lecture d'app_config (IMPORT_KONFIG_SQL) ; l'interrupteur est DANS cette ligne (an:true)
 }
 
 async function lesen(welt, key) {

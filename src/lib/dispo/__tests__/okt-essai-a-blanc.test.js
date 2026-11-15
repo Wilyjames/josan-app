@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
 import * as XLSX from "xlsx";
-import { packWeek } from "../../woche.js"; const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen' union all select key, jsonb_build_object('dispo:import_alias_aus_daten', value -> 'dispo:import_alias_aus_daten') as value from public.app_config where key = 'read_from'";   // NOMS-A : la requête attendue, ÉCRITE ICI (pas importée) — un code qui l'élargit rend la garde rouge
+import { packWeek } from "../../woche.js"; const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen'";   // NOMS-A : la requête attendue, ÉCRITE ICI (pas importée) — un code qui l'élargit rend la garde rouge
 import { main, dateiSql, schluesselListe, ANWENDEN_FREIGEGEBEN } from "../../../../scripts/dispo/woche-ersetzen.mjs";
 
 const TAG = "12.10-18.10.26";

@@ -382,24 +382,24 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true,
 }
 
 // ============================================================
-//  NOMS-A (train 44, décision M4 cgu2, 15.11.2026) — LES 4 TABLES DE NOMS
-//  DE L'IMPORT SORTENT DU CODE, DERRIÈRE UN INTERRUPTEUR.
-//  read_from["dispo:import_alias_aus_daten"] = "an" : les tables viennent de
-//  la ligne app_config « dispo:import_namen » (JSON versionné, version 1) et
-//  les constantes ci-dessus ne servent plus. AUS (défaut) : les constantes,
-//  mot pour mot (repli). EIN sans donnée valable : erreur claire, l'import
-//  s'arrête — jamais de retour silencieux au repli. Les constantes restent
-//  dans le code jusqu'à l'allumage. Remplir la donnée en prod est un UPDATE
-//  qui demande la phrase du propriétaire. Fiche : docs/schalter/dispo-import-alias-aus-daten.md
+//  NOMS-A (train 44, décisions M4 cgu2 + anl2, 15.11.2026) — LES 4 TABLES DE
+//  NOMS DE L'IMPORT SORTENT DU CODE, DERRIÈRE UN INTERRUPTEUR QUI VIT DANS LA
+//  DONNÉE ELLE-MÊME (pas dans read_from). Une seule lecture, une seule clé :
+//  la ligne app_config « dispo:import_namen » = {"version":1,"an":true,…}.
+//  Pas de ligne, ou « an » absent / différent de true : AUS = les constantes
+//  ci-dessus, mot pour mot (repli). an:true avec une donnée mal formée :
+//  erreur claire, l'import s'arrête — jamais de retour silencieux au repli.
+//  Les constantes restent dans le code jusqu'à l'allumage. Allumer = écrire la
+//  ligne en prod, ce qui demande la phrase du propriétaire.
+//  Fiche : docs/schalter/dispo-import-alias-aus-daten.md
 // ============================================================
-export const IMPORT_ALIAS_SCHALTER = "dispo:import_alias_aus_daten";
 export const IMPORT_NAMEN_KEY = "dispo:import_namen";
-export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen' union all select key, jsonb_build_object('dispo:import_alias_aus_daten', value -> 'dispo:import_alias_aus_daten') as value from public.app_config where key = 'read_from'";   // les SEULES deux clés : la donnée, et ce seul interrupteur de read_from
+export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen'";
 
 /** Les 4 tables : sous AUS les constantes (repli), sous EIN la donnée validée. */
 export function namenTabellen(daten, an) {
   if (!an) return { namenEntschieden: NAMEN_ENTSCHIEDEN, fichesAnlegen: FICHES_ANLEGEN, ohneFiche: OHNE_FICHE, offenBleiben: OFFEN_BLEIBEN };
-  const fehler = (w) => { throw new Error(`${IMPORT_NAMEN_KEY} : ${w} — Import gestoppt (${IMPORT_ALIAS_SCHALTER} ist EIN).`); };
+  const fehler = (w) => { throw new Error(`${IMPORT_NAMEN_KEY} : ${w} — Import gestoppt (an: true).`); };
   if (!daten || typeof daten !== "object" || Array.isArray(daten)) fehler("Daten fehlen");
   if (daten.version !== 1) fehler(`Version ${daten.version} unbekannt`);
   const liste = (k) => (Array.isArray(daten[k]) ? daten[k] : fehler(`Feld ${k} fehlt`));
@@ -411,12 +411,15 @@ export function namenTabellen(daten, an) {
   return Object.freeze({ namenEntschieden: fr(ne), fichesAnlegen: fr(fa), ohneFiche: fr(of), offenBleiben: fr(ob) });
 }
 
-/** Les lignes de IMPORT_KONFIG_SQL ([{ key, value }]) → les 4 tables. Aucune ligne = AUS. */
+/** Les lignes de IMPORT_KONFIG_SQL ([{ key, value }]) → les 4 tables. Pas de ligne, ou an ≠ true = AUS.
+ *  Une valeur illisible (texte qui n'est pas du JSON) ne dit pas son « an » : erreur, jamais AUS par défaut. */
 export function namenTabellenAusZeilen(zeilen) {
-  const wert = (k) => { const z = (zeilen || []).find((r) => r && r.key === k); if (!z) return null; try { return typeof z.value === "string" ? JSON.parse(z.value) : z.value; } catch { return undefined; } };
-  const rf = wert("read_from");
-  const an = !!(rf && typeof rf === "object" && rf[IMPORT_ALIAS_SCHALTER] === "an");
-  return namenTabellen(an ? wert(IMPORT_NAMEN_KEY) : null, an);
+  const z = (zeilen || []).find((r) => r && r.key === IMPORT_NAMEN_KEY);
+  if (!z || z.value == null) return namenTabellen(null, false);
+  let wert = z.value;
+  if (typeof wert === "string") { try { wert = JSON.parse(wert); } catch { throw new Error(`${IMPORT_NAMEN_KEY} : Wert unlesbar (kein JSON) — Import gestoppt.`); } }
+  const an = !!(wert && typeof wert === "object" && !Array.isArray(wert) && wert.an === true);
+  return namenTabellen(an ? wert : null, an);
 }
 
 /** Le même test que `istOhneFiche`/`istOffenBleiben`, sur une liste donnée. */
