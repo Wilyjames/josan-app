@@ -14,7 +14,7 @@
 // Interrupteur AUS par défaut : `entmaskiert` rend alors l'objet REÇU, au même
 // octet — le défaut d'aujourd'hui, nom masqué compris. Fiche :
 // docs/schalter/verwaltung-medizin-name-bewahren.md
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // 15.11.2026 · VERLAUF n°4 (t40-regel-graph-rein) : le drapeau se lit par le LECTEUR PUR de src/lib/schalterKarte.js, posé par backendFlag.js (readFromKarte) — mêmes valeurs, même contrat (carte[clé] === "an"), plus aucun chemin statique vers le magasin depuis le graphe de la règle. Comme P76. Ligne REMPLACÉE : le compte de lignes ne bouge pas.
 
 export const MEDIZIN_NAME_BEWAHREN_SCHALTER = "verwaltung:medizin_name_bewahren";
 

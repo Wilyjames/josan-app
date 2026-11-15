@@ -21,7 +21,7 @@ import { tt } from "../../i18n.js";
 // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
 import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
 import { naehe } from "../../lib/geoNaehe.js";
-import { schalterAn } from "../../data/backendFlag.js";   // UK-05 : unterkunft:miete_anteilig (AUS)
+import { schalterAn } from "../../lib/schalterKarte.js";   // UK-05 : unterkunft:miete_anteilig (AUS)   // 15.11.2026 · VERLAUF n°4 (t40-regel-graph-rein) : le drapeau se lit par le LECTEUR PUR de src/lib/schalterKarte.js, posé par backendFlag.js (readFromKarte) — mêmes valeurs, même contrat (carte[clé] === "an"), plus aucun chemin statique vers le magasin depuis le graphe de la règle. Comme P76. Ligne REMPLACÉE : le compte de lignes ne bouge pas.
 
 /* ------------------------------------------------------------
  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,

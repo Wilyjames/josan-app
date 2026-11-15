@@ -7,7 +7,7 @@
 //   ZF-m3 · la pause déclarée et vérifiée fait foi sur le LNW (sinon la règle, marquée « prévue ») ;
 //   ZF-m5 · un Krank accordé puis repris prévient l'Einsatzleitung (Schichten planifiées).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // 15.11.2026 · VERLAUF n°4 (t40-regel-graph-rein) : le drapeau se lit par le LECTEUR PUR de src/lib/schalterKarte.js, posé par backendFlag.js (readFromKarte) — mêmes valeurs, même contrat (carte[clé] === "an"), plus aucun chemin statique vers le magasin depuis le graphe de la règle. Comme P76. Ligne REMPLACÉE : le compte de lignes ne bouge pas.
 
 export const ZF_MINEURS_SCHALTER = "zeit:zf_mineurs";
 /** L'interrupteur, lu sans jamais jeter (hors session : AUS). */
