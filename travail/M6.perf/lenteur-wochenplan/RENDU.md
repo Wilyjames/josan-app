@@ -24,3 +24,17 @@ REMÈDE, du plus gros gain au plus petit (aucun code avant ton OUI) :
 3. La chaîne sentinelle pendant la frappe (5 allers en série, ≈ 1,5 s) : ne pas écrire de constat pendant la saisie, ou l'écrire en une fois et en différé. Gain : −4 allers par geste de saisie.
 4. Le clic (a) : 4 allers en série → 2 (verlauf_seite ×2 en un appel ; conf2 servie par la porte). Gain : ≈ −0,6 s.
 Mesures à refaire avant chiffrage ferme : (b) toutes les frappes, (c) une case qui écrit plan:week, (d) le journal edge de 5 min.
+
+AJOUT 07:53Z — (d) relu sur le journal edge prod 07:00-07:50Z (M6, ygq2). La piste « rejeu 10 s » est ÉCARTÉE : aucune écriture avant les salves de 07:04-07:06, et les écarts sont irréguliers.
+CE QUE SONT LES SALVES (prouvé par la forme des requêtes) :
+ S1. Un DÉMARRAGE COMPLET de l'app, reconnaissable à GET app_state in.(app:demoglobal,plan:index) (App.jsx l.1501, flaggeUndIndex), suivi de toute la chaîne de boot. 6 démarrages en 50 min, dont DEUX DOUBLES à 4-5 s d'écart (07:04:06 puis 07:04:11 ; 07:23:23 puis 07:23:28). Chaque ouverture coûte donc 2 boots : l'app monte deux fois (rechargement de page ou remontage d'App après l'auth).
+ S2. Le FILET : App.jsx l.1824, versionsTout toutes les 2 min (07:08:00.082 et 07:10:00.091, GET app_state?updated_at=gt…), ET à chaque retour au premier plan (visibilitychange → toutTick({sichtbar:true}), l.1825). Au téléphone, chaque retour dans l'app = une salve. D'où des écarts irréguliers. Avec sichtbar:true, TOUTES les racines React Query sont invalidées (versionsTout.js l.51-52 : le saut des racines temps réel ne vaut que hors sichtbar) ⇒ tout l'écran se relit.
+ S3. Dans ces salves, l'index des semaines est lu DEUX FOIS en même temps (07:08:00.224 et .363 : plan:index ×2, plan_wochen ×2), sans partage de la lecture en vol, puis 6 plan_woche_lesen PARTENT DANS LA MÊME ms (07:06:05.179 ; 07:08:00.44-.48) : 6 semaines lues une par une au lieu d'un seul plan_wochen_lesen groupé.
+ S4. plan:week:28.08-03.09.56 (année 2056) est lu à chaque boot, par une requête à part (5 fois). C'est une semaine fantôme dans plan:index (faute de saisie de l'année ?), et elle coûte 1 aller par boot. Donnée à faire vérifier par M4 (SELECT), sans rien supprimer.
+
+REMÈDE REVU, du plus gros gain au plus petit (aucun code avant ton OUI) :
+ 1. Le double boot (S1) : trouver pourquoi App monte deux fois (07:04:06/11, 07:23:23/28). Gain : −1 boot complet par ouverture, soit ≈ −50 % des requêtes à l'ouverture (325/min → ≈ 160). C'est à mesurer au banc avec un compte téléphone ; je ne l'ai pas encore reproduit.
+ 2. Le retour au premier plan (S2) : ne relire que les clés dont la version a changé (aenderungenSeit le donne déjà), et ne plus invalider toutes les racines quand le temps réel est connecté. Gain : une salve par retour dans l'app au téléphone → quelques requêtes ciblées.
+ 3. S3 : une seule lecture d'index en vol, et les semaines relues en UN plan_wochen_lesen. Gain : 6+2 → 1+1 requêtes par salve, et un seul rendu au lieu de 6.
+ 4. Le rendu de PlanEdit (677 ms d'un bloc à CPU ×4) : ne pas remonter la semaine si la version reçue est la même.
+ 5. La chaîne sentinelle pendant la frappe (4 allers en série) ; S4 (une requête par boot, donnée à vérifier).
