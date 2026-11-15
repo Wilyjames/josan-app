@@ -696,3 +696,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - Conditions (règles dures inchangées pour le reste) : un domaine à la fois ; staging d'abord ; parité kv_zeilen_lese_paritaet du domaine = 100 % avant d'allumer ; photo md5 de read_from + garde md5 dans l'UPDATE ; ligne au registre VERROU AVANT chaque geste ; err24 après ; retour arrière = remettre la clé ; jamais de DELETE ; aucun nom ni clé de personne sur le bus. Les migrations passent par staging puis prod comme d'habitude (contrôle CTRL).
 - État prod au moment de l'ordre : lies_zeile ein 115/115 clés présentes ; schreib_zeile ein 120. Restent : material (abweichung, migration 20261115100200 préparée par A.mig sur m4/hotfix-1115-lies-zeile-rest @4fc48f80e6) et les clés sans domaine (plan:week:*, plan:index, chatindex, fileindex, unterkunft_probleme…).
 - La priorité de M3 reste la lenteur du Wochenplan ; l'allumage des domaines se fait en parallèle, sans la retarder (les domaines du plan d'abord s'ils servent la lenteur).
+
+## 12:12:26Z · PROD FAITE — présence du Wochenplan (@ee547eee35)
+- Phrase du propriétaire. Prod 12:12:04Z. Cerise OBLIGATOIRE 41/42, ciblée avant le staging du train : ee547eee35 (9e).
