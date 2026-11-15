@@ -69,3 +69,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T13:21:05Z | LOT LENTEUR (@cfe3aceb18 = prod 78667294d8 + 8030adcf8f chat + cfe3aceb18 LN) STAGING — VERROU M4 | CTRL OUI vyz2 + CONFORME fslj ; LN+hotfix 133 fichiers 1693/1693 ; ESLint 0 ; E64 0. Remplace le staging 8030 seul. Prod : phrase du propriétaire. |
 | 2026-11-15T13:23:10Z | LOT LENTEUR STAGING (@cfe3aceb18) — VERROU M4 RENDU | staging 13:21:29Z (index-CvgjbCC_.js) ; contrôle visuel téléphone et PC OK, 0 erreur. Porte prod jusqu'à 13:51Z. |
 | 2026-11-15T13:36:31Z | LOT LENTEUR (@cfe3aceb18 : 8030adcf8f chat + cfe3aceb18 LN) PRODUCTION — VERROU M4 | phrase du propriétaire relayée par M3 (fv2k) « J'autorise la mise en prod du remède chat et du Leistungsnachweis » ; staging 13:21:29Z, visuel OK. |
+| 2026-11-15T13:37:03Z | LOT LENTEUR PRODUCTION (@cfe3aceb18) — VERROU M4 RENDU | prod 13:36:50Z ; cerises 41/42 ciblées : 8030adcf8f, cfe3aceb18. |
