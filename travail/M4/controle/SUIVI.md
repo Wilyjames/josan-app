@@ -1302,3 +1302,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 03:45:01Z : schalterAn-import 41 @e89082f26c / 42 @3f8f834cf8 CONFORME. echtzeitKarte toujours pas fait → escalade M4+M6+ASM.
 - 04:02:32Z : echtzeitKarte 41 @2f3789476b / 42 @c2831fff72 CONFORME (--check vert ×2, ESLint 0, P04 tombés, 0 neuf). Leçon : l'ASM ne reçoit pas le bus ; un ordre urgent passe par M6 (send_message).
 - 04:03:18Z : pré-verdict ln-a @fc0cbebf0b CONFORME (2 fichiers, borne 305→306 OUI M4, 0 nom) → ASM pose.
+- 04:15:17Z : VW-03+VW-04 41 @7ef8e16aa2 / 42 @fb20253bb5 CONFORME ; VW-04-ProfilMaquette à poser après ln-a.
