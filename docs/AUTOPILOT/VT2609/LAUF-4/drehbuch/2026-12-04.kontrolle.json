@@ -26421,7 +26421,7 @@
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
    "torOrt": "src/modules/antraege/repository.js:1766",
    "eingabe": {
-    "id": "vt2609-av-m12-vorschuss",
+    "id": "vt2609-av-m03-vorschuss-papierkorb",
     "grund": "LAUF 4, essai M2 : suppression après la clôture de novembre"
    },
    "erwartet": {
@@ -26446,7 +26446,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, après la clôture de novembre, un Antrag déposé en novembre (le Vorschuss de M12, 150 €) passe encore à la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie"
+     "erwartung": "M2 : le 04.12, après la clôture de novembre, un Antrag déposé en novembre (le Vorschuss de M03, déposé le 26.11, encore beantragt) passe encore à la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie"
     }
    ],
    "deckt": [
@@ -26459,7 +26459,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.antragLoeschen : M2 : le 04.12, après la clôture de novembre, un Antrag déposé en novembre (le Vorschuss de M12, 150 €) passe encore à la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie",
+   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.antragLoeschen : M2 : le 04.12, après la clôture de novembre, un Antrag déposé en novembre (le Vorschuss de M03, déposé le 26.11, encore beantragt) passe encore à la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie",
    "rezept": {
     "schirm": "Anträge",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
@@ -26478,7 +26478,7 @@
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
    "torOrt": "src/modules/antraege/repository.js:1774",
    "eingabe": {
-    "id": "vt2609-av-m12-vorschuss",
+    "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre",
     "akteur": "chefin",
     "rolle": "chefin"
@@ -26505,7 +26505,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, novembre étant clos, la GF reprend encore l'accord du Vorschuss de M12 (150 €, pas encore coupé) ; la porte n'écrit ni date de paie ni mois, la reprise passe"
+     "erwartung": "M2 : le 04.12, novembre étant clos, la GF reprend encore l'accord du Vorschuss de M01 (300 €, genehmigt le 26.11, sa coupe stornée le 30.11, plus aucun Abzug) ; la porte n'écrit ni date de paie ni mois, la reprise passe"
     }
    ],
    "deckt": [
@@ -26518,7 +26518,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.genehmigungZuruecknehmen : M2 : le 04.12, novembre étant clos, la GF reprend encore l'accord du Vorschuss de M12 (150 €, pas encore coupé) ; la porte n'écrit ni date de paie ni mois, la reprise passe",
+   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.genehmigungZuruecknehmen : M2 : le 04.12, novembre étant clos, la GF reprend encore l'accord du Vorschuss de M01 (300 €, genehmigt le 26.11, sa coupe stornée le 30.11, plus aucun Abzug) ; la porte n'écrit ni date de paie ni mois, la reprise passe",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.genehmigungZuruecknehmen : ansicht « antr », chemin « Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen »"
@@ -31703,7 +31703,7 @@
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
    "torOrt": "src/modules/antraege/repository.js:1768",
    "eingabe": {
-    "id": "vt2609-av-m12-vorschuss",
+    "id": "vt2609-av-m03-vorschuss-papierkorb",
     "grund": "LAUF 4, essai M2 : retour après la clôture de novembre",
     "akteur": "chefin",
     "rolle": "chefin"
@@ -31730,7 +31730,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, après la clôture de novembre, un Antrag supprimé (le Vorschuss de M12) revient encore de la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie"
+     "erwartung": "M2 : le 04.12, après la clôture de novembre, un Antrag supprimé (le Vorschuss de M03, envoyé à la corbeille à 20:52 le même jour) revient encore de la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie"
     }
    ],
    "deckt": [
@@ -31743,7 +31743,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.antragWiederherstellen : M2 : le 04.12, après la clôture de novembre, un Antrag supprimé (le Vorschuss de M12) revient encore de la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie",
+   "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.antragWiederherstellen : M2 : le 04.12, après la clôture de novembre, un Antrag supprimé (le Vorschuss de M03, envoyé à la corbeille à 20:52 le même jour) revient encore de la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragWiederherstellen : ansicht « antr », chemin « Anträge › Papierkorb › ↩ Wiederherstellen »"
