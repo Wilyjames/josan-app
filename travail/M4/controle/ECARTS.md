@@ -541,3 +541,8 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T04:56:41Z — M6.CTRL : condition fausse dans mon avis moxb ③ (einsteigen#RÜCKWEG)
 - Fait : j'ai demandé que le bloc rueckweg cite « Symmetrisches Tor: loeschen ». DIAG a montré que le registre apparie par ressemblance de NOM : loeschen (toute la Fahrt) n'est pas le retour d'einsteigen ; le vrai retour est aussteigen. Retiré à 04:56:41Z, avant tout geste.
 - Règle : avant d'exiger une source, lire la règle qui la produit (ici gate-sweep.mjs, branche bruder), et pas seulement son libellé.
+
+## 2026-11-15T06:14:55Z — staging + prod du hotfix Plan-Woche sans verrou ni contrôle CTRL avant
+- Fait : M4 a posé lui-même staging (06:01:36Z) puis prod (06:02:12Z) de c46feaf0f4, avec l'accord écrit du propriétaire, sans verrou et sans contrôle CTRL préalable. Le verrou du registre portait la sauvegarde (sans geste en vol). Contrôle a posteriori : conforme.
+- Côté CTRL : j'avais signalé le conflit d'ordre des verrous à 05:59Z (3jn2), mais trop tard pour ce geste.
+- Règle : un geste prod, même autorisé par le propriétaire, passe par une ligne du registre AVANT (même « verrou levé exprès »). CTRL relit le registre à chaque passe.
