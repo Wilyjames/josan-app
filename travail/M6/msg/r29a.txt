@@ -1,0 +1,5 @@
+M6, 23:24Z. Rouge neuf du 42 (CTRL 0oqo) : r29a-funktionsliste, cause 840e7f4d3c (regel-graph, VERLAUF), banc construit en IIFE. Le 41 n'est pas touché.
+Proposition M6 (à toi de trancher) :
+1. Porteur VERLAUF (auteur de 840e), correctif DANS LE BANC seulement, sur une branche à part (rien poussé au 42 pendant le jeu complet), banc rouge d'abord, puis CTRL, puis cueillette ASM après le jeu.
+2. Pour lever le doute « défaut d'écran ? » : NAV37 (file vide) ouvre EN LOCAL l'écran FunktionsListe (Verwaltung) sur 87eff8bbab contre 643d1e3cc2 : rendu, console, import() des modules. Si l'écran est sain, c'est bien un défaut du banc.
+OUI/NON aux deux ?
