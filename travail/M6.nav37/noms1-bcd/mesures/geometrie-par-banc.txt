@@ -1,0 +1,50 @@
+NOMS-1 B/C/D — 2f5dc17e2c contre c1834bcb8c, EN LOCAL, géométrie seule.
+Aucune chaîne d'écran n'est rendue par la sonde : classes, compteurs et pixels seulement (E78).
+
+########## BASE c1834bcb8c — passe 1
+  ein-n1-wochenplan-375-hell         déborde=0 coupés=0 hors-écran=21 visibles=380 contenu=2250x375 console=0 sortantes=0
+  ein-n1-wochenplan-1280-hell        déborde=0 coupés=19 hors-écran=0 visibles=548 contenu=2743x1000 console=0 sortantes=0
+  ein-n2-team-375-hell               déborde=0 coupés=2 hors-écran=0 visibles=93 contenu=844x375 console=0 sortantes=0
+  ein-n2-team-1280-hell              déborde=0 coupés=2 hors-écran=0 visibles=152 contenu=900x1280 console=0 sortantes=0
+  ein-n3-stamm-375-hell              déborde=0 coupés=11 hors-écran=3073 visibles=8636 contenu=32872x375 console=1 sortantes=0
+  ein-n3-stamm-1280-hell             déborde=0 coupés=8 hors-écran=226 visibles=8658 contenu=22976x1000 console=1 sortantes=0
+  ein-n4-ma-plan-375-hell            déborde=0 coupés=1 hors-écran=0 visibles=170 contenu=1382x375 console=0 sortantes=0
+  ein-n4-ma-plan-1280-hell           déborde=0 coupés=1 hors-écran=0 visibles=309 contenu=1246x1280 console=0 sortantes=0
+  ein-n5-abwesenheiten-375-hell      déborde=0 coupés=1 hors-écran=13 visibles=143 contenu=1746x375 console=0 sortantes=0
+  ein-n5-abwesenheiten-1280-hell     déborde=0 coupés=6 hors-écran=0 visibles=170 contenu=1473x1000 console=0 sortantes=0
+
+########## B/C/D 2f5dc17e2c — passe 1
+  ein-n1-wochenplan-375-hell         déborde=0 coupés=0 hors-écran=21 visibles=380 contenu=2250x375 console=0 sortantes=0
+  ein-n1-wochenplan-1280-hell        déborde=0 coupés=23 hors-écran=0 visibles=548 contenu=2743x1000 console=0 sortantes=0
+  ein-n2-team-375-hell               déborde=0 coupés=2 hors-écran=0 visibles=93 contenu=844x375 console=0 sortantes=0
+  ein-n2-team-1280-hell              déborde=0 coupés=1 hors-écran=0 visibles=152 contenu=900x1280 console=0 sortantes=0
+  ein-n3-stamm-375-hell              déborde=0 coupés=11 hors-écran=3073 visibles=8636 contenu=32872x375 console=1 sortantes=0
+  ein-n3-stamm-1280-hell             déborde=0 coupés=8 hors-écran=226 visibles=8658 contenu=22976x1000 console=1 sortantes=0
+  ein-n4-ma-plan-375-hell            déborde=0 coupés=1 hors-écran=0 visibles=170 contenu=1382x375 console=0 sortantes=0
+  ein-n4-ma-plan-1280-hell           déborde=0 coupés=1 hors-écran=0 visibles=309 contenu=1246x1280 console=0 sortantes=0
+  ein-n5-abwesenheiten-375-hell      déborde=0 coupés=1 hors-écran=13 visibles=143 contenu=1746x375 console=0 sortantes=0
+  ein-n5-abwesenheiten-1280-hell     déborde=0 coupés=6 hors-écran=0 visibles=170 contenu=1473x1000 console=0 sortantes=0
+
+########## BASE — passe 2
+  ein-n1-wochenplan-375-hell         déborde=0 coupés=0 hors-écran=21 visibles=380 contenu=2250x375 console=0 sortantes=0
+  ein-n1-wochenplan-1280-hell        déborde=0 coupés=19 hors-écran=0 visibles=548 contenu=2743x1000 console=0 sortantes=0
+  ein-n2-team-375-hell               déborde=0 coupés=2 hors-écran=0 visibles=93 contenu=844x375 console=0 sortantes=0
+  ein-n2-team-1280-hell              déborde=0 coupés=2 hors-écran=0 visibles=152 contenu=900x1280 console=0 sortantes=0
+  ein-n3-stamm-375-hell              déborde=0 coupés=11 hors-écran=3073 visibles=8636 contenu=32872x375 console=1 sortantes=0
+  ein-n3-stamm-1280-hell             déborde=0 coupés=8 hors-écran=226 visibles=8658 contenu=22976x1000 console=1 sortantes=0
+  ein-n4-ma-plan-375-hell            déborde=0 coupés=1 hors-écran=0 visibles=170 contenu=1382x375 console=0 sortantes=0
+  ein-n4-ma-plan-1280-hell           déborde=0 coupés=1 hors-écran=0 visibles=309 contenu=1246x1280 console=0 sortantes=0
+  ein-n5-abwesenheiten-375-hell      déborde=0 coupés=1 hors-écran=13 visibles=143 contenu=1746x375 console=0 sortantes=0
+  ein-n5-abwesenheiten-1280-hell     déborde=0 coupés=6 hors-écran=0 visibles=170 contenu=1473x1000 console=0 sortantes=0
+
+########## B/C/D — passe 2
+  ein-n1-wochenplan-375-hell         déborde=0 coupés=0 hors-écran=21 visibles=380 contenu=2250x375 console=0 sortantes=0
+  ein-n1-wochenplan-1280-hell        déborde=0 coupés=23 hors-écran=0 visibles=548 contenu=2743x1000 console=0 sortantes=0
+  ein-n2-team-375-hell               déborde=0 coupés=2 hors-écran=0 visibles=93 contenu=844x375 console=0 sortantes=0
+  ein-n2-team-1280-hell              déborde=0 coupés=1 hors-écran=0 visibles=152 contenu=900x1280 console=0 sortantes=0
+  ein-n3-stamm-375-hell              déborde=0 coupés=11 hors-écran=3073 visibles=8636 contenu=32872x375 console=1 sortantes=0
+  ein-n3-stamm-1280-hell             déborde=0 coupés=8 hors-écran=226 visibles=8658 contenu=22976x1000 console=1 sortantes=0
+  ein-n4-ma-plan-375-hell            déborde=0 coupés=1 hors-écran=0 visibles=170 contenu=1382x375 console=0 sortantes=0
+  ein-n4-ma-plan-1280-hell           déborde=0 coupés=1 hors-écran=0 visibles=309 contenu=1246x1280 console=0 sortantes=0
+  ein-n5-abwesenheiten-375-hell      déborde=0 coupés=1 hors-écran=13 visibles=143 contenu=1746x375 console=0 sortantes=0
+  ein-n5-abwesenheiten-1280-hell     déborde=0 coupés=6 hors-écran=0 visibles=170 contenu=1473x1000 console=0 sortantes=0

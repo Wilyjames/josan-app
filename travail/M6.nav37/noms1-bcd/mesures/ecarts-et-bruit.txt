@@ -1,0 +1,39 @@
+ÉCARTS base → B/C/D, passe 1
+==== ein-n1-wochenplan-1280-hell — 1 écart(s)
+  nCoupes : base 19 → B/C/D 23
+==== ein-n1-wochenplan-375-hell — 0 écart(s)
+==== ein-n2-team-1280-hell — 1 écart(s)
+  nCoupes : base 2 → B/C/D 1
+==== ein-n2-team-375-hell — 0 écart(s)
+==== ein-n3-stamm-1280-hell — 0 écart(s)
+==== ein-n3-stamm-375-hell — 0 écart(s)
+==== ein-n4-ma-plan-1280-hell — 0 écart(s)
+==== ein-n4-ma-plan-375-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-1280-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-375-hell — 0 écart(s)
+
+TOTAL ÉCARTS : 2
+
+ÉCARTS base → B/C/D, passe 2 (reproduction)
+==== ein-n1-wochenplan-1280-hell — 1 écart(s)
+  nCoupes : base 19 → B/C/D 23
+==== ein-n1-wochenplan-375-hell — 0 écart(s)
+==== ein-n2-team-1280-hell — 1 écart(s)
+  nCoupes : base 2 → B/C/D 1
+==== ein-n2-team-375-hell — 0 écart(s)
+==== ein-n3-stamm-1280-hell — 0 écart(s)
+==== ein-n3-stamm-375-hell — 0 écart(s)
+==== ein-n4-ma-plan-1280-hell — 0 écart(s)
+==== ein-n4-ma-plan-375-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-1280-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-375-hell — 0 écart(s)
+
+TOTAL ÉCARTS : 2
+
+BRUIT B/C/D (p1 contre p2)
+
+TOTAL ÉCARTS : 0
+
+BRUIT BASE (p1 contre p2)
+
+TOTAL ÉCARTS : 0

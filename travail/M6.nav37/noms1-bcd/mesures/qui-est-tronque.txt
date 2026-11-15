@@ -1,0 +1,17 @@
+QUI est tronqué, et de combien de pixels. Classes et nombres seulement — aucun texte (E78).
+Contrôle : les totaux reproduisent ceux de la passe complète (19→23 et 2→1), donc le filtrage n'a pas changé les conditions.
+
+== ein-n1-wochenplan-1280-hell | textes tronqués : base 19 → B/C/D 23
+    .(sans classe)              n 1 → 2   px manquants base [13] → B/C/D [8, 8]   <<< ÉCART
+    .bst-nm-gruen               n 2 → 2   px manquants base [28, 28] → B/C/D [23, 23]
+    .bst-nm-orange              n 2 → 5   px manquants base [2, 35] → B/C/D [8, 9, 12, 22, 34]   <<< ÉCART
+    .wm-card.st-a               n 1 → 1   px manquants base [3] → B/C/D [3]
+    .wm-card.st-g               n 3 → 3   px manquants base [3, 3, 3] → B/C/D [3, 3, 3]
+    .wm-card.st-r               n 2 → 2   px manquants base [3, 3] → B/C/D [3, 3]
+    .wm-card.st-x               n 1 → 1   px manquants base [3] → B/C/D [3]
+    .zentrale-glied-u           n 7 → 7   px manquants base [136, 144, 154, 158, 206, 233, 293] → B/C/D [136, 144, 154, 158, 206, 233, 293]
+
+== ein-n2-team-1280-hell | textes tronqués : base 2 → B/C/D 1
+    .(sans classe)              n 1 → 1   px manquants base [976] → B/C/D [976]
+    .km-geb-pv                  n 1 → 0   px manquants base [5] → B/C/D []   <<< ÉCART
+
