@@ -1597,3 +1597,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:18Z — 42 : praefixliste @4950735bee : CONFORME. +1 entrée (planErledigt.js, B5), 0 retirée, E64 = 0 ; 7/7 vert.
 - 18:25Z — 42 @0e1b382057 (ASM 0hp2 + 0dvu) : CONFORME. Avance rapide depuis 840e7f4d3c ; 3 patch-ids identiques (f300592b06, 2ebdb36da0, 4950735bee) ; E64 = 0.
 - 18:25Z — DIAG 0cb50659a0..57cdb507e1 (repository-methodes (i) + mutant ; mock select) : CONFORME. Bancs seuls, E64 = 0, 0 expect retiré, +4 (cellule mutant). Rejoué : 2 fichiers, 398/398.
+- 18:32Z — 42 : A.mig E3 renumérotée (m4/t42-ist-person-pt409-1115 @1fa97c9858) : CONFORME. 3 git mv (433660→100400 R096, 433670→100410 R100, 433860→100420 R100) ; seule ligne de code : la garde de l'ancre 2 accepte 1 ou 2 (ancre 1 et autres : exactement 1) ; manifeste : 2 clés renommées ; 0 ancien numéro restant. Bancs e3 + kv-blob-aus-kommentar + wortlaut-532 : 29/29. Avec l'ancien corps de 433660 : la pose lève « ancre 2 trouvée 2 fois » (rouge prouvé). E64 = 0.
+- 18:32Z — B9 (A.mig 7c0l) : avis CTRL OUI à l'acte 1 pour 1 (121→122, nommer azkeinstellungen, N 122/123) ; le mutant redevient tué. Décision M4.
