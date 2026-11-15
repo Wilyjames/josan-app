@@ -64,7 +64,7 @@
 127. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aalain-pierre-nguemnang => [200] 
 128. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aalex-nguefack => [200] 
 129. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aannie-begue => [200] 
-130. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aantoine-kamdem => [200] 
+130. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Amitarbeiter-x => [200] 
 131. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aartem-zuentin => [200] 
 132. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aazem-alija => [200] 
 133. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Abertil-bornemann => [200] 

@@ -47,7 +47,7 @@ import { describe, it, expect } from "vitest";
 // ---------- LE RÔLE RÉEL LU CE SOIR (bandeau_avant, RONDE2, assertion 6) —
 // aucun nom fabriqué : la liste vient telle quelle de SCHIRM-COULOIR-A-RONDE2.json.
 const ROLE_LU_A_L_ECRAN = [
-  "Alain Pierre Nguemnang", "Alex Nguefack", "Annie Begue", "Antoine Kamdem",
+  "Alain Pierre Nguemnang", "Alex Nguefack", "Annie Begue", "Mitarbeiter X",
   "Artem Zuentin", "Azem Alija", "Bertil Bornemann", "Besjan Berisha",
   "Cemal Hüroglu", "Chris Tekoh", "Dorian Hellmann", "Diffo Eya´ane Lili Nidelle",
   "Dino Islamovic", "Edem Sleima", "Emmanuele Waffo", "Ephraim Okbai",

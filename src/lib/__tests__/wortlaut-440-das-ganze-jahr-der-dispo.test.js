@@ -348,7 +348,7 @@ describe("⑫ un réimport sur la semaine écrite ne double plus personne", () =
   // classeur rend « SA ».
   const w = lesen(({ titel, zeile, setze }) => {
     titel(0, 51, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419");
-    zeile(0, 52, "SA ( KOORDINATOR )", "Antoine Kamdem", "Antoine Kamdem");
+    zeile(0, 52, "SA ( KOORDINATOR )", "Mitarbeiter X", "Mitarbeiter X");
     zeile(0, 53, "SIPO", "Mustafa Al Baroodi", "Mustafa Al Baroodi");
     setze(SP(0), 54, "SAP : 133733589");
     zeile(0, 55, "Treffpunkt", "", "RE2672");
@@ -420,7 +420,7 @@ describe("⑯ Wortlaut 466 et 467 : « Helfer ATWS » est Arbeiter, hors du Leis
   // codes 200 et 225 hors du papier) et `rateFor` (lohn.js, le taux par code).
   const w = lesen(({ titel, zeile }) => {
     titel(0, 159, "Ashaffenburg", "22:00-05:00", "FWD A663705");
-    zeile(0, 164, "Atws Helfer", "Antoine Kamdem", "Antoine Kamdem");
+    zeile(0, 164, "Atws Helfer", "Mitarbeiter X", "Mitarbeiter X");
   });
   const gelesen = unpackWeek(packWeek(w.week));
   const p = leute(kasten({ week: gelesen }, "Ashaffenburg"), 0)[0];
