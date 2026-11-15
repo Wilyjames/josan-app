@@ -1395,3 +1395,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 13:15Z · cfe3aceb18 (LN, jour de Berlin une fois par minute) — CONFORME pour le staging
 - lib/lnw.js l.1025 : 1 ligne remplacée. Le formateur est bâti une fois, et le jour est relu quand la minute absolue (Date.now) change. Le jour de Berlin ne change qu'à une minute ronde (les changements d'heure décalent d'heures entières). Le catch et isoDay restent ; un jour donné en argument (heute) passe d'abord, comme avant.
 - s12 : rouge 2/3 sans, 3/3 avec. 80 fichiers (berlinHeuteIso / lnw) : 1106/1106. E64 0, 0 assertion retirée.
+
+## 13:24Z · migration 20261115100300 (3408d9f556, porte des lignes : chemin direct « liste ») — CONFORME pour la prod
+- create or replace kv_zeilen_lesen SEUL. diff avec le corps de 20261103120910 : seul le bloc direct est ajouté (+ 2 variables). Mêmes droits : security definer, search_path, revoke public/anon, grant authenticated/service_role, garde > 60 clés.
+- Condition du chemin direct : forme v2, pas de « w », spec d'une seule part, à la racine, forme liste. Les autres formes, la forme v1 et le « || r » des objets restent sur l'ancien chemin.
+- Équivalence lue ligne à ligne. Empreinte : mêmes lignes que kv_zeilen_abdruck2 (daten non nul et pas JSON null), même entrée md5 (teil, eintrag_id, daten::text). Liste : mêmes lignes que kvl_teil (JSON null inclus, filtre teil avec coalesce ''), même ordre (rang de form.o, puis eintrag_id collate C), '[]' si rien. Texte jsonb::text : même normalisation.
+- s13 et 17 autres fichiers pglite de la porte/des migrations : 182/182. Mesures de M3.urgence en staging : md5 de toutes les réponses identique, err24 0.
+- Numéro 100300 : à confirmer par A.mig (NUMEROS.md). Retour : rejouer la section ④ de 20261103120910.
