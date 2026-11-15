@@ -618,3 +618,14 @@ Mots : « Vous devez activer les lignes et les domaines. Ça ne doit plus être 
 - C. Banc orphelin u-app3-archiv-1112/woche-archivieren-app.test.js au 42 : OUI au retrait, dans la cerise archiv-weg (la fonction est retirée par le propriétaire).
 - D. Lecture en lignes, reste (material, domaines nouveaux) : EN PAUSE. Le propriétaire veut finir d'abord la PHASE 1, le Wochenplan (« Ne mélange pas les choses »). Rien n'est posé d'ici là ; le kit material est gardé.
 - CTRL point 1 (gestes sans verrou) : reçu. Désormais, staging et prod passent par le registre VERROU, même pour M4.
+
+## 08:08Z · PHASE 1 WOCHENPLAN — remède PERF : DÉCIDÉ (M4)
+OUI, en UN hotfix « wochenplan-schnell », écrit par M6.perf (une seule fenêtre), base tête prod 95ba3e3d1e, dans cet ordre :
+1. DOUBLE DÉMARRAGE (S1) : trouver pourquoi App monte deux fois à l'ouverture (07:04:06/11, 07:23:23/28), le prouver au banc, le corriger. Gain visé : −50 % des requêtes à l'ouverture.
+2. RETOUR AU PREMIER PLAN (S2) : ne relire que les clés dont la version a changé ; ne plus invalider toutes les racines quand le temps réel est connecté.
+3. INDEX ET SEMAINES (S3) : une seule lecture d'index en vol ; les semaines relues en UN plan_wochen_lesen.
+4. RENDU PlanEdit : ne pas remonter la semaine si la version reçue est la même.
+5. Chaîne sentinelle pendant la frappe : refaire la mesure (b) sur toutes les frappes AVANT tout code.
+Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc rouge puis vert. Chaîne : bancs, ESLint 0, CTRL, staging sous VERROU, contrôle visuel nav, FEU M4. Accord prod : à demander au propriétaire.
+- ETAT-CIBLE (CTRL 8eep) : OUI, remettre les 2 entrées (fiche null) dans la cerise archiv-weg au 41/42 ; mention TROUS. Rien en prod.
+- S4 : la semaine 28.08-03.09.56 (année 2056) existe dans plan:index et dans plan_wochen (blob vide). Question au propriétaire ; rien n'est supprimé par SQL.
