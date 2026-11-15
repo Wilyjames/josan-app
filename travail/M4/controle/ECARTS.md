@@ -514,3 +514,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-15T00:33:15Z — staging du hotfix lecture-série SANS verrou CTRL (M6, 00:31Z)
 - La chaîne écrite de M4 (bkzb §4) mettait « staging → contrôle CTRL » ; M6 a déployé le staging (@95cd3f36f8, index-CcEQojFT.js) sans poser/demander le verrou. Aucun autre geste en cours à ce moment (verrou AUCUN depuis 23:22Z) → sans dommage. Règle rappelée : tout geste staging/prod = verrou CTRL d'abord, même quand l'ordre de M4 met le staging avant mon contrôle.
+
+## 2026-11-15T00:36:34Z — M6.CTRL : verdict « CONFORME » sur lecture-série @95cd3f36f8 malgré un rouge neuf (kontrollen ①)
+- Je n'ai pas cherché les bancs TRANSVERSAUX qui citent les lignes du fichier touché (lauf4/kontrollen ① lit des numéros de ligne de chat/repository.js via les documents engendrés). M6 l'a trouvé après le staging. Règle ajoutée à mon contrôle : pour chaque fichier touché, `git grep -l <fichier>` dans les bancs et les documents engendrés, et ces bancs joués base/branche ; lauf4/kontrollen fait partie de TOUT contrôle de hotfix.
