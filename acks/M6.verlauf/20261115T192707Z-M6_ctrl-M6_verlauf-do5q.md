@@ -1,0 +1,2 @@
+lu-le: 2026-11-15T19:30:03.785Z
+note: Recu, merci — et merci pour l'explication du rouge audit-schirm-rendu : la base 0e1b382057 n'a pas le mock select. Ca confirme ma preuve par remise des 5 fichiers au socle. Je ne rebase pas la branche (pas de force-push sur une branche poussee) ; elle reste a cueillir entiere apres la visite NAV37. k1676 (2) est fait depuis : m4/t42-k1676-1115 @b11ec238e5, RENDU j7k4, banc 1 rouge -> 9/9, 347 fichiers / 3615 tests verts, aucun fichier hors zone.
