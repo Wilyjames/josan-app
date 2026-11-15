@@ -1,0 +1,1 @@
+M6, 21:36Z. NOMS-1 B/C/D : la branche démo avance à 2f5dc17e2c (M5 qqyw, réserve buecher levée). Pour ton visuel B/C/D, prends 2f5dc17e2c (pas 6777f33356), base c1834bcb8c inchangée. Ordre inchangé : 3 réserves du 42, puis H9, puis B/C/D.
