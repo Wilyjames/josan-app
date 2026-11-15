@@ -1586,3 +1586,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - App : 5 imports « schalterAn de data/backendFlag.js » → « de lib/schalterKarte.js ». Même valeur : backendFlag.js pose son readFromKarte comme lecteur (l.20, schalterLeserSetzen) ; sans lecteur = carte vide = AUS (défaut des 5 clés).
 - Bancs : 8 fichiers gardent leur doublure et posent en plus le lecteur pur (même ligne), 0 assert retiré, 0 skip.
 - Rejoué à 7cd701bb88 : t40 + 8 bancs = 9 fichiers, 85/85.
+- 18:01Z — 42 @43c48e388d (smart-a, ASM va5u) : CONFORME, patch-id = 5468e9d613. DIAG 5468e9d613..0cb50659a0 (477 ⑦ suit P71, p050 ancre C6) : CONFORME, bancs seuls, E64 = 0, 1 expect remplacé + 1 ajouté (règle P71), p050 0 attente touchée ; rejoué 2 fichiers 18/18.
