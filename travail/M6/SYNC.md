@@ -200,3 +200,8 @@
 - CTRL gy5n croyait T10 = copie de T0 : faux (en-têtes différents), mais mon diff vide était trompeur. Refait T55 explicite : Dokumente 0,2-0,5 s par appel sur 55 min → pas de lenteur serveur actuelle.
 - bgt1 : au gel 42, contrôler plan:praesenz: ↛ chat, correction dans le générateur.
 - Hotfix lecture-serie : branche pas encore poussée.
+
+## 00:19Z (date -u 00:19:20Z)
+- SOCLE-RESEAU (inactive depuis 23:41Z) et PERF (depuis 23:12Z) n'avaient pas lu les ordres M4 de 23:34-23:57Z. FAUTE M6 : pas de réveil par send_message. Réveillées 00:19Z (fw4e / ynps).
+- CTRL 56am : sa lecture de T10 était fausse, écart noté chez lui.
+- Règle : tout ordre adressé à une fenêtre → send_message de réveil dans la même passe.
