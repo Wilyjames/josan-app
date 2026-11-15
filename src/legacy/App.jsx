@@ -99,7 +99,7 @@ import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { bau
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js";
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from "../modules/verwaltung/notfallkontakt.js";   // VW-04 · K09.19 (la phrase) et K26.7e (l'export Excel) : la RÈGLE du serveur, jamais recopiée
 // 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
 // pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
 import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
@@ -3286,7 +3286,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} dispoMsgsAnzeigen={setDispoMsgsS} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
-      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)});toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null}
@@ -3823,7 +3823,7 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
 // c'est la liste des tiroirs dont ce profil est le tenancier.
 // eslint-disable-next-line react-refresh/only-export-components
 export const EIGENE_VERLAUF_DOMAENEN={
-  verwaltung:["verwaltung","antraege","dateien"],
+  verwaltung:["verwaltung","antraege","dateien","stammdaten"],   // AV-18 : le journal montre aussi les gestes Stammdaten (lecture déjà permise au serveur) ; le retrait d'un MA s'y tait, il recopie le Stundenlohn — verlauf/sicht.js ⑤
 };
 
 function WarteschlangeFuss({onHome,toast}){
@@ -21832,7 +21832,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
         <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){rueckmeldung(updMe({notfallName:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallName||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
         <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(String(e.target.value||"").trim()!==""&&(v.length<6||v.length>15)){try{e.target.value=me.notfallTel||"";}catch{/* démonté */}return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");}/* P010-3 */if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
-      <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
+      <div className="hint">{tt(NOTFALL_SICHT_TEXT)}</div></Sec>{/* VW-04 · K09.19 : les quatre profils que le serveur autorise (personal.select ∪ mitarbeiter.write), lus par notfallkontakt.js — jamais recopiés */}
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
       <div className="verf-grid" data-anker="ma-verfuegbarkeit">
@@ -21895,7 +21895,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
         <div className="fl-h">{tt("Notfallkontakt")} 🚨</div>
         <input className="inp" value={nfName} onChange={e=>setNfName(e.target.value)} placeholder={tt("Name (z. B. Ehepartner, Eltern …)")}/>
         <input className="inp" style={{marginTop:8}} inputMode="tel" value={nfTel} onChange={e=>setNfTel(e.target.value)} placeholder="+49 …"/>
-        <div className="hint">{tt("Sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div>
+        <div className="hint">{tt(NOTFALL_SICHT_TEXT_KURZ)}</div>{/* VW-04 · K09.19 : la forme courte de l'assistant, même règle */}
       </>}
       <div className="fl-nav">
         {step>0?<button className="btn-ghost" onClick={()=>setStep(step-1)}>‹ {tt("Zurück")}</button>:<span/>}
