@@ -31,7 +31,7 @@ import { dayDate, isoDay } from "../../lib/dates.js"; import { istKeinName } fro
 // du mois qu'elle débloque : même domaine « abschluss », même surcharge lue.
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { tt } from "../../i18n.js";
-import { abschlussRepository } from "../abschluss/repository.js"; import { nummerWaehlen, serverNummer } from "./klaerungNummer.js";   // paie E3
+import { abschlussRepository } from "../abschluss/repository.js"; import { nummerWaehlen, serverNummer } from "./klaerungNummer.js"; import { klaerungMonatRealAn } from "./klaerungMonatSchalter.js";   // paie E3 · T42 mois clos : lohn:klaerung_monat_real (AUS)
 
 export const LOHN_KLAERUNG_KEY = "state:lohnklaerung";
 export const LOHN_KLAERUNG_QK = ["lohn", "klaerung"];
@@ -478,7 +478,7 @@ const _roh = {
   async anlegen({ name, monat, schicht, grund, frist }, akteur) {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
-    { const zu = await monatVerriegelt(monat); if (zu) throw new Error(zu); }   // L08 (M1.ba-03b) : pas de cas neuf dans un mois clos — `fallVerwerfen` refuserait ensuite de l'écarter
+    { const zu = await monatVerriegelt(klaerungMonatRealAn() ? (clean(monat) || isoDay(new Date()).slice(0, 7)) : monat); if (zu) throw new Error(zu); }   // L08 (M1.ba-03b) : pas de cas neuf dans un mois clos — `fallVerwerfen` refuserait ensuite de l'écarter · T42 (lohn:klaerung_monat_real, AUS) : EIN, sans « monat » le verrou lit le mois réel (nm)
     const alt = await _roh.liste();
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME CAS OUVERT DEUX FOIS. La liste des
     // candidats (KlaerungTab) masque un candidat dès qu'un cas porte son
