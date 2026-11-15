@@ -211,3 +211,8 @@
 - ROUGE NEUF trouvé APRÈS staging : lauf4/kontrollen ① (vert 10/10 au gel 40). FAUTE M6 : seuls les bancs chat passés avant staging. Remède : version à lignes égales (PERF) chez socle-reseau ; nouveau staging ensuite.
 - M4 oiqf : (a) seul ; (b)(c) après 43 ; ma-a arrêtée ; « copie » = une commande ecrire par destinataire.
 - nav37 : RENDU 01:15Z, gel 40 déjà validé par CTRL (pas de repasse 60 captures).
+
+## 00:45Z (date -u 00:45:13Z)
+- socle-reseau nq4i : tête @2afc6828d9, lignes égales, kontrollen ① vert, 0 rouge neuf (159 fichiers, 3 rouges = base).
+- M4 nv7c : hotfix ÉLARGI (ma-a : plan:index et plan:week relus par fil, 44 lectures/11 semaines) → m-hf4 (8q1l) à socle-reseau, réveillée. Preuve = voie (c) : banc + staging sous verrou + nav37 (locale si pas de compte) + FEU + preuve dans les journaux prod. Retour front 5fc8653fd6 prêt.
+- Écarts acceptés par M4 ; règle : avant tout staging, jouer aussi les bancs qui citent des lignes.
