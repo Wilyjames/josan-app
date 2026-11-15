@@ -1,0 +1,19 @@
+# prod, 3 fonctions, 14:17:05Z-14:19:21Z (ouverture 14:18:05-14:18:20, après 100300). HH:MM:SS.mmm | durée_ms | statut | chemin
+14:18:06.668 | 207 | 200 | rpc/kv_zeilen_lesen
+14:18:06.675 | 209 | 200 | rpc/kv_tabellen_lesen_versioniert
+14:18:06.936 | 123 | 200 | rpc/kv_zeilen_lesen
+14:18:06.936 | 98 | 200 | rpc/kv_tabellen_lesen_versioniert
+14:18:07.664 | 51 | 200 | rpc/kv_zeilen_lesen
+14:18:07.667 | 45 | 200 | rpc/kv_tabellen_lesen_versioniert
+14:18:10.851 | 130 | 200 | rpc/kv_tabellen_lesen_versioniert
+14:18:10.853 | 85 | 200 | rpc/kv_zeilen_lesen
+14:18:10.853 | 148 | 200 | rpc/kv_zeilen_lesen
+14:18:10.855 | 110 | 200 | rpc/kv_zeilen_lesen
+14:18:12.150 | 51 | 200 | rpc/kv_zeilen_lesen
+14:18:12.367 | 17 | 200 | rpc/kv_zeilen_lesen
+14:18:13.660 | 27 | 200 | rpc/kv_zeilen_lesen
+14:18:13.661 | 28 | 200 | rpc/kv_tabellen_lesen_versioniert
+14:18:20.467 | 46 | 200 | rpc/kv_zeilen_lesen
+14:18:20.472 | 73 | 200 | rpc/kv_zeilen_lesen
+14:18:20.473 | 46 | 200 | rpc/kv_zeilen_lesen
+14:18:20.520 | 66 | 200 | rpc/kv_tabellen_lesen
