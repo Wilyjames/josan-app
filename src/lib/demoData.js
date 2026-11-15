@@ -268,7 +268,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
    anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Dorian Hellmann"}},
    psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Dorian Hellmann"}},
    qualis:[{id:"dq1",maId:"dorian-hellmann",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
-           {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
+           {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))},{id:"dq3",maId:"bertil-bornemann",name:"Ersthelfer",ablauf:isoDay(new Date(heute.getTime()-30*86400000))}],   // 15.11 : un Schein ÉCHU — depuis le hotfix du 13.11 (Arbeitszeitregelung AUS = aucun avis ArbZG) plus aucune carte de la démo ne portait le ⚠ du pied de carte (banc css-planung-1111/planung-lesbar)
    fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
    conf:{[wKey(w1.tag,"Dorian Hellmann")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
