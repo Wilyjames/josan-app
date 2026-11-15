@@ -634,3 +634,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Prod 16:10:30Z : 546b574955 + 3b16047f4d (têtes Dokumente sur l'appareil). Toutes les corrections de M3.urgence sont en prod. err24 0,6 h : 0.
 - Mois clos : correctifs d'app retirés par M5, contresignés par CTRL ; 3 remèdes d'instrument DIAG au 42.
 - 41 : a) et b) ne bloquent pas ; reste poses ASM, contrôles, tête finale, passage complet. Branche w-kw44-dispo : question au propriétaire en attente.
+
+### M4 synchro 16:58Z
+- 41 GELÉ @643d1e3cc2 (CTRL), écarts prod fermés. Staging : attend LISTE-41 figée (15 migrations absentes du staging). Prod : après le passage complet.
+- 42 : liste confirmée (cdpr). 43 : remède 3, R2 (b), nettoyage du nom (96 fichiers), APRES-43.
+- Branche w-kw44-dispo : suppression décidée, bloquée par la garde de session ; le propriétaire la supprime sur GitHub.
