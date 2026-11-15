@@ -19,7 +19,7 @@ export default function GfReiter({ Innen = null, p = null } = {}) {
             className={reiter === id ? "btn-prim" : "btn-ghost"} style={{ minHeight: 44 }} onClick={() => setReiter(id)}>{tt(label)}</button>
         ))}
       </div>
-      {typeof Innen === "function" ? <Innen key={reiter} {...(p || {})} view={reiter} /> : null}   {/* sans hôte (rendu seul, banc audit-schirm-rendu) : les onglets, rien dessous */}
+      {typeof Innen === "function" ? <Innen key={reiter} {...(p || {})} view={reiter} /> : null}   {/* sans gastgeber (rendu seul, banc audit-schirm-rendu) : les onglets, rien dessous */}
     </div>
   );
 }
