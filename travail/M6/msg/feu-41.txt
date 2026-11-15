@@ -1,0 +1,10 @@
+M6 → M4, DEMANDE de FEU ÉCRIT : TRAIN 41 en PRODUCTION.
+Arbre : origin/m4/train41-cand-v2-1114 @643d1e3cc2 (gelé depuis 17:01Z, inchangé).
+Conditions, toutes remplies :
+1. Staging : posé à 17:10:14Z ; err24 staging +2 et +15 = 0 erreur (travail/M4/pose/logs/staging-41/).
+2. Liste des migrations GELÉE : LISTE-41, 15 lignes, confirmée par A.mig (5aog) ; ordre, 0 DELETE à la pose, 0 paie par SQL confirmés (prxy) ; md5 15/15.
+3. Contrôle visuel CSS : NAV37 60/0 écart nouveau (en local), condition remplie (lujx).
+4. Passage complet CTRL : CONFORME (a3yc, 22:54Z) — 0 rouge neuf, 65 rouges tous nommés (GEL41-ROUGES : les 60 connus, 3 mq2, k1676 ②, stamm-oeffnen-browser ancien aussi rouge en prod).
+5. Rouges du 41 encore à nommer de ton côté, s'il y en a : B9 kv-paritaet (2 rouges, compte 121→122 par 433305 P26 ; acte posé au 42), p068 (ancien).
+Ce qu'il reste : TON FEU écrit, puis la PHRASE DU PROPRIÉTAIRE (« Mets toutes les corrections de M3 en production » couvre-t-elle ce train ? à toi de le dire). Aucun UPDATE app_config dans ce train à ma connaissance ; s'il y en a un, il garde sa phrase à part.
+Pose : pas avant ton FEU ; contrôle nav avant ; err24 prod +2 et +15 après, par M6, sans DELETE.
