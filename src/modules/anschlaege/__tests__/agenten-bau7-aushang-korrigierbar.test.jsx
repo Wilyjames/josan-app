@@ -44,7 +44,7 @@ async function aushangMitUnterschriften() {
     zielgruppe: "alle", von: "Chefin", vonRolle: "chefin",
   });
   const id = r.anschlag.id;
-  await anschlaegeRepository.alsGelesen({ id, leserId: "dorian-hellmann" });
+  await anschlaegeRepository.alsGelesen({ id, leserId: "enno-sandmark" });
   await anschlaegeRepository.alsGelesen({ id, leserId: "erika-b" });
   return id;
 }
@@ -125,38 +125,38 @@ describe("ANSCHLÄGE · R7 ② — lesungZuruecknehmen", () => {
   it("MESURE DU TORT : `alsGelesen` est idempotent et n'avait pas d'inverse", async () => {
     const id = await aushangMitUnterschriften();
     // Rejouer ne défait rien : la signature reste, quelle que soit l'intention.
-    await anschlaegeRepository.alsGelesen({ id, leserId: "dorian-hellmann" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "enno-sandmark" });
     const les = await sGet(LESUNGEN_KEY, {});
-    expect(les[id]["dorian-hellmann"]).toBeTruthy();
+    expect(les[id]["enno-sandmark"]).toBeTruthy();
   });
 
   it("LA PORTE retire LA signature nommée, et elle seule", async () => {
     const id = await aushangMitUnterschriften();
-    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "dorian-hellmann",
-      grund: "Versehentlich getippt", von: "Dorian Hellmann", vonRolle: "mitarbeiter" });
+    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "enno-sandmark",
+      grund: "Versehentlich getippt", von: "Enno Sandmark", vonRolle: "mitarbeiter" });
     const les = await sGet(LESUNGEN_KEY, {});
-    expect(les[id]["dorian-hellmann"]).toBeUndefined();
+    expect(les[id]["enno-sandmark"]).toBeUndefined();
     expect(les[id]["erika-b"], "la signature du voisin ne bouge pas").toBeTruthy();
   });
 
   it("CE QUE LE SIDECAR PERD, LE JOURNAL LE TIENT (date effacée comprise)", async () => {
     const id = await aushangMitUnterschriften();
     const les0 = await sGet(LESUNGEN_KEY, {});
-    const wann = les0[id]["dorian-hellmann"];
-    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "dorian-hellmann",
-      grund: "Versehentlich getippt", von: "Dorian Hellmann", vonRolle: "mitarbeiter" });
+    const wann = les0[id]["enno-sandmark"];
+    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "enno-sandmark",
+      grund: "Versehentlich getippt", von: "Enno Sandmark", vonRolle: "mitarbeiter" });
     const [e] = await eintraege("lesung_zurueckgenommen");
     expect(e.ref).toBe(id);
     expect(e.vorher, "la date signée survit au retrait").toBe(wann);
     expect(e.nachher).toBe(null);
     expect(e.grund).toBe("Versehentlich getippt");
-    expect(e.details.leserId).toBe("dorian-hellmann");
+    expect(e.details.leserId).toBe("enno-sandmark");
     expect(e.details.verbleibendeUnterschriften).toBe(1);
   });
 
   it("MOTIF PFLICHT, et on ne retire pas une signature qui n'existe pas", async () => {
     const id = await aushangMitUnterschriften();
-    await expect(anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "dorian-hellmann", grund: " " }))
+    await expect(anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "enno-sandmark", grund: " " }))
       .rejects.toThrow(/Begründung/);
     await expect(anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "niemand", grund: "x" }))
       .rejects.toThrow(/keine Lesebestätigung/);
@@ -170,7 +170,7 @@ describe("ANSCHLÄGE · R7 ② — lesungZuruecknehmen", () => {
 // ------------------------------------------------------------
 describe("ANSCHLÄGE · R7 ③ — offeneLeser nomme, le ratio comptait", () => {
   const quellen = { mitarbeiter: [
-    { id: "dorian-hellmann", name: "Dorian Hellmann" },
+    { id: "enno-sandmark", name: "Enno Sandmark" },
     { id: "erika-b", name: "Erika B" },
     { id: "ahmet-y", name: "Ahmet Y" },
   ], droles: ["master"] };
@@ -230,7 +230,7 @@ vi.mock("../hooks.js", () => ({
     laedt: false,
     liste: [{ id: "a1", titel: "Betriebsversammlung", text: "15:00", von: "Chefin",
       zielgruppe: "alle", ts: "2026-09-04T06:00:00Z" }],
-    lesungen: {}, ungelesen: 0, leserId: "dorian-hellmann",
+    lesungen: {}, ungelesen: 0, leserId: "enno-sandmark",
     hatGelesen: () => false,
     bilanz: () => ({ gelesen: 2, gesamt: 6, dispo: 0, alle: 2 }),
     offeneLeser: () => [{ id: "ahmet-y", name: "Ahmet Y" }, { id: "erika-b", name: "Erika B" }],

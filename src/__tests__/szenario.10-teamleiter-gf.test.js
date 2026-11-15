@@ -29,7 +29,7 @@ import { stellungnahmenFuerBaustelle } from "../modules/notation/logic.js";
 
 const TL = "teamleiter";
 const GF = "chefin";
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 

@@ -35,8 +35,8 @@ const WOCHE = {
     titles: tage((d) => (d < 2 ? "Kaiserslautern Hbf" : "")),
     days: tage((d) => (d < 2 ? { uhrzeit: "07:00-19:00", kunde: "InfraGo", anr: "A-2291" } : LEER)),
     pers: [
-      { perDay: tage((d) => (d < 2 ? { gemeldet: "Fabian Nack", funktion: "150 SA" } : LEER)) },
-      { perDay: tage((d) => (d < 2 ? { gemeldet: "Dorian Hellmann", funktion: "100 SI" } : LEER)) },
+      { perDay: tage((d) => (d < 2 ? { gemeldet: "Arvid Brachfeld", funktion: "150 SA" } : LEER)) },
+      { perDay: tage((d) => (d < 2 ? { gemeldet: "Enno Sandmark", funktion: "100 SI" } : LEER)) },
     ],
   }],
 };
@@ -45,8 +45,8 @@ const LN = { id: "ln1", wurzel: "ln1", version: 1, vorlage: LNW_VORLAGE_ID("infr
   zustand: "Entwurf", baustelle: "KW40|0", anr: "A-2291", zeitraum: { tage: [0, 1] } };
 const CKL = { id: "ck1", wurzel: "ck1", version: 1, vorlage: CHECKLISTE_VORLAGE,
   zustand: "Entwurf", baustelle: "KW40|0", anr: "A-2291", zeitraum: { tage: [0, 1] } };
-const FABIAN = { name: "Fabian Nack", maId: "" };
-const FREMDER = { name: "Milan Alder", maId: "" };
+const FABIAN = { name: "Arvid Brachfeld", maId: "" };
+const FREMDER = { name: "Sverre Morgental", maId: "" };
 
 describe("Z6 · ce qui attend sa signature, quel que soit le jour", () => {
   it("le monde du banc rattache bien le LN à ses deux Schichten", () => {
@@ -76,7 +76,7 @@ describe("Z6 · ce qui attend sa signature, quel que soit le jour", () => {
   });
 
   it("④ TÉMOIN POSITIF — le vendredi 02.10, la Mappe du jour ne montre pas ce LN", () => {
-    const m = sakraMappe(DATA, "Fabian Nack", { jetzt: new Date("2026-10-02T10:00:00"),
+    const m = sakraMappe(DATA, "Arvid Brachfeld", { jetzt: new Date("2026-10-02T10:00:00"),
       dokumente: [LN], person: FABIAN });
     const duJour = (m.schichten || []).flatMap((s) => (s.dokumente && s.dokumente.liste) || []);
     expect(duJour.map((d) => d.id), "la section du jour l'ignorait : c'était le défaut").toEqual([]);
@@ -84,7 +84,7 @@ describe("Z6 · ce qui attend sa signature, quel que soit le jour", () => {
   });
 
   it("⑤ la liste est rendue même sans aucune Schicht aujourd'hui", () => {
-    const m = sakraMappe(DATA, "Fabian Nack", { jetzt: new Date("2026-10-02T10:00:00"),
+    const m = sakraMappe(DATA, "Arvid Brachfeld", { jetzt: new Date("2026-10-02T10:00:00"),
       dokumente: [LN], person: FABIAN });
     expect(m.schichten || [], "Fabian n'a pas de Schicht le vendredi").toEqual([]);
     expect(m.zurUnterschrift.gemessen).toBe(true);
@@ -113,7 +113,7 @@ import { ZU_ART } from "../sakra-mappe.js";
 import { readFileSync } from "node:fs";
 
 const OFFEN = { feld: "auftrag", label: "Eigentum der Maßnahme", pflicht: true, grund: "nicht festgelegt" };
-const DORIAN = { name: "Dorian Hellmann", maId: "" };
+const DORIAN = { name: "Enno Sandmark", maId: "" };
 
 describe("Z6 · ce que la ligne attend de la personne", () => {
   it("⑦ une Checkliste complète : la zone SA de Fabian se signe maintenant", () => {
@@ -164,7 +164,7 @@ describe("Z6 · ce que la ligne attend de la personne", () => {
 // ============================================================
 describe("Z6 · la Checkliste de la Schicht", () => {
   const LUNDI_MATIN = new Date("2026-09-28T08:00:00");
-  const mappe = (dokumente) => sakraMappe(DATA, "Fabian Nack", { jetzt: LUNDI_MATIN, dokumente, person: FABIAN });
+  const mappe = (dokumente) => sakraMappe(DATA, "Arvid Brachfeld", { jetzt: LUNDI_MATIN, dokumente, person: FABIAN });
 
   it("⑪ le jour de la Schicht, la section porte la Checkliste et ses manques", () => {
     const m = mappe([{ ...CKL, zuErgaenzen: [OFFEN] }]);
@@ -181,7 +181,7 @@ describe("Z6 · la Checkliste de la Schicht", () => {
   });
 
   it("⑬ TÉMOIN — sans magasin lu, la section reste « pas mesurée »", () => {
-    const m = sakraMappe(DATA, "Fabian Nack", { jetzt: LUNDI_MATIN });
+    const m = sakraMappe(DATA, "Arvid Brachfeld", { jetzt: LUNDI_MATIN });
     expect(m.schichten[0].checkliste).toEqual({ gemessen: false });
   });
 

@@ -19,7 +19,7 @@ import {
 
 const caddy = { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto", status: "verfuegbar", mitarbeiterId: "dh", adacNummer: "ADAC-77" };
 const k = {
-  mitarbeiter: [{ id: "dh", name: "Dorian Hellmann" }], fahrzeuge: [caddy],
+  mitarbeiter: [{ id: "dh", name: "Enno Sandmark" }], fahrzeuge: [caddy],
   dokumente: [{ id: "d1", fahrzeugId: "fz-caddy", titel: "Fahrzeugschein Caddy" }],
   fuehrerscheine: { dh: { nummer: "DEMO-B0714-DH", klasse: "B" } },
 };
@@ -27,7 +27,7 @@ const passt = (felder, o, q) => listePasst(felder(o, k), q);
 
 describe("① la grammaire de la recherche, écran par écran", () => {
   it("Fahrzeugliste / Zuordnung / ADAC : Kennzeichen tolérant, modèle, type, fahrer, ADAC-Nr.", () => {
-    for (const q of ["gg js214", "GGJS-214", "caddy", "auto", "dorian", "adac 77", ""]) expect(passt(fahrzeugFelder, caddy, q), q).toBe(true);
+    for (const q of ["gg js214", "GGJS-214", "caddy", "auto", "enno", "adac 77", ""]) expect(passt(fahrzeugFelder, caddy, q), q).toBe(true);
     for (const q of ["crafter", "bus", "gg js 88"]) expect(passt(fahrzeugFelder, caddy, q), q).toBe(false);
   });
   it("Postfach : les titres des pièces du véhicule", () => {
@@ -37,18 +37,18 @@ describe("① la grammaire de la recherche, écran par écran", () => {
   it("Ereignisse, Protokolle, Versicherung, Kosten : par le véhicule rattaché aussi", () => {
     expect(passt(ereignisFelder, { fahrzeugId: "fz-caddy", typ: "unfall", beschreibung: "Parkschaden" }, "gg-js 214")).toBe(true);
     expect(passt(ereignisFelder, { fahrzeugId: "fz-caddy", typ: "unfall", beschreibung: "Parkschaden" }, "unfall")).toBe(true);
-    expect(passt(protokollFelder, { fahrzeugId: "fz-caddy", maName: "Dorian Hellmann", art: "rueckgabe" }, "rückgabe")).toBe(true);
+    expect(passt(protokollFelder, { fahrzeugId: "fz-caddy", maName: "Enno Sandmark", art: "rueckgabe" }, "rückgabe")).toBe(true);
     expect(passt(versicherungFelder, { fahrzeugId: "fz-caddy", versicherungsnummer: "KH-DEMO-0214" }, "khdemo0214")).toBe(true);
     expect(passt(kostenFelder, { fahrzeugId: "fz-caddy", art: "kfz_steuer", bezeichnung: "Jahr" }, "caddy")).toBe(true);
     expect(passt(kostenFelder, { fahrzeugId: "fz-caddy", art: "kfz_steuer", bezeichnung: "Jahr" }, "leasing")).toBe(false);
   });
   it("Führerscheine : nom, numéro, classe — plus seulement le nom", () => {
-    const m = { id: "dh", name: "Dorian Hellmann" };
-    for (const q of ["hellmann dor", "b0714", "DEMO B0714 DH"]) expect(passt(fuehrerscheinFelder, m, q), q).toBe(true);
-    expect(passt(fuehrerscheinFelder, m, "fabian")).toBe(false);
+    const m = { id: "dh", name: "Enno Sandmark" };
+    for (const q of ["sandmark enn", "b0714", "DEMO B0714 DH"]) expect(passt(fuehrerscheinFelder, m, q), q).toBe(true);
+    expect(passt(fuehrerscheinFelder, m, "arvid")).toBe(false);
   });
   it("Fahrten : le véhicule et ceux qui l'ont conduit", () => {
-    expect(passt(fahrtenFelder, { fahrzeug: caddy, fahrten: [{ name: "Timon Neuber", nach: "Rodgau" }] }, "rodgau")).toBe(true);
+    expect(passt(fahrtenFelder, { fahrzeug: caddy, fahrten: [{ name: "Linus Tannreich", nach: "Rodgau" }] }, "rodgau")).toBe(true);
   });
 });
 

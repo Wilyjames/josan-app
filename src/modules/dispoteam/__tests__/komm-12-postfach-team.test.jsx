@@ -19,9 +19,9 @@ const CSS = readFileSync("src/modules/dispoteam/komm/kommRahmen.css", "utf8");
 
 describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
   it("① TeamFadenKopf : .chead de Team, retour, nom, sous-titre, pastille archiviert, gestes enfants", () => {
-    const h = renderToStaticMarkup(<TeamFadenKopf anker="x.kopf" av={<span className="av sm" />} titel="Fahrgemeinschaft" unter="Dorian Hellmann" archiviert onZurueck={() => {}}><button className="ib">g</button></TeamFadenKopf>);
+    const h = renderToStaticMarkup(<TeamFadenKopf anker="x.kopf" av={<span className="av sm" />} titel="Fahrgemeinschaft" unter="Enno Sandmark" archiviert onZurueck={() => {}}><button className="ib">g</button></TeamFadenKopf>);
     expect(h).toMatch(/^<header class="chead km-fk" data-anker="x.kopf"><button class="ib back" type="button" aria-label="Zurück">/);
-    expect(h).toContain("<b>Fahrgemeinschaft</b><small>Dorian Hellmann</small>");
+    expect(h).toContain("<b>Fahrgemeinschaft</b><small>Enno Sandmark</small>");
     expect(h).toContain('<span class="km-fk-chip">archiviert</span>');
     expect(h).toMatch(/<button class="ib">g<\/button><\/header>$/);
     expect(renderToStaticMarkup(<TeamFadenKopf anker="y" av={null} titel="T" onZurueck={() => {}} />)).not.toContain("km-fk-chip");

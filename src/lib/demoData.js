@@ -92,51 +92,51 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
   const demoDev=demoSchichtenDev(monday,new Date());   // instants absolus : une Schicht peut tomber dans la semaine voisine (minuit)
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
-      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Enno Sandmark",1],["150 SA","Arvid Brachfeld"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
         z:{betra:"Betra 4711/2026 — Gleis 1 gesperrt, Umfahrung über Gleis 3",
           sipla:"SiPla KL-2026-14 — Sicherung durch ATWS, Warnverantwortlicher vor Ort",
           artDerArbeit:"Oberbauarbeiten: Schienenwechsel Gleis 1, km 2,1 bis km 2,6"}},
-      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",vorStd:52,p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Handlampe","2","bei Mitarbeiter","Dorian Hellmann"]],
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",vorStd:52,p:[["100 SI","Enno Sandmark",1],["150 SA","Arvid Brachfeld"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Handlampe","2","bei Mitarbeiter","Enno Sandmark"]],
         z:{artDerArbeit:"Oberbauarbeiten: Stopfen und Richten Gleis 1"}},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Dorian Hellmann",1]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4]]}},"Hauptbahnhof Kaiserslautern",
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Enno Sandmark",1]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4]]}},"Hauptbahnhof Kaiserslautern",
       // L'Auftrag TRANCHÉ : la mesure est de Josan. Le champ n'est jamais
       // « josan » par défaut (concept Eigentum, update 3) — ici quelqu'un a
       // tranché, et c'est ce que la démonstration doit montrer.
       {eigentum:{massnahme:"josan"},nachweis:nwKL}),
     B("Mannheim Rbf",{
-      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Timon Neuber",1],["200 ARB","Milan Alder"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]],
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Linus Tannreich",1],["200 ARB","Sverre Morgental"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]],
         z:{sipla:"SiPla MA-2026-07 — Rottenwarngerät, Rückzugsweg über Gleis 8",
           artDerArbeit:"Rangierbetrieb absichern, Weichenreinigung Gleis 7"}},
-      2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Timon Neuber",1],["200 ARB","Milan Alder"]]},
-      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Timon Neuber",1]]}},"Mannheim Hauptbahnhof",
+      2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Linus Tannreich",1],["200 ARB","Sverre Morgental"]]},
+      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Linus Tannreich",1]]}},"Mannheim Hauptbahnhof",
       // L'AUTRE CÔTÉ DE LA MÊME RÈGLE : la mesure est d'une entreprise
       // étrangère, et elle est NOMMÉE. « fremd » sans firme serait un demi-fait.
       {eigentum:{massnahme:"fremd",firma:"Bahnbau Pfalz GmbH"},nachweis:nwMA}),
     B("Karlsruhe Gbf",{
-      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SI","Fabian Nack"],["325 BÜP","Bertil Bornemann",1]]}},"Güterbahnhof Karlsruhe"),
+      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SI","Arvid Brachfeld"],["325 BÜP","Joris Fernbach",1]]}},"Güterbahnhof Karlsruhe"),
     B("Homburg (Saar)",{
-      0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Milan Alder"]]}},"Bahnhof Homburg (Saar)"),
+      0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Sverre Morgental"]]}},"Bahnhof Homburg (Saar)"),
     B("Bf Bruchsal",{
-      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",vorStd:3,kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Timon Neuber"],["100 SI","Dorian Hellmann",1]],
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",vorStd:3,kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Linus Tannreich"],["100 SI","Enno Sandmark",1]],
         m:[["ATWS","1","auf Baustelle","BÜ km 4,2",2]],
         z:{betra:"Betra 5120/2026 — Nachtsperrung BÜ km 4,2, 22:00 bis 06:00",
           artDerArbeit:"Bahnübergang: Erneuerung der Schrankenantriebe"}}},"Bahnhof Bruchsal"),
     B("Ludwigshafen Rbf",{
-      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0170 3344556 · braun@infrago.de",p:[["150 SA","Milan Alder"]]}},"Rangierbahnhof Ludwigshafen"),
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0170 3344556 · braun@infrago.de",p:[["150 SA","Sverre Morgental"]]}},"Rangierbahnhof Ludwigshafen"),
     B("BÜ Wiesloch",{
-      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",ap:"Hr. Vogel · 0152 6677889 · vogel@fwd-bahn.de",p:[["325 BÜP","Bertil Bornemann",1]]},
-      4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Bertil Bornemann",1]]}},"Bahnübergang Wiesloch"),
+      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",ap:"Hr. Vogel · 0152 6677889 · vogel@fwd-bahn.de",p:[["325 BÜP","Joris Fernbach",1]]},
+      4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Joris Fernbach",1]]}},"Bahnübergang Wiesloch"),
     B("Neustadt (Weinstr.)",{
-      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Fr. Sommer · 0163 2211334 · sommer@dbbahnbau.de",p:[["100 SI","Fabian Nack",1],["300 SAS","Timon Neuber"]]}},"Bahnhof Neustadt (Weinstraße)"),
+      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Fr. Sommer · 0163 2211334 · sommer@dbbahnbau.de",p:[["100 SI","Arvid Brachfeld",1],["300 SAS","Linus Tannreich"]]}},"Bahnhof Neustadt (Weinstraße)"),
     B("Wörth Hafen",{
-      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SI","Dorian Hellmann",1],["200 ARB","Milan Alder"]]}},"Hafenbahn Wörth"),
+      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SI","Enno Sandmark",1],["200 ARB","Sverre Morgental"]]}},"Hafenbahn Wörth"),
     B("Speyer Bf",{
-      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Fabian Nack"],["200 ARB","Milan Alder"]]}},"Bahnhof Speyer"),
+      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Arvid Brachfeld"],["200 ARB","Sverre Morgental"]]}},"Bahnhof Speyer"),
     // B2 — Mitarbeiter 115 (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
     // istSakra(data,"Mitarbeiter 115") devient vrai → le Bereich ⭐ Leistungsnachweise
     // apparaît dans son Konto (sinon invisible, aucun compte d'accueil n'était Sakra).
     B("Bf Landau",{
-      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Dorian Hellmann",1]]}},"Bahnhof Landau (Pfalz)"),
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Enno Sandmark",1]]}},"Bahnhof Landau (Pfalz)"),
     // (Wortlaut 350 : toutes les personnes de ce fichier portent des noms INVENTÉS ;
     //  le banc du Tutorial relit qu aucun des anciens noms n y revient.)
     // 02.10.2026 · Wortlaut 351 : DES POSTES OUVERTS. La semaine courante n'en
@@ -146,7 +146,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
     // venir ou du jour), posé EN DERNIER pour qu'aucun index de bloc ne bouge,
     // avec une fonction pourvue et trois qui attendent un nom.
     B("Germersheim Bf",{
-      5:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",tp:"Empfangsgebäude, Bahnsteig 1",ap:"Hr. Beispiel · 0170 0000000 · beispiel@infrago.de",p:[["100 SI","Fabian Nack",1],["150 SA",""],["200 ARB",""]]},
+      5:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",tp:"Empfangsgebäude, Bahnsteig 1",ap:"Hr. Beispiel · 0170 0000000 · beispiel@infrago.de",p:[["100 SI","Arvid Brachfeld",1],["150 SA",""],["200 ARB",""]]},
       6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim"),
     // Démo dev : les trois états d'une Schicht (à venir / en cours / finie) pour
     // le compte démo MA, calés sur l'heure de Berlin — EN DERNIER, aucun index bouge.
@@ -156,18 +156,18 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
   w1.blocks[6].rechnr="26005";
   const w2={tag:weekTagFor(nm),monday:nm.toISOString(),blocks:[
     B("Mannheim Strecke",{0:{u:"06:00-18:00",k:"DB Bahnbau",a:"A-2301",tp:"BÜ km 12,4",
-        p:[["325 BÜP","Bertil Bornemann",1],["100 SI","Dorian Hellmann",1]]},
-      2:{u:"06:00-16:00",k:"DB Bahnbau",a:"A-2301",p:[["375 HIB","Bertil Bornemann",1]]}},"Mannheim Hbf")]};
+        p:[["325 BÜP","Joris Fernbach",1],["100 SI","Enno Sandmark",1]]},
+      2:{u:"06:00-16:00",k:"DB Bahnbau",a:"A-2301",p:[["375 HIB","Joris Fernbach",1]]}},"Mannheim Hbf")]};
   const pm=new Date(monday);pm.setDate(monday.getDate()-7);
   const w0={tag:weekTagFor(pm),monday:pm.toISOString(),blocks:[
     B("Karlsruhe Gbf",{0:{u:"07:00-15:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",
-        p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]]},
-      1:{u:"20:00-04:30",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Dorian Hellmann",1]]},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Storniert",p:[["100 SI","Dorian Hellmann"]]},
-      3:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Ausfallschicht",p:[["150 SA","Fabian Nack"]]},
-      6:{u:"06:00-14:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Milan Alder",1]]}},"Güterbahnhof Karlsruhe"),
-    B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertil Bornemann",1]]},
-      5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Timon Neuber"],["100 SI","Timon Neuber"]]}},"Bahnübergang Wiesloch")]};
+        p:[["100 SI","Enno Sandmark",1],["150 SA","Arvid Brachfeld"]]},
+      1:{u:"20:00-04:30",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Enno Sandmark",1]]},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Storniert",p:[["100 SI","Enno Sandmark"]]},
+      3:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Ausfallschicht",p:[["150 SA","Arvid Brachfeld"]]},
+      6:{u:"06:00-14:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Sverre Morgental",1]]}},"Güterbahnhof Karlsruhe"),
+    B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Joris Fernbach",1]]},
+      5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Linus Tannreich"],["100 SI","Linus Tannreich"]]}},"Bahnübergang Wiesloch")]};
   w0.blocks[0].rechnr="26001";
   demoDev.filter(x=>x.woche===-1).forEach(x=>w0.blocks.push(B(x.name,x.acts,x.addr)));
   demoDev.filter(x=>x.woche===1).forEach(x=>w2.blocks.push(B(x.name,x.acts,x.addr)));
@@ -215,7 +215,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
   // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Mitarbeiter 115 ouvrait ?dev=ma sur
   // « Keine Schicht geplant ». L'envoi date d'il y a trois jours : rien n'est « nach l'envoi ».
   const waGesendet=iso2(new Date(Date.now()-3*86400000));
-  const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Dorian Hellmann")]=waGesendet;});
+  const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Enno Sandmark")]=waGesendet;});
   const demoStates={
    wa:demoWa,
    rechnreg:{stand:iso2(heute),rows:[
@@ -235,43 +235,43 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
     margeZiel:20,matpreise:{},reglinks:{},
     kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SI",betrag:300,einheit:"jahr_ma"}]},
    antraege:[
-    {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
-    {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Milan_Alder.pdf"},
+    {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Linus Tannreich",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
+    {id:"demo2",typ:"krank",name:"Sverre Morgental",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Sverre_Morgental.pdf"},
     // P067-6 (11.11.2026) : demo3 (Tausch) et demo4 (Vorschuss) vivaient ICI, dans l'ancien magasin, en double du semis
     // de state:sonstige_antraege (demoSonstige.js) — retirés : une seule file, un seul chiffre (Anträge, rail Team, écran).
     // 08.10.2026 · Wortlaut 484 : le Mitarbeiter de la démo (le premier compte) ouvrait son onglet
     // « Anträge » sur « Noch keine Anträge ». Il demande un jour de congé le vendredi de la semaine
     // prochaine, un jour sans Schicht : la demande attend la Disposition, sans conflit avec le plan.
-    {id:"demo5",typ:"urlaub",art:"Urlaub",name:"Dorian Hellmann",status:"eingereicht",erstellt:iso2(heute),von:isoDay(new Date(nm.getTime()+4*86400000)),bis:isoDay(new Date(nm.getTime()+4*86400000)),detail:"Urlaub: Familienfeier"}],
+    {id:"demo5",typ:"urlaub",art:"Urlaub",name:"Enno Sandmark",status:"eingereicht",erstellt:iso2(heute),von:isoDay(new Date(nm.getTime()+4*86400000)),bis:isoDay(new Date(nm.getTime()+4*86400000)),detail:"Urlaub: Familienfeier"}],
    msgs:[
-    {id:"m-demo",maId:"dorian-hellmann",name:"Dorian Hellmann",from:"dispo",von:"Disposition",topic:"allgemein",text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",ts:iso2(heute),rd:true,rm:false},
-    {id:"m-prob",maId:"timon-neuber",name:"Timon Neuber",from:"ma",topic:"allgemein",text:"Alles bereit für morgen — Material vollständig. Danke!",ts:iso2(heute),rd:false,rm:false},
-    {id:"m-lohn",maId:"fabian-nack",name:"Fabian Nack",from:"ma",topic:"lohn",text:"Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",ts:iso2(heute),rd:false,rm:true},
-    {id:"m-fuel",maId:"milan-alder",name:"Milan Alder",from:"ma",topic:"kraftstoff",text:"Tankkarte 2 funktioniert nicht an der Aral.",ts:iso2(heute),rd:false,rm:true}],
+    {id:"m-demo",maId:"enno-sandmark",name:"Enno Sandmark",from:"dispo",von:"Disposition",topic:"allgemein",text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",ts:iso2(heute),rd:true,rm:false},
+    {id:"m-prob",maId:"linus-tannreich",name:"Linus Tannreich",from:"ma",topic:"allgemein",text:"Alles bereit für morgen — Material vollständig. Danke!",ts:iso2(heute),rd:false,rm:false},
+    {id:"m-lohn",maId:"arvid-brachfeld",name:"Arvid Brachfeld",from:"ma",topic:"lohn",text:"Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",ts:iso2(heute),rd:false,rm:true},
+    {id:"m-fuel",maId:"sverre-morgental",name:"Sverre Morgental",from:"ma",topic:"kraftstoff",text:"Tankkarte 2 funktioniert nicht an der Aral.",ts:iso2(heute),rd:false,rm:true}],
    brett:[{id:"b-demo",text:"Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",ts:iso2(heute),von:"Geschäftsführung",wichtig:true}],
-   brettack:{"b-demo":{"dorian-hellmann":iso2(heute)}},
+   brettack:{"b-demo":{"enno-sandmark":iso2(heute)}},
    // CORRECTION 25.07 : ce LN annonçait un nom de fichier sans fichier — le
    // bouton « Ansehen » du Datencenter n'ouvrait rien. L'aperçu est semé par
    // seedeDemoLnManagement (seedLnVorschauEinmal, idempotent).
-   ln:{[w0.tag+"|1|5"]:{st:"hochgeladen",wer:"Timon Neuber",ts:iso2(heute),fileId:"lnf-demo-wiesloch",fname:"ln_wiesloch.jpg"},
-       [w0.tag+"|0|6"]:{st:"digital",wer:"Milan Alder",ts:iso2(heute)},
+   ln:{[w0.tag+"|1|5"]:{st:"hochgeladen",wer:"Linus Tannreich",ts:iso2(heute),fileId:"lnf-demo-wiesloch",fname:"ln_wiesloch.jpg"},
+       [w0.tag+"|0|6"]:{st:"digital",wer:"Sverre Morgental",ts:iso2(heute)},
        // B3 — LN akzeptiert MIT Datei (fileId + fname) : rend l'onglet « Dateien » du
        // LN-Managements non vide (bearbeiten/löschen démontrable). Le contenu file:lnf-demo-kl
        // est seedé par seedeDemoLnManagement (idempotent).
-       [w1.tag+"|0|0"]:{st:"geprueft",wer:"Dorian Hellmann",pruefer:"LN-Management",ts:iso2(heute),pruefTs:iso2(heute),fileId:"lnf-demo-kl",fname:"LN_kaiserslautern_hbf.jpg"},
+       [w1.tag+"|0|0"]:{st:"geprueft",wer:"Enno Sandmark",pruefer:"LN-Management",ts:iso2(heute),pruefTs:iso2(heute),fileId:"lnf-demo-kl",fname:"LN_kaiserslautern_hbf.jpg"},
        // B4 — LN 2× abgelehnt : déclenche le badge Eskalation (anzahlAblehnungen>=2)
        // + s'aligne sur la notif dn04 (Timon · Mannheim Rbf, an:dispo:lnb).
-       [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Timon Neuber",motiv:"unleserlich",grundId:"unleserlich",note:"Auch der 2. Nachweis ist unscharf — bitte gerade und lesbar neu hochladen.",anzahlAblehnungen:2,pruefer:"LN-Management",pruefTs:iso2(heute),ts:iso2(heute)}},
+       [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Linus Tannreich",motiv:"unleserlich",grundId:"unleserlich",note:"Auch der 2. Nachweis ist unscharf — bitte gerade und lesbar neu hochladen.",anzahlAblehnungen:2,pruefer:"LN-Management",pruefTs:iso2(heute),ts:iso2(heute)}},
    ist:{[w1.tag+"_0_0_0"]:{von:"07:05",bis:"19:02",st:"ok",ts:iso2(heute),plan:690},
         [w1.tag+"_1_1_0"]:{von:"07:00",bis:"17:30",st:"offen",ts:iso2(heute),plan:450}},
-   verf:{"fabian-nack":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},
-   anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Dorian Hellmann"}},
-   psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Dorian Hellmann"}},
-   qualis:[{id:"dq1",maId:"dorian-hellmann",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
-           {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
+   verf:{"arvid-brachfeld":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},
+   anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Enno Sandmark"}},
+   psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Enno Sandmark"}},
+   qualis:[{id:"dq1",maId:"enno-sandmark",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
+           {id:"dq2",maId:"linus-tannreich",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
    fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
-   conf:{[wKey(w1.tag,"Dorian Hellmann")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
+   conf:{[wKey(w1.tag,"Enno Sandmark")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
    dispoprofiles:{
     "master@josan.local":{email:"master@josan.local",drole:"master",name:"Proprietaire"},
     "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
@@ -325,7 +325,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
       const wer=regel({bi,pi,tag,gemeldet:pd.gemeldet});
       if(wer)pd.abgerechnet=wer;});}));};
   abrechnen(w0,({gemeldet})=>gemeldet);
-  abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Milan Alder":bi<=4?gemeldet:"");
+  abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Sverre Morgental":bi<=4?gemeldet:"");
   // w2 : rien — la semaine n'est pas encore facturée.
 
   { const kw=kommWelt(); if(kw){ demoStates.dispoprofiles=kw.dispoprofiles; demoStates.dispomsgs=kw.dispomsgs; demoStates.showroom=kw.showroom; demoStates.dispopraesenz=[]; demoStates.antraege=kw.antraege; } }
@@ -356,15 +356,15 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
     social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
     imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],
     rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
-    loehne:{"dorian-hellmann":{std:18,"100 SI":19.5,"325 BÜP":20.5},
-      "timon-neuber":{std:17.5,"300 SAS":21},
-      "fabian-nack":{std:17,"150 SA":19},
-      "milan-alder":{std:16.5},
-      "bertil-bornemann":{std:17,"325 BÜP":20}},
+    loehne:{"enno-sandmark":{std:18,"100 SI":19.5,"325 BÜP":20.5},
+      "linus-tannreich":{std:17.5,"300 SAS":21},
+      "arvid-brachfeld":{std:17,"150 SA":19},
+      "sverre-morgental":{std:16.5},
+      "joris-fernbach":{std:17,"325 BÜP":20}},
     // Leistungsnote (Zuverlässigkeit 0–5) je Mitarbeiter — Demo-Quelle, bis die
     // echte Bewertungstabelle in P5 kommt (Wortlaut: „chaque mitarbeiter doit
     // pouvoir etre noté"). Nur Dispo/Leitung sichtbar, NIE für den Mitarbeiter.
-    noten:{"dorian-hellmann":4.6,"timon-neuber":3.2,"fabian-nack":4.9,"milan-alder":2.8,"bertil-bornemann":4.1},
+    noten:{"enno-sandmark":4.6,"linus-tannreich":3.2,"arvid-brachfeld":4.9,"sverre-morgental":2.8,"joris-fernbach":4.1},
     mitarbeiter:[
     // AUDIT 08.08 — les ADRESSES PRIVÉES et les NUMÉROS étaient ceux, réels,
     // de cinq collègues. Ce fichier part dans le bundle public : le site les
@@ -372,13 +372,13 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demo
     // la commune reste, pour que les distances de la démo restent crédibles.
     // (Les NOMS restent pour l'instant : les changer touche 15 fichiers de
     // production et 30 bancs de test — chantier à part, à décider.)
-    {id:"dorian-hellmann",name:"Dorian Hellmann",start:"Musterweg 5, Flörsheim-Dalsheim",tel:"49000000001",pin:"0001",setupOk:true,sprache:"de",geburtstag:geb(0)},
-    {id:"timon-neuber",name:"Timon Neuber",start:"Beispielstraße 3, Messel",tel:"49000000002",pin:"0002",setupOk:true,sprache:"fr",geburtstag:geb(40)},
-    {id:"fabian-nack",name:"Fabian Nack",start:"Musterallee 12, Griesheim",tel:"",pin:"0000",sprache:"fr"},
-    {id:"milan-alder",name:"Milan Alder",start:"Beispielweg 7, Rodgau",tel:"",pin:"0000",setupOk:true,sprache:"tr",geburtstag:geb(70)},
-    {id:"bertil-bornemann",name:"Bertil Bornemann",start:"Musterpfad 9, Kirrweiler",tel:"",pin:"0000",setupOk:true,sprache:"tr"}]},
-    demoAntrag:{id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",
+    {id:"enno-sandmark",name:"Enno Sandmark",start:"Musterweg 5, Flörsheim-Dalsheim",tel:"49000000001",pin:"0001",setupOk:true,sprache:"de",geburtstag:geb(0)},
+    {id:"linus-tannreich",name:"Linus Tannreich",start:"Beispielstraße 3, Messel",tel:"49000000002",pin:"0002",setupOk:true,sprache:"fr",geburtstag:geb(40)},
+    {id:"arvid-brachfeld",name:"Arvid Brachfeld",start:"Musterallee 12, Griesheim",tel:"",pin:"0000",sprache:"fr"},
+    {id:"sverre-morgental",name:"Sverre Morgental",start:"Beispielweg 7, Rodgau",tel:"",pin:"0000",setupOk:true,sprache:"tr",geburtstag:geb(70)},
+    {id:"joris-fernbach",name:"Joris Fernbach",start:"Musterpfad 9, Kirrweiler",tel:"",pin:"0000",setupOk:true,sprache:"tr"}]},
+    demoAntrag:{id:"demo1",typ:"urlaub",art:"Urlaub",name:"Linus Tannreich",status:"genehmigt",
       erstellt:new Date().toISOString(),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
-    demoMsg:{id:"m-demo",maId:"dorian-hellmann",name:"Dorian Hellmann",from:"dispo",
+    demoMsg:{id:"m-demo",maId:"enno-sandmark",name:"Enno Sandmark",from:"dispo",
       text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",
       ts:new Date().toISOString(),rd:true,rm:false}};}

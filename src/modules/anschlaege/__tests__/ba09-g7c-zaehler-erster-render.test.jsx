@@ -7,7 +7,7 @@ import { describe, it, expect, vi } from "vitest";
 import { miniReact, rendern, zuruecksetzen } from "../../anforderungen/__tests__/miniHooks.js";
 
 const A = { id: "an-1", titel: "Aushang", text: "Pflicht", zielgruppe: "alle", ts: "2026-11-11T22:00:00.000Z" };
-const LES = { "an-1": { "dorian-hellmann": "2026-11-11T22:05:00.000Z", "d:chefin@bank.test": "2026-11-11T22:01:00.000Z" } };
+const LES = { "an-1": { "enno-sandmark": "2026-11-11T22:05:00.000Z", "d:chefin@bank.test": "2026-11-11T22:01:00.000Z" } };
 vi.mock("react", async (orig) => miniReact(await orig()));
 vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()),
   useQuery: ({ queryKey }) => ({ data: String(queryKey).includes("lesung") ? LES : { items: [A] }, isLoading: false, isError: false }),
@@ -16,7 +16,7 @@ vi.mock("../../../data/broadcast.js", () => ({ subscribeBroadcast: () => () => {
 const R = await import("react");
 const { useAnschlaege } = await import("../hooks.js");
 
-const Q = { mitarbeiter: [{ id: "dorian-hellmann" }, { id: "fabian-nack" }, { id: "timon-neuber" }], droles: ["chefin", "einsatzleiter"], istSakra: () => false, dispoProfile: [{ email: "chefin@bank.test", drole: "chefin", name: "Chefin" }] };
+const Q = { mitarbeiter: [{ id: "enno-sandmark" }, { id: "arvid-brachfeld" }, { id: "linus-tannreich" }], droles: ["chefin", "einsatzleiter"], istSakra: () => false, dispoProfile: [{ email: "chefin@bank.test", drole: "chefin", name: "Chefin" }] };
 let gesehen = null;
 function Sonde() {
   const an = useAnschlaege({ istDispo: true, drole: "chefin", id: "d:chefin@bank.test" }, { verwalten: true, empfaengerQuellen: Q });

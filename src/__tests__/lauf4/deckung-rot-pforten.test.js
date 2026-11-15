@@ -211,14 +211,14 @@ describe("dokument-ansicht-r15 · le document figé n'a pas de bouton d'envoi", 
 // ------------------------------------------------------------
 describe("dokument-ansicht-r19 · la zone SAKRA nomme qui peut la signer", () => {
   const einsaetze = [
-    { name: "Dorian Hellmann", funktion: "150 SAKRA", status: "" },
-    { name: "Fabian Nack", funktion: "175 SAKRA", status: "" },
-    { name: "Timon Neuber", funktion: "100 SI", status: "" },
+    { name: "Enno Sandmark", funktion: "150 SAKRA", status: "" },
+    { name: "Arvid Brachfeld", funktion: "175 SAKRA", status: "" },
+    { name: "Linus Tannreich", funktion: "100 SI", status: "" },
   ];
 
   it("les habilités se tirent des Schichten du document, par leur code", () => {
     expect(personenMitCodes(einsaetze, ["150", "175"]))
-      .toEqual(["Dorian Hellmann", "Fabian Nack"]);
+      .toEqual(["Arvid Brachfeld", "Enno Sandmark"]);
     expect(personenMitCodes(einsaetze, ["999"])).toEqual([]);
   });
 
@@ -228,9 +228,9 @@ describe("dokument-ansicht-r19 · la zone SAKRA nomme qui peut la signer", () =>
     const nein = darfZoneUnterschreiben(zone, { name: "Proprietaire" }, dok, einsaetze);
     expect(nein).toBeTruthy();
     expect(nein.code).toBe("nicht_zustaendig");
-    expect(nein.personen).toEqual(["Dorian Hellmann", "Fabian Nack"]);
+    expect(nein.personen).toEqual(["Arvid Brachfeld", "Enno Sandmark"]);
     // Et la personne concernée, elle, passe : la zone EST ouvrable.
-    expect(darfZoneUnterschreiben(zone, { name: "Dorian Hellmann" }, dok, einsaetze)).toBe(null);
+    expect(darfZoneUnterschreiben(zone, { name: "Enno Sandmark" }, dok, einsaetze)).toBe(null);
   });
 });
 
@@ -245,7 +245,7 @@ describe("lnwb-r3 · la signature gèle le contenu, et c'est le bouton qui le di
     // Une signature n'est une signature QUE si elle porte son trait : sans
     // `bild`, `unterschriftEintrag` l'écarte (objekt.js).
     const signe = { id: "d2", vorlage: "LNW-INFRAGO", zustand: "zu ergänzen",
-      unterschriften: [{ zone: "sakra", name: "Dorian Hellmann",
+      unterschriften: [{ zone: "sakra", name: "Enno Sandmark",
         zeit: "2026-12-08T09:00:00.000Z", bild: "data:image/png;base64,iVBORw0KGgo=" }] };
     const nein = korrekturPruefen({ id: "LNW-INFRAGO" }, signe);
     expect(nein).toBeTruthy();
@@ -321,10 +321,10 @@ describe("dcz-r1 · le moteur des propositions rend bien une proposition", () =>
   });
 
   it("la personne qui a déposé, seule sur un Kasten ce jour-là, en fait un autre", () => {
-    const e = piece({ wurzel: "w2", name: "Beleg.pdf", wer: "Dorian Hellmann",
+    const e = piece({ wurzel: "w2", name: "Beleg.pdf", wer: "Enno Sandmark",
       tage: ["2026-12-07"] });
     const out = vorschlaegeFuer([e], { kaesten: [],
-      einsaetze: [{ name: "Dorian Hellmann", maId: "ma1", tag: "2026-12-07",
+      einsaetze: [{ name: "Enno Sandmark", maId: "ma1", tag: "2026-12-07",
         baustelleKey: "2026-12-07|2" }],
       personen: [], zeiger: [] });
     const v = out.find((x) => x.ziel.id === "2026-12-07|2");
@@ -361,18 +361,18 @@ describe("dcz-r1 · le moteur des propositions rend bien une proposition", () =>
 //  pure, et les deux écrans qui le montrent au lieu d'escamoter le geste.
 // ------------------------------------------------------------
 describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
-  const b = (o) => ({ status: "neu", autor: "Timon Neuber", abteilung: "bau", ...o });
+  const b = (o) => ({ status: "neu", autor: "Linus Tannreich", abteilung: "bau", ...o });
 
   it("la règle nomme chacune de ses quatre causes", () => {
-    expect(anlageEntfernenRefus(b({}), "Timon Neuber")).toBe(null);
+    expect(anlageEntfernenRefus(b({}), "Linus Tannreich")).toBe(null);
     expect(anlageEntfernenRefus(b({ autor: "" }), "", "bau")).toBe(null);
     expect(anlageEntfernenRefus(b({}), "Proprietaire"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER);
-    expect(anlageEntfernenRefus(b({ gelesenAm: "2026-12-08T09:00:00.000Z" }), "Timon Neuber"))
+    expect(anlageEntfernenRefus(b({ gelesenAm: "2026-12-08T09:00:00.000Z" }), "Linus Tannreich"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.GELESEN);
-    expect(anlageEntfernenRefus(b({ status: "in_bearbeitung" }), "Timon Neuber"))
+    expect(anlageEntfernenRefus(b({ status: "in_bearbeitung" }), "Linus Tannreich"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.NICHT_MEHR_NEU);
-    expect(anlageEntfernenRefus(b({ archiviert: true }), "Timon Neuber"))
+    expect(anlageEntfernenRefus(b({ archiviert: true }), "Linus Tannreich"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.ARCHIVIERT);
     // Chaque motif est une PHRASE, pas un code : c'est un title d'écran.
     for (const t of Object.values(ANLAGE_ENTFERNEN_REFUS)) {
@@ -382,7 +382,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
   });
 
   it("le droit n'est plus qu'une lecture du refus : une seule règle", () => {
-    expect(darfAnlageEntfernen(b({}), "Timon Neuber")).toBe(true);
+    expect(darfAnlageEntfernen(b({}), "Linus Tannreich")).toBe(true);
     expect(darfAnlageEntfernen(b({}), "Proprietaire")).toBe(false);
     expect(quelle("src/modules/koordination/logic.js"))
       .toContain("return anlageEntfernenRefus(b, akteur, drole) === null;");

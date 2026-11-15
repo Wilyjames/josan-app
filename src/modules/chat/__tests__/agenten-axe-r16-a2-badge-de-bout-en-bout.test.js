@@ -21,7 +21,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 // Deux VRAIS acteurs : le dossier l'exige (« les quittances exigent deux vrais
 // acteurs »). L'ecrivain et le lecteur, jamais la meme personne.
 const SCHREIBER = { id: "ma-alina", name: "Alina Bogdan" };
-const LESER = { id: "ma-dorian", name: "Dorian Hellmann" };
+const LESER = { id: "ma-dorian", name: "Enno Sandmark" };
 // Un fil de Schicht D'AUJOURD'HUI : un id a semaine datable mais NON archive,
 // sinon la garde `darfSenden` (Q30) refuse legitimement l'envoi.
 const heute = new Date();

@@ -1,7 +1,7 @@
 // 09.11.2026 · FIX-TEAM (Proprietaire, prod : fil Einsatzleitung vide, « c'est ça ici pour écrire un nouveau message ? »).
 //  Un fil sans message montre l'état vide de la palette (.mx-tempty : icône, « Noch keine Nachrichten », et — sauf en
 //  lecture seule ou archivé — « Schreib unten die erste Nachricht an <fil>. »), plus la seule pastille système.
-//  Navigateur (dorian-hellmann, Neue Nachricht → Einsatzleitung) : .mx-tempty présent, saisie en bas.
+//  Navigateur (enno-sandmark, Neue Nachricht → Einsatzleitung) : .mx-tempty présent, saisie en bas.
 //  MUTANT : l'ancienne pastille (.mx-sysm « Noch keine Nachrichten. ») → ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";

@@ -34,10 +34,10 @@ function mkDemoWeek() {
   };
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [
     mk("Kaiserslautern Hbf", {
-      0: { u: "07:00-19:00", tp: "Gleis 1", p: [["100 SI", "Dorian Hellmann"], ["150 SA", "Fabian Nack"]] },
-      1: { u: "07:00-17:00", p: [["100 SI", "Dorian Hellmann"], ["150 SA", "Fabian Nack"]] } }),
+      0: { u: "07:00-19:00", tp: "Gleis 1", p: [["100 SI", "Enno Sandmark"], ["150 SA", "Arvid Brachfeld"]] },
+      1: { u: "07:00-17:00", p: [["100 SI", "Enno Sandmark"], ["150 SA", "Arvid Brachfeld"]] } }),
     mk("Mannheim Rbf", {
-      1: { u: "06:00-16:00", p: [["300 SAS", "Timon Neuber"], ["200 ARB", "Milan Alder"]] } }),
+      1: { u: "06:00-16:00", p: [["300 SAS", "Linus Tannreich"], ["200 ARB", "Sverre Morgental"]] } }),
   ] };
 }
 
@@ -55,31 +55,31 @@ beforeEach(() => {
 describe("unbestaetigteZeilen — qui doit encore répondre", () => {
   it("liste offen/pendeln/geändert ET les refus — pas les semaines toutes vertes", async () => {
     const w = mkDemoWeek();
-    const timon = weekEinsaetze(w).find((e) => e.name === "Timon Neuber");
-    const milan = weekEinsaetze(w).find((e) => e.name === "Milan Alder");
+    const timon = weekEinsaetze(w).find((e) => e.name === "Linus Tannreich");
+    const milan = weekEinsaetze(w).find((e) => e.name === "Sverre Morgental");
     // Dorian tout vert (v1), Timon pendeln, Milan abgelehnt, Fabian sans réponse
-    MEM[CONF_KEY] = { [wKey(w.tag, "Dorian Hellmann")]: "2026-07-16T10:00:00Z" };
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Timon Neuber", schichtKey: sKey(timon),
+    MEM[CONF_KEY] = { [wKey(w.tag, "Enno Sandmark")]: "2026-07-16T10:00:00Z" };
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Linus Tannreich", schichtKey: sKey(timon),
       status: "pendeln", snap: schnappschuss(timon, w.monday) });
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(milan),
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(milan),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(milan, w.monday) });
     const map = await statusVon(w);
     const zeilen = unbestaetigteZeilen(w, map, {});
     const namen = zeilen.map((z) => z.name);
-    expect(namen).toContain("Timon Neuber");   // pendeln → en attente
-    expect(namen).toContain("Fabian Nack");    // offen (non répondu)
-    expect(namen).not.toContain("Dorian Hellmann"); // tout vert → rien à faire
+    expect(namen).toContain("Linus Tannreich");   // pendeln → en attente
+    expect(namen).toContain("Arvid Brachfeld");    // offen (non répondu)
+    expect(namen).not.toContain("Enno Sandmark"); // tout vert → rien à faire
     // Test final 09.08 · S-002 — CE BANC DISAIT L'INVERSE, ET C'ÉTAIT LE BUG.
     // Un refus n'est pas un dossier clos : c'est le cas le plus urgent du
     // board. En l'excluant, l'écran affichait « Alle eingeplanten Mitarbeiter
     // haben ihre Woche bestätigt » alors que quelqu'un venait de refuser — et
     // la puce « n abgelehnt » comme la proposition de remplaçants n'avaient
     // plus aucun chemin pour s'afficher.
-    expect(namen, "un refus reste à traiter — il faut un remplaçant").toContain("Milan Alder");
-    const milanZ = zeilen.find((z) => z.name === "Milan Alder");
+    expect(namen, "un refus reste à traiter — il faut un remplaçant").toContain("Sverre Morgental");
+    const milanZ = zeilen.find((z) => z.name === "Sverre Morgental");
     expect(milanZ.abgelehnt.length, "et le board sait dire combien").toBeGreaterThan(0);
     expect(milanZ.wartend, "on n'attend plus sa réponse : il a répondu").toBe(0);
-    const fabian = zeilen.find((z) => z.name === "Fabian Nack");
+    const fabian = zeilen.find((z) => z.name === "Arvid Brachfeld");
     expect(fabian.offen).toHaveLength(2);
     expect(fabian.gesendetAm).toBeNull(); // plan jamais envoyé (state:wa vide)
   });
@@ -90,20 +90,20 @@ describe("unbestaetigteZeilen — qui doit encore répondre", () => {
     const jetzt = new Date("2026-07-16T12:00:00Z");
     const zeilen = unbestaetigteZeilen(w, map, {
       waState: {
-        [wKey(w.tag, "Fabian Nack")]: "2026-07-15T10:00:00Z",   // envoyé il y a 26 h → überfällig
-        [wKey(w.tag, "Timon Neuber")]: "2026-07-16T09:00:00Z",  // envoyé il y a 3 h → dans les temps
+        [wKey(w.tag, "Arvid Brachfeld")]: "2026-07-15T10:00:00Z",   // envoyé il y a 26 h → überfällig
+        [wKey(w.tag, "Linus Tannreich")]: "2026-07-16T09:00:00Z",  // envoyé il y a 3 h → dans les temps
       },
-      erinnerungen: { [wKey(w.tag, "Fabian Nack")]: ["2026-07-16T08:00:00Z"] },
+      erinnerungen: { [wKey(w.tag, "Arvid Brachfeld")]: ["2026-07-16T08:00:00Z"] },
       jetzt,
     });
-    const fabian = zeilen.find((z) => z.name === "Fabian Nack");
-    const timon = zeilen.find((z) => z.name === "Timon Neuber");
+    const fabian = zeilen.find((z) => z.name === "Arvid Brachfeld");
+    const timon = zeilen.find((z) => z.name === "Linus Tannreich");
     expect(fabian.deadline).toBe(new Date(new Date("2026-07-15T10:00:00Z").getTime() + BESTAETIGUNG_FRIST_H * 3600000).toISOString());
     expect(fabian.ueberfaellig).toBe(true);
     expect(fabian.stufe).toBe(2);          // 1 relance → stufe 2
     expect(timon.ueberfaellig).toBe(false);
     expect(timon.stufe).toBe(1);           // demande initiale
-    expect(zeilen[0].name).toBe("Fabian Nack"); // überfällig trié en premier
+    expect(zeilen[0].name).toBe("Arvid Brachfeld"); // überfällig trié en premier
   });
 
   it("stufeFuer plafonne à 3 (escalade Teamleiter)", () => {
@@ -162,21 +162,21 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     const w = mkDemoWeek();
     // §3.4 : la semaine de test est passee — inscrire a la place du MA exige
     // un motif et un canal. Sans eux, `validieren` refuse (test dedie plus bas).
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
       grund: "hat im Baucontainer zugesagt, kein Netz" });
     await rueckRepository.erfassen(r);
     // rien d'appliqué tant que l'Einsatzleiter n'a pas validé
     expect(MEM[CONF2_KEY]).toBeUndefined();
     let map = await statusVon(w);
-    for (const e of weekEinsaetze(w).filter((x) => x.name === "Fabian Nack"))
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "Arvid Brachfeld"))
       expect(map.get(e.id).st).toBe("offen");
     // validation → statuts appliqués, retour horodaté
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
     expect(res.angewendet).toHaveLength(2);
     expect(res.uebersprungen).toHaveLength(0);
     map = await statusVon(w);
-    for (const e of weekEinsaetze(w).filter((x) => x.name === "Fabian Nack"))
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "Arvid Brachfeld"))
       expect(map.get(e.id)).toMatchObject({ st: "bestaetigt", quelle: "whatsapp" });
     const gespeichert = MEM[RUECK_KEY].find((x) => x.id === r.id);
     expect(gespeichert.st).toBe("validiert");
@@ -187,14 +187,14 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
 
   it("LWW : refus app plus récent que la réception → retour WhatsApp NON appliqué (app gagne), aucun planungs_fall", async () => {
     const w = mkDemoWeek();
-    const milan = weekEinsaetze(w).find((e) => e.name === "Milan Alder");
+    const milan = weekEinsaetze(w).find((e) => e.name === "Sverre Morgental");
     // retour WhatsApp « bestätigt » reçu il y a 4 h …
-    const r = neueRueckmeldung({ tag: w.tag, name: "Milan Alder", umfang: "schicht",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Sverre Morgental", umfang: "schicht",
       schichtKey: sKey(milan), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
       grund: "telefonisch zugesagt", empfangenAm: new Date(Date.now() - 4 * 3600000).toISOString() });
     await rueckRepository.erfassen(r);
     // … mais le MA a REFUSÉ dans l'app entre-temps (décision plus récente → gagne)
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(milan),
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(milan),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(milan, w.monday) });
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
     expect(res.angewendet).toHaveLength(0);
@@ -207,12 +207,12 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
 
   it("LWW inverse : retour WhatsApp plus récent que la décision app → écrase (WhatsApp gagne)", async () => {
     const w = mkDemoWeek();
-    const milan = weekEinsaetze(w).find((e) => e.name === "Milan Alder");
+    const milan = weekEinsaetze(w).find((e) => e.name === "Sverre Morgental");
     // le MA a refusé dans l'app il y a 4 h …
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(milan),
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(milan),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(milan, w.monday) });
     // … puis a re-confirmé par WhatsApp MAINTENANT (empfangen_am récent)
-    const r = neueRueckmeldung({ tag: w.tag, name: "Milan Alder", umfang: "schicht",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Sverre Morgental", umfang: "schicht",
       schichtKey: sKey(milan), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
       grund: "telefonisch zugesagt", empfangenAm: new Date(Date.now() + 1000).toISOString() });
     await rueckRepository.erfassen(r);
@@ -224,12 +224,12 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
 
   it("verwerfen rejette sans rien appliquer (horodaté)", async () => {
     const w = mkDemoWeek();
-    const r = neueRueckmeldung({ tag: w.tag, name: "Timon Neuber", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Linus Tannreich", umfang: "woche",
       antwort: "abgelehnt", grund: "per SMS abgesagt" });
     await rueckRepository.erfassen(r);
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung" });
     const map = await statusVon(w);
-    const timon = weekEinsaetze(w).find((e) => e.name === "Timon Neuber");
+    const timon = weekEinsaetze(w).find((e) => e.name === "Linus Tannreich");
     expect(map.get(timon.id).st).toBe("offen"); // rien appliqué
     const gespeichert = MEM[RUECK_KEY].find((x) => x.id === r.id);
     expect(gespeichert).toMatchObject({ st: "verworfen", entschieden_von: "Einsatzleitung" });
@@ -240,7 +240,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     const w = mkDemoWeek();
     const vorher = {};
     MEM[CONF_KEY] = vorher;
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", grund: "nachtraeglich erfasst" });
     await rueckRepository.erfassen(r);
     await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
@@ -249,27 +249,27 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
 
   it("erinnern horodate les relances (stufe) sans toucher state:wa", async () => {
     const w = mkDemoWeek();
-    MEM["state:wa"] = { [wKey(w.tag, "Fabian Nack")]: "2026-07-15T10:00:00Z" };
+    MEM["state:wa"] = { [wKey(w.tag, "Arvid Brachfeld")]: "2026-07-15T10:00:00Z" };
     // 02.09.2026, agents — DEUX relances, donc deux INSTANTS. Les deux appels
     // partaient sans `jetzt` et retombaient dans la même milliseconde : depuis
     // que le rejeu du même geste ne pose plus qu'un rappel (règle retenue par
     // Proprietaire), ce banc mesurait le double-clic, pas la relance du lendemain.
     // Ce qu'il veut prouver — deux relances RÉELLES escaladent jusqu'à 3 —
     // s'écrit avec les deux horodatages qu'elles ont dans la vie.
-    await rueckRepository.erinnern(w.tag, ["Fabian Nack", "Timon Neuber"], new Date(2026, 6, 15, 12, 0));
-    await rueckRepository.erinnern(w.tag, ["Fabian Nack"], new Date(2026, 6, 16, 9, 0));
+    await rueckRepository.erinnern(w.tag, ["Arvid Brachfeld", "Linus Tannreich"], new Date(2026, 6, 15, 12, 0));
+    await rueckRepository.erinnern(w.tag, ["Arvid Brachfeld"], new Date(2026, 6, 16, 9, 0));
     const { erinnerungen } = await rueckRepository.uebersicht(w.tag);
-    expect(erinnerungen[wKey(w.tag, "Fabian Nack")]).toHaveLength(2);
-    expect(erinnerungen[wKey(w.tag, "Timon Neuber")]).toHaveLength(1);
-    expect(stufeFuer(erinnerungen[wKey(w.tag, "Fabian Nack")])).toBe(3);
-    expect(MEM["state:wa"]).toEqual({ [wKey(w.tag, "Fabian Nack")]: "2026-07-15T10:00:00Z" });
+    expect(erinnerungen[wKey(w.tag, "Arvid Brachfeld")]).toHaveLength(2);
+    expect(erinnerungen[wKey(w.tag, "Linus Tannreich")]).toHaveLength(1);
+    expect(stufeFuer(erinnerungen[wKey(w.tag, "Arvid Brachfeld")])).toBe(3);
+    expect(MEM["state:wa"]).toEqual({ [wKey(w.tag, "Arvid Brachfeld")]: "2026-07-15T10:00:00Z" });
   });
 
   it("gedeckteEinsaetze : semaine entière vs une seule Schicht", () => {
     const w = mkDemoWeek();
-    const fabian = weekEinsaetze(w).filter((e) => e.name === "Fabian Nack");
-    expect(gedeckteEinsaetze(w, { name: "Fabian Nack", umfang: "woche" })).toHaveLength(2);
-    expect(gedeckteEinsaetze(w, { name: "Fabian Nack", umfang: "schicht", schichtKey: sKey(fabian[0]) }))
+    const fabian = weekEinsaetze(w).filter((e) => e.name === "Arvid Brachfeld");
+    expect(gedeckteEinsaetze(w, { name: "Arvid Brachfeld", umfang: "woche" })).toHaveLength(2);
+    expect(gedeckteEinsaetze(w, { name: "Arvid Brachfeld", umfang: "schicht", schichtKey: sKey(fabian[0]) }))
       .toHaveLength(1);
   });
 });
@@ -285,13 +285,13 @@ describe("seed démo — banc de recette Einsatzleiter", () => {
     expect(rueck.filter((r) => r.st === "offen")).toHaveLength(2);
     expect(faelle).toHaveLength(0);
     // Timon : pendeln app (vor 3 h) < réception WhatsApp (vor 1 h) → validable
-    const timon = rueck.find((r) => r.name === "Timon Neuber");
+    const timon = rueck.find((r) => r.name === "Linus Tannreich");
     const resT = await rueckRepository.validieren({ id: timon.id, week: w, entschiedenVon: "EL" });
     expect(resT.uebersprungen).toHaveLength(0);
     expect(resT.angewendet.length).toBeGreaterThan(0);
     // Milan : refus app (vor 2 h) PLUS RÉCENT que la réception (vor 4 h) → LWW : WhatsApp
     // sauté (l'app plus récente gagne), AUCUN planungs_fall décisionnel.
-    const milan = rueck.find((r) => r.name === "Milan Alder");
+    const milan = rueck.find((r) => r.name === "Sverre Morgental");
     const resM = await rueckRepository.validieren({ id: milan.id, week: w, entschiedenVon: "EL" });
     expect(resM.angewendet).toHaveLength(0);
     expect(resM.uebersprungen).toHaveLength(1);
@@ -316,20 +316,20 @@ describe("seed démo — banc de recette Einsatzleiter", () => {
 describe("§3.4 · inscription rétroactive", () => {
   it("une Schicht PASSÉE ne s'inscrit pas sans motif — la validation refuse", async () => {
     const w = mkDemoWeek(); // 13.07.26 : entièrement derrière nous
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung" }); // AUCUN motif
     MEM[RUECK_KEY] = [r]; // court-circuite erfassen pour viser la vraie barrière
     await expect(rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" }))
       .rejects.toThrow(/Grund/);
     // rien n'a été appliqué
     const map = await statusVon(w);
-    for (const e of weekEinsaetze(w).filter((x) => x.name === "Fabian Nack"))
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "Arvid Brachfeld"))
       expect(map.get(e.id).st).toBe("offen");
   });
 
   it("erfassen refuse déjà, plutôt que de laisser saisir ce qui sera rejeté", async () => {
     const w = mkDemoWeek();
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
     await expect(rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true }))
       .rejects.toThrow(/Grund/);
@@ -340,7 +340,7 @@ describe("§3.4 · inscription rétroactive", () => {
     // même semaine, mais déplacée dans le futur : plus rien n'est rétroactif
     const w = mkDemoWeek();
     w.monday = new Date(Date.now() + 7 * 86400000).toISOString();
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
     await rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true });
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
@@ -349,12 +349,12 @@ describe("§3.4 · inscription rétroactive", () => {
 
   it("la SOURCE est enregistrée : un accord au téléphone ne devient pas un WhatsApp", async () => {
     const w = mkDemoWeek();
-    const r = neueRueckmeldung({ tag: w.tag, name: "Fabian Nack", umfang: "woche",
+    const r = neueRueckmeldung({ tag: w.tag, name: "Arvid Brachfeld", umfang: "woche",
       antwort: "bestaetigt", grund: "am Telefon zugesagt", quelle: "telefon" });
     await rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true });
     await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
     const map = await statusVon(w);
-    const e = weekEinsaetze(w).find((x) => x.name === "Fabian Nack");
+    const e = weekEinsaetze(w).find((x) => x.name === "Arvid Brachfeld");
     expect(map.get(e.id)).toMatchObject({ st: "bestaetigt", quelle: "telefon" });
   });
 
@@ -370,43 +370,43 @@ describe("§3.4 · inscription rétroactive", () => {
 describe("§3.4 · ce que la confirmation groupée couvre", () => {
   it("une Schicht ajoutée APRÈS reste offen — et se voit comme nouvelle", async () => {
     const w = mkDemoWeek();
-    const alle = weekEinsaetze(w).filter((e) => e.name === "Fabian Nack");
-    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Fabian Nack",
+    const alle = weekEinsaetze(w).filter((e) => e.name === "Arvid Brachfeld");
+    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Arvid Brachfeld",
       faellige: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })),
       alleSchichten: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })) });
     // la Disposition ajoute un jour de plus au MÊME bloc, après coup
     w.blocks[0].titles[2] = "Kaiserslautern Hbf";
     w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
-    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Fabian Nack", abgerechnet: "", auto: "" };
+    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Arvid Brachfeld", abgerechnet: "", auto: "" };
     const map = await statusVon(w);
-    const neuE = weekEinsaetze(w).find((e) => e.name === "Fabian Nack" && e.tag === 2);
+    const neuE = weekEinsaetze(w).find((e) => e.name === "Arvid Brachfeld" && e.tag === 2);
     expect(map.get(neuE.id).st).toBe("offen");
     const { conf2 } = await bestaetigungRepository.list(w.tag);
-    const ns = neueSeitBestaetigung(w, "Fabian Nack", conf2, map);
+    const ns = neueSeitBestaetigung(w, "Arvid Brachfeld", conf2, map);
     expect(ns.neue.map((e) => e.tag)).toEqual([2]);
     expect(ns.am).toBeTruthy();
   });
 
   it("répondre à cette Schicht la fait sortir de la liste des nouvelles", async () => {
     const w = mkDemoWeek();
-    const alle = weekEinsaetze(w).filter((e) => e.name === "Fabian Nack");
-    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Fabian Nack",
+    const alle = weekEinsaetze(w).filter((e) => e.name === "Arvid Brachfeld");
+    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Arvid Brachfeld",
       faellige: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })),
       alleSchichten: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })) });
     w.blocks[0].titles[2] = "Kaiserslautern Hbf";
     w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
-    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Fabian Nack", abgerechnet: "", auto: "" };
-    const neuE = weekEinsaetze(w).find((e) => e.name === "Fabian Nack" && e.tag === 2);
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Fabian Nack", schichtKey: sKey(neuE),
+    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Arvid Brachfeld", abgerechnet: "", auto: "" };
+    const neuE = weekEinsaetze(w).find((e) => e.name === "Arvid Brachfeld" && e.tag === 2);
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Arvid Brachfeld", schichtKey: sKey(neuE),
       status: "bestaetigt", snap: schnappschuss(neuE, w.monday) });
     const { conf2 } = await bestaetigungRepository.list(w.tag);
-    expect(neueSeitBestaetigung(w, "Fabian Nack", conf2, await statusVon(w)).neue).toHaveLength(0);
+    expect(neueSeitBestaetigung(w, "Arvid Brachfeld", conf2, await statusVon(w)).neue).toHaveLength(0);
   });
 
   it("sans confirmation groupée, rien n'est signalé comme « nouveau »", async () => {
     const w = mkDemoWeek();
     const map = await statusVon(w);
-    expect(neueSeitBestaetigung(w, "Fabian Nack", (await bestaetigungRepository.list(w.tag)).conf2, map))
+    expect(neueSeitBestaetigung(w, "Arvid Brachfeld", (await bestaetigungRepository.list(w.tag)).conf2, map))
       .toEqual({ am: null, neue: [] });
   });
 });

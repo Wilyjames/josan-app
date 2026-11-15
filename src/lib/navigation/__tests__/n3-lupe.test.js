@@ -79,14 +79,14 @@ describe("N3 · étage 1 : le moteur", () => {
 
   it("la Personalakte a une adresse par EMPREINTE, jamais par l'id ni par le nom", () => {
     // TÉMOIN, mesuré au navigateur le 07.10 : l'id d'un Mitarbeiter de la
-    // démonstration est « dorian-hellmann », c'est-à-dire le nom lui-même.
-    const pfad = adresseBauen({ view: "bestaetigungen", objekt: { art: "person", id: "dorian-hellmann" } });
+    // démonstration est « enno-sandmark », c'est-à-dire le nom lui-même.
+    const pfad = adresseBauen({ view: "bestaetigungen", objekt: { art: "person", id: "enno-sandmark" } });
     expect(pfad).toMatch(/^\/bestaetigungen\/person-[0-9a-z]{1,8}$/);
-    expect(pfad).not.toMatch(/dorian|hellmann/);
+    expect(pfad).not.toMatch(/enno|sandmark/);
     const o = adresseLesen(pfad).objekt;
-    expect(o).toEqual({ art: "person", empreinte: empreinte("dorian-hellmann") });
-    expect(idZurEmpreinte(["m1", "dorian-hellmann"], o.empreinte)).toBe("dorian-hellmann");
-    expect(adresseLesen("/bestaetigungen/person-dorian-hellmann")).toBeNull();
+    expect(o).toEqual({ art: "person", empreinte: empreinte("enno-sandmark") });
+    expect(idZurEmpreinte(["m1", "enno-sandmark"], o.empreinte)).toBe("enno-sandmark");
+    expect(adresseLesen("/bestaetigungen/person-enno-sandmark")).toBeNull();
   });
 });
 

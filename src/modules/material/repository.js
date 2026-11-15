@@ -3024,13 +3024,13 @@ export async function seedeDemoMaterial() {
   // complet et plusieurs collaborateurs. Ainsi les vues "Mein Material",
   // Rückgaben, Bericht et Journal sont testables sans toucher aux données réelles.
   const bewegungen = [
-    { id: "demo-mat-01", artikelId: "inv-atws-signal", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Dorian Hellmann", ts: vorTagen(9, 7) },
-    { id: "demo-mat-02", artikelId: "inv-atws-signal", typ: "rueckgabe", menge: 1, baustelle: "Karlsruhe Gbf", wer: "Dorian Hellmann", empfaenger: null, ts: vorTagen(3, 16) },
-    { id: "demo-mat-03", artikelId: "inv-leitkegel", typ: "ausgabe", menge: 12, baustelle: "BÜ Wiesloch", wer: "Lager Demo", empfaenger: "Timon Neuber", ts: vorTagen(11, 6) },
-    { id: "demo-mat-04", artikelId: "inv-absperrgitter", typ: "ausgabe", menge: 10, baustelle: "Mannheim Strecke", wer: "Lager Demo", empfaenger: "Bertil Bornemann", ts: vorTagen(5, 6) },
-    { id: "demo-mat-05", artikelId: "inv-absperrgitter", typ: "rueckgabe", menge: 4, baustelle: "Mannheim Strecke", wer: "Bertil Bornemann", empfaenger: null, ts: vorTagen(1, 17) },
-    { id: "demo-mat-06", artikelId: "inv-akkuschrauber", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Fabian Nack", ts: vorTagen(4, 8) },
-    { id: "demo-mat-07", artikelId: "inv-akkuschrauber", typ: "rueckgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Fabian Nack", empfaenger: null, ts: vorTagen(2, 18) },
+    { id: "demo-mat-01", artikelId: "inv-atws-signal", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Enno Sandmark", ts: vorTagen(9, 7) },
+    { id: "demo-mat-02", artikelId: "inv-atws-signal", typ: "rueckgabe", menge: 1, baustelle: "Karlsruhe Gbf", wer: "Enno Sandmark", empfaenger: null, ts: vorTagen(3, 16) },
+    { id: "demo-mat-03", artikelId: "inv-leitkegel", typ: "ausgabe", menge: 12, baustelle: "BÜ Wiesloch", wer: "Lager Demo", empfaenger: "Linus Tannreich", ts: vorTagen(11, 6) },
+    { id: "demo-mat-04", artikelId: "inv-absperrgitter", typ: "ausgabe", menge: 10, baustelle: "Mannheim Strecke", wer: "Lager Demo", empfaenger: "Joris Fernbach", ts: vorTagen(5, 6) },
+    { id: "demo-mat-05", artikelId: "inv-absperrgitter", typ: "rueckgabe", menge: 4, baustelle: "Mannheim Strecke", wer: "Joris Fernbach", empfaenger: null, ts: vorTagen(1, 17) },
+    { id: "demo-mat-06", artikelId: "inv-akkuschrauber", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Arvid Brachfeld", ts: vorTagen(4, 8) },
+    { id: "demo-mat-07", artikelId: "inv-akkuschrauber", typ: "rueckgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Arvid Brachfeld", empfaenger: null, ts: vorTagen(2, 18) },
   ];
 
   const byName = new Map(inventar.map((a) => [normName(a.name), a]));
@@ -3048,7 +3048,7 @@ export async function seedeDemoMaterial() {
   void byName;
   const rueckgaben = [{
     id: "demo-mat-rueckgabe-pruefung", artikelId: "inv-atws-signal", baustelle: "Karlsruhe Gbf",
-    menge: 1, maId: "dorian-hellmann", maName: "Dorian Hellmann",
+    menge: 1, maId: "enno-sandmark", maName: "Enno Sandmark",
     fotoId: "demo-mat-rueckgabe-foto", fotoName: "ATWS-Rueckgabe.jpg",
     notiz: "Gerät vollständig zurückgebracht", status: "pruefung", createdAt: vorTagen(0, 17),
   }];

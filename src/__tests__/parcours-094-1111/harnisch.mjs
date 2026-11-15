@@ -22,8 +22,8 @@ const HOST = "bank.staging.localhost";
 const DIST = path.join(os.tmpdir(), process.env.PARCOURS_094_DIST_BEHALTEN ? "josan-parcours-094-dist" : `josan-parcours-094-dist-${process.pid}-${Math.random().toString(36).slice(2, 8)}`);
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 export const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
-export const MA = "Dorian Hellmann";
-export const MA_ID = "dorian-hellmann";
+export const MA = "Enno Sandmark";
+export const MA_ID = "enno-sandmark";
 export const warten = (ms) => new Promise((r) => { setTimeout(r, ms); });
 export const PNG = path.join(os.tmpdir(), "josan-parcours-094-foto.png");
 

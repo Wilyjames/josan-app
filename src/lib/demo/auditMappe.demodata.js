@@ -77,12 +77,12 @@ export async function seede(l) {
   const fortbildung = isoDay(new Date(Date.now() - 5 * MONAT_MS));
   const g1 = erste && await auditMappeRepository.gleisSetzen({ id: m.id, basis: m.version, aNummer: erste, von: WER,
     sicherungsplan: { erwartet: "V12", vorhanden: "V12" },
-    posten: [{ name: "Dorian Hellmann", funktion: "100", fortbildung, nachweisArt: "ELBA" },
-      { name: "Fabian Nack", funktion: "150", fortbildung, nachweisArt: "PAPIER" }] });
+    posten: [{ name: "Enno Sandmark", funktion: "100", fortbildung, nachweisArt: "ELBA" },
+      { name: "Arvid Brachfeld", funktion: "150", fortbildung, nachweisArt: "PAPIER" }] });
   if (g1 && g1.mappe) m = g1.mappe;
   const g2 = zweite && await auditMappeRepository.gleisSetzen({ id: m.id, basis: m.version, aNummer: zweite, von: WER,
     sicherungsplan: { erwartet: "V11", vorhanden: "V10" },
-    posten: [{ name: "Timon Neuber", funktion: "300", fortbildung: "", nachweisArt: "" }] });
+    posten: [{ name: "Linus Tannreich", funktion: "300", fortbildung: "", nachweisArt: "" }] });
   if (g2 && g2.mappe) m = g2.mappe;
   return `2 Audit-Mappen (1 zurückgezogen), ${m.baustellen.length} Baustellen, ${befunde} Befunde, Version ${m.version}`;
 }

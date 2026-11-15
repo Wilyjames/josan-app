@@ -4,7 +4,7 @@
 //   ① rendu SSR du vrai Stunden : monde vide → « Noch keine Stunden » (data-anker ma-stunden-leer), sans « Netto je
 //      Woche » ni « Verlauf », « Urlaub & Stundenkonto » gardé ; monde palette (heures) → graphique et Verlauf, sans
 //      carte vide ; CSS en jetons ;
-//   ② sonde (scripts/css-mobil/ma-stunden-leer.mjs, MA-2 + milan-alder vides, MA-13 + dorian-hellmann réels,
+//   ② sonde (scripts/css-mobil/ma-stunden-leer.mjs, MA-2 + sverre-morgental vides, MA-13 + enno-sandmark réels,
 //      412/1440, clair/sombre) : 0 ; page vide à 412 : 1101 px (avant 1484) ;
 //   ③ mutants : la condition retirée → rouge (source et relevé).
 // ============================================================

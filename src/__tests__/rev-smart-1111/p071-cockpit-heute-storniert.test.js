@@ -2,7 +2,7 @@
 //
 // Parcours 071 (QM, 11.11.2026), mesuré dans l'app locale (build réel, monde de banc
 // PGlite, horloge 14.10.2026 10:00) : Cockpit « 1 EINSÄTZE HEUTE » et la ligne
-// « 08:00 – 16:00 Dorian Hellmann 100 SI Karlsruhe Gbf », sans aucune marque —
+// « 08:00 – 16:00 Enno Sandmark 100 SI Karlsruhe Gbf », sans aucune marque —
 // sa Schicht du jour est « Storniert ». Même jour, Lage : « Heute ist niemand
 // eingeplant. » Le 15.10 le Cockpit montre de même l'Ausfallschicht de Fabian.
 //

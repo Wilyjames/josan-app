@@ -12,7 +12,7 @@ const { _resetDemo } = await import("../../notifications/repository.js");
 const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
 
 async function gekuerztUndStorniert() {
-  await R.antragStellen({ id: "va-1", mitarbeiterId: "ma-bertil", name: "Bertil Bornemann", typ: "vorschuss", betrag: 300, grund: "Vorschuss" });
+  await R.antragStellen({ id: "va-1", mitarbeiterId: "ma-bertil", name: "Joris Fernbach", typ: "vorschuss", betrag: 300, grund: "Vorschuss" });
   await R.antragBearbeiten({ id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin", darfEntscheiden: true });
   await R.vorschussAbziehen({ id: "va-1", abgezogenVon: "Lohn", monat: "2026-11", betrag: 250, aenderungsGrund: "Tippfehler", verfuegbar: 900 });
   await R.abzugStornieren({ id: "va-1", abzugIndex: 0, grund: "falscher Betrag", akteur: "Lohn", rolle: "lohn" });

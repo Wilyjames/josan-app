@@ -23,7 +23,7 @@ function mkWeek() {
   const b = emptyBlock();
   b.titles[0] = "Kaiserslautern Hbf";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo", status: "" };
-  for (const who of ["Dorian Hellmann", "Fabian Nack"]) { const row = mkPers(); row.perDay[0] = { funktion: "100 SI", gemeldet: who, abgerechnet: "", auto: "" }; b.pers.push(row); }
+  for (const who of ["Enno Sandmark", "Arvid Brachfeld"]) { const row = mkPers(); row.perDay[0] = { funktion: "100 SI", gemeldet: who, abgerechnet: "", auto: "" }; b.pers.push(row); }
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
 }
 function setzeGruen(w, name) {
@@ -32,7 +32,7 @@ function setzeGruen(w, name) {
   MEM[CONF2_KEY] = { ...(MEM[CONF2_KEY] || {}), [wKey(w.tag, name)]: { ts, schichten } };
 }
 const maId = (n) => n.toLowerCase().replace(/ /g, "-");
-const istAbwesend = (n) => (n === "Dorian Hellmann" ? "Urlaub" : null);
+const istAbwesend = (n) => (n === "Enno Sandmark" ? "Urlaub" : null);
 let gelesen = 0;
 function zaehleAbschluss(wert) {
   let v = wert;
@@ -46,19 +46,19 @@ beforeEach(() => {
 
 describe("perf-plan 1111 — monatsabschluss lu seulement s'il y a un conflit", () => {
   it("semaine sans conflit : state:monatsabschluss n'est pas lu", async () => {
-    const w = mkWeek(); setzeGruen(w, "Fabian Nack"); zaehleAbschluss({});
+    const w = mkWeek(); setzeGruen(w, "Arvid Brachfeld"); zaehleAbschluss({});
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     expect(r.faelle).toEqual([]);
     expect(gelesen, "lectures de state:monatsabschluss sans conflit").toBe(0);
   });
   it("un conflit, mois ouvert : lu, et la Schicht bascule", async () => {
-    const w = mkWeek(); setzeGruen(w, "Dorian Hellmann"); zaehleAbschluss({});
+    const w = mkWeek(); setzeGruen(w, "Enno Sandmark"); zaehleAbschluss({});
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     expect(gelesen).toBeGreaterThan(0);
     expect(r.faelle).toHaveLength(1);
   });
   it("un conflit, mois CLOS : lu, et rien ne bascule (PS-05)", async () => {
-    const w = mkWeek(); setzeGruen(w, "Dorian Hellmann"); zaehleAbschluss({ "2026-07": { status: "geschlossen" } });
+    const w = mkWeek(); setzeGruen(w, "Enno Sandmark"); zaehleAbschluss({ "2026-07": { status: "geschlossen" } });
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     expect(gelesen).toBeGreaterThan(0);
     expect(r.faelle).toEqual([]);

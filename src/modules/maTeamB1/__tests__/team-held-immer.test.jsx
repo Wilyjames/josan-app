@@ -2,7 +2,7 @@
 //  ① sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz (« Nächster Einsatz: Mi., 11.11. · 07:00 · BS-014 ») ou « Kein Einsatz geplant »,
 //     le bouton « Chat Disposition », pas de « Ich bin da » ; ② le pied toujours là : offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » ;
 //  ③ le bandeau Benachrichtigungen vient SOUS la carte ; ④ useTeamMaHeld ne rend plus jamais null.
-//  Navigateur 412 : dorian (Einsatz) / milan-alder et timon-neuber (sans planning) — carte verte présente pour les trois.
+//  Navigateur 412 : dorian (Einsatz) / sverre-morgental et linus-tannreich (sans planning) — carte verte présente pour les trois.
 //  MUTANT : `const held = !s && !offen.n ? null : …` remis → ④ ROUGE ; pied conditionné à offen > 0 → ② ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";

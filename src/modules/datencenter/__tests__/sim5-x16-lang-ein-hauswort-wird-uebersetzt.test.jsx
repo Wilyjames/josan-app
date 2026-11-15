@@ -56,7 +56,7 @@ describe("SIM5 X16 · la loi, éprouvée par langue", () => {
 
   it("③ un nom de personne sort TEL QUEL — c'est le dilemme du commentaire", () => {
     setActiveLang("fr");
-    expect(werWort("Milan Alder")).toBe("Milan Alder");
+    expect(werWort("Sverre Morgental")).toBe("Sverre Morgental");
     expect(werWort("Rechnung")).toBe("Rechnung");   // un fichier, pas un profil
     expect(werWort("")).toBe("—");
     expect(werWort(null)).toBe("—");

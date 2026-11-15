@@ -61,7 +61,7 @@ describe("① l'étiquette avec ses deux points, sa valeur dans la même cellule
   // « Trefpunkt » (9), « Ansprecchpartner » (30), « Ansprehpartner » (16).
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "BüP", "Yasar Yaman", "Milan Alder");
+    zeile(0, 30, "BüP", "Yasar Yaman", "Sverre Morgental");
     zeile(0, 33, "Treffpunkt: 07:00");
     titel(1, 29, "Osthofen", "07:00-19:00", "Infrago A434195");
     zeile(1, 31, "Ansprechpartner: Ismail Dagasan 0162 1956784");
@@ -148,7 +148,7 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   const w = lesen(({ titel, zeile, setze }) => {
     titel(0, 160, "Stuttgart", "07:00-17:00", "Infrago A700001");
     zeile(0, 161, "SIPO 1 (07:00-17:00)", "Wagner, Dorian", "Wagner, Dorian");
-    zeile(0, 162, "SAS +6 STD Einweisung", "Timon Neuber", "Timon Neuber");
+    zeile(0, 162, "SAS +6 STD Einweisung", "Linus Tannreich", "Linus Tannreich");
     zeile(0, 163, "ATWS   200 M  TD  ");
     setze(SP(0) + 1, 163, "ATWS 2 (km34,330-34,530)200 M");
   });
@@ -156,10 +156,10 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   it("SIPO et SAS, les deux noms, et le reste en remarque", () => {
     const p = leute(b, 0);
     expect(p.find((x) => x.gemeldet === "Wagner, Dorian")).toMatchObject({ funktion: "SIPO" });
-    expect(p.find((x) => x.gemeldet === "Timon Neuber")).toMatchObject({ funktion: "SAS" });
+    expect(p.find((x) => x.gemeldet === "Linus Tannreich")).toMatchObject({ funktion: "SAS" });
     const bem = JSON.stringify(b.days[0].z.bemerkungen);
     expect(bem).toContain("1 (07:00-17:00): Wagner, Dorian");
-    expect(bem).toContain("+6 STD Einweisung: Timon Neuber");
+    expect(bem).toContain("+6 STD Einweisung: Linus Tannreich");
   });
   it("« ATWS 200 M TD » n'est pas une fonction, et sa voisine n'est pas une croix", () => {
     expect(leute(b, 0)).toHaveLength(2);
@@ -249,7 +249,7 @@ describe("⑦ ce qui reste se relit une dernière fois : contact, lieu, travaux,
   it("dans un Kasten : un contact, le nom à gauche d'un numéro seul, la Betra dans son champ", () => {
     const w = lesen(({ titel, zeile, setze }) => {
       titel(3, 24, "Pforzheim Bf", "22:00-06:00", "Infrago A645599");
-      zeile(3, 25, "SA", "Fabian Nack", "Fabian Nack");
+      zeile(3, 25, "SA", "Arvid Brachfeld", "Arvid Brachfeld");
       setze(SP(3) + 4, 31, " Marco Wahl  +49 6324 93678 - 22");
       zeile(3, 32, "", "Marwah Alqadhi", "01523-3361000");
       setze(SP(3), 33, "Betra Antrag-Nr.: 454655");
@@ -270,7 +270,7 @@ describe("⑧ la note juste au-dessus du premier titre d'un jour entre dans ce K
   const w = lesen(({ titel, zeile, setze }) => {
     setze(SP(5), 7, "NOCH ZU KLÄREN ");
     titel(5, 9, "Lohr Am Main", "21:00-07:45", "Infrago A639419");
-    zeile(5, 10, "SA", "Fabian Nack", "Fabian Nack");
+    zeile(5, 10, "SA", "Arvid Brachfeld", "Arvid Brachfeld");
     setze(SP(5), 2, "loin du titre");
   });
   it("elle est une consigne du samedi de Lohr, et non une cellule « kein Kasten »", () => {
@@ -306,9 +306,9 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
   };
   const ws = blatt(({ titel, zeile }) => {
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 6 * 6);
-    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 6 * 6);
+    zeile(0, 32, "SA", "Arvid Brachfeld", "Arvid Brachfeld", 1 + 6 * 6);
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 7 * 6);
-    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 7 * 6);
+    zeile(0, 32, "SA", "Arvid Brachfeld", "Arvid Brachfeld", 1 + 7 * 6);
   }, kopf);
   it("dispoTagGruppen rend huit groupes, deux le vendredi, AK le samedi, AQ le dimanche", () => {
     expect(dispoTagGruppen(ws, new Date(2026, 7, 31))).toEqual([
@@ -320,7 +320,7 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
     const b = kasten(w, "Lohr Am Main");
     expect(b.titles[5]).toBe("Lohr Am Main");
     expect(b.titles[6]).toBe("Lohr Am Main");
-    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Fabian Nack" });
+    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Arvid Brachfeld" });
   });
   it("sans en-tête (les fixtures, l'onglet du 02.03), la grille mesurée reste", () => {
     expect(dispoTagGruppen({}, new Date(2026, 2, 2)).map((g) => g.b)).toEqual([1, 7, 13, 19, 25, 31, 37]);
@@ -382,7 +382,7 @@ describe("⑬ ce qui ressemblait à du matériel et n'en est pas", () => {
 describe("⑭ l'invariant des comptes tient toujours", () => {
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "SIPO 1", "Yasar Yaman", "Milan Alder");
+    zeile(0, 30, "SIPO 1", "Yasar Yaman", "Sverre Morgental");
     zeile(0, 33, "Treffpunkt: 07:00", "", "RE2194");
   });
   it("gelesen = zugeordnet + struktur + ohneZiel", () => {

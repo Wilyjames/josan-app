@@ -3,7 +3,7 @@
 // src/modules/kraftstoff/logic.js:1471 (fonction `kraftstoffProBaustelle`, prédicat `passt`).
 //
 // PARCOURS 023 (Einsatzleiter · Kraftstoff), vu au build local (compte p-rolle-einsatzleiter, monde de banc) :
-// une Fahrt genehmigt de Dorian Hellmann pour sa Schicht de KW 46 à « Güterbahnhof Karlsruhe » (62 km) apparaît
+// une Fahrt genehmigt de Enno Sandmark pour sa Schicht de KW 46 à « Güterbahnhof Karlsruhe » (62 km) apparaît
 // dans Disposition › Baustellen-Postfach › Karlsruhe Gbf en KW 29, KW 30, KW 31 … KW 46 — « 62 km · 5 L ·
 // Ausgabe (1) » dans chacune des 25 semaines du chantier ; idem au Wochenplan (« Σ Verbrauch … genehmigte
 // Fahrt », App.jsx:11083). Le Leitstand Kraftstoff, lui, la compte une fois, en KW 46. Cause : le canal 2 (le

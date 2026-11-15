@@ -47,7 +47,7 @@ describe("R25 · A8 — la demo parle les six langues comme le reel (92)", () =>
   it("A8 · le choix de langue d'un visiteur est un geste de DEMO comme un autre : il ne touche pas la fiche reelle", async () => {
     await sSet("app:stammdaten", { mitarbeiter: [
       { id: "ma-anna", name: "Anna Muster", sprache: "de" },
-      { id: "ma-timon", name: "Timon Neuber", sprache: "fr" }] });
+      { id: "ma-timon", name: "Linus Tannreich", sprache: "fr" }] });
     await sSet("state:eventlog", []);
     await globalDemoAktivieren(ADMIN, "master");
     const sd = await sGet("app:stammdaten", null);

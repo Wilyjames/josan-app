@@ -57,7 +57,7 @@ function cadreGemessen(champs) {
   return { verdict: u.verdict, satz: u.gemessen ? champs.phrase : `${champs.phrase} — ${u.satz}` };
 }
 
-const CINQ_REELS = ["Dorian Hellmann", "Timon Neuber", "Fabian Nack", "Milan Alder", "Bertil Bornemann"];
+const CINQ_REELS = ["Enno Sandmark", "Linus Tannreich", "Arvid Brachfeld", "Sverre Morgental", "Joris Fernbach"];
 const SEMIS = "P-M8-mtmis006";
 
 describe("K-1949 · m8-k1541 : une table non lue ne condamne plus l'application", () => {

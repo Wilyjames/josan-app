@@ -19,7 +19,7 @@ vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
 import MaterialMa from "../MaterialMa.jsx";
 import TankMa from "../TankMa.jsx";
 
-const MANN = "Dorian Hellmann"; const ts = new Date(Date.now() - 3 * 864e5).toISOString();
+const MANN = "Enno Sandmark"; const ts = new Date(Date.now() - 3 * 864e5).toISOString();
 const lampe = { id: "a1", name: "Handlampe", kategorie: "beleuchtung", einheit: "Stück", bestand: 10 };
 const mat = (nurLesen) => { MAT = { laedt: false, inventar: [lampe], rueckgaben: [], bewegungen: [
   { id: "b2", artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BS-021", empfaenger: MANN, empfaengerId: "ma1", wer: "Lager", uebergabeArt: "depot", notiz: "x", zustand: "einsatzbereit", ts }] };

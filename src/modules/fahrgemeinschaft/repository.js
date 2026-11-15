@@ -531,15 +531,15 @@ export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
   await sSet(FAHRG_KEY, { fahrten: [
     { id: "fg-speyer", datum: iso(0), baustelle: "Speyer Bf",
       abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "05:45", zielOrt: "Speyer Bf, Bahnhofstr. 1",
-      fahrzeugId: null, fahrerId: "dorian-hellmann", fahrerName: "Dorian Hellmann",
+      fahrzeugId: null, fahrerId: "enno-sandmark", fahrerName: "Enno Sandmark",
       plaetze: 3, mehrfahrzeugGrund: null,
-      mitfahrer: [{ maId: "milan-alder", name: "Milan Alder" }],
+      mitfahrer: [{ maId: "sverre-morgental", name: "Sverre Morgental" }],
       ts: new Date(jetztD).toISOString() },
     { id: "fg-karlsruhe", datum: iso(1), baustelle: "Karlsruhe Gbf",
       abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "06:10", zielOrt: "Karlsruhe Gbf, Rheinhafenstr. 9",
-      fahrzeugId: null, fahrerId: "fabian-nack", fahrerName: "Fabian Nack",
+      fahrzeugId: null, fahrerId: "arvid-brachfeld", fahrerName: "Arvid Brachfeld",
       plaetze: 8, mehrfahrzeugGrund: null,
-      mitfahrer: [{ maId: "timon-neuber", name: "Timon Neuber" }, { maId: "bertil-bornemann", name: "Bertil Bornemann" }],
+      mitfahrer: [{ maId: "linus-tannreich", name: "Linus Tannreich" }, { maId: "joris-fernbach", name: "Joris Fernbach" }],
       ts: new Date(jetztD).toISOString() },
   ] });
   invalidiere();

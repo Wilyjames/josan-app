@@ -30,8 +30,8 @@ const { QueryClientProvider } = await import("@tanstack/react-query");
 const { queryClient } = await import("../../data/queryClient.js");
 const NotificationBell = (await import("../../modules/notifications/components/NotificationBell.jsx")).default;
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const m = (id, titel) => ({ id, an: "ma:dorian-hellmann", typ: "schicht_aenderung", prioritaet: "wichtig", titel,
+const WHO = { art: "ma", id: "enno-sandmark" };
+const m = (id, titel) => ({ id, an: "ma:enno-sandmark", typ: "schicht_aenderung", prioritaet: "wichtig", titel,
   text: "", ziel: { tab: "plan" }, created_at: new Date().toISOString(), gelesen_am: null, bestaetigt_am: null });
 let replace;
 const mitAdresse = (href) => {

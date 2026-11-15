@@ -1,4 +1,4 @@
-// AUDIT 10.11.2026 · URLAUB m6 — (a) l'historique de Freigabe montrait « Dorian Hellmann · 12.11.26 — freigegeben »
+// AUDIT 10.11.2026 · URLAUB m6 — (a) l'historique de Freigabe montrait « Enno Sandmark · 12.11.26 — freigegeben »
 // pour une période 12.–13.11 ; (b) le bouton principal « Genehmigen » décidait sans la question « Rest x → y »
 // qui n'existait que sur « → genehmigen ». ROUGE sur d0102ce0b3.
 import { describe, it, expect } from "vitest";

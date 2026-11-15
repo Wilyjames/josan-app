@@ -21,7 +21,7 @@ const TAG = "09.11-15.11.26";
 const AKTEUR = "P-Teamleiter (erfunden)";
 const SID = emptyBlock().days[0].sid;
 const korrigieren = (kategorie) => zeitbefundRepository.korrigieren({ sid: SID, tag: "2026-11-09",
-  person: { name: "Fabian Nack (erfunden)" }, ort: { weekTag: TAG, bi: 0, d: 0, pi: 1 },
+  person: { name: "Arvid Brachfeld (erfunden)" }, ort: { weekTag: TAG, bi: 0, d: 0, pi: 1 },
   kategorie, text: "Sakra hat 18:00 statt 15:00 gemeldet", akteur: AKTEUR, rolle: "teamleiter", clientRequestId: "r-" + kategorie });
 
 beforeEach(() => {

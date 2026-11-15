@@ -68,18 +68,18 @@ describe("V2 · das Kontojahr ist das laufende Jahr, nicht das Jahr des ersten U
 });
 
 describe("V3 · ein Antrag gehört dem, dessen maId er trägt", () => {
-  const milan = { id: "m1", name: "Milan Alder" };
-  const namensvetter = { id: "m9", name: "Milan Alder" };
+  const milan = { id: "m1", name: "Sverre Morgental" };
+  const namensvetter = { id: "m9", name: "Sverre Morgental" };
 
   it("die maId entscheidet, der Name ist nur Rückfall (ohne Groß/Klein)", () => {
-    expect(antragGehoertZu({ maId: "m1", name: "Milan Alder" }, milan)).toBe(true);
-    expect(antragGehoertZu({ maId: "m1", name: "Milan Alder" }, namensvetter)).toBe(false);
-    expect(antragGehoertZu({ name: "milan  alder" }, milan), "alter Antrag ohne maId").toBe(true);
-    expect(antragGehoertZu({ name: "Timon Neuber" }, milan)).toBe(false);
+    expect(antragGehoertZu({ maId: "m1", name: "Sverre Morgental" }, milan)).toBe(true);
+    expect(antragGehoertZu({ maId: "m1", name: "Sverre Morgental" }, namensvetter)).toBe(false);
+    expect(antragGehoertZu({ name: "sverre  morgental" }, milan), "alter Antrag ohne maId").toBe(true);
+    expect(antragGehoertZu({ name: "Linus Tannreich" }, milan)).toBe(false);
   });
 
   it("der Krank des Namensvetters verdrängt keinen Urlaub", () => {
-    const antraege = [{ typ: "krank", status: "genehmigt", maId: "m9", name: "Milan Alder",
+    const antraege = [{ typ: "krank", status: "genehmigt", maId: "m9", name: "Sverre Morgental",
       von: "2026-11-02", bis: "2026-11-03", auVorgelegt: true, fileId: "au" }];
     expect(belegteTageAusFakten({ ma: milan, antraege })).toEqual({});
   });

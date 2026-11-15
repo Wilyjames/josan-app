@@ -2,8 +2,8 @@
 //
 // Parcours 083 (Material / Lager), 11.11.2026, bureau 1366×768 : la Lage (« Heute im Einsatz ») dit « Heute ist niemand
 // eingeplant. » ; /assistent, « Das Wichtigste für heute », au même instant : « Am Mittwoch, 11. November ist eine Person
-// eingeplant … Fabian Nack · 150 SA · Karlsruhe Gbf · 08:00 – 16:00 ». Ce jour-là, la seule ligne du plan est
-// Fabian Nack en statut « Ausfallschicht » (lu dans le monde de banc).
+// eingeplant … Arvid Brachfeld · 150 SA · Karlsruhe Gbf · 08:00 – 16:00 ». Ce jour-là, la seule ligne du plan est
+// Arvid Brachfeld en statut « Ausfallschicht » (lu dans le monde de banc).
 // La cause : la Lage suit la règle de la maison `geplanteSchicht` (woche.js:1089, via startTag.js:60) ; Josan
 // (faktenraum.js:912, tagesAntwort) n'écarte que `status !== "Storniert"`. Deux écrans, deux chiffres pour le même jour.
 //

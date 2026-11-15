@@ -35,9 +35,9 @@ describe("B1 · maquetteB1.demodata.js n'entre pas dans l'app", () => {
     expect(statischeImporteVon('const m = await import("../lib/demo/maquetteB1.demodata.js");', "maquetteB1.demodata")).toHaveLength(0);
   });
   it("?dev=ma est fermé hors développement", () => {
-    expect(harnischKonto("?dev=ma&mid=dorian-hellmann", false)).toBeNull();
-    expect(harnischKonto("?demo=ma&mid=dorian-hellmann", false)).toBeNull();
-    expect(harnischKonto("?dev=ma&mid=dorian-hellmann", true)).toMatchObject({ role: "mitarbeiter", __devDemo: true });
+    expect(harnischKonto("?dev=ma&mid=enno-sandmark", false)).toBeNull();
+    expect(harnischKonto("?demo=ma&mid=enno-sandmark", false)).toBeNull();
+    expect(harnischKonto("?dev=ma&mid=enno-sandmark", true)).toMatchObject({ role: "mitarbeiter", __devDemo: true });
   });
   it("le fichier ne porte que des données figées", () => {
     for (const [k, v] of Object.entries(daten)) {

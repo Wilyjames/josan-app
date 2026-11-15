@@ -88,7 +88,7 @@ describe("MSK.A ① die Karte wird gebaut: heute, und die nächste", () => {
 
   it("in der Karte steht NUR Ort und Zeit — kein Kollege, kein Kunde, kein Lohn", () => {
     const k = heuteKarteBauen({ zeilen: [{ tag: HEUTE, ort: "Kaiserslautern Hbf", zeit: "07:00-17:00",
-      kollege: "Fabian Nack", kunde: "InfraGo", lohn: 2400, bemerkung: "intern" }], konto: KONTO, heute: HEUTE });
+      kollege: "Arvid Brachfeld", kunde: "InfraGo", lohn: 2400, bemerkung: "intern" }], konto: KONTO, heute: HEUTE });
     const text = JSON.stringify(k);
     for (const g of ["Fabian", "InfraGo", "2400", "intern"]) expect(text, g).not.toContain(g);
   });

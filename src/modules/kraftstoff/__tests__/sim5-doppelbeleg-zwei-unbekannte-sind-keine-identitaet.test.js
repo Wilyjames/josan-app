@@ -121,8 +121,8 @@ describe("Doppelbeleg ③ — la ressemblance avertit, elle ne conclut pas", () 
     const t = { ticketNr: null, station: null, menge: null,
       unsicher: ["ticketNr", "station", "menge"] };
     const b = doppelBefund(
-      beleg({ maId: "milan-alder", dateien: ["a.jpg"], ticket: t }),
-      zwilling({ maId: "milan-alder", dateien: ["b.jpg"], ticket: t }));
+      beleg({ maId: "sverre-morgental", dateien: ["a.jpg"], ticket: t }),
+      zwilling({ maId: "sverre-morgental", dateien: ["b.jpg"], ticket: t }));
     expect(b.rang).toBe("aehnlich");
     expect(b.sicher).toBe(false);
   });
@@ -168,8 +168,8 @@ describe("Doppelbeleg ③ bis — LE CAS EXACT QUE PROPRIETAIRE A NOMME", () => 
 
   it("⑫ bis AVEC le salarie : son cas donne « a verifier »", () => {
     const b = doppelBefund(
-      beleg({ maId: "milan-alder", dateien: ["a.jpg"], ticket: sonCas() }),
-      zwilling({ maId: "milan-alder", dateien: ["b.jpg"], ticket: sonCas() }));
+      beleg({ maId: "sverre-morgental", dateien: ["a.jpg"], ticket: sonCas() }),
+      zwilling({ maId: "sverre-morgental", dateien: ["b.jpg"], ticket: sonCas() }));
     expect(b, "le cas de Proprietaire ne doit JAMAIS se taire").not.toBe(null);
     expect(b.rang).toBe("aehnlich");
     expect(b.sicher).toBe(false);

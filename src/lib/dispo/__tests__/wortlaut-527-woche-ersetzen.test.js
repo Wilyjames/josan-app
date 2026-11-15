@@ -17,7 +17,7 @@ function woche(kaesten) {
 }
 const MA = [
   { id: "m1", name: "Mitarbeiter X" }, { id: "m2", name: "Ansari Reza" },
-  { id: "m3", name: "Fabian Nack" }, { id: "m4", name: "Honoré Nzoupet" },
+  { id: "m3", name: "Arvid Brachfeld" }, { id: "m4", name: "Honoré Nzoupet" },
   { id: "m5", name: "Max Weber" }, { id: "m6", name: "Max Weber" },
 ];
 
@@ -57,10 +57,10 @@ describe("Wortlaut 527 · les noms selon la règle de l'application", () => {
     expect(r[0].art).toBe("schon-entschieden");
   });
   it("l'identifiant survit à l'aller-retour de la forme de la base", () => {
-    const w = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Fabian Nack" }] }]);
+    const w = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Arvid Brachfeld" }] }]);
     namenZuordnen(w, MA);
     const u = unpackWeek(packWeek(w));
-    expect(u.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Fabian Nack", maId: "m3" });
+    expect(u.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Arvid Brachfeld", maId: "m3" });
   });
 });
 
@@ -84,7 +84,7 @@ describe("Wortlaut 527 · le sid d'une Schicht identique est gardé", () => {
 
 describe("Wortlaut 527 · compter et comparer", () => {
   it("compte Kästen, Schichten, affectations, et dit ce qui part et ce qui arrive", () => {
-    const alt = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Fabian Nack" }] }]);
+    const alt = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Arvid Brachfeld" }] }]);
     const neu = woche([{ titel: "Pforzheim", tage: [[3, "y", "A2"]] }]);
     expect(wocheZaehlen(packWeek(alt))).toMatchObject({ kaesten: 1, schichten: 1, personen: 1, baustellen: ["Lohr"] });
     const v = schichtenVergleich(alt, neu);

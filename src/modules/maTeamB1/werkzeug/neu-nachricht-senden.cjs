@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (A 00:31Z ③) — sonde « + » de bout en bout, monde réel local (?dev=ma&mid=dorian-hellmann, KV) :
+// 09.11.2026 · FIX-TEAM (A 00:31Z ③) — sonde « + » de bout en bout, monde réel local (?dev=ma&mid=enno-sandmark, KV) :
 // FAB « Neue Nachricht » → la FEUILLE des destinataires (pas le fil Dispo direct) → Einsatzleitung → saisir → envoyer →
 // la bulle est dans le fil, le magasin chat:konv:<fil> porte le message, la ligne Einsatzleitung apparaît dans la liste.
 // node neu-nachricht-senden.cjs [port=5173] — sortie 0 si tout passe, 1 sinon.
@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const port = process.argv[2] || "5173";
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 412, height: 915 }, timezoneId: "Europe/Berlin" });
-  await p.goto(`http://localhost:${port}/?dev=ma&mid=dorian-hellmann`); await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2500);
+  await p.goto(`http://localhost:${port}/?dev=ma&mid=enno-sandmark`); await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2500);
   await p.locator(".maapp nav button").filter({ hasText: "Team" }).first().click(); await p.waitForTimeout(1500);
   const vorher = await p.locator('.mx-trow[data-v="abt:einsatzleitung"]').count();
   await p.locator(".mx-team-fab").click(); await p.waitForTimeout(800);

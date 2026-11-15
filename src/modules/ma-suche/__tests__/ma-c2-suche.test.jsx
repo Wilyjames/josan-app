@@ -23,14 +23,14 @@ describe("MA-C2 · Suche sur la palette", () => {
     expect(c2).not.toMatch(/weekEinsaetze|scanTreffer|meinMaterial/);  // aucun second calcul
   });
   it("② la logique rend ce que MaSearch rendait : ses Anträge seulement, 2 caractères au moins, 40 au plus", () => {
-    const antraege = [{ id: "a1", name: "Dorian Hellmann", typ: "urlaub", status: "eingereicht", detail: "Sommer" },
+    const antraege = [{ id: "a1", name: "Enno Sandmark", typ: "urlaub", status: "eingereicht", detail: "Sommer" },
       { id: "a2", name: "Jemand Anders", typ: "urlaub", status: "eingereicht", detail: "Sommer" }];
-    expect(maSuchTreffer({ q: "s", name: "Dorian Hellmann", antraege })).toEqual([]);
-    const r = maSuchTreffer({ q: "sommer", name: "Dorian Hellmann", antraege });
+    expect(maSuchTreffer({ q: "s", name: "Enno Sandmark", antraege })).toEqual([]);
+    const r = maSuchTreffer({ q: "sommer", name: "Enno Sandmark", antraege });
     expect(r).toHaveLength(1);
     expect(r[0]).toMatchObject({ tab: "antr", ziel: null, titel: "Urlaubsantrag", sub: "Eingereicht · Sommer" });   /* RÉÉCRIT ET DÉCLARÉ (T27 suite, OUI M2 13:00Z) : LA table statusWort */   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : le mot allemand, plus le code brut « urlaub »
-    const viele = Array.from({ length: 60 }, (_, i) => ({ id: "x" + i, name: "Dorian Hellmann", typ: "urlaub", status: "eingereicht", detail: "Sommer" }));
-    expect(maSuchTreffer({ q: "sommer", name: "Dorian Hellmann", antraege: viele })).toHaveLength(40);
+    const viele = Array.from({ length: 60 }, (_, i) => ({ id: "x" + i, name: "Enno Sandmark", typ: "urlaub", status: "eingereicht", detail: "Sommer" }));
+    expect(maSuchTreffer({ q: "sommer", name: "Enno Sandmark", antraege: viele })).toHaveLength(40);
   });
   it("③ la feuille porte les composants de la palette (mx-), sans reste ancien ni couleur en dur", () => {
     const leer = blatt({ q: "a" });

@@ -46,7 +46,7 @@ const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.me
 // défaut du code, c'est une pose qui n'a pas eu lieu.
 
 
-const MA = { id: "ma-dorian", name: "Dorian Hellmann", start: "Hauptstr. 1, 68159 Mannheim" };
+const MA = { id: "ma-dorian", name: "Enno Sandmark", start: "Hauptstr. 1, 68159 Mannheim" };
 const ZEIT = "2026-10-30T18:35:00.000Z";
 const melden = (extra = {}) => startpunktGeaendertNotif({ ma: MA, zeit: ZEIT, ...extra });
 
@@ -67,7 +67,7 @@ describe("B9 ① die Meldung entsteht, und sie geht an die zwei Stellen der Antw
       expect(n.titel).toBe("Startpunkt geändert");
       expect(n.prioritaet).toBe("wichtig");
       expect(n.id).toContain("startpunkt:ma-dorian:");
-      expect(n.text).toContain("Dorian Hellmann");
+      expect(n.text).toContain("Enno Sandmark");
       expect(n.text).toContain("gilt sofort");
     }
   });

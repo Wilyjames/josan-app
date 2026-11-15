@@ -310,7 +310,7 @@ function gemischteWoche() {
     const days = [];
     for (let d = 0; d < 7; d++) days.push(tage.includes(d) ? { uhrzeit: "07:00-16:00", kunde: "K" } : {});
     return { titles: [nom], addr: nom, days,
-      pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (tage.includes(d) ? { gemeldet: "Dorian Hellmann", funktion: "Monteur" } : {})) }] };
+      pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (tage.includes(d) ? { gemeldet: "Enno Sandmark", funktion: "Monteur" } : {})) }] };
   });
   return { tag: wochenTag(montag), monday: montag, blocks };
 }
@@ -333,7 +333,7 @@ const { default: DispoChatFaeden } = await import("../../modules/chat/components
 describe("D2 · « les messages archivés doivent être en bas » — a l ecran", () => {
   it("sur une semaine melangee, AUCUN fil archive ne parait au-dessus d'un fil vivant", () => {
     const woche = gemischteWoche();
-    const data = { weeks: [woche], stammdaten: { mitarbeiter: [{ id: "dh", name: "Dorian Hellmann" }] } };
+    const data = { weeks: [woche], stammdaten: { mitarbeiter: [{ id: "dh", name: "Enno Sandmark" }] } };
     const html = renderToStaticMarkup(
       <DispoChatFaeden data={data} week={woche} me={{ id: "s", name: "Sabine" }}
         tt={(s) => s} drole="einsatzleiter" />);

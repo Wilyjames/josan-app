@@ -24,7 +24,7 @@ import { neuerSendeSchluessel, sendeGelungen, darfSenden, konvArchiviert,
   nachrichtLeer, direktKonvId } from "../logic.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 
-const ICH = { id: "ma-dorian", name: "Dorian Hellmann" };
+const ICH = { id: "ma-dorian", name: "Enno Sandmark" };
 const FADEN = "konv-r16-a6";
 const SCHIRM = path.join(process.cwd(), "src", "modules", "chat", "components", "MaChatSchichten.jsx");
 
@@ -170,7 +170,7 @@ describe("R16 · A1+A3+A12 — « fil archive = lecture seule », ecran ET resea
   });
 
   it("le fil PRIVE d'une semaine passee est archive lui aussi — il suit son fil porteur", () => {
-    const priv = direktKonvId("s_13-07-19-07-26_b0_t0", "Dorian Hellmann", "Alina Bogdan");
+    const priv = direktKonvId("s_13-07-19-07-26_b0_t0", "Enno Sandmark", "Alina Bogdan");
     expect(konvArchiviert(priv, new Date(2026, 8, 3))).toBe(true);
   });
 

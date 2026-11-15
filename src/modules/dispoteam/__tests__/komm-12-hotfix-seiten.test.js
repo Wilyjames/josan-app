@@ -51,7 +51,7 @@ describe("HOTFIX 09.11 · liste des chats Team Dispo", () => {
     expect(z.filter((x) => x.u > 0).map((x) => x.id)).toEqual(["ma:m1", "bs:k1"]);
   });
   it("② fil d'un Mitarbeiter : un message système n'est ni la ligne, ni l'aperçu, ni compté", () => {
-    const mas = [{ id: "m1", name: "Behzad Khairi" }, { id: "m2", name: "Timon Neuber" }];
+    const mas = [{ id: "m1", name: "Behzad Khairi" }, { id: "m2", name: "Linus Tannreich" }];
     const msgs = [
       { id: "h1", maId: "m1", from: "dispo", von: "Proprietaire", topic: "allgemein", text: "Kommst du morgen?", ts: T(8) },
       { id: "p1", maId: "m1", from: "dispo", topic: "allgemein", text: "📅 Dein Plan KW 46 …", ts: T(12), rd: true },              // plan : sans auteur

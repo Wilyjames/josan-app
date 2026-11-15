@@ -1,7 +1,7 @@
 // Repris du parcours 057 (a/parcours-057-1111) par la revue dispoteam, sans .rouge : ③ (P057-4, bandeau Push) et ④ (P057-5, initiales du Postfach).
 // ① et ② (accueil / App.jsx:4335) vont au Lot C ; ils restent rouges sur la branche du parcours.
 // @vitest-environment node
-// ROUGE VOULU : Lohnbuchhaltung · la page d'accueil dit « Alle Nachrichten gelesen » et « Anträge entscheiden 2 » pendant que Team › Postfach porte 1 message non lu et Team › Anträge 1 décision ; le bandeau push colle « erhaltenIm Browser » ; le Postfach écrit « DO » pour Dorian Hellmann — à verdir par la correction dans src/legacy/App.jsx (l. 593, 4334, 4335 : import, openA, unread — remplacement ligne pour ligne), src/modules/dispoteam/komm/KommTeam.jsx (l. 1119) et src/modules/dispoteam/komm/KommRubriken.jsx (l. 19 et 92)
+// ROUGE VOULU : Lohnbuchhaltung · la page d'accueil dit « Alle Nachrichten gelesen » et « Anträge entscheiden 2 » pendant que Team › Postfach porte 1 message non lu et Team › Anträge 1 décision ; le bandeau push colle « erhaltenIm Browser » ; le Postfach écrit « DO » pour Enno Sandmark — à verdir par la correction dans src/legacy/App.jsx (l. 593, 4334, 4335 : import, openA, unread — remplacement ligne pour ligne), src/modules/dispoteam/komm/KommTeam.jsx (l. 1119) et src/modules/dispoteam/komm/KommRubriken.jsx (l. 19 et 92)
 // ============================================================
 //  PARCOURS 057 (11.11.2026) · Lohnbuchhaltung · Team, Chat, Mitteilungen, cloche — banc NAVIGATEUR.
 //  L'app GEBAUTE + monde PGlite de toutes les migrations (_welt.mjs), compte p-rolle-lohn@bank.test,

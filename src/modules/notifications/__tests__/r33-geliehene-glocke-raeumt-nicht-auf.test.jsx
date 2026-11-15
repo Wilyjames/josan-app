@@ -18,8 +18,8 @@ import { queryClient } from "../../../data/queryClient.js";
 import { notifKey } from "../repository.js";
 import NotificationBell from "../components/NotificationBell.jsx";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const MELDUNG = { id: "antrag:a1", an: "ma:dorian-hellmann", typ: "antrag", prioritaet: "wichtig",
+const WHO = { art: "ma", id: "enno-sandmark" };
+const MELDUNG = { id: "antrag:a1", an: "ma:enno-sandmark", typ: "antrag", prioritaet: "wichtig",
   titel: "Antrag genehmigt", text: "", created_at: new Date().toISOString(), gelesen_am: null, bestaetigt_am: null };
 
 function rendere(quittiert) {

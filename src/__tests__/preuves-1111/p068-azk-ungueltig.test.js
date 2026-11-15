@@ -2,7 +2,7 @@
 // ============================================================
 //  PARCOURS 068 (11.11.2026) — Geschäftsführung (chefin), zone Lohn.
 //  Geste réel (build local, monde de banc) : Lohn (automatisch) › Nachweis ›
-//  Bertil Bornemann › AZK-Korrektur (Hand) › Stunden « 7:30 », Grund, buchen.
+//  Joris Fernbach › AZK-Korrektur (Hand) › Stunden « 7:30 », Grund, buchen.
 //  Obtenu : le champ montre « 7 » + « Keine gültige Zahl … — Wert unverändert »,
 //  le bouton reste armé, la ligne « +7 » part au compte, au Verlauf et à la
 //  cloche du Mitarbeiter. Attendu : rien n'est buché tant que la frappe est

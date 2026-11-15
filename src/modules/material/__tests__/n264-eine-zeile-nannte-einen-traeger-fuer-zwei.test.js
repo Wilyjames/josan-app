@@ -6,7 +6,7 @@
 //  jetable `FINALTEST Funkgerät`, bestand 5) : DEUX Mitarbeiter portaient du
 //  matériel sur la MÊME Baustelle `T12-B` —
 //
-//      23:41 · Ausgabe · 2 · Bertil Bornemann
+//      23:41 · Ausgabe · 2 · Joris Fernbach
 //      23:42 · Ausgabe · 1 · Chris Tekoh
 //
 //  et l'`ECHTZEIT-ÜBERSICHT` rendait UNE SEULE ligne :
@@ -48,7 +48,7 @@ import { _resetDemo as resetNotifications } from "../../notifications/repository
 const A = "a-funk";
 const ART = { id: A, name: "FINALTEST Funkgerät", bestand: 5, mindest: 1, standort: "Lager", kategorie: "sonstiges" };
 const BAU = "T12-B";
-const BERTIL = "Bertil Bornemann";
+const BERTIL = "Joris Fernbach";
 const CHRIS = "Chris Tekoh";
 
 /** Les deux remises réellement jouées à l'écran : mêmes quantités, même ordre. */

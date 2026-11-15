@@ -23,7 +23,7 @@ import { sammleDokumente, wendeOverlayAn } from "../modules/datencenter/logic.js
 const TAG = "03.08-09.08";
 const MONTAG = new Date("2026-08-03T00:00:00.000Z").toISOString();
 const LNB = "LN-Management";
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 const OMAR = { id: "ma-omar", name: "Omar Bilal" };
 const TEAM = { id: "ma-team", name: "Rest Team" };
 

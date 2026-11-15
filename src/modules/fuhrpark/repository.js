@@ -1880,13 +1880,13 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
   const fahrzeuge = [
     { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto",
       verbrauch: 7.5, tuevBis: inTagen(420), status: "verfuegbar",
-      mitarbeiterId: "dorian-hellmann", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "enno-sandmark", notiz: null, createdAt: vor(400) },
     { id: "fz-corsa", kennzeichen: "GG-JS 305", name: "Opel Corsa", typ: "auto",
       verbrauch: 6.8, tuevBis: inTagen(21), status: "verfuegbar",
-      mitarbeiterId: "fabian-nack", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "arvid-brachfeld", notiz: null, createdAt: vor(400) },
     { id: "fz-crafter", kennzeichen: "GG-JS 88", name: "VW Crafter (Bus)", typ: "bus",
       verbrauch: null, tuevBis: inTagen(240), status: "verfuegbar",
-      mitarbeiterId: "timon-neuber", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "linus-tannreich", notiz: null, createdAt: vor(400) },
     { id: "fz-sprinter", kennzeichen: "GG-JS 152", name: "MB Sprinter (Bus)", typ: "bus",
       verbrauch: null, tuevBis: inTagen(150), status: "werkstatt",
       mitarbeiterId: null, notiz: "Getriebeschaden — Werkstatt Rodgau, Teil bestellt",
@@ -1895,14 +1895,14 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
 
   const zuordnungen = [
     // Historique clos : la Corsa était chez Milan avant Fabian.
-    { id: "fzz-demo-0", fahrzeugId: "fz-corsa", mitarbeiterId: "milan-alder",
-      mitarbeiterName: "Milan Alder", von: vor(180), bis: vor(30) },
-    { id: "fzz-demo-1", fahrzeugId: "fz-caddy", mitarbeiterId: "dorian-hellmann",
-      mitarbeiterName: "Dorian Hellmann", von: vor(120), bis: null },
-    { id: "fzz-demo-2", fahrzeugId: "fz-corsa", mitarbeiterId: "fabian-nack",
-      mitarbeiterName: "Fabian Nack", von: vor(30), bis: null },
-    { id: "fzz-demo-3", fahrzeugId: "fz-crafter", mitarbeiterId: "timon-neuber",
-      mitarbeiterName: "Timon Neuber", von: vor(60), bis: null },
+    { id: "fzz-demo-0", fahrzeugId: "fz-corsa", mitarbeiterId: "sverre-morgental",
+      mitarbeiterName: "Sverre Morgental", von: vor(180), bis: vor(30) },
+    { id: "fzz-demo-1", fahrzeugId: "fz-caddy", mitarbeiterId: "enno-sandmark",
+      mitarbeiterName: "Enno Sandmark", von: vor(120), bis: null },
+    { id: "fzz-demo-2", fahrzeugId: "fz-corsa", mitarbeiterId: "arvid-brachfeld",
+      mitarbeiterName: "Arvid Brachfeld", von: vor(30), bis: null },
+    { id: "fzz-demo-3", fahrzeugId: "fz-crafter", mitarbeiterId: "linus-tannreich",
+      mitarbeiterName: "Linus Tannreich", von: vor(60), bis: null },
   ];
 
   // Ereignisse : le Getriebeschaden du Sprinter (cohérent avec son statut
@@ -2012,11 +2012,11 @@ function demoFuehrerscheine(jetzt = new Date()) {
   const fs = (nummer, klasse, gueltigTage, geprueftVorTagen) => ({ nummer, klasse, gueltigBis: inTagen(gueltigTage),
     geprueftAm: inTagen(-geprueftVorTagen), geprueftVon: "Fuhrpark (Demo)", privatAuto: false });
   return {
-    "dorian-hellmann": fs("DEMO-B0714-DH", "B", 1580, 120),
-    "fabian-nack": fs("DEMO-B0922-FN", "B", 40, 30),
-    "timon-neuber": fs("DEMO-C1E0311-TN", "C1E", 910, 60),    // fährt den Crafter
-    "milan-alder": fs("DEMO-BE0517-MA", "BE", 1490, 180),
-    "bertil-bornemann": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
+    "enno-sandmark": fs("DEMO-B0714-DH", "B", 1580, 120),
+    "arvid-brachfeld": fs("DEMO-B0922-FN", "B", 40, 30),
+    "linus-tannreich": fs("DEMO-C1E0311-TN", "C1E", 910, 60),    // fährt den Crafter
+    "sverre-morgental": fs("DEMO-BE0517-MA", "BE", 1490, 180),
+    "joris-fernbach": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
   };
 }
 

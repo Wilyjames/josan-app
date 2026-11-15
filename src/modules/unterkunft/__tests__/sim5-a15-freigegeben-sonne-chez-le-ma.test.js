@@ -49,7 +49,7 @@ const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const WAECHTER = join(RACINE, "src", "modules", "unterkunft", "components", "UnterkunftWaechter.jsx");
 
 const vomPlan = (p = {}) => ({
-  id: "e-a15-1", baustelle: "Speyer Bf", mitarbeiterId: "milan-alder", mitarbeiterName: "Milan Alder",
+  id: "e-a15-1", baustelle: "Speyer Bf", mitarbeiterId: "sverre-morgental", mitarbeiterName: "Sverre Morgental",
   wahl: "unterkunft", von: "2026-11-02", bis: "2026-11-06",
   schritt: UNTERKUNFT_SCHRITTE[0], entschiedenVon: "Einsatzplanung", ...p,
 });
@@ -89,7 +89,7 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
     expect(r.lot).toHaveLength(1);
     const n = r.lot[0];
     expect(n.typ).toBe(PF.UK_FREIGABE_TYP);
-    expect(n.an, "l'avis va a LA personne concernee, jamais a un service").toBe("ma:milan-alder");
+    expect(n.an, "l'avis va a LA personne concernee, jamais a un service").toBe("ma:sverre-morgental");
     expect(n.id.startsWith(PF.UK_FREIGABE_PRAEFIX)).toBe(true);
     expect(n.id).toBe(PF.ukFreigabeId("e-a15-1"));
     expect(r.sollIds, "l'emetteur et le retrait composent le MEME id").toEqual(r.lot.map((x) => x.id));
@@ -120,11 +120,11 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
   it("④ un dossier SANS identifiant : le nom se resout par la liste des salaries, sinon rien n'est poste dans le vide", () => {
     const sansId = vomPlan({ mitarbeiterId: null });
     // LA FORME FAUTIVE, mesuree : `freigabeHinweis` adresse au nom.
-    expect(PF.freigabeHinweis(sansId).an).toBe("ma:Milan Alder");
+    expect(PF.freigabeHinweis(sansId).an).toBe("ma:Sverre Morgental");
     // Resolu par l'unique homonyme de la liste.
     const r = glocken({ entscheidungen: [sansId],
-      mitarbeiter: [{ id: "milan-alder", name: "Milan Alder" }, { id: "lea-horn", name: "Lea Horn" }] });
-    expect(r.lot.map((n) => n.an)).toEqual(["ma:milan-alder"]);
+      mitarbeiter: [{ id: "sverre-morgental", name: "Sverre Morgental" }, { id: "lea-horn", name: "Lea Horn" }] });
+    expect(r.lot.map((n) => n.an)).toEqual(["ma:sverre-morgental"]);
     expect(r.ohneKonto).toEqual([]);
     // Introuvable : pas d'avis, et la chose est DITE.
     const r2 = glocken({ entscheidungen: [sansId], mitarbeiter: [{ id: "lea-horn", name: "Lea Horn" }] });
@@ -133,7 +133,7 @@ describe("A15 ② — la couche pure : un avis, une personne, une liste de survi
     expect(r2.ohneKonto).toEqual(["e-a15-1"]);
     // Deux homonymes : on ne devine pas.
     const r3 = glocken({ entscheidungen: [sansId], mitarbeiter: [
-      { id: "m1", name: "Milan Alder" }, { id: "m2", name: "Milan Alder" }] });
+      { id: "m1", name: "Sverre Morgental" }, { id: "m2", name: "Sverre Morgental" }] });
     expect(r3.lot).toEqual([]);
     expect(r3.ohneKonto).toEqual(["e-a15-1"]);
   });
@@ -150,7 +150,7 @@ describe("A15 ② — le jeu reel : la cloche arrive chez le MA, et s'en va", ()
 
   it("⑤ le MA concerne la voit — et lui seul : ni un collegue, ni le Unterkunft-Manager", async () => {
     await tour([vomPlan()]);
-    const chezLui = await fuerMa("milan-alder");
+    const chezLui = await fuerMa("sverre-morgental");
     expect(chezLui).toHaveLength(1);
     expect(chezLui[0].titel).toBe("Unterkunft freigegeben");
     expect(await fuerMa("lea-horn")).toEqual([]);
@@ -159,12 +159,12 @@ describe("A15 ② — le jeu reel : la cloche arrive chez le MA, et s'en va", ()
 
   it("⑥ rejouer ne reecrit rien ; reprendre la decision retire l'avis dans le meme tour", async () => {
     await tour([vomPlan()]);
-    const [avant] = await fuerMa("milan-alder");
+    const [avant] = await fuerMa("sverre-morgental");
     await tour([vomPlan()]);
-    const [apres] = await fuerMa("milan-alder");
+    const [apres] = await fuerMa("sverre-morgental");
     expect(apres.created_at, "une reemission a l'identique garde sa date de naissance").toBe(avant.created_at);
     await tour([vomPlan({ zurueckgenommen: true })]);
-    expect(await fuerMa("milan-alder"), "la decision reprise emporte sa cloche (§11.1)").toEqual([]);
+    expect(await fuerMa("sverre-morgental"), "la decision reprise emporte sa cloche (§11.1)").toEqual([]);
   });
 });
 

@@ -3,7 +3,7 @@
 //  PARCOURS 015 (11.11.2026) · Teamleiter · Abwesenheiten › Zeiterfassung — F4.
 //
 //  JOUÉ DANS L'APP (build local, monde de banc, 390×844) : Abwesenheiten ›
-//  🕐 Zeiterfassung › « Abwesenheit über einen Zeitraum » › « Fabian Nack;
+//  🕐 Zeiterfassung › « Abwesenheit über einen Zeitraum » › « Arvid Brachfeld;
 //  Urlaub; 2026-11-23; 2026-11-24 » › « Abwesenheit eintragen ».
 //  Obtenu : deux toasts — « Urlaubstage konnten NICHT vom Konto abgezogen
 //  werden » puis « Abwesenheit eingetragen. » ; dans state:antraege un Urlaub
