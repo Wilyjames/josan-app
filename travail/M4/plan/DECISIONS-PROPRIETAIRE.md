@@ -795,3 +795,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 20:28Z M4 : TRAIN-44 OUVERT par le propriétaire (« super il faut déjà commencer le 44 également ») : NOMS-1 (47 fichiers, liaison-m3) + ROLLEN-VRAIS-DROITS (10 Stellen → rechtOderStandard, a2-droits). Registre TRAIN-44.txt.
 
 - 20:44Z M4 : NOMS-1 — c1834bcb8c (commentaires). Démo B/C/D traitées comme RÉELLES (question au propriétaire), lot code seul, pas de migration sans pièce. NOMS-A : table von/nach de l import réel → donnée derrière clé AUS (remplissage prod = phrase du propriétaire). G régénéré par l outil, H git mv + 17 citations, mots seuls hors vague.
+
+- 20:54Z M4 : NOMS-1 H abandonné (titre, pas un nom). NOMS-A OUI : clé dispo:import_alias_aus_daten AUS, donnée app_config dispo:import_namen, repli constantes sous AUS, erreur claire sous EIN ; remplissage prod = phrase du propriétaire ; constantes retirées après allumage.
