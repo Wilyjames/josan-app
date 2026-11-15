@@ -1,4 +1,4 @@
-// Veilleur M6 : liste les messages NON acquittés des fenêtres M6.* (annuaire/M6.md),
+// Veilleur (COORD=M6 par défaut ; COORD=M4, M5… pour un autre annuaire) : liste les messages NON acquittés des adresses de annuaire/<COORD>.md,
 // plus vieux que AGE_MIN minutes, plus jeunes que FENETRE_H heures,
 // pas encore signalés (ou signalés il y a plus de RAPPEL_MIN). Lecture seule du bus.
 // Sortie : une ligne par adresse à réveiller : "<adresse> <session> <n> <id1,id2,...>".
@@ -6,11 +6,12 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 const BUS = process.env.BUS_DIR || process.cwd();
-const ETAT = process.env.ETAT || "/tmp/claude-0/veilleur-etat.json";
+const ETAT = process.env.ETAT || `/tmp/veilleur-etat-${process.env.COORD || "M6"}.json`;
 const AGE_MIN = +(process.env.AGE_MIN || 3), FENETRE_H = +(process.env.FENETRE_H || 6), RAPPEL_MIN = +(process.env.RAPPEL_MIN || 30);
 const marquer = process.argv.includes("--marquer");
-const ann = readFileSync(path.join(BUS, "annuaire/M6.md"), "utf8").split("\n")
-  .map((l) => l.match(/^\|\s*(M6[\w.-]*)\s*\|\s*(session_\w+)\s*\|/)).filter(Boolean).map((m) => [m[1], m[2]]);
+const COORD = process.env.COORD || "M6";
+const ann = readFileSync(path.join(BUS, `annuaire/${COORD}.md`), "utf8").split("\n")
+  .map((l) => l.match(/^\|\s*([A-Z]\d[\w.-]*)\s*\|\s*(session_\w+)\s*\|/)).filter(Boolean).map((m) => [m[1], m[2]]);
 const ls = (d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : []);
 const ts = (id) => { const m = id.match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN; };
 let etat = {}; try { etat = JSON.parse(readFileSync(ETAT, "utf8")); } catch {}
