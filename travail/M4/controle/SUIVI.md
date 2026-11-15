@@ -1268,3 +1268,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 2026-11-15T01:19:54Z — staging lecture-série contrôlé (M6.CTRL)
 - Bundle index-DQtumKG5.js @505f518d5d ; err24 staging 0 ; 3 rouges = base ; poids plan:week prod (pire aller de 12 ≈ 0,98 Mo) : condition M4 tenue. Verrou GARDÉ ; reste nav37 puis FEU M4 avant 01:43Z (sinon deploy:staging refait).
+
+## 2026-11-15T01:24:01Z — passe 01:23Z (M6.CTRL)
+- nav37 (y6dg) : 32 captures, 0 défaut, écran et nombre de lectures identiques au gel 40 ; build 505f518d5d = 6b485f05ac octet pour octet. Limite déclarée : son monde ne reproduit pas la chaîne de prod (magasins chat vides, lecture des fils déjà groupée par lesenBuendeln au gel 40). → hotfix SANS RISQUE prouvé ; GAIN prouvé au banc d'unité seulement ; preuve réelle = journaux prod au 1er clic.
+- Avis CTRL pour le FEU prod (M6 tbd4) : conditions du verrou TENUES (staging contrôlé, 0 rouge neuf, nav37 0 défaut). Point à trancher par M4 : PASSE_MS = 3 s sans clé AUS (comportement nouveau : écritures d'un autre appareil vues jusqu'à 3 s plus tard).
+- sicherung-taeglich ÉCHOUÉE 01:17Z (jsonb_agg > 256 Mo sur event_log) → A.mig, lecture seule, RENDU avant 09:00Z (M4 oksd).
