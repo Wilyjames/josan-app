@@ -1,0 +1,53 @@
+===== ST-21 · .wis-kopf de Wirtschaft =====
+AVANT = cf2b0a2003 (kopf.js 7c818bf025) · APRES = cf2b0a2003 + kopf.js de b6c3ec29b9 (blob b979bce625)
+
+--- 1. LA SONDE ---
+capture                  | arbre  |        top | rectTop | barre bas | RECOUVERT | colle | --rf-kopf-unten | point du bord haut
+-------------------------------------------------------------------------------------------------------------------------------
+ein-wis-kopf-1500-dunkel | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1500-dunkel | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1500-hell   | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1500-hell   | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1440-dunkel | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1440-dunkel | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1440-hell   | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1440-hell   | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1300-dunkel | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1300-dunkel | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1300-hell   | AVANT  |        0px |       0 |        57 |        57 | True  | calc(44px + 12px + 1px | header.mainbar.no-print
+ein-wis-kopf-1300-hell   | APRES  |       57px |      57 |        57 |         0 | True  | calc(44px + 12px + 1px | div[wirtschaft.kopf].wis-kopf
+ein-wis-kopf-1280-dunkel | AVANT  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1280-dunkel | APRES  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1280-hell   | AVANT  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1280-hell   | APRES  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1024-dunkel | AVANT  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1024-dunkel | APRES  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1024-hell   | AVANT  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+ein-wis-kopf-1024-hell   | APRES  |        0px |       0 |        57 |        57 | True  | (vide)                 | header.mainbar.no-print
+
+--- 2. L'ÉCART, LARGEUR PAR LARGEUR ---
+ein-wis-kopf-1500-dunkel recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1500-hell   recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1440-dunkel recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1440-hell   recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1300-dunkel recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1300-hell   recouvrement 57 -> 0 (-57) ; top 0px -> 57px ; CORRIGÉ : caché avant, visible après
+ein-wis-kopf-1280-dunkel recouvrement 57 -> 57 (+0) ; top 0px -> 0px ; l'en-tête est caché par la barre AVANT et APRÈS
+ein-wis-kopf-1280-hell   recouvrement 57 -> 57 (+0) ; top 0px -> 0px ; l'en-tête est caché par la barre AVANT et APRÈS
+ein-wis-kopf-1024-dunkel recouvrement 57 -> 57 (+0) ; top 0px -> 0px ; l'en-tête est caché par la barre AVANT et APRÈS
+ein-wis-kopf-1024-hell   recouvrement 57 -> 57 (+0) ; top 0px -> 0px ; l'en-tête est caché par la barre AVANT et APRÈS
+
+--- 3. L'ÉCRAN ---
+capture                  bruit AVANT    bruit APRES    croisé         verdict
+-----------------------------------------------------------------------------
+ein-wis-kopf-1500-dunkel 36213 px/amp8  69 px/amp9     288927 px/amp224 écart à lire
+ein-wis-kopf-1500-hell   42368 px/amp21 identique      272966 px/amp237 écart à lire
+ein-wis-kopf-1440-dunkel 3 px/amp23     72 px/amp23    276152 px/amp224 écart à lire
+ein-wis-kopf-1440-hell   40817 px/amp21 identique      274387 px/amp237 écart à lire
+ein-wis-kopf-1300-dunkel identique      3 px/amp23     223453 px/amp224 écart à lire
+ein-wis-kopf-1300-hell   3 px/amp28     identique      215652 px/amp237 écart à lire
+ein-wis-kopf-1280-dunkel identique      identique      identique      écran identique
+ein-wis-kopf-1280-hell   3 px/amp28     identique      identique      écran identique
+ein-wis-kopf-1024-dunkel identique      69 px/amp9     identique      écran identique
+ein-wis-kopf-1024-hell   identique      identique      identique      écran identique
+  -> captures avec défaut mesuré : 0/10

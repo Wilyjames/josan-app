@@ -1,0 +1,2090 @@
+{
+ "AVANT-cf2b0a2003-p1": {
+  "ein-wis-kopf-1500-hell": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1500-dunkel": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1440-hell": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1440-dunkel": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1300-hell": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1300-dunkel": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1024-hell": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  },
+  "ein-wis-kopf-1024-dunkel": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  }
+ },
+ "AVANT-cf2b0a2003-p2": {
+  "ein-wis-kopf-1500-hell": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1500-dunkel": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1440-hell": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1440-dunkel": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1300-hell": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1300-dunkel": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1024-hell": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  },
+  "ein-wis-kopf-1024-dunkel": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  }
+ },
+ "APRES-cf2b0a2003+kopf-b6c3ec29b9-p1": {
+  "ein-wis-kopf-1500-hell": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1500-dunkel": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1440-hell": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1440-dunkel": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1300-hell": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1300-dunkel": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1024-hell": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  },
+  "ein-wis-kopf-1024-dunkel": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  }
+ },
+ "APRES-cf2b0a2003+kopf-b6c3ec29b9-p2": {
+  "ein-wis-kopf-1500-hell": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1500-dunkel": {
+   "mess": {
+    "vw": 1500,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 310,
+     "w": 1160
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1500,
+    "sicht": 1500
+   }
+  },
+  "ein-wis-kopf-1440-hell": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1440-dunkel": {
+   "mess": {
+    "vw": 1440,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 1108
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":0,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1440,
+    "sicht": 1440
+   }
+  },
+  "ein-wis-kopf-1300-hell": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1300-dunkel": {
+   "mess": {
+    "vw": 1300,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "57px",
+     "z": "3",
+     "rectTop": 57,
+     "h": 226,
+     "left": 306,
+     "w": 968
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "calc(44px + 12px + 1px + 0px)",
+    "recouvert": 0,
+    "klebt": true,
+    "punktBordHaut": "div[wirtschaft.kopf].wis-kopf",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1300,
+    "sicht": 1300
+   }
+  },
+  "ein-wis-kopf-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 948
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1280,
+    "sicht": 1280
+   }
+  },
+  "ein-wis-kopf-1024-hell": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  },
+  "ein-wis-kopf-1024-dunkel": {
+   "mess": {
+    "vw": 1024,
+    "scrollY": 600,
+    "wis": {
+     "pos": "sticky",
+     "top": "0px",
+     "z": "3",
+     "rectTop": 0,
+     "h": 226,
+     "left": 306,
+     "w": 692
+    },
+    "mainbar": {
+     "rectTop": 0,
+     "unten": 57,
+     "h": 57,
+     "pos": "sticky",
+     "z": "15"
+    },
+    "rfKopfUnten": "(vide)",
+    "recouvert": 57,
+    "klebt": true,
+    "punktBordHaut": "header.mainbar.no-print",
+    "punktAuMilieu": "li[wirtschaft.luecke]",
+    "niveauxFaden": 2,
+    "chaine": [
+     "div.wis-kopf sticky of=visible",
+     "div.kf-lt.stk static of=visible",
+     "div. static of=visible",
+     "div.content static of=visible",
+     "main.main static of=visible",
+     "div.shell static of=visible",
+     "div.app-bg static of=visible",
+     "div. static of=visible"
+    ]
+   },
+   "schritte": [
+    "scroll:600:.wis-kopf {\"fenster\":2,\"behaelter\":null,\"wer\":null}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "kleber": 0,
+   "breite": {
+    "scroll": 1024,
+    "sicht": 1024
+   }
+  }
+ }
+}
