@@ -773,3 +773,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 18:08Z M4 : 41 — nav37 60/0 écart nouveau (condition REMPLIE). 17 rouges neufs non nommés (tr.000-014) → tri DIAG en lecture seule, d abord faktenGesehen et UnterkunftBereich ; si chemin vivant en prod, M4 tranche (correctif au gel 41 avec restaging, ou 42).
 
 - 18:15Z M4 : 41 — faktenGesehen (banc ancré en début de ligne, ee0ba7a072) et UnterkunftBereich (mock sans select, 43dcda6438) = défauts d instrument, app saine → nommés, remèdes bancs au 42 par DIAG. Reste 15 en tri.
+
+- 18:20Z M4 : 41 — 15 rouges du tri DIAG + 3 mq2 : tous NOMMÉS (aucun écran cassé). 42 : A + mq2 + k436 par DIAG ; B8 rôles classés dans rollen-inventar-bestand.json (droit réel APRÈS-43) ; B9 isolé par A.mig ; B10 et C (code d app) porteurs choisis par M6, visuel obligatoire ; n176 constat (typ retiré voulu par 0806d98f5f).
