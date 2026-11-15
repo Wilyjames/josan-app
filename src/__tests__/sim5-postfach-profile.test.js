@@ -336,33 +336,61 @@ describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", 
     const k = arten(aktionenFuer(KRITISCH));
     expect(k, "un kritisch sans accusé reçoit « Zur Kenntnis genommen »").toContain("bestaetigen");
     expect(k).toContain("snooze");
-    const zuweisung = arten(aktionenFuer({ id: "z1", an: "ma:samir-khaled",
-      typ: "schicht_zuweisung", prioritaet: "wichtig", titel: "Schicht",
-      deadline: "2099-01-01T00:00:00.000Z" }));
-    expect(zuweisung, "une Zuweisung à venir offre les trois").toContain("bestaetigen");
+    //  RÉÉCRITURE DÉCLARÉE — 14.11.2026, couloir RAPPELS. Ce cas portait sur une
+    //  `schicht_zuweisung` SANS `ziel` et affirmait qu'elle « offre les trois ».
+    //  Le code ne l'a jamais fait depuis l'exception du 14.11 (logic.js,
+    //  SCHICHT_OHNE_ZIEL) : sans cible de Schicht, ni Bestätigen ni Ablehnen,
+    //  seulement le repli « Im Plan öffnen ». Mon décor était faux, pas le code.
+    //  Le contrôle négatif n'est pas perdu, il est DOUBLÉ : la Zuweisung qui
+    //  porte sa cible offre bien les trois (c'est le Wortlaut du 18.07, registre
+    //  logic.test.js l.282), et celle qui n'en a pas est mesurée telle qu'elle est.
+    const mitZiel = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung",
+      prioritaet: "wichtig", titel: "Schicht", ziel: { tab: "plan" },
+      deadline: "2099-01-01T00:00:00.000Z" };
+    const zuweisung = arten(aktionenFuer(mitZiel));
+    expect(zuweisung, "une Zuweisung à venir QUI PORTE SA CIBLE offre les trois").toContain("bestaetigen");
     expect(zuweisung).toContain("ablehnen");
     expect(zuweisung).toContain("snooze");
+    const { ziel, ...ohneZiel } = mitZiel;
+    const sansCible = arten(aktionenFuer(ohneZiel));
+    expect(sansCible, "sans cible, on n'offre pas ce qu'on ne sait pas tenir").not.toContain("bestaetigen");
+    expect(sansCible).not.toContain("ablehnen");
+    expect(sansCible, "mais le repli « Im Plan öffnen » EST peint, et un snooze avec").toEqual(["nav", "snooze"]);
   });
 
   it("estampillé `nurAnsicht`, plus AUCUN geste d'écriture — et l'ouverture reste", () => {
-    for (const n of [{ ...POST[0], gelesen_am: null }, KRITISCH,
+    //  14.11.2026 : les deux décors de Schicht portent désormais leur `ziel`.
+    //  Sans cela, le retrait du repli (décision M4) les rendrait VIDES et le
+    //  `every` ci-dessous serait vrai faute de contenu — un garde qui devient
+    //  vert par accident ne garde rien. Le cas sans cible est mesuré, lui, par
+    //  le cas suivant. La dernière ligne de la boucle l'exige explicitement.
+    for (const n of [{ ...POST[0], gelesen_am: null }, { ...KRITISCH, ziel: { tab: "schichten" } },
       { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
-        titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" }]) {
+        titel: "Schicht", ziel: { tab: "plan" }, deadline: "2099-01-01T00:00:00.000Z" }]) {
       const a = arten(aktionenFuer({ ...n, nurAnsicht: true }));
       expect(a, `bestaetigen encore offert sur ${n.id}`).not.toContain("bestaetigen");
       expect(a, `ablehnen encore offert sur ${n.id}`).not.toContain("ablehnen");
       expect(a, `snooze encore offert sur ${n.id}`).not.toContain("snooze");
       expect(a, `antworten encore offert sur ${n.id}`).not.toContain("antworten");
       expect(a.every((k) => k === "nav"), "seule l'ouverture survit").toBe(true);
+      if (n.ziel) expect(a, `l'ouverture a disparu sur ${n.id}`).toEqual(["nav"]);
     }
   });
 
   it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen »", () => {
+    //  Et le REPLI, lui, ne survit pas : décision M4 du 14.11.2026. « Im Plan
+    //  öffnen » sans cible ne sert qu'à aller DONNER la Bestätigung dans le
+    //  plan — l'écriture même qu'on interdit dans la boîte d'un autre.
     const mitZiel = { ...KRITISCH, ziel: { tab: "schichten" } };
     expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }))).toEqual(["nav"]);
     expect(aktionenFuer({ ...mitZiel, nurAnsicht: true })[0].ziel).toEqual({ tab: "schichten" });
     // sans cible, rien à ouvrir — donc rien, et surtout pas un geste d'écriture
     expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true })).toEqual([]);
+    // la même chose pour une Zuweisung : le repli est peint dans SA boîte, retiré dans celle d'un autre
+    const z = { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" };
+    expect(arten(aktionenFuer(z)), "dans SA boîte le repli reste").toContain("nav");
+    expect(aktionenFuer({ ...z, nurAnsicht: true }), "dans celle d'un autre, plus rien").toEqual([]);
   });
 
   it("l'estampille vit sur la COPIE de lecture, jamais dans le magasin", async () => {

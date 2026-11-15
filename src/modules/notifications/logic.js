@@ -421,7 +421,16 @@ export function schichtVergangen(n, now = new Date()) {
   //  pose ici — on désarme, on n'enferme pas.
   // ------------------------------------------------------------
   if (n.nurAnsicht) {
-    const nav = out.filter((a) => a.kind === "nav");
+    //  14.11.2026 (décision M4, couloir RAPPELS) — le « Im Plan öffnen » de
+    //  REMPLACEMENT ne survit pas à la consultation. Il n'est pas la cible de
+    //  l'avis : c'est le REPLI posé plus haut parce que l'avis n'a AUCUN ziel
+    //  (SCHICHT_OHNE_ZIEL, fin de fichier), et son seul emploi est « va dans
+    //  le plan DONNER la Bestätigung » — un geste d'écriture. Dans la boîte
+    //  d'un autre, ce geste est précisément celui qu'on interdit : le bouton
+    //  mènerait à un écran où le lecteur ne peut rien faire pour cet avis. On
+    //  n'enferme personne pour autant : un avis qui porte SA cible garde son
+    //  ouverture (cas juste en dessous, et le banc sim5-postfach-profile).
+    const nav = out.filter((a) => a.kind === "nav" && !istErsatzNav(n, a));
     if (nav.length) return nav;
     return n.ziel && (n.ziel.view || n.ziel.tab)
       ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
@@ -693,10 +702,27 @@ const SCHICHT_OHNE_ZIEL = Object.freeze([
 //  été mesurée en prod ni sur le staging ; l'écarter demanderait de réécrire
 //  les trois bancs ci-dessus, dont deux hors de mon couloir. Non fait sans
 //  décision.
-function registerAktionen(n) {
+//
+//  DÉCIDÉ LE 14.11.2026 (M4) — et ce n'est PAS la question ci-dessus, qui
+//  reste ouverte : sous `nurAnsicht`, ce repli n'est pas offert du tout. La
+//  raison est son emploi, pas sa forme : « Im Plan öffnen » sans cible ne
+//  sert qu'à aller DONNER la Bestätigung dans le plan, et dans la boîte d'un
+//  autre c'est l'écriture même qu'on interdit. Un avis qui porte SA cible
+//  garde son ouverture. Posé par `istErsatzNav`, lu par `aktionenFuer`.
+/** Aucune cible du tout : absente, nulle, ou objet vide. Un ziel PARTIEL n'est pas « sans cible ». */
+function ohneZielFuer(n) {
   const z = (n && n.ziel) || null;
-  const ohneZiel = !z || typeof z !== "object" || Object.keys(z).length === 0;
-  if (FRIST_TYPEN.includes(n.typ) && ohneZiel)
+  return !z || typeof z !== "object" || Object.keys(z).length === 0;
+}
+/** Vrai si cette action est le REPLI posé faute de cible (SCHICHT_OHNE_ZIEL), et non la cible de l'avis.
+ *  Lu par `aktionenFuer` sous `nurAnsicht` (décision M4 du 14.11.2026) : on ne propose pas, dans la boîte
+ *  d'un autre, un écran dont le seul emploi est d'y écrire. Nommé par la liste elle-même, jamais par une
+ *  copie de son contenu : si le repli change, ceci suit. */
+function istErsatzNav(n, a) {
+  return ohneZielFuer(n) && SCHICHT_OHNE_ZIEL.some((e) => e.key === a.key);
+}
+function registerAktionen(n) {
+  if (FRIST_TYPEN.includes(n.typ) && ohneZielFuer(n))
     return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
   return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
 }
