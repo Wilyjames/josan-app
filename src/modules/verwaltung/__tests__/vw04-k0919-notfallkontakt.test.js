@@ -20,17 +20,10 @@
 //  droits »). Le fichier LIT la source vivante (`role_permissions` par
 //  `rechtOderStandard`) et ne porte que le repli que le serveur a semé.
 //
-//  CE QUI N'EST PAS DANS CE BANC, ET POURQUOI. Les trois endroits de l'écran
-//  vivent dans deux fichiers que cette fenêtre NE POSE PAS :
-//   · `src/legacy/App.jsx` (2 endroits) — fichier à lignes, déposé dans
-//     `travail/M4/lignes/T42/VW-04.txt` ;
-//   · `src/modules/ma-profil/ProfilMaquette.jsx` (1 endroit) — un seul
-//     écrivain, a2-ma (décision M5 du 14.11, …y74n), déposé dans
-//     `travail/M4/lignes/T42/VW-04-ProfilMaquette.txt`.
-//  Les cas qui les affirment sont recopiés MOT POUR MOT dans ces deux
-//  fichiers, à ajouter EN MÊME TEMPS que les lignes ; aucun n'est supprimé en
-//  silence. Ce banc tient donc la RÈGLE (le fichier `notfallkontakt.js`), qui
-//  est la part posée ici, et il est vert sur ce qu'il affirme.
+//  Les deux endroits d'App.jsx sont posés au 41 (travail/M4/lignes/T41/VW-04.txt) :
+//  le cas ⑧ ci-dessous les affirme. Le 3e endroit, ProfilMaquette.jsx (un seul
+//  écrivain, a2-ma), reste à poser par travail/M4/lignes/T41/VW-04-ProfilMaquette.txt,
+//  avec son cas.
 //  DONNÉES FICTIVES.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -42,6 +35,8 @@ import {
   darfNotfallkontaktLesen, NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ,
 } from "../notfallkontakt.js";
 
+
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("VW-04 · K09.19 — l'indice nomme la liste de la règle serveur, et rien que le texte", () => {
   it("① la règle lit les deux droits que le serveur contrôle", () => {
@@ -83,4 +78,11 @@ describe("VW-04 · K09.19 — l'indice nomme la liste de la règle serveur, et r
     expect(regel, "aucun registre de droits propre à ce fichier").not.toMatch(/^export const \w*REPLI/m);
   });
 
+
+  it("⑧ les deux indices d'App.jsx lisent la règle au lieu de la recopier", () => {
+    expect(APP, "l'ancienne phrase, fausse, est partie")
+      .not.toMatch(/sehen nur Geschäftsführung, Einsatzleitung und Administrator/i);
+    expect(APP).toContain("{tt(NOTFALL_SICHT_TEXT)}");
+    expect(APP).toContain("{tt(NOTFALL_SICHT_TEXT_KURZ)}");
+  });
 });

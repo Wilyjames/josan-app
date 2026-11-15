@@ -39,6 +39,7 @@ import { NOTFALL_ALLE_PROFILE, darfNotfallkontaktLesen } from "../../modules/ver
 import { DROLE_LABEL } from "../roles.js";
 import { readFileSync } from "node:fs";
 
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const QUELLE = readFileSync(new URL("../excel.js", import.meta.url), "utf8");
 
 const LEUTE = [
@@ -100,5 +101,9 @@ describe("VW-04 · K26.7e — la mappe ne porte le contact d'urgence qu'avec le 
     expect(code, "pas de garniture pour une colonne verrouillée").not.toMatch(/NOTFALL_EXPORT_GESPERRT/);
     expect(code).toContain('if(notfallkontakt){set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");}');
     expect(code).toContain('if(notfallkontakt){set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");}');
+  });
+
+  it("⑦ l'écran pose la MÊME règle que celle qui écrit la phrase", () => {
+    expect(APP).toContain("exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)})");
   });
 });
