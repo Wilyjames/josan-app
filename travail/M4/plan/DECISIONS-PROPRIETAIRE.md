@@ -671,3 +671,9 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 11:17:28Z · PROD FAITE — lenteur M3.urgence A1+A2 (@3a9200d2d4)
 - Phrase : « J'autorise la mise en prod des deux corrections de lenteur de M3. » Prod 11:17:00Z. Fragments du chat en un aller (034dec9652) + carte read_from gelée (3a9200d2d4). Cerises OBLIGATOIRES 41/42 : 034dec9652, 3a9200d2d4.
+
+## 11:32Z · DÉCIDÉ (M4) — lenteur, frise 2 ; gel 41 (PN-08, UK-10)
+- La chaîne du chat reste après 034dec9652 (25 kv_zeilen_lesen en série, 11 s, 11:21:07Z) : A1 n'a pas touché la bonne boucle. M3.urgence : PRIORITÉ 1 = trouver l'appelant réel (domaine des clés), au banc avec des données de la forme de la prod (nombre de fils/fragments du compte direction, inventées).
+- La boucle de présence (98 kv_zeilen_setzen sur la même ligne plan:praesenz, ≈394 ms, 2 min 10 s) : M3.urgence PRIORITÉ 1 aussi (effet de présence de PlanEdit relancé en boucle, à prouver au banc).
+- Double démarrage 11:20:57/11:21:02 : page de l'ancien build servie par le cache, juste après la prod de 11:17. Attendu après un déploiement ; à remesurer sur une ouverture hors déploiement.
+- Gel 41 (zbl7, avis CTRL) : OUI. PN-08 → réparation d'écrivain (entrée INVENTAR K4) par M1.liaison-m3 via M5, 1 commit, contrôle CTRL. UK-10 → gate-sweep régénéré UNE fois en fin de 41 par DIAG (outil lauf4), commit à part, contrôle CTRL (seuls des numéros de ligne bougent) ; UK ×5 poussé juste avant. Rien ne glisse.
