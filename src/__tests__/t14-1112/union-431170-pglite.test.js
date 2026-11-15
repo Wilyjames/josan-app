@@ -25,6 +25,10 @@ import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 const T14 = "20261112431130_m2_t14_plan_monat_zu_server.sql";
 const G21 = "20261112431170_m2_t21_archivierte_woche_schreibschutz.sql";
+// ACTE A.mig 15.11.2026 (hotfix 20261113433840, ordre du propriétaire : archivage des semaines retiré) : ce banc
+// prouve l'ANCIENNE garde / l'ancien geste T21 ; son monde écarte donc 433840 (le retrait est prouvé par
+// src/__tests__/a-mig-1115/archiv-weg-pglite.test.js). Aucune assertion changée.
+const ARCHIV_WEG = "20261113433840_archiv_weg_plan_woche.sql";
 const ALT = process.env.T14_ALT || "";
 const t14Spielen = (db) => (ALT ? db.exec(ohneSupabaseExtension(fs.readFileSync(ALT, "utf8"))) : spielen(db, T14));
 
@@ -60,10 +64,10 @@ const greffen = async (db) => (await db.query(`select coalesce(string_agg(pg_get
   .rows[0].d.split("/* 20261112431170").length - 1;
 
 const WELTEN = [
-  ["N) 402100, 431130, 431170 (ordre des numéros)", async () => { const db = await r32Base({ ohne: [T14, G21] }); await t14Spielen(db); await spielen(db, G21); return db; }],
-  ["I) 402100, 431170, 431130 (ordre inverse), puis 431170 rejouée", async () => { const db = await r32Base({ ohne: [T14, G21] }); await spielen(db, G21); await t14Spielen(db); await spielen(db, G21); return db; }],
-  ["R) ordre des numéros, puis 431130 rejouée (sans rejouer 431170 après)", async () => { const db = await r32Base({ ohne: [T14, G21] }); await t14Spielen(db); await spielen(db, G21); await t14Spielen(db); return db; }],
-  ["R2) ordre des numéros, puis 431130 rejouée, puis 431170 rejouée", async () => { const db = await r32Base({ ohne: [T14, G21] }); await t14Spielen(db); await spielen(db, G21); await t14Spielen(db); await spielen(db, G21); return db; }],
+  ["N) 402100, 431130, 431170 (ordre des numéros)", async () => { const db = await r32Base({ ohne: [T14, G21, ARCHIV_WEG] }); await t14Spielen(db); await spielen(db, G21); return db; }],
+  ["I) 402100, 431170, 431130 (ordre inverse), puis 431170 rejouée", async () => { const db = await r32Base({ ohne: [T14, G21, ARCHIV_WEG] }); await spielen(db, G21); await t14Spielen(db); await spielen(db, G21); return db; }],
+  ["R) ordre des numéros, puis 431130 rejouée (sans rejouer 431170 après)", async () => { const db = await r32Base({ ohne: [T14, G21, ARCHIV_WEG] }); await t14Spielen(db); await spielen(db, G21); await t14Spielen(db); return db; }],
+  ["R2) ordre des numéros, puis 431130 rejouée, puis 431170 rejouée", async () => { const db = await r32Base({ ohne: [T14, G21, ARCHIV_WEG] }); await t14Spielen(db); await spielen(db, G21); await t14Spielen(db); await spielen(db, G21); return db; }],
 ];
 
 for (const [name, aufbau] of WELTEN) {

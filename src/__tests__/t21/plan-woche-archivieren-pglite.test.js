@@ -18,6 +18,10 @@ import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 const MIGRATION = "20261112402100_t21_plan_woche_archivieren.sql";
+// ACTE A.mig 15.11.2026 (hotfix 20261113433840, ordre du propriétaire : archivage des semaines retiré) : ce banc
+// prouve l'ANCIENNE garde / l'ancien geste T21 ; son monde écarte donc 433840 (le retrait est prouvé par
+// src/__tests__/a-mig-1115/archiv-weg-pglite.test.js). Aucune assertion changée.
+const ARCHIV_WEG = "20261113433840_archiv_weg_plan_woche.sql";
 const OHNE = process.env.T21_OHNE === "1";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
 const uid = (i) => `00000000-0000-4000-8000-0000000f21${String(i).padStart(2, "0")}`;
@@ -59,7 +63,7 @@ async function neueWoche(t) {
 }
 
 beforeAll(async () => {
-  db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
+  db = await r32Base({ ohne: [...(OHNE ? [MIGRATION] : []), ARCHIV_WEG] });
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.t21@test`]);

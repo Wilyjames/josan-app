@@ -22,6 +22,10 @@ import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 const T14 = "20261112431130_m2_t14_plan_monat_zu_server.sql";
 const T21 = "20261112402100_t21_plan_woche_archivieren.sql";
+// ACTE A.mig 15.11.2026 (hotfix 20261113433840, ordre du propriétaire : archivage des semaines retiré) : ce banc
+// prouve l'ANCIENNE garde / l'ancien geste T21 ; son monde écarte donc 433840 (le retrait est prouvé par
+// src/__tests__/a-mig-1115/archiv-weg-pglite.test.js). Aucune assertion changée.
+const ARCHIV_WEG = "20261113433840_archiv_weg_plan_woche.sql";
 const ADMIN = "00000000-0000-4000-8000-0000000f2100";
 const tag = (p, d) => ["07:00-16:00", `Kunde ${p}`, `A-${p}${d}`, "", "", "", "", "", "", "", "", "", "", `sid-${p}-${d}`];
 const kasten = (p) => ({ t: Array.from({ length: 7 }, () => `Baustelle ${p}`), a: `Teststraße ${p}`,
@@ -112,5 +116,5 @@ function faelle(name, aufbau) {
   });
 }
 
-faelle("a) 402100 puis 431130", () => r32Base());
-faelle("b) 431130 puis 402100", async () => { const db = await r32Base({ ohne: [T21, T14] }); await spielen(db, T14); await spielen(db, T21); return db; });
+faelle("a) 402100 puis 431130", () => r32Base({ ohne: [ARCHIV_WEG] }));
+faelle("b) 431130 puis 402100", async () => { const db = await r32Base({ ohne: [T21, T14, ARCHIV_WEG] }); await spielen(db, T14); await spielen(db, T21); return db; });

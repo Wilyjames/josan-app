@@ -10,6 +10,10 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
 import { r32Base } from "../w4/_r32.js";
+// ACTE A.mig 15.11.2026 (hotfix 20261113433840, ordre du propriétaire : archivage des semaines retiré) : ce banc
+// prouve l'ANCIENNE garde / l'ancien geste T21 ; son monde écarte donc 433840 (le retrait est prouvé par
+// src/__tests__/a-mig-1115/archiv-weg-pglite.test.js). Aucune assertion changée.
+const ARCHIV_WEG = "20261113433840_archiv_weg_plan_woche.sql";
 import { setzen } from "../w4/_ma-schreiben.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
@@ -67,7 +71,7 @@ const defs = async () => (await q(`select coalesce(string_agg(pg_get_functiondef
   from unnest(array[to_regprocedure('${PRUEF}'), to_regprocedure('${VORHER}')]) p where p is not null`))[0].d;
 
 beforeAll(async () => {
-  db = await r32Base(ROT ? { ohne: [MIG] } : undefined);
+  db = await r32Base({ ohne: [...(ROT ? [MIG] : []), ARCHIV_WEG] });
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.a2m29@test`]);
