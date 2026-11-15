@@ -1304,3 +1304,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 04:03:18Z : pré-verdict ln-a @fc0cbebf0b CONFORME (2 fichiers, borne 305→306 OUI M4, 0 nom) → ASM pose.
 - 04:15:17Z : VW-03+VW-04 41 @7ef8e16aa2 / 42 @fb20253bb5 CONFORME ; VW-04-ProfilMaquette à poser après ln-a.
 - 04:28:56Z : ln-a 41 @d5a4b4339f / 42 @4767e64050 CONFORME ; VW-04-ProfilMaquette 41 @2d5d6d13f8 / 42 @4aa0aaf025 CONFORME (VW-04 complet). Conditions du gel 41 : engendrés dans l'ordre DIAG, kontrollen --pruefen sortie 0, echtzeit --check.
+- 04:43:04Z : ST-21 42 @16e77671e0 CONFORME (blob b979bce625). VW-05 renvoyé (2 gardes exactes) : juste. Avis CTRL sur DIAG grgs : point fixe OUI, seiten-abdeckung OUI, 101 citations en 1 commit avant les jours, bloc rueckweg einsteigen plutôt qu'un rouge connu.
