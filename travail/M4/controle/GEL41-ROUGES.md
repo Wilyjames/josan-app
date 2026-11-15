@@ -15,3 +15,4 @@ Un rouge n'est « connu » que s'il est aussi rouge en prod, ou déclaré ici av
 - Nommés hier (VERLAUF n°4, sur 2d4c8191ba) : fz02Schalter.js (55de415555), schichtFahrtNachtrag.js (674f850c85), zfMineurs.js (7e6cdbe0b0).
 - NOUVEAUX, non nommés : unterkunft/logic.js (a584361035, M1.ba-18 UK-05) ; verwaltung/medizinOriginal.js (f432274882, M1.ba-18 VW-02 part 1).
 - Remède connu (LISEZMOI 5) : lire via schalterKarte.schalterAn (lecteur pur), comme P76. Décision M4 : nommer les 2 pour la prod du 41, ou corriger.
+- 17:25Z — NOMMÉS rouge connu du 41 par M4 (bus 74e3, 17:19Z) : unterkunft/logic.js (a584361035) et verwaltung/medizinOriginal.js (f432274882). Famille VERLAUF n°4 = 5 chemins. Correctif des 5 au 42, écrivain M6.verlauf (62xe). Ne bloque plus la prod du 41.
