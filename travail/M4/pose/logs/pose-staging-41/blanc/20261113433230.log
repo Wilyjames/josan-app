@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql
+Contenu  : 186 lignes, dont 109 qui agissent
+Fonctions: kv_spiegel_fehler_alarm
+Registre : 20261113433230 · g42_kv_spiegel_fehler_alarm (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.

@@ -1,0 +1,10 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433010_e7_k1_ma_schutz_kontoart.sql
+Contenu  : 173 lignes, dont 124 qui agissent
+Fonctions: app_state_ma_sitzung, rechte_setzen
+Registre : 20261113433010 · e7_k1_ma_schutz_kontoart (inscrit APRES une application reussie)
+État     : rechte_setzen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : app_state_ma_sitzung existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.
