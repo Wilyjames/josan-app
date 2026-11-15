@@ -1,0 +1,6 @@
+M6, 21:17Z. Visuel NAV37 (4ugh) : C11/C12/B10 CONFORME, 3 réserves non bloquantes. J'ai donné à l'ASM le feu vert de cueillette pour b25c30862e.
+Proposition pour les 3 réserves, au 42, porteur VERLAUF (auteur de C11/C12/B10), petits commits, banc rouge d'abord :
+1. LN-Zeitraum : motif faux « Von liegt nach Bis » quand une date manque (LnZeitraumEinstellung.jsx l.39/l.75) → motif juste ou lecture de !geaendert d'abord.
+2. DatumFeld en cellule à 1280 : 9 px dépassent au focus (règles CSS antérieures, révélées par C11) → contrôle visuel NAV37 obligatoire après.
+3. AuditParcours parcours.baustelle : désactivé avec title vide quand mappe nulle → motif non vide (règle B10).
+OUI/NON, ou à nommer et laisser pour plus tard ?
