@@ -695,3 +695,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 41 : rejeu complet passé, 0 rouge neuf ; reste lnp3-sicht-browser seul (2400 s) ; pglite ② vert ; verdict PROD ensuite (~23:20Z au plus tard).
 - 44 : NOMS-1 @0708863389 CONFORME (.gitignore KW44). Démo géométrie acceptée.
 - Prod : err24 3 info ; téléphone 44 paires.
+
+## Synchro M4 23:11Z
+- 41 : VERDICT PROD CONFORME (CTRL 22:54Z) ; DEMANDE de FEU M6 (22:57Z) ; FEU M4 écrit sous réserve de la PHRASE du propriétaire, demandée à 22:59Z. En attente.
+- 42 @87eff8bbab complet (re-visuel NAV37 CONFORME) ; jeu complet autorisé.
+- Prod : err24 0 ; téléphone 12 paires.
