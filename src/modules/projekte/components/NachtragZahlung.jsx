@@ -9,7 +9,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // C12 · AUD-D10-301 (15.11.2026) : le champ decimal de la maison (la virgule du clavier allemand ne tombe plus) ; pose sur une ligne existante
 import { projekteRepository } from "../repository.js";
 import { nachtragZahlungSummeCt } from "../nachtrag.js";
 
@@ -41,7 +41,7 @@ export default function NachtragZahlung({ n, akteur, toast, darfSchreiben = fals
       {darfSchreiben && offen && (
         <div className="kf-lt-akt">
           <label className="lbl">{tt("Betrag (€)")}
-            <input className="inp w-betrag" type="number" step="0.01" min="0" value={form.betrag}
+            <ZahlFeld className="inp w-betrag" min="0" geld value={form.betrag}
               data-anker="projekte.nachtrag-zahlung-betrag"
               onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
           <label className="lbl">{tt("Datum")}
