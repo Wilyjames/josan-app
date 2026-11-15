@@ -1,0 +1,5 @@
+     × LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel 180ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/lauf4/banc-spielen.test.js > LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième porte > LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel
+ Test Files  1 failed | 47 passed | 1 skipped (49)
+      Tests  1 failed | 890 passed | 5 skipped (896)
