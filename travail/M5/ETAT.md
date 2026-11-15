@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | URGENT gel 41 : GF-20 refait sur 236aab66ff (m5/t41-gf20-1115) | EN COURS | m5/t41-c1a-gf04-1114@5065bec2ac, m5/t41-c1a-2-1114@b9d09fc1c5 | — |
+| M2.a2-durch | GF-20 refait sur 236aab66ff : RENDU …9egr | RENDU | m5/t41-gf20-1115@21a6282c32 (ec379d22fb→21a6282c32), lignes T41/GF-20.txt | — |
 | M2.s-maplan37 | VEILLE (vu 05:46Z, identité du bus posée) : GF-25 clos — revert au 41 sur m5/t41-c1b-1114@dc8c1f9770 (UN commit neuf annulant efebe0113b ET son correctif de fiche c8e6119c03 ; antraege/logic.js revenu au gel, 1078 l. ; 86 fichiers / 776 tests verts) ; pas de branche t42, verdict M5 …0x6d : le porteur au 42 est f82de27a28. Plus rien en cours. Autres têtes : t41-plan-a-r@fbfc8477dc (qcm-f8 ③ corrigé), t42-etat-cible@3ac217a3ca (188 entrées, banc t12 vert), t40@bac1b31b08, t42-f3-r@6b3e04c646 | VEILLE | t41-c1b@dc8c1f9770 · t41-plan-a-r@fbfc8477dc · t42-etat-cible@3ac217a3ca · t40@bac1b31b08 · t42-f3-r@6b3e04c646 | rien : prête pour l'ordre suivant |
 | M4.r-paie-39 | VEILLE 05:53Z — identité m4.r-paie-39@bus ; P50/P52, garde v3, E4-01, GESTES-43 v3 : tout OK 4 yeux ; E4-04 en TROUS (M4) ; P12 OK | — | t42-p50-p52 @0c57aeeb6b ; t40-p12 @8858f96b12 | rien en attente |
 | M2.s-wagons37b | (05:44Z) veille ; liens ⑧ vert ; t41 @e61ce74e2b, t42 @e311d882bd ; ST-12 réuni par l'assembleuse avec 9ad5fbd74d | VEILLE | m5/t42-c2b-statistik-1114@e311d882bd |
