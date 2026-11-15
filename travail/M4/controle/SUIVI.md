@@ -1340,3 +1340,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 10:36Z : cerise archiv-weg 41 @8375f6bb06 CONFORME (patch-id ×2, ETAT-CIBLE, m2-t12 vert 277/277).
 - 11:09Z : 41 @971437a697 cerises 2-5 CONFORMES (4 pid =, 3 écarts lus : t36 J1+H1115, contexte, commentaire) ; 248/248.
 - 11:19Z : chat-ouverture @3a9200d2d4 CONFORME (rouge sans 8/9, 1864 verts) ; prod 11:17Z AVANT mon verdict (11:19Z) = a posteriori ; registre tenu par M4. 6e cerise obligatoire.
+- 11:32Z : 5txs : PN-08 et UK-10 rougissent au 41 → avis (écrivain INVENTAR ; gate-sweep régénéré une fois en fin de 41) ; M4 décide.
