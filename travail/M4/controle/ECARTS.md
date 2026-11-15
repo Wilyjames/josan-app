@@ -563,3 +563,8 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - m2-t12/t12-etat-cible-pglite.test.js : vert à 505f518d5d (6/6), ROUGE à 95ba3e3d1e (1/6). ETAT-CIBLE a 159 clés, les migrations en lisent 161 (402100 et 432890 restent dans le dépôt). Signalé par A.mig (tj6p).
 - Cause chez moi : mon banc base contre branche a pris une liste par grep, pas le dossier m2-t12. Règle : pour un retrait de clé, lancer m2-t12 et schalter en entier.
 - Pas d'effet en prod : c'est un fichier de doc et un banc, rien n'est servi.
+
+## 2026-11-15T11:40:24Z · CTRL : heures tapées à la main dans les send_message à M6 (rechute)
+- Le message de 11:39:51Z portait « 11:44Z ». Le précédent, envoyé à 11:36Z, portait « 11:39Z ». Signalé par M6.
+- Cause : l'heure était devinée en écrivant le send_message, sans lancer date -u juste avant. Les fichiers du bus, eux, prennent H=$(date -u) : ils sont justes.
+- Règle, à nouveau : je lance date -u dans l'appel qui PRÉCÈDE immédiatement le send_message, et je recopie cette heure telle quelle.
