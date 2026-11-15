@@ -1335,3 +1335,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 09:25Z : passe ; 41 @036c06e420, 42 @7626da8b2a, rien de neuf ; anzJ en bancs chez l'ASM.
 - 09:35Z : anzJ 41 @cca2605977 CONFORME (lignes 0/1 ×2, ESLint anzJ 0).
 - 09:41Z : prod b5a4fc3ad4 (marques + wochenplan-schnell) CONFORME a posteriori, registre tenu par M4 ; cerises obligatoires listées (4 groupes).
+- 09:54Z : passe ; 41 @cca2605977 et 42 @7626da8b2a sans push depuis 09:33Z ; err24 b5a4fc3ad4 = 0 erreur app.
