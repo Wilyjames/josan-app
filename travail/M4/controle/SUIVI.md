@@ -1501,3 +1501,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 546b574955 + 3b16047f4d : en prod depuis 16:10:30Z (M6 j7md), absents du 41 @cb253a9d07 (patch-id). À poser ensemble avant staging/prod du 41.
 - ec0440f349 absent du 41 alors que 4a265a5dc5 (bb7243cce7) y est. À poser.
 - Envoyé M6 tqnd, M4 bn6g, ASM h7hs.
+
+## 16:45Z — DIAG remède a) au 42 : m6/diag-t42-instrument-1115 @a2f9a94803 (954422c09a..a2f9a94803) : CONFORME
+- E64 = 0. 6 fichiers, +21/-17, aucun code d'app, 0 assert retiré.
+- 954422c09a : seuls les ids changent (M12 → vt2609-av-m03-vorschuss-papierkorb ×3, → vt2609-av-m01-vorschuss ×1) + les textes. Les deux ids existent dans les instantanés du banc (12.12, 26.12, 31.12).
+- 38dba5aae9 : drehbuch 26.11 / 04.12, mêmes changements d'eingabe, ids des gestes inchangés.
+- kontrollen --pruefen sur a2f9 : 3903 gestes, 0 faute, 0 fichier à régénérer. echtzeit --check : aktuell.
+- Banc ciblé (132 fichiers lauf4 + racine) : 3 rouges = eventlog-direkt-garde (connu), kontrollen ⑦ (connu), waechter ① (charge : vert seul, 2/2).
+- À suivre (pas bloquant) : effet de bord M01 finit le 04.12 en pruefung (DIAG : aucun geste après) ; RÜCKWEG R2 d'antragBearbeiten vise encore M12 (attend un OUI).
+- Pour le 42 seulement. Le 41 s'arrête à 940d2ce43e.
