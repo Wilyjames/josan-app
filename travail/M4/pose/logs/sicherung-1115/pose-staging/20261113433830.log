@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113433830_sicherung_aufbewahrung_7_12.sql
+Contenu  : 57 lignes, dont 27 qui agissent
+Fonctions: sicherung_aufbewahrung_markieren
+Registre : 20261113433830 · sicherung_aufbewahrung_7_12 (inscrit APRES une application reussie)
+État     : sicherung_aufbewahrung_markieren existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : sicherung_aufbewahrung_markieren existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433830 inscrit dans supabase_migrations.schema_migrations, et relu.
