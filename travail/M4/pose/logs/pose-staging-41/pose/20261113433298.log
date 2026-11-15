@@ -1,0 +1,12 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433298_t41_uk09_waechter_glocke_nur_mit_recht.sql
+Contenu  : 96 lignes, dont 55 qui agissent
+Fonctions: waechter_glocke_recht, notifications_waechter_schutz
+Registre : 20261113433298 · t41_uk09_waechter_glocke_nur_mit_recht (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : waechter_glocke_recht existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : notifications_waechter_schutz existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433298 inscrit dans supabase_migrations.schema_migrations, et relu.

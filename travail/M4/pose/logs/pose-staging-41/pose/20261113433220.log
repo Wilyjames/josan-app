@@ -1,0 +1,13 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433220_g38_eine_fiche_ein_konto.sql
+Contenu  : 159 lignes, dont 96 qui agissent
+Fonctions: g38_eine_fiche_ein_konto_ein, g38_konto_geoeffnet, g38_eine_fiche_ein_konto_trg
+Registre : 20261113433220 · g38_eine_fiche_ein_konto (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : g38_eine_fiche_ein_konto_ein existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : g38_konto_geoeffnet existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : g38_eine_fiche_ein_konto_trg existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433220 inscrit dans supabase_migrations.schema_migrations, et relu.
