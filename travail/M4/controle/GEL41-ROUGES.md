@@ -43,3 +43,4 @@ CLASSEMENT des 9 (avec tr.016/017) :
 tr.022 verte.
 - 17:38Z — 4. wortlaut-507 ⑤ (DIAG rk0g, vérifié par CTRL) : 845d5629fa (lignes styles.js P3 P87, au 41) ajoute ${CSS_RESPONSIVE_GESAMT} après « fin WORTLAUT 517 ». Ordre de blocs. La feuille responsive-gesamt.js porte ses règles sous html[data-r311] (51 sélecteurs), posé au démarrage sous la clé ui:responsive_gesamt (responsiveGesamtStart.js). Je n'ai pas relu chaque règle une à une. À NOMMER par M4.
 - 3. w3 : DIAG confirme défaut du banc (adressSchluessel hors portée), comme mon constat.
+- 17:43Z — M4 vf7v : 507, w3, r33, smart-a et 477 (P71 gagne) NOMMÉS rouges connus du 41 ; remèdes au 42. Les 12 rouges neufs du passage sont tous nommés.
