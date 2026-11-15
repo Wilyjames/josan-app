@@ -14,7 +14,7 @@
 //  Sans porte ou sans droit d'écrire, le panneau se LIT et le dit.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
 import { tt } from "../../../i18n.js";
 import {
   LN_ZEITRAUM, LN_ZEITRAUM_ARTEN, LN_ZEITRAUM_LABEL,
@@ -61,10 +61,10 @@ export default function LnZeitraumEinstellung({
       </JosanWahl>
       {wahl === LN_ZEITRAUM.FREI && <>
         <label className="lbl" htmlFor="lnz-von">{tt("Von")}</label>
-        <input id="lnz-von" className="inp" type="date" value={fVon} data-anker="lnw.ln-zeitraum-von"
+        <DatumFeld id="lnz-von" className="inp" value={fVon} data-anker="lnw.ln-zeitraum-von"
           disabled={!darfSchreiben} onChange={(e) => setVon(e.target.value)} />
         <label className="lbl" htmlFor="lnz-bis">{tt("Bis")}</label>
-        <input id="lnz-bis" className="inp" type="date" value={fBis} data-anker="lnw.ln-zeitraum-bis"
+        <DatumFeld id="lnz-bis" className="inp" value={fBis} data-anker="lnw.ln-zeitraum-bis"
           disabled={!darfSchreiben} onChange={(e) => setBis(e.target.value)} />
       </>}
       <span className="empty-grund" data-testid="lnz-anzahl">

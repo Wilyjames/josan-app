@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
 import { heuteIso } from "../../../lib/dates.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -128,7 +128,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                         {e.typ === "liste"
                           ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option>{(e.optionen || []).map((o) => <option key={o} value={o}>{o}</option>)}</select>
                           : e.typ === "datum"
-                          ? <input className="inp" type="date" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />
+                          ? <DatumFeld className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />
                           : e.typ === "schalter"
                           ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option><option value="an">{tt("an")}</option><option value="aus">{tt("aus")}</option></select>
                           : <input className="inp w-menge" inputMode="decimal" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />}
