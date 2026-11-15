@@ -699,3 +699,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 12:12:26Z · PROD FAITE — présence du Wochenplan (@ee547eee35)
 - Phrase du propriétaire. Prod 12:12:04Z. Cerise OBLIGATOIRE 41/42, ciblée avant le staging du train : ee547eee35 (9e).
+
+## 12:33:39Z · DÉCIDÉ PAR LE PROPRIÉTAIRE — lies_zeile.lohnsaetze : « Garder allumé »
+- Question posée avec le rappel du refus antérieur « kvs:lohnsaetze ». Réponse : garder la lecture en lignes des taux de salaire (allumée 06:58Z, parité identique, err24 0). Le refus « kvs:lohnsaetze » reste valable pour le reste de son objet.
