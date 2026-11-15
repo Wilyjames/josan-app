@@ -1,0 +1,53 @@
+# kv_zeilen_lesen / kv_tabellen_lesen, prod, SELECT sur logs, M6, date -u 08:41Z. Pas de corps ni de version du bundle dans le journal.
+## après la pose (08:24:36Z → 08:28Z)
+08:26:53.075 kv_zeilen_lesen
+08:26:53.142 kv_zeilen_lesen
+08:26:53.313 kv_tabellen_lesen
+08:26:53.334 kv_tabellen_lesen
+08:26:54.584 kv_zeilen_lesen
+08:26:54.584 kv_zeilen_lesen
+08:26:54.803 kv_tabellen_lesen
+08:26:58.345 kv_zeilen_lesen
+08:26:58.432 kv_zeilen_lesen
+08:26:58.587 kv_tabellen_lesen
+08:26:58.596 kv_tabellen_lesen
+08:26:59.435 kv_zeilen_lesen
+08:26:59.479 kv_zeilen_lesen
+08:26:59.602 kv_tabellen_lesen
+08:26:59.827 kv_zeilen_lesen
+08:27:11.037 kv_zeilen_lesen
+08:27:17.632 kv_zeilen_lesen
+08:27:17.637 kv_zeilen_lesen
+08:27:17.683 kv_tabellen_lesen
+08:27:17.748 kv_tabellen_lesen
+08:27:18.545 kv_zeilen_lesen
+08:27:18.558 kv_zeilen_lesen
+08:27:18.665 kv_zeilen_lesen
+08:27:18.673 kv_tabellen_lesen
+08:27:37.634 kv_tabellen_lesen
+08:27:53.010 kv_zeilen_lesen
+08:27:53.030 kv_zeilen_lesen
+08:27:53.067 kv_zeilen_lesen
+08:27:53.083 kv_zeilen_lesen
+08:27:53.123 kv_zeilen_lesen
+08:27:53.150 kv_tabellen_lesen
+08:27:53.235 kv_tabellen_lesen
+08:27:53.239 kv_tabellen_lesen
+08:27:53.444 kv_tabellen_lesen
+08:27:53.921 kv_tabellen_lesen
+08:27:54.203 kv_zeilen_lesen
+08:27:54.445 kv_zeilen_lesen
+08:27:54.566 kv_tabellen_lesen
+08:27:54.714 kv_zeilen_lesen
+08:27:57.751 kv_zeilen_lesen
+## avant (07:55 → 08:24:30Z), par minute
+      7 08:04 kv_tabellen_lesen
+      8 08:04 kv_zeilen_lesen
+      7 08:05 kv_tabellen_lesen
+     12 08:05 kv_zeilen_lesen
+     18 08:08 kv_tabellen_lesen
+      3 08:08 kv_tabellen_lesen_versio
+     37 08:08 kv_zeilen_lesen
+     17 08:13 kv_tabellen_lesen
+      2 08:13 kv_tabellen_lesen_versio
+     31 08:13 kv_zeilen_lesen
