@@ -1,0 +1,143 @@
+[
+ {
+  "ouverture": "17:27:54.784",
+  "double_demarrage": false,
+  "appels": 45,
+  "jusqu_au_calme_ms": 11545,
+  "vagues_en_serie": 17,
+  "vagues": [
+   "17:27:54.784 ×4 app_state[app:demoglobal],app_config[read_from],plan_wochen,rpc:dokumente_wahlkoepfe_lesen",
+   "17:27:55.102 ×8 rpc:kv_zeilen_lesen,rpc:app_state_eigen_viele_lesen,rpc:kv_tabellen_lesen,rpc:plan_wochen_lesen,app_state[app:stammdaten],app_state[plan:week:…]",
+   "17:27:55.271 ×1 rpc:kv_tabellen_lesen",
+   "17:27:55.404 ×1 rpc:kv_tabellen_lesen",
+   "17:27:55.657 ×1 app_state[state:lohnkonditionen]",
+   "17:27:55.884 ×1 app_state[state:lohn]",
+   "17:27:56.200 ×1 rpc:app_state_eigen_viele_lesen",
+   "17:27:56.285 ×1 app_state[state:anwesen]",
+   "17:27:56.808 ×3 rpc:kv_zeilen_lesen,rpc:kv_tabellen_lesen",
+   "17:27:56.948 ×9 rpc:nicht_stoeren_lesen,app_state[foto:<x>],rpc:ln_ma_digital_an,rpc:push_kette_bereit,app_state[plan:index],rpc:dokumente_ma_koepfe_lesen",
+   "17:27:57.186 ×3 app_state[state:verwaltung],rpc:chat_faden_bilanz,rpc:app_state_eigen_viele_lesen",
+   "17:27:57.396 ×1 app_state[state:monatsabschluss]",
+   "17:27:57.971 ×1 rpc:dokumente_ketten_der_ids",
+   "17:28:02.125 ×1 notifications",
+   "17:28:05.902 ×2 rpc:kv_zeilen_lesen,rpc:kv_tabellen_lesen",
+   "17:28:06.051 ×3 rpc:team_gruppen_meine_schlank,rpc:kv_zeilen_lesen,rpc:app_state_eigen_viele_lesen",
+   "17:28:06.206 ×4 rpc:josan_rueckmeldung_lesen,rpc:app_state_eigen_viele_lesen,app_state[state:anschlaege],app_state[<v>]"
+  ],
+  "plus_longues_attentes": [
+   {
+    "apres": "rpc:dokumente_ketten_der_ids",
+    "avant": "notifications",
+    "ms": 4154,
+    "a": "17:27:57.971"
+   },
+   {
+    "apres": "notifications",
+    "avant": "rpc:kv_zeilen_lesen",
+    "ms": 3777,
+    "a": "17:28:02.125"
+   },
+   {
+    "apres": "app_state[state:monatsabschluss]",
+    "avant": "rpc:dokumente_ketten_der_ids",
+    "ms": 575,
+    "a": "17:27:57.396"
+   },
+   {
+    "apres": "app_state[state:anwesen]",
+    "avant": "rpc:kv_zeilen_lesen",
+    "ms": 523,
+    "a": "17:27:56.285"
+   },
+   {
+    "apres": "app_state[state:lohn]",
+    "avant": "rpc:app_state_eigen_viele_lesen",
+    "ms": 316,
+    "a": "17:27:55.884"
+   }
+  ],
+  "par_nom": [
+   [
+    "rpc:app_state_eigen_viele_lesen",
+    7
+   ],
+   [
+    "rpc:kv_zeilen_lesen",
+    6
+   ],
+   [
+    "rpc:kv_tabellen_lesen",
+    6
+   ],
+   [
+    "notifications",
+    2
+   ],
+   [
+    "app_state[app:demoglobal]",
+    1
+   ],
+   [
+    "app_config[read_from]",
+    1
+   ],
+   [
+    "plan_wochen",
+    1
+   ],
+   [
+    "rpc:dokumente_wahlkoepfe_lesen",
+    1
+   ],
+   [
+    "rpc:plan_wochen_lesen",
+    1
+   ],
+   [
+    "app_state[app:stammdaten]",
+    1
+   ],
+   [
+    "app_state[plan:week:…]",
+    1
+   ],
+   [
+    "app_state[state:lohnkonditionen]",
+    1
+   ],
+   [
+    "app_state[state:lohn]",
+    1
+   ],
+   [
+    "app_state[state:anwesen]",
+    1
+   ],
+   [
+    "rpc:nicht_stoeren_lesen",
+    1
+   ],
+   [
+    "app_state[foto:<x>]",
+    1
+   ],
+   [
+    "rpc:ln_ma_digital_an",
+    1
+   ],
+   [
+    "rpc:push_kette_bereit",
+    1
+   ],
+   [
+    "app_state[plan:index]",
+    1
+   ],
+   [
+    "rpc:dokumente_ma_koepfe_lesen",
+    1
+   ]
+  ],
+  "premier_filet": null
+ }
+]
