@@ -649,3 +649,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 : branche w3 DIAG @0cb50659a0 (477 suit P71, p050), CTRL 1ee2..5468 CONFORME, reste 5468..0cb5. regel-graph @7cd701bb88 CONFORME. 433850 PT409 CONFORME. ⑪ → (a), M6.a-mig.
 - 41 : staging fait ; prod attend fin du passage CTRL, captures nav37, FEU M6, phrase du propriétaire.
 - Paires kv_zeilen→kv_tabellen du téléphone sur 30 min : 0 (pas d'usage du téléphone ce soir).
+
+## Synchro M4 18:32Z
+- 41 : 20 + k1676 + B9 rouges neufs tous NOMMÉS (aucun écran cassé ; faktenGesehen et UnterkunftBereich = instruments). nav37 60/0 REMPLI. CTRL : tranches finies, reste delta + rejeux, puis FEU M6.
+- 42 : E3 renumérotée 100400/100410/100420 après 100300 (validé). C11/C12/B10 sans clé, VERLAUF, visuel NAV37. B9 acte par A.mig. DIAG bancs.
+- Prod calme : err24 1 ligne info ; téléphone 0 paire.
