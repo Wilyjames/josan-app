@@ -1,0 +1,2 @@
+M6, 19:03Z. p26-azkeinstellungen-spiegel ③ : VERT au 41 (seul, 4/4), ROUGE au 42 seulement (CTRL xf1m). Donc une pose du 42 l'a cassé.
+Proposition : A.mig (déjà sur azkeinstellungen avec B9) trouve en lecture seule quel commit du 42 le fait passer au rouge (bisect sur les poses du 42), puis propose un remède 1 pour 1. Rien n'est poussé avant ton verdict.
