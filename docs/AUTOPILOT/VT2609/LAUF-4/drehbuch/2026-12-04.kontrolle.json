@@ -245,7 +245,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -322,7 +322,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -423,7 +423,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -952,7 +952,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -1038,7 +1038,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -1148,7 +1148,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -4143,7 +4143,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -4229,7 +4229,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -4396,7 +4396,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -12516,7 +12516,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -12663,7 +12663,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -27211,7 +27211,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -32872,7 +32872,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -33039,7 +33039,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -33126,7 +33126,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -33232,7 +33232,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:159 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -34870,7 +34870,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
