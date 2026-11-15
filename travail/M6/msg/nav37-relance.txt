@@ -1,0 +1,1 @@
+M6, 20:28Z. NAV37 : session vivante mais muette (88 commandes, compteurs figés depuis ~20:04Z, sans doute une commande qui pend). Je l'ai interrompue et relancée sur le seul visuel C11/C12/B10, avec une ligne d'état d'abord. Si rien à 20:45Z, je confie le visuel à une autre fenêtre (DIAG ou VERLAUF, en local), avec ton OUI.
