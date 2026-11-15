@@ -111,7 +111,7 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     expect(APP).not.toContain('if(drole==="lohn")return a.typ==="urlaub"||a.typ==="krank";');
     expect(APP).not.toContain('return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;');
     expect(APP).toContain("const limited=nurUrlaubKrank(drole);");
-    expect(APP.split("return siehtAltAntrag(drole,a.typ);").length - 1).toBe(2);
+    expect(APP.split("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);").length - 1).toBe(2);   // 15.11.2026 (ASM-41-42, décision M4 yp5y) : T05 (d9c0e7cda9) enveloppe l'appel aux 2 mêmes endroits (Liste et Zähler) — siehtAltAntrag reste LA fonction pour les Anträge ordinaires, la Zeit-Meldung passe par darfZeitMeldungEntscheiden
   });
   it("Standard wie vorher : einsatzleiter und lohn sehen nur Urlaub/Krank, die anderen alles (ohne Tausch/Vorschuss)", () => {
     for (const d of ["einsatzleiter", "lohn"]) {
