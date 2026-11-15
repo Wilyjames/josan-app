@@ -88,7 +88,7 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
     try { antwort = await q; } catch (e) { if (abgebrochen(sig)) throw e; messung.fehler += 1; if (TUER_FEHLT(e)) tuerFehlt = true; return null; }
     const { data, error } = antwort || {};
     if (error) { if (abgebrochen(sig)) throw error; messung.fehler += 1; if (TUER_FEHLT(error)) tuerFehlt = true; return null; }
-    const aus = new Map();
+    const aus = new Map(); aus.fehlt = new Set();   // HOTFIX 15.11 : « fehlt » (clé lisible, absente ou vide au KV) = réponse SÛRE de la porte : plus de 2e aller au blob
     for (const z of Array.isArray(data) ? data : []) {
       if (!z || typeof z.key !== "string") continue;
       if (z.quelle === "zeilen" && z.da && typeof z.value === "string") {
@@ -98,7 +98,7 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
         messung.zeilen += 1;
       } else {
         messung.blob += 1;
-        const g = String(z.grund || "blob");
+        const g = String(z.grund || "blob"); if (g === "fehlt") aus.fehlt.add(z.key);
         if (DOMAENE_GRUENDE.has(g)) { const d = liesZeileDomaene(z.key); if (d) ruht.set(d, Date.now()); }
         messung.gruende[g] = (messung.gruende[g] || 0) + 1;
       }
@@ -111,7 +111,7 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
     if (kandidat(key)) {
       const m = await lesen([key], sig);
       const r = m && m.get(key);
-      if (r) { merken(key, r); return r; }
+      if (r) { merken(key, r); return r; } if (m && m.fehlt && m.fehlt.has(key)) return null;   // HOTFIX 15.11 : absente, comme le blob l'aurait dit
     }
     return get0.call(this, key, frisch, opts);
   };
@@ -121,8 +121,8 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
       const liste = Array.isArray(keys) ? keys : [];
       const zk = liste.filter(kandidat).slice(0, 60);
       const m = zk.length ? await lesen(zk, sig) : null;
-      if (!m || !m.size) return viele0.call(this, keys, opts);
-      const rest = liste.filter((k) => !m.has(k));
+      if (!m || (!m.size && !(m.fehlt && m.fehlt.size))) return viele0.call(this, keys, opts);
+      const rest = liste.filter((k) => !m.has(k) && !(m.fehlt && m.fehlt.has(k)));   // HOTFIX 15.11 : les absentes ne repartent pas au blob
       const aus = rest.length ? { ...((await viele0.call(this, rest, opts)) || {}) } : {};
       for (const [k, r] of m) { merken(k, r); aus[k] = r; }
       return aus;
