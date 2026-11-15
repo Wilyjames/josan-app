@@ -1,0 +1,62 @@
+# NOMS-A · ESSAI À BLANC (pour M4, décision mnq9) — M1.liaison-m3, 15.11.2026.
+# Branche m5/t44-noms-1-1115 @947b29934a (CONFORME). M1.liaison-m3 ne lance RIEN : ni staging ni prod.
+# Pas de nom de personne, pas de secret, pas d'hôte : le monde se choisit par --welt, l'adresse vient du .env local.
+
+## 0. Ce que NOMS-A change dans les 2 outils, sous AUS
+- Une SEULE lecture de plus, avant le plan : select key, value from public.app_config where key = 'dispo:import_namen'
+- Pas de ligne, valeur null, ou « an » ≠ true → AUS → les 4 constantes du code, mot pour mot. La sortie est inchangée.
+- Le staging d'aujourd'hui n'a pas cette ligne : l'essai doit donc donner AUS.
+
+## 1. woche-ersetzen.mjs
+### 1a. Essai à blanc SANS base (fichier) — la référence mesurée
+  JOSAN_SICHERUNG_DIR=<dossier hors du dépôt> node scripts/dispo/woche-ersetzen.mjs --welt=staging --montag=<JJ.MM> --klassor="<feuille.xlsx>" --lesen-aus=<lecture.json>
+  - <lecture.json> : les clés app_state données par --schluessel-liste. Si le fichier n'a pas de champ "app_config", l'outil répond « aucune ligne » = AUS.
+  - Pour lister les clés : node scripts/dispo/woche-ersetzen.mjs --schluessel-liste --tag=<JJ.MM-JJ.MM.AA>
+    (appState : …, rpc : [], appConfig : [dispo:import_namen])
+  - --anwenden et --wiederherstellen sont REFUSÉS en dur avec --lesen-aus.
+### 1b. Essai à blanc sur le staging (lecture seule)
+  JOSAN_SICHERUNG_DIR=<dossier hors du dépôt> node scripts/dispo/woche-ersetzen.mjs --welt=staging --montag=<JJ.MM> --klassor="<feuille.xlsx>"
+  - SANS --anwenden : rien n'est écrit en base. Seul le fichier de sauvegarde est écrit, dans JOSAN_SICHERUNG_DIR, hors du dépôt.
+  - La ligne app_config est lue APRÈS cette sauvegarde (l.416) et AVANT le plan.
+  - --anwenden reste verrouillé dans le code (ANWENDEN_FREIGEGEBEN = false).
+
+## 2. woche-ersetzen-tabellen.mjs (sans mode --lesen-aus)
+  node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=staging --montag=<JJ.MM> --klassor="<feuille.xlsx>"
+  - SANS --anwenden : rien n'est écrit en base. ATTENTION, c'est DÉJÀ ainsi avant NOMS-A : cet outil écrit sa sauvegarde DANS le dépôt (docs/AUTOPILOT/KW44-SAUVEGARDE-<welt>-<ts>.json, l.228-230), avant toute lecture du plan. Le banc qcm-f8 ③ le signale déjà en rouge, et ce n'est pas dû à NOMS-A.
+  - La ligne app_config est lue à la l.242, avant namenAnwenden.
+
+## 3. Sortie attendue sous AUS
+- Mesure faite (banc local, feuille et lecture.json du banc okt-essai-a-blanc, mode 1a) : l'ancien outil (72284b37dd, sans branchement) et le nouveau (947b29934a) donnent :
+  - code de sortie 0 et 0 ;
+  - 35 lignes et 35 ;
+  - 2504 octets bruts et 2504 ;
+  - 2478 octets et 2478 une fois masqués les éléments variables ci-dessous, IDENTIQUES à l'octet.
+- Ce qui peut légitimement varier, d'un lancement à l'autre, même entre deux lancements de l'ANCIEN outil :
+  - les identifiants tirés au hasard des fiches à créer (« (id xxxxxxx ; … » : 7 caractères a-z0-9, une ligne par fiche à créer) ;
+  - l'horodatage du nom du fichier de sauvegarde (AAAA-MM-JJTHH-MM-SS-mmmZ) et le dossier temporaire.
+- Rien d'autre ne doit bouger. Comparer : la sortie de l'outil avant NOMS-A (72284b37dd) et après (947b29934a), même feuille, même monde, ces 2 éléments masqués.
+- Pour woche-ersetzen-tabellen.mjs, il n'y a PAS de référence en octets mesurée (pas de mode fichier) : comparer pareil, avant/après, sur le staging.
+
+## 4. Refus : ce que l'outil dit et fait
+Les deux outils finissent par : main().catch → « REFUS : <message> », code de sortie 2. Aucune écriture en base n'a eu lieu à ce point, et il n'y a PAS de repli sur les constantes.
+- La lecture d'app_config échoue (droit, réseau, monde) :
+    REFUS : <monde> <statut HTTP>: <début de la réponse, 400 signes au plus>
+  C'est le texte de scripts/v10/balayage/sql-mondes.mjs, l.175.
+- Le monde n'a pas d'adresse dans le .env :
+    le texte de motifMondeSansAdresse(<monde>) (sql-mondes.mjs l.167), précédé de « REFUS : ».
+- La ligne existe, avec an:true, mais la donnée est mal formée :
+    REFUS : dispo:import_namen : Daten fehlen — Import gestoppt (an: true).
+    REFUS : dispo:import_namen : Version <v> unbekannt — Import gestoppt (an: true).
+    REFUS : dispo:import_namen : Feld <namenEntschieden|fichesAnlegen|ohneFiche|offenBleiben> fehlt — Import gestoppt (an: true).
+    REFUS : dispo:import_namen : namenEntschieden : von/nach fehlt — Import gestoppt (an: true).
+    REFUS : dispo:import_namen : fichesAnlegen : name fehlt — Import gestoppt (an: true).
+    REFUS : dispo:import_namen : ohneFiche/offenBleiben : Text erwartet — Import gestoppt (an: true).
+- La valeur est du texte qui n'est pas du JSON (on ne peut pas savoir si an:true) :
+    REFUS : dispo:import_namen : Wert unlesbar (kein JSON) — Import gestoppt.
+- En mode --lesen-aus, toute autre requête que celles prévues est refusée par la porte dateiSql.
+
+## 5. Ce que l'essai NE fait PAS
+- Il n'écrit pas la ligne dispo:import_namen. L'écrire, c'est ALLUMER : cela demande la phrase du propriétaire, staging d'abord.
+- Il ne touche pas read_from : NOMS-A ne le lit plus.
+
+PROCHAINE ÉTAPE : M5 vérifie ce fichier ; M4 joue l'essai à blanc.
