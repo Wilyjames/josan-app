@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = HOTFIX LECTURE-SÉRIE STAGING** (posé par M6.CTRL 2026-11-15T01:12:31Z ; m4/hotfix-1114-lecture-serie @505f518d5d ; ordre écrit M4 bkzb/poml : staging puis contrôle ; prod = FEU M4 séparé ; n°7 et n°8 ATTENDENT)
+**allumage en cours = AUCUN** (levé par M6.CTRL 2026-11-15T01:38:54Z ; HOTFIX LECTURE-SÉRIE en PROD 01:34:47Z, index-DQtumKG5.js, err24 prod +2 = 0 ; +15 (≈01:50Z) et preuve au 1er clic Wochenplan = lectures dues ; suite : n°7, n°8)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
@@ -21,3 +21,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-14T23:22:44Z | planung:woche_archivieren → aus — contrôle CTRL | staging md5 880d0ac0…→1b7e76c1…, prod 5b81369d…→fe98c236… ; returning « aus » ; diff jsonb = 1 seule clé (an→aus) ; 432/427 clés inchangées en nombre ; err24 prod 0,1 h = 0 | LEVÉ M6.CTRL 2026-11-14T23:22:44Z (17 min de retard au geste : ECARTS) |
 | 2026-11-15T01:12:31Z | HOTFIX lecture-série STAGING (@505f518d5d, base gel 40 5fc8653fd6) | contrôle CTRL : base OK, E64 0, chat/repository.js seul fichier de code, 1769 lignes = base, ESLint 0, 0 assertion retirée, 109 bancs : 3 rouges identiques à la base, kontrollen vert ; banc ma-a 44 unitaires → 0 ; geste M6 : deploy:staging depuis la tête | POSÉ M6.CTRL 2026-11-15T01:12:31Z |
 | 2026-11-15T01:19:54Z | HOTFIX lecture-série STAGING — contrôle CTRL | deploy:staging index-DQtumKG5.js (505f518d5d), version 90889628…, témoin 01:13:15Z (porte prod ≤ 01:43Z) ; err24 staging 0,1 h = 0 ; bancs-final-branche-505f518d5d : 3 rouges = base ; journaux sans secret | GARDÉ pour la prod (FEU M4) |
+| 2026-11-15T01:38:54Z | HOTFIX lecture-série PRODUCTION (@505f518d5d) | FEU M4 ekos 01:30Z ; deploy 01:34:29Z→01:34:47Z rc=0, version c4ab8c01… ; bundle prod index-DQtumKG5.js = staging ; err24 prod +2 (01:37:34Z, 0,05 h) = 0 ; aucun secret | LEVÉ M6.CTRL 2026-11-15T01:38:54Z (+15 et 1er clic dus) |
