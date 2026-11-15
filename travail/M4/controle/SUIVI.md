@@ -1322,3 +1322,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 07:27Z : 41 @174ae37ea0 (echtzeitKarte régénérée) CONFORME, --check aktuell ; écart f150aaddcb déclaré (ASM + CTRL).
 - 07:38Z : ST-03 @1ab096b3ba CONFORME (42/42, 0 prénom, pose 1 commit) ; M4 4qi9 : ordre accepté, B voulu, C OUI retrait, D pause.
 - 07:55Z : rouge neuf m2-t12 à 95ba3e3d1e trouvé (A.mig), mon oubli → ECARTS ; remède = remettre 2 entrées ETAT-CIBLE (83/83) ; avis PERF : remède 1 après preuve edge, 2 et 4 d'abord.
+- 08:10Z : 380s : cerise archiv-weg = condition dure du gel 41/42 (code + 2 migrations en prod) ; egm3 wochenplan-schnell OUI M4 reçu. 41/42 sans push.
