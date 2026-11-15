@@ -787,3 +787,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 19:14Z M4 : 42 — backup-portee + r25-dichtigkeit : state:lohneinstellungen (7482620b74) ajouté à BACKUP_KEYS par DIAG (pas STATE_KEYS). Sauvegarde de nuit toujours ARRÊTÉE.
 
 - 19:28Z M4 : 43 — nom neutre 7ab8d7f177 (139 fichiers) → CTRL puis ASM au 43. KONSTATE.jsonl : nom remplacé aussi, rescellé par l outil officiel V10 (sinon BLOQUE). Inventaire des autres noms du dépôt au 43, en comptes seulement. 42 — C11/C12/B10 CONFORMES, visuel NAV37 local demandé avant cueillette.
+
+- 19:39Z M4 : 43 — KONSTATE.jsonl n est pas scellé (append-only) : OUI à neutraliser le champ was de K-0076/K-0117 + entrée berichtigung par schreibeEintrag ; règle dure > append-only ; pas de réécriture git.
