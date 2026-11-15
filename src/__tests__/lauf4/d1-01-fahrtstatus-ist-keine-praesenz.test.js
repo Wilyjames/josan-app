@@ -51,7 +51,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 // Ce banc les joue AN ; le dernier bloc rejoue AUS (le comportement d'aujourd'hui, inchangé).
 const SCH = vi.hoisted(() => ({ an: true }));
 vi.mock("../../data/backendFlag.js", async (orig) => { const o = await orig();
-  return { ...o, schalterAn: (d) => (d === "zeit:schicht_fahrt_nachtrag" ? SCH.an : o.schalterAn(d)) }; });
+  return { ...o, schalterAn: (d) => (d === "zeit:schicht_fahrt_nachtrag" ? SCH.an : o.schalterAn(d)) }; }); import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; schalterLeserSetzen(() => ({ "zeit:schicht_fahrt_nachtrag": SCH.an ? "an" : "aus" })); /* 15.11.2026 · VERLAUF n°4 : le module lit désormais le drapeau par le LECTEUR PUR de lib/schalterKarte.js (t40-regel-graph-rein). Dans l app, backendFlag.js pose ce lecteur ; ici, c est ce banc qui le pose, sur SA source, inchangée. La doublure de backendFlag reste pour les autres modules de ce banc. */
 import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { zeitbefundAus, zurueckInAlteSchluessel } from "../../modules/zeitbefund/adapter.js";
