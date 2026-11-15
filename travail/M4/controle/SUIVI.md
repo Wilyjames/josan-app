@@ -1537,3 +1537,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - kontrollen --pruefen (après le monde de démo de fdcb) : 3903 gestes, 0 faute, 0 à régénérer. echtzeit aktuell.
 - Bancs des pièces s14/s15/s16/s17 : 4/4 fichiers, 22/22. Bancs de l'ASM : 221 fichiers, 0 rouge neuf (lu).
 - Écarts 41/prod de 16:28Z (bn6g) : FERMÉS.
+
+## 16:51Z — GEL du 41 à 643d1e3cc2 (DEMANDE M6 bwfa)
+- Tête gelée : 643d1e3cc2 (origin/m4/train41-cand-v2-1114). Aucune pose de plus sans OUI M4 écrit ; toute pose = nouveau contrôle CTRL et le gel est rompu.
+- Les 6 dernières poses : CONFORMES (voir l'entrée précédente, patch-ids identiques).
+- Passage complet : tranches tr.000 à tr.014 (sauf tr.009.m.01) faites sur 3aaf77858c ; bascule à 16:51Z sur 643d1e3cc2 pour tr.014.m.03 à tr.033 + tr.009.m.01 ; puis vitest --changed 3aaf77858c sur 643d1e3cc2 (tous les bancs liés aux 77 fichiers changés, dont 13 bancs neufs). Verdict au bout.
