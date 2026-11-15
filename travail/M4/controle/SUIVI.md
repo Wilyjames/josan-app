@@ -1524,7 +1524,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Remarque (non bloquante) : la phrase devient « Vérifié en production : vérifié en production confirmé par… » (doublon). Mieux : « Vérifié en production : une personne confirmée par… ».
 - Les 96 autres fichiers : décision M4.
 
-## 16:55Z — DIAG remède 1 au 42 (a2f9a94803..f1c3c432ac) : CONFORME
+## 16:48Z — DIAG remède 1 au 42 (a2f9a94803..f1c3c432ac) : CONFORME
 - 4 commits, auteur M6.DIAG, E64 = 0, 0 assert retiré. 4 fichiers, +34/-5. App non touchée (adaptateur de banc seul).
 - Banc banc-klaerung-monat : rouge 1/2 avec aufrufer.mjs de a2f9a94803, vert 2/2 avec le remède.
 - Portée : 19 gestes lohnKlaerungRepository.anlegen dans les drehbuch ; 2 seulement nomment un mois ≠ jour (03.12 monat-zu et recht-entzogen). Les 17 autres ne bougent pas.
