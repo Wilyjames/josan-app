@@ -284,8 +284,9 @@ describe("KONF2 · S37 ⑥ — la porte d'ecriture est un COMPTE, et le coffre n
 describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source servi", () => {
   it("[0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences", () => {
     expect(APP).toMatch(/sonstige:\{label:"Sonstiger Antrag",ic:"📝"/);
-    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\]\};/);
-    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"\};/);   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) ajoute nachmeldung et reklamation APRÈS sonstige ; la cible de sonstige ne bouge pas.
+    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\],nachmeldung:\["dispo:einsatzleiter"\],reklamation:\["dispo:lohn"\]\};/);
+    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"\};/);   // 15.11.2026 : d9c0e7cda9 (T05) ajoute les deux mots après le Gespräch   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
     expect(ABWESENHEIT_TYPEN).not.toContain("sonstige");
   });
 
