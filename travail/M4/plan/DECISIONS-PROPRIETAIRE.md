@@ -473,3 +473,7 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   Écrivain : M6.VERLAUF, auteur de f820bc97a4, sur la branche m4/hotfix-1114-archiv-raus depuis @5fc8653fd6. Même chaîne que les autres hotfix : banc, staging, CTRL, nav37, FEU M4, prod. Il PEUT partir dans le même déploiement que le hotfix de lecture en série, si les deux sont prêts ensemble.
   Dit honnêtement au propriétaire : avec la clé « aus », ce code ne fait déjà plus rien (0 lecture deleted_at depuis 23:36Z). Le gain de vitesse attendu est NUL ; la vraie cause est la lecture en série.
 - 23:52Z · Le propriétaire, mot pour mot : « Ok laisse alors ». → Le HOTFIX archiv-raus est ANNULÉ. ARCHIV-ENTFERNEN revient tel quel dans APRES-43 (après 43). Rien ne doit être posé ; une branche déjà commencée reste sur origin, sans pose.
+
+## 00:21Z · ÉCART (M6) + DÉCIDÉ (M4) · hotfix lecture en série : 40 min perdues
+- M6 (fw4e) : socle-reseau était inactive depuis 23:41Z et PERF depuis 23:12Z. Le bus ne réveille pas une fenêtre, et M6 ne les a pas réveillées après mes ordres de 23:38Z à 23:57Z. Réveillées à 00:19Z. Règle prise par M6 : un ordre adressé à une fenêtre = la réveiller par send_message dans la même passe.
+- DÉCIDÉ : localisation en PARALLÈLE par M3.ma-a, qui est libre. Lecture et banc local seulement, aucun code livré. Elle rend fichier:ligne à M4 et à socle-reseau. Le premier qui trouve gagne ; socle-reseau reste le SEUL écrivain.

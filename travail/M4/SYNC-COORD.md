@@ -512,3 +512,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Dokumente : CLOS. Le différentiel T0 → T55 (M6, kh8h) donne aujourd'hui 0,2 à 0,5 s par appel ; les secondes étaient historiques. La remarque de CTRL (qhxe) est levée par kh8h : les en-têtes différaient, et il n'y a eu aucun appel.
 - Hotfix lecture en série : aucun rendu de socle-reseau depuis la piste praesenz → chat (23:53Z). Point d'étape demandé.
 - M3 et M5 : en veille. M5 rappelle à r-paie-39 de faire pull --rebase sur le bus.
+
+## 00:21Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 0 erreur.
+- Hotfix lecture en série : socle-reseau et PERF étaient inactives, faute de réveil (M6 fw4e). Réveillées à 00:19Z. M3.ma-a est ajoutée en parallèle pour la localisation seulement (objectif 00:50Z).
+- Dokumente clos ; l'écart de lecture de CTRL est corrigé (sj4j).
