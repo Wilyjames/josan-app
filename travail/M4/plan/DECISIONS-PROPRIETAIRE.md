@@ -777,3 +777,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 18:20Z M4 : 41 — 15 rouges du tri DIAG + 3 mq2 : tous NOMMÉS (aucun écran cassé). 42 : A + mq2 + k436 par DIAG ; B8 rôles classés dans rollen-inventar-bestand.json (droit réel APRÈS-43) ; B9 isolé par A.mig ; B10 et C (code d app) porteurs choisis par M6, visuel obligatoire ; n176 constat (typ retiré voulu par 0806d98f5f).
 
 - 18:29Z M4 : 42 — C11/C12/B10 = correctif de conformité SANS clé AUS neuve (reste sous la clé d origine s il y en a une), visuel NAV37 local. k1676 (2 libellés Verlauf PN-08/KS-04) nommé au 41, libellés au 42 par VERLAUF. E3 renumérotée validée : 433660→20261115100400, 433670→100410, 433860→100420, posées après 100300 dans cet ordre ; LISTE-42 à figer par CTRL avec cet ordre.
+
+- 18:44Z M4 : 41 — CTRL rejoue 3650 fichiers (tr.000-014) sur 643d au lieu de 3aaf (~2 h). Le 41 passe avant le 42 ; pas de jeu complet 42 en parallèle. B9 @8bad710ec4 CONFORME.
