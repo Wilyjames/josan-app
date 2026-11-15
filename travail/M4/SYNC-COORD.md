@@ -613,3 +613,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Lenteur : frises 8 et 9 = calme 4,5 s et 5,3 s (24 s ce midi). err24 0,6 h : 0 erreur d'app.
 - Double démarrage = garde d'inactivité lu après le démarrage ; correctif 4a265a5dc5 (M3.urgence) → CTRL, staging, phrase.
 - 41 : gate-sweep bloqué (kontrollen 0 geste) chez DIAG ; JOUBAR/LIENS régénérés par DIAG ; bc9d21491a cerise OUI.
+
+### M4 synchro 14:49Z
+- Prod 14:38:55Z : 4a265a5dc5 (double démarrage). Phrase permanente du propriétaire (14:41Z) : toutes les corrections de M3, migrations comprises, en prod après CTRL + staging.
+- Lot en attente de CTRL : 7bec9c0fc5 (LN), fdcb6cca28 (démo), ec0440f349 (tampon), edcf72863f (Kraftstoff).
+- 41 : heritage ⑧ 4efc005ef6 CONFORME (clearCache pas perdu) ; s4-kompass ac96065143 CONFORME ; registres DIAG en cours.
