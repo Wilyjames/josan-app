@@ -1343,3 +1343,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 11:32Z : 5txs : PN-08 et UK-10 rougissent au 41 → avis (écrivain INVENTAR ; gate-sweep régénéré une fois en fin de 41) ; M4 décide.
 - 11:35Z : 41 @558ec87abb CONFORME (PN-07, KS ×5, SM-15 lignes, k436) ; nav37 SM-15 à faire.
 - 11:39Z : prod A3 ff9364274e CONFORME a posteriori (s6 rouge sans, App.jsx lignes égales) ; 7e cerise obligatoire.
+- 11:42Z : UK ×5 41 @ccec5f29ac CONFORME (patch-id ×5, t6u 2700) ; befunde-01 rouge connu jusqu'à gate-sweep.
