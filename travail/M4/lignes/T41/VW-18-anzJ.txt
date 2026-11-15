@@ -1,0 +1,19 @@
+# T41 · VW-18-anzJ · corrige l'erreur ESLint NEUVE de VW-18 (CTRL utqb) · M1.a2-ma
+# Fichier : src/legacy/App.jsx — 1 REMPLACEMENT, aucune insertion : 22520 lignes tenues.
+# Numérotée sur le candidat 41 m4/train41-cand-v2-1114 @236aab66ff ; ANCIENNE = ligne entière, vérifiée au caractère.
+# anzJ n'est lu nulle part dans App.jsx (seule occurrence : cette ligne) : on ne le déstructure plus. Aucun changement de comportement.
+# ESLint App.jsx : 4 erreurs → 3 (restent l.127 no-unused-vars, l.10203 et l.10231 no-useless-escape, déjà là avant VW-18).
+# ÉPINGLE Q22 suivie 1↔1 : src/__tests__/agenten-app-q21-zugang-entzug-und-wa-berichte.test.js l.247
+#   (fichier non réservé : commit sur m5/t41-vw18-anzj-1115 @991bc8aa6e, une cerise ; recopiée ci-dessous pour mémoire).
+# Les poser ENSEMBLE : l'un sans l'autre, le banc Q22 rougit.
+
+FICHIER: src/legacy/App.jsx
+LIGNE: 21331
+ANCIENNE:         const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
+NOUVELLE:         const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
+
+# ÉPINGLE (cerise 991bc8aa6e, pas une ligne à poser à la main)
+FICHIER: src/__tests__/agenten-app-q21-zugang-entzug-und-wa-berichte.test.js
+LIGNE: 247
+ANCIENNE:     expect(bloc()).toContain("const {anzJ,konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
+NOUVELLE:     expect(bloc()).toContain("const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
