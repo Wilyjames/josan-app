@@ -1,0 +1,31 @@
+# FIGÉE par M6.CTRL 2026-11-15T23:43:52Z contre le GEL du 42 m4/train42-cand-v2-1114 @98134ac433 (ASM : avance rapide depuis 87eff8bbab, 1 banc seul). Garde 2 de la phrase (M4 nygn).
+# Mesure par commande : git diff --name-status 643d1e3cc2 (prod) 98134ac433 -- supabase/migrations → 25 ajoutées, 0 retirée, 0 modifiée.
+# Déjà en prod : 20261115100000, 100100, 100200, 100300 (avant 643d) — HORS liste.
+# Ordre de pose : ordre des numéros (nom de fichier complet), comme ORDRE-SQL-40-41-42.md (433610 puis 433615 aussitôt ; 433730 puis 433735 aussitôt ; 433790 avant 433800). Donc … 433850 → 100400 → 100410 → 100420.
+# DELETE/DROP/TRUNCATE hors commentaires : 0 dans les 25 fichiers. Mots « delete/drop » seulement en commentaire dans 433620, 433680, 433810, 100420. Paie par SQL : 0 écriture sur une table de paie (recherche insert/update lohn*/abrechnung*). Confirmation A.mig attendue.
+# md5 de chaque fichier au gel en fin de ligne (12 premiers signes).
+20261113433315_p49_lohneinstellungen.sql  bc40788f1d9b
+20261113433490_p94_sakra_ln_aendern.sql  b4f145c426ef
+20261113433610_a16_plan_nur_schreiben_plan.sql  3ad3667a0cc7
+20261113433615_a16_rest_spalten_garde.sql  82063a265822
+20261113433620_b15_notation_dispo_ohne_stellungnahme.sql  819752fca94b
+20261113433630_a17_waechter_glocken_recht.sql  6688ed9b5ec3
+20261113433650_b7_wa_ohne_ma_verborgen.sql  7ff4aa161532
+20261113433655_b6_schichten_unversendet_projektion.sql  bebef4113520
+20261113433680_e4_azkeinstellungen_zeilen.sql  a25a1bffb51c
+20261113433690_a11_teamleiter_lohn_lesen.sql  4608e33e5b15
+20261113433710_a19_chat_archiv_verrou_serveur.sql  333aff5f1fc3
+20261113433720_a20_file_a1_claims.sql  c4d4c87ab9cc
+20261113433730_a22_restes_audit_droits.sql  57616923b6a0
+20261113433735_a22_wkarte_maid_schluessel.sql  f926ce52b6bb
+20261113433740_a21_teamchat_id_und_drossel.sql  b3df4899b82a
+20261113433745_p101_alle_entfernen_leitung.sql  9da4155f9bdd
+20261113433760_h10_kv_familien_befunde.sql  3656ce777224
+20261113433780_d11_plan_backfill_nur_leere_zeilen.sql  f3812eae3d11
+20261113433790_gf05_urlaubkuerzung_recht_gf.sql  4c1e72e8b7b5
+20261113433800_ks02_rueckzahlung_storniert_wieder.sql  4461e4146331
+20261113433810_p89_schicht_sicht_pro_zelle.sql  af836232ea3a
+20261113433850_ist_person_zuordnen_pt409.sql  9c68eaf33472
+20261115100400_e3_zeile_c_blob_aus.sql  e44147fb8492
+20261115100410_e3_blob_aus_freigabe.sql  9a1471991401
+20261115100420_kv_blob_aus_trg_kommentar.sql  51635f4b8e3b
