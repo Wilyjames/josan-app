@@ -2533,9 +2533,99 @@
    }
   },
   {
-   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.faktenGesehen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:28",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.faktenGesehen (src/modules/koordination/repository.js:1991)",
+   "tor": "koordinationRepository.faktenGesehen",
+   "torOrt": "src/modules/koordination/repository.js:1991",
+   "eingabe": {
+    "fakten": [
+     {
+      "id": "digest:tankbelege-3-tage",
+      "text": "Tankbelege älter als 3 Tage",
+      "ziel": null
+     }
+    ],
+    "tag": "2026-11-28",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "ort": "Zahlen-Cockpit › Morgen-Digest « Heute zuerst » (la porte est appelée à l'affichage, sans bouton)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.faktenGesehen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:2051",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "teamleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.faktenGesehen|LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.faktenGesehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung, droit retiré dans la même session, tente koordinationRepository.faktenGesehen : refus",
+   "rezept": {
+    "schirm": "gfcockpit",
+    "anker": [
+     "chefin-digest"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/koordination/sichten.js:71 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.faktenGesehen : ansicht « gfcockpit », chemin « Zahlen-Cockpit › Morgen-Digest « Heute zuerst » (la porte est appelée à l'affichage, sans bouton) »"
+   },
+   "funktion": [
+    "BE|gf|chefin-digest"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
+  },
+  {
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:29",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2619,7 +2709,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:29",
+   "uhr": "2026-12-08T18:30",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2704,7 +2794,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:30",
+   "uhr": "2026-12-08T18:31",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2789,7 +2879,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:31",
+   "uhr": "2026-12-08T18:32",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2873,7 +2963,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:32",
+   "uhr": "2026-12-08T18:33",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2959,7 +3049,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:33",
+   "uhr": "2026-12-08T18:34",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3046,7 +3136,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:34",
+   "uhr": "2026-12-08T18:35",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3140,7 +3230,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:35",
+   "uhr": "2026-12-08T18:36",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3228,7 +3318,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:36",
+   "uhr": "2026-12-08T18:37",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3313,7 +3403,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:37",
+   "uhr": "2026-12-08T18:38",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3401,7 +3491,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:38",
+   "uhr": "2026-12-08T18:39",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3474,7 +3564,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:39",
+   "uhr": "2026-12-08T18:40",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3548,7 +3638,7 @@
   {
    "id": "2026-12-08|master|rechte-rueckgabe|koordination|teamleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:40",
+   "uhr": "2026-12-08T18:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -3607,6 +3697,7 @@
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.faktenGesehen#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
@@ -3624,7 +3715,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:41",
+   "uhr": "2026-12-08T18:42",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3702,7 +3793,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:42",
+   "uhr": "2026-12-08T18:43",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3757,7 +3848,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:43",
+   "uhr": "2026-12-08T18:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3826,7 +3917,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:44",
+   "uhr": "2026-12-08T18:45",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3892,7 +3983,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:45",
+   "uhr": "2026-12-08T18:46",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3953,7 +4044,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:46",
+   "uhr": "2026-12-08T18:47",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4029,7 +4120,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:47",
+   "uhr": "2026-12-08T18:48",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4192,7 +4283,7 @@
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:48",
+   "uhr": "2026-12-08T18:49",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4280,7 +4371,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:49",
+   "uhr": "2026-12-08T18:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4379,7 +4470,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:50",
+   "uhr": "2026-12-08T18:51",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4443,7 +4534,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:51",
+   "uhr": "2026-12-08T18:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4598,7 +4689,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:52",
+   "uhr": "2026-12-08T18:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -4676,7 +4767,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:53",
+   "uhr": "2026-12-08T18:54",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4757,7 +4848,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:54",
+   "uhr": "2026-12-08T18:55",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4833,7 +4924,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:55",
+   "uhr": "2026-12-08T18:56",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4915,7 +5006,7 @@
   {
    "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:56",
+   "uhr": "2026-12-08T18:57",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
