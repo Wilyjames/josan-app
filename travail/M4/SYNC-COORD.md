@@ -690,3 +690,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 @32848c024f CONFORME (P106 part 1 posé, oubli ASM) ; nav37-korrektur CONFORME ; 5.2 → APRES-43.
 - 44 : NOMS-1 @947b29934a CONFORME (forme A) ; pas de ligne ETAT-CIBLE (OUI retiré) ; essai à blanc import par M4 au staging du 44 ; ROLLEN @56837895db CONFORME.
 - Prod : err24 2 info ; téléphone 25 paires.
+
+## Synchro M4 22:40Z
+- 41 : rejeu complet passé, 0 rouge neuf ; reste lnp3-sicht-browser seul (2400 s) ; pglite ② vert ; verdict PROD ensuite (~23:20Z au plus tard).
+- 44 : NOMS-1 @0708863389 CONFORME (.gitignore KW44). Démo géométrie acceptée.
+- Prod : err24 3 info ; téléphone 44 paires.
