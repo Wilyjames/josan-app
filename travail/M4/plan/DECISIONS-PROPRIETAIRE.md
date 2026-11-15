@@ -655,3 +655,8 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 ## 09:37:40Z · PROD FAITE — accélération du Wochenplan (@b5a4fc3ad4)
 - Phrase du propriétaire : « J'autorise la mise en prod de l'accélération du Wochenplan ». Staging 09:36:39Z, prod 09:37:06Z, index-CC8xv-Wz.js, err24 0. Les 2 clés AUS (pwa:neuladen_nur_fremder_build, versions_tout:gezielt) restent ÉTEINTES : leur allumage demandera une phrase à part.
 - Cerises OBLIGATOIRES au 41 et au 42 : 38132c072f, 0f0243b5b9, f36fcfbba2, 5d769a177b, b210df4e0a (patch-id, CTRL).
+
+## 10:09:15Z · PROD FAITE — l'historique de l'app éteint (@85b3a441c0 + read_from["verlauf:ganz"]="aus")
+- Ordre du propriétaire : « Enlève la fonction de l'historique, enlève-la complètement ». Question posée : jusqu'où ? Réponse du propriétaire : « App seulement » — la trace automatique du serveur (audit sur 146 tables, paie comprise) RESTE.
+- Phrase : « J'autorise la mise en prod de l'arrêt complet de l'historique de l'app ». Front 10:08:51Z, clé 10:08:58Z (md5 98055159… → 2dea098a…). Rien d'effacé. Rallumer = retirer la clé.
+- Cerise OBLIGATOIRE au 41 et au 42 : 85b3a441c0 (avec la clé ETAT-CIBLE si m2-t12 l'exige).
