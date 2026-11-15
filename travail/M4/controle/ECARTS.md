@@ -568,3 +568,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - Le message de 11:39:51Z portait « 11:44Z ». Le précédent, envoyé à 11:36Z, portait « 11:39Z ». Signalé par M6.
 - Cause : l'heure était devinée en écrivant le send_message, sans lancer date -u juste avant. Les fichiers du bus, eux, prennent H=$(date -u) : ils sont justes.
 - Règle, à nouveau : je lance date -u dans l'appel qui PRÉCÈDE immédiatement le send_message, et je recopie cette heure telle quelle.
+
+## 12:26Z · CTRL n'a pas vu 3 rouges neufs au 41 (urgence-1410 ③, szenario.27b C1, rollenlisten ⑥)
+- Mes contrôles du 41 ont pris des jeux de bancs ciblés par commit, jamais la suite entière contre la prod. Les bancs qui épinglent par texte un fichier touché, mais sans le citer par son chemin dans le même module, ont échappé.
+- Règle : avant la tête finale du 41, un passage complet en tranches (moins de 590 s chacune) à la tête ET en prod 9f6868d3eb, avec la liste des rouges écrite des deux côtés ; un rouge n'est « ancien » que s'il est rouge en prod.
