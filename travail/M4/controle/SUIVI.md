@@ -1330,3 +1330,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 08:57Z : wochenplan-schnell ② + fusion 5b8488adeb CONFORMES (633/633, merge-tree) ; réserve ② lecture de démarrage depuis la copie de l'appareil. 41/42 sans push depuis 08:32Z.
 - 09:03Z : ST-03 41 @ff373befe0 CONFORME (6 fichiers = 1ab096b3ba, --check aktuell).
 - 09:06Z : GF-20 41 @3f47273d18 CONFORME (patch-id fd57f79aed, --check).
+- 09:12Z : wochenplan-schnell @5d769a177b CONFORME (③ rouge sans, 1234/1234, réserve ② levée) ; prêt staging sous VERROU.
