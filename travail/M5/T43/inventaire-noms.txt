@@ -21,7 +21,7 @@
 # Monde de démo : 8 fichiers src/ au nom en « demo » portent des noms de l'équipe RÉELLE (86 occurrences).
 #   Ce ne sont donc pas des prénoms fictifs admis. Rien n'est exclu à ce titre.
 # Registre : KONSTATE.jsonl et les fichiers BEWEIS / ORAKEL / WELT-DUMP sont rangés à part. Ne pas réécrire sans décision de M4.
-# Chemins masqués : 1 fichier(s) dont le NOM DE FICHIER porte un nom de personne ; le mot est remplacé par <nom-masqué>.
+# Chemins masqués : CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom ; masque retiré. Le mot « PROPRIETAIRE » des chemins est un titre ; il n'est plus masqué.
 # Format : chemin · occurrences · catégorie
 src/diagnose/gate-sweep.json · 2 · app
 src/diagnose/seiten-abdeckung.json · 12 · app
@@ -614,7 +614,7 @@ docs/TEST-FINAL/RESULTATS.md · 12 · docs
 docs/TEST-ULTIME/ABDECKUNG.md · 20 · docs
 docs/TEST-ULTIME/DATA-LINEAGE.md · 13 · docs
 docs/TEST-ULTIME/EVENT-EFFECT.md · 2 · docs
-docs/TEST-ULTIME/FRAGEN-<nom-masqué>.md · 2 · docs  (le CHEMIN porte un nom de personne)
+docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md · 2 · docs  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 docs/TEST-ULTIME/IMPACT-GRAPH.md · 5 · docs
 docs/TEST-ULTIME/INVARIANTS.md · 41 · docs
 docs/TEST-ULTIME/LECONS-ET-OUTILS.md · 2 · docs

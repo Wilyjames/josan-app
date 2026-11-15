@@ -7,7 +7,7 @@
 #   ATTENTION : un mot seul peut être un mot courant ou le nom d'un autre. Ce n'est pas un compte de personnes. La table des mots ci-dessous dit lesquels sont ambigus.
 # Binaires lus : 88 PDF (pdftotext), 4 xlsx/xls/docx (unzip/strings), 4326 images et 12 autres (strings). Fichiers avec un nom : 1.
 
-## A. LES 47 FICHIERS DE NOMS-1 (app 38, monde de démo 8, chemin masqué 1)
+## A. LES 46 FICHIERS DE NOMS-1 (app 38, monde de démo 8). CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom ; ligne retirée (le 47e, docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md).
 src/diagnose/gate-sweep.json · 2 · 0 · 11 · app
 src/diagnose/seiten-abdeckung.json · 12 · 0 · 4 · app
 src/legacy/App.jsx · 2 · 0 · 117 · app
@@ -54,7 +54,6 @@ src/lib/demo/zwillingKette.demodata.js · 5 · 0 · 0 · monde de démo
 src/lib/demoData.js · 65 · 24 · 21 · monde de démo
 src/lib/demoSchichtenDev.js · 3 · 0 · 0 · monde de démo
 src/modules/antraege/demoSonstige.js · 3 · 4 · 1 · monde de démo
-docs/TEST-ULTIME/FRAGEN-<nom-masqué>.md · 2 · 0 · 10 · docs
 
 ## B. BINAIRES qui contiennent un nom (chemin · occurrences · type)
 docs/handbuch/pdf/unterweisung-mitarbeiter.pdf · 24 · pdf
@@ -589,7 +588,7 @@ docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/SCHULUNG-VERWALTUNG-RENDU
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/SOLL-X18-ALIGNEMENT.md · 0 · 0 · 4 · docs
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/SOLL-X18-DST-O1-appels-app.md · 0 · 0 · 2 · docs
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/SOLL-X18-DST-O3.md · 0 · 0 · 1 · docs
-docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/TROIS-DROITS-<nom-masqué>.md · 0 · 0 · 12 · docs
+docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/TROIS-DROITS-PROPRIETAIRE.md · 0 · 0 · 12 · docs  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/TROIS-DROITS-RATTACHES.md · 0 · 0 · 9 · docs
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/X05-DOSSIER-OHNE-INVENTAR.md · 0 · 0 · 2 · docs
 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/X05-FAMILLE-RES-MUET-INVENTAIRE.jsonl · 0 · 0 · 1 · docs
@@ -778,7 +777,7 @@ docs/AUTOPILOT/REPRISE-2026-10-01/memoire/agents-de-fond-mangent-la-ram.md · 0 
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/agents-modele-sonnet-ou-opus.md · 0 · 0 · 3 · docs
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/anhoerung-db-vergabesperre.md · 3 · 0 · 17 · docs
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/apres-un-deploiement-rien-ne-dit-vrai-tout-de-suite.md · 0 · 0 · 1 · docs
-docs/AUTOPILOT/REPRISE-2026-10-01/memoire/arbre-partage-avec-<nom-masqué>.md · 0 · 0 · 4 · docs
+docs/AUTOPILOT/REPRISE-2026-10-01/memoire/arbre-partage-avec-proprietaire.md · 0 · 0 · 4 · docs  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/auth-redesign-plan.md · 0 · 0 · 8 · docs
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/banc-cascade-css-hors-ligne.md · 0 · 0 · 1 · docs
 docs/AUTOPILOT/REPRISE-2026-10-01/memoire/banc-nest-pas-navigateur.md · 0 · 0 · 2 · docs
@@ -2383,7 +2382,7 @@ docs/TEST-ULTIME/ABDECKUNG.md · 20 · 1 · 13 · docs
 docs/TEST-ULTIME/DATA-LINEAGE.md · 13 · 0 · 13 · docs
 docs/TEST-ULTIME/EVENT-EFFECT.md · 2 · 1 · 9 · docs
 docs/TEST-ULTIME/FLAKY.md · 0 · 0 · 1 · docs
-docs/TEST-ULTIME/FRAGEN-<nom-masqué>.md · 2 · 0 · 10 · docs
+docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md · 2 · 0 · 10 · docs  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 docs/TEST-ULTIME/IMPACT-GRAPH.md · 5 · 1 · 7 · docs
 docs/TEST-ULTIME/INVARIANTS.md · 41 · 5 · 26 · docs
 docs/TEST-ULTIME/LECONS-ET-OUTILS.md · 2 · 0 · 5 · docs
@@ -2425,7 +2424,7 @@ docs/W4-RECHTE-EINHEIT.md · 0 · 0 · 1 · docs
 docs/W4-RECHTE-INVENTAR-CLIENT.md · 0 · 0 · 1 · docs
 docs/W4-ROLLEN-16.md · 0 · 0 · 1 · docs
 docs/WORKFLOWS-KOMPLETT.md · 0 · 0 · 1 · docs
-docs/apres-pour-<nom-masqué>.md · 0 · 0 · 1 · docs
+docs/apres-pour-proprietaire.md · 0 · 0 · 1 · docs  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 docs/audit-w2/S0x-messung-produktion.json · 0 · 17 · 0 · docs
 docs/deploy-uebergabe/DEPLOY-UEBERGABE-2026-11-01.md · 0 · 0 · 1 · docs
 docs/handbuch/einfuehrung/versand/de-00-einfuehrung.html · 0 · 0 · 9 · docs
@@ -3816,7 +3815,7 @@ src/lib/__tests__/schreibrechte.test.js · 0 · 0 · 1 · banc/fixture
 src/lib/__tests__/sim5-a4-sap-share-ma-karte.test.js · 0 · 0 · 3 · banc/fixture
 src/lib/__tests__/sim5-adresse-aus-text-darmstadt-hbf.test.js · 0 · 0 · 1 · banc/fixture
 src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js · 0 · 0 · 1 · banc/fixture
-src/lib/__tests__/sim5-drei-rechte-<nom-masqué>-qm-urlaub-einsatzleiter-stammdaten.test.js · 0 · 0 · 7 · banc/fixture
+src/lib/__tests__/sim5-drei-rechte-proprietaire-qm-urlaub-einsatzleiter-stammdaten.test.js · 0 · 0 · 7 · banc/fixture  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 src/lib/__tests__/sim5-ligne3-schicht-confirmee-non-realisee.test.js · 0 · 0 · 2 · banc/fixture
 src/lib/__tests__/sim5-opt-01-das-journal-liest-nur-die-gezeigte-spanne.test.js · 0 · 0 · 1 · banc/fixture
 src/lib/__tests__/sim5-qm-antwortzeit-das-alter-der-offenen-anfrage.test.js · 0 · 0 · 1 · banc/fixture
@@ -4208,7 +4207,7 @@ src/modules/chat/__tests__/agenten-chat-spur.test.js · 6 · 0 · 4 · banc/fixt
 src/modules/chat/__tests__/agenten-format-baustellen-chat.test.jsx · 2 · 1 · 6 · banc/fixture
 src/modules/chat/__tests__/agenten-nachspiel-chat-stille-schreibungen.test.js · 0 · 0 · 2 · banc/fixture
 src/modules/chat/__tests__/audit-0911-chat-repli-en-file.test.js · 0 · 0 · 1 · banc/fixture
-src/modules/chat/__tests__/audit-0911-ma-empfaenger-<nom-masqué>.test.js · 0 · 0 · 1 · banc/fixture
+src/modules/chat/__tests__/audit-0911-ma-empfaenger-proprietaire.test.js · 0 · 0 · 1 · banc/fixture  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 src/modules/chat/__tests__/ba09-reaktionen-leerer-faden.test.jsx · 0 · 0 · 1 · banc/fixture
 src/modules/chat/__tests__/be-2309-die-lesungen-stehen-nicht-in-der-schlange.test.js · 3 · 0 · 0 · banc/fixture
 src/modules/chat/__tests__/ext04-ch1-die-eigene-nachricht-kam-erst-nach-dem-reload.test.js · 0 · 0 · 1 · banc/fixture
@@ -4613,7 +4612,7 @@ src/modules/kraftstoff/__tests__/lot10-freigabe-korrigieren-cas.test.js · 0 · 
 src/modules/kraftstoff/__tests__/m1-c-kraft-lot3-magasin.test.js · 0 · 0 · 1 · banc/fixture
 src/modules/kraftstoff/__tests__/messung-r12-l238-tuev-warnung-bedingung.test.js · 0 · 0 · 1 · banc/fixture
 src/modules/kraftstoff/__tests__/messung-wortlaut-8-rueckzahlung.test.js · 0 · 0 · 1 · banc/fixture
-src/modules/kraftstoff/__tests__/<nom-masqué>-2210-schicht-ohne-auto-zaehlt-getrennt.test.js · 0 · 0 · 1 · banc/fixture
+src/modules/kraftstoff/__tests__/proprietaire-2210-schicht-ohne-auto-zaehlt-getrennt.test.js · 0 · 0 · 1 · banc/fixture  (CORRECTION 15.11, M4 cgu2 : le mot est un titre, pas un nom : chemin démasqué)
 src/modules/kraftstoff/__tests__/repository.test.js · 3 · 28 · 1 · banc/fixture
 src/modules/kraftstoff/__tests__/sim5-doppelbeleg-zwei-unbekannte-sind-keine-identitaet.test.js · 0 · 4 · 6 · banc/fixture
 src/modules/kraftstoff/__tests__/sim5-freigabe-auto-dans-la-tolerance.test.js · 0 · 0 · 1 · banc/fixture
