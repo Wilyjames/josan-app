@@ -476,7 +476,7 @@ async function orteAufloesen(ziele) {
 async function distanzenErgaenzen(paare) {
   const out = {};
   if (DEMO || !paare.length) return out;
-  const geo = await import("../../lib/geo.js");
+  const geo = await import("../../lib/geo.js"); try { await geo.distanzenVorladen(paare); } catch { /* le chemin d'avant */ }   // 15.11 lenteur : adresses et routes connues lues en deux lectures groupées, plus 3 par trajet à la file
   for (const [von, nach] of paare) {
     try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
   }
