@@ -1300,3 +1300,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 03:21:18Z : J1 41 @da32967458 / 42 @789be662e5 CONFORME ; P89+ACTE 42 @558b627f9a CONFORME (manifeste : 1 ajout, 0 perte). echtzeitKarte pas encore régénéré malgré vzbc → relancé à l'ASM.
 - 03:33:06Z : sandkasten 41 @7d9ccfee1d / 42 @431495e646 CONFORME. schalterAn-import posé au 41 (e89082f26c), RENDU attendu. echtzeitKarte : ordre non exécuté → urgent à l'ASM + M6. ln-a FAKTEN 3da7de938c + borne gs0-d2 305→306 (OUI M4) : à contrôler à la pose. Noms SUIVI l.862 : retirés par M4, écart CTRL déclaré.
 - 03:45:01Z : schalterAn-import 41 @e89082f26c / 42 @3f8f834cf8 CONFORME. echtzeitKarte toujours pas fait → escalade M4+M6+ASM.
+- 04:02:32Z : echtzeitKarte 41 @2f3789476b / 42 @c2831fff72 CONFORME (--check vert ×2, ESLint 0, P04 tombés, 0 neuf). Leçon : l'ASM ne reçoit pas le bus ; un ordre urgent passe par M6 (send_message).
