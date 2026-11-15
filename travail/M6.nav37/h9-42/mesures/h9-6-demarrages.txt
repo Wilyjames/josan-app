@@ -1,0 +1,29 @@
+H9 — 037b1441be, EN LOCAL, 390x844, démarrage à froid d'un compte mitarbeiter de démo, arrivée /ma/plan.
+Mesure : départ de maKatalog-*.js (Resource Timing startTime) MOINS apparition de [data-anker="ma-tabbar"]
+(MutationObserver posé AVANT navigation, même horloge performance.now()). Critère : > 0 sous EIN.
+
+########## AUS — perf:ma_heute_wartet = ['None'], n=6 démarrages à froid
+  chemin {'/ma/plan'} | onglet actif {'plan'} | chunk {'maKatalog-BNX_e2IM.js'} | octets {'4270'}
+    barre (ms)   catalogue (ms)   delta (ms)  domInteractif  loadEventEnd  scripts
+        1189.1            684.5       -504.6           35.1         145.6       26
+         648.7            633.3        -15.4           40.5         176.1       26
+        1223.9            719.2       -504.7           36.2         139.5       26
+         734.6            717.8        -16.8           39.6         157.9       26
+        1201.1            672.7       -528.4           42.9         164.6       26
+        1333.7            723.9       -609.8             49         149.7       26
+  delta : min -609.8 | max -15.4 | médiane -504.65 | tous > 0 : False | tous < 0 : True
+  barre d'onglets : min 648.7 | max 1333.7 | médiane 1195.1
+
+########## EIN — perf:ma_heute_wartet = ['an'], n=6 démarrages à froid
+  chemin {'/ma/plan'} | onglet actif {'plan'} | chunk {'maKatalog-BNX_e2IM.js'} | octets {'4270'}
+    barre (ms)   catalogue (ms)   delta (ms)  domInteractif  loadEventEnd  scripts
+         512.8            513.9          1.1           40.9         158.3       26
+         444.8            445.7          0.9           21.1         113.5       26
+         561.2            569.2            8           37.1         117.6       26
+         612.6            627.6           15           28.7         158.6       26
+         470.3            471.2          0.9           25.5         118.5       26
+        1077.7           1105.6         27.9             24         142.6       26
+  delta : min 0.9 | max 27.9 | médiane 4.55 | tous > 0 : True | tous < 0 : False
+  barre d'onglets : min 444.8 | max 1077.7 | médiane 537.0
+
+SÉPARATION : max(delta AUS) = -15.4 < min(delta EIN) = 0.9 → les deux états ne se recouvrent PAS.
