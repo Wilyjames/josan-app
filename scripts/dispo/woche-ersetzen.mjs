@@ -93,7 +93,7 @@ import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, istOffenBleiben } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen, materialAnwenden, inNamenListe, namenTabellenAusZeilen, IMPORT_KONFIG_SQL, IMPORT_NAMEN_KEY, IMPORT_ALIAS_SCHALTER } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { seitenUmschluesseln, umschluesselnZuSchreiben, umschluesselnZuLesen, tageLesen, wocheZurueckspielen, wertZurueckspielen, schreibReihenfolge } from "../../src/lib/dispo/wocheUmschluesseln.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
@@ -130,7 +130,7 @@ export function dateiSql(daten) {
   const d = daten && typeof daten === "object" ? daten : {};
   const literal = (x) => x.replace(/''/g, "'");
   return async (_welt, query) => {
-    const q = String(query);
+    const q = String(query); if (q === IMPORT_KONFIG_SQL) return Array.isArray(d.app_config) ? d.app_config : [];   // NOMS-A : la carte app_config du fichier, sinon aucune ligne = AUS
     const k = new RegExp(`^select value, version from ${APP_STATE.replace(".", "\\.")} where key = '((?:[^']|'')*)'$`).exec(q.trim());
     if (k) {
       const schluessel = literal(k[1]);
@@ -154,7 +154,7 @@ export function schluesselListe(tag) {
   return { appState: [...new Set(["plan:index", "app:stammdaten", `plan:week:${tag}`, ...umschluesselnZuLesen(tag)])],
     //  Le plan à blanc n'appelle aucune RPC : plan_woche_lesen n'est appelée
     //  que par l'écriture des tables (--anwenden), refusée avec --lesen-aus.
-    rpc: [] };
+    rpc: [], appConfig: [IMPORT_NAMEN_KEY, `read_from.${IMPORT_ALIAS_SCHALTER}`] };   // NOMS-A : la seule lecture d'app_config (IMPORT_KONFIG_SQL)
 }
 
 async function lesen(welt, key) {
@@ -413,19 +413,19 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   //  ⑤ LE PLAN : le classeur, puis les trois exigences de l'application.
   const alt = unpackWeek(jsonOderNull(jetzt.value) || {});
   const neu = unpackWeek(packWeek(ausKlassor.week));
-  const entschieden = namenAnwenden(neu);
+  const NT = namenTabellenAusZeilen(await SQL(welt, IMPORT_KONFIG_SQL));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
   //  06.11.2026 (okt-entscheidungen) : le matériel décidé prend le nom et
   //  l'identifiant du Lager ; le texte qui n'a pas de champ est gardé et dit.
   const material = materialAnwenden(neu);
   //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
   //  case qui la nomme reçoive son identifiant par la règle commune.
-  const neueFiches = fichenPlanen(mitarbeiter, uidQuelle);
+  const neueFiches = fichenPlanen(mitarbeiter, uidQuelle, NT.fichesAnlegen);
   //  09.10.2026, classeur (8) : « prendre tous les noms ». Les noms qui
   //  restaient sans fiche sont reliés (une seule fiche proche) ou reçoivent
   //  leur fiche, AVANT l'écriture de la semaine. Voir alleNamenAufloesen.
-  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uidQuelle);
+  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uidQuelle, { tabellen: NT });
   neueFiches.push(...aufgeloest.neueFiches);
-  const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
+  const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches], NT);
   const sids = sidsUebernehmen(alt, neu);
   //  OKT-UMSCHLÜSSELN : la semaine finale (jours partiels) et le recalage des
   //  clés positionnelles, lus dans le MÊME monde, avec leur version.
@@ -469,7 +469,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
   console.log(`\n  NOMS SANS FICHE PAR DÉCISION (06.11), cases laissées telles que le classeur les écrit (${aufgeloest.ohneFiche.length}) :`);
   for (const o of aufgeloest.ohneFiche) console.log(`    ! « ${o.roh} » × ${o.zellen}`);
-  const offenDecide = offen.filter((n) => istOffenBleiben(n.roh));
+  const offenDecide = offen.filter((n) => inNamenListe(NT.offenBleiben, n.roh));
   console.log(`\n  NOMS LAISSÉS OUVERTS PAR DÉCISION (06.11), sans fiche (${offenDecide.length}) :`);
   for (const n of offenDecide) console.log(`    ! « ${n.roh} » × ${n.zellen}`);
   console.log(`\n  MATÉRIEL RATTACHÉ AU LAGER (06.11) (${material.treffer.length}) :`);
