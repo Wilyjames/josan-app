@@ -1,4 +1,4 @@
-RENDU M6.PERF · lenteur-wochenplan · PHASE 1 (Wochenplan seul) · envoyé 07:5xZ (en retard : gp5x lu à 07:34Z, j'étais à l'arrêt)
+RENDU M6.PERF · lenteur-wochenplan · PHASE 1 (Wochenplan seul) · envoyé 07:50Z (en retard : gp5x lu à 07:34Z, j'étais à l'arrêt)
 Banc local (pas de staging), tête prod 95ba3e3d1e, CPU ×4, +300 ms par aller-retour, 427 clés read_from de prod, compte master, bureau 1440×900. Détail par appel : travail/M6.perf/lenteur-wochenplan/wp-95ba.json.
 
 (a) CLIC « Wochenplan » (onglet de la Disposition) → semaine visible
