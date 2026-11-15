@@ -24,6 +24,7 @@ const K = await import("../../lib/planKopie.js").catch(() => ({}));
 const kopieStempeln = K.kopieStempeln || ((w) => w);
 
 const DATEI = "20261107138000_hotfix_plansenden_kopie_richter.sql";
+const P89 = "20261113433810_p89_schicht_sicht_pro_zelle.sql";
 const MA = "00000000-0000-4000-8000-00000000c001";
 const NAME = "MA-1 Test";
 const KOLL = "Kollege Test";
@@ -56,7 +57,10 @@ function woche({ mitKopie = true } = {}) {
 async function welt({ mitFix = true, mitKopie = true } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  //  ACTE A.mig 15.11 (P89) : 20261113433810 recrée schicht_sicht_fuer_ma avec le corps de 138000 À L'OCTET
+  //  (plus un bloc sous read_from["plan:sicht_pro_zelle"] AUS). Le monde SANS 138000 l'écarte donc aussi,
+  //  sinon il porterait le juge de 138000 par 433810. Aucune assertion changée.
+  for (const f of migrationsListe()) if (mitFix || (f !== DATEI && f !== P89)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await db.query("insert into public.mitarbeiter (id, name) values ($1, $2)", [MA, NAME]);

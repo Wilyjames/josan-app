@@ -1763,6 +1763,11 @@
     "20261113433299": [
       "funktion:lohnkosten_je_baustelle(p_monat text, p_demo boolean)",
       "koerper:lohnkosten_je_baustelle(p_monat text, p_demo boolean)"
+    ],
+    "20261113433810": [
+      "funktion:plan_sicht_pro_zelle_an()",
+      "koerper:plan_sicht_pro_zelle_an()",
+      "koerper:schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)"
     ]
   },
   "jamais": {
