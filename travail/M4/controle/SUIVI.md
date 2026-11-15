@@ -1307,3 +1307,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 04:43:04Z : ST-21 42 @16e77671e0 CONFORME (blob b979bce625). VW-05 renvoyé (2 gardes exactes) : juste. Avis CTRL sur DIAG grgs : point fixe OUI, seiten-abdeckung OUI, 101 citations en 1 commit avant les jours, bloc rueckweg einsteigen plutôt qu'un rouge connu.
 - 04:56:41Z : avis gel 41 révisé : ⑦ rouge connu (28 nommés), rueckweg = aussteigen, prénoms kontrollen l.2448-2453 à traiter AVANT les jours (règle M4).
 - 05:11:16Z : décisions M6 (⑦ a, rueckweg aussteigen) et M4 (prénoms : 12 fiches, rôle NAMEN, jours après) lues. VW-05 @e3de98470b : preuves vérifiées, OUI gardes ; trou CHECK kaskaden_art_liste confirmé → migration au 41 conseillée.
+- 05:20:55Z : VW-02 : épingle n471 l.94 renvoyée à l'écrivain (M1.ba-18) ; t6u ⑨ 2643 accepté ; fichier du bus dans le dépôt → TROUS.
