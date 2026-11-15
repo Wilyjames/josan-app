@@ -1793,7 +1793,6 @@ const _zahlungenNeu = {
     // applique la règle de `planen` à chaque mois (même id, même anti-doublon AVANT le verrou, même échéance),
     // saute le mois clos avec le motif de `monatSperrePruefen` (LOT 524, ci-dessus : la suite continue),
     // écrit la liste UNE fois, puis une trace `zahlung_geplant` par échéance neuve, comme avant.
-    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
     const { fertig: erzeugt, uebersprungen } = await zahlungenPlanenMehrereMit({ liste: () => _zahlungenNeu.liste(), planen: (d, a) => _zahlungenNeu.planen(d, a), stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen, speicher: sSet, schluessel: UNTERKUNFT_ZAHLUNG_KEY, spur: logEreignis, invalidiere },
       monateVon(proxy, bisMonat).map((monat) => ({ unterkunftId: v.unterkunftId, vertragId: v.id,
         monat, faelligAm: `${monat}-01`, betragSoll: planSollImMonat(v, monat) })),   // UK-05 · QCM A6 + K17.8 : au jour près et selon le cycle ; éteint, c'est `soll`, au centime
