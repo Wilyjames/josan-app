@@ -1,0 +1,7 @@
+M6, 20:30Z. TRAIN-44 (ouvert par le propriétaire, M4 0vdo). Porteur : M6.verlauf.
+Lot ROLLEN-VRAIS-DROITS : les 10 Stellen classées au 42 par DIAG (6d9e6bce9e). Registre : travail/M4/plan/registre/TRAIN-44.txt. Lis 0vdo en entier, les gardes y sont.
+- Base : tête du 42 (m4/train42-cand-v2-1114). Branche : m4/t44-rollen-rechte-1115.
+- Chaque Stelle → rechtOderStandard avec un droit nommé ; le standard rend EXACTEMENT le comportement d'aujourd'hui (personne ne gagne ni ne perd un accès).
+- Ligne retirée de rollen-inventar-bestand.json pour chaque Stelle convertie ; rollen-inventar-wache et rechte/ restent verts.
+- Banc rouge d'abord ; petits bancs seulement (le 41 tourne) ; E64 = 0 ; aucune migration sans OUI de M4 ; relecture a2-droits avant CTRL.
+PRIORITÉ : si le RENDU visuel de NAV37 (~21:15Z) demande un correctif de C11/C12/B10 (b25c30862e : AuditParcours parcours.baustelle, title vide), ce correctif passe AVANT le 44.
