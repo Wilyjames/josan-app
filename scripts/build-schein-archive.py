@@ -27,7 +27,7 @@ ALIASES: dict[str, list[str]] = {
     "Alain Pierre Nguemnang": ["Alain Pierre Nguemnang"],
     "Alex Bolzano Nguefack": ["Alex Bolzano Nguefack"],
     "Annie Flore Begue Kouam": ["Annie Flore Begue Kouam"],
-    "Antoine Kamdem": ["Antoine Kamdem"],
+    "Mitarbeiter X": ["Mitarbeiter X"],
     "Artem Zuentin": ["Artem Zuentin", "Arten Zuentin"],
     "Aziz Daoudi": ["Aziz Daoudi"],
     "Bashar Alsaleh": ["Bashar Alsaleh"],
