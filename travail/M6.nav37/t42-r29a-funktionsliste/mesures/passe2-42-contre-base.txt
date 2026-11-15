@@ -1,0 +1,146 @@
+# 42 contre base — ecran FunktionsListe
+
+## ein-1-1280-dunkel
+  navigiert        42=True                         base=True
+  wurzel           42=True                         base=True
+  console          42=1                            base=1
+  sorties          42=0                            base=0
+  largeur_scroll   42=1280                         base=1280
+  sektion          42=True                         base=True
+  rect             42=[32, 916, 948]               base=[32, 916, 948]
+  inhaltHoehe      42=914                          base=914
+  inhaltBreite     42=946                          base=946
+  kopf             42='5 Mitarbeiter\n5 nicht eingeordnet' base='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        42=324                          base=324
+  nZeilen          42=0                            base=0
+  nTabellen        42=0                            base=0
+  nListe           42=0                            base=0
+  nPastillen       42=13                           base=13
+  nKnoepfe         42=12                           base=12
+  nKnoepfeAus      42=5                            base=5
+  nUebernehmen     42=6                            base=6
+  nAusOhneGrund    42=0                            base=0
+  nNichtEingeordnet 42=6                            base=6
+  nFehlerWort      42=0                            base=0
+  platzhalter      42=0                            base=0
+  fastLeer         42=False                        base=False
+  zeichen          42=3191                         base=3191
+  chunks           42=39                           base=39
+  chunksFehler     42=[]                           base=[]
+  chunksLeer       42=0                            base=0
+  lazyFehler       42=False                        base=False
+  grenzeFehler     42=False                        base=False
+  chunks funktion [42] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [42] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [base] : FunktionsListe-BbU1eBjZ.js st=200 oct=12298
+  CONSOLE [base] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-1280-hell
+  navigiert        42=True                         base=True
+  wurzel           42=True                         base=True
+  console          42=1                            base=1
+  sorties          42=0                            base=0
+  largeur_scroll   42=1280                         base=1280
+  sektion          42=True                         base=True
+  rect             42=[32, 916, 948]               base=[32, 916, 948]
+  inhaltHoehe      42=914                          base=914
+  inhaltBreite     42=946                          base=946
+  kopf             42='5 Mitarbeiter\n5 nicht eingeordnet' base='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        42=324                          base=324
+  nZeilen          42=0                            base=0
+  nTabellen        42=0                            base=0
+  nListe           42=0                            base=0
+  nPastillen       42=13                           base=13
+  nKnoepfe         42=12                           base=12
+  nKnoepfeAus      42=5                            base=5
+  nUebernehmen     42=6                            base=6
+  nAusOhneGrund    42=0                            base=0
+  nNichtEingeordnet 42=6                            base=6
+  nFehlerWort      42=0                            base=0
+  platzhalter      42=0                            base=0
+  fastLeer         42=False                        base=False
+  zeichen          42=3191                         base=3191
+  chunks           42=39                           base=39
+  chunksFehler     42=[]                           base=[]
+  chunksLeer       42=0                            base=0
+  lazyFehler       42=False                        base=False
+  grenzeFehler     42=False                        base=False
+  chunks funktion [42] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [42] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [base] : FunktionsListe-BbU1eBjZ.js st=200 oct=12298
+  CONSOLE [base] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-375-dunkel
+  navigiert        42=True                         base=True
+  wurzel           42=True                         base=True
+  console          42=1                            base=1
+  sorties          42=0                            base=0
+  largeur_scroll   42=375                          base=375
+  sektion          42=True                         base=True
+  rect             42=[-1764, 4377, 355]           base=[-1764, 4377, 355]
+  inhaltHoehe      42=4375                         base=4375
+  inhaltBreite     42=353                          base=353
+  kopf             42='5 Mitarbeiter\n5 nicht eingeordnet' base='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        42=324                          base=324
+  nZeilen          42=0                            base=0
+  nTabellen        42=0                            base=0
+  nListe           42=0                            base=0
+  nPastillen       42=13                           base=13
+  nKnoepfe         42=12                           base=12
+  nKnoepfeAus      42=5                            base=5
+  nUebernehmen     42=6                            base=6
+  nAusOhneGrund    42=0                            base=0
+  nNichtEingeordnet 42=6                            base=6
+  nFehlerWort      42=0                            base=0
+  platzhalter      42=0                            base=0
+  fastLeer         42=False                        base=False
+  zeichen          42=3191                         base=3191
+  chunks           42=40                           base=40
+  chunksFehler     42=[]                           base=[]
+  chunksLeer       42=0                            base=0
+  lazyFehler       42=False                        base=False
+  grenzeFehler     42=False                        base=False
+  chunks funktion [42] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [42] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [base] : FunktionsListe-BbU1eBjZ.js st=200 oct=12298
+  CONSOLE [base] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-375-hell
+  navigiert        42=True                         base=True
+  wurzel           42=True                         base=True
+  console          42=1                            base=1
+  sorties          42=0                            base=0
+  largeur_scroll   42=375                          base=375
+  sektion          42=True                         base=True
+  rect             42=[-1764, 4377, 355]           base=[-1764, 4377, 355]
+  inhaltHoehe      42=4375                         base=4375
+  inhaltBreite     42=353                          base=353
+  kopf             42='5 Mitarbeiter\n5 nicht eingeordnet' base='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        42=324                          base=324
+  nZeilen          42=0                            base=0
+  nTabellen        42=0                            base=0
+  nListe           42=0                            base=0
+  nPastillen       42=13                           base=13
+  nKnoepfe         42=12                           base=12
+  nKnoepfeAus      42=5                            base=5
+  nUebernehmen     42=6                            base=6
+  nAusOhneGrund    42=0                            base=0
+  nNichtEingeordnet 42=6                            base=6
+  nFehlerWort      42=0                            base=0
+  platzhalter      42=0                            base=0
+  fastLeer         42=False                        base=False
+  zeichen          42=3191                         base=3191
+  chunks           42=40                           base=40
+  chunksFehler     42=[]                           base=[]
+  chunksLeer       42=0                            base=0
+  lazyFehler       42=False                        base=False
+  grenzeFehler     42=False                        base=False
+  chunks funktion [42] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [42] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [base] : FunktionsListe-BbU1eBjZ.js st=200 oct=12298
+  CONSOLE [base] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+

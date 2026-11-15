@@ -1,0 +1,17 @@
+LE SEUL MESSAGE DE CONSOLE, IDENTIFIÉ
+=====================================
+Un unique message d'erreur de console sur chacun des 8 bancs (4 par arbre),
+le même des deux côtés. Nommé à la passe 2 par le relevé Resource Timing :
+
+  ressources en 4xx/5xx : ["admin-accounts 404"]   (les 8 bancs, les 2 arbres)
+  ressources en statut 0 : aucune
+  ressources en tout     : 92 (211 au premier banc, qui porte la connexion)
+
+`admin-accounts` est une fonction edge que le double REST local du harnais
+n'implémente pas. C'est un artefact du BANC LOCAL, présent à l'identique sur la
+base, et sans rapport avec FunktionsListe ni avec le train 42.
+
+Rien d'autre : aucune erreur d'import dynamique (« Failed to fetch dynamically
+imported module », « Importing a module script failed », « Unable to preload »),
+aucune limite d'erreur React (« Something went wrong », « Unerwarteter Fehler »),
+aucun chunk .js en 4xx, aucun chunk .js vide, 0 requête sortante hors du double.

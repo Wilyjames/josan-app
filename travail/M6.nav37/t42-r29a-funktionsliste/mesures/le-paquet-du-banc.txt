@@ -1,0 +1,49 @@
+LE PAQUET DU BANC r29a, REJOUÉ À LA MAIN (lecture seule, aucune modification d'arbre)
+=====================================================================================
+
+Le banc r29a-funktionsliste-basis-und-refus NE MONTE PAS L'APP. Il empaquette
+`src/modules/verwaltung/components/FunktionsListe.jsx` SEUL avec rolldown, en
+format `iife`, puis injecte le paquet par `addScriptTag`. Si le paquet échoue,
+`grund` est renseigné et la première assertion (« le banc a son navigateur »)
+tombe ; les deux suivantes tombent ensuite sur `page` = null.
+
+J'ai rejoué CE build, avec les mêmes options, sur les deux arbres.
+
+  643d1e3cc2 (base)   →  BUILD OK
+  87eff8bbab (42)     →  BUILD KO, message entier :
+
+      Build failed with 1 error:
+      [INVALID_OPTION] Invalid value "iife" for option "output.format"
+        - UMD and IIFE are not supported for code-splitting builds.
+          For single entry builds, you can set `output.codeSplitting` to `false`
+          to disable code-splitting.
+
+Le banc ne garde que la PREMIÈRE ligne du message (`.split("\n")[0]`), donc il
+affiche « Build failed with 1 error: » et cache la raison. La voici.
+
+POURQUOI LE FORMAT iife EST REFUSÉ AU 42 ET PAS À LA BASE
+---------------------------------------------------------
+Graphe d'import de l'écran, calculé sur les deux arbres :
+
+                                      base          42
+  modules atteints en tout            102           103
+  modules atteints PAR IMPORT STATIQUE 91            75
+  appels import() dans le graphe       22            22
+
+Le nombre d'import() ne bouge pas. Ce qui bouge, c'est la part STATIQUE :
+elle tombe de 91 à 75 modules. Cibles d'import() qui ne sont plus atteintes
+statiquement :
+
+  base : lib/kvEintraege.js, lib/liesZeile.js, lib/verlauf.js, supabase.js
+  42   : les mêmes + data/backendFlag.js + lib/kvEigen.js
+
+`data/backendFlag.js` était tiré statiquement à la base ; au 42 il ne l'est
+plus, parce que 840e7f4d3c a remplacé les derniers imports statiques vers
+`data/backendFlag.js` par `lib/schalterKarte.js` (le lecteur pur). Il ne reste
+qu'un chemin vers lui : l'`import()` de `src/supabase.js`. rolldown a donc
+enfin de quoi DÉCOUPER — et le découpage est incompatible avec iife.
+
+Autrement dit : le rouge est le PRIX d'une réussite de 840e (« plus aucun chemin
+statique vers le magasin depuis le graphe de la règle »), et il tombe sur une
+option du banc, pas sur l'écran. Le message d'erreur nomme lui-même sa sortie ;
+je ne tranche pas, le correctif du banc est chez VERLAUF (décision M4, djd8).

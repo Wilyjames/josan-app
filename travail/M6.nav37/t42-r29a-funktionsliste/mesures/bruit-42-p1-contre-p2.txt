@@ -1,0 +1,146 @@
+# p1 contre p2 — ecran FunktionsListe
+
+## ein-1-1280-dunkel
+  navigiert        p1=True                         p2=True
+  wurzel           p1=True                         p2=True
+  console          p1=1                            p2=1
+  sorties          p1=0                            p2=0
+  largeur_scroll   p1=1280                         p2=1280
+  sektion          p1=True                         p2=True
+  rect             p1=[32, 916, 948]               p2=[32, 916, 948]
+  inhaltHoehe      p1=914                          p2=914
+  inhaltBreite     p1=946                          p2=946
+  kopf             p1='5 Mitarbeiter\n5 nicht eingeordnet' p2='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        p1=324                          p2=324
+  nZeilen          p1=0                            p2=0
+  nTabellen        p1=0                            p2=0
+  nListe           p1=0                            p2=0
+  nPastillen       p1=13                           p2=13
+  nKnoepfe         p1=12                           p2=12
+  nKnoepfeAus      p1=5                            p2=5
+  nUebernehmen     p1=6                            p2=6
+  nAusOhneGrund    p1=0                            p2=0
+  nNichtEingeordnet p1=6                            p2=6
+  nFehlerWort      p1=0                            p2=0
+  platzhalter      p1=0                            p2=0
+  fastLeer         p1=False                        p2=False
+  zeichen          p1=3191                         p2=3191
+  chunks           p1=39                           p2=39
+  chunksFehler     p1=[]                           p2=[]
+  chunksLeer       p1=0                            p2=0
+  lazyFehler       p1=False                        p2=False
+  grenzeFehler     p1=False                        p2=False
+  chunks funktion [p1] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p1] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [p2] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p2] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-1280-hell
+  navigiert        p1=True                         p2=True
+  wurzel           p1=True                         p2=True
+  console          p1=1                            p2=1
+  sorties          p1=0                            p2=0
+  largeur_scroll   p1=1280                         p2=1280
+  sektion          p1=True                         p2=True
+  rect             p1=[32, 916, 948]               p2=[32, 916, 948]
+  inhaltHoehe      p1=914                          p2=914
+  inhaltBreite     p1=946                          p2=946
+  kopf             p1='5 Mitarbeiter\n5 nicht eingeordnet' p2='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        p1=324                          p2=324
+  nZeilen          p1=0                            p2=0
+  nTabellen        p1=0                            p2=0
+  nListe           p1=0                            p2=0
+  nPastillen       p1=13                           p2=13
+  nKnoepfe         p1=12                           p2=12
+  nKnoepfeAus      p1=5                            p2=5
+  nUebernehmen     p1=6                            p2=6
+  nAusOhneGrund    p1=0                            p2=0
+  nNichtEingeordnet p1=6                            p2=6
+  nFehlerWort      p1=0                            p2=0
+  platzhalter      p1=0                            p2=0
+  fastLeer         p1=False                        p2=False
+  zeichen          p1=3191                         p2=3191
+  chunks           p1=39                           p2=39
+  chunksFehler     p1=[]                           p2=[]
+  chunksLeer       p1=0                            p2=0
+  lazyFehler       p1=False                        p2=False
+  grenzeFehler     p1=False                        p2=False
+  chunks funktion [p1] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p1] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [p2] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p2] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-375-dunkel
+  navigiert        p1=True                         p2=True
+  wurzel           p1=True                         p2=True
+  console          p1=1                            p2=1
+  sorties          p1=0                            p2=0
+  largeur_scroll   p1=375                          p2=375
+  sektion          p1=True                         p2=True
+  rect             p1=[-1764, 4377, 355]           p2=[-1764, 4377, 355]
+  inhaltHoehe      p1=4375                         p2=4375
+  inhaltBreite     p1=353                          p2=353
+  kopf             p1='5 Mitarbeiter\n5 nicht eingeordnet' p2='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        p1=324                          p2=324
+  nZeilen          p1=0                            p2=0
+  nTabellen        p1=0                            p2=0
+  nListe           p1=0                            p2=0
+  nPastillen       p1=13                           p2=13
+  nKnoepfe         p1=12                           p2=12
+  nKnoepfeAus      p1=5                            p2=5
+  nUebernehmen     p1=6                            p2=6
+  nAusOhneGrund    p1=0                            p2=0
+  nNichtEingeordnet p1=6                            p2=6
+  nFehlerWort      p1=0                            p2=0
+  platzhalter      p1=0                            p2=0
+  fastLeer         p1=False                        p2=False
+  zeichen          p1=3191                         p2=3191
+  chunks           p1=40                           p2=40
+  chunksFehler     p1=[]                           p2=[]
+  chunksLeer       p1=0                            p2=0
+  lazyFehler       p1=False                        p2=False
+  grenzeFehler     p1=False                        p2=False
+  chunks funktion [p1] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p1] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [p2] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p2] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
+## ein-1-375-hell
+  navigiert        p1=True                         p2=True
+  wurzel           p1=True                         p2=True
+  console          p1=1                            p2=1
+  sorties          p1=0                            p2=0
+  largeur_scroll   p1=375                          p2=375
+  sektion          p1=True                         p2=True
+  rect             p1=[-1764, 4377, 355]           p2=[-1764, 4377, 355]
+  inhaltHoehe      p1=4375                         p2=4375
+  inhaltBreite     p1=353                          p2=353
+  kopf             p1='5 Mitarbeiter\n5 nicht eingeordnet' p2='5 Mitarbeiter\n5 nicht eingeordnet'
+  nElemente        p1=324                          p2=324
+  nZeilen          p1=0                            p2=0
+  nTabellen        p1=0                            p2=0
+  nListe           p1=0                            p2=0
+  nPastillen       p1=13                           p2=13
+  nKnoepfe         p1=12                           p2=12
+  nKnoepfeAus      p1=5                            p2=5
+  nUebernehmen     p1=6                            p2=6
+  nAusOhneGrund    p1=0                            p2=0
+  nNichtEingeordnet p1=6                            p2=6
+  nFehlerWort      p1=0                            p2=0
+  platzhalter      p1=0                            p2=0
+  fastLeer         p1=False                        p2=False
+  zeichen          p1=3191                         p2=3191
+  chunks           p1=40                           p2=40
+  chunksFehler     p1=[]                           p2=[]
+  chunksLeer       p1=0                            p2=0
+  lazyFehler       p1=False                        p2=False
+  grenzeFehler     p1=False                        p2=False
+  chunks funktion [p1] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p1] Failed to load resource: the server responded with a status of 404 (Not Found)
+  chunks funktion [p2] : FunktionsListe-BdKe1sza.js st=200 oct=12298
+  CONSOLE [p2] Failed to load resource: the server responded with a status of 404 (Not Found)
+  classes differentes : aucune
+
