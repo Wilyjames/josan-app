@@ -24,7 +24,7 @@ import { startNachStempel, stempelLesen, stempelLoeschen } from "./sitzungsStemp
 const magazinStandard = () => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch { return null; } };
 
 /** @param {{ schliessen: () => any, speicher?: any, jetzt?: () => number, fristMs?: number, warnungMs?: number }} opt
- *  @returns {{ pruefen: (sitzung: any) => any, durch: (antwort: any) => any, zu: () => boolean }} — `pruefen` rend la session à poser (`null` = dehors). */
+ *  @returns {{ pruefen: (sitzung: any) => any, durch: (antwort: any) => any, anmeldung: () => void, zu: () => boolean }} — `pruefen` rend la session à poser (`null` = dehors). */
 export function sitzungStartTor({ schliessen, speicher = undefined, jetzt = () => Date.now(), fristMs = SITZUNG_FRIST_MS, warnungMs = SITZUNG_WARNUNG_MS } = {}) {
   let entschieden = false;
   let zu = false;
@@ -44,5 +44,8 @@ export function sitzungStartTor({ schliessen, speicher = undefined, jetzt = () =
   };
   /** Pour `getSession().then(durch)` : la même réponse, sa session passée par le verdict. */
   const durch = (antwort) => ({ ...antwort, data: { ...(antwort && antwort.data), session: pruefen(antwort && antwort.data && antwort.data.session) } });
-  return { pruefen, durch, zu: () => zu };
+  /** Une connexion par mot de passe part : la personne EST là. Un vieux tampon échu du même compte (session
+   *  tombée sans passer par le garde) ne doit pas fermer la session qui naît — ni ici, ni au garde monté. */
+  const anmeldung = () => { stempelLoeschen(speicher === undefined ? magazinStandard() : speicher); entschieden = true; };
+  return { pruefen, durch, anmeldung, zu: () => zu };
 }
