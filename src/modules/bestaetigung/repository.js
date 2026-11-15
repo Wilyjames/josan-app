@@ -36,7 +36,7 @@ import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErled
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
-import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
+import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
@@ -814,7 +814,7 @@ const _rueckRepositoryRoh = {
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
     const jetzt = new Date();
-    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, sperreAlleSchichtenAn() ? anwendungen.map((a) => a.schichtKey) : angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte · T42 (rueck:sperre_alle_schichten, AUS) : EIN, toutes les Schichten couvertes, sautées comprises
     if (angewendet.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
     // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
