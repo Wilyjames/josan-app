@@ -1,0 +1,144 @@
+[
+ {
+  "ouverture": "14:00:26.551",
+  "double_demarrage": false,
+  "appels": 50,
+  "jusqu_au_calme_ms": 5348,
+  "vagues_en_serie": 18,
+  "vagues": [
+   "14:00:26.551 ×1 app_state[app:demoglobal]",
+   "14:00:26.637 ×2 plan_wochen,app_config[read_from]",
+   "14:00:26.966 ×4 rechte_katalog,role_permissions,profiles",
+   "14:00:27.583 ×2 app_config[read_from],plan_wochen",
+   "14:00:27.684 ×6 rpc:kv_zeilen_lesen,app_state[app:stammdaten],rpc:kv_tabellen_lesen,rpc:plan_wochen_lesen,app_state[plan:week:…]",
+   "14:00:27.928 ×1 lohn_stundensaetze",
+   "14:00:28.077 ×1 lohn_funktionszusaetze",
+   "14:00:28.339 ×5 rpc:kv_zeilen_lesen,app_state[<v>],rpc:stammdaten_fichen_lesen,app_state[state:anwesen]",
+   "14:00:28.559 ×1 app_state[<v>]",
+   "14:00:29.301 ×1 rpc:kv_zeilen_lesen",
+   "14:00:29.453 ×10 rpc:kv_tabellen_lesen_versioniert,rpc:waechter_uhr_stand,rpc:smart_relais_lage,rpc:dokumente_koepfe_stand_seit,app_state[foto:<x>],notifications",
+   "14:00:30.116 ×1 notifications",
+   "14:00:30.358 ×1 app_state[state:chatindex]",
+   "14:00:30.473 ×1 rpc:kv_tabellen_lesen_versioniert",
+   "14:00:30.622 ×1 rpc:chat_faden_bilanz",
+   "14:00:30.989 ×4 rpc:glocke_unveraendert_lesen,rpc:glocke_meldungen",
+   "14:00:31.555 ×1 rpc:chat_faden_bilanz",
+   "14:00:31.658 ×7 rpc:glocke_meldungen,rpc:chat_faden_bilanz,rpc:kv_zeilen_lesen"
+  ],
+  "plus_longues_attentes": [
+   {
+    "apres": "app_state[<v>]",
+    "avant": "rpc:kv_zeilen_lesen",
+    "ms": 742,
+    "a": "14:00:28.559"
+   },
+   {
+    "apres": "rpc:dispo_gruppe_seit_lesen",
+    "avant": "notifications",
+    "ms": 609,
+    "a": "14:00:29.507"
+   },
+   {
+    "apres": "rpc:glocke_meldungen",
+    "avant": "rpc:chat_faden_bilanz",
+    "ms": 536,
+    "a": "14:00:31.019"
+   },
+   {
+    "apres": "profiles",
+    "avant": "app_config[read_from]",
+    "ms": 535,
+    "a": "14:00:27.048"
+   },
+   {
+    "apres": "rpc:chat_faden_bilanz",
+    "avant": "rpc:glocke_unveraendert_lesen",
+    "ms": 367,
+    "a": "14:00:30.622"
+   }
+  ],
+  "par_nom": [
+   [
+    "rpc:kv_zeilen_lesen",
+    7
+   ],
+   [
+    "rpc:chat_faden_bilanz",
+    5
+   ],
+   [
+    "rpc:glocke_meldungen",
+    4
+   ],
+   [
+    "rpc:glocke_unveraendert_lesen",
+    3
+   ],
+   [
+    "plan_wochen",
+    2
+   ],
+   [
+    "app_config[read_from]",
+    2
+   ],
+   [
+    "role_permissions",
+    2
+   ],
+   [
+    "app_state[<v>]",
+    2
+   ],
+   [
+    "rpc:kv_tabellen_lesen_versioniert",
+    2
+   ],
+   [
+    "app_state[foto:<x>]",
+    2
+   ],
+   [
+    "notifications",
+    2
+   ],
+   [
+    "app_state[app:demoglobal]",
+    1
+   ],
+   [
+    "rechte_katalog",
+    1
+   ],
+   [
+    "profiles",
+    1
+   ],
+   [
+    "app_state[app:stammdaten]",
+    1
+   ],
+   [
+    "rpc:kv_tabellen_lesen",
+    1
+   ],
+   [
+    "rpc:plan_wochen_lesen",
+    1
+   ],
+   [
+    "app_state[plan:week:…]",
+    1
+   ],
+   [
+    "lohn_stundensaetze",
+    1
+   ],
+   [
+    "lohn_funktionszusaetze",
+    1
+   ]
+  ],
+  "premier_filet": null
+ }
+]
