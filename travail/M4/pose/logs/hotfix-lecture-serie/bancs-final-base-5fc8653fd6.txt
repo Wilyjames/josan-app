@@ -1,0 +1,9 @@
+     × ⑬ l'artefact sur disque est au niveau de son générateur 772ms
+     × ⑪ les noms sans écran sont décidés, `objekt` n'en est plus, et `kontrolle` est à 100 % 1088ms
+     × LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel 186ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/lauf4/banc-spielen.test.js > LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième porte > LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel
+ FAIL  |baenke| src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+ FAIL  |baenke| src/__tests__/lauf4/leser-anker-uebertragen.test.js > LAUF 4 · « sans écran par dessein » se prouve comme les deux autres > ⑪ les noms sans écran sont décidés, `objekt` n'en est plus, et `kontrolle` est à 100 %
+ Test Files  3 failed | 103 passed | 1 skipped (107)
+      Tests  3 failed | 1384 passed | 5 skipped (1392)
