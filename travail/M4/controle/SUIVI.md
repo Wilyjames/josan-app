@@ -1619,3 +1619,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:27Z — 42 @2fc5164d54 (ASM 892n) : CONFORME, patch-id = 33d78aa79e (p26), E64 = 0. À venir : 43 nom neutre 7ab8d7f177 (M5 yttf, 139 fichiers) → contrôle après le verdict prod du 41.
 - 19:33Z — 42 @556ef66668 (ASM xoli) : CONFORME, patch-id = 87dc2ece13 (backup-portee), E64 = 0.
 - 19:33Z — 42 : VERLAUF k1676 @b11ec238e5 : CONFORME. 1 fichier (verlauf/aktionen.js), 2 lignes remplacées, 1486 lignes avant = après ; 2 libellés (nachtrag_nachweis_ergaenzt, rueckzahlung_ausnahme_gewaehrt) ; 0 assert retiré ; E64 = 0 ; echtzeit aktuell ; bancs verlauf 20 fichiers 237/237.
+- 19:38Z — 42 @037b1441be (ASM, RENDU-STOP) : CONFORME, fast-forward depuis 556ef66668, patch-id = b11ec238e5 (k1676), E64 = 0, echtzeit aktuell.
