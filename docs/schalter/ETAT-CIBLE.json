@@ -782,6 +782,14 @@
   },
   {
    "quelle": "read_from",
+   "cle": "plan:sicht_pro_zelle",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/plan-sicht-pro-zelle.md",
+   "migration": "20261113433810_p89_schicht_sicht_pro_zelle.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "schicht:nach_versand_streng",
    "prod": null,
    "staging": null,

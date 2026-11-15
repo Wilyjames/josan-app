@@ -1780,6 +1780,11 @@
     "20261113433760": [
       "funktion:kv_familien_befund_markieren(p_anwenden boolean)",
       "koerper:kv_familien_befund_markieren(p_anwenden boolean)"
+    ],
+    "20261113433810": [
+      "funktion:plan_sicht_pro_zelle_an()",
+      "koerper:plan_sicht_pro_zelle_an()",
+      "koerper:schicht_sicht_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)"
     ]
   },
   "jamais": {
