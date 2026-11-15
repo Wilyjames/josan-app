@@ -533,9 +533,9 @@ async function tabellenLesen(tag) {
  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
 async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.js:1377 : `basisRejeu` = les empreintes de la MISE EN FILE (rejeu), jamais celles relues à l'instant
   const supabase = await sb();
-  const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
+  const { data, error } = await _hfEinFlug(tag, () => _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
     p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: basisRejeu.length ? basisRejeu[0] : _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
-  });
+  }));   // HOTFIX 15.11 plan-doppel (fin du fichier) : UNE écriture en vol par semaine ; la suivante attend et lit p_gelesen APRÈS (empreintes nouvelles)
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
@@ -1977,4 +1977,31 @@ export const G13_DEMO_KV_SCHALTER = "planung:globale_demo_kv";
 /** AN et Globale Demo allumée : le plan reste au KV (préfixe demo:). */
 export function g13DemoImKv() {
   try { return g13IstGlobalDemo() === true && g13SchalterAn(G13_DEMO_KV_SCHALTER) === true; } catch { return false; }
+}
+
+
+// ============================================================
+//  HOTFIX 15.11 « Plan-Woche nicht übernommen » (M4 gkor) — UNE ÉCRITURE EN VOL PAR SEMAINE.
+//  Mesuré en prod (05:46:22Z) : le même téléphone envoie deux plan_woche_schreiben_zeile à 42 ms
+//  d'écart, sur la même semaine, avec les MÊMES empreintes lues (`_gelesen`). Le serveur (CAS par
+//  Kasten) prend la 1re et refuse la 2e `kasten_geaendert` : « von jemand anderem geändert », alors
+//  que c'est lui. ORIGINE du double départ : la file de l'écran (`schreibFile` → writeWeekZusammen-
+//  gefuehrt, sous `sSeriell("plan:week:"+tag)`) et les écritures DIRECTES `writeWeek`
+//  (wocheAblage.ablegen, l.909-914 : HORS de cette file — persistAll App.jsx l.2289, baustelleCascade,
+//  laufendeWoche, ketten, duplikationFrisch, planSenden, rechnungInsPlan) se croisent sur le réseau ;
+//  la branche « sans base » de writeWeekZusammengefuehrt (l.950-953) écrit aussi hors file.
+//  REMÈDE, au point où TOUS ces chemins se rejoignent (`tabellenSchreiben`, l.536-538, lignes égales) :
+//  la 2e écriture d'une semaine attend la fin de la 1re, et ses empreintes (`p_gelesen`) ne sont lues
+//  qu'à son DÉPART — donc celles que la 1re vient de rendre (l.541). Une semaine ne bloque jamais une
+//  autre ; un refus de la 1re ne bloque pas la 2e. `basisRejeu` (rejeu de la file) reste tel quel.
+//  Banc : src/__tests__/hotfix-1115-plan-doppel/plan-doppel.test.js
+// ============================================================
+const _hfFlug = new Map();   // tag -> promesse de la dernière écriture de cette semaine (jamais rejetée)
+function _hfEinFlug(tag, los) {
+  const vorher = _hfFlug.get(tag) || Promise.resolve();
+  const p = vorher.then(() => los());
+  const ende = p.then(() => {}, () => {});
+  _hfFlug.set(tag, ende);
+  ende.then(() => { if (_hfFlug.get(tag) === ende) _hfFlug.delete(tag); });
+  return p;
 }
