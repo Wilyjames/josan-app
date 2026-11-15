@@ -1,0 +1,76 @@
+############ log-p26-p1.txt
+  ein-p26-datencenter-1280-hell (coarse=False) 
+      .dc-blick-tab      n=3    hMin=44 wMin=112  ok
+  ein-p26-datencenter-375-hell (coarse=True) 
+      .dc-blick-tab      n=3    hMin=44 wMin=107  ok
+  ein-p26-material-miete-1280-hell (coarse=False) 
+  ein-p26-material-miete-375-hell (coarse=True) 
+  ein-p26-postfach-1280-hell (coarse=False) 
+      .ca-btn.ca-sm      n=12   hMin=23 wMin=32  ⚠ hauteur min 23 < 44
+      .btn-dark.sm       n=1    hMin=44 wMin=123  ok
+      .drow.klickbar     n=2    hMin=44 wMin=906  ok
+  ein-p26-postfach-375-hell (coarse=True) 
+      .ca-btn.ca-sm      n=12   hMin=44 wMin=44  ok
+      .btn-dark.sm       n=1    hMin=44 wMin=145  ok
+      .drow.klickbar     n=2    hMin=84 wMin=325  ok
+  ein-p26-qm-1280-hell (coarse=False) 
+      .qmu-btn           n=9    hMin=28 wMin=88  ⚠ hauteur min 28 < 44
+  ein-p26-qm-375-hell (coarse=True) 
+      .qmu-btn           n=9    hMin=44 wMin=69  ok
+  ein-p26-stamm-1280-hell (coarse=False) console 1
+      .btn-addp          n=2    hMin=38 wMin=104  ⚠ hauteur min 38 < 44
+  ein-p26-stamm-375-hell (coarse=True) console 1
+      .btn-addp          n=2    hMin=44 wMin=111  ok
+  ein-p26-unbest-1280-hell (coarse=False) 
+      .btn-wa.sm         n=4    hMin=29 wMin=90  ⚠ hauteur min 29 < 44
+  ein-p26-unbest-375-hell (coarse=True) 
+      .btn-wa.sm         n=4    hMin=44 wMin=145  ok
+  ein-p26-wa-unbest-1280-hell (coarse=False) 
+      .btn-wa.sm         n=4    hMin=29 wMin=90  ⚠ hauteur min 29 < 44
+  ein-p26-wa-unbest-375-hell (coarse=True) 
+      .btn-wa.sm         n=4    hMin=44 wMin=145  ok
+  --- cibles jamais vues : []
+  --- manquements : 5
+      ein-p26-postfach-1280-hell .ca-btn.ca-sm → hauteur min 23 < 44
+      ein-p26-qm-1280-hell .qmu-btn → hauteur min 28 < 44
+      ein-p26-stamm-1280-hell .btn-addp → hauteur min 38 < 44
+      ein-p26-unbest-1280-hell .btn-wa.sm → hauteur min 29 < 44
+      ein-p26-wa-unbest-1280-hell .btn-wa.sm → hauteur min 29 < 44
+############ log-p26-p2.txt
+  ein-p26-datencenter-1280-hell (coarse=False) 
+      .dc-blick-tab      n=3    hMin=44 wMin=112  ok
+  ein-p26-datencenter-375-hell (coarse=True) 
+      .dc-blick-tab      n=3    hMin=44 wMin=107  ok
+  ein-p26-material-miete-1280-hell (coarse=False) 
+  ein-p26-material-miete-375-hell (coarse=True) 
+  ein-p26-postfach-1280-hell (coarse=False) 
+      .ca-btn.ca-sm      n=12   hMin=23 wMin=32  ⚠ hauteur min 23 < 44
+      .btn-dark.sm       n=1    hMin=44 wMin=123  ok
+      .drow.klickbar     n=2    hMin=44 wMin=906  ok
+  ein-p26-postfach-375-hell (coarse=True) 
+      .ca-btn.ca-sm      n=12   hMin=44 wMin=44  ok
+      .btn-dark.sm       n=1    hMin=44 wMin=145  ok
+      .drow.klickbar     n=2    hMin=84 wMin=325  ok
+  ein-p26-qm-1280-hell (coarse=False) 
+      .qmu-btn           n=9    hMin=28 wMin=88  ⚠ hauteur min 28 < 44
+  ein-p26-qm-375-hell (coarse=True) 
+      .qmu-btn           n=9    hMin=44 wMin=69  ok
+  ein-p26-stamm-1280-hell (coarse=False) console 1
+      .btn-addp          n=2    hMin=38 wMin=104  ⚠ hauteur min 38 < 44
+  ein-p26-stamm-375-hell (coarse=True) console 1
+      .btn-addp          n=2    hMin=44 wMin=111  ok
+  ein-p26-unbest-1280-hell (coarse=False) 
+      .btn-wa.sm         n=4    hMin=29 wMin=90  ⚠ hauteur min 29 < 44
+  ein-p26-unbest-375-hell (coarse=True) 
+      .btn-wa.sm         n=4    hMin=44 wMin=145  ok
+  ein-p26-wa-unbest-1280-hell (coarse=False) 
+      .btn-wa.sm         n=4    hMin=29 wMin=90  ⚠ hauteur min 29 < 44
+  ein-p26-wa-unbest-375-hell (coarse=True) 
+      .btn-wa.sm         n=4    hMin=44 wMin=145  ok
+  --- cibles jamais vues : []
+  --- manquements : 5
+      ein-p26-postfach-1280-hell .ca-btn.ca-sm → hauteur min 23 < 44
+      ein-p26-qm-1280-hell .qmu-btn → hauteur min 28 < 44
+      ein-p26-stamm-1280-hell .btn-addp → hauteur min 38 < 44
+      ein-p26-unbest-1280-hell .btn-wa.sm → hauteur min 29 < 44
+      ein-p26-wa-unbest-1280-hell .btn-wa.sm → hauteur min 29 < 44

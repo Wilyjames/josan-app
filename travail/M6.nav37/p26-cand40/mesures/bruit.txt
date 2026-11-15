@@ -1,0 +1,3 @@
+BRUIT : passe 1 contre passe 2 du MÊME arbre @e518edeb4f
+tags comparés : 14 | tags avec écart : 0
+→ mesure déterministe ; tout écart constaté ailleurs serait réel.
