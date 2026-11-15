@@ -1325,3 +1325,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 08:10Z : 380s : cerise archiv-weg = condition dure du gel 41/42 (code + 2 migrations en prod) ; egm3 wochenplan-schnell OUI M4 reçu. 41/42 sans push.
 - 08:17Z : ST-08 41 @bc61137f8c CONFORME (patch-id f359a7fad0, --check aktuell).
 - 08:22Z : 42 @afdcf3f32b CONFORME (arbre = merge-tree auto, --check aktuell).
+- 08:33Z : 42 @7626da8b2a (ST-08) CONFORME (merge-tree, --check).
