@@ -62,3 +62,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-15T12:43:43Z | LOT M3 PRODUCTION (@4f39795d54) — VERROU M4 RENDU | prod 12:43:19Z ; cerises 41/42 ciblées : b17e98cc9a, 4f39795d54 (+ bancs e51f789d71, 331c039aa6, ed1dcc01e4, efbbd8da5b, 2a3dd1067c). |
 | 2026-11-15T12:48:32Z | CHAÎNE DU CHAT (@78667294d8 = prod 4f39795d54 + sGetViele lots 6 à la fois) STAGING — VERROU M4 | 119 fichiers liés 1515/1515 ; E64 0. Prod : phrase du propriétaire. |
 | 2026-11-15T12:50:06Z | CHAÎNE DU CHAT (@78667294d8) PRODUCTION — VERROU M4 | ordre du propriétaire « Qu'est-ce que tu attends pour mettre le correctif en prod ? » (réponse à la demande de phrase pour la correction des lectures du chat). |
+| 2026-11-15T12:50:51Z | CHAÎNE DU CHAT PRODUCTION (@78667294d8) — VERROU M4 RENDU | prod 12:50:30Z ; cerise 41/42 ciblée : 78667294d8. |

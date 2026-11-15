@@ -721,3 +721,6 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - (c) state:dokumente par la porte (7,3 Mo, 1,4-1,65 s serveur par lecture contre 60 ms au bloc) : M3.urgence étudie un remède SERVEUR qui garde la lecture en lignes (ordre « tout ligne par ligne »), mesure à l'appui ; pas d'extinction sans le propriétaire.
 - material en prod 12:42:52Z par M3.urgence : 116/116 domaines lus en lignes.
 - sceaux-morts-aucun-de-plus ② (rouge sur la base et au 41) : M6 l'attribue à une fenêtre qui a le staging (cellules côté écran à rejouer).
+
+## 12:50:51Z · PROD FAITE — lectures du chat en lots parallèles (@78667294d8)
+- Ordre du propriétaire (« Qu'est-ce que tu attends pour mettre le correctif en prod ? »). Prod 12:50:30Z. Cerise 41/42 ciblée : 78667294d8.
