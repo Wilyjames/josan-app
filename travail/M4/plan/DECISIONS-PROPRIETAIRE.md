@@ -702,3 +702,11 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 ## 12:33:39Z · DÉCIDÉ PAR LE PROPRIÉTAIRE — lies_zeile.lohnsaetze : « Garder allumé »
 - Question posée avec le rappel du refus antérieur « kvs:lohnsaetze ». Réponse : garder la lecture en lignes des taux de salaire (allumée 06:58Z, parité identique, err24 0). Le refus « kvs:lohnsaetze » reste valable pour le reste de son objet.
+
+## 12:38Z · DÉCIDÉ (M4) — material, lot S01+getViele, chaîne du chat, rouges du 41
+- material (100200, CONFORME CTRL d964) : M3.urgence fait la PROD lui-même (autorisation du propriétaire), même ordre qu'en staging. Après : 116/116.
+- plan_week, plan_index, chatindex, fileindex : pas des domaines de la porte (déménagements en tables) ; caches/binaires/sauvegardes : rien à gagner en lignes. Avis M3 accepté ; ordre du propriétaire « tout doit être ligne par ligne » réputé rempli pour la porte.
+- Lot S01 b17e98cc9a + getViele 4f39795d54 : staging posé ; prod sur la phrase du propriétaire ; PERF mesure après.
+- Chaîne du chat (frise 4 : 21 kv_zeilen_lesen en série, 7,2 s, « un par fil » après chat_faden_bilanz ×5) : M3.urgence cherche encore 30 min dans le code ; sinon M4 demande au propriétaire la sonde serveur temporaire.
+- Rouges du 41 (yqt6) : szenario.27b C1 → l'écrivain de RAPPELS (60cd4d69f2) ; rollenlisten ⑥ → l'ASM (T05 d9c0e7cda9) ; épingles 1 pour 1, contrôle CTRL. Passage complet en tranches à la tête ET en prod avant la tête finale : OUI.
+- Lecture en lignes de la paie : SÛR (M5/paiea39-r 8sjl). La clé 1/120 de ce matin = material (abweichung, servie par le bloc).
