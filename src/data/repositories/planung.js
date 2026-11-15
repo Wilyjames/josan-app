@@ -1978,3 +1978,54 @@ export const G13_DEMO_KV_SCHALTER = "planung:globale_demo_kv";
 export function g13DemoImKv() {
   try { return g13IstGlobalDemo() === true && g13SchalterAn(G13_DEMO_KV_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX 15.11 (M4) — DEUX ÉCRITURES DU MÊME CLIENT NE SE REFUSENT PLUS.
+//  Mesuré en prod le 15.11 à 05:46:22Z : UN seul téléphone envoie deux
+//  `plan_woche_schreiben_zeile` de la même semaine, à 42 ms d'écart, avec les
+//  MÊMES empreintes lues (`_gelesen`). La 1re passe ; la 2e reçoit
+//  `kasten_geaendert` et l'écran dit « von jemand anderem geändert … NICHT
+//  gespeichert » : le client se refusait à lui-même.
+//  ① UNE écriture en vol par semaine : la suivante attend la fin de la
+//    précédente, puis part sur les empreintes que le serveur vient de rendre.
+//  ② Un refus `kasten_geaendert` d'une écriture d'écran (sans empreintes de
+//    rejeu) : si le serveur tient EXACTEMENT ce que MA dernière écriture
+//    réussie a laissé (mêmes empreintes), personne d'autre n'a écrit depuis ;
+//    le refus ne vient que d'une base périmée (une lecture partie avant mon
+//    écriture et revenue après). On renvoie UNE fois, sur les empreintes du
+//    serveur. Si quelqu'un d'autre a écrit (empreintes différentes), ou pour
+//    un rejeu de la file, le refus reste, comme avant.
+//  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
+//  Banc : src/__tests__/hotfix-plan-doppel-1115.test.js
+// ============================================================
+const _hf1115Kette = new Map();     // tag -> fin de la dernière écriture (jamais rejetée)
+const _hf1115NachMir = new Map();   // tag -> empreintes (JSON) rendues par MA dernière écriture réussie
+{
+  const _hf1115Roh = tabellenSchreiben;
+  const _hf1115Gelesen = (tag) => JSON.stringify(_gelesen.has(tag) ? _gelesen.get(tag) : null);
+  const _hf1115Einmal = async (tag, week, rest) => {
+    try {
+      const r = await _hf1115Roh(tag, week, ...rest);
+      _hf1115NachMir.set(tag, _hf1115Gelesen(tag));
+      return r;
+    } catch (e) {
+      const meins = _hf1115NachMir.get(tag);
+      if (e && e.code === "kasten_geaendert" && !rest.length && meins !== undefined && _hf1115Gelesen(tag) === meins) {
+        const r = await _hf1115Roh(tag, week);   // les empreintes que le serveur vient de rendre (= ma propre écriture)
+        _hf1115NachMir.set(tag, _hf1115Gelesen(tag));
+        return r;
+      }
+      _hf1115NachMir.delete(tag);
+      throw e;
+    }
+  };
+  // eslint-disable-next-line no-func-assign
+  tabellenSchreiben = function tabellenSchreibenEinzeln(tag, week, ...rest) {
+    const vorher = _hf1115Kette.get(tag) || Promise.resolve();
+    const p = vorher.then(() => _hf1115Einmal(tag, week, rest));
+    const fertig = p.then(() => {}, () => {});
+    _hf1115Kette.set(tag, fertig);
+    fertig.then(() => { if (_hf1115Kette.get(tag) === fertig) _hf1115Kette.delete(tag); });
+    return p;
+  };
+}
