@@ -11,9 +11,9 @@ Messages : UNIQUEMENT `outils/bus.mjs`. Rien de ce fichier ne contient de nom de
 | train | état | tête | ce qui reste |
 |---|---|---|---|
 | 41 | **EN PRODUCTION** depuis 23:31:13Z (15.11) | prod = `643d1e3cc2` (index-BY1uJH0h.js) | err24 prod +15 (dû 23:46Z) à inscrire au VERROU. Rien d'autre. |
-| 42 | jeu complet en cours (CTRL) | gel prévu = `87eff8bbab` + `98134ac433` (banc r29a seul) | voir § 2 — **phrase du propriétaire déjà donnée** |
+| 42 | GEL @98134ac433 (23:43Z) ; garde 2 VERTE (LISTE-42 25 fichiers, md5 ba0c6bda7302) ; écran FunktionsListe sain ; jeu complet en cours (sur 87eff, vaut pour le gel) | 98134ac433 | gardes 1 (fin du jeu), 3 (staging), 4 (CSS NAV37), 5 (FEU M6) ; puis prod sans nouvelle phrase |
 | 43 | pièces en préparation | nom neutre `m5/t43-nom-neutre-1115 @c0c600b2a1` (PAR FUSION) ; rueck/R2/recht-entzogen chez DIAG | conditions avant allumage : lohn:einstellungen (idempotence de setzen), P17 + PT409 (433850 posé au 42) ; allumages = ALLUMAGES-43, **un par un, phrase du propriétaire à chaque UPDATE app_config** |
-| 44 | ouvert par le propriétaire (20:27Z), 2 lots | NOMS-1 `m5/t44-noms-1-1115 @0708863389` (CONFORME, PAR FUSION) ; démo `m5/t44-noms-demo-1115 @2f5dc17e2c` (à refusionner sur le 42 : conflit demoData.js) ; ROLLEN `m4/t44-rollen-rechte-1115 @56837895db` (CONFORME) | bancs démo après le 42 ; garde : essai à blanc des 2 outils d'import AU STAGING par le coordinateur (fiche `travail/M5/T44/NOMS-A-essai-a-blanc.txt`, dans un répertoire jetable HORS dépôt, sauvegarde effacée, git status propre) ; staging/prod du 44 seulement après le 43 |
+| 44 | ouvert par le propriétaire (20:27Z), 2 lots | NOMS-1 `m5/t44-noms-1-1115 @0708863389` (CONFORME, PAR FUSION) ; démo `m5/t44-noms-demo-1115 @46b7fb7a10` (fusion du 42 faite, 0 conflit sur le gel ; à prendre PAR FUSION : t43, puis NOMS-1, puis démo) ; ROLLEN `m4/t44-rollen-rechte-1115 @56837895db` (CONFORME) | bancs démo après le 42 ; garde : essai à blanc des 2 outils d'import AU STAGING par le coordinateur (fiche `travail/M5/T44/NOMS-A-essai-a-blanc.txt`, dans un répertoire jetable HORS dépôt, sauvegarde effacée, git status propre) ; staging/prod du 44 seulement après le 43 |
 
 ## 2. Train 42 cette nuit — LA PHRASE ET SES GARDES
 
