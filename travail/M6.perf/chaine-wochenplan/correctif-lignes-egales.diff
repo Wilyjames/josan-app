@@ -1,0 +1,34 @@
+diff --git a/src/modules/chat/repository.js b/src/modules/chat/repository.js
+index 44cb164fab..40a98300b7 100644
+--- a/src/modules/chat/repository.js
++++ b/src/modules/chat/repository.js
+@@ -383,10 +383,10 @@ const kv = {
+     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
+     const schonGelesen = vorrat ? await vorrat : null;
+     if (schonGelesen) return sortNachrichten(zusammenLegen(schonGelesen));
+-    const speicher = [];
+-    for (const id of await fadenIds(konvId)) {
+-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
+-    }
++    const ids = await fadenIds(konvId);   // LENTEUR 15.11 (M6.PERF) : UN aller groupé, plus un sGet en série par fragment
++    const werte = await sGetViele(ids.map(CHAT_KONV_KEY), null);   // (2 RPC par clé : porte des lignes puis blob — 18 paires au clic sur Wochenplan)
++    const speicher = ids.map((id) => ({ id, store: werte[CHAT_KONV_KEY(id)] || { messages: [] } }));
++    // même repli que sGet : { messages: [] } pour une clé absente ; sGetViele garde versions/CAS/miroir comme sGet
+     return sortNachrichten(zusammenLegen(speicher));
+   },
+   async senden(konvId, msg) {
+@@ -587,10 +587,10 @@ const kv = {
+ 
+   // n°485 : le badge compte la conversation entière, celle que le fil montre.
+   async bilanz(konvId, michId) {
+-    const speicher = [];
+-    for (const id of await fadenIds(konvId)) {
+-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
+-    }
++    const ids = await fadenIds(konvId);   // LENTEUR 15.11 (M6.PERF) : UN aller groupé, plus un sGet en série par fragment
++    const werte = await sGetViele(ids.map(CHAT_KONV_KEY), null);   // (2 RPC par clé : porte des lignes puis blob — 18 paires au clic sur Wochenplan)
++    const speicher = ids.map((id) => ({ id, store: werte[CHAT_KONV_KEY(id)] || { messages: [] } }));
++    // même repli que sGet : { messages: [] } pour une clé absente ; sGetViele garde versions/CAS/miroir comme sGet
+     return chatBilanz(zusammenLegen(speicher), michId);
+   },
+   /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
