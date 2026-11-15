@@ -1,0 +1,27 @@
+# SM-15b · train 41 · couloir C4 (M1.allumage) — la bande zeile du Wochenplan ne recoit pas la barre d or.
+# DEMANDE M5 …rlx5 du 15.11.2026 12:15Z, apres le controle d ecran de NAV37 (M6 v574) : ecart NON VISE.
+#
+# CE QUE J AI MESURE sur la tete du 41 @ccec5f29ac (m4/train41-cand-v2-1114), styles.js = 21440 lignes :
+#   - la bande du Wochenplan porte « jd-band jd-band-zeile » (modules/smart/components/JosanBand.jsx:137) ;
+#   - styles/ma-start.js l.248 et l.348 lui mettent border:0, box-shadow:none, background:none : elle n avait
+#     NI cadre NI lisere, donc aucun filet a deplacer ;
+#   - SM-15 a pose .jd-band::before (styles.js:18948), qui s applique aussi a elle et y FAIT APPARAITRE une
+#     barre d or de 2 px en tete. C est bien un ajout, pas un deplacement.
+#   - jd-band-zeile n a AUCUNE autre regle ::before : dans tout src, seuls styles.js:18948 (.jd-band::before)
+#     et styles.js:18949 (.jd-band-stumm::before) existent. La nouvelle regle est donc la seule a l eteindre.
+#   - les deux autres variantes du JSX, jd-band-auf et jd-band-ende, sont des ENVELOPPES (.jd-band-auf>.jd-band)
+#     et non des modificateurs de .jd-band : elles gardent leur cadre, le filet y est voulu. Un seul ecart.
+#
+# POURQUOI CETTE LIGNE-LA : .jd-band-zeile::before et .jd-band::before ont la MEME specificite (0,1,1) ; la
+# nouvelle regle est ecrite en 18949, donc APRES la 18948 : a specificite egale, la derniere gagne. Elle se
+# place aussi apres .jd-band-stumm::before, mais il n y a pas de conflit : l une eteint (display), l autre
+# ne touchait que la couleur de fond.
+#
+# CONTROLES FAITS : ANCIENNE trouvee 1 fois, ligne entiere (grep -cxF = 1) ; 0 accent grave et 0 $-accolade
+# dans la NOUVELLE (styles.js est un gabarit JS) ; remplacement simule = 21440 lignes, accolades equilibrees
+# (+1 ouvrante, +1 fermante, la nouvelle regle), et node --check passe sur le fichier simule.
+# Controle d ecran a redemander : Wochenplan (bande zeile), clair et sombre, 375 et 1280 px ; et verifier que
+# les bandes a cadre (MA, Lage) gardent bien leur filet.
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles.js · 18949 · .jd-band-stumm::before{background:var(--linie)}   /* SM-15 : la bande muette eteint le filet, comme elle eteignait le lisere. */ · .jd-band-stumm::before{background:var(--linie)}.jd-band-zeile::before{display:none}   /* SM-15 : la bande muette eteint le filet, comme elle eteignait le lisere. SM-15b : la bande zeile (Wochenplan, JosanBand.jsx:137) n'avait ni cadre ni lisere — ma-start.js r363.7 l.248 et r363.8 l.348 posent border:0 — elle ne recoit donc pas le filet : SM-15 deplace le lisere, il n'en ajoute pas. */
