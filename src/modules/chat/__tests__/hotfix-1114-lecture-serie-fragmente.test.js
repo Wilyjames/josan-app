@@ -10,10 +10,10 @@
 //  porte des lignes → blob, l'une après l'autre. Le battement de présence du plan
 //  (`plan:praesenz:`, echtzeitKarte) relance les requêtes du chat toutes les 30 à
 //  60 s, d'où la chaîne au clic.
-//  Ce banc juge, pour un chantier de 6 Kästen :
+//  Ce banc juge, pour un chantier de 18 Kästen (≈ la trace de prod), magasin à +300 ms par aller :
 //   ① plus AUCUN `get` unitaire d'une clé chat:konv:* : les fragments partent
 //      ENSEMBLE (un `getViele`) ;
-//   ② la durée ne s'additionne plus (magasin à +60 ms par aller) ;
+//   ② la durée ne s'additionne plus (18 × 300 ms avant) ;
 //   ③ les MÊMES messages, dans le même ordre (comparaison profonde avec la
 //      lecture d'avant, fragment par fragment).
 //  Périmètre (M4 h1oy) : la FAÇON DE LIRE seulement ; les écritures (alsGelesen,
@@ -25,7 +25,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 const alterWindow = globalThis.window;
 afterEach(() => { if (alterWindow === undefined) delete globalThis.window; else globalThis.window = alterWindow; vi.resetModules(); });
 
-const PAUSE = 60;
+const PAUSE = 300;   // comme la prod : ≈ 0,3-0,4 s par aller
 const warte = () => new Promise((r) => setTimeout(r, PAUSE));
 function teamSpeicher(daten) {
   const z = { gelesen: [], viele: [], getViele: 0 };
@@ -38,7 +38,7 @@ function teamSpeicher(daten) {
   return z;
 }
 
-const N = 6;
+const N = 18;   // la trace de prod : ≈ 18 paires en série
 const LEER = { funktion: "", gemeldet: "", abgerechnet: "", auto: "" };
 const kasten = (i) => ({
   titles: ["Probe-Gleisbau", "", "", "", "", "", ""],
@@ -62,7 +62,7 @@ async function welt() {
   planung.planBasisUebernehmen(tag, woche);       // … et la tient pour base (comme aud-d20-g5-002)
   const ids = Array.from({ length: N }, (_, i) => `b_${slug(tag)}_b${i}`);
   ids.forEach((id, i) => daten.set(repo.CHAT_KONV_KEY(id), JSON.stringify({ messages: [
-    { id: `m-${i}`, text: `Nachricht ${i}`, vonId: "m01", vonName: "M01", ts: `2026-11-16T0${i}:00:00.000Z`, gelesenVon: i % 2 ? ["m09"] : [] },
+    { id: `m-${i}`, text: `Nachricht ${i}`, vonId: "m01", vonName: "M01", ts: new Date(Date.UTC(2026, 10, 16, 6, i)).toISOString(), gelesenVon: i % 2 ? ["m09"] : [] },
   ] })));
   z.gelesen.length = 0; z.viele.length = 0; z.getViele = 0;
   return { z, repo, ids, daten };
@@ -86,6 +86,6 @@ describe("HOTFIX 14.11 · les fragments d'un fil de Baustelle se lisent ENSEMBLE
     const { z, repo, ids } = await welt();
     const b = await repo.chatRepository.bilanz(ids[0], "m09");
     expect(z.gelesen.filter((k) => k.startsWith("chat:konv:")), "un get par fragment, en série").toEqual([]);
-    expect(b.ungelesen).toBe(3);   // les messages 0, 2, 4 ne sont pas lus par m09
+    expect(b.ungelesen).toBe(N / 2);   // les messages pairs ne sont pas lus par m09
   });
 });
