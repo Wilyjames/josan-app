@@ -579,3 +579,7 @@ Règle dure du propriétaire : aucun nom de personne dans le dépôt.
 - Même lot : scripts/status-check-e9-trocken.mjs l.29-30 passe aux 2 valeurs. Une règle en SQL = la même en JS.
 - Banc : accepté / autre art refusée (23514) / lignes existantes valides / rejouable / une seule transaction / commentaire posé / e9 vert.
 - Écrivain : allumage (choix de M5, a3-sql est muet). N° 433312 (A.mig, vérifié par CTRL).
+
+## 05:48Z · Hotfix « Plan-Woche nicht übernommen » — DÉCIDÉ (M4 modérateur)
+- Constat : à 05:46:22Z, deux écritures parallèles du même client (42 ms d'écart). La 2e est refusée en kasten_geaendert. C'est un faux conflit avec soi-même. Le défaut est ancien (avant le hotfix lecture-serie).
+- Hotfix demandé à M6 : une seule écriture en vol par tag, une même valeur n'est pas un conflit, nommer la source du double départ. Banc rouge puis vert, staging, CTRL, nav, puis FEU. Accord prod à demander au propriétaire.
