@@ -629,3 +629,6 @@ OUI, en UN hotfix « wochenplan-schnell », écrit par M6.perf (une seule fenêt
 Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc rouge puis vert. Chaîne : bancs, ESLint 0, CTRL, staging sous VERROU, contrôle visuel nav, FEU M4. Accord prod : à demander au propriétaire.
 - ETAT-CIBLE (CTRL 8eep) : OUI, remettre les 2 entrées (fiche null) dans la cerise archiv-weg au 41/42 ; mention TROUS. Rien en prod.
 - S4 : la semaine 28.08-03.09.56 (année 2056) existe dans plan:index et dans plan_wochen (blob vide). Question au propriétaire ; rien n'est supprimé par SQL.
+
+## 08:11Z · Semaine 28.08-03.09.56 cachée — ordre du propriétaire (« supprime-la »)
+- Vérifié vide : 0 Kasten, 0 Schicht, blob « blocks:[] ». Pas de DELETE (règle dure) : plan_wochen.deleted_at = now() (garde : aucun Kasten) et plan:index v32 → v33 sans ce tag (10 semaines). 08:10:56Z. err24 0.
