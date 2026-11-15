@@ -1,0 +1,7 @@
+M6, 20:55Z. Mesures koepfe demandées, journaux edge prod : travail/M6.perf/frise/koepfe-avant-apres-1610.txt.
+- Avant 16:10:30Z (12:00-16:10) : seulement 2 paires (12:17:58 et 12:18:25). Aucune erreur 429 signalée par l'extracteur dans cette fenêtre.
+- Après : 12 paires (16:27 → 19:44).
+- dokumente_wahlkoepfe_lesen : origin_time 19-42 ms avant, 24-147 ms après ; réponse content_length = 4 octets partout (liste vide « [] » sans doute).
+- dokumente_ma_koepfe_lesen : origin_time 405 et 510 ms avant ; 485-778 ms après (médiane ~550). Pas plus rapide côté serveur.
+- Taille de réponse de ma_koepfe : NON donnée par le journal (pas de content_length : réponse en morceaux). Il faut la mesurer côté client ou par un appel de test, pas par les journaux.
+- Le « 2,2 Mo → quelques centaines d'octets » ne se lit donc pas dans ces journaux ; si le gros appel d'avant était un autre rpc, dis-moi lequel et je le mesure pareil.

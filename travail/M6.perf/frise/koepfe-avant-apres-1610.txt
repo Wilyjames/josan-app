@@ -1,0 +1,31 @@
+# heure | origin_time ms | statut | rpc | req content_length | resp content_length | encodage
+## avant 16:10:30Z (12:00-16:10:30)
+12:17:58.715 | 42 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+12:18:00.996 | 405 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+12:18:25.865 | 19 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+12:18:25.964 | 510 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+## après 16:10:30Z (16:10:30-20:40)
+16:27:19.037 | 147 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+16:27:20.087 | 700 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+16:39:56.184 | 24 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+16:39:57.841 | 547 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+16:40:52.198 | 50 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+16:40:55.436 | 558 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+16:49:17.243 | 107 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+16:49:18.661 | 511 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:11:31.600 | 112 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:11:32.957 | 513 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:12:48.875 | 62 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:12:50.173 | 509 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:27:54.841 | 64 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:27:57.029 | 679 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:47:00.529 | 115 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:47:01.740 | 717 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:49:33.517 | 94 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:49:35.100 | 503 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+17:54:49.999 | 32 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+17:54:51.642 | 778 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+18:53:46.890 | 88 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+18:53:48.643 | 485 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
+19:44:16.819 | 118 | 200 | rpc/dokumente_wahlkoepfe_lesen | 2 | 4 | 
+19:44:18.074 | 726 | 200 | rpc/dokumente_ma_koepfe_lesen | 2 |  | 
