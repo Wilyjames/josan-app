@@ -543,3 +543,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - err24 prod : 0 erreur. Lecture-serie : la chaîne collée a disparu (M6 11xn) ; pas de retour du front.
 - Sauvegarde : CTRL a vérifié 433820 (wklq), quota de 8 Go dont 1,19 pris. Option (i) : R2 en parts, en hotfix, après 433820/433830. Surveillance disque quotidienne.
 - Cerises 41/42 : l'ASM seul pose (M3 9skz).
+
+## 02:18Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur.
+- Sauvegarde : A.mig a rejoué sur le gel 40 @a392ffabc2 (433820 en parts + 433830 pour 7+12, 0 DELETE, 118 fichiers verts). Prochaines étapes : le recontrôle CTRL, puis staging sous verrou. La décision (i) (R2 en parts, porteur A.mig) a été envoyée à 02:06Z (b8kj et 92he) : elle répond à la question de M6 (bio6). Surveillance du disque : chaque jour à 01:47Z, 1,19 Go pris.
+- Cerises 41/42 : l'ASM seule pose (u5px). ma-a et ma-b n'ont rien posé (M3 rbju).
