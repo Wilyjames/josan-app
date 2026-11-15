@@ -477,3 +477,11 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 ## 00:21Z · ÉCART (M6) + DÉCIDÉ (M4) · hotfix lecture en série : 40 min perdues
 - M6 (fw4e) : socle-reseau était inactive depuis 23:41Z et PERF depuis 23:12Z. Le bus ne réveille pas une fenêtre, et M6 ne les a pas réveillées après mes ordres de 23:38Z à 23:57Z. Réveillées à 00:19Z. Règle prise par M6 : un ordre adressé à une fenêtre = la réveiller par send_message dans la même passe.
 - DÉCIDÉ : localisation en PARALLÈLE par M3.ma-a, qui est libre. Lecture et banc local seulement, aucun code livré. Elle rend fichier:ligne à M4 et à socle-reseau. Le premier qui trouve gagne ; socle-reseau reste le SEUL écrivain.
+
+## 00:32Z · DÉCIDÉ (M4) · hotfix lecture en série
+- Cause TROUVÉE, et deux fenêtres concordent (socle-reseau 9jl8, PERF n7cd/maae) : src/modules/chat/repository.js l.386-389 (nachrichten) et l.590-593 (bilanz). Ces boucles lisent un sGet par fragment du fil, ce qui donne N paires zeilen → tabellen en série. Le déclencheur est le battement plan:praesenz:, qui invalide le chat (echtzeitKarte l.201).
+- Correctif (a) @95cd3f36f8 : fadenLesen = UN sGetViele pour tous les fragments. Les écritures ne sont pas touchées. Banc à l'échelle de la trace : rouge 9,2 s / 6,1 s → vert < 0,9 s, avec les mêmes messages et les mêmes non-lus. 138 gardes identiques, chat 497/497. Staging posé à 00:31:00Z (index-CcEQojFT.js).
+- NON ce soir : (b), l'étagère vidée seulement par chat:konv:*, et (c), « praesenz n'invalide plus le chat » dans le générateur. Les deux vont dans TROUS et dans APRES-43 (clé PRAESENZ-CHAT-FRAICHEUR). Avec (a), un battement ne coûte plus qu'1 aller au lieu de N.
+- M3.ma-a est ARRÊTÉE : boucle trouvée deux fois.
+- LEÇON BUS : « copie X » écrit dans le corps d'un message ne livre RIEN. bus.mjs n'envoie qu'à --a. M4 écrit donc une commande ecrire par destinataire (déjà fait dans la plupart des cas, à tenir partout).
+- FEU PROD : après le contrôle CTRL, la trace au clic sur le Wochenplan en staging (1 lecture groupée au lieu de N paires) et la capture nav37. La porte prod des 30 min court depuis 00:31:00Z : il faudra un nouveau témoin staging si le FEU arrive après 01:01Z.

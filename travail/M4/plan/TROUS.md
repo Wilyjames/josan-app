@@ -97,3 +97,6 @@ Règle du propriétaire (22:31Z) : tout est sur abgerechnet als, sauf la Doppels
 
 ## ARCHIV-ENTFERNEN (23:47Z, ordre du propriétaire)
 Retirer complètement l'archivage des semaines. Côté client : archivierteWochen, archivKvSperre et ohneArchiv dans planung.js (f820bc97a4), et le geste « archivieren ». Côté config : la clé read_from planung:woche_archivieren. Côté serveur : le Schreibschutz 20261112431170, retiré par une nouvelle migration. Aucune donnée effacée. La clé est « aus » depuis le 14.11 à 23:20:13Z : le code est inerte d'ici là.
+
+## PRAESENZ-CHAT-FRAICHEUR (00:32Z, M4)
+(b) chat/repository.js l.356 : vider l'étagère seulement sur une écriture chat:konv:*. (c) echtzeitKarte : plan:praesenz: ne doit plus invalider les requêtes du chat. La correction se fait dans le GÉNÉRATEUR, sinon la régénération l'écrase. Hors du hotfix lecture-serie : le correctif (a) suffit à la vitesse.
