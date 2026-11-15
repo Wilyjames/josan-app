@@ -554,3 +554,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T07:09:20Z · archiv-weg posé en staging et prod par M4 sans registre VERROU ni CTRL avant (4e geste hors registre)
 - 20261115100000/100100 posés 06:47:54Z, numéros hors NUMEROS. Effet : 41 et 42 entiers sous la tête prod. 100100 éteint aussi trg_74_chat_archiv (cycle du chat) : à confirmer par le propriétaire.
 - lies_zeile allumé en prod (115/116) par M4 06:58Z, hors registre VERROU (M4 dit : accord du propriétaire).
+
+## 2026-11-15T07:27:36Z · 41 @f150aaddcb poussé avec echtzeit-karte --check « veraltet » (VW-05 : state:kaskade_journal + ["verwaltung"])
+- Déclaré par l'ASM ; corrigé au 41 @174ae37ea0 (1 ligne de src/lib/echtzeitKarte.js ; --check « aktuell » vérifié par CTRL ; E64 0).
+- Part CTRL : mon verdict CONFORME de 07:24Z sur f150aaddcb a été donné SANS lancer --check. Règle : --check à chaque tête contrôlée, sans exception.
