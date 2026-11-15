@@ -39,7 +39,7 @@
 //  comme avant (absente/refusée/sans `ganz` : plus redemandée).
 //  Bank : src/__tests__/lot-b2/lotb2-koepfe-delta-pglite.test.js
 // ============================================================
-import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
+import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken, kopfBasisGeneration } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 export const KOPF_FICHE_RPC = "dokumente_kopf_stand_fiche";   // K4-WELLE (20261031099600)
@@ -87,7 +87,7 @@ async function holenSeit(rpc, konto) {
     geraetGefragt = konto;
     try { const g = await kopfBasisLaden(konto); if (g && !(basis && basis.konto === konto) && kontoAktuell() === konto) basis = g; } catch { /* le chemin d'avant */ }
   }
-  const b = basis && basis.konto === konto && basis.zug != null ? basis : null;
+  const b = basis && basis.konto === konto && basis.zug != null ? basis : null; const generation = kopfBasisGeneration();   // 15.11 (verdict CTRL) : la génération de l'appareil AVANT la requête — une sortie pendant le vol la fait avancer
   for (const zug of b ? [b.zug, null] : [null]) {
     const { data, error, status } = await rpc(KOPF_SEIT_RPC, { p_zug: zug });
     if (error) {
@@ -101,7 +101,7 @@ async function holenSeit(rpc, konto) {
     else if (zug != null) liste = mischen(b, data);
     if (!liste || !Number.isInteger(data.n) || data.n < 0) continue;   // le delta ne colle pas : lecture entière
     const ids = liste.map((k) => (k && typeof k === "object" ? String(k.id) : null));
-    basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null; if (basis && !(b && b.zug === basis.zug)) kopfBasisMerken(basis);   // 15.11 : gardée sur l'appareil quand le zug a bougé
+    basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null; if (basis && !(b && b.zug === basis.zug) && kontoAktuell() === konto) kopfBasisMerken(basis, { generation });   // 15.11 : gardée sur l'appareil quand le zug a bougé — jamais pour un compte qui n'est plus connecté (réponse arrivée après la sortie)
     const out = { liste, n: data.n, version: data.version, am: data.am };
     letzter = { version: out.version, data: out, am: Date.now(), konto };
     return out;

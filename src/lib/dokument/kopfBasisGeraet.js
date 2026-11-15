@@ -57,6 +57,10 @@ let backend;   // undefined = pas encore demandé ; null = pas de magasin
 const magazin = () => { if (backend === undefined) { try { backend = idbBackend(); } catch { backend = null; } } return backend; };
 
 let wartet = null;   // { basis, uhr } — la dernière base à garder (une écriture à la fois, la plus récente gagne)
+//  Verdict du contrôle (15.11) : LA GÉNÉRATION. Chaque sortie (`kopfBasisVergessen`) la fait avancer. Une base
+//  née d'une requête partie AVANT la sortie porte l'ancienne génération : elle n'est ni programmée, ni écrite.
+let generation = 0;
+export const kopfBasisGeneration = () => generation;
 
 const brauchbar = (b, konto, jetzt) => !!b && typeof b === "object" && konto != null && b.konto === konto
   && Number.isInteger(b.zug) && b.zug >= 0
@@ -77,15 +81,17 @@ export async function kopfBasisLaden(konto, jetzt = Date.now()) {
 }
 
 /** Garde `basis` sur l'appareil, après une courte pause (la plus récente gagne). Ne jette jamais. */
-export function kopfBasisMerken(basis, { pause = KOPF_BASIS_PAUSE_MS, jetzt = () => Date.now() } = {}) {
+export function kopfBasisMerken(basis, { pause = KOPF_BASIS_PAUSE_MS, jetzt = () => Date.now(), generation: gen = generation } = {}) {
   const m = magazin();
   if (!m || !basis || basis.konto == null || !Number.isInteger(basis.zug)) return false;
+  if (gen !== generation) return false;   // née avant une sortie
   if (wartet) { clearTimeout(wartet.uhr); wartet = null; }
   const e = { basis, uhr: null };
   e.uhr = setTimeout(() => {
     if (wartet !== e) return;
     wartet = null;
-    Promise.resolve().then(() => m.schreiben({ konto: basis.konto, zug: basis.zug, ids: basis.ids, liste: basis.liste, am: jetzt() })).catch(() => null);
+    if (gen !== generation) return;   // une sortie a eu lieu depuis : rien ne s'écrit
+    Promise.resolve().then(() => (gen !== generation ? null : m.schreiben({ konto: basis.konto, zug: basis.zug, ids: basis.ids, liste: basis.liste, am: jetzt() }))).catch(() => null);
   }, pause);
   wartet = e;
   return true;
@@ -93,6 +99,7 @@ export function kopfBasisMerken(basis, { pause = KOPF_BASIS_PAUSE_MS, jetzt = ()
 
 /** La session part : rien ne reste sur l'appareil, et une écriture en attente ne part plus. */
 export function kopfBasisVergessen() {
+  generation += 1;
   if (wartet) { clearTimeout(wartet.uhr); wartet = null; }
   const m = magazin();
   if (!m) return Promise.resolve(false);

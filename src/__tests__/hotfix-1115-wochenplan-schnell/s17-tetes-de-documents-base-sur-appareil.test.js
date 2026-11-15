@@ -120,6 +120,36 @@ describe("s17 · la base du delta des têtes survit à un rechargement", () => {
     expect(gate.split("spiegelVergessen();").length - 1).toBe(3);   // partout où le miroir part, la base part
   });
 
+  it("⑦ la réponse arrive APRÈS la déconnexion : la base de l'ancien compte n'est pas écrite (verdict du contrôle)", async () => {
+    vi.useFakeTimers();
+    const m = magazin(); geraet._kopfBasisBackend(m); neuLaden();
+    const s = server(KOEPFE, 7);
+    let frei; const tor = new Promise((r) => { frei = r; });
+    const langsam = async (name, args) => { await tor; return s.rpc(name, args); };
+    const lesung = kopfStandLesen({ rpc: langsam });
+    await vi.advanceTimersByTimeAsync(5);
+    konto = null;                                   // la personne se déconnecte pendant que la lecture est en vol
+    expect(await geraet.kopfBasisVergessen()).toBe(true);
+    frei(); await lesung;
+    await vi.advanceTimersByTimeAsync(geraet.KOPF_BASIS_PAUSE_MS + 10);
+    expect(m.schreibungen).toBe(0);
+    expect(m.wert).toBe(undefined);
+  });
+
+  it("⑧ une écriture programmée AVANT la sortie ne part plus après (génération), même si son minuteur a survécu", async () => {
+    vi.useFakeTimers();
+    const m = magazin(); geraet._kopfBasisBackend(m);
+    const gen = geraet.kopfBasisGeneration();
+    expect(geraet.kopfBasisMerken({ konto: "konto-a", zug: 1, ids: ["a"], liste: [{ id: "a" }] })).toBe(true);
+    await geraet.kopfBasisVergessen();
+    expect(geraet.kopfBasisGeneration()).toBe(gen + 1);
+    expect(geraet.kopfBasisMerken({ konto: "konto-a", zug: 1, ids: ["a"], liste: [{ id: "a" }] }, { generation: gen })).toBe(false);   // une base née avant la sortie
+    await vi.advanceTimersByTimeAsync(geraet.KOPF_BASIS_PAUSE_MS + 10);
+    expect(m.schreibungen).toBe(0);
+    const q = readFileSync(new URL("../../lib/dokument/kopfStand.js", import.meta.url), "utf8");
+    expect(q).toContain("if (basis && !(b && b.zug === basis.zug) && kontoAktuell() === konto) kopfBasisMerken(basis, { generation });");
+  });
+
   it("⑥ sans magasin (navigation privée, node) : rien n'est gardé, rien ne tombe", async () => {
     geraet._kopfBasisBackend(null); neuLaden();
     const s = server(KOEPFE, 7);
