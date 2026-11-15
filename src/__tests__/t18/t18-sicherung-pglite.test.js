@@ -31,7 +31,7 @@ import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSup
 import { verschluesseln, entschluesseln, schluesselAus } from "../../../scripts/sicherung/krypto.mjs";
 import { buendelPruefen } from "../../../scripts/sicherung/exportieren.mjs";
 import { wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstellen.mjs";
-import { aufbewahrung } from "../../../scripts/sicherung/aufbewahrung.mjs";
+import { aufbewahrung, DB_REGEL } from "../../../scripts/sicherung/aufbewahrung.mjs";
 
 const DIR = "supabase/migrations";
 const NEU = "20261113432690_t18_sicherung_taeglich_und_aussen.sql";
@@ -122,13 +122,28 @@ describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
     const n = (await q1(quelle, "select public.sicherung_aufbewahrung_markieren('2026-11-12') n")).n;
     expect((await q1(quelle, "select count(*)::int n from public.sicherungen")).n).toBe(vorher);
     const aktiv = (await quelle.query("select split_part(source_key,'|',2) t from public.sicherungen where art::text='taeglich' and archiviert_am is null order by 1")).rows.map((r) => r.t);
-    const js = aufbewahrung(tage, "2026-11-12");
+    // ACTE A.mig 15.11.2026 (hotfix 20261113433830, décision M4 255g 01:53Z) : la BASE garde 7 + 12 depuis
+    //   433830 (la règle JS de la base = aufbewahrung(…, DB_REGEL)) ; sans 433830, 30 + 12 comme avant.
+    //   Aucune assertion retirée : le cas 30 + 12 reste vérifié tel quel quand 433830 n'est pas dans le monde.
+    const MIT_433830 = fs.existsSync(path.join(DIR, "20261113433830_sicherung_aufbewahrung_7_12.sql"));
+    const js = aufbewahrung(tage, "2026-11-12", MIT_433830 ? DB_REGEL : undefined);
     expect(aktiv).toEqual(js.behalten);
     expect(n).toBe(js.archivieren.length);
-    // 30 jours (2026-10-14 … 2026-11-12) + le 1er de chaque mois de 2025-12 à 2026-10 (11) ; 2026-11-01 est déjà dans les 30.
-    expect(js.behalten.length).toBe(41);
-    expect(js.behalten).toContain("2025-12-01");
-    expect(js.behalten).not.toContain("2025-11-01");
+    if (!MIT_433830) {
+      // 30 jours (2026-10-14 … 2026-11-12) + le 1er de chaque mois de 2025-12 à 2026-10 (11) ; 2026-11-01 est déjà dans les 30.
+      expect(js.behalten.length).toBe(41);
+      expect(js.behalten).toContain("2025-12-01");
+      expect(js.behalten).not.toContain("2025-11-01");
+    } else {
+      // 7 jours (2026-11-06 … 2026-11-12) + le 1er de chaque mois de 2025-12 à 2026-11 (12).
+      expect(js.behalten.length).toBe(19);
+      expect(js.behalten).toContain("2025-12-01");
+      expect(js.behalten).toContain("2026-11-01");
+      expect(js.behalten).not.toContain("2025-11-01");
+      expect(js.behalten).not.toContain("2026-11-05");
+    }
+    // la règle du compartiment R2 (défaut) reste 30 + 12, quelle que soit la base
+    expect(aufbewahrung(tage, "2026-11-12").behalten.length).toBe(41);
     // une seconde passe n'archive rien de plus
     expect((await q1(quelle, "select public.sicherung_aufbewahrung_markieren('2026-11-12') n")).n).toBe(0);
   });
