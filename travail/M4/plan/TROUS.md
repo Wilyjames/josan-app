@@ -121,3 +121,6 @@ scripts/v10/lauf4/kontrollen.mjs : la fiche durchfuehrungRepository.setzen n'a p
 
 ## NOMS-MONDE-IDS (15.11 05:07Z, M4)
 Après le gel 41 : (a) les identifiants venus de datensatz.json (monde VT2609) qui contiennent un prénom ; (b) les ~585 noms de famille dans baustelle/baustelleKey/sid/id de kontrollen.mjs. Il faut vérifier que ce sont bien des noms de Baustelle ou de client, et non des personnes. Puis étendre namen-rollen.mjs aux prénoms seuls (registre APRES-43).
+
+## VW-02-FICHIER-BUS-DANS-LE-DEPOT (15.11 05:34Z, M5, avis CTRL a3in §3)
+travail/M4/lignes/T41/VW-02-medizinSicht.txt est un fichier du bus entré dans le DÉPÔT avec la cerise VW-02. Il est gardé pour que la cerise reste identique. Vérifié par M5 : 39 lignes, 0 nom, 0 secret. À retirer du dépôt APRÈS le gel 41, par un commit de ménage.
