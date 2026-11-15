@@ -116,5 +116,5 @@ L'export R2 sicherung_export_buendel met toutes les tables dans un seul jsonb, e
 ## NOMS-KONTROLLEN-DREHBUCH (03:26Z, M4)
 kontrollen.mjs (41, l.2448-2453) contient des prénoms venus du Drehbuch. Il faut les remplacer par des rôles ou des ids, et régénérer.
 
-## KONTROLLEN-SETZEN-DOPPEL (15.11 04:55Z, M6.DIAG, décision M6 40c7 3c)
+## KONTROLLEN-SETZEN-DOPPEL (15.11 04:49Z, M6.DIAG, décision M6 40c7 3c)
 scripts/v10/lauf4/kontrollen.mjs : la fiche durchfuehrungRepository.setzen n'a pas de bloc doppel ; le générateur le nomme (bericht.kontrollFaktenFehlen = 1 : « durchfuehrungRepository.setzen#DOUBLE CLICK (fiche sans bloc doppel) »). Pas un rouge de banc. Non touché au gel 41. Pour le 43 : mesurer le comportement du double clic à la porte (src/modules/durchfuehrung/repository.js), puis écrire le bloc doppel avec sa source. Écrivain : DIAG.
