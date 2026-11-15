@@ -537,3 +537,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T03:33:06Z — CTRL : noms de personnes dans controle/SUIVI.md (l.862, commit ef4bf4fc1f « M4 CTRL », 14.11 vers 16:47Z)
 - Fait : une ligne de SUIVI, écrite par le poste CTRL, citait des noms de personnes. M4 l'a retirée à 03:26Z (80e069b3e4). L'historique reste tel quel : pas de réécriture, pas de force-push (décision M4 qpf3).
 - Règle : aucun nom de personne dans controle/, même pour dire « absent » ou « démo ». Avant chaque commit de controle/, relire le diff à la recherche de noms.
+
+## 2026-11-15T04:56:41Z — M6.CTRL : condition fausse dans mon avis moxb ③ (einsteigen#RÜCKWEG)
+- Fait : j'ai demandé que le bloc rueckweg cite « Symmetrisches Tor: loeschen ». DIAG a montré que le registre apparie par ressemblance de NOM : loeschen (toute la Fahrt) n'est pas le retour d'einsteigen ; le vrai retour est aussteigen. Retiré à 04:56:41Z, avant tout geste.
+- Règle : avant d'exiger une source, lire la règle qui la produit (ici gate-sweep.mjs, branche bruder), et pas seulement son libellé.
