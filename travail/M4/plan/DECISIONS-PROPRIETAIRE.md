@@ -797,3 +797,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 20:44Z M4 : NOMS-1 — c1834bcb8c (commentaires). Démo B/C/D traitées comme RÉELLES (question au propriétaire), lot code seul, pas de migration sans pièce. NOMS-A : table von/nach de l import réel → donnée derrière clé AUS (remplissage prod = phrase du propriétaire). G régénéré par l outil, H git mv + 17 citations, mots seuls hors vague.
 
 - 20:54Z M4 : NOMS-1 H abandonné (titre, pas un nom). NOMS-A OUI : clé dispo:import_alias_aus_daten AUS, donnée app_config dispo:import_namen, repli constantes sous AUS, erreur claire sous EIN ; remplissage prod = phrase du propriétaire ; constantes retirées après allumage.
+
+- 20:59Z M4 : B/C/D démo traitées comme réelles : prénom ET nom remplacés (fictifs stables), src/ seulement, branche non cueillie si le propriétaire dit « fictives ».
