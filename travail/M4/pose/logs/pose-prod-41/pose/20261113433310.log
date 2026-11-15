@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433310_b5_urlaubkuerzung_entscheidung.sql
+Contenu  : 145 lignes, dont 90 qui agissent
+Fonctions: urlaubkuerzung_garde
+Registre : 20261113433310 · b5_urlaubkuerzung_entscheidung (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : urlaubkuerzung_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433310 inscrit dans supabase_migrations.schema_migrations, et relu.

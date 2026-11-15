@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql
+Contenu  : 95 lignes, dont 57 qui agissent
+Fonctions: lohnkosten_je_baustelle
+Registre : 20261113433299 · t41_st12_lohnkosten_je_baustelle (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : lohnkosten_je_baustelle existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113433299 inscrit dans supabase_migrations.schema_migrations, et relu.

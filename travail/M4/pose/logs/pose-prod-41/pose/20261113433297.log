@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433297_t41_gf11_reparatur_freigabe_recht.sql
+Contenu  : 39 lignes, dont 12 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433297 · t41_gf11_reparatur_freigabe_recht (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433297 inscrit dans supabase_migrations.schema_migrations, et relu.

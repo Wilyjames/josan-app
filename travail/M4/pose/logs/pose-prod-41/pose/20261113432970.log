@@ -1,0 +1,17 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113432970_e7_k26_notation_dispo_zusammenfassung.sql
+Contenu  : 162 lignes, dont 108 qui agissent
+Fonctions: e7_notation_dispo_schalten, e7_notation_dispo_schalter_folgen
+Registre : 20261113432970 · e7_k26_notation_dispo_zusammenfassung (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : e7_notation_dispo_schalten existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : e7_notation_dispo_schalter_folgen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+LA MIGRATION EST APPLIQUÉE — NE LA REJOUE PAS.
+C'est son INSCRIPTION au registre qui a échoué : production 401: {"message":"Invalid access token"}
+  Elle apparaitra demain comme DETTE DE REGISTRE a la garde des migrations
+  (scripts/v10/balayage/migrations-wache.mjs), qui ne la comptera pas comme un manque.
+  Sortie 1 pour qu'un humain regarde, pas pour qu'une chaine recommence.

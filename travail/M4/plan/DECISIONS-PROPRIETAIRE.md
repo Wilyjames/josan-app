@@ -823,3 +823,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 23:23Z M4 : 42 rouge neuf r29a-funktionsliste (840e7f4d3c, banc IIFE) → VERLAUF corrige le banc (branche à part) ; NAV37 vérifie l écran FunktionsListe en local ; si l écran casse → correctif d app, le 42 attend.
 
 - 2026-11-15T23:24:35Z · PHRASE DU PROPRIÉTAIRE : « Mets le train 41 en production ». Pose par M4, verrou pris.
+
+- 23:33Z M4 : TRAIN 41 EN PRODUCTION (prod front 23:31:13Z, 15 migrations 23:25-23:28Z). Incident registre 432970 (401 passager) réparé sans rejeu. err24 +2 = 0.

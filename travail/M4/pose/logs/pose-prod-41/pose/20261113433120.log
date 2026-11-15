@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433120_d6_ist_person_zuordnen.sql
+Contenu  : 187 lignes, dont 130 qui agissent
+Fonctions: ist_person_zuordnen
+Registre : 20261113433120 · d6_ist_person_zuordnen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : ist_person_zuordnen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113433120 inscrit dans supabase_migrations.schema_migrations, et relu.

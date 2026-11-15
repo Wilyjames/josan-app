@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig41/supabase/migrations/20261113433305_p26_kvs_azkeinstellungen.sql
+Contenu  : 63 lignes, dont 35 qui agissent
+Fonctions: kvs_azkeinstellungen, kvs_azkeinstellungen_paritaet
+Registre : 20261113433305 · p26_kvs_azkeinstellungen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : kvs_azkeinstellungen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : kvs_azkeinstellungen_paritaet existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433305 inscrit dans supabase_migrations.schema_migrations, et relu.
