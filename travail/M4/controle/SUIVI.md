@@ -1402,3 +1402,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Équivalence lue ligne à ligne. Empreinte : mêmes lignes que kv_zeilen_abdruck2 (daten non nul et pas JSON null), même entrée md5 (teil, eintrag_id, daten::text). Liste : mêmes lignes que kvl_teil (JSON null inclus, filtre teil avec coalesce ''), même ordre (rang de form.o, puis eintrag_id collate C), '[]' si rien. Texte jsonb::text : même normalisation.
 - s13 et 17 autres fichiers pglite de la porte/des migrations : 182/182. Mesures de M3.urgence en staging : md5 de toutes les réponses identique, err24 0.
 - Numéro 100300 : à confirmer par A.mig (NUMEROS.md). Retour : rejouer la section ④ de 20261103120910.
+
+## 13:31Z · 41 @1e604d3b43 (cerises ciblées de la lenteur) — CONFORME ; SM-15b NAV37 CONFORME ; 100300 numéro confirmé (A.mig)
+- 2bd47e22d0 = ee547eee35, 1d7a5ecda0 = b17e98cc9a, 412943f53c = 4f39795d54 : patch-ids égaux.
+- 1e604d3b43 ← 78667294d8, conflit en fin de storage.js : mêmes lignes +/-, sauf une ligne vide ajoutée en moins (sans effet). GRUPPEN_PARALLEL en fin de fichier, après le bloc O3 du 41 ; 3543 → 3545 lignes. E64 0, 0 assertion retirée, echtzeit à jour ; dossier wochenplan-schnell 11 fichiers 55/55.
+- Pas encore au 41 : 8030adcf8f, cfe3aceb18 (pas encore en prod). Ils iront en cerises s'ils passent en prod avant le staging du 41.
+- DIAG peut régénérer gate-sweep sur 1e604d3b43 ; je contrôlerai que seuls des numéros de ligne changent.
