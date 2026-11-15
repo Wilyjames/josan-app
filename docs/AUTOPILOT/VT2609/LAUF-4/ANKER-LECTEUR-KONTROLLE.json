@@ -2408,6 +2408,14 @@
     "quoi": "le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage())"
    },
    "vocabulaire": "fiche"
+  },
+  "durchfuehrung.krank-df-zuruecknehmen": {
+   "proposition": "resolu",
+   "anker": [
+    "df.zuruecknehmen"
+   ],
+   "motif": "L’APP PORTE DEJA CETTE ANCRE. Le lecteur écrit « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » : c’est le bouton « ↩ Feststellung zurücknehmen » de la ligne d’un constat tranché, `data-anker=\"df.zuruecknehmen\"` dans `<div data-anker=\"einsatzleiter-durch-zuruecknehmen\">` (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:587-588). Depuis ba04-8 (c6d43e3407, gel 39), ce même bouton retire aussi la Krankmeldung krank-df d’un constat « nicht durchgeführt — krank » (porte abwesenheitTor.ausDurchfuehrungErledigen, Grund Pflicht) : il n’y a pas de second bouton. Le nom `durchfuehrung.krank-df-zuruecknehmen` n’est ni une ancre du code ni un nom de fiche : il a été écrit par le générateur des contrôles au gel 39 (88723899cf, « les trois portes sans fiche ») pour 8 citations de 4 gestes. CONSTAT : resté sans décision depuis le 14.11, d’où le rouge ⑪ de leser-anker-uebertragen ; décidé le 15.11.2026 (M3.urgence, ordre du propriétaire : « ce rouge doit également être corrigé »).",
+   "vocabulaire": "nom-du-code"
   }
  },
  "ce_qui_reste": {
