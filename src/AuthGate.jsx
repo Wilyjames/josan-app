@@ -725,7 +725,7 @@ export default function AuthGate() {
     // y en a toujours un d'allumé). Le choix est rangé AVANT la porte : la
     // session qui naît le trouve déjà.
     if (!weltGueltig(mode)) { setInfo(""); setErr(tt("Bitte zuerst „Mitarbeiter“ oder „Disposition“ wählen.")); return; }
-    weltRef.current = merkbareWelt(email, mode); weltMerken(email, mode);
+    weltRef.current = merkbareWelt(email, mode); weltMerken(email, mode); if (startTor.current) startTor.current.anmeldung();   // 15.11 : une connexion fraîche efface le tampon d'inactivité (lib/sitzungStartTor.js)
     setErr(""); setInfo(""); setBusy(true);
     let antwortDa = false;
     clearTimeout(anmeldeUhr.current);

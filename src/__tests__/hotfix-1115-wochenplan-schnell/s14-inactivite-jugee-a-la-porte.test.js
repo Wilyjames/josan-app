@@ -83,6 +83,21 @@ describe("s14 · le tampon d'inactivité échu se juge à la porte", () => {
     expect(tor.zu()).toBe(false);
   });
 
+  it("⑥ une connexion par mot de passe efface le vieux tampon : la session qui naît entre (réserve du contrôle)", async () => {
+    const m = magazin(stempel("konto-a", JETZT - SITZUNG_FRIST_MS - 60_000));
+    let schluesse = 0;
+    const tor = sitzungStartTor({ speicher: m, jetzt: () => JETZT, schliessen: () => { schluesse += 1; } });
+    expect(tor.pruefen(null)).toBe(null);            // session tombée : l'écran de connexion, le vieux tampon est resté
+    tor.anmeldung();
+    expect(m.hat(STEMPEL_KEY)).toBe(false);           // le garde monté ne le trouvera pas non plus
+    const s = sitzung("konto-a");
+    expect(tor.pruefen(s)).toBe(s);
+    await ruhe();
+    expect(schluesse).toBe(0);
+    const q = readFileSync(new URL("../../AuthGate.jsx", import.meta.url), "utf8");
+    expect(q).toContain("weltMerken(email, mode); if (startTor.current) startTor.current.anmeldung();");
+  });
+
   it("⑤ la porte d'entrée passe les DEUX lectures du démarrage par ce verdict", () => {
     const q = readFileSync(new URL("../../AuthGate.jsx", import.meta.url), "utf8");
     expect(q).toContain("supabase.auth.getSession().then(startTor.current.durch).then(({ data }) => {");
