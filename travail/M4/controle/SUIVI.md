@@ -1377,3 +1377,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 12:55Z · épingle C1 bac4bc72ba (m4/t41-27b-c1-1115) CONFORME
 - Parent 3aaf77858c. 1 ligne de banc remplacée : le décor porte ziel {tab, block, tag}, et les 2 assertions restent identiques. E64 0. 50/50 (sans elle : 49/50). À poser au 41.
 - 78667294d8 en prod à 12:50:30Z : couvert par mon verdict de 12:51Z (CONFORME, 6jfk).
+
+## 13:03Z · décision a) 8030adcf8f (bilan chat « unsicher ») — VERDICT OUI, garder tel quel
+- Ce n'est pas ma proposition v5gy (absence retenue avec une durée), mais la règle est plus sûre : elle n'enregistre aucune absence. Elle reprend la réponse que donnerait la porte des lignes.
+- Preuve SQL (20261103120910, kv_zeilen_lesen) : « fehlt » ⇔ pas de ligne app_state, ou value null (l.30-31) ; refus de droit → « verweigert » (app_state_lesbar = même décision que la RLS du bilan SECURITY INVOKER). Le client lit déjà les clés du domaine des lignes par la porte des lignes en premier, et une clé « fehlt » ne repart pas (liesZeile.js, 4f39795d54). Le bilan qui ne rend aucune ligne donne donc la même réponse que la porte.
+- Rien n'est mis en mémoire : un fil créé par un collègue réapparaît au prochain bilan (1 appel). Mon critère « vu après le délai » est tenu, sans délai.
+- Cas limite de M3.urgence (domaine au repos côté client) : zeile(k) faux → « unsicher » → relu comme avant. Le seul écart possible est un domaine éteint ENTRE le bilan et la lecture : même fenêtre que la course d'avant, et app_state reste la source des miroirs de tables.
+- Erreur du bilan : elle remonte comme avant (throw). s11 : rouge 5/6 sans, 6/6 avec. modules/chat + bancs du bilan : 598/598. E64 0, 0 assertion retirée.
