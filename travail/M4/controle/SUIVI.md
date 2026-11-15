@@ -1384,3 +1384,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Rien n'est mis en mémoire : un fil créé par un collègue réapparaît au prochain bilan (1 appel). Mon critère « vu après le délai » est tenu, sans délai.
 - Cas limite de M3.urgence (domaine au repos côté client) : zeile(k) faux → « unsicher » → relu comme avant. Le seul écart possible est un domaine éteint ENTRE le bilan et la lecture : même fenêtre que la course d'avant, et app_state reste la source des miroirs de tables.
 - Erreur du bilan : elle remonte comme avant (throw). s11 : rouge 5/6 sans, 6/6 avec. modules/chat + bancs du bilan : 598/598. E64 0, 0 assertion retirée.
+
+## 13:05Z · 41 @d27c5584ea (KS-04 ×2, SM-15b, épingles urgence-1410 ③ / rollenlisten ⑥ / C1) — CONFORME
+- Patch-ids égaux : 2195c01e52 = bc6b633842, f2fffc59ea = 8b16b09145, b541d054f2 = 2a3dd1067c, d27c5584ea = bac4bc72ba. E64 0.
+- 2 expect retirés = 2 épingles remplacées 1 pour 1 (urgence-1410 l.79 ; rollenlisten ⑥ l.114 : même compte 2, nouvelle forme T05).
+- SM-15b fd2b3b62c2 : ancienne ligne unique à 3aaf77858c (1), nouvelle unique à d27c5584ea (1), ancienne disparue (0) ; styles.js 21440 = 21440. Le contrôle d'écran NAV37 reste à faire.
+- echtzeit --check à jour. 8 bancs (touchés + jd-band/SM-15) : 164/164.
+- RESTE pour le 41 : DIAG gate-sweep ; cerises ciblées ee547eee35, b17e98cc9a, 4f39795d54, 78667294d8 (+ 8030adcf8f après sa prod) ; NAV37 sur SM-15b ; delta du passage complet.
