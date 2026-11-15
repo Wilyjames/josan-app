@@ -623,3 +623,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Prods 14:54:45Z (ec0440f349 : LN, démo, tampon) et 15:02:20Z (edcf72863f Kraftstoff) ; err24 +15 = 0 pour les deux. err24 0,6 h : 0.
 - 546b574955 (têtes des Dokumente en IndexedDB, « Corrige tt » du propriétaire) : CTRL renforcé + relecture K3/K4/B2, puis staging/prod.
 - 41 : cerise obligatoire 4fc48f80e6 (100200) OUI ; registres DIAG en cours.
+
+### M4 synchro 15:53Z
+- 546b574955 + 3b16047f4d (têtes Dokumente en IndexedDB) : défaut joue corrigé, CTRL en cours.
+- Frise 13 : pas de régression (reconnexion après 25 min, 6,8 s depuis le token).
+- 41 : fait a) = instrument (remède DIAG OUI) ; fait b) en instruction ; branche w-kw44-dispo (données de plan de prod) → question posée au propriétaire.
+- err24 : 429 (trop de requêtes) à 15:52Z, refait au prochain passage.
