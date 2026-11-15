@@ -329,6 +329,19 @@ async function fragmenteVon(konvId) {
 async function fadenIds(konvId) {
   return [konvId, ...(await fragmenteVon(konvId))];
 }
+/** HOTFIX 14.11.2026 (lecture en série au clic Wochenplan, ordre du propriétaire) —
+ *  les magasins des fils d'UNE conversation, lus ENSEMBLE : un `sGetViele` pour tous
+ *  les fragments (mêmes versions, miroir et file que `sGet`), au lieu d'un `sGet`
+ *  attendu par fragment (N Kästen = N paires porte des lignes → blob, en série).
+ *  Un fil seul : le `sGet` d'avant. Lecture groupée tombée : chaque fil par `sGet`,
+ *  en parallèle. LECTURE seulement : les portes d'écriture relisent fil par fil. */
+async function fadenLesen(ids) {
+  const einzeln = () => Promise.all(ids.map(async (id) => ({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) })));
+  if (ids.length < 2) return einzeln();
+  let werte;
+  try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
+  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } }));
+}
 
 /** Les messages de plusieurs magasins de fil, dédoublonnés par id. */
 function zusammenLegen(speicher) {
@@ -394,10 +407,7 @@ const kv = {
     const vorrat = vorratNehmen(konvId);   // AUD-D20-G5-002 : lu par lot à l'instant (voir plus haut)
     const schonGelesen = vorrat ? await vorrat : null;
     if (schonGelesen) return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(schonGelesen)));
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
     return mitPaletteFaden(konvId, sortNachrichten(zusammenLegen(speicher)));
   },
   async senden(konvId, msg) {
@@ -598,10 +608,7 @@ const kv = {
 
   // n°485 : le badge compte la conversation entière, celle que le fil montre.
   async bilanz(konvId, michId) {
-    const speicher = [];
-    for (const id of await fadenIds(konvId)) {
-      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
-    }
+    const speicher = await fadenLesen(await fadenIds(konvId));   // hotfix 14.11 : les fragments ensemble, plus en série
     return chatBilanz(zusammenLegen(speicher), michId);
   },
   /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
