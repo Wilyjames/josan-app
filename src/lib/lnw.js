@@ -1022,6 +1022,6 @@ export { ZU_ERGAENZEN_TEXT };
 function berlinHeuteIso(heute) {
   const h = txt(heute);
   if (/^\d{4}-\d{2}-\d{2}$/.test(h)) return h;
-  try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  try { const m = Math.floor(Date.now() / 60000); if (berlinHeuteIso.m !== m) { berlinHeuteIso.f = berlinHeuteIso.f || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); berlinHeuteIso.w = berlinHeuteIso.f.format(new Date()); berlinHeuteIso.m = m; } return berlinHeuteIso.w; }   // HOTFIX 15.11 (lenteur LN) : le formateur est bâti UNE fois et le jour de Berlin relu une fois par minute d'horloge (le jour ne change qu'à une minute ronde), plus un Intl.DateTimeFormat neuf par ligne de Schicht
   catch { return isoDay(new Date()); }
 }
