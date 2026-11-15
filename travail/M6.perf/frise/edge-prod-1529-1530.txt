@@ -1,6 +1,8 @@
 15:29:40.980 GET | 200 | /rest/v1/rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000
+15:29:41.057 POST | 204 | /auth/v1/logout?scope=local
 15:29:41.059 GET | 200 | /rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000
 15:29:41.061 GET | 200 | /rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000
+15:29:44.697 POST | 200 | /auth/v1/token?grant_type=password
 15:29:44.899 GET | 200 | /rest/v1/rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000
 15:29:44.905 GET | 200 | /rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000
 15:29:44.906 GET | 200 | /rest/v1/profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.<v>
@@ -23,9 +25,10 @@
 15:29:48.622 POST | 200 | /rest/v1/rpc/kv_zeilen_lesen
 15:29:48.644 POST | 200 | /rest/v1/rpc/kv_tabellen_lesen_versioniert
 15:29:48.648 POST | 200 | /rest/v1/rpc/waechter_uhr_stand
+15:29:48.649 POST | 200 | /rest/v1/rpc/dispo_gruppe_seit_lesen
 15:29:48.650 POST | 200 | /rest/v1/rpc/audit_probe_lage
-15:29:48.737 GET | 200 | /rest/v1/app_state?select=key,value,version,updated_at&key=in.(foto:<x>
 15:29:48.737 POST | 200 | /rest/v1/rpc/kv_zeilen_lesen
+15:29:48.737 GET | 200 | /rest/v1/app_state?select=key,value,version,updated_at&key=in.(foto:<x>
 15:29:48.749 GET | 200 | /rest/v1/app_state?select=key,value,version,updated_at&key=in.(foto:<x>
 15:29:48.764 POST | 200 | /rest/v1/rpc/smart_relais_lage
 15:29:48.766 POST | 200 | /rest/v1/rpc/dokumente_koepfe_stand_seit
