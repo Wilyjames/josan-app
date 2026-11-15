@@ -1572,3 +1572,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 17:38Z — 42 @1ee2f2dad1 (ASM oas3) : CONFORME
 - Tête 42 = exactement 1ee2f2dad1, la branche DIAG des registres que j'ai contrôlée (rytd). Avance rapide depuis 449b0eb087.
+
+## 17:48Z — 42 : DIAG m6/diag-t42-w3-1115 (1ee2f2dad1..7294b39e48) : CONFORME ; A.mig 433850 (a524259c07) : CONFORME
+- DIAG : 7 commits, bancs seuls (7 fichiers de test), E64 = 0. expect : 3 retirés = 3 remplacés 1 pour 1 (littéraux T05), +1 attente neuve (reklamation). Banc à 7294 : 8 fichiers (+ r311), 118/118.
+- A.mig : 1 migration (greffe du corps : 2 × 40001 → PT409, garde si motif ≠ 2) + 1 banc. 0 DELETE/TRUNCATE/DROP hors commentaire ; grant/revoke comme 433120. Banc 7/7 ; sans la migration 4/7 rouges.
+- Avis CTRL sur ⑪ (kv_blob_aus_trg, commentaire « jamais 40001 ») : (a) greffe qui réécrit le commentaire, avec banc. Pas (b) : affaiblir le banc est refusé.
+- Passage 41 : les rouges de tr.000-014 (sur 3aaf) n'étaient pas encore classés. Rejeu des 60 fichiers rouges du passage, seuls, sur 643d et prod : en cours.
