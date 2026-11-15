@@ -1345,3 +1345,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 11:39Z : prod A3 ff9364274e CONFORME a posteriori (s6 rouge sans, App.jsx lignes égales) ; 7e cerise obligatoire.
 - 11:42Z : UK ×5 41 @ccec5f29ac CONFORME (patch-id ×5, t6u 2700) ; befunde-01 rouge connu jusqu'à gate-sweep.
 - 11:46Z : PN-08 + acea05ef76 CONFORME (à blanc au 41 : k4 3/3) ; écart d'ordre g5ks sans effet.
+- 11:52Z : prod carte 9f6868d3eb CONFORME a posteriori (s8 rouge sans, 1808/1808) ; réserve S01 (collision sautée si envoi au blur) ; 8e cerise.
