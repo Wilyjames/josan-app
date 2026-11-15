@@ -257,7 +257,7 @@ export function schichtenVergleich(alt, neu) {
 const woerter = (v) => t(v).toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
 const wortSchluessel = (v) => woerter(v).sort().join(" ");
 
-export function namenZuordnen(week, mitarbeiter) {
+export function namenZuordnen(week, mitarbeiter, tabellen = null) {   // NOMS-A : `tabellen` = namenTabellen(…) ; null = les constantes (repli)
   const fiches = (mitarbeiter || []).filter((m) => m && t(m.name) && t(m.id));
   const exakt = new Map(), umgestellt = new Map();
   for (const m of fiches) {
@@ -297,8 +297,8 @@ export function namenZuordnen(week, mitarbeiter) {
       if (!roh) continue;
       if (t(x[idFeld])) { melden(roh, "schon-entschieden", { name: roh, id: x[idFeld] }); continue; }
       //  06.11.2026 : décidé sans fiche, ou laissé ouvert — rien n'est relié.
-      if (istOhneFiche(roh)) { melden(roh, "ohne-fiche", null); continue; }
-      if (istOffenBleiben(roh)) { melden(roh, "mehrdeutig", null); continue; }
+      if (tabellen ? literalIn(tabellen.ohneFiche, roh) : istOhneFiche(roh)) { melden(roh, "ohne-fiche", null); continue; }
+      if (tabellen ? literalIn(tabellen.offenBleiben, roh) : istOffenBleiben(roh)) { melden(roh, "mehrdeutig", null); continue; }
       const e = exakt.get(norm(roh)) || [];
       if (e.length === 1) { x[feld] = t(e[0].name); x[idFeld] = e[0].id; melden(roh, "gleich", e[0]); continue; }
       const u = umgestellt.get(wortSchluessel(roh)) || [];
@@ -338,9 +338,9 @@ export function namenZuordnen(week, mitarbeiter) {
 //  proche) ne change pas : c'est le « tu zuordnen au nom à quoi ça fait
 //  allusion dans l'app » du même ordre.
 // ============================================================
-export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true } = {}) {
+export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true, tabellen = null } = {}) {
   const probe = JSON.parse(JSON.stringify(week));
-  const bericht = namenZuordnen(probe, mitarbeiter);
+  const bericht = namenZuordnen(probe, mitarbeiter, tabellen);
   const neueFiches = [], verknuepft = [], offen = [], keineNamen = [], ohneFiche = [];
   const ziel = new Map(); // nom brut normalisé → fiche
   const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
@@ -380,3 +380,44 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true 
   })));
   return { neueFiches, verknuepft, offen, keineNamen, ohneFiche };
 }
+
+// ============================================================
+//  NOMS-A (train 44, décision M4 cgu2, 15.11.2026) — LES 4 TABLES DE NOMS
+//  DE L'IMPORT SORTENT DU CODE, DERRIÈRE UN INTERRUPTEUR.
+//  read_from["dispo:import_alias_aus_daten"] = "an" : les tables viennent de
+//  la ligne app_config « dispo:import_namen » (JSON versionné, version 1) et
+//  les constantes ci-dessus ne servent plus. AUS (défaut) : les constantes,
+//  mot pour mot (repli). EIN sans donnée valable : erreur claire, l'import
+//  s'arrête — jamais de retour silencieux au repli. Les constantes restent
+//  dans le code jusqu'à l'allumage. Remplir la donnée en prod est un UPDATE
+//  qui demande la phrase du propriétaire. Fiche : docs/schalter/dispo-import-alias-aus-daten.md
+// ============================================================
+export const IMPORT_ALIAS_SCHALTER = "dispo:import_alias_aus_daten";
+export const IMPORT_NAMEN_KEY = "dispo:import_namen";
+export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key in ('read_from', 'dispo:import_namen')";
+
+/** Les 4 tables : sous AUS les constantes (repli), sous EIN la donnée validée. */
+export function namenTabellen(daten, an) {
+  if (!an) return { namenEntschieden: NAMEN_ENTSCHIEDEN, fichesAnlegen: FICHES_ANLEGEN, ohneFiche: OHNE_FICHE, offenBleiben: OFFEN_BLEIBEN };
+  const fehler = (w) => { throw new Error(`${IMPORT_NAMEN_KEY} : ${w} — Import gestoppt (${IMPORT_ALIAS_SCHALTER} ist EIN).`); };
+  if (!daten || typeof daten !== "object" || Array.isArray(daten)) fehler("Daten fehlen");
+  if (daten.version !== 1) fehler(`Version ${daten.version} unbekannt`);
+  const liste = (k) => (Array.isArray(daten[k]) ? daten[k] : fehler(`Feld ${k} fehlt`));
+  const ne = liste("namenEntschieden"), fa = liste("fichesAnlegen"), of = liste("ohneFiche"), ob = liste("offenBleiben");
+  if (!ne.every((n) => n && typeof n === "object" && t(n.von) && t(n.nach))) fehler("namenEntschieden : von/nach fehlt");
+  if (!fa.every((f) => f && typeof f === "object" && t(f.name))) fehler("fichesAnlegen : name fehlt");
+  if (![...of, ...ob].every((s) => typeof s === "string" && t(s))) fehler("ohneFiche/offenBleiben : Text erwartet");
+  const fr = (a) => Object.freeze(a.map((x) => (x && typeof x === "object" ? Object.freeze({ ...x }) : x)));
+  return Object.freeze({ namenEntschieden: fr(ne), fichesAnlegen: fr(fa), ohneFiche: fr(of), offenBleiben: fr(ob) });
+}
+
+/** Les lignes de IMPORT_KONFIG_SQL ([{ key, value }]) → les 4 tables. Aucune ligne = AUS. */
+export function namenTabellenAusZeilen(zeilen) {
+  const wert = (k) => { const z = (zeilen || []).find((r) => r && r.key === k); if (!z) return null; try { return typeof z.value === "string" ? JSON.parse(z.value) : z.value; } catch { return undefined; } };
+  const rf = wert("read_from");
+  const an = !!(rf && typeof rf === "object" && rf[IMPORT_ALIAS_SCHALTER] === "an");
+  return namenTabellen(an ? wert(IMPORT_NAMEN_KEY) : null, an);
+}
+
+/** Le même test que `istOhneFiche`/`istOffenBleiben`, sur une liste donnée. */
+export const inNamenListe = (liste, roh) => literalIn(liste || [], roh);
