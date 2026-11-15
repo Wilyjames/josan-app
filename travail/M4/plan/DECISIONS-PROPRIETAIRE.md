@@ -660,3 +660,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - Ordre du propriétaire : « Enlève la fonction de l'historique, enlève-la complètement ». Question posée : jusqu'où ? Réponse du propriétaire : « App seulement » — la trace automatique du serveur (audit sur 146 tables, paie comprise) RESTE.
 - Phrase : « J'autorise la mise en prod de l'arrêt complet de l'historique de l'app ». Front 10:08:51Z, clé 10:08:58Z (md5 98055159… → 2dea098a…). Rien d'effacé. Rallumer = retirer la clé.
 - Cerise OBLIGATOIRE au 41 et au 42 : 85b3a441c0 (avec la clé ETAT-CIBLE si m2-t12 l'exige).
+
+## 10:23:06Z · PROD FAITE — les 2 réglages de vitesse allumés
+- Phrase du propriétaire : « J'autorise l'allumage des deux réglages de vitesse ». read_from pwa:neuladen_nur_fremder_build=an et versions_tout:gezielt=an, staging 10:22:50Z, prod 10:22:52Z (md5 2dea098a… → 4a20a02f…). Écart déclaré : pas d'attente entre staging et prod.
+- M3.urgence (Fable, session_016ocQJZqZtppXgpdFT2hZ5E), ordre du propriétaire : la chaîne des 15 kv_zeilen_lesen du chat à l'ouverture. PERF ne code pas ce point.
