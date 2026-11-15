@@ -517,3 +517,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - err24 prod 0,6 h : 0 erreur.
 - Hotfix lecture en série : socle-reseau et PERF étaient inactives, faute de réveil (M6 fw4e). Réveillées à 00:19Z. M3.ma-a est ajoutée en parallèle pour la localisation seulement (objectif 00:50Z).
 - Dokumente clos ; l'écart de lecture de CTRL est corrigé (sj4j).
+
+## 00:55Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 0.
+- Lecture-serie : l'élargissement est en cours chez socle-reseau, RENDU visé 01:50Z. nav37 (fuen) : écran identique au gel 40, 0 défaut. Mais la lecture groupée n'a pas tourné dans son monde (0 fragment). → OUI au semis LOCAL avec fragments, pour la capture finale. La capture se fait en local, pas sur staging : je l'accepte, c'est la règle du propriétaire.
+- 01:30Z passé : la vérification du run sicherung-taeglich est à faire à la prochaine synchro.
+- M3 et M5 : en veille.
