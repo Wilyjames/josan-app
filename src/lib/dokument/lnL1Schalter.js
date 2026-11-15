@@ -9,7 +9,7 @@
 //                         son Hinweis, au lieu de « Sakra ».
 //  Fiches : docs/schalter/ln-folge-ln.md, docs/schalter/ln-digital-hinweis.md.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../schalterKarte.js";   // 14.11 · VERLAUF n°4 (M5, un seul écrivain) : src/lib reste PUR — la carte entre par le lecteur que l'app pose (backendFlag → schalterLeserSetzen, T40), jamais par un import de backendFlag. Même valeur dans l'app, comme P76.
 
 export const LN_FOLGE_LN_SCHALTER = "ln:folge_ln";
 export const LN_DIGITAL_HINWEIS_SCHALTER = "ln:digital_hinweis";
