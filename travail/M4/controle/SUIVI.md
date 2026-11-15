@@ -1312,3 +1312,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 05:36:02Z : VW-18 41 @236aab66ff / 42 @5c9942f08a CONFORME ; 41 ⊄ 42 (frères) → fusion demandée ; ESLint anzJ neuf → écrivain. n471 : je m'aligne sur M6 (l'ASM complète).
 - 05:42:41Z : 433312 @999897c881 NON CONFORME (script e9 JS absent ; M02 manifeste rouge neuf). n471 c3f84a0426 CONFORME. Fusion 41→42 @a09429a478 vide, CONFORME.
 - 05:43:59Z : ALERTE couverture T41 (blb0) : 12 items jamais posés ni contrôlés + PN-07 partiel ; UK-09 433298 < 433300 en prod. Décision M4/M6 demandée avant le gel 41.
+- 05:58:14Z : 433312 @a9d3a8b219 CONFORME. Hotfix plan-doppel (M4 39wy) confié à PERF, base 505f518d5d : RENDU attendu, contrôle CTRL avant staging. DIAG prénoms : 17 dans 9 fiches (mesure corrigée), prêt à blanc.
