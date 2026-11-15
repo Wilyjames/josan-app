@@ -26,7 +26,7 @@ E4-13-TABLE-ZUSCHLAGSREGELN | voir TROUS.md § « E4-13-TABLE-ZUSCHLAGSREGELN (2
 E4-04-CONTRAT-SANS-VERLAUF | voir TROUS.md § « E4-04-CONTRAT-SANS-VERLAUF (21:13Z, M4, mesuré par M5/r-paie-39) » | après 43 | — | inscrit
 VW-05-REPRISE-AU-CLIC | voir TROUS.md § « VW-05-REPRISE-AU-CLIC (22:08Z, M4, signalé M5/s-noms37) » | après 43 | — | inscrit
 ABGERECHNET-PARTOUT | voir TROUS.md § « ABGERECHNET-PARTOUT (22:45Z, M4, audit DIAG qptq) » | après 43 | — | inscrit | ANNULÉ 23:17Z : vide = même nom (propriétaire) ; la paie est inchangée ; reste à vérifier que chaque lecteur prend abgerechnet sinon gemeldet
-ARCHIV-ENTFERNEN | voir TROUS.md § « ARCHIV-ENTFERNEN (23:47Z, ordre du propriétaire) » | après 43 | — | inscrit
+ARCHIV-ENTFERNEN | voir TROUS.md § « ARCHIV-ENTFERNEN (23:47Z, ordre du propriétaire) » | après 43 | — | SORTI 15.11 : hotfix sur ordre du propriétaire
 PRAESENZ-CHAT-FRAICHEUR | voir TROUS.md § « PRAESENZ-CHAT-FRAICHEUR (00:32Z, M4) » | après 43 | — | inscrit
 WAECHTER-UHR-MA2-GARDE-3-4 | voir CTRL qfqq (15.11 01:30Z) : banc A23 ③ ④, garde 120510 | après 43 | A.mig | inscrit
 ST-21b | en-tête de Wirtschaft caché sous 1300 px (M5 owmc, 15.11 02:43Z) ; pas une régression ; derrière un switch AUS | après 42 | M5 | inscrit

@@ -588,3 +588,9 @@ Règle dure du propriétaire : aucun nom de personne dans le dépôt.
 - Phrase du propriétaire : « J'autorise la mise en prod du hotfix Plan-Woche. » (puis « Mets la correction on teste »).
 - m4/hotfix-1115-plan-doppel @c46feaf0f4 : staging 06:01:36Z, prod 06:02:12Z, index-Dqgk32tU.js, err24 0. Cerise au 41 et au 42.
 - Lenteur : mesure PERF demandée (326 requêtes/min à l'ouverture ; double aller-retour kv_zeilen_lesen → kv_tabellen_lesen).
+
+## 06:20Z · ORDRES DU PROPRIÉTAIRE (15.11, 07:10–07:20 Berlin) — DÉCIDÉ
+Mots du propriétaire : « Supprime tout ce qui est enregistrement dans le code. Tout ce qui est archivage. Supprime. » et « Même ce que tu as fait … je ne veux pas ». Il a précisé (question M4) : « L'archivage des semaines » + « La sauvegarde de nuit ». L'historique (Verlauf) RESTE.
+1. Hotfix Plan-Woche RETIRÉ : la prod est revenue à 505f518d5d (staging 06:14:15Z, prod 06:14:46Z, index-CyIsCD3u.js, err24 0). PAS de cerise de c46feaf0f4 au 41 ni au 42. La branche reste, pour mémoire.
+2. Sauvegarde de nuit ARRÊTÉE : cron « sicherung-taeglich » désactivé (cron.alter_job active=false ; aucune ligne supprimée), staging (job 23) puis prod (job 18) à 06:19:46Z. Le hotfix 433820+433830 est ANNULÉ (pas de prod, pas de cerise). L'export R2 en parts est ANNULÉ. Les fonctions sicherung_* restent dans la base : papierkorb_frist_leeren s'en sert avant de vider la corbeille.
+3. ARCHIVAGE DES SEMAINES (Wochenplan, T21) : à SUPPRIMER du code, en HOTFIX, maintenant (ordre du propriétaire : il passe avant la règle des trains). Il sort d'APRES-43. Périmètre : le client (planWocheArchiv.js, archivKvSperre, ohneArchiv, WOCHE_ARCHIVIERT_TEXT, l'écran et la clé planung:woche_archivieren) et le serveur, par une migration qui retire les contrôles d'archive (t21 402100, 431170, a2m 432890). Pas de DELETE de données. Le Kraftstoff-Wochenarchiv, les archives de documents et le Verlauf ne sont PAS touchés.
