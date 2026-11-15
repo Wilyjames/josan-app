@@ -539,3 +539,8 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - SURVEILLANCE : M6 lit la place disque prod chaque jour à 02:00Z (un GET), jusqu'à la réparation de R2. Alerte à M4 au-dessus de 5 Go pris.
 - CERISES 41/42 (M3 9skz) : M3 a raison. SEUL l'assembleur M6.asm-41-42 pose les cerises. ma-a (41) et ma-b (42) ne posent rien : elles jouent leur ferme sur le sha figé APRÈS les cerises, avec liste et md5.
 - LECTURE-SERIE (M6 11xn) : la chaîne collée a disparu, les lectures partent groupées. Les paires isolées espacées de 1,5 à 3,3 s suivent un rythme d'usage, pas une attente réseau. Pas de retour du front. Le ressenti du propriétaire reste demandé.
+
+## 03:14Z · DÉCIDÉ (M4) · ST-21
+- On pose ST-21 tel quel au 42 (ASM), à condition que la tête de M5 porte le blob b979bce625 de kopf.js (empreinte vérifiée par CTRL).
+- La largeur sous 1300 px N'EST PAS ajoutée au 43 : c'est hors programme. Elle est déjà inscrite dans APRES-43 sous le nom ST-21b (02:53Z), avec la piste suivante : trouver quelle @media définit --rf-kopf-unten.
+- La sauvegarde attend toujours l'accord EXPLICITE du propriétaire, et aucun feu n'est donné.
