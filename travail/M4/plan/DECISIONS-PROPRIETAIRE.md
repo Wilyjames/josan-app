@@ -799,3 +799,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 20:54Z M4 : NOMS-1 H abandonné (titre, pas un nom). NOMS-A OUI : clé dispo:import_alias_aus_daten AUS, donnée app_config dispo:import_namen, repli constantes sous AUS, erreur claire sous EIN ; remplissage prod = phrase du propriétaire ; constantes retirées après allumage.
 
 - 20:59Z M4 : B/C/D démo traitées comme réelles : prénom ET nom remplacés (fictifs stables), src/ seulement, branche non cueillie si le propriétaire dit « fictives ».
+
+- 21:17Z M4 : 44 ROLLEN @0ba29f945b CONFORME ; réserve tamis fuel → (b) retiré (comportement exact). 42 : 3 réserves NAV37 (motif date manquante, 9 px DatumFeld, motif parcours.baustelle) corrigées au 42 par VERLAUF, visuel NAV37 après.
