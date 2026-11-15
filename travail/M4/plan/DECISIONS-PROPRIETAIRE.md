@@ -793,3 +793,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 19:49Z M4 : noms de personnes — inventaire 647 fichiers / ~20 500 occ. / 118 noms réels (démo comprise). 43 inchangé. NOMS-1 au 44 : app+démo+chemin masqué (47), écrivain unique liaison-m3, garde comportement + visuel. Puis bancs, scripts, docs, registres (berichtigung). Pas de réécriture git.
 
 - 20:28Z M4 : TRAIN-44 OUVERT par le propriétaire (« super il faut déjà commencer le 44 également ») : NOMS-1 (47 fichiers, liaison-m3) + ROLLEN-VRAIS-DROITS (10 Stellen → rechtOderStandard, a2-droits). Registre TRAIN-44.txt.
+
+- 20:44Z M4 : NOMS-1 — c1834bcb8c (commentaires). Démo B/C/D traitées comme RÉELLES (question au propriétaire), lot code seul, pas de migration sans pièce. NOMS-A : table von/nach de l import réel → donnée derrière clé AUS (remplissage prod = phrase du propriétaire). G régénéré par l outil, H git mv + 17 citations, mots seuls hors vague.

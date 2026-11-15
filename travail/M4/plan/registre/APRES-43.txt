@@ -33,3 +33,5 @@ ST-21b | en-tête de Wirtschaft caché sous 1300 px (M5 owmc, 15.11 02:43Z) ; pa
 NAMEN-ROLLEN-PRENOMS | étendre namen-rollen.mjs (B12) aux prénoms seuls + revue TROUS « NOMS-MONDE-IDS (15.11 05:07Z) » | après 43 | DIAG | inscrit
 ROLLEN-VRAIS-DROITS | les 10 Stellen où un droit pend à un nom de rôle, classées au 42 (DIAG 6d9e6bce9e) → rechtOderStandard, relecture a2-droits (M4 15.11 18:48Z) | après 43 | — | inscrit
 PURGE-NOMS (vagues) | précisé 15.11 19:49Z : NOMS-1 = app 38 + démo 8 + chemin masqué (47) au 44 ; puis bancs, scripts, docs, registres ; inventaire travail/M5/T43/inventaire-noms.txt | 44+ | M1.liaison-m3 | inscrit
+NOMS-MOTS-SEULS | 227 mots seuls (186 ambigus), 49 791 occ. ; jamais à l aveugle, cas par cas (M5 p7ya, inventaire-noms-2.txt) | après 44 | — | inscrit
+NOMS-A | table von/nach de wocheErsetzenPlan.js (import réel) → donnée derrière clé AUS ; remplissage prod = phrase du propriétaire | 44 | à désigner par M5 | ouvert
