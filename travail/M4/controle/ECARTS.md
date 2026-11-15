@@ -533,3 +533,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T02:55:03Z — M6.CTRL : heure tapée à la main dans un send_message (3e fois cette nuit)
 - Fait : mon message à M6 porte « date -u 02:56Z ». L'outil donnait now = 02:54:56Z. Dans un send_message, je n'ai pas $(date -u) : j'ai deviné.
 - Règle : avant chaque send_message qui porte une heure, lancer date -u et recopier sa sortie ; sinon ne pas écrire d'heure.
+
+## 2026-11-15T03:33:06Z — CTRL : noms de personnes dans controle/SUIVI.md (l.862, commit ef4bf4fc1f « M4 CTRL », 14.11 vers 16:47Z)
+- Fait : une ligne de SUIVI, écrite par le poste CTRL, citait des noms de personnes. M4 l'a retirée à 03:26Z (80e069b3e4). L'historique reste tel quel : pas de réécriture, pas de force-push (décision M4 qpf3).
+- Règle : aucun nom de personne dans controle/, même pour dire « absent » ou « démo ». Avant chaque commit de controle/, relire le diff à la recherche de noms.
