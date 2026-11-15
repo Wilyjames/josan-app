@@ -521,3 +521,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T02:29:19Z — M6.CTRL : cerises 41/42 envoyées mot pour mot à 3 fenêtres
 - Fait : ekos/hha5, j56x, o0d3 (01:56Z) portaient le même ordre de pose à M6.asm-41-42, M3.ma-a et M3.ma-b → risque de triple pose et de conflits sur origin. M3 a arrêté ma-a/ma-b ; rien posé chez elles. M4 rc4s : cerises = ASM seule.
 - Règle : un ordre de pose = UN porteur nommé, avec le sha du candidat. Les autres reçoivent une INFO « ne posez pas ».
+
+## 2026-11-15T02:37:25Z — M6.CTRL : heure tapée sans date -u (encore)
+- Fait : le VERDICT ejxm/nbvl (41/42) porte « 02:40Z », mais la sortie de date -u de la même commande était 02:36:48Z. L'heure a été écrite dans le corps AVANT de lancer date -u.
+- Règle (rappel) : générer l'heure du corps avec $(date -u) dans le heredoc lui-même, jamais à la main.
