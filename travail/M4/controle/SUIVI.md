@@ -1290,3 +1290,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Disque : sans R2 aucune photo vidée (A.mig rj04, M6 fd8h) ; M4 rc4s : option (i) R2 en parts, sous 7 j.
 - Lecture-série prod : chaîne collée disparue ; 10 paires isolées (1,5–3,3 s) à expliquer (trace navigateur).
 - hha5 : résolution ASM au 41 (2 conflits de contexte) → OUI sous conditions.
+- 2026-11-15T02:34:58Z : staging sauvegarde CONFORME (39r3), verrou GARDÉ pour la prod. Condition : en prod, la preuve se fait PART PAR PART (empreinte par part + somme des anzahl). Ne pas recoller event_log en un seul jsonb : à environ 284 Mo et plus, ça dépasse la limite de 256 Mo.
