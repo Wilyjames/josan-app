@@ -781,3 +781,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 18:44Z M4 : 41 — CTRL rejoue 3650 fichiers (tr.000-014) sur 643d au lieu de 3aaf (~2 h). Le 41 passe avant le 42 ; pas de jeu complet 42 en parallèle. B9 @8bad710ec4 CONFORME.
 
 - 18:48Z M4 : 42 — DIAG @77d8efdcd3 (13 commits) CONFORME. B8 : 10 lignes classées (au lieu de 3), acceptées ; relecture a2-droits des 10 au lot APRÈS-43 (vrais droits).
+
+- 19:10Z M4 : 42 — p26 ③ : E4 433680 (inscription KERN, voulue) gagne sur P26 ; acte 1 pour 1 par A.mig (égalité exacte). backup-portee rouge au 42 seul → DIAG lecture seule. Règle : echtzeit --check dans tout CONFORME qui touche une clé de requête.
