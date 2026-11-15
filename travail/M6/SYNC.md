@@ -216,3 +216,7 @@
 - socle-reseau nq4i : tête @2afc6828d9, lignes égales, kontrollen ① vert, 0 rouge neuf (159 fichiers, 3 rouges = base).
 - M4 nv7c : hotfix ÉLARGI (ma-a : plan:index et plan:week relus par fil, 44 lectures/11 semaines) → m-hf4 (8q1l) à socle-reseau, réveillée. Preuve = voie (c) : banc + staging sous verrou + nav37 (locale si pas de compte) + FEU + preuve dans les journaux prod. Retour front 5fc8653fd6 prêt.
 - Écarts acceptés par M4 ; règle : avant tout staging, jouer aussi les bancs qui citent des lignes.
+
+## 00:48Z (date -u 00:47:37Z)
+- socle-reseau : @2afc6828d9 rendu « prêt » mais n'avait pas lu m-hf4 (8q1l, élargissement M4) → relancé par send_message.
+- nav37 : capture LOCALE (règle propriétaire : jamais le staging), semis local avec fragments lancé sur le gel 40 ; attend la tête finale.
