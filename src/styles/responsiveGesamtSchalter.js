@@ -25,12 +25,12 @@ import { schalterAn } from "../data/backendFlag.js";
 export const R311_SCHALTER = "ui:responsive_gesamt";
 export const R311_ATTR = "data-r311";
 
-/** `true` si la clé est allumée. Standard AUS, et une lecture qui jette = AUS. */
+/** « true » si la clé est allumée. Standard AUS, et une lecture qui jette = AUS. */
 export function responsiveGesamtAn() {
   try { return schalterAn(R311_SCHALTER) === true; } catch { return false; }
 }
 
-/** Pose l'attribut si la clé est allumée. Rend `true` si la feuille devient vivante. */
+/** Pose l'attribut si la clé est allumée. Rend « true » si la feuille devient vivante. */
 export function responsiveGesamtEinsetzen(doc = typeof document !== "undefined" ? document : null) {
   if (!responsiveGesamtAn()) return false;
   if (!doc || !doc.documentElement) return false;
