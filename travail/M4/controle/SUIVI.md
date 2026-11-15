@@ -1303,3 +1303,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 04:02:32Z : echtzeitKarte 41 @2f3789476b / 42 @c2831fff72 CONFORME (--check vert ×2, ESLint 0, P04 tombés, 0 neuf). Leçon : l'ASM ne reçoit pas le bus ; un ordre urgent passe par M6 (send_message).
 - 04:03:18Z : pré-verdict ln-a @fc0cbebf0b CONFORME (2 fichiers, borne 305→306 OUI M4, 0 nom) → ASM pose.
 - 04:15:17Z : VW-03+VW-04 41 @7ef8e16aa2 / 42 @fb20253bb5 CONFORME ; VW-04-ProfilMaquette à poser après ln-a.
+- 04:28:56Z : ln-a 41 @d5a4b4339f / 42 @4767e64050 CONFORME ; VW-04-ProfilMaquette 41 @2d5d6d13f8 / 42 @4aa0aaf025 CONFORME (VW-04 complet). Conditions du gel 41 : engendrés dans l'ordre DIAG, kontrollen --pruefen sortie 0, echtzeit --check.
