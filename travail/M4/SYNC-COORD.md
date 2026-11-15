@@ -575,3 +575,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 03:58Z · M4 modérateur (synchro)
 - echtzeitKarte régénéré au 41 @2f3789476b et au 42 @c2831fff72 (--check vert). L'ASM pose ensuite VW-03/04, ln-a et ST-21. Sauvegarde : attente du propriétaire.
+
+## 04:10Z · M4 modérateur (synchro)
+- err24 prod : 0 erreur (warning de jeton expiré). VW-03 et VW-04 sont posés au 41 @7ef8e16aa2 (M5). La 3e pièce, ProfilMaquette, est demandée après ln-a. Sauvegarde : attente du propriétaire.
