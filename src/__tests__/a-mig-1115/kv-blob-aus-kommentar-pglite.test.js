@@ -15,7 +15,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const HF = "20261113433860_kv_blob_aus_trg_kommentar.sql";
+const HF = "20261115100420_kv_blob_aus_trg_kommentar.sql";   // ex-20261113433860 (renumérotée 15.11, M4 20nz : suit E3 100400)
 const ALT = "-- 433660 : PT409 (HTTP 409), jamais 40001 (ZUG5-KOLLISION, 20261103171100)";
 const NEU = "-- 433660 : PT409 (HTTP 409), jamais le code de rejeu serialization_failure (ZUG5-KOLLISION, 20261103171100)";
 let db, hfDa, srcVor;

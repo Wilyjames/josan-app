@@ -1,4 +1,10 @@
 -- =============================================================================
+-- RENUMÉROTÉE 15.11.2026 (A.mig, décision M4 20nz) : ex-20261113433660, jamais posée sous ce numéro. Elle passe
+--   APRÈS 20261115100300 (porte des lignes directe, en prod 13:45:56Z), qui refait kv_zeilen_lesen avec l'ancre 2
+--   (« grund := 'abweichung'; return next; continue; ») DEUX fois : la greffe de kv_zeilen_lesen accepte 1 ou 2
+--   occurrences de l'ancre 2 (l'ancre 1 reste unique) et les greffe toutes. Ordre du dépôt = ordre de pose : un rejeu
+--   à neuf n'efface plus la greffe E3. Le marqueur « 433660 E3 » des corps est gardé tel quel (repère des bancs).
+--   Suivent : 20261115100410 (ex-433670) et 20261115100420 (ex-433860). Banc : t42-sql/e3-blob-aus ⑤ ⑥.
 -- 20261113433660 · E3 (A.mig, 14.11.2026, train 42) — ZEILE-C « BLOB AUS » je domaine KERN, INERTE.
 -- Reprise de 20261101570100_zeile_c_blob_aus + 20261101570150_zeile_c_blob_aus_delta (branche
 -- feat/r3638-zeile-c @e66c82e88d, jamais posées), réunies en UN fichier (corps finaux du DELTA), sur les
@@ -485,7 +491,8 @@ begin
   for i in 1 .. array_length(v_paare, 1) loop
     v_n := (length(v_def) - length(replace(v_def, v_paare[i][1], ''))) / length(v_paare[i][1]);
     if v_n = 0 then raise notice '433660 : ancre % de kv_zeilen_lesen absente dans ce monde — rien greffé', i; return; end if;
-    if v_n <> 1 then raise exception '433660 : ancre % de kv_zeilen_lesen trouvée % fois (attendu : 1)', i, v_n using errcode = 'P0001'; end if;
+    -- 100400 (15.11, M4 20nz) : 20261115100300 (en prod) porte l'ancre 2 DEUX fois (chemin direct + ancien) ; replace() greffe les deux
+    if v_n <> 1 and not (i = 2 and v_n = 2) then raise exception '433660 : ancre % de kv_zeilen_lesen trouvée % fois (attendu : 1, ou 2 pour l''ancre 2)', i, v_n using errcode = 'P0001'; end if;
   end loop;
   for i in 1 .. array_length(v_paare, 1) loop
     v_def := replace(v_def, v_paare[i][1], v_paare[i][2]);
