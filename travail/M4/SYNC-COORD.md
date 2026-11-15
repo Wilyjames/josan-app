@@ -672,3 +672,9 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 42 : visuel C11/C12/B10 — NAV37 bloquée, relancée ; repli DIAG à 20:45Z.
 - Prod : err24 0 ; téléphone 0 paire.
 - Écart M4 : heure d'ouverture du 44 annoncée au propriétaire sans date -u (21:37 au lieu de ~21:28 Berlin), avouée.
+
+## Synchro M4 21:08Z
+- 41 : rejeu 45/73 à 20:46Z, 0 rouge neuf ; verdict ~22:30Z (M6).
+- 42 : NAV37 revenue, RENDU visuel ~21:15Z.
+- 44 : NOMS-1 c1834bcb8c CONFORME ; H abandonné ; NOMS-A OUI ; B/C/D lancé (prénom + nom, src). Question au propriétaire : démo réelle ou fictive.
+- Perf : trou 2,9 s pas dû à 546b (M3). Prod : err24 0, téléphone 0.
