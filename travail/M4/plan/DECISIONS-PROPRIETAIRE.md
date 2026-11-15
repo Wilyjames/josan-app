@@ -825,3 +825,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-15T23:24:35Z · PHRASE DU PROPRIÉTAIRE : « Mets le train 41 en production ». Pose par M4, verrou pris.
 
 - 23:33Z M4 : TRAIN 41 EN PRODUCTION (prod front 23:31:13Z, 15 migrations 23:25-23:28Z). Incident registre 432970 (401 passager) réparé sans rejeu. err24 +2 = 0.
+
+- 2026-11-15T23:38:58Z · PHRASE DU PROPRIÉTAIRE : « Mets le 42 en production dès que tout est vert ». Portée (M4) : le TRAIN 42 seul, prod SANS nouvelle phrase si TOUTES les gardes sont vertes : (1) passage complet CTRL CONFORME sur l'arbre gelé, 0 rouge neuf non nommé ; (2) LISTE-42 figée par CTRL et confirmée par A.mig (E3 100400→100410→100420 après 100300), 0 DELETE à la pose, 0 paie par SQL ; (3) staging migrations + front, err24 staging +2/+15 = 0 ; (4) contrôle visuel CSS 0 défaut nouveau ; (5) DEMANDE de FEU M6 ; (6) aucun UPDATE app_config, aucun allumage. Une seule garde rouge = on s'arrête et on attend le propriétaire. Ne couvre ni le 43, ni le 44, ni aucun allumage.
