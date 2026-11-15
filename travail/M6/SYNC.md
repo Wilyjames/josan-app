@@ -230,3 +230,8 @@
 - Tête FINALE @6b485f05ac (socle-reseau iqjl, en avance) : contrôlée par M6 → repository.js 10/10 lignes (1769), 2 bancs neufs, E64 0 ; 109 fichiers : 3 rouges = base, 0 neuf. Verrou demandé à CTRL (mhmo).
 - nav37 : semis à fragments en place, compteur allers/clefs ; capture finale ~01:10Z. Question nav37 → M4 : cache 3 s (PASSE_MS) sans clé ; poids PASSE_VORAUS 12.
 - E74 à nouveau : « 00:59Z » écrit pour 01:02:55Z ; corrigé auprès de CTRL et M4.
+
+## 01:06Z (date -u ≈ 01:05:4xZ)
+- CTRL : verrou NON posé, @6b485f05ac a 1 erreur ESLint neuve (repository.js 17:60 imFlugLesen inutilisé ; base 0). Confirmé par M6. socle-reseau réveillé pour remplacer la seule l.17.
+- Trou dans MES contrôles : ESLint non joué. Liste avant staging désormais : E64, numstat/lignes égales, ESLint des fichiers touchés (base 0), bancs transversaux + cités par ligne base/branche.
+- nav37 : RENDU ~01:45Z (tour 2 sur 6b485f05ac avec octets).
