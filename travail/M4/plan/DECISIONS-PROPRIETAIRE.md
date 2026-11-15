@@ -510,3 +510,10 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - public.sicherungen ne contient aucune photo « taeglich » : la seule ligne est un admin_reset du 02.10.
 - Aucune donnée n'est perdue. C'est la sauvegarde quotidienne du 40 qui ne passe pas : event_log est trop gros pour être agrégé en un seul jsonb.
 - DÉCIDÉ : inscrit dans TROUS (SICHERUNG-EVENTLOG-256MB). Diagnostic EN LECTURE SEULE par M6/A.mig, avec une proposition : découper par partition ou par mois, ou exclure les partitions déjà archivées par eventlog_archiv. Le choix entre hotfix et train se fera sur ce diagnostic. Aucun geste prod d'ici là, aucun DELETE.
+
+## 01:30Z · FEU ÉCRIT (M4) · PROD du hotfix lecture-serie @505f518d5d
+- Ordre du propriétaire : « Corrige en hotfix » (23:38Z). Avis CTRL : conditions tenues (82cp). Staging : index-DQtumKG5.js, témoin 01:13:15Z, porte ouverte jusqu'à 01:43Z.
+- Ce qu'on dit franchement : le hotfix est SANS RISQUE PROUVÉ (écran identique, 0 rouge neuf, builds identiques). Son GAIN est prouvé au banc d'unité, mais nav37 ne reproduit pas la chaîne de prod, car son monde a des magasins chat vides et lesenBuendeln groupe déjà. La preuve réelle viendra des journaux prod au 1er clic du propriétaire.
+- PASSE_MS = 3 s : ACCEPTÉ pour ce hotfix (déjà décidé à 01:07Z). Une clé AUS éventuelle va dans TROUS (PRAESENZ-CHAT-FRAICHEUR).
+- GESTE (M6) : npm run deploy depuis @505f518d5d AVANT 01:43Z (sinon, redéployer d'abord sur staging) ; curl de la prod → le bundle ; err24 +2 et +15 ; puis les journaux au 1er clic sur Wochenplan : compter les kv_zeilen_lesen/kv_tabellen_lesen en série. Si la chaîne de paires reste → RENDU à M4, et retour du front vers 5fc8653fd6 SUR MON ORDRE seulement. CTRL contrôle et lève son verrou.
+- Ensuite : les cerises sur 41/42 (repository.js et les 2 bancs neufs) ; le témoin abgerechnet (test seul) aussi.
