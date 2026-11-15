@@ -358,7 +358,7 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "logEreignisKv", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
         tables: { autoritativ: "rpc:verlauf_seite ∪ kv (ancien format, lu encore)", version: "keine (append-only)",
           schreiber: [{ wer: "logEreignis → tabelleAnhaengen", bedingung: "read_from=tables" }], kopie: null, topic: [KV_RT] },
-        code: [{ datei: "src/lib/verlaufTabelle.js", muster: "supabase\\.rpc\\(\"verlauf_seite\"" }],
+        code: [{ datei: "src/lib/verlaufTabelle.js", muster: "porte = \"verlauf_seite\"[\\s\\S]*supabase\\.rpc\\(porte," }],   // 15.11.2026 · VERLAUF (M6 2j4i) — 1 pour 1, même opération, même fichier : H1/W1 (@ae6df3e1dc) a donné une PORTE à cette lecture (`tabelleLesenRoh(..., porte = "verlauf_seite")`, verlaufTabelle.js:171-178), pour que la lecture LARGE passe par verlauf_seite_brut sous EIN. Le motif suit : la porte par DÉFAUT reste verlauf_seite, ET c est elle qui part à l rpc. Plus fort que l ancien motif, qui ne voyait qu un littéral.
       },
     },
     abgleichBeimLesen: null,
