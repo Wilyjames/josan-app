@@ -1252,3 +1252,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 2026-11-15T00:36:34Z — ARRÊT lecture-série (M6 qk93)
 - Rouge neuf lauf4/kontrollen ① sur @95cd3f36f8 (vert 10/10 au gel 40) : le correctif décale des lignes citées. Staging porte cette tête (sans effet écran). Remède : version à lignes égales (PERF), nouvelle tête socle-reseau, staging refait, nav37 rejoué. Pas de FEU avant. Mon verdict conforme est RETIRÉ (ECARTS).
+
+## 2026-11-15T00:52:28Z — passe 00:51Z (M6.CTRL)
+- Tête intermédiaire lecture-série @2afc6828d9 : BASE OK, E64 0, LIGNES ÉGALES (chat/repository.js 1769 = gel 40), 2 fichiers, 0 assertion retirée ; 49 transversaux = base (seul banc-spielen rouge), kontrollen 10/10 (socle-reseau fton). PRÉ-CONTRÔLE CONFORME, mais NON posable : le hotfix est ÉLARGI par M4 (poml : plan:index relu par fil, plan:week par fil, trouvés par ma-a) → tête finale visée 01:50Z.
+- nav37 (ssm9) : écran identique sur 95cd3f36f8, mais la lecture groupée n'est PAS exercée dans son monde (0 fragment) ; elle prépare un semis local avec fragments. Elle n'ouvre pas le staging (règle du propriétaire).
+- Preuve (M4, voie c) : banc à l'échelle ma-a, staging sous verrou CTRL, capture nav37 locale, FEU, preuve réelle dans les journaux prod au 1er clic. Retour du front vers 5fc8653fd6 prêt.
