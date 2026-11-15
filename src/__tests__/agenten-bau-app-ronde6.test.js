@@ -187,7 +187,7 @@ describe("④ le Verlauf de son propre domaine — borné, en lecture seule", ()
     const i = APP.indexOf("export const EIGENE_VERLAUF_DOMAENEN={");
     expect(i).toBeGreaterThan(0);
     const tab = APP.slice(i, APP.indexOf("};", i));
-    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien"]');
+    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien","stammdaten"]');   // AV-18 (t41) : + le domaine stammdaten
     expect(tab, "on n'ouvre que ce que l'audit nomme").not.toContain("material:");
     expect(APP, "la vue globale garde sa garde `allow` (Admin / GF / Teamleiter)")
       .toContain('{view==="verlauf"&&<VerlaufView toast={props.toast}/>}');
