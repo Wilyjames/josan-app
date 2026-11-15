@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./lib/ankunft.js"; import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
+import "./lib/ankunft.js"; import { eigeneMarke, neuladenNoetig, SCHALTER_NUR_FREMDER_BUILD } from "./modules/pwa/neueVersion.js"; import { schalterAn } from "./data/backendFlag.js";   /* HOTFIX 15.11 wochenplan-schnell ① */ import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -123,7 +123,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     // fin de la saisie puis se recharge. Un seul rechargement par annonce.
     let neuladungOffen = false;
     navigator.serviceWorker.addEventListener("message", (e) => {
-      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen) return;
+      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen || !neuladenNoetig({ angekuendigt: e.data.build, eigene: eigeneMarke(document), an: schalterAn(SCHALTER_NUR_FREMDER_BUILD) })) return;   // HOTFIX 15.11 wochenplan-schnell ① : la page tourne déjà sur ce build (réseau d'abord) → pas de second démarrage (modules/pwa/neueVersion.js)
       neuladungOffen = true;
       console.info("[pwa] Neue Version bereit — Neuladen nach der Eingabe", e.data.build || "");
       vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
