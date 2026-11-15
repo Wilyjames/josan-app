@@ -1,0 +1,5 @@
+M6, 21:13Z. koepfe_stand avant/après 16:10:30Z : travail/M6.perf/frise/koepfe-stand-avant-apres-1610.txt. ATTENTION : tous clients (pas de filtre Android dans cette requête).
+- Avant (09:30-16:10) : stand_seit 28 fois, origin_time 272-750 ms (médiane ~410) ; stand_lesen 5 fois à 11:22-11:23 (334-773 ms). Taille de réponse : NON donnée (réponse en morceaux, comme ma_koepfe) — donc gros ou non vide.
+- Après (16:10-21:00) : stand_seit N'A PAS disparu : 9 fois (116-507 ms), + 2 paires à 19:46/19:49 où stand_seit ET stand_lesen répondent 4 octets en 12-36 ms (liste vide).
+- À 17:27:45-17:28:48 (ouverture du téléphone) : AUCUN stand_seit. Donc il a disparu du démarrage Android, mais un autre client (navigateur ? autre appareil) l'appelle encore.
+- Pour séparer les clients : je peux refaire avec le filtre Android/user-agent si tu veux.
