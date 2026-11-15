@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = HOTFIX SICHERUNG 433820+433830 — staging CONFORME 2026-11-15T02:34:58Z, GARDÉ pour la prod (FEU M4)** (posé par M6.CTRL 2026-11-15T02:29:19Z ; @a392ffabc2, base gel 40 5fc8653fd6 ; geste M6 : 2 migrations + 1 photo manuelle + parts relues/recollées (lignes + empreinte event_log) + taille photo + err24 ; prod = FEU M4 seulement)
+**allumage en cours = HOTFIX SICHERUNG 433820+433830 — staging CONFORME 2026-11-15T02:34:58Z, GARDÉ pour la prod ; M4 fq5e 02:53Z : pas de FEU avant l'accord du propriétaire** (posé par M6.CTRL 2026-11-15T02:29:19Z ; @a392ffabc2, base gel 40 5fc8653fd6 ; geste M6 : 2 migrations + 1 photo manuelle + parts relues/recollées (lignes + empreinte event_log) + taille photo + err24 ; prod = FEU M4 seulement)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
