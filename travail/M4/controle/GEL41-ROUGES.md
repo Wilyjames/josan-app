@@ -34,3 +34,4 @@ CLASSEMENT des 9 (avec tr.016/017) :
 - A, épingle/banc en retard sur un changement voulu : 6, 7, 8, 3 (w3), 9 (à confirmer).
 - B, défaut du code neuf : 1+5 (IstOhnePerson.jsx : <select> natif + fenêtre système, 7e6cdbe0b0) ; 2 (433120 lève 40001, AUS).
 - C, cause inconnue : 4 (wortlaut-507 ⑤).
+- 17:36Z — M4 t27y + pzu5 : A (wortlaut-ein-klick ⑯, konf2-s37 ⑦, szenario-s37 ⑩, w3, s01 ②) et B (459, n124, 532) NOMMÉS rouges connus du 41, correctifs/épingles au 42. Gel 41 intact (aucune pose, même de banc). C (wortlaut-507 ⑤) : cause par DIAG avant le FEU.
