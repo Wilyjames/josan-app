@@ -644,3 +644,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - TRAIN 41 EN STAGING 17:10:14Z (15 migrations LISTE-41 + front @643d1e3cc2) ; err24 staging 0. PROD : fin du passage complet CTRL + captures nav37 locales sur le gel + FEU + phrase du propriétaire.
 - regel-graph (5 chemins backendFlag) : rouge connu du 41, correctif au 42 par M6.verlauf.
 - 42 @449b0eb087 pile CONFORME ; registres DIAG 1ee2f2dad1 en contrôle.
+
+## Synchro M4 18:00Z
+- 42 : branche w3 DIAG @0cb50659a0 (477 suit P71, p050), CTRL 1ee2..5468 CONFORME, reste 5468..0cb5. regel-graph @7cd701bb88 CONFORME. 433850 PT409 CONFORME. ⑪ → (a), M6.a-mig.
+- 41 : staging fait ; prod attend fin du passage CTRL, captures nav37, FEU M6, phrase du propriétaire.
+- Paires kv_zeilen→kv_tabellen du téléphone sur 30 min : 0 (pas d'usage du téléphone ce soir).
