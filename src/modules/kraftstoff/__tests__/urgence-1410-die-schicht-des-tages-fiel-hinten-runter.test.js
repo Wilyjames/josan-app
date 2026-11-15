@@ -76,7 +76,11 @@ describe("③ hooks.js est câblé sur la règle", () => {
   const HOOKS = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
   it("la fenêtre, la lecture parallèle qui survit à une semaine illisible, la sélection", () => {
     expect(HOOKS).toContain("schichtWochenImFenster(tags, ab)");
-    expect(HOOKS).toContain(".map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));");
+    // 15.11.2026 (wochenplan-schnell ③, f36fcfbba2) : les semaines de la fenêtre partent en UNE lecture groupée ; si elle rejette, repli semaine par semaine, et là une semaine illisible vaut null sans emporter les autres. MÊME règle, nouvelle forme.
+    expect(HOOKS).toContain("await wochenLesen(schichtWochenImFenster(tags, ab), { basis: false }).catch(() => Promise.all(schichtWochenImFenster(tags, ab)");
+    expect(HOOKS).toContain(".map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null))));");
+    expect(HOOKS).toMatch(/\.catch\(\(\) => Promise\.all\(schichtWochenImFenster\(tags, ab\)[^\n]*\n\s*\.map\(\(tag\) => planungRepository\.readWeek\(tag, \{ basis: false \}\)\.catch\(\(\) => null\)\)\)\);/);
+    expect(HOOKS).toContain("if (!week) continue;");
     expect(HOOKS).toContain("return schichtAuswahl(out, today0());");
     expect(HOOKS).not.toContain(".slice(0, 15)");
   });
