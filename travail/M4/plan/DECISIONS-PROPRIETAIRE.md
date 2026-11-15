@@ -496,3 +496,10 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   Preuve au banc : le monde de ma-a (11 semaines, 22 fils), compté en lectures unitaires. Rouge = 44 en série sur la base ; vert = quelques lectures groupées. Avec les mêmes badges, les mêmes messages et les mêmes non-lus.
 - PREUVE STAGING (M6 sfvy) : la voie (a) est IMPOSSIBLE, car le propriétaire n'a pas accès au staging (23:24Z). La voie (b) aussi, faute de mot de passe de campagne. → Voie (c) : la preuve du banc ci-dessus, la capture nav37 sur staging (si elle peut s'y connecter ; sinon, en local), puis la preuve RÉELLE en prod, dans les journaux, au premier clic du propriétaire. Le retour du front vers 5fc8653fd6 est prêt et se fait sur mon ordre si la chaîne en série reste.
 - Écarts notés : staging sans verrou CTRL (M6) ; rouge kontrollen ① non vu, car le périmètre des gardes était trop étroit (M6, socle-reseau). Règle : avant tout staging, jouer aussi les bancs qui citent des numéros de ligne.
+
+## 01:07Z · DÉCIDÉ (M4) · lecture-serie, tête finale @6b485f05ac
+- Mesures : 44 lectures unitaires → 0 lecture unitaire et 14 lectures groupées ; badges 12 → 3 lectures groupées ; mêmes bilans et mêmes non-lus. Lignes égales (1769). Aucun rouge neuf (les mêmes 3 rouges que la base). Un seul fichier de code.
+- Le CACHE DE PASSE de 3 s (PASSE_MS) est ACCEPTÉ : c'est une lecture. Il est vidé à chaque écriture locale et reste sous le battement de présence. Une écriture distante peut au pire être vue 3 s plus tard, dans un badge de chat seulement.
+- PASSE_VORAUS = 12 : accepté SOUS CONDITION que le poids mesuré par nav37 reste raisonnable : un seul aller ne doit pas dépasser environ 1 Mo, et il doit être plus rapide que la série. Sinon, on baisse à 4.
+- STAGING : OUI, SOUS LE VERROU CTRL. Puis capture nav37 locale (semis à fragments), RENDU, et mon FEU.
+- sicherung-taeglich : le cron est planifié à « 17 1 * * * » (01:17Z). Aucun passage à 01:07Z, ce qui est normal. À vérifier après 01:17Z.
