@@ -2545,7 +2545,7 @@
    ],
    "einordnung": "standardliste",
    "recht": "bestehend: sonder.reparatur_freigeben",
-   "notiz": "FZ-07 (62f5a88bbe) : Rückfall von darfReparaturFreigeben an rechtOderStandard (rechteKatalog.js:104)"
+   "notiz": "FZ-07 (62f5a88bbe) : Rückfall von darfReparaturFreigeben an rechtOderStandard (rechteKatalog.js:104) T44 (15.11.2026, Trager M6.VERLAUF) : NICHT umgestellt, mit Absicht. Das Recht ist SCHON genannt (sonder.reparatur_freigeben, l.31), der Aufruf ist schon rechtOderStandard (l.35), die Katalog-Zeile steht (rechteKatalog.js:104) — der Inhaber entscheidet also bereits, die lebende Tabelle geht vor dem Rueckfall. Zu tun bliebe nur die FORM: die Liste in den Aufruf schreiben statt sie zu benennen. Das gibt niemandem ein Recht, es macht die Konstante bloss fuer die Wache unsichtbar; ein BENANNTER Rueckfall liest sich besser, und genau dafuer gibt es die Einordnung standardliste. Gemessen: die Konstante ist exportiert, aber KEINE andere Datei in src nennt sie — die Inline-Form waere hier die einzige der drei, die nichts kostet, falls M4 sie doch will."
   },
   {
    "sig": "src/modules/koordination/logic.js#konstante#KACHEL_GELD_ROLLEN = [\"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"statistiker\"]#1",
@@ -2560,7 +2560,7 @@
    ],
    "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "GF-07 (ad89c48d36) : welche Cockpit-Kacheln (Besitzer-Abteilung) eine Geldzahl tragen — Inhalt, kein Zugang"
+   "notiz": "GF-07 (ad89c48d36) : welche Cockpit-Kacheln (Besitzer-Abteilung) eine Geldzahl tragen — Inhalt, kein Zugang T44 (15.11.2026, Trager M6.VERLAUF) : NICHT umgestellt, weil ein Recht hier FALSCH waere. Der Rollenname ist nicht der des LESERS, sondern die BESITZER-ABTEILUNG der Kachel (GfCockpit.jsx:1275 prueft c.rolle, das Feld der Kachel). Die Frage \"hat dieses Profil das Recht?\" hat keinen Sinn: gefragt wird \"traegt diese Kachel eine Geldzahl?\". Der Leser ist die GF, und ihr Zugang zur Ansicht gfcockpit wird woanders geurteilt (role_permissions, ansichtenVon). Unter gf:kachel_nicht_gemessen SCHWEIGEN diese Kacheln, wenn das Geld nicht gemessen ist: ein Inhalt, der sich zurueckzieht, nie ein Zugang, der sich oeffnet."
   },
   {
    "sig": "src/modules/kraftstoff/rueckzahlungAusnahme.js#konstante#AUSNAHME_ZEUGEN = [\"chefin\", \"teamleiter\", \"qm\"]#1",
@@ -2585,7 +2585,7 @@
    ],
    "einordnung": "standardliste",
    "recht": "bestehend: lohn.einstellungen_pflegen",
-   "notiz": "P49 (7482620b74) : Rückfall solange role_permissions nicht gelesen ist (Migration 20261113433315)"
+   "notiz": "P49 (7482620b74) : Rückfall solange role_permissions nicht gelesen ist (Migration 20261113433315) T44 (15.11.2026, Trager M6.VERLAUF) : NICHT umgestellt, mit Absicht, und hier kostet die Inline-Form etwas. Das Recht ist SCHON genannt (lohn.einstellungen_pflegen, l.37), der Aufruf ist rechtOderStandard (einstellungen/repository.js:29) — der Inhaber entscheidet bereits. Die Konstante ist das SUBJEKT eines bestehenden Asserts (lohn/einstellungen/__tests__/lohnein-t1.test.jsx:229); sie inline zu schreiben hiesse, einen Assert zu entfernen, was die Hausregel verbietet. Und es ist Lohn: dort wird nichts aus Form-Gruenden angefasst."
   },
   {
    "sig": "src/modules/lohn/urlaubKuerzung.js#konstante#STANDARD_ROLLEN = [\"lohn\", \"master\"]#1",
@@ -2597,7 +2597,7 @@
    ],
    "einordnung": "standardliste",
    "recht": "bestehend: lohn.urlaubkuerzung_entscheiden",
-   "notiz": "P36 (887a3d89d2) : Rückfall, solange die Tabelle das Recht nicht hat (rechteKatalog.js:296)"
+   "notiz": "P36 (887a3d89d2) : Rückfall, solange die Tabelle das Recht nicht hat (rechteKatalog.js:296) T44 (15.11.2026, Trager M6.VERLAUF) : NICHT umgestellt, mit Absicht. Das Recht ist SCHON genannt (lohn.urlaubkuerzung_entscheiden, l.26), die Katalog-Zeile steht (rechteKatalog.js:166), der Aufruf ist hatRecht(RECHT, drole, STANDARD_ROLLEN) (l.37) — die lebende Tabelle geht vor. hatRecht statt rechtOderStandard ist hier kein Mangel: es liest AUCH standardRollen(name) und die Konto-Zeile (jeKontoGilt) ; es auszutauschen waere eine Verhaltens-AENDERUNG, und der Auftrag verlangt das Gegenteil. Bleibt nur die Form; die Konstante ist modul-privat und wird nirgends importiert."
   },
   {
    "sig": "src/modules/koordination/components/GfCockpit.jsx#verwendung#KACHEL_GELD_ROLLEN.includes(c.rolle)#1",
@@ -2606,7 +2606,7 @@
    "rollen": [],
    "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "GF-07 (ad89c48d36) : kachelLuecke — Verwendung von KACHEL_GELD_ROLLEN, Inhalt einer Kachel ; kein Zugang"
+   "notiz": "GF-07 (ad89c48d36) : kachelLuecke — Verwendung von KACHEL_GELD_ROLLEN, Inhalt einer Kachel ; kein Zugang T44 (15.11.2026, Trager M6.VERLAUF) : NICHT umgestellt, selber Grund wie logic.js:2332: kachelLuecke prueft c.rolle, die BESITZER-ABTEILUNG der Kachel, nicht das Profil des Lesers. Ein Recht auf einen Abteilungsnamen waere falsch."
   }
  ],
  "nachtraege": [
