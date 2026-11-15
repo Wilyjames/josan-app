@@ -195,3 +195,8 @@
 ## 23:57Z (date -u 23:57:01Z)
 - Hotfix archiv-raus : ordonné 23:50Z (nlfo, écrivain VERLAUF) puis ANNULÉ 23:52Z par le propriétaire (1k24) → APRES-43. Rien à faire chez moi.
 - Lecture en série : piste M4 929w (praesenz → invalidation chat → boucles sérielles chat/repository.js) chez SOCLE-RESEAU. Attente de sa tête pour le staging.
+
+## 00:09Z (date -u 00:08:22Z)
+- CTRL gy5n croyait T10 = copie de T0 : faux (en-têtes différents), mais mon diff vide était trompeur. Refait T55 explicite : Dokumente 0,2-0,5 s par appel sur 55 min → pas de lenteur serveur actuelle.
+- bgt1 : au gel 42, contrôler plan:praesenz: ↛ chat, correction dans le générateur.
+- Hotfix lecture-serie : branche pas encore poussée.
