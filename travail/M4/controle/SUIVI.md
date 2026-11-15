@@ -1331,3 +1331,4 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 09:03Z : ST-03 41 @ff373befe0 CONFORME (6 fichiers = 1ab096b3ba, --check aktuell).
 - 09:06Z : GF-20 41 @3f47273d18 CONFORME (patch-id fd57f79aed, --check).
 - 09:12Z : wochenplan-schnell @5d769a177b CONFORME (③ rouge sans, 1234/1234, réserve ② levée) ; prêt staging sous VERROU.
+- 09:17Z : GF-21 + revert GF-25 41 @036c06e420 CONFORME (patch-id ×2 ; 29 expect = banc GF-25, voulu) ; condition : GF-25 reste au 42 après fusion.
