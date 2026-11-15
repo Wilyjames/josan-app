@@ -523,3 +523,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Lecture-serie : l'élargissement est en cours chez socle-reseau, RENDU visé 01:50Z. nav37 (fuen) : écran identique au gel 40, 0 défaut. Mais la lecture groupée n'a pas tourné dans son monde (0 fragment). → OUI au semis LOCAL avec fragments, pour la capture finale. La capture se fait en local, pas sur staging : je l'accepte, c'est la règle du propriétaire.
 - 01:30Z passé : la vérification du run sicherung-taeglich est à faire à la prochaine synchro.
 - M3 et M5 : en veille.
+
+## 01:19Z · M4 modérateur (synchro)
+- err24 prod 0,6 h : 1 ligne, une requête lente du realtime (auto_explain). Pas une erreur.
+- Lecture-serie @505f518d5d : staging fait sous le verrou CTRL (index-DQtumKG5.js, témoin 01:13:15Z, porte jusqu'à 01:43Z). Poids du pire aller de 12 semaines : 0,98 Mo, la condition tient. J'attends le RENDU nav37, puis la DEMANDE de FEU.
+- sicherung-taeglich : ÉCHEC au 1er passage (event_log > 256 Mo jsonb). Inscrit dans TROUS ; diagnostic par A.mig.
