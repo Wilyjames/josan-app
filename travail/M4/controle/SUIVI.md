@@ -1510,3 +1510,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Banc ciblé (132 fichiers lauf4 + racine) : 3 rouges = eventlog-direkt-garde (connu), kontrollen ⑦ (connu), waechter ① (charge : vert seul, 2/2).
 - À suivre (pas bloquant) : effet de bord M01 finit le 04.12 en pruefung (DIAG : aucun geste après) ; RÜCKWEG R2 d'antragBearbeiten vise encore M12 (attend un OUI).
 - Pour le 42 seulement. Le 41 s'arrête à 940d2ce43e.
+
+## 16:50Z — 41 @abdfa973a7 (registres DIAG ×15) : CONFORME
+- cb253a9d07..abdfa973a7 avance rapide, 15 commits, auteur M6.DIAG, E64 = 0.
+- 15 patch-ids identiques à 900e0b88fb..940d2ce43e. Fichiers touchés : 0 différence entre 940d2ce43e et abdfa973a7.
+- kontrollen --pruefen : 3903 gestes, 0 faute, 0 à régénérer. echtzeit --check : aktuell.
+- Migrations du 15.11 (100000/100100/100200/100300) présentes.
+- Bancs de l'ASM (427 fichiers) : 0 rouge neuf, lu ; ⑪ et ⑦ connus.
+- Manquent encore au 41 : 7bec9c0fc5, fdcb6cca28, ec0440f349, edcf72863f, 546b574955+3b16047f4d (ensemble).
+
+## 16:50Z — 42 : 423c6c9d50 (l.836, nom retiré du commentaire) : CONFORME avec remarque
+- Parent 7626da8b2a, 1 fichier, 1+/1-, 1105 lignes avant/après, E64 = 0, commentaire seul.
+- Remarque (non bloquante) : la phrase devient « Vérifié en production : vérifié en production confirmé par… » (doublon). Mieux : « Vérifié en production : une personne confirmée par… ».
+- Les 96 autres fichiers : décision M4.
