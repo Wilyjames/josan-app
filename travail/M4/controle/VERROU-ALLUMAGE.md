@@ -1,6 +1,7 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
 **allumage en cours = AUCUN** (rendu par M6.CTRL 2026-11-15T06:29:36Z : hotfix sauvegarde 433820+433830 ANNULÉ par le propriétaire, M4 av3s 06:20Z ; le staging porte encore 433820+433830, voir ligne du 2026-11-15T06:29:36Z)
+- 2026-11-15T07:09:20Z : a posteriori — archiv-weg staging+prod par M4 (06:47:54Z, front 06:48:44Z, err24 0) ; lies_zeile prod 115/116 par M4 (06:58:25Z). Hors registre.
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 

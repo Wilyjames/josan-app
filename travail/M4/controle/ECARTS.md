@@ -550,3 +550,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-15T06:29:36Z — 2 gestes prod de M4 sans ligne du registre (ordres du propriétaire)
 - Faits : retrait du hotfix Plan-Woche en prod (06:14:46Z) et arrêt du cron sicherung-taeglich en staging + prod (06:19:46Z). Ordre écrit du propriétaire. Inscrits a posteriori par CTRL.
 - Conséquence à suivre : le staging garde 433820 + 433830 (hotfix annulé), alors que les trains ne les portent pas. Toute comparaison staging ↔ prod, et toute pose 41 en staging, verra ces 2 migrations en trop.
+
+## 2026-11-15T07:09:20Z · archiv-weg posé en staging et prod par M4 sans registre VERROU ni CTRL avant (4e geste hors registre)
+- 20261115100000/100100 posés 06:47:54Z, numéros hors NUMEROS. Effet : 41 et 42 entiers sous la tête prod. 100100 éteint aussi trg_74_chat_archiv (cycle du chat) : à confirmer par le propriétaire.
+- lies_zeile allumé en prod (115/116) par M4 06:58Z, hors registre VERROU (M4 dit : accord du propriétaire).
