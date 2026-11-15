@@ -1,0 +1,159 @@
+===== SM-15 (train 41) · la bande Josan =====
+APRES = 558ec87abb (styles.js d2e80569c5) · AVANT = 558ec87abb + styles.js 0963ee6ab0 (= celui de 971437a697)
+
+--- 1. LA BANDE, MESUREE ---
+
+### ein-jd-cockpit-1280-dunkel
+   classes      AVANT jd-band no-print   APRES jd-band no-print
+   border-left  AVANT 2px solid rgb(212, 188, 133)   APRES 1px solid rgb(40, 50, 63)
+   border-top   AVANT 1px solid rgb(40, 50, 63)   APRES 1px solid rgb(40, 50, 63)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(212, 188, 133) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 651.7, 'l': 306, 'w': 948, 'h': 96}   APRES {'t': 651.7, 'l': 306, 'w': 948, 'h': 96}
+   akzent #D4BC85 · linie #28323F
+
+### ein-jd-cockpit-1280-hell
+   classes      AVANT jd-band no-print   APRES jd-band no-print
+   border-left  AVANT 2px solid rgb(201, 164, 76)   APRES 1px solid rgb(230, 225, 214)
+   border-top   AVANT 1px solid rgb(230, 225, 214)   APRES 1px solid rgb(230, 225, 214)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(201, 164, 76) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 651.7, 'l': 306, 'w': 948, 'h': 96}   APRES {'t': 651.7, 'l': 306, 'w': 948, 'h': 96}
+   akzent #C9A44C · linie #E6E1D6
+
+### ein-jd-cockpit-375-dunkel
+   classes      AVANT jd-band no-print   APRES jd-band no-print
+   border-left  AVANT 2px solid rgb(212, 188, 133)   APRES 1px solid rgb(40, 50, 63)
+   border-top   AVANT 1px solid rgb(40, 50, 63)   APRES 1px solid rgb(40, 50, 63)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(212, 188, 133) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 644, 'l': 10, 'w': 355, 'h': 136}   APRES {'t': 644, 'l': 10, 'w': 355, 'h': 136}
+   akzent #D4BC85 · linie #28323F
+
+### ein-jd-cockpit-375-hell
+   classes      AVANT jd-band no-print   APRES jd-band no-print
+   border-left  AVANT 2px solid rgb(201, 164, 76)   APRES 1px solid rgb(230, 225, 214)
+   border-top   AVANT 1px solid rgb(230, 225, 214)   APRES 1px solid rgb(230, 225, 214)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(201, 164, 76) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 644, 'l': 10, 'w': 355, 'h': 136}   APRES {'t': 644, 'l': 10, 'w': 355, 'h': 136}
+   akzent #C9A44C · linie #E6E1D6
+
+### ein-jd-lage-1280-dunkel
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-lage-1280-hell
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-lage-375-dunkel
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-lage-375-hell
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-ma-1280-dunkel
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-ma-1280-hell
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-ma-375-dunkel
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-ma-375-hell
+   AVANT: bande Josan absente | APRES: bande Josan absente
+   -> la bande n est pas rendue sur cet ecran dans le jeu de demo, sur AUCUN des deux arbres
+
+### ein-jd-wochenplan-1280-dunkel
+   classes      AVANT jd-band jd-band-zeile no-print   APRES jd-band jd-band-zeile no-print
+   border-left  AVANT 0px none rgb(228, 234, 242)   APRES 0px none rgb(228, 234, 242)
+   border-top   AVANT 0px none rgb(228, 234, 242)   APRES 0px none rgb(228, 234, 242)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(212, 188, 133) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 703.5, 'l': 306, 'w': 948, 'h': 44}   APRES {'t': 703.5, 'l': 306, 'w': 948, 'h': 44}
+   akzent #D4BC85 · linie #28323F
+
+### ein-jd-wochenplan-1280-hell
+   classes      AVANT jd-band jd-band-zeile no-print   APRES jd-band jd-band-zeile no-print
+   border-left  AVANT 0px none rgb(28, 32, 39)   APRES 0px none rgb(28, 32, 39)
+   border-top   AVANT 0px none rgb(28, 32, 39)   APRES 0px none rgb(28, 32, 39)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(201, 164, 76) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 703.5, 'l': 306, 'w': 948, 'h': 44}   APRES {'t': 703.5, 'l': 306, 'w': 948, 'h': 44}
+   akzent #C9A44C · linie #E6E1D6
+
+### ein-jd-wochenplan-375-dunkel
+   classes      AVANT jd-band jd-band-zeile no-print   APRES jd-band jd-band-zeile no-print
+   border-left  AVANT 0px none rgb(228, 234, 242)   APRES 0px none rgb(228, 234, 242)
+   border-top   AVANT 0px none rgb(228, 234, 242)   APRES 0px none rgb(228, 234, 242)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(212, 188, 133) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 721.5, 'l': 10, 'w': 355, 'h': 58.8}   APRES {'t': 721.5, 'l': 10, 'w': 355, 'h': 58.8}
+   akzent #D4BC85 · linie #28323F
+
+### ein-jd-wochenplan-375-hell
+   classes      AVANT jd-band jd-band-zeile no-print   APRES jd-band jd-band-zeile no-print
+   border-left  AVANT 0px none rgb(28, 32, 39)   APRES 0px none rgb(28, 32, 39)
+   border-top   AVANT 0px none rgb(28, 32, 39)   APRES 0px none rgb(28, 32, 39)
+   ::before     AVANT da=False h=auto fond=rgba(0, 0, 0, 0) rayon=0px
+                APRES da=True h=2px fond=rgb(201, 164, 76) rayon=14px 14px 0px 0px
+   rect         AVANT {'t': 721.5, 'l': 10, 'w': 355, 'h': 58.8}   APRES {'t': 721.5, 'l': 10, 'w': 355, 'h': 58.8}
+   akzent #C9A44C · linie #E6E1D6
+
+--- 2. L'ECRAN ENTIER (bruit / croise) ---
+capture                        bruit AVANT    bruit APRES    croise         verdict
+-----------------------------------------------------------------------------------
+ein-jd-cockpit-1280-dunkel     93 px/amp123   90 px/amp123   44739 px/amp195 ecart a lire
+ein-jd-cockpit-1280-hell       94 px/amp160   90 px/amp160   25806 px/amp179 ecart a lire
+ein-jd-cockpit-375-dunkel      116 px/amp120  110 px/amp120  18093 px/amp195 ecart a lire
+ein-jd-cockpit-375-hell        107 px/amp139  104 px/amp141  11376 px/amp179 ecart a lire
+ein-jd-lage-1280-dunkel        identique      109526 px/amp190 75 px/amp23    ecart a lire
+ein-jd-lage-1280-hell          identique      109218 px/amp216 109218 px/amp216 ecart a lire
+ein-jd-lage-375-dunkel         identique      identique      identique      ecran identique
+ein-jd-lage-375-hell           identique      identique      identique      ecran identique
+ein-jd-ma-1280-dunkel          39686 px/amp4  39759 px/amp29 39722 px/amp7  ecart a lire
+ein-jd-ma-1280-hell            39649 px/amp4  34202 px/amp1  39371 px/amp4  ecart a lire
+ein-jd-ma-375-dunkel           identique      identique      identique      ecran identique
+ein-jd-ma-375-hell             identique      identique      identique      ecran identique
+ein-jd-wochenplan-1280-dunkel  identique      identique      1896 px/amp193 DEFAUT : colles 4
+ein-jd-wochenplan-1280-hell    identique      identique      1896 px/amp179 DEFAUT : colles 4
+ein-jd-wochenplan-375-dunkel   identique      identique      710 px/amp193  ecart a lire
+ein-jd-wochenplan-375-hell     identique      identique      710 px/amp179  ecart a lire
+  -> captures avec defaut mesure : 2/16
+
+--- 3. LA VIGNETTE DE LA BANDE (bruit / croise) ---
+capture                        bruit AVANT    bruit APRES    croise         verdict
+-----------------------------------------------------------------------------------
+ein-jd-cockpit-1280-dunkel-bande identique      identique      44694 px/amp195
+ein-jd-cockpit-1280-hell-bande identique      identique      25760 px/amp179
+ein-jd-cockpit-375-dunkel-bande identique      identique      17761 px/amp195
+ein-jd-cockpit-375-hell-bande  identique      identique      11322 px/amp179
+ein-jd-lage-1280-dunkel-bande  -              -              -             
+ein-jd-lage-1280-hell-bande    -              -              -             
+ein-jd-lage-375-dunkel-bande   -              -              -             
+ein-jd-lage-375-hell-bande     -              -              -             
+ein-jd-ma-1280-dunkel-bande    -              -              -             
+ein-jd-ma-1280-hell-bande      -              -              -             
+ein-jd-ma-375-dunkel-bande     -              -              -             
+ein-jd-ma-375-hell-bande       -              -              -             
+ein-jd-wochenplan-1280-dunkel-bande identique      identique      1896 px/amp193
+ein-jd-wochenplan-1280-hell-bande identique      identique      1896 px/amp179
+ein-jd-wochenplan-375-dunkel-bande identique      identique      710 px/amp193 
+ein-jd-wochenplan-375-hell-bande identique      identique      710 px/amp179 
+
+--- 4. LE TEXTE DE LA BANDE (controle E78 avant depot) ---
+  ein-jd-cockpit-1280-dunkel: JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen
+  ein-jd-cockpit-1280-hell: JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen
+  ein-jd-cockpit-375-dunkel: JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen
+  ein-jd-cockpit-375-hell: JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen
+  ein-jd-wochenplan-1280-dunkel: Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›
+  ein-jd-wochenplan-1280-hell: Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›
+  ein-jd-wochenplan-375-dunkel: Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›
+  ein-jd-wochenplan-375-hell: Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›

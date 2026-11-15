@@ -1,0 +1,2250 @@
+{
+ "AVANT-p1": {
+  "ein-jd-cockpit-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(201, 164, 76)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(212, 188, 133)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(201, 164, 76)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(212, 188, 133)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-wochenplan-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-lage-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ },
+ "AVANT-p2": {
+  "ein-jd-cockpit-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(201, 164, 76)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(212, 188, 133)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(201, 164, 76)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "2px solid rgb(212, 188, 133)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-wochenplan-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "static",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "none",
+     "pos": "static",
+     "hoehe": "auto",
+     "links": "auto",
+     "rechts": "auto",
+     "oben": "auto",
+     "fond": "rgba(0, 0, 0, 0)",
+     "rayon": "0px",
+     "da": false
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-lage-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ },
+ "AVANT-p3-lage": {
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ },
+ "APRES-p1": {
+  "ein-jd-cockpit-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(230, 225, 214)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(40, 50, 63)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(230, 225, 214)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(40, 50, 63)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-wochenplan-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-lage-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ },
+ "APRES-p2": {
+  "ein-jd-cockpit-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(230, 225, 214)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(40, 50, 63)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 644,
+      "l": 10,
+      "w": 355,
+      "h": 136
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(230, 225, 214)",
+     "borderTop": "1px solid rgb(230, 225, 214)",
+     "rayon": "14px",
+     "ombre": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-cockpit-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "1px solid rgb(40, 50, 63)",
+     "borderTop": "1px solid rgb(40, 50, 63)",
+     "rayon": "14px",
+     "ombre": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "padding": "12px 16px",
+     "gap": "0px",
+     "rect": {
+      "t": 651.7,
+      "l": 306,
+      "w": 948,
+      "h": 96
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 28 Lage öffnen"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-hell": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-375-dunkel": {
+   "mess": {
+    "vw": 375,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 721.5,
+      "l": 10,
+      "w": 355,
+      "h": 58.8
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-wochenplan-1280-hell": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(28, 32, 39)",
+     "borderTop": "0px none rgb(28, 32, 39)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(201, 164, 76)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#C9A44C",
+    "linie": "#E6E1D6",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-wochenplan-1280-dunkel": {
+   "mess": {
+    "vw": 1280,
+    "klassen": "jd-band jd-band-zeile no-print",
+    "stumm": false,
+    "bande": {
+     "pos": "relative",
+     "borderLeft": "0px none rgb(228, 234, 242)",
+     "borderTop": "0px none rgb(228, 234, 242)",
+     "rayon": "14px",
+     "ombre": "none",
+     "padding": "0px",
+     "gap": "0px",
+     "rect": {
+      "t": 703.5,
+      "l": 306,
+      "w": 948,
+      "h": 44
+     }
+    },
+    "avant": {
+     "inhalt": "\"\"",
+     "pos": "absolute",
+     "hoehe": "2px",
+     "links": "0px",
+     "rechts": "0px",
+     "oben": "0px",
+     "fond": "rgb(212, 188, 133)",
+     "rayon": "14px 14px 0px 0px",
+     "da": true
+    },
+    "akzent": "#D4BC85",
+    "linie": "#28323F",
+    "nBandes": 1,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz Karlsruhe Gbf +22 ›"
+   },
+   "schritte": [
+    "tab:Wochenplan ✓",
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":true,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": true,
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 4,
+   "kleber": [
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b.bst-nm-gruen «…» ⊂ div[wochenplan.karte].wm-card.st-g «…»",
+    "b «…» ⊂ div[wochenplan.karte].wm-card.st-x «…»",
+    "b.bst-nm-orange «…» ⊂ div[wochenplan.karte].wm-card.st-a «…»"
+   ]
+  },
+  "ein-jd-lage-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-375-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-ma-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ },
+ "APRES-p3-lage": {
+  "ein-jd-lage-1280-hell": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  },
+  "ein-jd-lage-1280-dunkel": {
+   "mess": {
+    "fehler": "bande Josan absente"
+   },
+   "schritte": [
+    "falte:josan-kopf {\"falteDa\":false,\"offen\":null,\"bandeDa\":false,\"enden\":1}"
+   ],
+   "navigiert": true,
+   "wurzel": true,
+   "vignette": "ancre absente",
+   "konsole": 0,
+   "sortantes": 0,
+   "restFehler": [],
+   "kahl": 0,
+   "nKleber": 0,
+   "kleber": []
+  }
+ }
+}
