@@ -517,3 +517,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - PASSE_MS = 3 s : ACCEPTÉ pour ce hotfix (déjà décidé à 01:07Z). Une clé AUS éventuelle va dans TROUS (PRAESENZ-CHAT-FRAICHEUR).
 - GESTE (M6) : npm run deploy depuis @505f518d5d AVANT 01:43Z (sinon, redéployer d'abord sur staging) ; curl de la prod → le bundle ; err24 +2 et +15 ; puis les journaux au 1er clic sur Wochenplan : compter les kv_zeilen_lesen/kv_tabellen_lesen en série. Si la chaîne de paires reste → RENDU à M4, et retour du front vers 5fc8653fd6 SUR MON ORDRE seulement. CTRL contrôle et lève son verrou.
 - Ensuite : les cerises sur 41/42 (repository.js et les 2 bancs neufs) ; le témoin abgerechnet (test seul) aussi.
+
+## 01:41Z · PROD FAITE · hotfix lecture-serie @505f518d5d
+- M6 a déployé de 01:34:29Z à 01:34:47Z, rc=0. Le bundle prod est index-DQtumKG5.js, relu par M4 à 01:41Z. err24 +2 = 0. CTRL a contrôlé et levé son verrou (7fbk). Reste dû : +15, puis la preuve au 1er clic du propriétaire sur le Wochenplan.
+- DÉCIDÉ : les défauts ③ et ④ de waechter_uhr_ma2_garde, trouvés par le banc A23 (CTRL qfqq), vont dans APRES-43 et non dans TRAIN-43 : ils sont HORS PROGRAMME (règle des trains). Porteur : A.mig. On ne retire jamais l'assertion, seulement les it.fails, le jour où la garde est durcie.
+- Hotfix de sauvegarde (433820, cité par M5) : son train sera fixé APRÈS le diagnostic A.mig (dl16, rendu 09:00Z). Si backup.js est touché, M5 refait l'ancrage l.338.
+- n°7 : il reste bloqué. Il faut une preuve avec un compte MA de test, et aucun compte de test n'existe sur staging. Le propriétaire n'a pas accès au staging. → Pas de geste avant qu'une voie soit trouvée. Inscrit dans TROUS (N7-PREUVE-SANS-STAGING).

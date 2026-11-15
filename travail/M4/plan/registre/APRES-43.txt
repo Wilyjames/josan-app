@@ -28,3 +28,4 @@ VW-05-REPRISE-AU-CLIC | voir TROUS.md § « VW-05-REPRISE-AU-CLIC (22:08Z, M4, s
 ABGERECHNET-PARTOUT | voir TROUS.md § « ABGERECHNET-PARTOUT (22:45Z, M4, audit DIAG qptq) » | après 43 | — | inscrit | ANNULÉ 23:17Z : vide = même nom (propriétaire) ; la paie est inchangée ; reste à vérifier que chaque lecteur prend abgerechnet sinon gemeldet
 ARCHIV-ENTFERNEN | voir TROUS.md § « ARCHIV-ENTFERNEN (23:47Z, ordre du propriétaire) » | après 43 | — | inscrit
 PRAESENZ-CHAT-FRAICHEUR | voir TROUS.md § « PRAESENZ-CHAT-FRAICHEUR (00:32Z, M4) » | après 43 | — | inscrit
+WAECHTER-UHR-MA2-GARDE-3-4 | voir CTRL qfqq (15.11 01:30Z) : banc A23 ③ ④, garde 120510 | après 43 | A.mig | inscrit
