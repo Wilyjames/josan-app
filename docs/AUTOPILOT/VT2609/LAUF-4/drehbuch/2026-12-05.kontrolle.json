@@ -12,9 +12,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1358)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1308",
+   "torOrt": "src/modules/chat/repository.js:1358",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -74,7 +74,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1308",
+     "zeile": "src/modules/chat/repository.js:1358",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -82,7 +82,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1343",
+     "zeile": "src/modules/chat/repository.js:1393",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -92,7 +92,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1371",
+     "zeile": "src/modules/chat/repository.js:1421",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, le fil est déjà à l'index : chatIndexEintragen rend { ok, schon } sans écrire, aucune seconde ligne de Verlauf, la liste rendue est identique",
@@ -102,7 +102,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1381",
+     "zeile": "src/modules/chat/repository.js:1453",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "chatindex_repariert",
@@ -167,9 +167,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1358)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1308",
+   "torOrt": "src/modules/chat/repository.js:1358",
    "eingabe": {
     "drole": "statistiker",
     "michId": "d:vt2609.lohn@josan.de",
@@ -203,7 +203,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1371",
+     "zeile": "src/modules/chat/repository.js:1421",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
@@ -247,9 +247,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1358)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1308",
+   "torOrt": "src/modules/chat/repository.js:1358",
    "eingabe": {
     "drole": "chefin",
     "michId": "d:vt2609.gf@josan.de",
@@ -294,7 +294,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:248",
+     "zeile": "src/modules/chat/repository.js:259",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -334,9 +334,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -392,9 +392,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -450,7 +450,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -458,7 +458,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1283",
+     "zeile": "src/modules/chat/repository.js:1333",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -468,7 +468,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1286",
+     "zeile": "src/modules/chat/repository.js:1336",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_archiviert",
@@ -525,9 +525,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -563,7 +563,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -609,9 +609,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Geschäftsführung",
@@ -658,7 +658,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1285",
+     "zeile": "src/modules/chat/repository.js:1335",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1107,9 +1107,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1358)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1308",
+   "torOrt": "src/modules/chat/repository.js:1358",
    "eingabe": {
     "drole": "einsatzleiter",
     "michId": "d:vt2609.lohn@josan.de",
@@ -1143,7 +1143,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1371",
+     "zeile": "src/modules/chat/repository.js:1421",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1185,9 +1185,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1226)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1276)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1226",
+   "torOrt": "src/modules/chat/repository.js:1276",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
@@ -1221,7 +1221,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1246,7 +1246,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1269,9 +1269,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Einsatzleitung",
@@ -1307,7 +1307,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1349,9 +1349,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1543)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1470",
+   "torOrt": "src/modules/chat/repository.js:1543",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -1362,7 +1362,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1495"
+     "quelle": "src/modules/chat/repository.js:1568"
     }
    },
    "erwartet": {
@@ -1386,7 +1386,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1434,9 +1434,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1464)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1537)",
    "tor": "chatRepository.direktOeffnen",
-   "torOrt": "src/modules/chat/repository.js:1464",
+   "torOrt": "src/modules/chat/repository.js:1537",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
     "michName": "Mitarbeiter 7",
@@ -1464,7 +1464,7 @@
      "porte": "chatRepository.direktOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1489,7 +1489,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.direktOeffnen : ansicht « ma », chemin « Chat › Schichten › un collègue › fil privé »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1512,9 +1512,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1113)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1163)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1113",
+   "torOrt": "src/modules/chat/repository.js:1163",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
     "msg": {
@@ -1556,7 +1556,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1604,9 +1604,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1254)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1304)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1254",
+   "torOrt": "src/modules/chat/repository.js:1304",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -1640,7 +1640,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1665,7 +1665,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1688,9 +1688,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1246)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1296)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1246",
+   "torOrt": "src/modules/chat/repository.js:1296",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -1726,7 +1726,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1751,7 +1751,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1774,9 +1774,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1300)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1250",
+   "torOrt": "src/modules/chat/repository.js:1300",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -1812,7 +1812,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1837,7 +1837,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1860,9 +1860,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1294)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1344)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1294",
+   "torOrt": "src/modules/chat/repository.js:1344",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Einsatzleitung",
@@ -1897,7 +1897,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1939,9 +1939,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1050)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:1000",
+   "torOrt": "src/modules/chat/repository.js:1050",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {
@@ -1984,7 +1984,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -2009,7 +2009,7 @@
     "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -3461,9 +3461,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1358)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1308",
+   "torOrt": "src/modules/chat/repository.js:1358",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -3529,9 +3529,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1280)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1330)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:1280",
+   "torOrt": "src/modules/chat/repository.js:1330",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -3675,9 +3675,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1294)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1344)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1294",
+   "torOrt": "src/modules/chat/repository.js:1344",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -3814,9 +3814,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1294)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1344)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1294",
+   "torOrt": "src/modules/chat/repository.js:1344",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -3873,7 +3873,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3881,7 +3881,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1297",
+     "zeile": "src/modules/chat/repository.js:1347",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3891,7 +3891,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1301",
+     "zeile": "src/modules/chat/repository.js:1351",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_wieder_geoeffnet",
@@ -3983,9 +3983,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1294)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1344)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1294",
+   "torOrt": "src/modules/chat/repository.js:1344",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Lohnbuchhaltung",
@@ -4020,7 +4020,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1535",
+     "zeile": "src/modules/chat/repository.js:1608",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4066,9 +4066,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1294)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1344)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1294",
+   "torOrt": "src/modules/chat/repository.js:1344",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Mitarbeiter 1",
@@ -4114,7 +4114,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1300",
+     "zeile": "src/modules/chat/repository.js:1350",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
