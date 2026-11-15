@@ -255,7 +255,14 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
     // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
+    // 15.11.2026 (M1.ba-18, UK-05/07/10 reposes sur la tete du 41 @236aab66ff) : au 41 seul le fichier
+    // portait deja 2642 lignes (mesure 2643 — l'epingle y etait ROUGE a 2532 avant moi, le travail des
+    // autres couloirs Unterkunft ayant ete fondu au 41 sans la recaler). Mes cerises y ajoutent +57 lignes,
+    // toutes dans unterkunft/repository.js : UK-10 (+64 -6, l'echeance sans mois et la panne qui ne sonne
+    // qu'une fois) et UK-05 (+4 -2, le loyer au jour pres, moins la variable `soll` du plan devenue morte
+    // contre le S-CHANTIER uk-07 du 41). 2642 + 57 = 2699 lignes, mesure 2700. Les ancres de ce banc sont
+    // dans verwaltung/repository.js et App.jsx, que je n'ai pas touches.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2700);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
