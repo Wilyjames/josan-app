@@ -14,7 +14,7 @@
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
 import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sSeriell, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
-import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
+import { torWache } from "../../lib/torwache.js";   // hotfix 15.11 : imFlugLesen retiré (plan:index / plan:week passent par la passe de lecture)
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
