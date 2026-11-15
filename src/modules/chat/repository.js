@@ -320,7 +320,7 @@ async function fadenIds(konvId) {
 }
 /** HOTFIX 14-15.11.2026 (lecture en série au clic Wochenplan) : les fragments d'UNE conversation en un sGetViele (versions, miroir, file de sGet) ; plan:index et plan:week des fils lus UNE fois par PASSE (PASSE_MS, vidée à toute écriture locale), les semaines demandées ensemble partent groupées. Repli : sGet. LECTURE seule. */
 async function fadenLesen(ids) { const einzeln = () => Promise.all(ids.map(async (id) => ({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) }))); let werte; if (ids.length < 2) return einzeln(); try { werte = await sGetViele(ids.map(CHAT_KONV_KEY), null); } catch { return einzeln(); }
-  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } })); }
+  return ids.map((id) => ({ id, store: (werte && werte[CHAT_KONV_KEY(id)]) || { messages: [] } })); } async function fadenVorab(konvId) { const ids = await fadenIds(konvId); return ids.length < 2 ? ids.map((id) => ({ id, store: null })) : fadenLesen(ids); }   // hotfix 15.11 A1 : la vue d’avance des portes qui écrivent (un seul fil : rien d’avance, la relecture d’avant)
 const PASSE_MS = 3000, PASSE_VORAUS = 12; let passe = null, passeHorcht = false; function passeJetzt() { if (!passeHorcht) { try { aufSchreiben(() => { passe = null; }); passeHorcht = true; } catch { /* banc sans bus : la passe vit PASSE_MS au plus */ } } if (!passe || Date.now() - passe.ab > PASSE_MS) passe = { ab: Date.now(), index: null, wochen: new Map(), warte: null, fehl: 0 }; return passe; }
 function planIndexDerPasse() { const p = passeJetzt(); if (!p.index) p.index = sGetViele(["plan:index"], []).then((r) => (r && r["plan:index"]) || []).catch(() => sGet("plan:index", [])); return p.index; }
 function wocheDerPasse(tag, idx) { const p = passeJetzt(), wochen = p.wochen; if (wochen.has(tag)) return wochen.get(tag); if (!p.warte) { const set = new Set(); p.fehl += 1; if (p.fehl > 1) { const i0 = idx.indexOf(tag); idx.map((t, i) => [t, Math.abs(i - i0)]).filter(([t]) => !wochen.has(t)).sort((x, y) => x[1] - y[1]).slice(0, PASSE_VORAUS).forEach(([t]) => set.add(t)); } p.warte = { set, los: new Promise((ok) => setTimeout(ok, 0)).then(() => { if (p.warte && p.warte.set === set) p.warte = null; const tags = [...set], los = sGetViele(tags.map((t) => "plan:week:" + t), null).catch(() => null); for (const t of tags) wochen.set(t, los.then((r) => (r ? (r["plan:week:" + t] ?? null) : sGet("plan:week:" + t, null)))); }) }; } const w = p.warte; w.set.add(tag); return w.los.then(() => wochen.get(tag)); }
@@ -447,7 +447,7 @@ const kv = {
   async alsGelesen(konvId, michId) {
     if (!michId) return;
     let irgendwas = false;
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.vonId !== michId && !(m.gelesenVon || []).includes(michId))) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       let geaendert = false;
       const messages = ((store && store.messages) || []).map((m) => {
@@ -481,7 +481,7 @@ const kv = {
     // messages de ses fragments ; les chercher dans le seul magasin du fil
     // demandé ferait refuser une correction sur une bulle visible à l'écran.
     let wo = konvId, store = { messages: [] };
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.id === nachrichtId)) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
     }
@@ -520,7 +520,7 @@ const kv = {
     // n°485 : même raison qu'à la correction — on retire la bulle là où elle
     // est écrite, pas là où on l'a ouverte.
     let wo = konvId, store = { messages: [] };
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => m && m.id === nachrichtId)) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
     }
@@ -566,7 +566,7 @@ const kv = {
     if (!michId) return { entfernt: 0 };
     let entfernt = 0;
     const schreiben = [];
-    for (const id of await fadenIds(konvId)) {
+    for (const { id, store: vorab } of await fadenVorab(konvId)) { if (vorab && !((vorab.messages) || []).some((m) => ((m && m.gelesenVon) || []).includes(michId))) continue;   // hotfix 15.11 A1 : les fragments en UN aller (fadenVorab) ; la porte ne relit par sGet, ligne suivante, que ceux qu’elle va toucher
       const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
       let hier = 0;
       const messages = ((store && store.messages) || []).map((m) => {
