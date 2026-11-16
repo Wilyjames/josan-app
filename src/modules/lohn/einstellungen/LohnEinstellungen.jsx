@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero · B10 : un bouton qui refuse dit pourquoi (banc src/__tests__/audit-knopf-ohne-grund.test.js) — mots deja a l ecran de ce fichier (l.137 et l.145 "Vorschau", l.137 "Grund (Pflicht)", l.138 la case "Ich habe die Änderung gelesen und will sie"), aucun calcul ni ecriture de paie touche   import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // T43 · clause 459 : la liste de la maison, plus de select natif
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero · B10 : un bouton qui refuse dit pourquoi (banc src/__tests__/audit-knopf-ohne-grund.test.js) — mots deja a l ecran de ce fichier (l.137 et l.145 "Vorschau", l.137 "Grund (Pflicht)", l.138 la case "Ich habe die Änderung gelesen und will sie"), aucun calcul ni ecriture de paie touche
 import { heuteIso } from "../../../lib/dates.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
