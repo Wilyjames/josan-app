@@ -60,7 +60,7 @@ B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M
 B44 41 P47 | PARTIEL (BILAN 39-42) | ma-b ; @337865a5c1 NON CONFORME (roles.js, menu vivant) ; P47b en cours (roles.js à l octet, logique startWahl.js) | capture propriétaire avant allumage | en cours
 B44 41 P57 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P58 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P78 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P78 | PARTIEL (BILAN 39-42) | ma-a, @0e418aa762, clé ln:anschreiben_sperre AUS | CTRL CONFORME 23:04Z ; carte régénérée au train ; rights-adjacent : allumage sur ordre écrit | livré éteint
 B44 41 VW-04 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 FZ-09 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 B14 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
