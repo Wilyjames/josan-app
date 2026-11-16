@@ -31,3 +31,5 @@ V5b.11 19:49:42Z rollen:loehne_nur_saetze_lesen=ein → 070b40f4bbfb (attendu 07
   err24 +2 : 0 ligne(s) d'app
 V5b.12 19:51:56Z porte e18_01 : [{"tuer":"e18_01","scharf":true}]
 carte après porte : production read_from : 815 clés · md5 070b40f4bbfb
+production 0.04 h : 0 lignes d'erreur (plafond 1000)
+FIN 19:54:09Z

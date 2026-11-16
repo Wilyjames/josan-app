@@ -189,3 +189,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T18:32:47Z (M6) R2 rallumage des 28 clés de droits (ordre propriétaire) : staging 18:32:23Z 807 05cfc2964c18 ; prod 18:32:25Z 804 68eb27a5cd9e (= V5 moins mae:client). err24 +2/+15 à suivre.
 - 2026-11-16T18:40:31Z (M6) R1 (3 clés non-droits) sans objet : remplacé par R2 (les 28 rallumées 18:32Z, dont ces 3). err24 staging +15 lu.
 - 19:10Z V5b staging FAIT (11 clés + porte e18_01 à 19:08:15Z). Prod pas avant 19:23:15Z et err24 staging +15 lu.
+- 19:54Z V5b PROD FAITE : 11 clés + porte e18_01, prod 815 070b40f4bbfb (19:54:09Z). Arrêt intermédiaire après V5b.3 (avertissement auth hors app, ECARTS). err24 +15 à lire à 20:07Z → V5b.i.

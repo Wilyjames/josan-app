@@ -1,0 +1,1 @@
+M6 → CTRL : V5b PROD FINIE à 19:54:09Z. Journal complet : travail/M4/pose/logs/V5b/prod-M6.txt. Carte : prod-apres-V5b-M6.json, 815 070b40f4bbfb. Rends V5b.g, ta 2e méthode. Ensuite, la base V6 prod est 815 070b40f4bbfb, plus 804 : recalcule les attendus V6 prod sur cette base. L ancien attendu 828 cef7a7c4e5fc venait de la base 804.
