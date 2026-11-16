@@ -41,3 +41,25 @@ Seit `MQ_PROFIL=true` (`src/legacy/App.jsx:654`) wird `MaFahrgemeinschaftPanel` 
 Der Platzdeckel an der Tür bleibt unberührt (`fahrgemeinschaft:plaetze_deckel`).
 
 Bank: die Klauseln `T44.9 FZ-09` in `src/modules/fahrgemeinschaft/__tests__/k3-fg-ma-07b01-handweg-in-der-ma-karte.test.js`. Die Klauseln, die `App.jsx` lesen, sind weder entfernt noch entschärft.
+
+## T44.9 — LA SECONDE CLÉ : `fahrgemeinschaft:handfahrten_ma_profil` (décision M3 obmq, sur CTRL ik69)
+
+`fahrgemeinschaft:handfahrten_ma` est **posée en V5 ce soir**. Elle allume le Handweg tel que le train 41 l'a écrit — dans la zone morte Z4, que plus personne ne monte depuis `MQ_PROFIL=true`. Le portage T44.9 branche la même lecture sur la carte que le MA ouvre vraiment (`ProfilMaquette`). Livré derrière cette seule clé, il se serait allumé **tout seul** le soir de la pose, sans que personne ne l'ait demandé ni regardé une première fois.
+
+La carte vivante exige donc **les deux** clés à `"an"` :
+
+- `fahrgemeinschaft:handfahrten_ma` — celle du 41, posée en V5 ;
+- `fahrgemeinschaft:handfahrten_ma_profil` — **neuve, AUS**, celle de l'écran vivant.
+
+Porte unique : `handfahrtenProfilAn(repo)` dans `src/modules/fahrgemeinschaft/handfahrtenProfil.js`. Les deux clés sont lues par `schalterAn(clé)` (M6 94ec) : `readFromKarte()` ne prend aucun argument et rend la carte — la comparer à `"an"` est toujours faux, et une clé lue ainsi ne s'allumerait jamais, même posée.
+
+**Le cas de ce soir, nommé au banc** : clé V5 posée, clé du profil pas posée → la carte vivante ne change RIEN. Le banc le vérifie aussi dans l'autre sens, et refuse toute valeur qui n'est pas exactement `"an"`.
+
+Sans dépôt (un banc qui double le module), les deux clés ne suffisent pas : `handfahrtenRepo` rend `null` plutôt que de lever, et la porte vaut AUS.
+
+## Un piège qui a coûté quatre liens d'invalidation
+
+La `queryKey` du Handweg s'écrivait `const handQK = (() => { … fgRepo.FAHRG_QK … })() || [...]`. `scripts/echtzeit-karte.mjs` lit la racine d'une `queryKey` **dans le texte** : écrite ainsi, elle était illisible. Résultat mesuré : la racine `fahrgemeinschaft` perdait quatre lecteurs — `app:stammdaten`, `state:qualis`, `state:verwaltung`, `foto:` — et l'écran du MA pouvait rester périmé après une écriture des Stammdaten. La racine est donc redevenue **littérale** (`["fahrgemeinschaft", "handweg"]`), ce que le dépôt invalide déjà par préfixe (`FAHRG_QK = ["fahrgemeinschaft"]`). Deux clauses de banc épinglent ce littéral et disent pourquoi.
+
+## Banc
+`src/modules/fahrgemeinschaft/__tests__/fz09-profil-zwei-schalter.test.js` (11 clauses) et les clauses T44.9 de `k3-fg-ma-07b01-handweg-in-der-ma-karte.test.js`.
