@@ -323,12 +323,12 @@ describe("⑥ les objets d'une feuille « warnsystem »", () => {
     ort(l.anker, 0, 300);                                           // là où la voie sort
     expect(l.randKm).toBeCloseTo(12.0, 9);
     expect(Math.abs(l.pfeil.winkel)).toBeCloseTo(Math.PI, 9);       // la flèche pointe vers la gauche
-    ort(l, E, 300 - 2.2 * E);
+    ort(l, 2.4 * E, 300 - 2.2 * E);                                 // au bord, la place de la flèche et du km gardée
     const d = objekt(eng, OBJEKT_ID.BEGINN_RECHTS);
     expect(d).toMatchObject({ km: 13.16, ausserhalb: true, ausserhalbM: 160 });
     ort(d.anker, 1000, 300);
     expect(d.pfeil.winkel).toBeCloseTo(0, 9);
-    expect(d.x).toBeCloseTo(1000 - E, 6);
+    expect(d.x).toBeCloseTo(1000 - 2.4 * E, 6);
     // L'Annäherungsstrecke s'arrête au bord, coupée ; sa longueur reste celle de la feuille.
     const as = objekt(eng, OBJEKT_ID.AS_LINKS);
     expect(as).toMatchObject({ meter: 560, gekappt: true, sichtbar: true });
@@ -447,6 +447,15 @@ describe("⑧ les décalages", () => {
     expect(nach.y).toBeCloseTo(vor.y + 40, 9);
   });
 
+  it("la zone de chantier reste sur la voie : seule son étiquette se déplace", () => {
+    const r = lageplanObjekte(blatt(), e, { bild: BILD, versatz: { [OBJEKT_ID.ARBEITSSTELLE]: { dx: 25, dy: -60 } } });
+    const vor = objekt(frei, OBJEKT_ID.ARBEITSSTELLE);
+    const nach = objekt(r, OBJEKT_ID.ARBEITSSTELLE);
+    expect(nach.stuecke).toEqual(vor.stuecke);
+    expect(nach).toMatchObject({ verschoben: true, kmVon: 12.4, kmBis: 12.6, meter: 200 });
+    ort(nach, vor.x + 25, vor.y - 60);
+  });
+
   it("l'écart latéral se règle par objet ou par sorte ; l'objet l'emporte", () => {
     const r = lageplanObjekte(blatt(), e, { bild: BILD, seitlich: { warngeber: -60, [OBJEKT_ID.WARNGEBER_RECHTS]: 90, annaeherung: 0 } });
     expect(objekt(r, OBJEKT_ID.WARNGEBER_LINKS).y).toBeCloseTo(360, 6);   // sous la voie
@@ -538,7 +547,7 @@ describe("⑨ le dessin du planificateur", () => {
     expect(r.zeichnung.bild).toEqual(BILD);
     expect(codes(r)).toEqual([C.MASSSTAB_UNGEPRUEFT, C.BEGINN_AUSSERHALB, C.BEGINN_AUSSERHALB, C.EXTRAPOLIERT]);
     expect(objekt(r, OBJEKT_ID.BEGINN_LINKS)).toMatchObject({ verschoben: true, km: 11.84 });
-    expect(objekt(r, OBJEKT_ID.BEGINN_LINKS).x).toBeCloseTo(E + 15, 6);
+    expect(objekt(r, OBJEKT_ID.BEGINN_LINKS).x).toBeCloseTo(2.4 * E + 15, 6);
     // Le même dessin sur l'image deux fois plus grande : tout est au double.
     const doppelt = zeichnen(blatt(), r.zeichnung, { breite: 2000, hoehe: 1200 });
     ort(objekt(doppelt, OBJEKT_ID.ZENTRALE).anker, 1000, 600);

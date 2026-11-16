@@ -353,6 +353,10 @@ function linienMitte(punkte) {
 //  LES OBJETS À DESSINER
 // ────────────────────────────────────────────────────────────
 
+/** Marges gardées autour d'un symbole, en unités du dessin (voir klemmen). */
+const RAND_SEITE = 2.4;
+const RAND_HOEHE = 1.8;
+
 /** Écart latéral par défaut, en unités du dessin : la zone sur la voie, les
  *  Annäherungsstrecken en dessous, les symboles au-dessus. */
 const SEITLICH_STANDARD = Object.freeze({ arbeitsstelle: 0, annaeherung: -1.2, beginn: 2.2, warngeber: 2.2, zentrale: 2.2 });
@@ -371,6 +375,8 @@ const SEITLICH_STANDARD = Object.freeze({ arbeitsstelle: 0, annaeherung: -1.2, b
  * visibles, chacun avec `extrapoliert` ; `x, y` est le point de l'étiquette.
  *
  * `verschoben` : le planificateur a déplacé l'objet. SON KM NE CHANGE PAS.
+ * Un symbole et une Annäherungsstrecke se déplacent en entier ; de la zone de
+ * chantier, qui reste sur la voie, seule l'étiquette se déplace.
  *
  * @param {object} blatt     une feuille de planen() : links, rechts, blattArt, einschaltArt
  * @param {object} eich      rendu par eichung()
@@ -391,7 +397,12 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
   const seitlichWahl = optionen.seitlich || {};
   const seitlich = (id, art) => (endlich(seitlichWahl[id]) ? seitlichWahl[id] : endlich(seitlichWahl[art]) ? seitlichWahl[art] : SEITLICH_STANDARD[art] * e);
   const verschiebung = (id) => { const v = versatz[id]; return v && endlich(v.dx) && endlich(v.dy) && (v.dx !== 0 || v.dy !== 0) ? v : null; };
-  const klemmen = (p) => ({ x: Math.min(bild.breite - e, Math.max(e, p.x)), y: Math.min(bild.hoehe - e, Math.max(e, p.y)) });
+  // Un symbole reste dans l'image AVEC ce qui l'entoure : sa flèche et son
+  // étiquette de km, plus larges que lui. D'où une marge de côté plus grande.
+  const klemmen = (p) => ({
+    x: Math.min(Math.max(bild.breite - RAND_SEITE * e, bild.breite / 2), Math.max(Math.min(RAND_SEITE * e, bild.breite / 2), p.x)),
+    y: Math.min(Math.max(bild.hoehe - RAND_HOEHE * e, bild.hoehe / 2), Math.max(Math.min(RAND_HOEHE * e, bild.hoehe / 2), p.y)),
+  });
   const ausserhalbEichung = (km) => km < eich.kmVon || km > eich.kmBis;
   const hinweise = [];
   const objekte = [];
@@ -419,9 +430,12 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
     const ort = laengstes || marke;
     const dx = v ? v.dx : 0;
     const dy = v ? v.dy : 0;
+    // La zone de chantier reste SUR la voie : seule son étiquette se déplace.
+    // Une Annäherungsstrecke, cote tracée à côté de la voie, glisse tout entière.
+    const fest = art === OBJEKT_ART.ARBEITSSTELLE;
     objekte.push({
       id, art, kmVon: kmA, kmBis: kmB, ...mehr,
-      stuecke: stuecke.map((s) => ({ ...s, punkte: s.punkte.map((p) => ({ x: p.x + dx, y: p.y + dy, km: p.km })) })),
+      stuecke: fest ? stuecke : stuecke.map((s) => ({ ...s, punkte: s.punkte.map((p) => ({ x: p.x + dx, y: p.y + dy, km: p.km })) })),
       x: ort ? ort.x + dx : null, y: ort ? ort.y + dy : null,
       sichtbar: Boolean(ort), ausserhalb: !ort, punktfoermig: Boolean(marke) && !laengstes,
       gekappt: stuecke.some((s) => s.anfangGekappt || s.endeGekappt) || (!stuecke.length && !marke),
@@ -459,7 +473,7 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
       const ry = (aus.y - vor.y) / l;
       const n = eich.normaleBei(aus.km);
       const ueber = ausserhalbEichung(aus.km);
-      fertig({ x: aus.x, y: aus.y }, klemmen({ x: aus.x - rx * e + n.nx * abstand, y: aus.y - ry * e + n.ny * abstand }), {
+      fertig({ x: aus.x, y: aus.y }, klemmen({ x: aus.x + n.nx * abstand, y: aus.y + n.ny * abstand }), {
         ausserhalb: true, pfeil: { winkel: Math.atan2(ry, rx) }, randKm: aus.km,
         ausserhalbM: Math.round(Math.abs(km - aus.km) * 100) * 10,
         extrapoliert: ueber, extrapoliertM: ueber ? Math.max(eich.kmVon - aus.km, aus.km - eich.kmBis) * 1000 : 0,
@@ -498,11 +512,12 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
 
   const verlaengert = objekte.filter((o) => o.sichtbar && o.extrapoliert);
   if (verlaengert.length) {
+    // Arrondi à 10 m : c'est une réserve, pas une mesure.
     const maxM = Math.round(Math.max(...verlaengert.map((o) => {
       if (endlich(o.extrapoliertM)) return o.extrapoliertM;
       const kms = o.stuecke.filter((s) => s.extrapoliert).flatMap((s) => s.punkte.map((p) => p.km));
       return kms.length ? Math.max(...kms.map((k) => Math.max(eich.kmVon - k, k - eich.kmBis))) * 1000 : 0;
-    })));
+    })) / 10) * 10;
     hinweise.push({ code: C.EXTRAPOLIERT, objekte: verlaengert.map((o) => o.id), maxM, weit: maxM > eich.meter * EXTRAPOLATION_WEIT });
   }
 

@@ -112,9 +112,9 @@ const istLinie = (o) => o.art === OBJEKT_ART.ARBEITSSTELLE || o.art === OBJEKT_A
 function bezug(h) {
   if (h.code === C.MASSSTAB_ABWEICHUNG) return `km ${kmText(h.kmVon)} – ${kmText(h.kmBis)} · ${prozent(h.abweichung)}`;
   if (h.code === C.MASSSTAB_UNEINHEITLICH) return prozent(h.abweichung);
-  if (h.code === C.BEGINN_AUSSERHALB) return `${seiteWort(h.seite)} · km ${kmText(h.km)}${h.ausserhalbM != null ? ` · ${h.ausserhalbM} m` : ""}`;
+  if (h.code === C.BEGINN_AUSSERHALB) return `${seiteWort(h.seite)} · km ${kmText(h.km)}${h.ausserhalbM != null ? ` · ${tt("außerhalb des Bildes etwa")} ${h.ausserhalbM} m` : ""}`;
   if (h.code === C.ANNAEHERUNG_PASST_NICHT) return seiteWort(h.seite);
-  if (h.code === C.EXTRAPOLIERT) return `${h.maxM} m`;
+  if (h.code === C.EXTRAPOLIERT) return `${tt("Verlängerung bis zu")} ${h.maxM} m`;
   if (h.code === C.KM_DOPPELT || h.code === C.KM_NICHT_MONOTON) return h.km != null ? `km ${kmText(h.km)}` : "";
   if (h.code === C.OBJEKT_NICHT_IM_BILD) return (h.objekte || []).map((id) => tt(OBJEKT_WORT[id])).join(" · ");
   return "";
@@ -124,7 +124,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   const [klickWahl, setKlickWahl] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const zug = useRef(null);
-  const zugEnde = useRef(0);
+  const zugEnde = useRef(null);
   const stand = useMemo(() => zeichnen(blatt, zeichnung, { breite, hoehe }), [blatt, zeichnung, breite, hoehe]);
 
   const z = stand.zeichnung;
@@ -152,8 +152,11 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
 
   function planKlick(ev) {
     if (!klickSetzt) return;
-    // La fin d'un glissement arrive aussi comme un clic : ce n'est pas un point.
-    if (ev.timeStamp - zugEnde.current < 400) return;
+    // La fin d'un glissement arrive aussi comme un clic, au même endroit et
+    // dans l'instant : ce n'est pas un point.
+    const ende = zugEnde.current;
+    zugEnde.current = null;
+    if (ende && ev.timeStamp - ende.zeit < 400 && Math.abs(ev.clientX - ende.x) < 3 && Math.abs(ev.clientY - ende.y) < 3) return;
     // Un point se pose aussi SUR un objet déjà dessiné (la zone couvre la voie,
     // et c'est sur la voie qu'on cale) ; seulement pas sur un point déjà posé.
     if (ev.target.closest && ev.target.closest("[data-referenz]")) return;
@@ -189,7 +192,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
 
   function zugBeenden(ev) {
     if (!zug.current) return;
-    if (zug.current.bewegt) zugEnde.current = ev.timeStamp;
+    if (zug.current.bewegt) zugEnde.current = { zeit: ev.timeStamp, x: ev.clientX, y: ev.clientY };
     zug.current = null;
   }
 
@@ -209,15 +212,18 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   function linieMalen(o) {
     const zone = o.art === OBJEKT_ART.ARBEITSSTELLE;
     const v = versatzVon(o.id);
+    const halt = griff({ objekt: o.id, basisX: v.dx, basisY: v.dy });
+    // La zone reste sur la voie : on n'en saisit que l'étiquette. La cote d'une
+    // Annäherungsstrecke se saisit n'importe où.
     return (
-      <g key={o.id} data-objekt={o.id} data-anker={`projektierung-lageplan-objekt-${o.id}`} {...griff({ objekt: o.id, basisX: v.dx, basisY: v.dy })}>
+      <g key={o.id} data-objekt={o.id} data-anker={`projektierung-lageplan-objekt-${o.id}`} {...(zone ? {} : halt)}>
         {o.stuecke.map((s, i) => (
           <polyline key={i} points={punkteText(s.punkte)} fill="none" stroke={ROT} strokeWidth={zone ? e * 0.5 : e * 0.12}
             strokeOpacity={zone ? 0.45 : 1} strokeLinecap={zone ? "butt" : "round"} strokeLinejoin="round" strokeDasharray={strich(s.extrapoliert)} />))}
         {!zone && o.stuecke.map((s, i) => [s.punkte[0], s.punkte[s.punkte.length - 1]].map((p, k) => (
           (k === 0 ? s.anfangGekappt : s.endeGekappt) ? null : <circle key={`${i}-${k}`} cx={zehntel(p.x)} cy={zehntel(p.y)} r={e * 0.16} fill={ROT} />)))}
         {o.punktfoermig && <circle cx={zehntel(o.x)} cy={zehntel(o.y)} r={e * 0.35} fill={ROT} fillOpacity="0.6" />}
-        {o.sichtbar && o.meter != null && <text x={zehntel(o.x)} y={zehntel(o.y + (zone ? -e * 0.55 : e * 0.85))} fill={ROT} {...schrift}>{`${o.meter} m`}</text>}
+        {o.sichtbar && o.meter != null && <text x={zehntel(o.x)} y={zehntel(o.y + (zone ? -e * 0.55 : e * 0.85))} fill={ROT} {...schrift} {...(zone ? halt : {})}>{`${o.meter} m`}</text>}
       </g>);
   }
 
@@ -227,6 +233,8 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     const y = zehntel(o.y);
     const r = e * 0.72;
     const kurz = o.art === OBJEKT_ART.BEGINN ? o.kuerzel || "" : tt(SYMBOL_KURZ[o.art]);
+    // L'étiquette se met du côté opposé à la voie : le trait fin ne la barre pas.
+    const textY = zehntel(o.anker.y >= o.y ? y - r - e * 0.3 : y + r + e * 0.75);
     return (
       <g key={o.id} data-objekt={o.id} data-anker={`projektierung-lageplan-objekt-${o.id}`} {...griff({ objekt: o.id, basisX: v.dx, basisY: v.dy })}>
         {/* le trait fin relie le symbole à sa vraie place sur la voie */}
@@ -239,8 +247,8 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
           fill={WEISS} stroke={DUNKEL} strokeWidth={e * 0.1} strokeDasharray={strich(o.extrapoliert)} />}
         {o.art === OBJEKT_ART.BEGINN
           ? <text x={x} y={zehntel(y + e * 0.2)} fill={DUNKEL} fontSize={e * 0.52} fontWeight="700" textAnchor="middle">{kurz}</text>
-          : <text x={x} y={zehntel(y + r + e * 0.75)} fill={DUNKEL} {...schrift}>{kurz}</text>}
-        {o.art === OBJEKT_ART.BEGINN && <text x={x} y={zehntel(y + r + e * 0.75)} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{`km ${kmText(o.km)}`}</text>}
+          : <text x={x} y={textY} fill={DUNKEL} {...schrift}>{kurz}</text>}
+        {o.art === OBJEKT_ART.BEGINN && <text x={x} y={textY} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{`km ${kmText(o.km)}`}</text>}
         {/* hors du plan : la flèche part du symbole vers l'endroit où la voie sort */}
         {o.ausserhalb && o.pfeil && <polygon fill={ROT}
           transform={`translate(${x} ${y}) rotate(${zehntel((o.pfeil.winkel * 180) / Math.PI)})`}
@@ -285,7 +293,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
                 <circle cx={zehntel(r.x)} cy={zehntel(r.y)} r={e * 0.42} fill={WEISS} fillOpacity="0.6" stroke={BLAU} strokeWidth={e * 0.09} strokeDasharray={strich(r.km == null)} />
                 <line x1={zehntel(r.x - e * 0.7)} y1={zehntel(r.y)} x2={zehntel(r.x + e * 0.7)} y2={zehntel(r.y)} stroke={BLAU} strokeWidth={e * 0.07} />
                 <line x1={zehntel(r.x)} y1={zehntel(r.y - e * 0.7)} x2={zehntel(r.x)} y2={zehntel(r.y + e * 0.7)} stroke={BLAU} strokeWidth={e * 0.07} />
-                <text x={zehntel(r.x)} y={zehntel(r.y - e * 0.95)} fill={BLAU} {...schrift}>{r.km == null ? `${i + 1} · km ?` : `${i + 1} · km ${kmText(r.km)}`}</text>
+                <text x={zehntel(Math.min(breite - e * 3, Math.max(e * 3, r.x)))} y={zehntel(r.y < e * 2 ? r.y + e * 1.5 : r.y - e * 0.95)} fill={BLAU} {...schrift}>{r.km == null ? `${i + 1} · km ?` : `${i + 1} · km ${kmText(r.km)}`}</text>
               </g>))}
           </svg>
         </div>}
@@ -313,7 +321,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
             return (
               <tr key={i}><td className="b tnum">{i + 1}</td>
                 <td className="tnum">{fest ? (r.km == null ? "—" : kmText(r.km)) : (
-                  <input className="inp num" inputMode="decimal" key={`${i}|${r.km}`} data-anker={`projektierung-lageplan-km-${i}`} aria-label={tt("Kilometer des Referenzpunkts")}
+                  <input className="inp num" style={{ maxWidth: 150 }} inputMode="decimal" key={`${i}|${r.km}`} data-anker={`projektierung-lageplan-km-${i}`} aria-label={tt("Kilometer des Referenzpunkts")}
                     defaultValue={r.km == null ? "" : kmText(r.km)} placeholder={rund ? `≈ ${rund.km.toFixed(rund.stellen).replace(".", ",")}` : "12,345"}
                     onBlur={(ev) => kmEintragen(ev, i, r.km)} onKeyDown={(ev) => { if (ev.key === "Enter") ev.target.blur(); }} />)}
                   {r.km == null && <>{" "}<span className="kf-chip grau">{tt("Kilometer fehlt")}</span></>}</td>
