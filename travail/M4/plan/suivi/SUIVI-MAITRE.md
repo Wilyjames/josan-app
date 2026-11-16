@@ -96,7 +96,7 @@
 | V3.tb | (V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | M5 + paiea39-r | FAIT | 2026-11-16T16:18:31Z | Calcul staging M6 (V3TB-resultat.md) ; M5 4ptk CONFORME (0 non nommé) ; #209 prouvé par banc, JUSTE paiea39-r (904q) ; prod nurBestaetigt=true → sens attendu : Nachweis baisse, Brutto égal ; écarts hors paie nommés (planning, Statistik, LN, Tank-Anfrage) |
 | V3.g | Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat) | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T16:22:11Z | pose 16:21:59Z ; AVANT 0c3bc821d52a (574) → APRÈS aaab743c486c (611) = cible CTRL ; logs/V3/prod-M6.txt |
 | V3.h | err24 prod +2 et +15 = 0 | M6 | CTRL | FAIT | 2026-11-16T16:38:05Z | err24 prod +2 (16:24:35Z) = 0 ; +15 lu 16:37:45Z (pose 16:21:59Z, pleines 16:36:59Z) = 0 (3 lignes info Hook) |
-| V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T17:10Z |  |
+| V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | M6 relit les comptes | FAIT | 2026-11-16T16:38:56Z | Page Soll/Ist republiée 16:38Z (https://claude.ai/artifact/2m4i9QzLtzS9LupiiUXc8K) : ALLUMÉ 574→611 (37 = V3) ; message au propriétaire |
 
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |

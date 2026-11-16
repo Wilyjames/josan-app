@@ -935,13 +935,13 @@
    "phase": "V3",
    "quoi": "Page Soll/Ist republiée, PASSATION, message au propriétaire",
    "qui": "M6",
-   "controle": "—",
+   "controle": "M6 relit les comptes",
    "apres": [
     "V3.h"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:38:56Z",
+   "preuve": "Page Soll/Ist republiée 16:38Z (https://claude.ai/artifact/2m4i9QzLtzS9LupiiUXc8K) : ALLUMÉ 574→611 (37 = V3) ; message au propriétaire",
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
