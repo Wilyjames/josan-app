@@ -1740,3 +1740,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 04:34Z — VERDICT jeu complet 42 : tous rouges nommés ou corrigés, sauf liens ⑦ et register-v5-rendu (en cours). Garde 1 pas encore verte.
 
 ## 04:36Z — HOTFIX LV b74d249a88 (643d + aeb8cdc560 + b74d249a88) : CONFORME. patch-id = CONFORME ; diff vs 643d = 2 écrans + 1 banc ; 0 migration ; 33/33 (244) ; build ; echtzeit.
+
+## 04:54Z — LIENS avec LV 852d1a0f0e (DIAG) : CONFORME (outil = commit ; lauf4 243/245, anciens seulement ; liens ⑦ ⑧ verts). register-v5-rendu-browser sur 6dc58cf70c : 104/104. GARDE 1 VERTE à la cueillette de 852d1a0f0e.
