@@ -1,0 +1,11 @@
+staging apres V3 : 617  prod apres V3 : 611
+
+DANS LE STAGING ET PAS EN PROD (6) :
+   app_state.datei_waise_eng                      = 'ein'
+   datencenter:nur_sichtbare_quellen              = 'an'
+   fuhrpark:schaden_jedes_fahrzeug                = 'an'
+   kvs:lohnsaetze                                 = 'tables'
+   kvs:lohnsaetze:seit                            = '2026-10-29 14:11:13.499818+00'
+   planung:arbzg_ausnahme_gf                      = 'an'
+en prod et pas au staging (0) : []
+valeurs differentes (49) : ['josan.vorwarnen', 'kvs:akten:seit', 'kvs:antraege:seit', 'kvs:bareme:seit', 'kvs:bestaetigungen:seit', 'kvs:bestaetigungen_v1:seit', 'kvs:chat:seit', 'kvs:dispomsgs:seit', 'kvs:dispoprofile:seit', 'kvs:dokumentationen:seit', 'kvs:dokumentregister:seit', 'kvs:dokumentregister_zeiger:seit', 'kvs:dossiers:seit', 'kvs:elkontrolle:seit', 'kvs:erinner:seit', 'kvs:fuelreq:seit', 'kvs:fuelwk:seit', 'kvs:fuhrpark:seit', 'kvs:geo:seit', 'kvs:geoadr:seit', 'kvs:hinweise:seit', 'kvs:ist:seit', 'kvs:kaskaden:seit', 'kvs:koordination:seit', 'kvs:ln:seit', 'kvs:lnanfragen:seit', 'kvs:lohnabschluss:seit', 'kvs:lohnklaerung:seit', 'kvs:lohnkonfig:seit', 'kvs:lohnkosten:seit', 'kvs:material:seit', 'kvs:msgs:seit', 'kvs:notation:seit', 'kvs:notifstatus:seit', 'kvs:personalakte:seit', 'kvs:praesenz:seit', 'kvs:psaq:seit', 'kvs:qualis:seit', 'kvs:rechnreg:seit', 'kvs:rechnungzuordnung:seit', 'kvs:route:seit', 'kvs:sentinelle:seit', 'kvs:sonstige_antraege:seit', 'kvs:tankbelegzuordnung:seit', 'kvs:unterkunft_entscheidungen:seit', 'kvs:verf:seit', 'kvs:wa:seit', 'kvs:warueck:seit', 'kvs:zeitbefunde:seit']

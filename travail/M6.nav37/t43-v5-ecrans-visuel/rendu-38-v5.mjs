@@ -1728,7 +1728,7 @@ SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurE
 //  Chaque banc garde SES etapes de navigation ; j'ajoute une attente et je regarde toute la page.
 // ============================================================
 {
-  const JEUX_V5 = (process.env.R38_V5JEUX || "stag,p26,rueckgabe,lm40").split(",").map((x) => x.trim()).filter(Boolean);
+  const JEUX_V5 = (process.env.R38_V5JEUX || "stag,p26,x1ln").split(",").map((x) => x.trim()).filter(Boolean);
   const bancs = [];
   for (const j of JEUX_V5) {
     const J = SAETZE[j];
@@ -1759,8 +1759,15 @@ SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurE
 //  est tombee. Si c'est ca, ce n'est pas une casse : c'est l'ecran qui DIT qu'il n'a pas lu.
 //  Ces trois compteurs le tranchent. Longueurs seulement, jamais le texte (E78).
 {
-  const V5F_TPL = new Function("return (" + String(V1_TPL).replace(
-    "  return {",
+  // GARDE (16.11 17:00Z) : cette injection par remplacement de chaine a ECHOUE EN SILENCE a
+  // 16:59Z — le run a mesure avec V1_TPL et les quatre compteurs sont revenus `undefined`.
+  // J'ai failli en conclure que l'etat d'erreur n'etait pas en cause alors que je n'en avais
+  // rien mesure. Une injection qui ne mord pas doit TUER le run, pas rendre une autre sonde.
+  const V5F_SRC = String(V1_TPL);
+  const V5F_ANCRE = "  return {";
+  if (!V5F_SRC.includes(V5F_ANCRE)) throw new Error("sonde erreur : l'ancre d'injection est absente de V1_TPL — je ne mesure pas");
+  const V5F_TPL = new Function("return (" + V5F_SRC.replace(
+    V5F_ANCRE,
     `  const lf = [...document.querySelectorAll(".lese-fehler")];
   const sup = {
     nLeseFehler: lf.length,
@@ -1770,6 +1777,7 @@ SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurE
     langLeseFehler: lf.map((e) => (e.textContent || "").trim().length),
   };
   return { ...sup,`) + ")")();
+  if (!String(V5F_TPL).includes("nLeseFehler")) throw new Error("sonde erreur : l'injection n'a pas mordu (nLeseFehler absent) — je ne mesure pas");
   const CIBLES = ["p26_p26-datencenter", "p26_p26-material-miete", "stag_s01-durchfuehrung",
     "stag_s08-dokumentation", "stag_s09-abwesenheiten", "p26_p26-postfach", "p26_p26-qm",
     "p26_p26-stamm", "stag_s02-fzzuord"];
@@ -1782,6 +1790,51 @@ SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurE
     SAETZE.v5fehlersolo = { ...SAETZE.v5, schirme: bancs };   // la liste de cles vient de R38_V5SOLO, cablee plus bas
   } else {
     console.error(`[v5fehler] non defini : ${bancs.length} des ${CIBLES.length} bancs dans ce jeu`);
+  }
+}
+
+// ------------------------------------------------------------
+//  V5.a, sonde « QUI disparait » (demande M6 16:51Z, Postfach et QM-Cockpit).
+//  Postfach est une boite de reception : elle PORTE DES NOMS. Cette sonde decrit donc par
+//  STRUCTURE — balise, premiere classe, data-anker, dimensions arrondies, role, et la LONGUEUR
+//  du texte — et ne lit JAMAIS le texte d'un element (E78 / jy8p). Elle rend la liste triee des
+//  signatures visibles : la difference AUS/EIN se lit alors element par element.
+{
+  const SIG_TPL = function () {
+    const r1 = (n) => Math.round(n * 10) / 10;
+    const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const racine = document.querySelector("main.main") || document.querySelector(".macontent") || document.body;
+    const sig = (e) => {
+      const r = e.getBoundingClientRect();
+      const cls = (typeof e.className === "string" ? e.className : "").trim().split(/\s+/).filter(Boolean);
+      return [e.tagName.toLowerCase(),
+        cls.slice(0, 2).join("."),
+        e.getAttribute("data-anker") || "",
+        e.getAttribute("role") || "",
+        e.getAttribute("data-view") || "",
+        r1(r.width) + "x" + r1(r.height),
+        "n" + e.children.length,
+        "L" + (e.textContent || "").trim().length].join("|");
+    };
+    const tous = [...racine.querySelectorAll("*")].filter(vis);
+    const cpt = {};
+    for (const e of tous) { const s = sig(e); cpt[s] = (cpt[s] || 0) + 1; }
+    const knopf = {};
+    for (const e of tous.filter((x) => x.tagName === "BUTTON")) { const s = sig(e); knopf[s] = (knopf[s] || 0) + 1; }
+    const parClasse = {};
+    for (const e of tous) { const c = (typeof e.className === "string" ? e.className : "").trim().split(/\s+/).filter(Boolean)[0]; if (!c) continue; parClasse[c] = (parClasse[c] || 0) + 1; }
+    return { nVisibles: tous.length, nKnopf: tous.filter((x) => x.tagName === "BUTTON").length,
+      signatures: Object.entries(cpt).sort().map(([s, n]) => s + "  x" + n),
+      boutons: Object.entries(knopf).sort().map(([s, n]) => s + "  x" + n),
+      parClasse: Object.entries(parClasse).sort(([, a], [, b]) => b - a) };
+  };
+  const CIBLES_SIG = ["p26_p26-postfach", "p26_p26-qm"];
+  const bancs = SAETZE.v5.schirme.filter((b) => CIBLES_SIG.includes(b.nr)).map((b) => ({ ...b, mess: SIG_TPL }));
+  if (bancs.length === CIBLES_SIG.length) {
+    SAETZE.v5sig = { ...SAETZE.v5, schirme: bancs };
+    SAETZE.v5sigsolo = { ...SAETZE.v5, schirme: bancs };   // cablee sur R38_V5SOLO plus bas
+  } else {
+    console.error(`[v5sig] non defini : ${bancs.length} des ${CIBLES_SIG.length} bancs dans ce jeu`);
   }
 }
 
@@ -1802,6 +1855,7 @@ SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurE
       },
     };
     if (SAETZE.v5fehlersolo) SAETZE.v5fehlersolo = { ...SAETZE.v5solo, schirme: SAETZE.v5fehlersolo.schirme };
+    if (SAETZE.v5sigsolo) SAETZE.v5sigsolo = { ...SAETZE.v5solo, schirme: SAETZE.v5sigsolo.schirme };
     console.error("[v5solo] cles posees sous EIN : " + solo.join(","));
   }
 }
