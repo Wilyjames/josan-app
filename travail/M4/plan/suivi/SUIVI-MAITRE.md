@@ -160,3 +160,10 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | T45.1 | SAUVEGARDE-PERF (plus de sauvegarde qui ralentit l'app) | lot 45 | CTRL | A_FAIRE |  |  |
+
+## Module Projektierung
+| id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
+|---|---|---|---|---|---|---|
+| PJ1 | Conception (fenêtre Fable 5.2, lecture seule + questions au propriétaire) : docs/projektierung/CONCEPTION.md sur m6/projektierung-conception | M6 | M4 relit | EN_COURS |  |  |
+| PJ2 | Découpage en lots + classement (train 45 ou après) ; interrupteur read_from éteint par défaut | M4 | CTRL | A_FAIRE |  |  |
+| PJ3 | Lots codés, CONFORME CTRL, train, staging, prod, allumage par vague | lots | CTRL + M6 | A_FAIRE |  |  |

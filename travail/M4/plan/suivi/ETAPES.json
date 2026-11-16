@@ -1730,6 +1730,55 @@
    "attendu": "",
    "type": "etape",
    "note": ""
+  },
+  {
+   "id": "PJ1",
+   "phase": "Module Projektierung",
+   "quoi": "Conception (fenêtre Fable 5.2, lecture seule + questions au propriétaire) : docs/projektierung/CONCEPTION.md sur m6/projektierung-conception",
+   "qui": "M6",
+   "controle": "M4 relit",
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "PJ2",
+   "phase": "Module Projektierung",
+   "quoi": "Découpage en lots + classement (train 45 ou après) ; interrupteur read_from éteint par défaut",
+   "qui": "M4",
+   "controle": "CTRL",
+   "apres": [
+    "PJ1"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "PJ3",
+   "phase": "Module Projektierung",
+   "quoi": "Lots codés, CONFORME CTRL, train, staging, prod, allumage par vague",
+   "qui": "lots",
+   "controle": "CTRL + M6",
+   "apres": [
+    "PJ2"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
   }
  ]
 }

@@ -1116,3 +1116,6 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 ## 2026-11-16T13:11Z · Décalage — DÉCIDÉ
 - V2.a de NAV37 annoncé 13:45Z (au lieu de 12:40Z). Toutes les étapes V2 à V6 non faites sont décalées de +65 min dans ETAPES.json. Fin estimée de V6 : ≈20:35Z (21:35 Berlin).
+
+## 2026-11-16T13:30Z · Module Projektierung (ordre direct du propriétaire à M6) — DÉCIDÉ
+- Conception en cours (fenêtre Fable 5.2 de M6, lecture seule). Ajouté au plan (PJ1–PJ3). Classement des lots à la remise de la conception : train 45 ou après. Rien ne change pour V2–V6 ni pour le 44.
