@@ -22,3 +22,5 @@ V5b.10 19:03:49Z ma:schutz_kontoart=an → 0a7e9d6053ed (attendu 0a7e9d6053ed)
 V5b.11 19:06:02Z rollen:loehne_nur_saetze_lesen=ein → c4e6f897422e (attendu c4e6f897422e)
   err24 +2 : 0 ligne(s) d'app
 V5b.12 19:08:15Z porte e18_01 : [{"tuer":"e18_01","scharf":true}]
+staging 0.04 h : 0 lignes d'erreur (plafond 1000)
+FIN 19:10:27Z
