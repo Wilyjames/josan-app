@@ -28,6 +28,13 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { zahlAnzeige, zahlEingabeLesen, zahlAusWert } from "../lib/zahlEingabe.js";
+import { schalterAn } from "../data/backendFlag.js";
+//  HF4 (16.11.2026, DIAG ; p068-azk) — interrupteur AUS `zahlfeld:illisible_zurueck` : au blur d'une
+//  frappe ILLISIBLE, le parent revient à la valeur AU FOCUS (`vorher`), PUIS onGueltig(true). Sans lui,
+//  le parent restait sur le préfixe lisible tapé en chemin (« 7 » de « 7:30 ») et ba-10 rouvrait le
+//  bouton : l'AZK-Korrektur buchait +7 h. AUS = le comportement d'avant, à l'identique.
+export const ILLISIBLE_ZURUECK_SCHALTER = "zahlfeld:illisible_zurueck";
+const illisibleZurueckAn = () => { try { return schalterAn(ILLISIBLE_ZURUECK_SCHALTER) === true; } catch { return false; } };
 
 export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlur, onWert, onGueltig, nachkomma = 2, geld = false,
   punktIstDezimal = false, min, max, className = "", ...rest }) {
@@ -73,6 +80,15 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           if (r.p === null) {
             // Illisible : la vérité reste celle du magasin — ET ON LE DIT.
             setFehler(r.fehler + " — Wert unverändert");
+            const zurueck = vorher.current !== null && illisibleZurueckAn() ? vorher.current : null;   // HF4 : la valeur AU FOCUS
+            if (zurueck !== null) {
+              setLokal(zahlAnzeige(zurueck, { nachkomma, geld, punktIstDezimal }));
+              if (onChange) onChange(ereignis(e, zurueck));
+              if (onWert) onWert(zurueck === "" ? null : Number(zurueck));
+              if (onGueltig) onGueltig(true);
+              if (onBlur) onBlur(ereignis(e, zurueck));
+              return;
+            }
             setLokal(extern);
             if (onGueltig) onGueltig(true);   // M1.ba-10 (transverse.md:66) : la valeur du magasin est rétablie — Speichern ne reste pas gris
             if (onBlur) onBlur(ereignis(e, String(zahlAusWert(kontrolliert ? value : defaultValue) ?? "")));
