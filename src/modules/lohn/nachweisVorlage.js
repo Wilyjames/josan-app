@@ -30,7 +30,7 @@
 //      ne gagne aucune case.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { schalterAn as nvSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_PDF_AZK_FOLGEMONAT_SCHALTER = "lohn:nachweis_pdf_azk_folgemonat";   /* L16 (M1.ba-03) : interrupteur AUS — le PDF porte les lignes AZK « Folgemonat » de l écran (NachweisTab.jsx:448) : ses lignes refont le Gesamt */
-import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
+import { festsatzImplizit } from "./nachweisFestsatz.js"; import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
  *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
@@ -176,7 +176,7 @@ export function nachweisVorlageDaten(n) {
     menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
-    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.fest ? x.fest.satz : x.zusatz, summe: x.summe });   // P052-4 : une fonction au taux explicite imprime SON taux (interrupteur AUS : `fest` absent)
+    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.fest ? x.fest.satz : x.zusatz, summe: x.summe }); const xi = festsatzImplizit(n.lohnkosten.funktionen, f.code); if (xi) lz.push({ label: `${f.code} - ${f.kuerzel} (implizit)`, total: xi.stunden, menge: xi.zusatz, summe: xi.summe });   // P052-4 : une fonction au taux explicite imprime SON taux (interrupteur AUS : `fest` absent) · T44 (clé lohn_nachweis_festsatz_zeile, EIN seulement) : la part au taux implicite de la même fonction, et SON Zusatz
   }
   for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);
