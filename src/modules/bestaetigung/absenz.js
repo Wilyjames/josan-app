@@ -9,7 +9,8 @@
 //  (rueckRepository.abwesenheitAbgleichen). Testable sans React.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
+import { schalterAn } from "../../data/backendFlag.js";   // P3 P48
 import { sKey, schnappschuss } from "./logic.js";
 
 /** Détecte les Zuweisungen vertes en conflit avec une absence.
@@ -55,25 +56,66 @@ export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, grenze
 const tagDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || ""))
   ? `${String(iso).slice(8, 10)}.${String(iso).slice(5, 7)}.${String(iso).slice(0, 4)}` : "?");
 
-/** Beschreibung du planungs_fall (documentation Admin/GF/Teamleiter/Einsatzleiter). */
-export const abwesenheitFallText = (k) =>
+/** Le mot de l'écran pour le statut écrit — c'est lui qui paraît dans les textes. */
+const statusWort = (st) => (st === "abgelehnt" ? "abgesagt" : "noch unsicher");
+
+/** Beschreibung du planungs_fall (documentation Admin/GF/Teamleiter/Einsatzleiter).
+ *  `st` dit ce qui a VRAIMENT été écrit : sans lui, le texte reste celui d'hier. */
+export const abwesenheitFallText = (k, st = "pendeln") =>
   `${k.name} ist am ${tagDe(k.tagIso)} abwesend (${k.grund}), war aber für ` +
-  `${k.baustelle} bestätigt eingeplant. Die Zuweisung steht jetzt auf „noch unsicher“ — ` +
+  `${k.baustelle} bestätigt eingeplant. Die Zuweisung steht jetzt auf „${statusWort(st)}“ — ` +
   `Ersatz prüfen oder Einsatz anpassen.`;
+
+// ============================================================
+//  P3 P48 (= P1 P44) · 14.11.2026 — UNE ABSENCE SUR UN JOUR À VENIR N'EST PAS
+//  UNE INCERTITUDE. `read_from["abwesenheit:kollision_zukunft_abgelehnt"] = "an"`,
+//  AUS par défaut : sans elle, tout conflit repasse en « pendeln », comme hier.
+// ============================================================
+export const P48_SCHALTER = "abwesenheit:kollision_zukunft_abgelehnt";
+
+/** AUS par défaut, et AUS dès que la lecture tombe : jamais de bascule dans le doute. */
+export function zukunftAbgelehntAn() {
+  try { return schalterAn(P48_SCHALTER) === true; } catch { return false; }
+}
+
+/** LE STATUT QUE LE CONFLIT ÉCRIT : « abgelehnt » pour un jour STRICTEMENT à venir
+ *  (sous la clé), « pendeln » partout ailleurs.
+ *
+ *  Le jour MÊME reste « pendeln » : la journée est commencée, l'Einsatzleitung peut
+ *  encore avoir fait venir quelqu'un. Le jour passé aussi (S053 : elle tranche après
+ *  coup). Les deux bornes se lisent du même côté — le jour ISO de Berlin — pour qu'une
+ *  Schicht ne change pas d'avis entre 23 h et 1 h. */
+export function abwesenheitStatusFuer(k, jetzt = new Date()) {
+  if (!zukunftAbgelehntAn()) return "pendeln";
+  const tag = k && typeof k.tagIso === "string" ? k.tagIso.slice(0, 10) : "";
+  let heute;
+  try { heute = berlinTag(jetzt instanceof Date ? jetzt : new Date(jetzt)) || ""; } catch { heute = ""; }
+  if (!tag || !heute) return "pendeln";          // une date illisible ne décide rien
+  return tag > heute ? "abgelehnt" : "pendeln";
+}
 
 /** Motif inscrit dans l'entrée conf2 repassée en pendeln. */
 export const abwesenheitPendelnGrund = (k) =>
   `Abwesenheit (${k.grund}) am ${tagDe(k.tagIso)} — Zuweisung erneut prüfen`;
 
+/** Motif inscrit dans l'entrée conf2 passée en abgelehnt (jour à venir, P3 P48) :
+ *  il ne DEMANDE rien, il CONSTATE — c'est toute la différence avec « erneut prüfen ». */
+export const abwesenheitAbgelehntGrund = (k) =>
+  `Abwesenheit (${k.grund}) am ${tagDe(k.tagIso)} — Einsatz abgesagt, Ersatz einplanen`;
+
+/** Le motif qui va avec le statut écrit. */
+export const abwesenheitGrundFuer = (k, st = "pendeln") =>
+  (st === "abgelehnt" ? abwesenheitAbgelehntGrund(k) : abwesenheitPendelnGrund(k));
+
 /** Notification à l'Einsatzleiter (routage strict — SEUL ce profil). */
-export function abwesenheitNotif(k) {
+export function abwesenheitNotif(k, st = "pendeln") {
   return {
     an: "dispo:einsatzleiter",
     typ: "abwesenheit_konflikt",
     prioritaet: "wichtig",
     titel: "Abwesenheit kollidiert mit Zuweisung",
     text: `${k.name}: Abwesenheit (${k.grund}) am ${tagDe(k.tagIso)} trotz bestätigter ` +
-      `Zuweisung (${k.baustelle}). Zuweisung steht jetzt auf „noch unsicher“.`,
+      `Zuweisung (${k.baustelle}). Zuweisung steht jetzt auf „${statusWort(st)}“.`,
     ziel: { view: "unbest" },
   };
 }
