@@ -34,3 +34,5 @@ Total : 32 + 3 + 4 + 15 + 2 = 56.
 
 E. AJOUT M5 (5irx) — @78874b7fab
    remplacé · 5 · src/__tests__/u-app1-d-1111/p056-lohnabrechnungen.test.js (4 lignes ; IDENTIQUE à la branche démo 2f5dc17e2c)
+
+REMARQUE M5 (bc22) : les bancs E1 (MaPlan, Stammdaten) relisent l'historique au moment du test (git diff fd99c35398, t36/_noms4-rueck.js). Un clone superficiel sans ce commit ferait tomber E1. Accepté (22 bancs lisent déjà git ; pas de CI dans le dépôt).
