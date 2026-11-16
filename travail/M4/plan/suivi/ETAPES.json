@@ -1192,7 +1192,7 @@
    ],
    "etat": "FAIT",
    "heure": "2026-11-16T17:29:46Z",
-   "preuve": "journal V5.md + V5-patch.json 165 clés ; CTRL CONFORME ; staging attendu 812 22a914f2a246",
+   "preuve": "journal V5.md + V5-patch.json ; RÉVISÉ 17:31Z : 164 clés sans ln:postfach_tafel ; prod cible 808 565c9943092c ; staging attendu 811 5191adca2029 ; CTRL à reconfirmer",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
