@@ -1875,3 +1875,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:59Z · CTRL · M5 qmyi/vma2 relus : V4T-V6T-A 511fbe8c9422, ECARTS-PAIE-43 0ca6ab8415af, ECARTS-PAIE-V6 e6aef23848b6, V3T-A 59f3166b3bae = annoncés ; 0 nom dans les 4. V6 = 13 clés (carte V6 − V5b.12 = 13) ; fc3611bb70a2 = chaîne d'origine. 1ca5a305bb14 n'apparaît plus que dans 2 bandeaux d'historique de VAGUES-43 (09:50Z/09:55Z), datés : laissés tels quels. Pour V3.tb / V4.tb / V6.tb : lohn:bestaetigt_ein_richter nommément ; nuit 24→25.10 fuseau Berlin ; bulletin_bis_heute au mois en cours ; Bußgelder confirmés = 0.
 
 - 15:09Z · CTRL · **V2.g CONFORME** (prod 15:07:21Z) : avant 801220a38c1e = prod-apres-hf2e ; après 0c3bc821d52a (574) = cible V2 d'origine, octet pour octet ; +8 V2-patch, 0/0 ; recalcul cible-43 = après. err24 +15 après 15:22:21Z.
+
+- 15:13Z · CTRL · racw rendu : registre 44 CONFORME (56 = 43 + 13, 2e méthode) ; 41 P44 / 41 P78 / 42 I5 PARTIEL tenus, parts nommées dans le gel ; B14 tête = 21791cbf0d (v2 4c353e2e69 remplacée, DECISIONS 17:51Z). Fichier CONTROLE-44-RACW.md.
