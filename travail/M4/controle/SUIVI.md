@@ -1783,3 +1783,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 07:13Z — point d'étape M4+M6 ; n°48 r3ux relu en source
 - MA_NAV_TABS sans `antr` (chemin 3 par la cloche seulement) : juste. Dossier sous seg verbrauch : juste. Le geste d'archivage écrit (repository.js l.3718) : 1 seul passage, EIN seul — accepté.
+
+## 07:26Z — 43 · DIAG 3/4 rueck f64e1a7a61 : CONFORME (bus qq3d M4, veu5 M6)
+- 9 commits sur 5a0de0f524, E64 = 0, 0 code d'app. Registres un par commit, outil = commit. pruefen 3911→3912 seul. echtzeit aktuell. lauf4 244/244 (2369 tests). Gabarit {{ma:m09.name}}, 0 nom. Rejeu 03.12 sur parole DIAG.
+- recht-entzogen a3ae335ce0 : 1 doc, 0 nom, E64 = 0 ; lauf4 sur tête simulée en cours.
+- Tête simulée d9ea + rueck + recht-entzogen : 0 conflit, arbre 013e4932d3 ; einstellungen attendu aa21eee80f (remplace 1cf40ffbf3).
