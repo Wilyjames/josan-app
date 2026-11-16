@@ -1862,3 +1862,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:25Z · CTRL · NAV37 ejza (14:24Z) croyait ses cartes périmées (correction wwmc 13:48Z) ; or M4 qjrp 14:09Z les a rendues valables après HF2.d (staging-apres-hf2d = 337c8678b379). Verrou B3.b MAINTENU ; NAV37 prévenu de ne pas remesurer sur 6d6e/b4af.
 
 - 14:31Z · CTRL · **CHAÎNE D'ORIGINE REMISE** (HF2.e, M4 j9fw) : prod-apres-hf2e.json md5 801220a38c1e = carte V1 recalculée, octet pour octet. VAGUES-43 : P110 mae:client → POSER ; 18 cartes recalculées = celles d'avant HF2.f (f7eb212a0b^), 0 différence. V2 0c3bc821d52a … V6 fc3611bb70a2 (833). Chaîne HF2.f caduque. 2e méthode demandée à M6.
+
+- 14:31Z · CTRL · B3 réserve bornage LEVÉE : banc datencenter b3-das-zentrum-liest-nur-was-es-zeigen-darf rejoué par CTRL sur 8b2c35a640 (wt-base), 4 VITE_SUPABASE_* retirées, TZ Berlin : 14/14 vert. Visuel (NAV37) + bornage (banc) = B3 complet ; cond. 4 à la pose.
