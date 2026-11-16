@@ -22,7 +22,7 @@
 import { ZUSATZ_TEXTFELDER, textFeldSetzen } from "../einsatzsteuerung/zusatz.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 
-/** Numéro de Sicherungsplan du SiPla-Workflow : NW1-26-04085, FF5-26-01069… */
+/** Numéro de Sicherungsplan du SiPla-Workflow : deux lettres et un chiffre, l'année, cinq chiffres (AB1-26-00001) */
 const NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
 
 /** Tous les numéros de Sicherungsplan cités dans un texte, en majuscules, sans doublon. */

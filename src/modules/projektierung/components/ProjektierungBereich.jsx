@@ -2,40 +2,43 @@
 //  PROJEKTIERUNG · L'ÉCRAN
 //
 //  Ordre du propriétaire (16.11.2026) : sur un SiPla, déterminer et faire la
-//  Projektierung automatiquement ; le tout relié au Wochenplan et à l'app.
+//  Projektierung automatiquement ; le tout relié au Wochenplan et à l'app ;
+//  toutes les voies, toutes les mesures, tous les équipements.
 //
 //  L'écran ne calcule rien : il dépose le PDF, appelle le lecteur, le modèle
-//  et les règles, et montre ce qui en sort — voie par voie, chiffre par
-//  chiffre, alerte par alerte. Le PDF est lu DANS le navigateur : il ne part
-//  vers aucun service, et il n'est pas gardé (il porte des noms).
+//  et les règles, et montre ce qui en sort. Le PDF est lu DANS le navigateur :
+//  il ne part vers aucun service, et il n'est pas gardé (il porte des noms).
 //
-//  Première étape de l'écran : lecture, calcul, alertes, feuille en ENTWURF,
-//  et la liste des plans que le Wochenplan cite sans Projektierung. Le
-//  contrôle par une deuxième personne et l'enregistrement viennent avec les
-//  tables du module.
+//  Tout passe par le DOSSIER (dossier.js) : ce que le planificateur saisit,
+//  règle ou acquitte y laisse une ligne, et la feuille ne sort qu'après le
+//  contrôle par une deuxième personne (DossierAblauf.jsx). Tant que
+//  l'enregistrement du module n'est pas posé, le dossier vit dans la page :
+//  il se perd à la fermeture, et l'écran le dit.
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import SchirmKopf from "../../schale/components/SchirmKopf.jsx";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { planen } from "../logic.js";
-import { hinweisArt, hinweisSchluessel, HINWEIS_ART } from "../dossier.js";
-import { hinweisBezug, hinweisText } from "../hinweisText.js";
+import { ZUSTAND, blattOptionen, dossierAnlegen, modellMitKorrekturen, optionSetzen, planVon } from "../dossier.js";
+import { hinweisText } from "../hinweisText.js";
 import { offeneSipla, schichtenZumPlan } from "../wochenplan.js";
 import { kmText } from "../schema.js";
-import { blattPdf } from "../blatt.js";
 import { PARAMETER } from "../regelwerk.js";
-import { lfSignalisierung } from "../lfSignalisierung.js";
+import DossierAblauf from "./DossierAblauf.jsx";
+import SystemAbschnitt from "./SystemAbschnitt.jsx";
+import WeitereAbschnitt from "./WeitereAbschnitt.jsx";
+import LageplanAbschnitt from "./LageplanAbschnitt.jsx";
+import LfBereich from "./LfBereich.jsx";
+import { ZahlFeld } from "./felder.jsx";
 
 const REIHEN = [
   ["sperrung", "Sperrung"], ["festeAbsperrung", "Feste Absperrung"], ["raeumzeit", "Räumzeit [s]"],
   ["zuschlag", "Sicherheitszuschlag [s]"], ["frist", "Sicherheitsfrist [s]"], ["annaeherungsstrecke", "Annäherungsstrecke [m]"],
   ["signal", "Warnsignal"], ["arbeitsunterbrechung", "Arbeitsunterbrechung"],
 ];
-const ART_CHIP = { [HINWEIS_ART.SPERREND]: "kf-chip orange", [HINWEIS_ART.ZU_QUITTIEREN]: "kf-chip grau", [HINWEIS_ART.INFO]: "kf-chip grau" };
-const ART_WORT = { [HINWEIS_ART.SPERREND]: "muss korrigiert werden", [HINWEIS_ART.ZU_QUITTIEREN]: "bitte prüfen", [HINWEIS_ART.INFO]: "zur Kenntnis" };
 // Les réglages offerts à l'écran : [paramètre, libellé]. Les autres gardent
 // leur valeur par défaut ; tous sont décrits, avec leur source, dans regelwerk.js.
 const REGEL_ZAHLEN = [
@@ -46,6 +49,10 @@ const REGEL_ZAHLEN = [
 const REGEL_WAHLEN = [
   ["asVerfahren", "Ermittlung der Annäherungsstrecke"], ["laVerfahren", "Herabgesetzte Geschwindigkeit gilt"], ["einschaltungWahl", "Einschaltung, wenn die BzS sie offen lässt"],
 ];
+const REGEL_SCHALTER = [
+  ["maschineneigeneWarnanlage", "Maschineneigene Warnanlage im nicht gesperrten Gleis (150 m mehr)"],
+  ["handschalterVerlaengerung", "Handschalter im nicht gesperrten Gleis (150 m mehr)"],
+];
 const WAHL_WORT = {
   tabelle: "nach amtlicher Tabelle", stufe: "nächste Stufe von 20 km/h, dann Formel", formel: "genaue Geschwindigkeit, Formel",
   durchgehend: "auf der ganzen Annäherungsstrecke", arbeitsstelle: "nur an der Arbeitsstelle (Langsamfahrstelle)",
@@ -53,55 +60,67 @@ const WAHL_WORT = {
 };
 const WAHL_WERTE = { asVerfahren: PARAMETER.asVerfahren.werte, laVerfahren: PARAMETER.laVerfahren.werte, einschaltungWahl: ["handschalter", "technisch", "posten"] };
 const HERKUNFT_WORT = ["Standard", "Vorgabe des Hauses", "aus dem Plan gelesen", "hier eingestellt"];
-const LF_FELDER = [["kmVon", "Beginn [km]"], ["kmBis", "Ende [km]"], ["vKmh", "Geschwindigkeit [km/h]"], ["bremsweg", "Bremsweg der Strecke [m]"]];
-const LF_RICHTUNG = { beide: "beide Fahrtrichtungen", steigend: "nur in Richtung steigender Kilometer", fallend: "nur in Richtung fallender Kilometer" };
-const zahlOderLeer = (text) => { const t = String(text).trim().replace(",", "."); return t === "" || !Number.isFinite(Number(t)) ? undefined : Number(t); };
+const REFUS_SATZ = {
+  wert_ausserhalb_regel: "Dieser Wert liegt außerhalb der Grenzen der Regel und wurde nicht übernommen.",
+  akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
+  feld_unbekannt: "Diese Angabe gehört nicht zum Dossier.",
+};
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
+const jetzt = () => new Date().toISOString();
+const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `pj-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+// Les réglages de la maison : vides tant que l'enregistrement du module n'est pas posé.
+const HAUS = Object.freeze({});
 
-export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
+export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, firma }) {
+  const [dossier, setDossier] = useState(null);
+  const [datei, setDatei] = useState(null);
   const [lesung, setLesung] = useState(null);
   const [liest, setLiest] = useState(false);
-  const [absteigend, setAbsteigend] = useState(false);
+  const [zeichnungen, setZeichnungen] = useState({});
+  const akteur = useMemo(() => {
+    const name = akteurPerson(akteurName) || akteurPerson(verlaufAkteur());
+    return name ? { id: name, name } : null;
+  }, [akteurName]);
   const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
-  const offen = useMemo(() => offeneSipla(weeks, lesung && lesung.modell.kopf.nummer ? [lesung.modell.kopf.nummer] : []), [weeks, lesung]);
-  const [regeln, setRegeln] = useState({});
-  const [lf, setLf] = useState({ kmVon: "", kmBis: "", vKmh: "", bremsweg: "", richtung: "beide" });
-  const regelSetzen = (k, wert) => setRegeln((alt) => { const neu = { ...alt }; if (wert === undefined || wert === "") delete neu[k]; else neu[k] = wert; return neu; });
-  const plan = useMemo(() => (lesung ? planen(lesung.modell, { planKmAbsteigend: absteigend, ...regeln }) : null), [lesung, absteigend, regeln]);
-  const lfPlan = useMemo(() => {
-    if (!lf.kmVon || !lf.kmBis) return null;
-    return lfSignalisierung({ kmVon: lf.kmVon, kmBis: lf.kmBis, vKmh: zahlOderLeer(lf.vKmh), richtungen: lf.richtung === "beide" ? undefined : [lf.richtung] }, { lfBremswegM: zahlOderLeer(lf.bremsweg) });
-  }, [lf]);
-  const schichten = useMemo(() => (lesung ? schichtenZumPlan(weeks, lesung.modell.kopf) : null), [weeks, lesung]);
+  const offen = useMemo(() => offeneSipla(weeks, dossier ? [dossier.nummer] : []), [weeks, dossier]);
+  const plan = useMemo(() => (dossier ? planVon(dossier, { haus: HAUS }) : null), [dossier]);
+  const m = useMemo(() => (dossier ? modellMitKorrekturen(dossier.modell, dossier.korrekturen) : null), [dossier]);
+  const schichten = useMemo(() => (dossier ? schichtenZumPlan(weeks, dossier.modell.kopf) : null), [weeks, dossier]);
+  const optionen = (dossier && dossier.optionen) || {};
+  const imEntwurf = Boolean(dossier) && dossier.zustand === ZUSTAND.ENTWURF;
+  const gesperrt = !imEntwurf;
 
-  async function dateiLesen(datei) {
-    if (!datei) return;
+  /** Un réglage du dossier. Rend `false` quand le dossier refuse (borne d'une règle, pas d'acteur). */
+  function setzen(feld, wert) {
+    const r = optionSetzen(dossier, { feld, wert, akteur, zeit: jetzt() });
+    if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
+    setDossier(r.dossier);
+    return true;
+  }
+
+  async function dateiLesen(f) {
+    if (!f) return;
     setLiest(true);
     try {
       const pdfjs = await pdfjsLaden();
-      const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await datei.arrayBuffer());
+      const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await f.arrayBuffer());
       const modell = siplaModell(seiten);
-      if (!modell.kopf.nummer) { toast && toast(tt("Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.")); setLesung(null); return; }
-      setLesung({ name: datei.name, modell, unklar: unklareKaestchen.length });
+      const r = dossierAnlegen({ id: neueId(), modell, datei: { name: f.name }, akteur, zeit: jetzt() });
+      if (r.fehler) {
+        if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
+        return;
+      }
+      setDossier(r.dossier); setDatei(f); setZeichnungen({});
+      setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
     } catch {
-      toast && toast(tt("Die Datei konnte nicht gelesen werden."));
-      setLesung(null);
+      if (toast) toast(tt("Die Datei konnte nicht gelesen werden."));
     } finally { setLiest(false); }
   }
 
-  async function blattOeffnen() {
-    const pdfLib = await import("pdf-lib");
-    const { bytes } = await blattPdf(pdfLib, plan.blaetter, { status: "entwurf" });
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    window.open(url, "_blank", "noopener");
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }
-
-  const m = lesung && lesung.modell;
   return (
     <div data-anker="projektierung">
       <SchirmKopf titel="Projektierung" anker="projektierung"
-        sub="Aus dem Sicherungsplan werden die Annäherungsstrecken und das Projektierungsblatt berechnet. Die Datei wird nur in diesem Browser gelesen und nicht gespeichert." />
+        sub="Aus dem Sicherungsplan werden die Annäherungsstrecken, die Projektierungsblätter und die Stücklisten berechnet. Die Datei wird nur in diesem Browser gelesen und nicht gespeichert." />
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📅</span>
@@ -126,11 +145,13 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
             <input className="inp" type="file" accept="application/pdf" data-anker="projektierung-datei" disabled={liest}
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} /></label>
           {liest && <div className="hint">{tt("Der Sicherungsplan wird gelesen …")}</div>}
-          {m && <div className="hint" data-anker="projektierung-kopf">
-            <b>{m.kopf.nummer}</b>{" · "}{lesung.name}
+          {!akteur && <div className="hint"><span className="kf-chip orange">{tt("muss korrigiert werden")}</span>{" "}{tt(REFUS_SATZ.akteur_fehlt)}</div>}
+          {dossier && <div className="hint" data-anker="projektierung-kopf">
+            <b>{dossier.nummer}</b>{dossier.datei && dossier.datei.name ? <>{" · "}{dossier.datei.name}</> : null}
             {m.kopf.inKraft && m.kopf.ausserKraft && <>{" · "}{tt("gültig")} {m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</>}
-            {lesung.unklar > 0 && <>{" · "}<span className="kf-chip orange">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span></>}
+            {lesung && lesung.unklar > 0 && <>{" · "}<span className="kf-chip orange">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span></>}
           </div>}
+          {dossier && <div className="hint" data-anker="projektierung-nicht-gespeichert">{tt("Dieses Dossier ist noch nicht gespeichert, es geht mit dem Schließen der Seite verloren.")}</div>}
         </div>
       </section>
 
@@ -148,49 +169,40 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
         </div>
       </section>}
 
+      {dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={HAUS} onDossier={setDossier} toast={toast} firma={firma} />}
+
       {plan && <section className="sec" data-anker="projektierung-regeln">
         <div className="sec-h"><span className="sec-n">⚙️</span><span className="sec-t">{tt("RECHENREGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Jede Regel hat einen Standardwert und eine Quelle. Ein Wert außerhalb der Grenzen einer Regel wird nicht übernommen.")}</div>
+          {gesperrt && <div className="hint">{tt("Die Rechenregeln lassen sich nur im Entwurf ändern.")}</div>}
           <div className="table-scroll"><table className="tbl"><thead><tr>
             <th>{tt("Regel")}</th><th>{tt("Wert")}</th><th>{tt("Herkunft")}</th><th>{tt("Quelle")}</th></tr></thead>
             <tbody>
               {REGEL_ZAHLEN.map(([k, wort]) => (
                 <tr key={k}><td>{tt(wort)}</td>
-                  <td><input className="inp num" inputMode="decimal" data-anker={`projektierung-regel-${k}`} value={regeln[k] ?? ""} placeholder={plan.regelwerk.werte[k] ?? "—"}
-                    onChange={(e) => regelSetzen(k, zahlOderLeer(e.target.value))} /></td>
-                  <td>{tt(HERKUNFT_WORT[regeln[k] != null ? 3 : plan.regelwerk.herkunft[k] === 2 ? 2 : 0])}</td>
+                  <td><ZahlFeld anker={`projektierung-regel-${k}`} wert={optionen[k]} platzhalter={plan.regelwerk.werte[k] ?? "—"} gesperrt={gesperrt} onWert={(v) => setzen(k, v)} /></td>
+                  <td>{tt(HERKUNFT_WORT[optionen[k] != null ? 3 : plan.regelwerk.herkunft[k] === 2 ? 2 : 0])}</td>
                   <td className="fns">{PARAMETER[k].quelle}</td></tr>))}
               {REGEL_WAHLEN.map(([k, wort]) => (
                 <tr key={k}><td>{tt(wort)}</td>
-                  <td><select className="inp" data-anker={`projektierung-regel-${k}`} value={regeln[k] ?? (PARAMETER[k] ? plan.regelwerk.werte[k] : "")} onChange={(e) => regelSetzen(k, e.target.value)}>
+                  <td><select className="inp" data-anker={`projektierung-regel-${k}`} disabled={gesperrt} value={optionen[k] ?? (PARAMETER[k] ? plan.regelwerk.werte[k] : "")} onChange={(e) => setzen(k, e.target.value || undefined)}>
                     {!PARAMETER[k] && <option value="">—</option>}
                     {WAHL_WERTE[k].map((w) => <option key={w} value={w}>{tt(WAHL_WORT[w])}</option>)}</select></td>
-                  <td>{tt(HERKUNFT_WORT[regeln[k] != null ? 3 : 0])}</td>
+                  <td>{tt(HERKUNFT_WORT[optionen[k] != null ? 3 : 0])}</td>
                   <td className="fns">{PARAMETER[k] ? PARAMETER[k].quelle : ""}</td></tr>))}
-              <tr><td>{tt("Maschineneigene Warnanlage im nicht gesperrten Gleis (150 m mehr)")}</td>
-                <td><input type="checkbox" data-anker="projektierung-regel-maschine" checked={regeln.maschineneigeneWarnanlage === true} onChange={(e) => regelSetzen("maschineneigeneWarnanlage", e.target.checked ? true : undefined)} /></td>
-                <td>{tt(HERKUNFT_WORT[regeln.maschineneigeneWarnanlage ? 3 : 0])}</td><td className="fns">{PARAMETER.maschineneigeneWarnanlage.quelle}</td></tr>
+              {REGEL_SCHALTER.map(([k, wort]) => (
+                <tr key={k}><td>{tt(wort)}</td>
+                  <td><input type="checkbox" data-anker={`projektierung-regel-${k}`} disabled={gesperrt} checked={optionen[k] === true} onChange={(e) => setzen(k, e.target.checked ? true : undefined)} /></td>
+                  <td>{tt(HERKUNFT_WORT[optionen[k] ? 3 : 0])}</td><td className="fns">{PARAMETER[k].quelle}</td></tr>))}
             </tbody></table></div>
         </div>
       </section>}
 
-      {plan && plan.hinweise.length > 0 && <section className="sec" data-anker="projektierung-hinweise">
-        <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({plan.hinweise.length})</span></div>
-        <div className="sec-b">
-          {plan.hinweise.map((h) => { const art = hinweisArt(h.code); return (
-            <div key={hinweisSchluessel(h) + h.code} className="hint">
-              <span className={ART_CHIP[art]}>{tt(ART_WORT[art])}</span>{" "}{tt(hinweisText(h.code))}
-              {hinweisBezug(h) && <div className="fns">{hinweisBezug(h)}</div>}
-            </div>); })}
-        </div>
-      </section>}
-
       {plan && plan.blaetter.length > 0 && <section className="sec" data-anker="projektierung-blatt">
-        <div className="sec-h"><span className="sec-n">📐</span><span className="sec-t">{tt("PROJEKTIERUNGSBLATT")} ({plan.blaetter.length})</span>
-          <div className="sec-act no-print"><button className="btn-dark" data-anker="projektierung-blatt-pdf" onClick={blattOeffnen}>{tt("Blatt als PDF (Entwurf)")}</button></div></div>
+        <div className="sec-h"><span className="sec-n">📐</span><span className="sec-t">{tt("PROJEKTIERUNGSBLATT")} ({plan.blaetter.length})</span></div>
         <div className="sec-b">
-          <label className="no-print"><input type="checkbox" checked={absteigend} onChange={(e) => setAbsteigend(e.target.checked)} />{" "}
+          <label className="no-print"><input type="checkbox" data-anker="projektierung-km-absteigend" disabled={gesperrt} checked={optionen.planKmAbsteigend === true} onChange={(e) => setzen("planKmAbsteigend", e.target.checked ? true : undefined)} />{" "}
             {tt("Im Lageplan fallen die Kilometer von links nach rechts")}</label>
           <div className="table-scroll"><table className="tbl"><thead><tr>
             <th>{tt("Gewarnt vor Fahrten in")}</th><th className="r">{tt("Beginn der AS links")}</th><th className="r">{tt("AS links [m]")}</th>
@@ -205,6 +217,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
         </div>
       </section>}
 
+      {plan && <SystemAbschnitt plan={plan} optionen={optionen} setzen={setzen} gesperrt={gesperrt} />}
+
       {plan && plan.festeAbsperrungen.length > 0 && <section className="sec" data-anker="projektierung-fa">
         <div className="sec-h"><span className="sec-n">🚧</span><span className="sec-t">{tt("FESTE ABSPERRUNG")} ({plan.festeAbsperrungen.length})</span></div>
         <div className="sec-b">
@@ -218,24 +232,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
         </div>
       </section>}
 
-      <section className="sec" data-anker="projektierung-lf">
-        <div className="sec-h"><span className="sec-n">🔻</span><span className="sec-t">{tt("LF-SIGNALISIERUNG EINER LANGSAMFAHRSTELLE")}</span></div>
-        <div className="sec-b">
-          <div className="hint">{tt("Die Langsamfahrstelle steht in der Betra, nicht im Sicherungsplan. Der Bremsweg der Strecke steht im VzG und wird nie geraten.")}</div>
-          <div className="no-print">
-            {LF_FELDER.map(([k, wort]) => <label key={k}>{tt(wort)}{" "}<input className="inp num" inputMode="decimal" data-anker={`projektierung-lf-${k}`} value={lf[k]} onChange={(e) => setLf((alt) => ({ ...alt, [k]: e.target.value }))} />{" "}</label>)}
-            <select className="inp" data-anker="projektierung-lf-richtung" value={lf.richtung} onChange={(e) => setLf((alt) => ({ ...alt, richtung: e.target.value }))}>
-              {Object.keys(LF_RICHTUNG).map((r) => <option key={r} value={r}>{tt(LF_RICHTUNG[r])}</option>)}</select>
-          </div>
-          {lfPlan && lfPlan.fehler && <div className="hint"><span className="kf-chip orange">{tt("muss korrigiert werden")}</span>{" "}{tt(hinweisText(lfPlan.fehler))}</div>}
-          {lfPlan && !lfPlan.fehler && <div className="table-scroll"><table className="tbl"><thead><tr>
-            <th>{tt("Fahrtrichtung")}</th><th className="r">{tt("Lf 1 (Kennziffer)")}</th><th className="r">{`Lf 1 [km]`}</th><th className="r">{`Lf 2 [km]`}</th><th className="r">{`Lf 3 [km]`}</th></tr></thead>
-            <tbody>{lfPlan.richtungen.map((r) => (
-              <tr key={r.richtung}><td>{tt(LF_RICHTUNG[r.richtung])}</td><td className="r tnum">{lfPlan.kennziffer}</td>
-                <td className="r tnum b">{kmText(r.lf1Km)}</td><td className="r tnum b">{kmText(r.lf2Km)}</td><td className="r tnum b">{kmText(r.lf3Km)}</td></tr>))}
-            </tbody></table></div>}
-        </div>
-      </section>
+      {plan && <WeitereAbschnitt modell={m} plan={plan} optionen={optionen} setzen={setzen} gesperrt={gesperrt} toast={toast}
+        blattAngaben={blattOptionen(dossier, { firma: firma || "" })} />}
+
+      {plan && plan.blaetter.length > 0 && <LageplanAbschnitt datei={datei} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
+        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={setZeichnungen} nurLesen={false} />}
 
       {schichten && <section className="sec" data-anker="projektierung-schichten">
         <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("SCHICHTEN ZU DIESEM PLAN")} ({schichten.schichten.length})</span></div>
@@ -248,6 +249,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
             </div>))}
         </div>
       </section>}
+
+      <LfBereich toast={toast} firma={firma} />
     </div>
   );
 }

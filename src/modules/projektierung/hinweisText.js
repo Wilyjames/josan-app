@@ -6,8 +6,9 @@
 //  porte aucune valeur : la voie, le km ou le texte de la BzS s'affichent à
 //  côté d'elle.
 // ============================================================
-import { SYSTEM_TEXT } from "./hinweisTextSysteme.js";
+import { GRENZE_WORT, SYSTEM_TEXT } from "./hinweisTextSysteme.js";
 import { WEITERE_TEXT } from "./hinweisTextWeitere.js";
+import { LF_TEXT } from "./hinweisTextLf.js";
 
 export const HINWEIS_TEXT = Object.freeze({
   kein_sicherungsplan: "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.",
@@ -58,11 +59,11 @@ export const HINWEIS_TEXT = Object.freeze({
   frist_ausserhalb_tabelle: "Die Sicherheitsfrist liegt außerhalb der Tabelle für Langsamfahrstellen.",
   fa_element_fehlt: "Ohne Elementlänge des Absperrsystems wird nur die Länge der Festen Absperrung ausgegeben.",
   lf_bremsweg_fehlt: "Der Bremsweg der Strecke fehlt, ohne ihn wird kein Standort für das Signal Lf 1 berechnet.",
-  lf_geschwindigkeit_kein_zehner: "Die Geschwindigkeit der Langsamfahrstelle ist kein Vielfaches von 10 km/h.",
   lf_richtung_unbekannt: "Die Fahrtrichtung der Langsamfahrstelle ist nicht angegeben.",
   lf_magnet_unvollstaendig: "Ein Gleismagnet ist unvollständig beschrieben.",
   ...SYSTEM_TEXT,
   ...WEITERE_TEXT,
+  ...LF_TEXT,
 });
 
 const UNBEKANNT = "Hinweis ohne Beschreibung";
@@ -72,5 +73,5 @@ export const hinweisText = (code) => HINWEIS_TEXT[code] || UNBEKANNT;
 /** Ce que l'alerte vise, à afficher à côté de sa phrase. */
 export function hinweisBezug(h) {
   return [h.gleis, h.abschnitt, h.name, h.maschine, h.km != null ? `km ${String(h.km).replace(".", ",")}` : null,
-    h.vArbeitKmh != null ? `${h.vArbeitKmh} km/h` : null, h.feld, h.text].filter(Boolean).join(" · ");
+    h.vArbeitKmh != null ? `${h.vArbeitKmh} km/h` : null, h.feld ? GRENZE_WORT[h.feld] || h.feld : null, h.text].filter(Boolean).join(" · ");
 }

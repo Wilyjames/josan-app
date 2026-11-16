@@ -20,6 +20,7 @@
 //  un chiffre périmé.
 // ============================================================
 import { planen } from "./logic.js";
+import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
@@ -74,7 +75,16 @@ export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon",
 /** Les réglages d'un dossier. */
 /** Les réglages d'un dossier : le sens du plan, le déclenchement quand la
  *  BzS laisse le choix, et tout paramètre du jeu de règles. */
-export const OPTION_FELDER = Object.freeze(["planKmAbsteigend", "einschaltungWahl", ...Object.keys(PARAMETER)]);
+/** Ce que le planificateur dit du chantier et que le SiPla ne porte pas : le
+ *  système posé (systeme.js), le texte de 3.6, et les données des autres
+ *  Projektierungen (weitereProjektierungen.js). */
+export const DOSSIER_ANGABEN = Object.freeze([
+  "systemProfil", "systemDetektor", "zentraleKm", "ausschaltstellen", "katastermaschine", "kennzeichnung36",
+  "gleisWerte", "versicherte", "posten", "faOeffnungen", "sperrung", "tunnel", "oberleitung", "ort",
+]);
+export const OPTION_FELDER = Object.freeze([
+  "planKmAbsteigend", "einschaltungWahl", ...Object.keys(PARAMETER), ...Object.keys(PARAMETER_WEITERE), ...DOSSIER_ANGABEN,
+]);
 
 /** Le plan lu, avec les valeurs saisies posées dessus. Les alertes de lecture
  *  qu'une saisie a levées disparaissent ; le plan lu n'est jamais modifié. */
@@ -165,6 +175,7 @@ export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   if (!OPTION_FELDER.includes(feld)) return { fehler: "feld_unbekannt" };
   // Une valeur hors des bornes d'une règle officielle n'entre pas au dossier.
   if (PARAMETER[feld] && wert != null && regelwerk({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
+  if (PARAMETER_WEITERE[feld] && wert != null && regelwerkWeitere({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
   const basis = geoeffnet(dossier, akteur, zeit);
   const neu = { ...basis, optionen: { ...basis.optionen, [feld]: wert }, planer: wer(akteur), geaendert: zeit };
   neu.spur = fadenMit(neu, "option_gesetzt", akteur, zeit, { feld, wert });

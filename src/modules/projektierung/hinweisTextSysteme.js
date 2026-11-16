@@ -52,3 +52,15 @@ export const SYSTEM_TEXT = Object.freeze({
   profil_wert_ungueltig: "Ein Wert des Systemprofils ist ungültig.",
   profil_wert_ohne_quelle: "Ein Wert des Systemprofils hat keine Quelle und wurde nicht übernommen.",
 });
+
+/** Le nom d'une limite du système, tel que l'écran le montre. */
+export const GRENZE_WORT = Object.freeze({
+  warnbereichMaxM: "Längster Warnbereich", warnbereichUeblichM: "Üblicher Warnbereich", warngeberMaxJeZentrale: "Warngeber je Zentrale",
+  warngeberMaxJeKette: "Warngeber je Kette", folgegeraeteJeFunkWarngeber: "Folgegeräte je Funk-Warngeber", warngruppenMax: "Warngruppen",
+  warngeberMaxJeGruppe: "Warngeber je Warngruppe", teilnehmerMax: "Teilnehmer", einschaltstellenMax: "Einschaltstellen",
+  senderMaxJeZentrale: "Sender je Zentrale", detektorenMaxJeSender: "Zugdetektoren je Sender", funkreichweiteM: "Funkreichweite",
+  repeaterFaktor: "Reichweite mit Repeater", kabelMaxM: "Längstes Kabel", pegelMinDbA: "Kleinster Warnsignalpegel",
+  pegelMaxDbA: "Größter Warnsignalpegel", systemeJeFrequenzMax: "Systeme je Frequenz", maschinenLaengeMinM: "Kürzeste Maschine",
+  maschinenLaengeMaxM: "Längste Maschine", zuschlagMannueberwachungS: "Zuschlag für Mannüberwachung",
+  "detektoren.vMaxKmh": "Höchste Geschwindigkeit des Zugdetektors", "detektoren.jeEinschaltstelle": "Zugdetektoren je Einschaltstelle",
+});
