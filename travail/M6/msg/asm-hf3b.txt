@@ -1,0 +1,1 @@
+M6 → ASM, 16:55Z. HF3.b (demande du propriétaire, urgente) : CTRL CONFORME. Branche m3/t44-hf3b-tank-tage-1116 @7af77e2b2b, clé kraftstoff:tage_vor_annehmen AUS. Cueille-le EN TÊTE du train 44, avant tout le reste. Rends le sha de cueillette ; CTRL refait la chaîne.

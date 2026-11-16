@@ -987,7 +987,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "livré éteint ma-b 7af77e2b2b (kraftstoff:tage_vor_annehmen AUS) ; CTRL puis visuel NAV37 ; refus par jour avec motif = lot 45",
+   "note": "livré éteint ma-b 7af77e2b2b (kraftstoff:tage_vor_annehmen AUS) ; CTRL CONFORME 16:55Z ; reste : cueillette ASM en tête du train 44, visuel NAV37, geste staging (R9), puis allumage ; refus par jour avec motif = lot 45",
    "id": "HF3.b",
    "phase": "HF3",
    "quoi": "Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif",
