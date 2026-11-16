@@ -292,6 +292,17 @@ export function siplaModell(seiten, wahl = {}) {
   stuecke.forEach((s, i) => { s.zeilen = zeilen.slice(s.ab, i + 1 < stuecke.length ? stuecke[i + 1].ab : zeilen.length); });
 
   const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s) => abschnitt1Lesen(s.zeilen));
+  // L'en-tête « zu Betra Nr. » reste souvent vide alors que l'Abschnitt 1.4
+  // nomme la Betra (« …, Betra F75 1332 26, Arbeiten an einzelnen Tagen ») :
+  // elle est reprise de là si toutes les citations désignent le même numéro.
+  if (!kopf.betra) {
+    const funde = abschnitte1.flatMap((a) => [...String((a && a.dauer) || "").matchAll(/\bBetra\s*(?:-?\s*Nr\.?)?\s*:?\s*([A-Z]{1,2}\s?\d[\d\s-]{5,12}\d)/g)].map((m) => m[1].trim()));
+    const glatt = [...new Set(funde.map((f) => f.replace(/[^A-Za-z0-9]/g, "")))];
+    if (glatt.length === 1) {
+      kopf.betra = /^[A-Z]\d{8}$/.test(glatt[0]) ? `${glatt[0][0]} ${glatt[0].slice(1, 7)}-${glatt[0].slice(7)}` : funde[0];
+      kopf.betraQuelle = "abschnitt_1_4";
+    }
+  }
   const gleise = [];
   const zaehler = { agl: 0, ngl: 0 };
   for (const s of stuecke) {
@@ -519,7 +530,7 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
     const di = s.zeilen.findIndex((z) => /^Dauer der Arbeiten/.test(z.text));
     if (di >= 0) {
       const teile = [s.zeilen[di].text.replace(/^Dauer der Arbeiten[^:]*:?\s*/, "")];
-      for (let i = di + 1; i < s.zeilen.length && !/^(Sicherungsmaßnahme|Die Arbeiten werden|[1-8] \[|\[)/.test(s.zeilen[i].text); i += 1) teile.push(s.zeilen[i].text);
+      for (let i = di + 1; i < s.zeilen.length && !/^(Sicherungsmaßnahme|Die Arbeiten werden|Beachte:|[1-8] \[|\[)/.test(s.zeilen[i].text); i += 1) teile.push(s.zeilen[i].text);
       dauer = zeitraeumeLesen(teile.filter(Boolean).join(" "));
       setze(`${p}.dauer`, dauer && dauer.zeiten.length ? dauer.text : null, s.zeilen[di].seite, Boolean(dauer) && !dauer.zeiten.length);
       if (!dauer || !dauer.zeiten.length) hinweise.push({ code: dauer ? "lesung_dauer_nicht_lesbar" : "lesung_dauer_leer", gleis: k });

@@ -20,6 +20,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
+import { logEreignis } from "../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { planKontrolle } from "../planKontrolle.js";
 import { schichtAusPlan } from "../wochenplan.js";
@@ -58,6 +59,11 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
     if (r.fehler) { setMeldung({ code: r.fehler, fehler: true }); return; }
     setLaeuft(true);
     updateWeek(r.weekTag, r.mutator);
+    // Le même trait au journal que le « + » du Wochenplan (App.jsx, kastenAngelegt), avec sa source.
+    const woche = (weeks || []).find((w) => w && w.tag === r.weekTag);
+    const block = woche && Array.isArray(woche.blocks) ? woche.blocks.length : 0;
+    logEreignis({ domaene: "plan", aktion: "kasten_angelegt", ref: r.weekTag, vorher: null, nachher: `Kasten ${block + 1}`,
+      details: { woche: r.weekTag, block, tag: r.tag, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {});
     setMeldung({ code: "anlegen_ok", uhrzeitOffen: !r.uhrzeit, datum: r.datum });
     if (toast) toast(tt(kontrolleSatz({ code: "anlegen_ok" })));
     setTimeout(() => setLaeuft(false), 1500);

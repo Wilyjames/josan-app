@@ -89,6 +89,7 @@ const SAETZE = {
   schicht_nennt_plan_nicht: "Diese Schicht nennt den Sicherungsplan nicht.",
   tage_ohne_schicht: "An {anzahl} Tagen der Gültigkeit ist keine Schicht geplant. Das ist keine Abweichung: der Sicherungsplan legt die Arbeitstage nicht fest.",
   keine_schicht_im_wochenplan: "Keine Schicht im Wochenplan nennt diesen Sicherungsplan.",
+  schicht_ohne_sicherungsplan: "Für diese Schicht ist kein Sicherungsplan eingetragen. Jede Planung beginnt mit dem Sicherungsplan: bitte die Nummer im Feld SiPla eintragen oder den Plan in der Projektierung lesen.",
   kein_dossier: "Zu diesem Sicherungsplan gibt es noch keine Projektierung, die Schicht kann nicht kontrolliert werden.",
   dossier_nicht_gelesen: "Die Projektierung zu diesem Sicherungsplan konnte gerade nicht geladen werden.",
   datum_unbekannt: "Das Datum dieser Schicht ist hier nicht bekannt, die Kontrolle entfällt.",

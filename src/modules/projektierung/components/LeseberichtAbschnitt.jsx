@@ -11,12 +11,12 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { lesebericht, ZUSTAND_WORT } from "../lesebericht.js";
+import { ENTFAELLT_WORT, lesebericht, ZUSTAND_WORT } from "../lesebericht.js";
 import { LESUNG_TEXT } from "../hinweisTextLesung.js";
 import { ANTEIL_AN, ANTEIL_AUS } from "../siplaLesen.js";
 import { KI_VERMERK, kiErlaubt, kiVorschlaege, vorschlagUebernehmen } from "../kiHilfe.js";
 
-const CHIP = { sicher: "gruen", unsicher: "orange", nicht_gefunden: "orange", korrigiert: "grau", erfasst: "grau", ohne_fundstelle: "grau" };
+const CHIP = { sicher: "gruen", unsicher: "orange", nicht_gefunden: "orange", korrigiert: "grau", erfasst: "grau", ohne_fundstelle: "grau", entfaellt: "grau" };
 const hinweisSatz = (h) => { const t = LESUNG_TEXT[h.code]; return typeof t === "function" ? t(h) : t || h.code; };
 const prozent = (x) => (x == null ? "–" : `${Math.round(x * 100)} %`);
 
@@ -27,7 +27,7 @@ function Zeile({ z, mitAbschnitt }) {
       <td>{tt(z.titel)}{z.steuert && !mitAbschnitt ? <>{" "}<span className="kf-chip grau">{tt("steuert die Berechnung")}</span></> : null}</td>
       <td className="tnum">{z.wert ?? "–"}{z.zustand === "korrigiert" && z.gelesen !== z.wert ? <div className="fns">{tt("gelesen")}: {z.gelesen ?? "–"}</div> : null}</td>
       <td className="tnum">{z.seite ?? "–"}</td>
-      <td><span className={`kf-chip ${CHIP[z.zustand] || "grau"}`}>{tt(ZUSTAND_WORT[z.zustand] || z.zustand)}</span>{z.vonKi ? <div className="fns">{tt(KI_VERMERK)}</div> : null}</td>
+      <td><span className={`kf-chip ${CHIP[z.zustand] || "grau"}`}>{tt(ZUSTAND_WORT[z.zustand] || z.zustand)}</span>{z.grund ? <div className="fns">{tt(ENTFAELLT_WORT[z.grund] || "")}</div> : null}{z.vonKi ? <div className="fns">{tt(KI_VERMERK)}</div> : null}</td>
     </tr>
   );
 }
@@ -63,6 +63,7 @@ export function LeseberichtAbschnitt({ dossier, plan, haus, nurLesen, toast, akt
           <div className="kpi"><div className="kv tnum">{z.unsicher}</div><div className="kl">{tt("unsicher")}</div></div>
           <div className="kpi"><div className="kv tnum">{z.nicht_gefunden}</div><div className="kl">{tt("nicht gefunden")}</div></div>
           <div className="kpi"><div className="kv tnum">{z.korrigiert + z.erfasst}</div><div className="kl">{tt("von Hand")}</div></div>
+          {z.entfaellt > 0 && <div className="kpi"><div className="kv tnum">{z.entfaellt}</div><div className="kl">{tt("entfällt oder im Vordruck leer")}</div></div>}
           {z.ohne_fundstelle > 0 && <div className="kpi"><div className="kv tnum">{z.ohne_fundstelle}</div><div className="kl">{tt("ohne Fundstelle")}</div></div>}
         </div>
         {b.hinweise.map((h, i) => <div key={i} className="wchip" data-anker={`lesebericht-hinweis-${h.code}`}>{tt(hinweisSatz(h))}</div>)}

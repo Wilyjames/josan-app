@@ -86,6 +86,27 @@ function bildHolen(page, name) {
  * Exporté pour les bancs : c'est la seule logique de ce fichier.
  * @param {Array<{x0:number,x1:number,ym:number,text:string}>} teile
  */
+/** En dessous de ce nombre de lignes, la page n'est pas une page du formulaire (la plus courte en porte une vingtaine). */
+export const ANLAGE_ZEILEN_MAX = 12;
+
+/**
+ * Retire les lignes faites d'une seule marque de case douteuse, sans texte.
+ * @param {Array<{y:number, text:string}>} zeilen
+ * @returns {{zeilen:Array, verworfen:number[]}}  `verworfen` : la hauteur de chaque ligne retirée
+ */
+export function ohneEinzelneKaestchen(zeilen) {
+  const verworfen = [];
+  // Seulement sur une page presque vide de texte (annexe, plan joint) : sur
+  // une page du formulaire, une case douteuse reste signalée, même seule.
+  if ((zeilen || []).length >= ANLAGE_ZEILEN_MAX) return { zeilen: zeilen || [], verworfen };
+  const rest = (zeilen || []).filter((z) => {
+    if (String(z.text || "").trim() !== KASTEN_UNKLAR) return true;
+    verworfen.push(z.y);
+    return false;
+  });
+  return { zeilen: rest, verworfen };
+}
+
 export function zeilenBilden(teile) {
   const sortiert = [...teile].sort((a, b) => b.ym - a.ym || a.x0 - b.x0);
   const zeilen = [];
@@ -187,7 +208,17 @@ export async function siplaSeiten(pdfjs, bytes) {
         teile.push({ x0: ctm[4], x1: ctm[4] + w, ym: ctm[5] + h / 2, text: an == null ? KASTEN_UNKLAR : an ? KASTEN_AN : KASTEN_AUS });
       }
     }
-    const blatt = { nr, breite: x1 - x0, hoehe: y1 - y0, drehung: page.rotate || 0, zeilen: zeilenBilden(teile), bilder, pfade };
+    // Une case du formulaire partage toujours sa ligne avec son libellé. Une
+    // petite image SEULE sur sa ligne (un pictogramme d'un plan joint) n'en
+    // est pas une : elle ne compte ni comme ligne ni comme case douteuse.
+    const { zeilen: zeilenDerSeite, verworfen } = ohneEinzelneKaestchen(zeilenBilden(teile));
+    for (const y of verworfen) {
+      for (const liste of [seiteUnklar, unklar]) {
+        const k = liste.findIndex((f) => f.seite === nr && Math.abs(f.ym - y) < 2);
+        if (k >= 0) liste.splice(k, 1);
+      }
+    }
+    const blatt = { nr, breite: x1 - x0, hoehe: y1 - y0, drehung: page.rotate || 0, zeilen: zeilenDerSeite, bilder, pfade };
     // 16.11.2026 (Lesebericht) : champ NEUF, présent seulement s'il y a une
     // case douteuse sur la page — siplaModell(…, { mitLesung }) le relie aux lignes.
     if (seiteUnklar.length) blatt.unklareKaestchen = seiteUnklar;

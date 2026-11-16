@@ -36,7 +36,7 @@ import { projektierungDarf, projektierungModulAn } from "../schalter.js";
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
-import { SPRUNG_ANSICHT, sprungAbonnieren, sprungAnfordern, sprungNehmen } from "../sprung.js";
+import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
@@ -113,7 +113,13 @@ function schichtTag(baustelleKey, tag) {
 function Zeilen({ z, datum, gehZu, eingabe }) {
   const nummern = useMemo(() => nummernDerSchicht(z), [z]);
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), enabled: nummern.length > 0, staleTime: EINE_MINUTE });
-  if (!nummern.length) return null;
+  // « Chaque planification commence par le Sicherungsplan » : une Schicht ouverte sans numéro le dit.
+  if (!nummern.length) return eingabe ? (
+    <div className="hint no-print" data-anker="schicht-detail.projektierung" data-stand="ohne_sipla">
+      <span className="kf-chip grau">{tt("Kein Sicherungsplan eingetragen")}</span>{" "}
+      <button type="button" className="linkbtn" onClick={() => (gehZu ? gehZu({}) : sprungOhneZiel())}>{tt("Sicherungsplan lesen")}</button>
+      <div className="fns">{tt(kontrolleSatz({ code: "schicht_ohne_sicherungsplan" }))}</div>
+    </div>) : null;
   const gelesen = q.isSuccess && q.data && Array.isArray(q.data.eintraege);
   const zeilen = gelesen ? schichtVerbindung(z, q.data.eintraege, { datum, heute: berlinTag(new Date()) }).zeilen : [];
   const springe = (ziel) => (gehZu ? gehZu(ziel) : sprungAnfordern(ziel));
@@ -156,11 +162,12 @@ function Zeilen({ z, datum, gehZu, eingabe }) {
 export default function SchichtProjektierung({ z, baustelleKey = "", tag = 0, datum = null, drole = null, gehZu = null, personen = null, von = "", bis = "", planMaterial = null, titel = "", adresse = "", qualis = null }) {
   if (!projektierungModulAn() || !projektierungDarf(drole)) return null;
   const tagIso = datum || schichtTag(baustelleKey, tag);
-  const eingabe = Array.isArray(personen) ? { z, datum: tagIso, tag, von, bis, personen, planMaterial, titel, adresse, qualis: Array.isArray(qualis) ? qualis : null, heute: berlinTag(new Date()) } : null;
+  const eingabe = Array.isArray(personen) ? { z, datum: tagIso, tag, von, bis, personen, planMaterial, titel, adresse, qualis: Array.isArray(qualis) ? qualis : qualisGemerkt(), heute: berlinTag(new Date()) } : null;
   return <Zeilen z={z} datum={tagIso} gehZu={gehZu} eingabe={eingabe} />;
 }
 
-function Anschluss({ weeks, oeffneZiel }) {
+function Anschluss({ weeks, oeffneZiel, qualis }) {
+  useEffect(() => { qualisMerken(qualis); return () => qualisMerken(null); }, [qualis]);
   // ① Le saut : la puce dépose sa cible (sprung.js), la coque ouvre la vue ;
   //    refusée, la cible est retirée pour ne pas ouvrir un dossier plus tard.
   useEffect(() => sprungAbonnieren(() => {
@@ -197,8 +204,9 @@ function Anschluss({ weeks, oeffneZiel }) {
  * @param {Array} p.weeks          `data.weeks`
  * @param {string} p.drole         profil courant
  * @param {Function} p.oeffneZiel  la porte de navigation de la coque
+ * @param {Array} [p.qualis]       le registre des titres de la coque (pour le contrôle des Schichten)
  */
-export function ProjektierungAnschluss({ weeks, drole, oeffneZiel }) {
+export function ProjektierungAnschluss({ weeks, drole, oeffneZiel, qualis = null }) {
   if (!projektierungModulAn() || !projektierungDarf(drole)) return null;
-  return <Anschluss weeks={weeks} oeffneZiel={oeffneZiel} />;
+  return <Anschluss weeks={weeks} oeffneZiel={oeffneZiel} qualis={qualis} />;
 }

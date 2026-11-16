@@ -65,6 +65,13 @@ export function sprungAnfordern(ziel, { zeit = Date.now() } = {}) {
   return { id: z.id, nummer: z.nummer };
 }
 
+/** Ouvre la vue du module sans désigner de dossier (une Schicht sans numéro de plan) : les abonnés sont prévenus, rien n'est déposé. */
+export function sprungOhneZiel() {
+  for (const h of [...hoerer]) {
+    try { h(null); } catch { /* un abonné en panne ne retient pas les autres */ }
+  }
+}
+
 const lebt = (jetzt, fristMs) => wartend != null && jetzt - wartend.zeit <= fristMs;
 
 /** La cible qui attend, sans la retirer. */
@@ -151,4 +158,13 @@ export function projektierungTitel(view) {
 }
 
 /** Banc : remet la mémoire à zéro. */
+// Le registre des titres (Nachweise) que la coque tient déjà : le raccord le
+// dépose ici pour que le contrôle d'une Schicht (SchichtProjektierung.jsx) juge
+// aussi les qualifications, sans que le détail de la Schicht ait à le recevoir.
+let gemerkteQualis = null;
+/** @param {Array|null} liste  `props.qualis` de la coque ; autre chose qu'une liste : rien de connu */
+export function qualisMerken(liste) { gemerkteQualis = Array.isArray(liste) ? liste : null; }
+/** Le registre déposé, ou `null` s'il n'a pas été lu. */
+export function qualisGemerkt() { return gemerkteQualis; }
+
 export function _sprungLeeren() { wartend = null; hoerer.clear(); }

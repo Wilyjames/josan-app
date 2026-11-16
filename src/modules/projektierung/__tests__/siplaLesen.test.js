@@ -12,7 +12,7 @@ import { describe, it, expect } from "vitest";
 import { Buffer } from "node:buffer";
 import { deflateSync } from "node:zlib";
 import { PDFDocument, StandardFonts } from "pdf-lib";
-import { ANTEIL_AN, ANTEIL_AUS, KASTEN_AN, KASTEN_AUS, KASTEN_UNKLAR, kastenZustand, siplaSeiten, tintenAnteil, zeilenBilden } from "../siplaLesen.js";
+import { ANLAGE_ZEILEN_MAX, ANTEIL_AN, ANTEIL_AUS, KASTEN_AN, KASTEN_AUS, KASTEN_UNKLAR, kastenZustand, ohneEinzelneKaestchen, siplaSeiten, tintenAnteil, zeilenBilden } from "../siplaLesen.js";
 
 const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
@@ -166,4 +166,42 @@ describe("④ 16.11.2026 · une case douteuse : ce qui a été vu est gardé", (
     expect(seiten[0].unklareKaestchen).toEqual(unklareKaestchen);
     expect("unklareKaestchen" in seiten[1]).toBe(false);
   }, 30000);
+});
+
+describe("⑤ 16.11.2026 · une petite image seule sur une page d'annexe n'est pas une case", () => {
+  const zeile = (y, text) => ({ y, text, teile: [{ x0: 30, x1: 60, text }] });
+  it("page d'annexe (peu de lignes) : la marque seule est retirée, sa hauteur rendue", () => {
+    const r = ohneEinzelneKaestchen([zeile(805, "Sicherungsplan Nr. XX9-26-00001 zu Betra Nr."), zeile(715.7, KASTEN_UNKLAR), zeile(30, "Seite 23")]);
+    expect(r.zeilen.map((z) => z.text)).toEqual(["Sicherungsplan Nr. XX9-26-00001 zu Betra Nr.", "Seite 23"]);
+    expect(r.verworfen).toEqual([715.7]);
+  });
+  it("une case douteuse AVEC son libellé reste, même sur une page courte", () => {
+    const r = ohneEinzelneKaestchen([zeile(700, `4 ${KASTEN_UNKLAR} ATWS`), zeile(30, "Seite 3")]);
+    expect(r.zeilen).toHaveLength(2);
+    expect(r.verworfen).toEqual([]);
+  });
+  it("page du formulaire (beaucoup de lignes) : une marque seule reste signalée", () => {
+    const viele = Array.from({ length: ANLAGE_ZEILEN_MAX }, (_, i) => zeile(800 - i * 12, i === 3 ? KASTEN_UNKLAR : `Zeile ${i}`));
+    const r = ohneEinzelneKaestchen(viele);
+    expect(r.zeilen).toHaveLength(ANLAGE_ZEILEN_MAX);
+    expect(r.verworfen).toEqual([]);
+  });
+  it("lu par pdf.js : la page d'annexe ne porte plus de case douteuse, la page du formulaire garde la sienne", async () => {
+    const zweifel = kastenBild(false, 16);
+    const doc = await PDFDocument.create();
+    const schrift = await doc.embedFont(StandardFonts.Helvetica);
+    const bild = await doc.embedPng(png(zweifel));
+    const p1 = doc.addPage([595, 842]);
+    p1.drawText("4", { x: 30, y: 700, size: 9, font: schrift });
+    p1.drawImage(bild, { x: 40, y: 698, width: 9, height: 9 });
+    p1.drawText("ATWS", { x: 52, y: 700, size: 9, font: schrift });
+    const p2 = doc.addPage([595, 842]);
+    p2.drawText("Anlage zu Abschnitt 1", { x: 30, y: 800, size: 9, font: schrift });
+    p2.drawImage(bild, { x: 207, y: 712, width: 9, height: 9 });
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    const r = await siplaSeiten(pdfjs, await doc.save());
+    expect(r.unklareKaestchen.map((f) => f.seite)).toEqual([1]);
+    expect(r.seiten[1].unklareKaestchen).toBeUndefined();
+    expect(r.seiten[1].zeilen.map((z) => z.text)).toEqual(["Anlage zu Abschnitt 1"]);
+  });
 });

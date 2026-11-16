@@ -21,11 +21,57 @@
 export const ZUSTAND = Object.freeze({
   SICHER: "sicher", UNSICHER: "unsicher", FEHLT: "nicht_gefunden",
   KORRIGIERT: "korrigiert", ERFASST: "erfasst", OHNE_FUNDSTELLE: "ohne_fundstelle",
+  // 16.11.2026 (essai plan par plan) : une rubrique sans objet pour CE plan, ou
+  // laissée vide dans le formulaire, n'est pas une lecture manquée.
+  ENTFAELLT: "entfaellt",
+});
+/** Pourquoi une rubrique est sans objet : la raison se lit à l'écran. */
+export const ENTFAELLT_WORT = Object.freeze({
+  keine_warnung: "entfällt: die Maßnahme dieses Gleises braucht keine Einschaltung",
+  keine_fahrten: "entfällt: im Gleis finden keine Fahrten statt",
+  bahnhof: "entfällt: Arbeitsstelle im Bahnhof",
+  freie_strecke: "entfällt: Arbeitsstelle auf der freien Strecke",
+  im_vordruck_leer: "im Vordruck nicht ausgefüllt",
+  nur_arbeitsgleis: "entfällt: der Vordruck führt die Dauer nur beim Arbeitsgleis",
 });
 export const ZUSTAND_WORT = Object.freeze({
   sicher: "sicher gelesen", unsicher: "unsicher", nicht_gefunden: "nicht gefunden",
   korrigiert: "von Hand korrigiert", erfasst: "von Hand erfasst", ohne_fundstelle: "gelesen (ohne Fundstelle)",
+  entfaellt: "entfällt",
 });
+
+/**
+ * Une rubrique vide est-elle sans objet pour ce plan ? Rend la raison
+ * (clé de ENTFAELLT_WORT) ou null — alors elle reste « nicht gefunden ».
+ */
+function entfaelltGrund(modell, pfad, feld, felder, plan) {
+  const [a, b] = pfad.split(".");
+  if (a === "kopf") {
+    // « zu Betra Nr. » est imprimé à chaque page et reste vide quand aucune Betra n'est citée.
+    return feld === "betra" && felder[pfad] && felder[pfad].seite != null ? "im_vordruck_leer" : null;
+  }
+  if (a === "abschnitte1") {
+    const ort = ((modell.abschnitte1 || [])[Number(b)] || {}).ort;
+    if (feld === "strecke" && ort === "bahnhof") return "bahnhof";
+    if (feld === "betriebsstelle" && ort === "freie_strecke") return "freie_strecke";
+    return null;
+  }
+  if (a === "gleise") {
+    const g = (modell.gleise || []).find((x) => `${x.art}${x.nr}` === b);
+    if (!g) return null;
+    // Sans plan calculé, l'Einschaltung ne se déduit pas : elle reste « nicht gefunden ».
+    if (feld === "einschaltung") return plan && g.massnahme != null ? "keine_warnung" : null;
+    if (feld === "richtung") return g.fahrten === false ? "keine_fahrten" : null;
+    if (feld === "dauer") {
+      // Le libellé « Dauer der Arbeiten » a été trouvé dans le bloc de la voie, sans date derrière.
+      const tief = ((modell.lesung || {}).gleise || {})[b] || {};
+      if (tief.dauer && !(tief.dauer.zeiten || []).length) return "im_vordruck_leer";
+      // Le Vordruck ne porte ce champ que dans le bloc de l'Arbeitsgleis.
+      return g.art === "ngl" && !felder[pfad] ? "nur_arbeitsgleis" : null;
+    }
+  }
+  return null;
+}
 
 const ART_WORT = { fest: "feste Arbeitsstelle", wandernd: "kontinuierlich wandernd", punktuell: "punktuell" };
 const kmText = (x) => (typeof x === "number" ? x.toFixed(3).replace(".", ",") : null);
@@ -123,7 +169,7 @@ function kiSpur(spur, gleis, feld) {
  *            unklar:Array, vertiefung:object, hinweise:Array }}
  */
 export function lesebericht(modell, plan = null, dossier = {}) {
-  const leer = { sicher: 0, unsicher: 0, nicht_gefunden: 0, korrigiert: 0, erfasst: 0, ohne_fundstelle: 0 };
+  const leer = { sicher: 0, unsicher: 0, nicht_gefunden: 0, korrigiert: 0, erfasst: 0, ohne_fundstelle: 0, entfaellt: 0 };
   if (!modell) return { ohneFundstellen: true, herkunft: null, steuernd: [], abschnitte: [], zaehler: { ...leer }, unklar: [], vertiefung: { gleise: {}, abschnitte1: [] }, hinweise: [] };
   const lesung = modell.lesung || null;
   const herkunft = modell.herkunft || null;
@@ -147,7 +193,9 @@ export function lesebericht(modell, plan = null, dossier = {}) {
       } else if (!lesung) zustand = roh == null ? ZUSTAND.FEHLT : ZUSTAND.OHNE_FUNDSTELLE;
       else if (!f) zustand = roh == null ? ZUSTAND.FEHLT : ZUSTAND.OHNE_FUNDSTELLE;
       else zustand = f.sicherheit === "sicher" ? ZUSTAND.SICHER : f.sicherheit === "unsicher" ? ZUSTAND.UNSICHER : ZUSTAND.FEHLT;
-      const zeile = { pfad, titel, feld, steuert, gelesen: wertText(feld, roh), wert: wertText(feld, roh), seite: f ? f.seite : null, zustand };
+      const grund = zustand === ZUSTAND.FEHLT && !vonHand ? entfaelltGrund(modell, pfad, feld, felder, plan) : null;
+      if (grund) zustand = ZUSTAND.ENTFAELLT;
+      const zeile = { pfad, titel, feld, steuert, gelesen: wertText(feld, roh), wert: wertText(feld, roh), seite: f ? f.seite : null, zustand, ...(grund ? { grund } : {}) };
       if (ab.gleis) {
         zeile.korrigierbar = ["vArbeitKmh", "vZulKmh", "kmVon", "kmBis", "massnahme"].includes(feld);
         const k = (korrekturen[ab.gleis] || {})[feld];

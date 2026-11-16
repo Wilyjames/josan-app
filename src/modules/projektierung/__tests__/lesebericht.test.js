@@ -22,7 +22,11 @@ describe("① rubrique par rubrique", () => {
     expect(b.ohneFundstellen).toBe(false);
     expect(zeile(b, "gleise.ngl1.vArbeitKmh")).toMatchObject({ wert: "110 km/h", seite: 3, zustand: ZUSTAND.SICHER, steuert: true });
     expect(zeile(b, "gleise.ngl1.richtung")).toMatchObject({ wert: "aus beiden Richtungen", zustand: ZUSTAND.SICHER });
-    expect(zeile(b, "kopf.betra")).toMatchObject({ wert: null, zustand: ZUSTAND.FEHLT, steuert: false });
+    // « zu Betra Nr. » imprimé et laissé vide : pas une lecture manquée (16.11.2026, essai plan par plan).
+    expect(zeile(b, "kopf.betra")).toMatchObject({ wert: null, zustand: ZUSTAND.ENTFAELLT, grund: "im_vordruck_leer", steuert: false });
+    // Le Vordruck ne porte la « Dauer der Arbeiten » que dans le bloc de l'Arbeitsgleis.
+    expect(zeile(b, "gleise.ngl1.dauer")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "nur_arbeitsgleis" });
+    expect(b.zaehler.entfaellt).toBeGreaterThan(0);
     expect(zeile(b, "kopf.inKraft").wert).toBe("09.03.2026 08:00 Uhr");
     const summe = b.abschnitte.reduce((s, a) => s + Object.values(a.zaehler).reduce((x, y) => x + y, 0), 0);
     expect(summe).toBe(Object.values(b.zaehler).reduce((x, y) => x + y, 0));
@@ -45,6 +49,9 @@ describe("① rubrique par rubrique", () => {
     expect(e.wert).toBeTruthy();
     expect(e.zustand).toBe(ZUSTAND.SICHER);
     expect(zeile(lesebericht(m), "gleise.ngl1.einschaltung").zustand).toBe(ZUSTAND.FEHLT);
+    // Une voie fermée, sans circulation : ni Einschaltung ni sens de circulation, et c'est dit avec sa raison.
+    expect(zeile(b, "gleise.agl1.einschaltung")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "keine_warnung" });
+    expect(zeile(b, "gleise.agl1.richtung")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "keine_fahrten" });
   });
 });
 

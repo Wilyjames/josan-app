@@ -33,6 +33,17 @@ describe("① l'en-tête", () => {
     expect(m.kopf.betra).toBe("B-123456");
   });
 
+  it("en-tête sans Betra : le numéro cité dans l'Abschnitt 1.4 est repris, écrit d'une seule façon", () => {
+    const mit = (text) => { const s = schulfall(); for (const seite of s) { const i = seite.zeilen.findIndex((x) => /^1\.4 Dauer der Arbeiten/.test(x.text)); if (i >= 0) seite.zeilen[i + 2].text += text; } return siplaModell(s); };
+    const m = mit(", Betra F75 1332 26, Arbeiten an einzelnen Tagen");
+    expect(m.kopf.betra).toBe("F 751332-26");
+    expect(m.kopf.betraQuelle).toBe("abschnitt_1_4");
+    // deux numéros différents : aucun n'est choisi
+    expect(mit(", Betra F 75133226 und Betra F 75133327").kopf.betra).toBeNull();
+    // « Arbeiten nach Betra », sans numéro : rien
+    expect(mit(", Arbeiten nach Betra").kopf.betra).toBeNull();
+  });
+
   it("un PDF qui n'est pas un Sicherungsplan : dit, pas interprété", () => {
     const m = siplaModell([seite(1, [z("Rechnung Nr. 4711"), z("Betrag  |  100,00")])]);
     expect(m.kopf.nummer).toBeNull();
