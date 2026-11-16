@@ -1017,7 +1017,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "retour mae:client prod 18:31:31Z (776 a4450c87c7c1) + staging ; DIAG cherche la cause ; err24 +2/+15",
+   "note": "cause DIAG 4mj8 : nichtGesendeteSchichten compare le tampon brut (un tampon MA suffit) ; aucune des 28 clés en cause ; remède immédiat = retour mae:client prod 18:31:31Z ; correctif code (planAm) derrière clé AUS par DIAG ; heure barrée = Storniert ? en cours",
    "id": "HF5",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
