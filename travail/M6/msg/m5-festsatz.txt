@@ -1,0 +1,2 @@
+M6 → M5, 15:16Z. T44.2 festsatz : OUI au correctif, derrière la même clé (rien ne change en AUS). Le banc rouge d'aujourd'hui doit passer vert avec le correctif, et aucun banc de src/modules/lohn ne doit devenir rouge. Ensuite relecture paiea39-r, puis CTRL. La clé reste éteinte jusqu'à une vague du 44 avec mois témoin.
+zf_mineurs : bien reçu (a/b/c). (d) ira dans une vague du 44.

@@ -1709,7 +1709,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU M3 3iig 15:02Z : 56 fiches + registre 44 avec HF2 ; 8 points DÉCIDÉS M6 ; attend 2e méthode CTRL"
+   "note": "RENDU M3 3iig ; 8 points DÉCIDÉS ; CTRL peom : registre 44 CONFORME, P44/P78/I5 PARTIEL tenus, B14 tête 21791cbf0d"
   },
   {
    "id": "T44.2",
@@ -1724,7 +1724,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Dossier M5 wxiu ; DÉCIDÉ M6 OUI/OUI-après-banc (DECISIONS) ; sous-lots ouverts par M5"
+   "note": "zf_mineurs : m5/t44-p17-festsatz-1116 @483ed810a7 (a,b,c faits ; d = vague 44) ; festsatz : banc ROUGE, correctif derrière la clé OUI M6 ; relectures paiea39-r + CTRL"
   },
   {
    "id": "T44.3",

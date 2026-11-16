@@ -1208,3 +1208,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 41 P60, P64, FZ-08, FZ-09 et 9 lignes de P57 A sont donc invisibles même allumés.
 - DÉCIDÉ : PORTER ces fonctions dans les écrans vivants (ProfilMaquette, Stunden maDesign2, Fahrgemeinschaft), lots livrés éteints (M3) ; retrait des zones mortes dans un lot séparé APRÈS. Pas de retour à l'ancien écran.
 - T44.15 : eventlog-direkt-garde corrigé aussi en T44 (OUI M6 à la reco DIAG).
+
+## 2026-11-16T15:16:09Z · T44.2 festsatz (M5 jj3k) : correctif derrière la clé — DÉCIDÉ (M6, reco M5)
+- Banc « deux taux, même fonction, même mois » ROUGE (2/10) : sous AN, la ligne de la fonction du Nachweis (nachweisVorlage.js:179) compte aussi les heures au taux implicite. Le total est juste, la ligne remise au salarié est fausse.
+- DÉCIDÉ : correctif au 44 derrière lohn_nachweis_festsatz_zeile (AUS inchangé), banc vert, relecture paiea39-r, CTRL. La clé reste éteinte jusqu'à une vague du 44 avec mois témoin.
