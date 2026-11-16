@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
-import { darfSchreiben } from "../../../lib/roles.js"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js";   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
 
 // ============================================================
 //  M1.ba-02 · F-BA02-03 (12.11.2026, faute terrain de ba-04 routée par M1) —
@@ -146,12 +146,12 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
           title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
-        {n > 0 && <button className="linkbtn" onClick={() => {
+        {n > 0 && <button className="linkbtn" {...(sendenHinweisAn() ? { title: tt("Planen ist still — senden ist dein Klick") } : {})} onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
-          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
+          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}){sendenHinweisAn() && <> <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></>}</button>}
       </div>
     </DispoFalte>);
 }
