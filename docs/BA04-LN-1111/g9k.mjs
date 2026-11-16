@@ -17,7 +17,7 @@ export default async ({ neu, log, schreib, db }) => {
         if (x && x.code === "erst_lesen") await db.query("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r", [tag, JSON.stringify(w), JSON.stringify(x.gelesen)]); } finally { await db.exec("reset role"); } }
     log("Ausfall passées tranchées", n);
   }
-  await db.query("update public.profiles set mitarbeiter_id='fabian-nack' where email='p-rolle-mitarbeiter@bank.test'");
+  await db.query("update public.profiles set mitarbeiter_id='arvid-brachfeld' where email='p-rolle-mitarbeiter@bank.test'");
   const go = async (pg, v) => { await pg.evaluate((v) => document.querySelector(`[data-view="${v}"]`)?.click(), v); await pg.waitForTimeout(3500); };
   const txt = (pg) => pg.evaluate(() => (document.querySelector("main") || document.body).innerText.replace(/\n/g, " | "));
   const knopf = async (pg, re, was) => { const b = pg.locator(":is(button,[role=button],[role=tab],[role=option],a):visible", { hasText: re }).first(); if (!(await b.count())) { log("PAS DE BOUTON", was); return false; } try { await b.tap({ timeout: 6000 }); } catch { const dis = await b.evaluate((x) => x.disabled ? "DÉSACTIVÉ : " + x.title.slice(0, 400) : "").catch(() => ""); if (dis) { log("BOUTON", was, dis); return false; } await b.evaluate((x) => x.click()); } log("tap", was); await pg.waitForTimeout(2500); return true; };

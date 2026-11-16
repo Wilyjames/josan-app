@@ -155,7 +155,7 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `lohn/klaerung.js#offeneFaelleImMonat` (**AUTORITÉ NEUVE**, n°236) | fait métier — « ce mois a-t-il encore un point de paie en discussion ? » | `abschluss/logic.js#abschlussPruefung` (7ᵉ point `klaerung`) **et** `LohnBereich.jsx` (bandeau rouge) | arête créée le 18.08 pour un fait qui n'en avait AUCUNE vers la paie. Les deux consommateurs lisent l'autorité et ne refiltrent pas ; `LohnBereich` partage la queryKey `LOHN_KLAERUNG_QK` de l'onglet Klärung — écran et clôture ne peuvent pas se contredire | `0b25208` |
 | `lohn/klaerung.js#freigeben` (dernier pas du Bloc 13) | commande | `state:lohnklaerung[].status = "für Lohn freigegeben"` → `offeneFaelleImMonat` → clôture du mois + ligne du Lohn | **ARÊTE DE DÉFAUT n236 — RÉSOLUE.** Le statut portait le mot « freigegeben » sans qu'aucune porte de paie ne l'écoute : le mois se déclarait prêt et l'argent restait payable à tous les statuts. Re-mesuré en prod (`index-FnGe9bZ7.js`) : `17 OFFEN` ↔ `16 OFFEN` selon l'état du cas | `0b25208` |
 | `abschluss/logic.js#abschlussPruefung` | porte de clôture | `MonatsAbschluss.jsx` (rendu générique de `punkte`) — **un seul site d'appel**, `LohnBereich.jsx:221` | vérifié au balayage du n°236 : aucun autre appelant ne pouvait recevoir un contrôle amputé. Le point `klaerung` n'entre pas dans `ZIEL` — ses cas vivent sur l'écran où le bloc est déjà rendu, comme `lohnpruefung` ; une flèche vers l'écran courant serait un bouton mort | `0b25208` |
-| `kraftstoff/repository.js#lohnabzugAblehnen` (décision terminale) | **doit** annoncer son issue à | `melde({ an: "ma:" + maId, id: "ks-lohnabzug-ma:"+id })` → `notificationsRepository` → cloche du Mitarbeiter | **ARÊTE DE DÉFAUT n°237 — famille (iii).** L'arête n'existait pas : le refus ne parlait qu'à `dispo:kraftstoff`. Les deux soeurs (`lohnabzugVorschlagen`, `lohnabzugBestaetigen`) la portaient déjà, avec le MÊME id — c'est ce partage d'id qui fait que l'annonce est REMPLACÉE et non empilée. **Arête PARCOURUE à l'écran le 18.08** (chunk `index-CY8XYQjG.js`) : refus de 28,48 € sur `dorian-hellmann` → cloche « Kein Abzug vom Lohn » (`Jetzt`), badge 6 → 6, filtre `Alle` = 0 promesse / 1 issue | `75118a3` (n237 clos) |
+| `kraftstoff/repository.js#lohnabzugAblehnen` (décision terminale) | **doit** annoncer son issue à | `melde({ an: "ma:" + maId, id: "ks-lohnabzug-ma:"+id })` → `notificationsRepository` → cloche du Mitarbeiter | **ARÊTE DE DÉFAUT n°237 — famille (iii).** L'arête n'existait pas : le refus ne parlait qu'à `dispo:kraftstoff`. Les deux soeurs (`lohnabzugVorschlagen`, `lohnabzugBestaetigen`) la portaient déjà, avec le MÊME id — c'est ce partage d'id qui fait que l'annonce est REMPLACÉE et non empilée. **Arête PARCOURUE à l'écran le 18.08** (chunk `index-CY8XYQjG.js`) : refus de 28,48 € sur `enno-sandmark` → cloche « Kein Abzug vom Lohn » (`Jetzt`), badge 6 → 6, filtre `Alle` = 0 promesse / 1 issue | `75118a3` (n237 clos) |
 | `kraftstoff/repository.js#lohnabzugBestaetigen` | écrit le fait « retenue confirmée » | `S.lohnabzuege[].status = "bestaetigt"` → `lohn/logic.js#abzuegeJeMitarbeiter` → `#mitAbzuegen` → colonnes ABZÜGE/AUSZAHLUNG du Lohn-Monat **et** `csvMonat`, `datevZeilen` (lohnart 2000), `csvDatev` | arête d'ARGENT vérifiée à l'écran le 18.08 : `88,00 € → −6,98 € → 81,02 €`. Le même geste écrit un mouvement compensatoire `+6,98 €` sur le compte carburant (solde 0) : **un seul acte, deux livres, aucun euro créé** | (mesuré au TEST 52, aucun code touché) |
 | `kraftstoff/repository.js#lohnabzugVorschlagen` | promet (`« Die Lohnbuchhaltung prüft; du wirst informiert »`) | les DEUX issues possibles : `lohnabzugBestaetigen` **et** `lohnabzugAblehnen` | arête de PROMESSE : toute porte qui annonce une décision à venir crée une dette de parole que ses deux issues doivent honorer. C'est la lecture qui a trouvé le n°237 — chercher, pour chaque promesse, si TOUTES ses sorties la tiennent | n237 |
 | `abschluss/logic.js#abschlussVermerk` (autorité unique de l'état du mois dans un fichier) | **doit** être lu par | **les CINQ portes d'export** : `lohn/logic.js#csvMonat`, `#csvDatev`, `legacy/App.jsx` (CSV + DATEV) **et** `lohn/buero.js#bueroCsvDatev` | **ARÊTE DE DÉFAUT n°238 — famille (ii)**. Le n°231 n'avait câblé que les quatre premières ; la cinquième, ouverte par le n°143, restait muette. Mesuré : fichier Büro identique octet pour octet avant/après clôture. Toute porte NOUVELLE qui émet un fait de mois doit apparaître ici |
@@ -1849,7 +1849,7 @@ l'**ordre** de la réclamation, pas seulement son libellé. Prouvé à l'état B
 `#offeneRueckgabeMenge` n'hérite pas de ce fait (il lit `rueckgaben`, jamais les
 sorties) ; le champ `👤 zuletzt bei` vient de `#letzterEmpfaenger` et **non** de
 `seitFuerMenge` — il a d'ailleurs bougé pendant ce tick (`T4-MA-STORNO` →
-`Alex Nguefack`) sans que la date en dépende. C'est le `n°294`, ouvert.
+`Pezun Kufof`) sans que la date en dépende. C'est le `n°294`, ouvert.
 
 **Écran non atteignable, et pourquoi** : `BaustellenPostfach` n'expose que les
 Baustellen **non stornierte** de chaque semaine dans son sélecteur ; `T12-C` et
@@ -1888,7 +1888,7 @@ celle de `ECHTZEIT-ÜBERSICHT`, deux consommateurs, une source.
 **ARÊTE CONNUE ET NON RÉSOLUE, NOMMÉE ICI** :
 
     #meinMaterial → Mitarbeiter-Ansicht ▸ NOCH BEI MIR ▸ « 6 Teile bei dir »
-    #traegerAnteile → Material-QR ▸ RÜCKGABEN OFFEN ▸ « Alex Nguefack · 5 »
+    #traegerAnteile → Material-QR ▸ RÜCKGABEN OFFEN ▸ « Pezun Kufof · 5 »
 
 Les deux nœuds répondent, sur le **même homme, la même position, le même
 instant**, **6** et **5**. Mesuré le 20.08 à 13:50. Ce n'est pas une arête
@@ -2410,7 +2410,7 @@ qui DÉCHARGENT — c'est précisément ce que le lecteur fautif ne lisait pas).
    **`#traegerAnteile`** → `standort` / `status`. **Arête NEUVE — c'est le correctif `n°306`.**
 2. `#materialPlanStatus` → `#materialVerlauf` (l.144, `m.standort || ableitung.standort`) →
    `#echtzeitUebersicht` (l.985-990) → ligne « Plan (Mosaik) » de `Material-QR ▸ Übersicht`.
-   **Écran mesuré** : `T14-MA-B` → `Alex Nguefack`.
+   **Écran mesuré** : `T14-MA-B` → `Pezun Kufof`.
 3. `#materialPlanStatus` → `legacy/App.jsx` l.6356 (`MaterialView`) → colonne `STANDORT` de
    l'Einsatztabelle + option « Automatisch: … ». **Écran mesuré**, KW 07 bloc `T12-C`.
 4. `#materialPlanStatus` → `legacy/App.jsx` l.3738 (`PlanEdit`) → placeholder `STANDORT` de la
@@ -2421,10 +2421,10 @@ qui DÉCHARGENT — c'est précisément ce que le lecteur fautif ne lisait pas).
    `Baustellen-Postfach`. **Prouvée au banc ⑪ (cross-module)** ; **non mesurée à l'écran** : le dossier
    `T12-C` n'apparaît pas dans la liste du Postfach (aucun jour actif indexé pour ce chantier).
 7. `#traegerAnteile` → `#echtzeitUebersicht` (l.939) → lignes `ZUGEWIESEN` / `auf Baustelle
-   angekommen`. **Écran mesuré** : `4 · Alex Nguefack · T12-C`.
+   angekommen`. **Écran mesuré** : `4 · Pezun Kufof · T12-C`.
 8. `#traegerAnteile` → `#positionsTraeger` → `MaterialVerfolgung.jsx` l.656 → `RÜCKGABEN OFFEN`
-   (« 👤 noch bei … · n ») **et le lien de contact `wa.me`**. **Écran mesuré** : « noch bei Alex
-   Nguefack · 4 », lien vers **son** numéro.
+   (« 👤 noch bei … · n ») **et le lien de contact `wa.me`**. **Écran mesuré** : « noch bei Pezun
+   Kufof · 4 », lien vers **son** numéro.
 9. `#traegerAnteile` → `#positionsTraeger` → `#materialVorschlaege` (l.1530) → `empfaenger` du
    Vorschlag `rueckgabe_faellig`. **C'est la convention SOURCE du choix « porteur de tête ».**
 10. `#traegerAnteile` → `MaterialWaechter.jsx` (l.49, `traegerVon`) →
@@ -2685,7 +2685,7 @@ l. 512) **→** remise muette : c'est ainsi que les trois fantômes de productio
 
 **PREUVES RENDUES `STALE` PAR CE CORRECTIF : aucune.** Les lecteurs corrigés rendaient
 **moins** de lignes fantômes et **aucune** valeur métier ne change pour les positions
-réellement dehors — re-mesuré à l'écran dans le même tick : `T12-C · 3 · Alex Nguefack`,
+réellement dehors — re-mesuré à l'écran dans le même tick : `T12-C · 3 · Pezun Kufof`,
 `T12-A · 1 · T4-MA-STORNO`, KPI `1 · 2 · 4 · 0`, `RÜCKGABEN OFFEN (2)`, tous **identiques
 au boot**. Les preuves du `n°306` (`materialPlanStatus`, repli) et du `n°264`
 (`traegerAnteile`) traversent ces fichiers et restent `VALID` : elles sont re-mesurées

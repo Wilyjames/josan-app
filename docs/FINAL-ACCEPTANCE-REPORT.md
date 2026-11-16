@@ -2253,7 +2253,7 @@ déployé dans cet état.
 L'écran sépare les destinataires en deux groupes nommés, **avant** tout choix :
 
     Auf der Ziel-Baustelle eingeplant   →  ✓ T4-MA-STORNO
-    Andere (Grund Pflicht)              →  Alain Pierre Nguemnang, Alex Nguefack, …
+    Andere (Grund Pflicht)              →  Mikep Kabuza Vegula, Pezun Kufof, …
 
 Le libellé du second groupe annonce la règle avant qu'on la heurte.
 
@@ -2280,7 +2280,7 @@ seul indice visible du refus.
 obligatoirement fournir un Grund. Teste par exemple : `Material defekt`.
 Vérifie l'état du stock et du matériel. »
 
-**Terrain.** 4 `P-TEST40-Kegel` déposés sur `T12-C` au nom d'Alex Nguefack,
+**Terrain.** 4 `P-TEST40-Kegel` déposés sur `T12-C` au nom d'Pezun Kufof,
 en attente de confirmation (`uebergabeArt: "depot"`, héritage du TEST 43).
 
 **AVANT**, mesuré dans `Bestand & Radar` :
@@ -2312,7 +2312,7 @@ regardant ce que le Lager APPREND que le test s'est ouvert.
 Le seul message qui parvient au Materialwirtschaft disait, sous **INFOS** :
 
     Material-Uebergabe bestaetigt
-    Alex Nguefack: P-TEST40-Kegel · 4 · T12-C · Zustand: einsatzbereit.
+    Pezun Kufof: P-TEST40-Kegel · 4 · T12-C · Zustand: einsatzbereit.
 
 Il a reçu **zéro**. Le « 4 » est ce qu'il a **refusé**. Le motif obligatoire
 n'apparaît pas. Le Lager lisait l'exact contraire du fait, en priorité
@@ -2337,7 +2337,7 @@ Le correctif aligne le troisième sur eux.
 *Re-mesuré à l'écran après déploiement, sur un refus neuf :*
 
     ZU ERLEDIGEN — Material-Übergabe abgelehnt
-    Alex Nguefack: P-TEST40-Kegel · 2 zurück ins Lager · T12-C ·
+    Pezun Kufof: P-TEST40-Kegel · 2 zurück ins Lager · T12-C ·
     Zustand: einsatzbereit · Grund: Material defekt.
 
 *Pourquoi aucun banc ne l'avait vu :* `repository.test.js` vérifiait le stock
@@ -2387,7 +2387,7 @@ Mitarbeiter reste comptable des 10 alors que le Lager a déjà repris 4 — la
 même quantité comptée deux fois — soit l'inverse. Les deux sont mortes.
 
 **AVANT** : `GESAMT 10 · DRAUSSEN – · VERFÜGBAR 10`. Les 10 unités partent
-vers T12-B, puis Umbuchung vers T12-C au nom d'Alex Nguefack (naissance en
+vers T12-B, puis Umbuchung vers T12-C au nom d'Pezun Kufof (naissance en
 `depot`, donc en attente).
 
 L'écran ouvre le mode partiel en **annonçant sa règle avant qu'on la heurte** :
@@ -2406,7 +2406,7 @@ Besonderheiten" — Pflicht. »
 
 | Clause | Mesure |
 |---|---|
-| 6 acceptées | `NOCH BEI MIR (1) : 6` · Übersicht `6 · Alex Nguefack · T12-C` |
+| 6 acceptées | `NOCH BEI MIR (1) : 6` · Übersicht `6 · Pezun Kufof · T12-C` |
 | 4 refusées | « Abgelehnt (geht zurück): 4 » en direct · `↩ Rückgabe 4 · T12-C → Lager` |
 | Grund | annoncé AVANT, exigé, et transporté jusqu'au Journal ET à la notification |
 | stock | `GESAMT 10 · DRAUSSEN 6 · DEFEKT – · VERFÜGBAR 4` · KPI `AKTUELL DRAUSSEN 6` |
@@ -2417,7 +2417,7 @@ La notification au Lager — écrite par le correctif n°144 du tick précédent
 dit désormais l'issue en toutes lettres :
 
     ZU ERLEDIGEN — Material-Übergabe nur teilweise angenommen
-    Alex Nguefack: P-TEST40-Kegel · 6 angenommen, 4 zurück ins Lager ·
+    Pezun Kufof: P-TEST40-Kegel · 6 angenommen, 4 zurück ins Lager ·
     T12-C · Zustand: einsatzbereit · Grund: 4 Kegel beschädigt.
 
 ### n°146 — un groupe de notifications s'annonçait avec sa clé machine
@@ -2673,7 +2673,7 @@ doit rester visible. »
 **Hypothèse adverse**, héritée du n°147 : l'existence d'une fonction juste ne
 dit rien de ce que le bouton appelle, ni de l'objet qu'il vise.
 
-Terrain : 2 P-TEST40-Kegel déposés sur T12-C au nom d'Alex Nguefack
+Terrain : 2 P-TEST40-Kegel déposés sur T12-C au nom d'Pezun Kufof
 (`uebergabeArt: "depot"`), jamais confirmés — état serveur v52
 `empfangBestaetigt —, annahme —, fehlgeschlagen —`. C'est exactement une
 Ausgabe qui n'arrive jamais.
@@ -3045,7 +3045,7 @@ Einsatzplanung et Fuhrpark. »
 
 **Terrain construit, pas emprunté.** Le 14.08 personne n'était planifié ; le
 dimanche 16.08, T10-BAU-CONFIRM portait une Schicht confirmée. J'y ai ajouté
-un second Mitarbeiter (Dorian Hellmann) pour satisfaire « plusieurs
+un second Mitarbeiter (Enno Sandmark) pour satisfaire « plusieurs
 Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 
 **Les six champs, joués et mesurés :**
@@ -3053,7 +3053,7 @@ Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 | Wortlaut | Mesure à l'écran |
 |---|---|
 | conducteur | `👤 Fahrer: T4-MA-STORNO` |
-| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Dorian Hellmann` + `↩` pour descendre |
+| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Enno Sandmark` + `↩` pour descendre |
 | véhicule | `🚙 DA-AB 1100` |
 | places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** à l'embarquement |
 | Baustelle | `🚗 T10-BAU-CONFIRM` |
@@ -3108,7 +3108,7 @@ règle n'est écrite qu'une fois.
 ### Ce correctif a été FAUX avant d'être juste
 
 Première version : tout Fahrer non `fahrbereit` était refusé. Mesuré aussitôt
-— la liste des Fahrer est indexée par slug (`alex-nguefack`) tandis que la
+— la liste des Fahrer est indexée par slug (`pezun-kufof`) tandis que la
 table des permis ne portait qu'**une** entrée, sous un autre id (`22zxqsj`).
 `fuehrerscheine[fahrerId]` valait donc `undefined` **pour tout le monde** : le
 geste devenait impossible. Une règle juste qui interdit tout n'est plus une

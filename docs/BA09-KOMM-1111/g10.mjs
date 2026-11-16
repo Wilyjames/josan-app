@@ -28,7 +28,7 @@ L(`G10b MA : liste ${inListe}, fil ${imFaden}, msgs ${st}`);
 await m.ctx.close();
 const gf2 = await login("chefin", VP); const g2 = gf2.page;
 await klick(g2, "nav.side-nav button, nav button, button", "^Kommunikation$"); await g2.waitForTimeout(1000); await klick(g2, "button", "^Team$"); await g2.waitForTimeout(1500);
-L("row-klick " + await g2.evaluate(() => { const n = [...document.querySelectorAll(".nm")].find((x) => x.innerText.trim() === "Dorian Hellmann"); const r = n && n.closest(".row, button, [role=button], li"); if (r) { r.click(); return r.className; } return null; })); await g2.waitForTimeout(1800);
+L("row-klick " + await g2.evaluate(() => { const n = [...document.querySelectorAll(".nm")].find((x) => x.innerText.trim() === "Enno Sandmark"); const r = n && n.closest(".row, button, [role=button], li"); if (r) { r.click(); return r.className; } return null; })); await g2.waitForTimeout(1800);
 await shot(g2, "G10-dispo-quittung");
 const blase = await g2.evaluate((M) => { const k = [...document.querySelectorAll("*")].filter((x) => (x.innerText || "").includes(M) && x.children.length < 10).pop(); let b = k; for (let i = 0; i < 3 && b && b.parentElement; i++) b = b.parentElement; return b ? (b.innerText + " | " + [...b.querySelectorAll("[aria-label],[title]")].map((x) => x.getAttribute("aria-label") || x.title).join(",")).replace(/\n/g, " ").slice(0, 240) : null; }, M);
 L("G10c bulle Dispo : " + blase); L("G10c html " + await g2.evaluate((M) => { const k = [...document.querySelectorAll("*")].filter((x) => (x.innerText || "").includes(M) && x.children.length < 10).pop(); let b = k; for (let i = 0; i < 2 && b && b.parentElement; i++) b = b.parentElement; return b ? b.outerHTML.replace(/\s+/g, " ").slice(0, 900) : null; }, M));

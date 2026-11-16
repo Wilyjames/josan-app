@@ -36,8 +36,8 @@ Toutes les cellules que le lecteur du socle laissait inconnues sur les deux ongl
 | 12.10.26-18.10.26 | AE7 | 7 | « NOCH ZU KLÄREN » | aucun (deux lignes au-dessus du titre AE9) | hinweis du samedi de Lohr Am Main / organisation-wort |
 | 12.10.26-18.10.26 | M22, S22, Y22, AE22 | 22 | « G.016183825 » | Lohr Am Main | hinweis / z.hinweise[] / kennung-sonstige |
 | 12.10.26-18.10.26 | Q22, W22, AC22, AI22 | 22 | « km 310,600 - 319,200 » | Lohr Am Main | hinweis / z.hinweise[] / ortsangabe |
-| 12.10.26-18.10.26 | W26, X26 | 26 | « Artem, Zuentin » (sous S26 « Absperrposten ») | Pforzheim Bf | Wortlaut 463 ① : personne du jeudi, fonction 100 SI (SIPO), remarque « Absperrposten: Artem, Zuentin » |
-| 12.10.26-18.10.26 | W27, X27 | 27 | « Annie Begue », « Frau von Juri » (sous S27 « Absperrposten ») | Pforzheim Bf | personne du jeudi, gemeldet Annie Begue, abgerechnet Frau von Juri, fonction 100 SI (SIPO, Wortlaut 463 ①) |
+| 12.10.26-18.10.26 | W26, X26 | 26 | « Vasaf, Bagunub » (sous S26 « Absperrposten ») | Pforzheim Bf | Wortlaut 463 ① : personne du jeudi, fonction 100 SI (SIPO), remarque « Absperrposten: Vasaf, Bagunub » |
+| 12.10.26-18.10.26 | W27, X27 | 27 | « Sezopen Bugede », « Frau von Juri » (sous S27 « Absperrposten ») | Pforzheim Bf | personne du jeudi, gemeldet Sezopen Bugede, abgerechnet Frau von Juri, fonction 100 SI (SIPO, Wortlaut 463 ①) |
 | 12.10.26-18.10.26 | S31 | 31 | « G.011605238 » | Pforzheim Bf | hinweis / z.hinweise[] / kennung-sonstige |
 | 12.10.26-18.10.26 | W31 | 31 | « Marco Wahl  +49 6324 93678 - 22 » | Pforzheim Bf | contact / z.kontakte[] / kontakt-ohne-etikett |
 | 12.10.26-18.10.26 | Q32 | 32 | « Brücke Kirch Göns Str. 3900 km 146.585 » | Kirch Göns | hinweis / z.hinweise[] / ortsangabe |
@@ -73,7 +73,7 @@ Chaque nombre est un compte de cellules sur les 54 onglets ; les exemples sont m
 | numéro de projet double | 51 | 29.06!G226 « Projekt Nr: G.016181911 & G.016181912 » | `kennungLesen` : `pnr` |
 | Betra | 35 | 26.01!AC136 « Betra Antrag-Nr.: 454655 » ; 02.02!N116 « Betra Antragsnummer 466832 » | `dispoRestErkennen` : `z.betra` quand il est libre (Wortlaut 247) |
 | rôle sous un mot qui propose une catégorie | 18 plus 4 | 02.02!S159 « Helfer ATWS » ; 02.02!A164 « Atws Helfer » ; 12.10!S26 « Absperrposten » | personne sans fonction, mot en remarque ; deux mots de fonction (« Atws Helfer », « HFE Helfer ») ne posent aucune fonction |
-| personne sans fonction, avec ses croix | 27 | 26.01!K181 « Saron Afewerki » ; 02.02!E145 « Mustafa Al Baroodi » | `inhaltsZeile` : person-ohne-funktion |
+| personne sans fonction, avec ses croix | 27 | 26.01!K181 « Zumoma Tuvema » ; 02.02!E145 « Tomizar Todab Runak » | `inhaltsZeile` : person-ohne-funktion |
 | STORNO | 10 | 26.01!AO99 « Findet Nicht statt! Storno! » ; 20.04!AD144 « STORNO » | avertissement de SA cellule, rien d'autre (aucun statut posé) |
 | adresse électronique | 4 | 26.01!A37 « liogkas@gral-rail.de » | consigne organisation |
 | faux matériel | 33 plus 1 | 09.02!T101 « 516B0191 / 133170896 / 501325751 » lu « 516 B0191 » ; 30.03!E26 « 4h20 - » | `dispoMengeTeilen` : une lettre collée à un chiffre n'ouvre jamais un article |
@@ -82,7 +82,7 @@ Chaque nombre est un compte de cellules sur les 54 onglets ; les exemples sont m
 | colonnes décalées | 1 onglet | 31.08.26-06.09.26 : Y1 et AE1 portent la même date, AA1 et AG1 disent « FR », AK1 « SA », AQ1 « SO » | `dispoTagGruppen` lit les groupes et LEUR jour sur la ligne 1 : le samedi n'y reçoit plus le second vendredi, le dimanche (AQ à AV, jamais lu) entre ; 101 inconnues tombent à 25, 26 Kästen deviennent 33 |
 | heure et date en objet `Date` (lecture de l'écran) | 4 cellules hors ligne 1 | 05.10!E30 « 21:00 » ; 19.01!Q82 « 23:00 » ; 25.05!C28 « 28-May » | `zellText` rend « HH:MM » ou « JJ.MM.AAAA » au lieu d'une chaîne vide |
 
-Noms avec espaces doubles ou finales (« Timon Neuber      », « Nya  Wilfried », « Ngankam Hendji  Valery ») : ils se lisaient déjà sans perte, `clean` réduit les espaces dans le champ et le texte d'origine reste dans la cellule de l'aperçu. Aucun changement.
+Noms avec espaces doubles ou finales (« Gutar Mipavab      », « Nya  Wilfried », « Puzeni Geseko  Valery ») : ils se lisaient déjà sans perte, `clean` réduit les espaces dans le champ et le texte d'origine reste dans la cellule de l'aperçu. Aucun changement.
 
 ## 4. Ce qui reste, et pourquoi
 
@@ -111,14 +111,14 @@ Rejoué par `node scripts/dispo/import-440-vergleich.mjs` : le chemin de `kw41-4
 
 Les écarts qui restent, un par un :
 
-1. KW 42, Pforzheim Bf, jeudi : deux personnes de plus (« Artem, Zuentin » ; « Annie Begue » abgerechnet « Frau von Juri »), sous « Absperrposten » (depuis le Wortlaut 463, en 100 SI), sans fonction. Le remplacement de 23 h 28 les avait laissées en consigne « à classifier ».
+1. KW 42, Pforzheim Bf, jeudi : deux personnes de plus (« Vasaf, Bagunub » ; « Sezopen Bugede » abgerechnet « Frau von Juri »), sous « Absperrposten » (depuis le Wortlaut 463, en 100 SI), sans fonction. Le remplacement de 23 h 28 les avait laissées en consigne « à classifier ».
 2. Les consignes reclassées : mêmes cellules, même texte, même identité `dispo:<cellule>`, mais une catégorie proposée (organisation ou matériel) au lieu d'aucune ; « Marco Wahl +49 6324 93678 - 22 » devient un contact ; « NOCH ZU KLÄREN » (AE7) entre au samedi de Lohr Am Main ; « Absperrposten: … » devient une remarque. Par-dessus la semaine écrite, la fusion ne double rien (même identité) mais ne remplace pas non plus une consigne d'import déjà posée : l'ancienne consigne « à classifier » reste à côté du contact et des deux personnes, jusqu'à ce qu'un humain la retire. C'est la règle de `dispoZusammenfuehren` (« l'import comble les trous, il ne contredit personne »), gardée telle quelle.
 3. Rien d'autre : titres, lignes, Spuren, heures, Kunde, A-Nummer, Treffpunkt, Ansprechpartner, SAP, Share-ID, Rechnungs-Nr. (vide sur ces deux semaines) et matériel sont identiques Kasten par Kasten.
 
 
 ## 7. Wortlaut 463 : les trois réponses, appliquées
 
-1. « Absperrposten » est SIPO, code 100 (« 1 oui »). La table de lecture de la Dispo (`DISPO_SCHREIBWEISEN`) porte « ABSPERRPOSTEN » vers « SIPO ». Preuve sur l'original : le Tagesnachweis FWD et FSG (`docs/AUTOPILOT/V10/VORLAGEN/leer/Vorlage_LNW_FWD_LEER.pdf` et `Vorlage_LNW_FSG_LEER.pdf`, légende « beschäftigt als ») imprime « A  = Sicherungsposten / Absperrposten » sur une seule lettre. Effet : 12.10!S26 et S27, Artem, Zuentin et Annie Begue (abgerechnet Frau von Juri) entrent en 100 SI au jeudi de Pforzheim Bf.
+1. « Absperrposten » est SIPO, code 100 (« 1 oui »). La table de lecture de la Dispo (`DISPO_SCHREIBWEISEN`) porte « ABSPERRPOSTEN » vers « SIPO ». Preuve sur l'original : le Tagesnachweis FWD et FSG (`docs/AUTOPILOT/V10/VORLAGEN/leer/Vorlage_LNW_FWD_LEER.pdf` et `Vorlage_LNW_FSG_LEER.pdf`, légende « beschäftigt als ») imprime « A  = Sicherungsposten / Absperrposten » sur une seule lettre. Effet : 12.10!S26 et S27, Vasaf, Bagunub et Sezopen Bugede (abgerechnet Frau von Juri) entrent en 100 SI au jeudi de Pforzheim Bf.
 2. La fonction qui paie se lit sur le Leistungsnachweis PDF (« 2 ) regarde sur lenachweis pdf »). Règle : quand la tête porte « Helfer » et un autre mot de fonction, l'autre mot dit la fonction, lue sur la LETTRE que l'original lui donne ; « Helfer » est la précision, et la tête entière reste en remarque (`DISPO_HELFER_MIT`).
    Preuves, lues dans le texte des trois originaux vierges :
    « HFE Helfer », « Helfer HFE » : l'original InfraGO (`Vorlage_LNW_DB_Infrago_LEER.pdf`, colonne « Tätigkeit ») imprime « V: HFE-Bediener ATWS », lettre de 425 WS HFE dans `ROLLEN_MAPPING` (kunden.js). Lecture : 425.

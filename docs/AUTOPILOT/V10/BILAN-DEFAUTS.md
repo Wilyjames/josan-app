@@ -428,7 +428,7 @@ Pour ne lancer que ce qui touche un fichier :
 4. `R12|l238-volet-kraftstoff-anfrage-injouable-aucun-compte-mitarbeiter-test`  RETEST-QUEUE.md l.238 ("la Fahrgemeinschaft et la Kraftstoff-Anfrage n ont pas pu etre mesurees pour le TUEV expire") demande, pour son volet Kraftstoff, l ouverture du profil Kraftstoff ave
 5. `R12|a1-matrice-des-roles-fuhrpark-fuhrpark-ecrit-kraftstoff-et-einsatzleiter-lecture-seule`  Rubrique A1 ("la matrice des roles") jouee a l'ecran en production pour la premiere fois sur R12
 6. `R12|test-71-porte-sofort-permis-abgelaufen-etalon-n332-non-regression-vert-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la porte SOFORT avec un permis ABGELAUFEN (l'autre moitie du Wortlaut 170, l'absent refuse comme le perime -- le cote absent deja prouve K-009
-7. `R12|test-71-porte-neue-periode-permis-absent-dorian-hellmann-verte-jamais-enregistree`  ADOPTION d'un fait deja joue et committe (commit b0db838f, 28
+7. `R12|test-71-porte-neue-periode-permis-absent-enno-sandmark-verte-jamais-enregistree`  ADOPTION d'un fait deja joue et committe (commit b0db838f, 28
 8. `R12|test-71-porte-neue-periode-permis-abgelaufen-etalon-n332-verte-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la porte NEUE PERIODE (von-bis, periodeSpeichern, FuhrparkBereich
 9. `R12|test-71-porte-protokoll-uebernahme-permis-abgelaufen-verte-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la TROISIEME porte du Wortlaut 170 (Protokoll/Uebernahme, protokollAnlegen, repository
 10. `R12|a2-un-chiffre-suivi-de-bout-en-bout-p-r12-protokoll-verte-a-lecran`  RUBRIQUE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT, dossier R12 III) jouee A L ECRAN en production, VERTE

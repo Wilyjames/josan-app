@@ -97,7 +97,7 @@ base touchée, rien ne survit à la page). Scène identique aux deux phases :
 |---|---|
 | `posteingang-avant.png` | le code d'avant : le filtre par Abteilung seul, **aucun sélecteur d'homme**, Dorian deux fois dans la liste sans rien qui les rassemble |
 | `posteingang-apres.png` | le même écran, la même scène : la ligne `MITARBEITER` est là, « Alle Mitarbeiter » |
-| `posteingang-apres-un-mitarbeiter.png` | **sa boîte à lui** : « M01 Dorian Hellmann (2) » choisi par la porte de la maison (`waehlen`), 4 lignes → 2, ses deux Abteilungen, et le compte d'archive qui suit la vue |
+| `posteingang-apres-un-mitarbeiter.png` | **sa boîte à lui** : « M01 Enno Sandmark (2) » choisi par la porte de la maison (`waehlen`), 4 lignes → 2, ses deux Abteilungen, et le compte d'archive qui suit la vue |
 
 Relevé des deux passes, à l'identique sauf l'axe neuf : 5 fils posés, 4 lignes
 ouvertes à l'écran, filtre d'Abteilung visible, **0 erreur de page**.

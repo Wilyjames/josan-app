@@ -166,10 +166,10 @@ mouvement de stock dans le chemin `stornoAufgehoben → zurueckziehen`.
 | MONEY | **n°236 — TENU pendant tout le correctif (18.08)** | la règle neuve retient un GESTE (le mois ne se déclare plus prêt, la ligne nomme qui attend), elle ne déplace pas un euro. Mesuré aux trois états du différentiel A→B→A' sur le chunk `index-FnGe9bZ7.js` : `T4-MA-STORNO 4:00 · 88,00 € · Auszahlung 88,00 €` et `Summe 3 · 19:00 · 88,00 €` **identiques**, témoins `T14-MA-B 0,00 €` et `T14-MA-C 0,00 €` immobiles. Décision explicite : un cas de Klärung porte un Mitarbeiter et un mois, **pas un montant** — en déduire un aurait été inventer une règle |
 | STATUS | **n°236 — VIOLÉ, corrigé, RE-MESURÉ (TEST 51)** | le même point de paie était « en discussion » sur l'onglet Klärung et « payable et clôturable » sur l'écran du mois, sans transition tracée entre les deux : deux états contradictoires du même objet, cohabitant en silence. Depuis `0b25208`, l'état du cas gouverne les deux écrans — `Klärung erforderlich` ⇒ `17 OFFEN` + bandeau, `für Lohn freigegeben` ⇒ `16 OFFEN`. Invariant RENDU |
 | SINGLE_SOURCE | **n°236 — TENU par construction** | une seule autorité pour « quels cas de ce mois attendent encore » : `lohn/klaerung.js#offeneFaelleImMonat`. Les deux consommateurs (`abschlussPruefung`, `LohnBereich.jsx`) la lisent et **ne refiltrent pas** ; `LohnBereich` partage la queryKey `LOHN_KLAERUNG_QK` de l'onglet Klärung — un seul enregistrement lu, l'écran et la clôture ne peuvent pas se contredire |
-| MONEY | **TEST 52 — TENU, traversée complète mesurée (18.08)** | une retenue confirmée déplace un montant d'un livre à l'autre sans en créer ni en perdre : compte carburant `−6,98 € → 0,00 €` (écriture compensatoire `+6,98 €` nommant « mit Lohn 2026-08 verrechnet ») et mois `Brutto 88,00 € · Abzüge −6,98 € · Auszahlung 81,02 €`. `88,00 − 6,98 = 81,02` ✓. Le BRUT ne bouge pas — une retenue n'est pas une baisse de rémunération. Témoins immobiles aux deux écrans (`dorian-hellmann −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`) |
+| MONEY | **TEST 52 — TENU, traversée complète mesurée (18.08)** | une retenue confirmée déplace un montant d'un livre à l'autre sans en créer ni en perdre : compte carburant `−6,98 € → 0,00 €` (écriture compensatoire `+6,98 €` nommant « mit Lohn 2026-08 verrechnet ») et mois `Brutto 88,00 € · Abzüge −6,98 € · Auszahlung 81,02 €`. `88,00 − 6,98 = 81,02` ✓. Le BRUT ne bouge pas — une retenue n'est pas une baisse de rémunération. Témoins immobiles aux deux écrans (`enno-sandmark −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`) |
 | MONEY | **TEST 52 — le REFUS ne coûte rien, mesuré en contre-épreuve** | un Lohnabzug refusé n'écrit aucun mouvement : compte resté `−6,98 €`, mois resté `88,00 € / Abzüge – / 88,00 €`. C'est ce qui autorise à jouer et rejouer un refus en production sans conséquence monétaire — propriété utilisée pour la re-mesure du n°237 |
-| STATUS | **n°237 — VIOLÉ, corrigé, RE-MESURÉ (18.08, chunk `index-CY8XYQjG.js`)** | le même Lohnabzug était `abgelehnt` dans le magasin, `✕ ABGELEHNT` à l'écran du Lohn et « en cours d'examen » dans la cloche du Mitarbeiter — trois lectures, dont une périmée, sans transition tracée vers l'homme. Depuis `75118a3` la cloche reçoit l'issue sous le MÊME id. **Invariant RENDU à l'écran** : sur `dorian-hellmann` / 28,48 €, la promesse « du wirst informiert » devient « Kein Abzug vom Lohn … Die Differenz bleibt offen » — badge **6 → 6**, et sous le filtre `Alle` **0** occurrence de l'ancienne phrase contre **1** de la nouvelle. Les trois lectures disent enfin la même chose |
-| MONEY | **n°237 — TENU, contre-épreuve rejouée sur le chunk du correctif** | le refus de 28,48 € n'écrit **aucun** mouvement : compte `dorian-hellmann` **`−28,48 €` avant et après**, Lohn-Monat `Summe 19:00 · 88,00 € · −6,98 € · 81,02 €` **inchangé**, témoins `22zxqsj −0,59 €` et `T4-MA-STORNO 0,00 €` immobiles. Le correctif n237 ne touche que la parole donnée, jamais le livre de comptes — c'est exactement ce qu'on lui demandait |
+| STATUS | **n°237 — VIOLÉ, corrigé, RE-MESURÉ (18.08, chunk `index-CY8XYQjG.js`)** | le même Lohnabzug était `abgelehnt` dans le magasin, `✕ ABGELEHNT` à l'écran du Lohn et « en cours d'examen » dans la cloche du Mitarbeiter — trois lectures, dont une périmée, sans transition tracée vers l'homme. Depuis `75118a3` la cloche reçoit l'issue sous le MÊME id. **Invariant RENDU à l'écran** : sur `enno-sandmark` / 28,48 €, la promesse « du wirst informiert » devient « Kein Abzug vom Lohn … Die Differenz bleibt offen » — badge **6 → 6**, et sous le filtre `Alle` **0** occurrence de l'ancienne phrase contre **1** de la nouvelle. Les trois lectures disent enfin la même chose |
+| MONEY | **n°237 — TENU, contre-épreuve rejouée sur le chunk du correctif** | le refus de 28,48 € n'écrit **aucun** mouvement : compte `enno-sandmark` **`−28,48 €` avant et après**, Lohn-Monat `Summe 19:00 · 88,00 € · −6,98 € · 81,02 €` **inchangé**, témoins `22zxqsj −0,59 €` et `T4-MA-STORNO 0,00 €` immobiles. Le correctif n237 ne touche que la parole donnée, jamais le livre de comptes — c'est exactement ce qu'on lui demandait |
 | IDENTITY | **TEST 52 — trou de données CONSTATÉ, non déclaré défaut** | le compte carburant `22zxqsj` porte un id **orphelin** : absent de `sd.mitarbeiter`, il s'affiche sans nom dans MITARBEITER-KONTEN et **aucune MITARBEITER-ANSICHT ne lit sa cloche**. Une notification qui lui est adressée n'atteint personne. Résidu de campagne antérieure, pas un défaut de code — mais à trancher à la sortie d'usine : un compte d'argent sans porteur identifiable est une anomalie d'identité |
 | MONEY | **n°238 — TENU (nommer n'est pas réécrire)** | les trois lignes du DATEV Büro d'août 2026 valent `135,00 / 3 000,00 / 60,00 €` **aux trois états du mois** (ouvert → clos → rouvert), au centime. Le correctif n'ajoute que trois colonnes de contexte ; le chantier reste `88,00 € / −6,98 € / 81,02 €`. Aucun euro perdu, inventé ni compté deux fois | TEST 53, chunk `index-BRufC70E.js` |
 | STATUS | **n°238 — VIOLÉ, corrigé, RE-MESURÉ** | le même mois d'août 2026 disait `geschlossen` à quatre portes et **rien du tout** à la cinquième : deux lectures contradictoires du même fait partaient chez le même Steuerberater. Désormais les cinq portes citent le même `abschlussVermerk` | TEST 53 |
@@ -506,8 +506,8 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
   `STORNO-RÜCKBUCHUNG` (`2` + `1`) pour trois pièces sorties. Témoins immobiles
   du n°258 : `P-TEST40-Kegel · 6 draußen`, KPI `1 · 1 · 6 · 0`, `ECHTZEIT (29)`.
 - **IDENTITY** : mesuré et **NON tenu** sur l'aperçu — deux porteurs
-  (`Bertil Bornemann 2`, `Chris Tekoh 1`) sur la même Baustelle rendent UNE
-  ligne au nom du dernier (`3 · Chris Tekoh`). La commande, elle, les touche
+  (`Joris Fernbach 2`, `Fafones Sukava 1`) sur la même Baustelle rendent UNE
+  ligne au nom du dernier (`3 · Fafones Sukava`). La commande, elle, les touche
   tous les deux. Le n°261 rend cette portée VISIBLE avant le geste ; nommer
   chaque porteur dans l'APERÇU reste ouvert (candidat `n°262`, file `P3`).
 - **SINGLE_SOURCE** : la question « quelles remises ce storno ferme-t-il ? » a
@@ -552,12 +552,12 @@ et les 4 saines portaient son nom. Le banc `n263 ④` fige cette conservation au
 ## 19.08.2026 — n°264 · IDENTITY et MATERIAL, sur la répartition par porteur
 
 **IDENTITY — un même homme, un même nombre, d'un module à l'autre.** Mesuré sur
-`FINALTEST Funkgerät · T12-B` avec DEUX porteurs (`2 · Bertil Bornemann`, `1 · Chris Tekoh`) :
-l'`ECHTZEIT-ÜBERSICHT` rendait **une** ligne, `3 · Chris Tekoh` — le total des deux au nom du
+`FINALTEST Funkgerät · T12-B` avec DEUX porteurs (`2 · Joris Fernbach`, `1 · Fafones Sukava`) :
+l'`ECHTZEIT-ÜBERSICHT` rendait **une** ligne, `3 · Fafones Sukava` — le total des deux au nom du
 dernier servi. Bertil, qui en portait la majorité, n'était nommé sur aucun écran de suivi.
 Après correctif, deux lignes, chacune avec SA quantité et SON dernier mouvement. Charnière
-prouvée à l'autre bout sur `Alex Nguefack` : `NOCH BEI MIR` dit `6 · T12-C · seit 14.08.2026,
-09:23`, l'aperçu dit `6 · Alex Nguefack · T12-C · 14.08.2026` — même nombre, même chantier,
+prouvée à l'autre bout sur `Pezun Kufof` : `NOCH BEI MIR` dit `6 · T12-C · seit 14.08.2026,
+09:23`, l'aperçu dit `6 · Pezun Kufof · T12-C · 14.08.2026` — même nombre, même chantier,
 même date.
 
 **MATERIAL — la répartition ne crée ni ne perd rien.** `bestand 5` de bout en bout :
@@ -565,7 +565,7 @@ même date.
 | état | lignes de l'article | somme |
 |---|---|---|
 | A | `5 im Lager` | **5** ✓ |
-| B | `2 im Lager` + `1 Chris Tekoh` + `2 Bertil Bornemann` | **5** ✓ |
+| B | `2 im Lager` + `1 Fafones Sukava` + `2 Joris Fernbach` | **5** ✓ |
 | A′ (sol rendu) | `5 zurück im Lager` | **5** ✓ |
 
 Les KPI du suivi le confirment de leur côté : `6 → 9 → 6` pièces dehors, `1 → 2 → 1`
@@ -627,7 +627,7 @@ déterministe) reste aussi (⑦).
 justificatif d'une avance de **5,00 €** est déposé par le chemin de l'app avec
 le montant EXACT du versement. Rien ne bouge : `MEIN KRAFTSTOFF-KONTO` du
 Mitarbeiter reste `0,00 €` avant comme après ; les quatre comptes carburant du
-Leitstand sont identiques au centime (`dorian-hellmann −28,48 €` ·
+Leitstand sont identiques au centime (`enno-sandmark −28,48 €` ·
 `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €`) ; l'enregistrement
 porte `verbuchtDifferenz: 0` ; **aucune** notification `tankbeleg_differenz`
 n'est émise (les deux en base appartiennent à `22zxqsj`, −0,12 € et −0,17 €, et
@@ -741,7 +741,7 @@ un statut inconnu. Deux règles jumelles ne peuvent plus diverger en silence.
 rendu ici et encore dû là-bas. AVANT : `state:material` disait `NOCH BEI MIR (0)`
 et `RÜCKGABEN OFFEN (1)` (une seule position, chez un autre homme), pendant que
 six hommes portaient 19 avis « bitte Rückgabe im Blick behalten ». APRÈS : la
-cloche dit la même chose que le magasin, homme par homme — seul Alex Nguefack,
+cloche dit la même chose que le magasin, homme par homme — seul Pezun Kufof,
 qui porte réellement 6 pièces, garde des avis.
 
 **MATERIAL — non touché, et VÉRIFIÉ non touché.** `state:material` v98 avant,
@@ -772,7 +772,7 @@ tenue à l'écran, cloche par cloche**, sur le chunk `index-rX2WSb4-.js` :
 |---|---|---|---|
 | `T14-MA-B` | **12 → 10** | groupe disparu | ne porte plus rien |
 | `T14-MA-C` | **6 → 4** | **0** occurrence | `NOCH BEI MIR (0)` |
-| **`Alex Nguefack`** | **12** (8 + 4 INFOS) | **8, lus un par un** | porte **6** `P-TEST40-Kegel` sur `T12-C` |
+| **`Pezun Kufof`** | **12** (8 + 4 INFOS) | **8, lus un par un** | porte **6** `P-TEST40-Kegel` sur `T12-C` |
 | `Materialwirtschaft` | **9** | — · `Mindestbestand unterschritten` **0** | `VERFÜGBAR 5 ≥ 3` et `4 ≥ 3` |
 | Disposition | **77 → 75** | — · seuils **2 → 0** | idem |
 
@@ -1306,7 +1306,7 @@ Aucun objet ne reste actif ici et modifié là.
 désignent le **même** objet aux deux bouts : semaine `10.08-16.08.76` (et non
 une semaine voisine du même `KW 33` — il y en a **quatre** dans le sélecteur :
 `10.08-16.08.26`, `14.08-20.08.28`, `11.08-17.08.36`, `10.08-16.08.76`) ;
-`alain-pierre-nguemnang` (et non un homonyme — le `maId` a été lu dans
+`mikep-kabuza-vegula` (et non un homonyme — le `maId` a été lu dans
 `app:stammdaten` avant l'écriture) ; `17.08-23.08.26_2_3_0`, dont les quatre
 segments ont été décodés au plan (bloc 2 · jeudi 20.08 · pers 0) et vérifiés
 contre `P-TEST17-STORNO` / `T4-MA-STORNO`.
@@ -1455,8 +1455,8 @@ un retour sur la source ET une sortie sur la cible, et `MENGE DRAUSSEN` reste
 **immobile à 6** pendant que `BAUSTELLEN MIT MATERIAL` passe 1 → 2 → 1. Aucune
 pièce créée, aucune perdue.
 
-**IDENTITY — tenu.** La position transférée change de porteur (`Alex Nguefack`
-→ `T4-MA-STORNO` → `Alex Nguefack`) et les trois écrans qui la nomment (liste
+**IDENTITY — tenu.** La position transférée change de porteur (`Pezun Kufof`
+→ `T4-MA-STORNO` → `Pezun Kufof`) et les trois écrans qui la nomment (liste
 des retours ouverts, ECHTZEIT-ÜBERSICHT, carte du porteur) disent **le même
 nom** au même instant.
 
@@ -1658,8 +1658,8 @@ La **transition est tracée du côté de la personne** — c'est ce qui manquait
 `↩ zurückgebracht · T12-C · 1 · 20.08.2026, 10:45`.
 
 **IDENTITY.** Un seul homme est nommé porteur, et c'est celui qui porte.
-L'aperçu du suivi rendait `1 · T4-MA-STORNO` **et** `5 · Alex Nguefack` pour six
-pièces qui étaient toutes chez Alex ; il rend désormais `6 · Alex Nguefack`, et
+L'aperçu du suivi rendait `1 · T4-MA-STORNO` **et** `5 · Pezun Kufof` pour six
+pièces qui étaient toutes chez Alex ; il rend désormais `6 · Pezun Kufof`, et
 la ligne de l'autre a disparu. La relance de retour suit la même autorité
 (banc ⑬ : aucune demande pour celui qui a rendu, six pièces réclamées à celui
 qui les a).
@@ -1707,8 +1707,8 @@ date** aux trois états ; le cinquième (`RÜCKGABE-RADAR`) est vide par son pro
 filtre. Aucune divergence : il n'existe pas de second calcul concurrent de ce
 fait.
 
-**IDENTITY — intact.** `Alex Nguefack` porte les deux positions de l'état B et
-est nommé identiquement côté Lager (`👤 zuletzt bei Alex Nguefack`) et côté
+**IDENTITY — intact.** `Pezun Kufof` porte les deux positions de l'état B et
+est nommé identiquement côté Lager (`👤 zuletzt bei Pezun Kufof`) et côté
 personne (`NOCH BEI MIR`) — le même homme, une seule identité, deux modules.
 
 **STATUS — non touché par ce tick** : aucun objet ne change d'état ; un transfert
@@ -1729,18 +1729,18 @@ cette position cet homme porte » avait **deux** producteurs :
 `traegerAnteile` (l'autorité, n°265) et `letzterEmpfaenger` (un raccourci qui
 ignorait les retours par construction). Le second est **supprimé**. Vérifié à
 l'écran sur **deux écrans distincts** : `RÜCKGABEN OFFEN` dit `T4-MA-STORNO ·
-1` + `Alex Nguefack · 5`, `ECHTZEIT-ÜBERSICHT (32)` dit `1 · T4-MA-STORNO`
-et `2 + 3 · Alex Nguefack` — même répartition, deux lecteurs.
+1` + `Pezun Kufof · 5`, `ECHTZEIT-ÜBERSICHT (32)` dit `1 · T4-MA-STORNO`
+et `2 + 3 · Pezun Kufof` — même répartition, deux lecteurs.
 
 **IDENTITY — réparé sur le parcours qui compte.** L'écran armait le contact du
 dernier **servi** ; il arme désormais celui de chaque **porteur**
-(`wa.me/491635136353` pour Alex Nguefack), et nomme dans le chip 📵 celui dont
+(`wa.me/491635136353` pour Pezun Kufof), et nomme dans le chip 📵 celui dont
 les coordonnées manquent au lieu de le taire. Un injoignable ne masque plus un
 joignable.
 
 **IDENTITY — ⚠ UNE BRÈCHE MESURÉE, NON REFERMÉE, ET C'EST DIT.** Sur le **même
-homme**, au **même instant** : `RÜCKGABEN OFFEN` attribue **5** pièces à Alex
-Nguefack, sa propre carte `NOCH BEI MIR` lui en attribue **6** (KPI « 6 Teile
+homme**, au **même instant** : `RÜCKGABEN OFFEN` attribue **5** pièces à Pezun
+Kufof, sa propre carte `NOCH BEI MIR` lui en attribue **6** (KPI « 6 Teile
 bei dir »). L'écart vaut exactement la pièce que **deux** lecteurs attribuent à
 T4-MA-STORNO. `DATA-LINEAGE` avait écrit d'avance que « les faire se
 contredire à l'écran serait un défaut IDENTITY, pas une préférence ». La
@@ -1767,7 +1767,7 @@ paire storno/fehlschlag y valant `+n −n = 0` des deux côtés. Prouvé au banc
 
 · **MATERIAL** — refermé sur cette position : `6 = 6` à l'écran du magasin, à
   l'aperçu (2 unterwegs + 4 zugewiesen) et sur la carte du MA.
-· **IDENTITY** — refermé sur le même homme aux deux écrans : Alex Nguefack **6**
+· **IDENTITY** — refermé sur le même homme aux deux écrans : Pezun Kufof **6**
   et **6**. ⚠ **reste à mesurer** : la carte de T4-MA-STORNO doit être VIDE
   (elle affichait **1**) — prouvé au banc, pas encore à l'écran (BROWSER-WEDGED).
 · **SINGLE_SOURCE** — refermé : la part d'une personne sur une position n'a plus
@@ -1783,7 +1783,7 @@ Positionen · **0** Teile bei dir · **0** Baustellen · **0** in Prüfung ».
 l'`ECHTZEIT-ÜBERSICHT`, **zéro ligne** ne porte plus son nom sur cet article (il
 en portait une, « 1 · zugewiesen »). Les trois écrans qui se contredisaient le
 20.08 à 13:50 — magasin **5**, carte **6**, aperçu **1** — disent aujourd'hui le
-même nombre : **6 chez Alex Nguefack, 0 chez T4-MA-STORNO**, pour **6 draußen**.
+même nombre : **6 chez Pezun Kufof, 0 chez T4-MA-STORNO**, pour **6 draußen**.
 Console `error` **0** et **852** requêtes `/rest/v1/` toutes en `200` sur les
 deux écrans. → **IDENTITY et SINGLE_SOURCE : refermés pour `material` sur cette
 position**, la ligne `P1` l.147 qui les tenait ouverts est `CLOSED`.
@@ -1812,7 +1812,7 @@ par porteur **égale la MENGE DRAUSSEN à chaque temps** : `2+4 = 6`, puis
 
 **IDENTITY — fermé, et éprouvé par le voisin.**
 L'arrivée d'un second porteur sur la MÊME position **n'a rien retiré au
-premier** : Alex Nguefack porte **6** avant, **6** pendant, **6** après, et il
+premier** : Pezun Kufof porte **6** avant, **6** pendant, **6** après, et il
 porte 6 **des deux côtés** (puce du magasin ET sa propre carte). C'est la
 contre-épreuve du défaut d'origine — le `n°295` était né d'un écart 5 / 6 / 1
 entre trois écrans sur le même homme.
@@ -1845,7 +1845,7 @@ prouvées à l'écran. `T4-MA-STORNO` ne porte plus une dette sans sa décharge.
 
 **MATERIAL — FERMÉ SUR LES DEUX CARTES, PAR LE CALCUL, PAS PAR L'IMPRESSION** :
 · `T4-MA-STORNO` : 29 lignes → dettes réelles **34** = décharges réelles **34** ;
-· `Alex Nguefack` : 24 lignes → **26 − 20 = 6**, exactement son bandeau.
+· `Pezun Kufof` : 24 lignes → **26 − 20 = 6**, exactement son bandeau.
 
 ⚠ **LA MÉTHODE DE COMPTAGE FAIT PARTIE DE L'INVARIANT** : une dette annulée
 s'affiche **⊘** ET sa contre-écriture s'affiche comme décharge (`n°157`). Les
@@ -2021,7 +2021,7 @@ manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
   **937** appels `/rest/v1/` sur tout le tick, **937 `GET`**, **zéro**
   `POST`/`PATCH`/`PUT`/`DELETE`. Une unité de lecture qui n'écrit rien, c'est
   une propriété qu'on **prouve au réseau**, pas qu'on affirme.
-| MATERIAL | Conservation du matériel (re-preuve) | stock0 + entrées − sorties + retours = stock1 | **RETEST `P3` l.148 — semis P-RETEST-l148, 20.08** : quatre états successifs sur `P-TEST40-Kegel` (bestand **10**) — sol `4 im Lager · 6 draußen` → Ausgabe 2 → `2 · 8` → Ausgabe 1 → `1 · 9` → Rückgabe 3 → `4 · 6`. **La somme fait 10 aux quatre états**, et `4 − 3 + 3 = 4`. Lu à **trois écrans indépendants** : carte `📦 Artikel`, KPI `📊 Übersicht` (`MENGE DRAUSSEN` 6→9→6), tableau `INVENTAR — LAGERBESTAND (25)` (`10 Stück · 9 draußen · 1 verfügbar · Mindest 3`). **Rien n'a fui vers la position voisine** : `T12-C` est restée `6 draußen · noch bei Alex Nguefack · 6` mot pour mot du début à la fin | 2026-08-20, `index-CFQtxrWI.js` | **PROUVÉ** |
+| MATERIAL | Conservation du matériel (re-preuve) | stock0 + entrées − sorties + retours = stock1 | **RETEST `P3` l.148 — semis P-RETEST-l148, 20.08** : quatre états successifs sur `P-TEST40-Kegel` (bestand **10**) — sol `4 im Lager · 6 draußen` → Ausgabe 2 → `2 · 8` → Ausgabe 1 → `1 · 9` → Rückgabe 3 → `4 · 6`. **La somme fait 10 aux quatre états**, et `4 − 3 + 3 = 4`. Lu à **trois écrans indépendants** : carte `📦 Artikel`, KPI `📊 Übersicht` (`MENGE DRAUSSEN` 6→9→6), tableau `INVENTAR — LAGERBESTAND (25)` (`10 Stück · 9 draußen · 1 verfügbar · Mindest 3`). **Rien n'a fui vers la position voisine** : `T12-C` est restée `6 draußen · noch bei Pezun Kufof · 6` mot pour mot du début à la fin | 2026-08-20, `index-CFQtxrWI.js` | **PROUVÉ** |
 ## `n°301` — INVARIANTS TOUCHÉS : AUCUN EN VALEUR, UN EN ACCÈS
 
 `MONEY` / `MATERIAL` / `TIME` / `IDENTITY` / `SINGLE_SOURCE` : **intacts et non re-prouvés par ce tick** — motif : **zéro écriture** (996 appels réseau, tous `GET`, tous `[200]`). Aucun euro, aucune pièce, aucune heure, aucune identité n'a été lue autrement ni écrite. Un tick qui n'écrit pas ne peut pas casser un invariant de conservation, et prétendre le « re-prouver » ici serait de la décoration.
@@ -2089,11 +2089,11 @@ non refusé, garde son statut `UNTERWEGS` et son bouton** — la transition
 frappe l'objet visé, pas son voisin.
 
 **`IDENTITY` — TENU DU CÔTÉ DE L'ACTE, ENTAMÉ DU CÔTÉ D'UNE LIGNE DE PLAN.**
-Tenu : l'acteur du refus est **Alex Nguefack** sur les quatre surfaces
+Tenu : l'acteur du refus est **Pezun Kufof** sur les quatre surfaces
 (Journal `erfasst von`, Protokoll `👤`, cloche, son propre Verlauf) — jamais
 l'e-mail de l'opérateur. **Entamé** : la ligne « Plan (Mosaik) »
 `P-TEST40-Kegel · T12-C` nomme désormais `T14-MA-B`, qui a **tout rendu**,
-là où Alex Nguefack détient les 4. **`IDENTITY` est donc RE-OUVERT sur ce
+là où Pezun Kufof détient les 4. **`IDENTITY` est donc RE-OUVERT sur ce
 lecteur précis** (`materialPlanStatus` l. 1049-1051) et sa revalidation est
 enfilée en `P2` (`RETEST-QUEUE` l.160).
 
@@ -2108,12 +2108,12 @@ enfilée en `P2` (`RETEST-QUEUE` l.160).
 quelqu'un ne naît que de lui. » Le `n°302` l'avait tenu pour la LECTURE ; le
 `n°303` le tient pour l'ACTE. Mesuré à l'écran sur DEUX salariés, six onglets,
 quatre sous-écrans : **1 521 appels `/rest/v1/`**, **7 écritures en tout**, et
-**pas une seule sur un objet de `T4-MA-STORNO` ou d'`Alex Nguefack`** — les six
+**pas une seule sur un objet de `T4-MA-STORNO` ou d'`Pezun Kufof`** — les six
 `PATCH` portent `state:dispoprofiles`, l'annuaire des accès **Dispo**, corps lu
 et cité (sept e-mails de profils, aucun salarié). C'est le visiteur sous SON
 nom, ce que le Wortlaut 162 ② préserve nommément.
 
-**`MATERIAL` — TENU À L'UNITÉ PRÈS, SANS RIEN TOUCHER.** `Alex Nguefack` :
+**`MATERIAL` — TENU À L'UNITÉ PRÈS, SANS RIEN TOUCHER.** `Pezun Kufof` :
 `4 Teile bei dir · P-TEST40-Kegel · T12-C · seit 20.08.2026, 08:40` à l'entrée
 et à la sortie de la visite. Les trois issues de la remise témoin `T12-B` sont
 inertes : le stock ne peut plus bouger sous des yeux étrangers.
@@ -2177,18 +2177,18 @@ de statut métier n'a été touchée.
 **`IDENTITY` — RE-PROUVÉ, et c'est la clôture de la ré-ouverture du TEST 62.** L'invariant dit :
 *« le même employé/objet garde une identité cohérente à travers les modules »*. Il était **violé en
 production** : la même position `P-TEST40-Kegel × T12-C`, le même jour, sur le **même tableau**, portait
-DEUX noms — `T14-MA-B` sur la ligne de plan, `Alex Nguefack` sur la ligne de porteur. Et le nom faux
+DEUX noms — `T14-MA-B` sur la ligne de plan, `Pezun Kufof` sur la ligne de porteur. Et le nom faux
 était le nom d'un homme qui avait rendu sa pièce **quatre minutes** après l'avoir prise.
 
 Après le `n°306`, mesuré à l'écran sur `index-BnxFKHir.js` :
 
 | surface | ce qu'elle disait | ce qu'elle dit |
 |---|---|---|
-| ligne « Plan (Mosaik) » (Echtzeit-Übersicht) | `T14-MA-B` | **`Alex Nguefack`** |
-| `Material ▸ Woche` KW 07, bloc `T12-C` | `T14-MA-B` | **`Alex Nguefack`** |
-| `Wochenplan` KW 07, Kasten `T12-C` | `T14-MA-B` | **`Alex Nguefack`** |
-| ligne `ZUGEWIESEN` (même tableau) | `Alex Nguefack · 4` | **inchangée** |
-| `RÜCKGABEN OFFEN` + contact 💬 | `noch bei Alex Nguefack · 4` | **inchangée**, lien vers **son** numéro |
+| ligne « Plan (Mosaik) » (Echtzeit-Übersicht) | `T14-MA-B` | **`Pezun Kufof`** |
+| `Material ▸ Woche` KW 07, bloc `T12-C` | `T14-MA-B` | **`Pezun Kufof`** |
+| `Wochenplan` KW 07, Kasten `T12-C` | `T14-MA-B` | **`Pezun Kufof`** |
+| ligne `ZUGEWIESEN` (même tableau) | `Pezun Kufof · 4` | **inchangée** |
+| `RÜCKGABEN OFFEN` + contact 💬 | `noch bei Pezun Kufof · 4` | **inchangée**, lien vers **son** numéro |
 
 Un homme, un nom, une quantité — et le contact que l'écran arme est celui de la personne qui détient.
 
@@ -2335,7 +2335,7 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
   n'a reçu quoi que ce soit.**
 - **`IDENTITY` — tenu.** Chaque position a nommé SON porteur sans
   contamination : `T8-BAU-KASKADE → T4-MA-STORNO · 1` et
-  `T12-C → Alex Nguefack · 3`, simultanément à l'écran.
+  `T12-C → Pezun Kufof · 3`, simultanément à l'écran.
 - **`SINGLE_SOURCE` — tenu et re-vérifié à l'écran.** `grund` est calculé
   une seule fois (`offeneRueckgaben`) et lu par deux étiquettes
   (`ueberfaelligGrundLabel`, `vorschlagGrundText`) ; sur le même objet, le
@@ -2376,7 +2376,7 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
   (`material/repository.js` l.345, `const zurueck = gesamt - erhalten;`) —
   l'écran le confirme sur trois surfaces indépendantes.
 - **`IDENTITY` — TENU.** Le mouvement compensatoire est signé
-  **`erfasst von Alex Nguefack`** — celui qui a refusé les 4 — et non le Lager
+  **`erfasst von Pezun Kufof`** — celui qui a refusé les 4 — et non le Lager
   qui les reçoit. Le refus reste l'acte de son auteur : même règle que le
   `n°157` (ce qui décharge quelqu'un s'inscrit chez lui).
 - **`STATUS` — TENU, et la transition est TRACÉE.** L'écriture d'origine ne
@@ -2416,7 +2416,7 @@ de **10 à 14** sans qu'un homme ait cliqué. Invariant `MATERIAL` détruit par 
 horloge.
 
 **`IDENTITY` — re-prouvé, non touché** : les porteurs affichés ne changent pas
-(`T12-C · 3 · Alex Nguefack`, `T12-A · 1 · T4-MA-STORNO`) ; le `n°306` tient.
+(`T12-C · 3 · Pezun Kufof`, `T12-A · 1 · T4-MA-STORNO`) ; le `n°306` tient.
 **`STATUS` — tracé** : aucune écriture d'origine n'est effacée ; une remise dont la
 marchandise est rentrée **reste dans le journal, avec son statut de registre** — c'est
 sa **ligne de stock** qui cesse d'exister, pas son enregistrement.
@@ -3260,9 +3260,9 @@ article rendent `chips: []` — aucune n'a changé de statut.
 
 **`IDENTITY` — LEVÉ PAR LE CAS QUI POUVAIT LE CONTREDIRE.**
 Deux positions du même article, deux porteurs (`T4-MA-STORNO` et
-`Alex Nguefack`). Le geste a nommé **son** porteur avant d'agir (« 1× Ausgabe:
+`Pezun Kufof`). Le geste a nommé **son** porteur avant d'agir (« 1× Ausgabe:
 • 21.08.2026, 05:23 · 1 · **T4-MA-STORNO** ») et n'a touché que lui ; le témoin
-`T12-C · 3 · Alex Nguefack` est identique avant et après. C'est exactement le
+`T12-C · 3 · Pezun Kufof` est identique avant et après. C'est exactement le
 défaut que le `n°261` avait fermé, re-mesuré vivant.
 
 **`SINGLE_SOURCE` — LEVÉ, ET IL L'EST PAR CONSTRUCTION ICI.**

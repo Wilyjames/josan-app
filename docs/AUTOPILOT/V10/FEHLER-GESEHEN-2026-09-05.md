@@ -375,7 +375,7 @@ _(aucune ligne rouge)_
   attendu : refus motive puis Schicht posee · lu : non rejoue
 
   **Réparé :**
-  - L'Unterlagenkasten de « Dokumente & Scheine » ouvrait TOUT SEUL le dossier d'un salarie reel (le premier de la liste) — c'est la porte par laquelle les deux documents de l'incident sont entres sur la Personalakte d'Alain Pierre Nguemnang. Le tiroir demarre des
+  - L'Unterlagenkasten de « Dokumente & Scheine » ouvrait TOUT SEUL le dossier d'un salarie reel (le premier de la liste) — c'est la porte par laquelle les deux documents de l'incident sont entres sur la Personalakte d'Mikep Kabuza Vegula. Le tiroir demarre des
   - Le TYPE du document venait de l'ordre du catalogue : « ＋ Dokument hinzufügen » ouvrait un formulaire deja regle sur `dokumentTypen[0]` — « Bahnarzt-Untersuchung », exactement le type sous lequel les deux pieces de l'incident ont ete enregistrees alors que la s
   - Meme defaut, plus grave, sur les UNTERLAGEN MEDICALES (Art. 9 DSGVO) : le formulaire d'upload s'ouvrait pre-adresse a `mitarbeiter[0]` avec `medTypen[0]` et « Speichern » etait actif d'emblee — on pouvait enregistrer une piece medicale sur un dossier que perso
   - ECRAN MANQUANT construit — la langue d'un homme n'avait aucune porte du cote de la maison. `m.sprache` decide de la langue de SES ecrans et de SES cloches, et le seul endroit ou elle se reglait etait le selecteur en tete de l'app du Mitarbeiter LUI-MEME ; l'« 

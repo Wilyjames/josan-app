@@ -16,8 +16,8 @@ export default async (ctx) => {
   await knopf(t, /Vorbereitung & Versand/, "TL Vorbereitung"); await knopf(t, /^LNW-Vorbereitung$/, "TL LNW"); await knopf(t, /Baustelle wählen/, "TL Baustelle"); await knopf(t, /BA04 Bruchsal/, "TL Bruchsal");
   await knopf(t, /Akte anlegen/, "TL Akte"); await knopf(t, /^\s*Öffnen\s*$/, "TL Öffnen"); await knopf(t, /Zur Unterschrift freigeben/, "TL freigeben"); await knopf(t, /Jetzt freigeben/, "TL Jetzt freigeben");
   await knopf(t, /In der App senden/, "TL senden"); await t.locator(".frage-bg button:visible", { hasText: /^Senden$/ }).first().tap(); await t.waitForTimeout(10000); log("TL écritures", JSON.stringify(schreib.map((s) => s.m + " " + s.u.slice(0, 50) + " " + s.st).slice(-8))); await tl.ctx.close();
-  // ⑤ non-Sakra : Milan Alder (100 SI sur la même Schicht)
-  await db.query("update public.profiles set mitarbeiter_id='milan-alder' where email='p-rolle-mitarbeiter@bank.test'");
+  // ⑤ non-Sakra : Sverre Morgental (100 SI sur la même Schicht)
+  await db.query("update public.profiles set mitarbeiter_id='sverre-morgental' where email='p-rolle-mitarbeiter@bank.test'");
   const mi = await neu("mitarbeiter"); const q = mi.page; await mi.anmelden(); await q.waitForTimeout(7000);
   log("MILAN Zur Unterschrift", await zur(q));
   if (await q.locator("button:visible", { hasText: /Öffnen und unterschreiben/ }).count()) {
@@ -27,7 +27,7 @@ export default async (ctx) => {
   }
   const nMi = schreib.length; log("MILAN écritures dokument", JSON.stringify(schreib.slice(nMi).filter((s) => /dokument/.test(s.u)).length)); await mi.ctx.close();
   // ④ Sakra Fabian HORS LIGNE
-  await db.query("update public.profiles set mitarbeiter_id='fabian-nack' where email='p-rolle-mitarbeiter@bank.test'");
+  await db.query("update public.profiles set mitarbeiter_id='arvid-brachfeld' where email='p-rolle-mitarbeiter@bank.test'");
   const fa = await neu("mitarbeiter"); const m = fa.page; await fa.anmelden(); await m.waitForTimeout(7000);
   log("FABIAN en ligne", await zur(m));
   await knopf(m, /Öffnen und unterschreiben/, "Fabian Öffnen"); await m.waitForTimeout(1500);

@@ -31,7 +31,7 @@ i18n : quatre phrases en cinq langues (scripts/smart/i18n-lot-510.json et 510b).
 
 vorher (sources d'avant, Vite relancé) : le document FWD de Speyer s'ouvre, les ancres sont dokument.pdf-ansicht, herunterladen, lesen, schliessen, offen, unterschriften, unterschrift-zone ; aucune ancre unterschrift-oeffnen ni unterschrift-lesen ; la section « Unterschriften » montre « 0 / 2 », la zone du Bauüberwacher et celle du Vorgesetzter avec son refus. Captures 10 à 12.
 
-nachher : « ✍ Signer dans l'app » sous « Lire en pleine taille » (10) ; le clic ouvre le lecteur avec « À signer : Unterschrift Mitarbeiter · FABIAN NACK » et la case dessinée sur la ligne 1 (20) ; « Signer ici » ouvre le pad, le trait au doigt (21) ; « Enregistrer » : « Unterschrift Mitarbeiter · FABIAN NACK SIGNÉ Fabian Nack » (22), la feuille repeinte porte le trait dans la case de la ligne 1 (23) ; un second clic dit « Ta signature est posée. Les autres zones sont signées par d'autres personnes. » (24). Aucune erreur de console.
+nachher : « ✍ Signer dans l'app » sous « Lire en pleine taille » (10) ; le clic ouvre le lecteur avec « À signer : Unterschrift Mitarbeiter · ARVID BRACHFELD » et la case dessinée sur la ligne 1 (20) ; « Signer ici » ouvre le pad, le trait au doigt (21) ; « Enregistrer » : « Unterschrift Mitarbeiter · ARVID BRACHFELD SIGNÉ Arvid Brachfeld » (22), la feuille repeinte porte le trait dans la case de la ligne 1 (23) ; un second clic dit « Ta signature est posée. Les autres zones sont signées par d'autres personnes. » (24). Aucune erreur de console.
 
 ## Bancs
 

@@ -189,8 +189,8 @@ Sans lui, MA-03 aurait reçu *« bestätige deinen Wochenplan (0 offen) »* avec
 liste vide — lui répondre qu'on ne l'a pas lu. Un refus ne se relance pas, il se
 remplace (`versionierung.js:80`).
 
-**Banc :** le test affirmait l'ancien comportement (`not.toContain("Milan
-Alder")`) ; il affirme le bon, avec la raison écrite à côté.
+**Banc :** le test affirmait l'ancien comportement (`not.toContain("Sverre
+Morgental")`) ; il affirme le bon, avec la raison écrite à côté.
 
 **Vérifié en production :**
 > WER HAT NICHT BESTÄTIGT (1) · FINALTEST-MA-03 · **1 abgelehnt** ·
@@ -2236,7 +2236,7 @@ Material réservé — puis la passer en Storniert. Contrôler UNE PAR UNE les
 conséquences. »
 
 **L'univers monté pour ça, en production.** `FINALTEST-BAU-007`, mercredi
-12.08.26, 07:00-15:00, InfraGo. Deux hommes : **Dorian Hellmann** (première
+12.08.26, 07:00-15:00, InfraGo. Deux hommes : **Enno Sandmark** (première
 session Mitarbeiter du test final) et `FINALTEST-MA-04`. Les deux confirment.
 Dorian dépose une demande de carburant de **28,48 €** (178 km, DA-AB 1070) — le
 Kraftstoff l'**accepte**, l'argent part. MA-04 en dépose une de **11,23 €** qui
@@ -2383,7 +2383,7 @@ Sur la Schicht annulée, la carte affichait encore, sans un mot :
 
 ```
 🚗 FINALTEST-BAU-007 · 05:30 · Alzeyer Straße 113
-👤 Fahrer: Dorian Hellmann    🚙 DA-AB 1070
+👤 Fahrer: Enno Sandmark    🚙 DA-AB 1070
 🧑 FINALTEST-MA-04            🎯 Talstraße 40, 66424 Homburg
 ```
 
@@ -2428,7 +2428,7 @@ Caches et service worker vidés, hash du build servi contrôlé.
 | Kraftstoff · en-tête Anfragen | `(1 offen)` | **`(1 offen)` + `🚫 1 OHNE SCHICHT`** |
 | Kraftstoff · bandeau | — | **« ANFRAGEN OHNE SCHICHT (1) — die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben »** |
 | Kraftstoff · carte MA-04 | aucune mention | **« 🚫 Schicht findet nicht statt — Schicht storniert »**, niveau **UNGEWÖHNLICH**, les deux boutons intacts |
-| Kraftstoff · GELD MUSS ZURÜCK | `(0)` « alles sauber » | **`(1)` — Dorian Hellmann · 28,48 € · SCHICHT STORNIERT · `↩ Rückzahlung anfordern`** |
+| Kraftstoff · GELD MUSS ZURÜCK | `(0)` « alles sauber » | **`(1)` — Enno Sandmark · 28,48 € · SCHICHT STORNIERT · `↩ Rückzahlung anfordern`** |
 | Fahrgemeinschaft · Fahrt du 12.08 | carte intacte, muette | **« 🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant »** |
 | Plan de Dorian | — | **STORNIERT**, boutons retirés, « 0:00 h », « Diese Woche keine Einsätze » |
 | Cloche de Dorian | — | « Baustelle storniert » ; **aucune** demande de confirmation |
@@ -2856,7 +2856,7 @@ sorti.
 mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, `FINALTEST-BAU-003`
 (lundi journée) en KW 32 — semaine ajoutée pour atteindre une Schicht
 **terminée**, condition du constat de Durchführung — et `FINALTEST-BAU-007`
-(mercredi 12.08, **Dorian Hellmann** + `FINALTEST-MA-04`), montée entière puis
+(mercredi 12.08, **Enno Sandmark** + `FINALTEST-MA-04`), montée entière puis
 annulée pour le grand scénario n°8 : deux confirmations, deux demandes de
 carburant dont une acceptée, une Fahrt à 05:30. Aucun des défauts trouvés
 n'aurait été vu par un test de module : il a fallu qu'une personne refuse pour
@@ -3039,7 +3039,7 @@ Traitée comme un scénario : balayage de **tous** les écrans à la recherche d
 | Wochenbilanz KW33 | **absent** — 5 Schichten · 36:30 h · 3 MA |
 | Wochen-Übersicht | **absent** |
 | Heures par Mitarbeiter | `FINALTEST-MA-04` = 2 Einsätze · 15:00 — sa Schicht du 12.08 exclue |
-| Dorian Hellmann (uniquement sur BAU-007) | **n'apparaît nulle part** |
+| Enno Sandmark (uniquement sur BAU-007) | **n'apparaît nulle part** |
 | Durchführung | **absent** — rien à constater |
 | Leistungsnachweise | **absent** — aucun LN réclamé |
 
@@ -3256,7 +3256,7 @@ quoi faire : *« Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine
 Organisation vor (wie & bis wann) und halte die Frist ein. »*
 
 Bonus non demandé par le scénario : deux **propositions système**
-(`🤖 Tankbeleg fehlt: Dorian Hellmann`), anomalies détectées automatiquement et
+(`🤖 Tankbeleg fehlt: Enno Sandmark`), anomalies détectées automatiquement et
 à *reprendre* explicitement — la règle n°34 appliquée aux tâches.
 
 **S-123 · PASS, et mieux que demandé.** Après `✓ Erledigt` côté Kraftstoff
@@ -3654,7 +3654,7 @@ LN ne prouve rien s'il a simplement disparu du plan. Il fallait donc d'abord
 
 ```
 FINALTEST-BAU-007   STORNIERT   07:00-15:00   InfraGo
-   Dorian Hellmann · 100 SI      FINALTEST-MA-04 · 100 SI
+   Enno Sandmark · 100 SI      FINALTEST-MA-04 · 100 SI
 ```
 
 Deux personnes planifiées dessus. **À l'écran Leistungsnachweise**, sur la même
@@ -3978,7 +3978,7 @@ défaut — voir n°50 ci-dessous.
 **La boîte à secret — bloquée sur une question de compte.** Proprietaire a donné son
 accord pour `FINALTEST-MA-05`, mais **ce compte n'existe pas** : l'écran des
 accès ne porte que onze comptes Disposition, tous rattachés à des **personnes
-réelles** (`a.begue@josan-gmbh.de`, `ma-9@example.invalid`, …). Cliquer un `Reset`
+réelles** (`t.tudivi@josan-gmbh.de`, `ma-9@example.invalid`, …). Cliquer un `Reset`
 mettrait un collègue dehors jusqu'à ce qu'on lui transmette le nouveau mot.
 
 Il faut donc soit un compte Disposition jetable, soit que Proprietaire déclenche
@@ -4437,7 +4437,7 @@ Mesuré :
 
 ```
 ma-4@example.invalid (du)   ✓ Aktiv   [Reset]
-a.begue@josan-gmbh.de      ✓ Aktiv   [Reset] [Deaktivieren] [Löschen]
+t.tudivi@josan-gmbh.de      ✓ Aktiv   [Reset] [Deaktivieren] [Löschen]
 ma-7@example.invalid    ⏳ Eingeladen
 ```
 
@@ -5088,7 +5088,7 @@ deux faits différents. Rien n'est déclaré tant que ce n'est pas mesuré.
 # BLOC LOHN — CINQ SCÉNARIOS MESURÉS À L'ÉCRAN (11.08.2026)
 
 Production `index-CROaQtOk.js`, session master, volet visible.
-Univers : KW32/KW33, FINALTEST-MA-01…04 + Dorian Hellmann, août 2026.
+Univers : KW32/KW33, FINALTEST-MA-01…04 + Enno Sandmark, août 2026.
 Réglage lu avant la mesure : `nurBestaetigt: true`, `ausfallBezahltZuschlaege: true`.
 
 ## L'état de départ, relevé avant de juger
@@ -5114,7 +5114,7 @@ confirmation périmée fonctionne — mesuré, pas supposé.
 | MA-03 | Di 11.08 BAU-001 7:30 |
 | MA-04 | Mo 03.08 BAU-003 7:30 · Di 11.08 BAU-002 7:30 |
 | MA-02 | **absent du tableau** |
-| Dorian Hellmann | **absent du tableau** |
+| Enno Sandmark | **absent du tableau** |
 
 **S-101 · confirmée ET réalisée → comptée — PASS.** MA-03 n'a qu'une ligne :
 Di 11.08 BAU-001, 7:30. Sa Schicht `abgelehnt` du 10.08 n'y est pas.
@@ -5125,7 +5125,7 @@ confirmation est périmée, est absent du tableau entier.
 
 **S-103 · confirmée mais NON réalisée → non comptée — PASS.** Les deux
 Storniert confirmées (MA-01 et MA-04 le 10.08 ; Dorian et MA-04 le 12.08) sont
-toutes absentes. Dorian Hellmann, qui n'avait que celle-là, disparaît du
+toutes absentes. Enno Sandmark, qui n'avait que celle-là, disparaît du
 tableau.
 
 ### Deux exceptions rencontrées — et elles sont écrites, pas subies
@@ -9251,7 +9251,7 @@ déclenché »*. Même champ, mêmes événements, un nom **non absent** :
 | Saisie | Résultat |
 |---|---|
 | `FINALTEST-MA-03` (Urlaub genehmigt) | refusé, champ vidé |
-| `FINALTEST-MA-05` (libre) | **écrit** — plan mercredi : `Dorian Hellmann, FINALTEST-MA-04, FINALTEST-MA-05` |
+| `FINALTEST-MA-05` (libre) | **écrit** — plan mercredi : `Enno Sandmark, FINALTEST-MA-04, FINALTEST-MA-05` |
 
 *C'est le contrôle qui transforme une absence de réaction en preuve de refus.*
 
@@ -9714,7 +9714,7 @@ différents.** Mesuré à l'écran, pas cité de mémoire.
 |---|---|---|
 | Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-002** | 0,42 € | bestätigt |
 | Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-001** | 0,42 € | bestätigt |
-| Kraftstoff **Dorian Hellmann — FINALTEST-BAU-007** | 28,48 € | bestätigt |
+| Kraftstoff **Enno Sandmark — FINALTEST-BAU-007** | 28,48 € | bestätigt |
 
 Chaque demande **libérée** devient une position **nommée** — qui a roulé, pour
 quel chantier — et part dans la Rentabilität par la catégorie `kraftstoff`.

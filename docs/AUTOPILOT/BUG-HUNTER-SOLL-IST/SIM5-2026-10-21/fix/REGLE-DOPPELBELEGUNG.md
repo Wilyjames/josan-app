@@ -265,8 +265,8 @@ défaut entre `"adel mansour"` et `"Adel Mansour"`.
 Ce n'est pas une hypothèse de ma part : **c'est le n°321, et le n°393 l'a déjà
 fermé pour la carte voisine**, mot pour mot (`format.js:106-113`) — « `arbzgMap`
 posait ses avertissements sous `namensSchluessel(nom)|jour` […] et quatre
-lecteurs la redemandaient chacun avec sa propre concaténation […] « Alain Pierre
-Nguemnang|5 » ne trouvait jamais « alain pierre nguemnang|5 » : **mesuré à
+lecteurs la redemandaient chacun avec sa propre concaténation […] « Mikep Kabuza
+Vegula|5 » ne trouvait jamais « mikep kabuza vegula|5 » : **mesuré à
 l'écran** ». Dans la **même fonction** d'`App.jsx`, les trois cartes voisines
 (`monthH` l.7805, `weekH` l.7814, `ruheJeTag` l.7852) passent **toutes** par
 `namensSchluessel`, avec la loi écrite à côté : « clé de personne des deux côtés

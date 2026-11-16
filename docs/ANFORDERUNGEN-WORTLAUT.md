@@ -63,7 +63,7 @@ Autres décisions actées :
 
 « dans les besondere trajet..le style est frei wählbar ( c est a dire startpunkt , umweg , endpunkt) il peut meme avoir la combinaison des 2.. parcequ un mitarbeiter peut aller chercher le materiel ou faire une tache precise pour l entreprise sans que cel a n est trait a un chantier... tout les anfrages de carburant qui n ont pas trait aux chantier doivent etre des kosten qui seront pauschaliser et redistruibuer a tout les chantiers lorsque nous voulons savoir si un chanitier a ete deficitatireou pas..mais le tank pour un baustelle n est rien qu attribuer a ce baustelle »
 
-« tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Romuald Proprietaire »
+« tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Mefedi Gerugur »
 
 « celui qui s occuppe du material doit avoir acces au wochenplannung parceque son travail ne commence que quand le EZP a planifier un material.. »
 
@@ -1050,7 +1050,7 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    documents. Traité à fond au BLOC 29 (le bloc dédié au template).]
 
 « voici par exemple un template pour un mitarbeiter..c est comme ca que ca doit etre rempli..comprend cela en profondeur prceque tu dois le remplir de cette facon.. ajoute un block uniquement pour les template..pdf..t dois vraiment comprendre comment le replir..ajoute ca comme block que tu fera quand le module lohnt est pesque completement fini »
-(04.08.2026 — pièce jointe : « 2026 Nachweis - Abdullahi Ahmed Mohamoud.xls »,
+(04.08.2026 — pièce jointe : « 2026 Nachweis - Abdullahi Zasifu Dotavor.xls »,
 archivée dans docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls)
 
 [→ (66) UN BLOC DÉDIÉ AUX TEMPLATES/PDF — APRÈS LE MODULE LOHN.
@@ -2004,7 +2004,7 @@ storniert »
    DÉFAUT TROUVÉ À LA VÉRIFICATION, pas par les tests : le champ `bezug`
    d'un document ne porte PAS que des Baustellen — il porte aussi des noms
    de Mitarbeiter et de dépôt. L'écran inventait sept chantiers
-   (« fabian-nack », « Lager Rodgau ») et reprochait un Tankbeleg à un
+   (« arvid-brachfeld », « Lager Rodgau ») et reprochait un Tankbeleg à un
    dossier salarié. Il ne juge désormais que les noms présents dans la
    planification, et seulement les catégories qui appartiennent à un
    chantier. Sept faux sont redevenus quatre vrais.
@@ -2017,7 +2017,7 @@ storniert »
    ET SURTOUT : un PRODUCTEUR est branché, sinon l'affichage serait
    décoratif. Changer l'horaire d'une Schicht déjà confirmée écrit
    maintenant l'exemple même du concept. Vérifié en direct :
-   « 2 Mitarbeiter betroffen (Dorian Hellmann, Fabian Nack) —
+   « 2 Mitarbeiter betroffen (Enno Sandmark, Arvid Brachfeld) —
    2 Bestätigung(en) zurückgesetzt, 2 Benachrichtigung(en) verschickt ».
    La Fahrgemeinschaft s'y ajoute quand un des concernés y est
    réellement engagé.]
@@ -2069,7 +2069,7 @@ storniert »
      à la section (« Durchführung par DIFFÉRENCE ») était morte. Branchée
      dans le board : ce qui s'est passé comme prévu tient en une ligne,
      seules les différences se détaillent. Vérifié après constat de deux
-     Schichten : « Fabian Nack war nicht dabei ».
+     Schichten : « Arvid Brachfeld war nicht dabei ».
    · §4.1 `fahrzeugEmpfehlung` — ZÉRO appel. Vit maintenant dans
      « Auto ↔ Mitarbeiter » : on dit combien de personnes et combien de
      kilomètres, la liste répond avec ses raisons. Vérifié : 5 personnes,
@@ -3521,7 +3521,7 @@ entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
    taire une alerte existante. Un cône dehors sur un chantier fini DOIT
    rester visible ; un cône oublié 30 jours sur un chantier qui tourne
    encore DEVIENT visible — c'est lui que le n°290 a mesuré absent
-   (6 × P-TEST40-Kegel chez Alex Nguefack, radar à zéro).
+   (6 × P-TEST40-Kegel chez Pezun Kufof, radar à zéro).
    Chaque texte d'écran doit dire exactement ce que SA liste montre —
    les trois textes mesurés divergents (Q5) sont à harmoniser.
    Wortlaut l.137 reste l'autorité : « il doit pouvoir suivre tt ces
@@ -7800,8 +7800,8 @@ Quatre réponses de Proprietaire, données le 07.10.2026 dans la fenêtre « Rep
    tourné à blanc sur ce fichier, fenêtre 05.10 au 18.10, et a été comparé
    cellule par cellule. Il perdait tous les postes ouverts, quatre personnes
    (« SA ( KOORDINATOR ) » Mitarbeiter X, « Fahrer » Foko Yannick,
-   « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kaptuemen
-   Nzoupet), lisait l'heure Excel d'Offenbach en « 0.875 », laissait « FA 55 M »,
+   « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kolamu
+   Pobipu), lisait l'heure Excel d'Offenbach en « 0.875 », laissait « FA 55 M »,
    « FA 60 M », « FA 300 M » et « ATWS 60 M » hors du matériel, et SAP, Share-ID
    et numéro de projet hors de leurs champs. Corrigé, avec un banc sur les
    cellules exactes des deux onglets (wortlaut-377-dieses-blatt). Les remarques
@@ -7921,7 +7921,7 @@ Trois réponses de Proprietaire, données le 07.10.2026 entre 17h et 18h dans la
 [→ (414) KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ
    ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs,
    branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne
-   s'apparie par identité (« Alain Nguemnang » est « Alain Pierre Nguemnang »,
+   s'apparie par identité (« Mikep Vegula » est « Mikep Kabuza Vegula »,
    sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les
    neufs vont à la fin). L'ÉCRITURE N'A PAS EU LIEU : à 20h28 les versions de
    production étaient 910 et 244, et non 901 et 239 sur lesquelles la fusion
@@ -8100,7 +8100,7 @@ Trois réponses de Proprietaire, données le 07.10.2026 entre 17h et 18h dans la
    avec sa trace au Verlauf, et laisse un retour possible ; au téléphone
    comme au bureau, dans les six langues.]
 
-« toutees les indications par rapport au mitarbeiter planifier doit etre baser sur le mitarbeiter qui est sur abgerechnet als..tout doit tourner autour du mitarbeiter qui est sur abgerechnet als..sauf le doppelschicht qui regarde le gemeldet als » (07.10.2026, Proprietaire, CEO, à 23 h 36, dans la fenêtre de coordination, avec une capture de trois lignes de personnes du Kasten : « Σ 60:30 H/W · DOPPEL: 2× · ⚠ >10H » sous Fabian Nack)
+« toutees les indications par rapport au mitarbeiter planifier doit etre baser sur le mitarbeiter qui est sur abgerechnet als..tout doit tourner autour du mitarbeiter qui est sur abgerechnet als..sauf le doppelschicht qui regarde le gemeldet als » (07.10.2026, Proprietaire, CEO, à 23 h 36, dans la fenêtre de coordination, avec une capture de trois lignes de personnes du Kasten : « Σ 60:30 H/W · DOPPEL: 2× · ⚠ >10H » sous Arvid Brachfeld)
 
 [→ (436) TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR
    CELUI QUI EST EN « ABGERECHNET ALS » (heures de la semaine Σ, >10 h, repos,
@@ -8606,7 +8606,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    tous les écrans à 360, 375 et 412 px en portrait, clair et sombre, avec
    une recette par écran ; mesuré avant et après.]
 
-« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Proprietaire, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Fabian Nack », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
+« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Proprietaire, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Arvid Brachfeld », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
 
 [→ (475) AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE
    LEISTUNGSNACHWEIS DANS TOUTE SA TAILLE ET LE LISENT EN ENTIER. Reçu le
@@ -9526,11 +9526,11 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « dsponieren ce plan dans le KW 42.  adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen ce plan » (09.10.2026, Proprietaire, CEO, vers 13 h 20, avec le classeur « Einsatzplanung Dispo 2026 (7).xlsx » enregistré à 12 h 56), puis « corrige », puis « u dois le faire selon les aufforderung de l app »
 
-[→ (527) LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce que le classeur porte, lu par le lecteur de la maison (dispoLesen, fenêtre du 12.10 au 18.10) : 12 Kästen, 36 Schichten, 88 affectations nommées, 15 matériels, 11 Baustellen (( FSG ) Bruchsal, ( FSG ) Karlsruhe, ( FSG ) Ludwigshafen, Bf Bad Friedrichshall, Göppingen-Süßen, Kaiserslautern, Kirch Göns, Lohr Am Main, Main KORIDOR deux fois, Neustadt ( Hessen ), Pforzheim Bf), 723 cellules lues, zéro inconnue, une seule sans cible : l'absence « Juri Karavasileiadis Georgios Psycho am 13.10.2026 », que l'aperçu de l'écran montre sans l'écrire dans le plan (il n'est pas planifié ce jour-là). CE QUE « SELON L'APPLICATION » VEUT DIRE, tranché par la fenêtre (456) : la semaine est REMPLACÉE et non fusionnée, parce que dispoZusammenfuehren ne réécrit pas un champ déjà rempli et que l'ordre est « 100 % » (même geste que 433) ; puis les trois exigences de la maison : ① le nom tranché en 432 (« Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », fiche 0pufre4 ; le classeur écrit encore l'ancien, trois cases) ; ② chaque nom rattaché à sa fiche par la règle de la maison (égal casse mise à part, n°321 et n°345, ou les mêmes mots dans un autre ordre, « Reza, Ansari ») avec son identifiant, parce que la porte du planning refuse un nom sans fiche (n°343) et que la paie retrouve l'homme par son nom ; une faute de frappe n'est jamais devinée, le nom reste tel quel et l'outil le liste avec les fiches proches pour que Proprietaire tranche ; ③ le sid d'une Schicht identique (jour, Baustelle, A-Nummer, heure) gardé, pour que les documents dérivés de 516 restent attachés. OUTIL : scripts/dispo/woche-ersetzen.mjs (patron de 377 : deux temps, sauvegarde fichier relue, photo backup:woche-ersetzen:<ts> relue, compare-and-swap, trace plan_woche_ersetzt, retour par --wiederherstellen), partie pure src/lib/dispo/wocheErsetzenPlan.js, banc wortlaut-527 (11 verts). JEU À BLANC HORS BASE sur le vrai classeur : 2 515 champs comparés entre le classeur et ce qui s'écrirait, zéro différence hors noms, identifiants et sid. LA PRODUCTION n'a pas été lue : le classifieur a refusé deux fois la lecture depuis la fenêtre ; le plan et l'écriture sont joués par Proprietaire, comme pour 377 et 515.]
+[→ (527) LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce que le classeur porte, lu par le lecteur de la maison (dispoLesen, fenêtre du 12.10 au 18.10) : 12 Kästen, 36 Schichten, 88 affectations nommées, 15 matériels, 11 Baustellen (( FSG ) Bruchsal, ( FSG ) Karlsruhe, ( FSG ) Ludwigshafen, Bf Bad Friedrichshall, Göppingen-Süßen, Kaiserslautern, Kirch Göns, Lohr Am Main, Main KORIDOR deux fois, Neustadt ( Hessen ), Pforzheim Bf), 723 cellules lues, zéro inconnue, une seule sans cible : l'absence « Vanuziv Tokifiz Tifis Psycho am 13.10.2026 », que l'aperçu de l'écran montre sans l'écrire dans le plan (il n'est pas planifié ce jour-là). CE QUE « SELON L'APPLICATION » VEUT DIRE, tranché par la fenêtre (456) : la semaine est REMPLACÉE et non fusionnée, parce que dispoZusammenfuehren ne réécrit pas un champ déjà rempli et que l'ordre est « 100 % » (même geste que 433) ; puis les trois exigences de la maison : ① le nom tranché en 432 (« Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », fiche 0pufre4 ; le classeur écrit encore l'ancien, trois cases) ; ② chaque nom rattaché à sa fiche par la règle de la maison (égal casse mise à part, n°321 et n°345, ou les mêmes mots dans un autre ordre, « Tuzuro, Dunetu ») avec son identifiant, parce que la porte du planning refuse un nom sans fiche (n°343) et que la paie retrouve l'homme par son nom ; une faute de frappe n'est jamais devinée, le nom reste tel quel et l'outil le liste avec les fiches proches pour que Proprietaire tranche ; ③ le sid d'une Schicht identique (jour, Baustelle, A-Nummer, heure) gardé, pour que les documents dérivés de 516 restent attachés. OUTIL : scripts/dispo/woche-ersetzen.mjs (patron de 377 : deux temps, sauvegarde fichier relue, photo backup:woche-ersetzen:<ts> relue, compare-and-swap, trace plan_woche_ersetzt, retour par --wiederherstellen), partie pure src/lib/dispo/wocheErsetzenPlan.js, banc wortlaut-527 (11 verts). JEU À BLANC HORS BASE sur le vrai classeur : 2 515 champs comparés entre le classeur et ce qui s'écrirait, zéro différence hors noms, identifiants et sid. LA PRODUCTION n'a pas été lue : le classifieur a refusé deux fois la lecture depuis la fenêtre ; le plan et l'écriture sont joués par Proprietaire, comme pour 377 et 515.]
 
-« Oui, les six (Recommandé) » et « anlegen un compte au nom de Frau von Juri » (09.10.2026, Proprietaire, CEO, vers 13 h 55, réponses aux deux questions de la fenêtre de la clause 527 après le plan joué sur la production : « Six noms du classeur sont incomplets, et chacun a une seule fiche proche. Je les relie à cette fiche (nom complet et identifiant) ? » et « Pforzheim, jeudi 15.10, 100 SI : Gemeldet als vaut Annie Begue et Abgerechnet als vaut Frau von Juri. L'application lit d'abord Abgerechnet als, donc cette case ne désigne personne. Que faire ? »)
+« Oui, les six (Recommandé) » et « anlegen un compte au nom de Frau von Juri » (09.10.2026, Proprietaire, CEO, vers 13 h 55, réponses aux deux questions de la fenêtre de la clause 527 après le plan joué sur la production : « Six noms du classeur sont incomplets, et chacun a une seule fiche proche. Je les relie à cette fiche (nom complet et identifiant) ? » et « Pforzheim, jeudi 15.10, 100 SI : Gemeldet als vaut Sezopen Bugede et Abgerechnet als vaut Frau von Juri. L'application lit d'abord Abgerechnet als, donc cette case ne désigne personne. Que faire ? »)
 
-[→ (528) LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par Proprietaire) : Rodrigue Marc Wandji devient Rodrigue Marc Wandji Nkami (wandji-nkami-marc), Hononore Nzoupet devient Honnore Nzoupet Kaptuemen (honnore-nzoupet-kaptuemen), Evrey Vaneck Nya devient Vaneck Evrey Nya Mendjiadeu (nvpvdq7), Tchouami Brice devient Brice Tchouami Yaho (eci14so), Mbatchou Boris devient Boris Kevin Mbatchou Tchenko (e1ht2ha), Keitchoum Lutrin devient Lutrin Keitchoum Nzouabet (ijjn63x) ; 42 cases au total. « Un compte » est lu comme la FICHE Mitarbeiter, celle que la case Abgerechnet als doit désigner : elle naît comme l'écran la fait naître (neuerMitarbeiterMitSpur : un identifiant, le nom, start, tel et email vides, ligne mitarbeiter_angelegt au Verlauf), écrite AVANT la semaine, en compare-and-swap sur app:stammdaten, seule la liste des Mitarbeiter change, et la photo de l'outil porte les deux clés. Aucun accès de connexion n'est créé : c'est un autre geste, dans l'écran des comptes, à faire par Proprietaire s'il le veut. Même outil (woche-ersetzen.mjs), banc wortlaut-527 étendu (14 verts). L'écriture est jouée par Proprietaire.]
+[→ (528) LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par Proprietaire) : Zekisap Nufati Fodun devient Zekisap Nufati Fodun Vepaba (fodun-vepaba-nufati), Hononore Nzoupet devient Morugu Pobipu Kolamu (morugu-pobipu-kolamu), Evrey Vaneck Nya devient Vaneck Evrey Nya Mendjiadeu (nvpvdq7), Vunet Sivumi devient Sivumi Vunet Penuved (eci14so), Mbatchou Boris devient Boris Kevin Mbatchou Tchenko (e1ht2ha), Pemip Gareva devient Gareva Pemip Gazazip (ijjn63x) ; 42 cases au total. « Un compte » est lu comme la FICHE Mitarbeiter, celle que la case Abgerechnet als doit désigner : elle naît comme l'écran la fait naître (neuerMitarbeiterMitSpur : un identifiant, le nom, start, tel et email vides, ligne mitarbeiter_angelegt au Verlauf), écrite AVANT la semaine, en compare-and-swap sur app:stammdaten, seule la liste des Mitarbeiter change, et la photo de l'outil porte les deux clés. Aucun accès de connexion n'est créé : c'est un autre geste, dans l'écran des comptes, à faire par Proprietaire s'il le veut. Même outil (woche-ersetzen.mjs), banc wortlaut-527 étendu (14 verts). L'écriture est jouée par Proprietaire.]
 
 [Clauses 527 et 528, exécution. Écrit en production par Proprietaire lui-même le 09.10.2026 vers 14 h 00 (outil woche-ersetzen.mjs, depuis le worktree josan-kw42, après un plan sans écriture lu par la fenêtre) : plan:week:12.10-18.10.26 de la version 256 à la version 257, relue en base à 12 Kästen, 36 Schichten, 88 affectations, 15 matériels et 88 cases avec identifiant, soit exactement l'onglet du classeur, chaque nom désignant sa fiche, aucun nom sans fiche ; fiche « Frau von Juri » créée dans app:stammdaten (id 37jsa4l) ; 33 Schichten gardent leur sid ; trace au Verlauf ; photo backup:woche-ersetzen:2026-10-09T12-00-43-746Z ; rapport docs/AUTOPILOT/WORTLAUT-527-ERSETZT-prod-2026-10-09T12-00-43-746Z.json ; retour par node scripts/dispo/woche-ersetzen.mjs --welt=prod --wiederherstellen=2026-10-09T12-00-43-746Z --anwenden (il remet la semaine ET les Stammdaten de 14 h 00).]
 
@@ -9550,7 +9550,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [→ (537) LA CAMÉRA DU SCAN MATERIAL DIT OÙ ELLE SE LIBÈRE, COMME LA DICTÉE DEPUIS 536. Défaut repéré pendant 536 : un refus de la caméra disait « Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben », chemin qui n'existe pas dans l'APK (une TWA, la caméra se règle dans les réglages de site de Chrome). Le motif suit l'appareil par `plattformVon` de l'assistant : Android (Chrome, Website-Einstellungen, Kamera, josan-cockpit.de, puis Chrome lui-même dans les réglages d'Android), iPhone (Réglages, Safari, Kamera), ordinateur (symbole à gauche de la barre d'adresse). Seule une erreur de l'ACCÈS (getUserMedia) est un refus ; une caméra absente ou occupée garde « Kamera nicht verfügbar ». La phrase reste dans la fenêtre du scan (un toast s'efface) avec le code brut du navigateur entre parenthèses. Phrases dans les six langues. Banc wortlaut-537 ; suite complète 30 419 verts. Lot w537-kamera, src/modules/material/kamera.js.]
 
-« Corrige » (11.10.2026 vers 18 h 43, Proprietaire, CEO, capture d'écran du téléphone : une réponse du Josan-Assistant, bloc « Ohne Angabe · 96 », le nom « Alain Pierre Nguyen… » écrit une lettre par ligne à côté de « 100 SI, 150 SA, 250 BAE, 310 SAT, 400 ATWS BED »)
+« Corrige » (11.10.2026 vers 18 h 43, Proprietaire, CEO, capture d'écran du téléphone : une réponse du Josan-Assistant, bloc « Ohne Angabe · 96 », le nom « Mikep Kabuza Nguyen… » écrit une lettre par ligne à côté de « 100 SI, 150 SA, 250 BAE, 310 SAT, 400 ATWS BED »)
 
 [→ (538) DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en `flex:0 0 auto` et `white-space:nowrap` prenait toute la largeur de la carte, et `.ja-name` (min-width:0) se tassait jusqu'à une lettre. Corrigé à la règle d'origine dans styles.js, sans recouvrement : la tête de carte passe à la ligne, la pastille descend sous le nom quand les deux ne tiennent pas côte à côte, et une pastille plus large que la carte se coupe elle-même. Mesuré au navigateur avec les vraies règles .ja-* à 330 px : les trois noms de la capture tiennent sur une ligne, la longue pastille passe dessous sur deux lignes. Banc wortlaut-538 (2 verts, 2 rouges sur l'ancienne règle). Ce qu'aucun banc ne prouve : le rendu sur le téléphone de Proprietaire après la bascule et le service worker.]
 

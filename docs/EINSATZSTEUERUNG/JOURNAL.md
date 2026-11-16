@@ -103,19 +103,19 @@ autre. Bancs F1, F3, F5.
 **Mesuré à l'écran** le 14.08 sur `https://josan-cockpit.de/?cb=CILXOwPl`,
 mode démo, profil `master`, KW 33 · 10.08-16.08.26.
 
-Protocole : Stammdaten → `+ Mitarbeiter` → nommé **« Dorian Hellmann »**,
+Protocole : Stammdaten → `+ Mitarbeiter` → nommé **« Enno Sandmark »**,
 homonyme exact d'un Mitarbeiter existant, adresse « Hafenstrasse 1, Hamburg »
 pour le rendre distinguable *en principe*.
 
 **Ce que l'écran a répondu, verbatim :**
 
 ```
-datalistOptions: ["Dorian Hellmann","Timon Neuber","Fabian Nack",
-                  "Milan Alder","Bertil Bornemann","Dorian Hellmann"]
+datalistOptions: ["Enno Sandmark","Gutar Mipavab","Arvid Brachfeld",
+                  "Sverre Morgental","Joris Fernbach","Enno Sandmark"]
 ```
 
 Deux entrées, chaînes identiques à l'octet près. Et sur la Schicht ouverte
-(Kaiserslautern · Montag) la ligne affichait `Dorian Hellmann` avec
+(Kaiserslautern · Montag) la ligne affichait `Enno Sandmark` avec
 `Σ 50:00 H/W` · `⏱ 1.0 H` · `★ 4.6` · `⚠ >10H` — la note **du premier**,
 sans aucune façon de savoir ni de choisir.
 
@@ -157,23 +157,23 @@ sur l'ancien JS — d'où la vérification du chunk, pas du sw).
 
 Sans homonyme (référence) :
 ```
-["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]
+["Enno Sandmark","Gutar Mipavab","Arvid Brachfeld","Sverre Morgental","Joris Fernbach"]
 ```
 Avec l'homonyme :
 ```
-["Dorian Hellmann · Flörsheim-Dalsheim","Timon Neuber","Fabian Nack",
- "Milan Alder","Bertil Bornemann","Dorian Hellmann · Hamburg"]
+["Enno Sandmark · Flörsheim-Dalsheim","Gutar Mipavab","Arvid Brachfeld",
+ "Sverre Morgental","Joris Fernbach","Enno Sandmark · Hamburg"]
 ```
 Les quatre noms uniques n'ont pas bougé d'un caractère. Seuls les deux
 homonymes reçoivent un discriminant, et il apparaît sur les DEUX — sinon
 c'est le second qui serait « le bizarre ».
 
-**② L'attribution suit l'identifiant — Kaiserslautern, ligne Dorian Hellmann.**
+**② L'attribution suit l'identifiant — Kaiserslautern, ligne Enno Sandmark.**
 
 | | cellule | puces |
 |---|---|---|
-| avant | `Dorian Hellmann` | `Σ 50:00 H/W` · `⏱ 1.0 H` · **`★ 4.6`** · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
-| après | `Dorian Hellmann` | `Σ 50:00 H/W` · `⏱ 1.0 H` · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
+| avant | `Enno Sandmark` | `Σ 50:00 H/W` · `⏱ 1.0 H` · **`★ 4.6`** · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
+| après | `Enno Sandmark` | `Σ 50:00 H/W` · `⏱ 1.0 H` · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
 
 La cellule garde le **nom nu** : aucun discriminant n'a fui dans la donnée.
 Et `★ 4.6` a disparu — la note suit le Dorian de Hambourg, qui n'a aucun
@@ -181,7 +181,7 @@ Et `★ 4.6` a disparu — la note suit le Dorian de Hambourg, qui n'a aucun
 correction ne valait rien.
 
 **③ Non-régression (g8), dans la même vue.** Bf Bruchsal · Mittwoch :
-`Timon Neuber` garde `★ 3.2` pendant que Dorian n'a plus d'étoile. Une ligne
+`Gutar Mipavab` garde `★ 3.2` pendant que Dorian n'a plus d'étoile. Une ligne
 voisine, intacte.
 
 Console : aucune erreur. Réseau : aucun 4xx/5xx (30 requêtes, toutes 200).
@@ -288,15 +288,15 @@ qu'avant, parce qu'elle atteste l'absorption au lieu de la présence d'un nom.
 `index-A9xeO43g.js`. Mode démo, profil `master` (non modifié).
 
 **Le fait choisi.** Le jeu de démo porte déjà un congé approuvé —
-`Timon Neuber · Urlaub / Abwesenheit · GENEHMIGT · 2026-08-20 → 2026-08-20`,
+`Gutar Mipavab · Urlaub / Abwesenheit · GENEHMIGT · 2026-08-20 → 2026-08-20`,
 relevé dans l'écran Anträge. Aucune donnée inventée pour la mesure.
 
 **Les deux côtés, dans une seule image (KW 34, Donnerstag 20.08) :**
 
 | côté | ce que l'écran a répondu, verbatim |
 |---|---|
-| écriture | `⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26` — et la cellule est restée **vide** |
-| écran | **Beste Vorschläge** : `Milan Alder` · `Fabian Nack` · `Dorian Hellmann` — et `Timon Neuber [URLAUB]` sous **🔒 Nicht verfügbar** |
+| écriture | `⛔ Gutar Mipavab kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26` — et la cellule est restée **vide** |
+| écran | **Beste Vorschläge** : `Sverre Morgental` · `Arvid Brachfeld` · `Enno Sandmark` — et `Gutar Mipavab [URLAUB]` sous **🔒 Nicht verfügbar** |
 
 L'assistant ne propose plus ce que l'écriture refuse, **et il dit pourquoi**.
 C'est exactement la panne JOSAN-P1-022 prise à l'envers : la machine ne se
@@ -307,7 +307,7 @@ Le motif porte sa date (`· 20.08.26`) — la décision ③ tient à l'écran, p
 seulement au banc.
 
 **Non-régression (g8).** La liste de noms du défaut n°152 reste
-`["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]`
+`["Enno Sandmark","Gutar Mipavab","Arvid Brachfeld","Sverre Morgental","Joris Fernbach"]`
 — cinq noms nus, aucun discriminant, puisqu'il n'y a pas d'homonyme.
 Console : aucune erreur.
 
@@ -391,8 +391,8 @@ voisines rejouées sur le nouveau build :
 
 | sonde | résultat |
 |---|---|
-| n°152 — liste de noms | `["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]` — 5 noms nus, inchangée |
-| U0.2 — la porte | `⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26`, cellule restée vide |
+| n°152 — liste de noms | `["Enno Sandmark","Gutar Mipavab","Arvid Brachfeld","Sverre Morgental","Joris Fernbach"]` — 5 noms nus, inchangée |
+| U0.2 — la porte | `⛔ Gutar Mipavab kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26`, cellule restée vide |
 
 Console : aucune erreur. Le fichier `logic.js` a grossi de trois unités sans
 que les deux gardes déjà armées (G8, G1) ne bougent d'un caractère.
@@ -475,12 +475,12 @@ l'invariant et fait l'analyse en direct.
 ### Rejeu des gardes — build `D_ZOY-F2`, à l'écran
 
 **G8 · un homonyme reçoit le coût, le lit et la note d'un autre.**
-Rejouée sur le cas EXACT que la revue a démasqué : deux « Dorian Hellmann »
+Rejouée sur le cas EXACT que la revue a démasqué : deux « Enno Sandmark »
 de la **même commune**.
 
 ```
-["Dorian Hellmann · Flörsheim-Dalsheim", "Timon Neuber", "Fabian Nack",
- "Milan Alder", "Bertil Bornemann", "Dorian Hellmann · Flörsheim-Dalsheim 2"]
+["Enno Sandmark · Flörsheim-Dalsheim", "Gutar Mipavab", "Arvid Brachfeld",
+ "Sverre Morgental", "Joris Fernbach", "Enno Sandmark · Flörsheim-Dalsheim 2"]
 6 entrées · 6 uniques
 ```
 
@@ -490,7 +490,7 @@ identiques et écrivait le mauvais identifiant avec assurance.
 
 **G1 · le cockpit montre vert, l'écriture refuse.**
 ```
-⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26
+⛔ Gutar Mipavab kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26
 ```
 Cellule restée vide. Console : aucune erreur.
 
@@ -671,7 +671,7 @@ rame, et c'est le geste que la garde protège.
 
 ```
 requêtes avant 59 · après 59 · delta 0   (11 frappes)
-valeur finale : « Milan Alder » — 11 caractères tapés, 11 présents
+valeur finale : « Sverre Morgental » — 11 caractères tapés, 11 présents
 ```
 
 Aucune requête déclenchée par la frappe, et **aucun caractère mangé**. C'est
@@ -766,8 +766,8 @@ Après clic sur **« 🧠 Assistent: 1 »**, le tiroir apparaît, correct :
 
 ```
 Hinweise (2)
-Dorian Hellmann  >10H  → Schicht kürzen oder Person tauschen
-Fabian Nack      >10H  → Schicht kürzen oder Person tauschen
+Enno Sandmark  >10H  → Schicht kürzen oder Person tauschen
+Arvid Brachfeld      >10H  → Schicht kürzen oder Person tauschen
 ```
 
 **Le défaut n'est pas dans le calcul, il est dans l'endroit.** Le tiroir
@@ -798,8 +798,8 @@ Suite après correction : **376 fichiers · 6 496 tests · 0 échec** ·
 ```
 .frei-list : 0                 ← l'assistant est bien REPLIÉ
 Hinweise (2)
-Dorian Hellmann  >10H  → Schicht kürzen oder Person tauschen
-Fabian Nack      >10H  → Schicht kürzen oder Person tauschen
+Enno Sandmark  >10H  → Schicht kürzen oder Person tauschen
+Arvid Brachfeld      >10H  → Schicht kürzen oder Person tauschen
 ```
 
 Le tiroir est visible avec le plan. Groupé par personne, chaque point avec
@@ -1062,8 +1062,8 @@ Suite après corrections : **378 fichiers · 6 511 tests · 0 échec** ·
 
 ### Rejeu des gardes — G11 était ROUGE, et c'est moi qui l'avais cassée
 
-**G8 · homonyme** — liste `["Dorian Hellmann","Timon Neuber","Fabian Nack",
-"Milan Alder","Bertil Bornemann"]`, cinq noms nus. VERTE.
+**G8 · homonyme** — liste `["Enno Sandmark","Gutar Mipavab","Arvid Brachfeld",
+"Sverre Morgental","Joris Fernbach"]`, cinq noms nus. VERTE.
 
 **Tiroir U1.3** — `Hinweise (2)` visible sans ouvrir l'Assistent. VERTE.
 
@@ -1228,8 +1228,8 @@ d'import tient au chargement réel, pas seulement au banc.
 **g8, non-régression sur le consommateur direct du score :**
 ```
 Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig
-Timon Neuber  17,50 €/h · 40:30 h/W · 0:00 h/M · ★ 3.2 · KEIN FÜHRERSCHEIN
-🔒 Nicht verfügbar : Dorian Hellmann SCHON EINGEPLANT · Fabian Nack SCHON…
+Gutar Mipavab  17,50 €/h · 40:30 h/W · 0:00 h/M · ★ 3.2 · KEIN FÜHRERSCHEIN
+🔒 Nicht verfügbar : Enno Sandmark SCHON EINGEPLANT · Arvid Brachfeld SCHON…
 ```
 L'assistant classe exactement comme avant, et le bandeau est présent. Ce que
 **F1** affirmait au banc (la somme des contributions égale le scalaire) se
@@ -2421,7 +2421,7 @@ Mitarbeiter de production :
 | `id !== slug(nom)` | **5** — identifiants aléatoires (`6so0i53`, `qj97n7h`…) |
 
 Pour 64 personnes, **ça tombe juste par accident**. Pour 5, non — et **deux
-sont de vraies personnes** : Michel Noute et Danel. Leur identifiant a le
+sont de vraies personnes** : Mibil Bivirev et Danel. Leur identifiant a le
 format des fiches récentes, donc **toute fiche créée désormais tombera du
 mauvais côté**. Le défaut s'aggrave avec le temps, il ne se résorbe pas.
 
@@ -4089,7 +4089,7 @@ Sauf qu'un bandeau affichant `0` et rien d'autre se lirait « tout le monde est
 logé ». La phrase vraie est « je ne sais pas pour deux personnes » :
 
 > `Unterkunft-Fälle  0   ·   2× nicht beurteilbar`
-> → *T4-MA-STORNO, Dorian Hellmann — Startadresse oder Baustellen-Adresse fehlt*
+> → *T4-MA-STORNO, Enno Sandmark — Startadresse oder Baustellen-Adresse fehlt*
 
 **G2, neuvième forme, vue pour la première fois sur un cas au lieu d'un
 nombre.** Un `pruefung` ne devient pas un `Fall` — inventer un cas sur une

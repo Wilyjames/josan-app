@@ -121,7 +121,7 @@ porte une option vide au catalogue.
 
 BEFORE (A) : Stammdaten, ligne T14-MA-B, `select` Vertragsart = `""`
 (« — kein Vertrag — »). Urlaub-Verwaltung : `Anspruch —` · `Genommen 2` (puce
-`−3 verdrängt`) · `Übertrag 0` · `Rest —`. Témoins : `Alain Pierre Nguemnang`
+`−3 verdrängt`) · `Übertrag 0` · `Rest —`. Témoins : `Mikep Kabuza Vegula`
 `12 · 0 · 0 · 12`, `T4-MA-STORNO` `12 · 0 · 0 · 12`, sans puce.
 
 ACTION : un seul geste — `select` Vertragsart vers **`Vollzeit 168 h`**.
@@ -212,7 +212,7 @@ Corrélation : `P-TEST52-ABZUG` · objet `T4-MA-STORNO` · mois `2026-08`.
 Kraftstoff-Konto T4-MA-STORNO   −6,98 €   Verlauf (1)
 Lohn-Monat 2026-08              T4-MA-STORNO  Brutto 88,00 €  Abzüge –  Auszahlung 88,00 €
 Summe                           19:00 · 88,00 € · – · 88,00 €
-témoins                         dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T14-MA-C 0,00 €
+témoins                         enno-sandmark −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T14-MA-C 0,00 €
 ```
 
 **ACTION** — Kraftstoff propose 6,98 € (01:07) ; Lohnbuchhaltung confirme (01:08).
@@ -245,15 +245,15 @@ personne — c'est la contre-épreuve du diff ci-dessus.
 
 ## n°237 REVERS — la promesse remplacée par son issue (18.08, chunk `index-CY8XYQjG.js`)
 
-Corrélation : `P-TEST52-N237-B` · objet `dorian-hellmann` · mois `2026-08` ·
+Corrélation : `P-TEST52-N237-B` · objet `enno-sandmark` · mois `2026-08` ·
 montant `28,48 €`. Chunk lu au `script[src]` **avant** le geste.
 
 **BEFORE**
 
 ```
-cloche dorian-hellmann    badge 6   « Abzug vom Lohn vorgeschlagen — 28,48 € … Die Lohnbuchhaltung prüft; du wirst informiert. »   21 Min.
-Lohn → Abzüge             dorian-hellmann 28,48 € ⏳ WARTET AUF ENTSCHEIDUNG   en-tête « 1 OFFEN · 28,48 € »
-Kraftstoff-Konto          dorian-hellmann −28,48 €   badge ⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €
+cloche enno-sandmark    badge 6   « Abzug vom Lohn vorgeschlagen — 28,48 € … Die Lohnbuchhaltung prüft; du wirst informiert. »   21 Min.
+Lohn → Abzüge             enno-sandmark 28,48 € ⏳ WARTET AUF ENTSCHEIDUNG   en-tête « 1 OFFEN · 28,48 € »
+Kraftstoff-Konto          enno-sandmark −28,48 €   badge ⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €
 Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €
 témoins                   22zxqsj −0,59 € · T4-MA-STORNO 0,00 €
 ```
@@ -265,10 +265,10 @@ nachgereicht, Differenz wird mit dem Mitarbeiter geklaert »*. Le bouton
 **AFTER**
 
 ```
-cloche dorian-hellmann    badge 6   « Kein Abzug vom Lohn — 28,48 € … Nicht vom Lohn abgezogen — <motif>. Die Differenz bleibt offen. »   Jetzt
+cloche enno-sandmark    badge 6   « Kein Abzug vom Lohn — 28,48 € … Nicht vom Lohn abgezogen — <motif>. Die Differenz bleibt offen. »   Jetzt
                           filtre « Alle » : 0 × « Abzug vom Lohn vorgeschlagen » · 1 × « Kein Abzug vom Lohn »
-Lohn → Abzüge             dorian-hellmann 28,48 € ✕ ABGELEHNT + motif   en-tête « 1 OFFEN » DISPARU
-Kraftstoff-Konto          dorian-hellmann −28,48 €   ← INCHANGÉ ; badge remplacé par le bouton « 💶 Vom Lohn abziehen »
+Lohn → Abzüge             enno-sandmark 28,48 € ✕ ABGELEHNT + motif   en-tête « 1 OFFEN » DISPARU
+Kraftstoff-Konto          enno-sandmark −28,48 €   ← INCHANGÉ ; badge remplacé par le bouton « 💶 Vom Lohn abziehen »
 Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €   ← INCHANGÉ
 témoins                   INCHANGÉS
 ```
@@ -527,7 +527,7 @@ de toasts armé **avant** chaque geste, désarmé dans le même tick.
 
 **BEFORE** — chunk `index-Bwz-hTro.js`. Demande `P-K54` de `T14-MA-B`,
 `ANGENOMMEN · 🧾 TANKBELEG FEHLT`, `Freigegeben 7,00 €`, `Gesendet 7,00 €`.
-Compte Kraftstoff du MA `0,00 €`. Comptes voisins `dorian-hellmann −28,48 €`,
+Compte Kraftstoff du MA `0,00 €`. Comptes voisins `enno-sandmark −28,48 €`,
 `22zxqsj −0,59 €`, `T4-MA-STORNO 0,00 €`. Brut d'aout `Summe 3 · 19:00 · 88,00 €`.
 
 **ACTION ①** — depot de TROIS justificatifs sur la MEME demande, en DEUX gestes
@@ -596,7 +596,7 @@ differentiel A→B→A' sur le seul `<select>` du Tausch — **rien envoye**.
 | Tausch — bouton, Schicht choisie | **`disabled: false`**, message disparu (`value = "2:3:0"`) |
 | Tausch — apres re-vidage | `disabled: true` + `Grund oder Schicht angeben` — l'etat A' est rendu |
 | Sol | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` · `LOHN-GRUNDLAGE 88,00 €` |
-| Comptes carburant | `dorian-hellmann −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` |
+| Comptes carburant | `enno-sandmark −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` |
 | Console | **0 erreur** |
 
 ### EXPECTED_CHANGES
@@ -706,7 +706,7 @@ FREIGEGEBEN — BELEG FEHLT (1)
   T4-MA-STORNO · 🛠 T12-A · 🧾 BELEG FEHLT SEIT 3 TAGEN · 14.08. 08:29
   Vorschlag 6,98 €  Freigegeben 6,98 €  Gesendet 6,98 €
   actions : [🔔 Erinnern] [🚫 Beleg verloren] [💬 Chat (0)]
-MITARBEITER-KONTEN (4) : dorian-hellmann −28,48 € · 22zxqsj −0,59 €
+MITARBEITER-KONTEN (4) : enno-sandmark −28,48 € · 22zxqsj −0,59 €
                          T14-MA-B 0,00 € · T4-MA-STORNO 0,00 € (Verlauf 2)
 BELEG ERHALTEN — PRUEFUNG (1) : T14-MA-B · 8,62 / 7,00 / 7,00 · Beleg 7,00 €
 ```
@@ -763,7 +763,7 @@ TEST 58).
 · Cote GESTIONNAIRE, Kraftstoff -> Belege & Konten -> BELEG ERHALTEN — PRUEFUNG (1) : pieces `📎 Beleg 1/2/3`,
   actions offertes = `✓ Eingabe behalten (7,00 €)` · `🔍 OCR übernehmen (7,00 €)` · `✎ Korrigieren`. Sonde DOM :
   `input[type=file]` dans `.kf-pruef` = **0**. Aucune occurrence de « nachreichen / hinzufügen / ergänz » dans la page.
-· Comptes : `dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`.
+· Comptes : `enno-sandmark −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`.
 
 **ACTION**
 · ① porte neuve « ➕ Beleg nachreichen » -> `P-N249-zweiter-beleg.pdf` + **0 €** declare -> `Nachreichen`.
@@ -859,7 +859,7 @@ dans la fenêtre 00:00–02:00. Rien d'autre.
 **UNEXPECTED_CHANGES** : **aucun**. Sol identique au centime —
 `LOHN-GRUNDLAGE AUGUST 2026 Summe 3 · 19:00 · 88,00 € · – · 88,00 €`,
 `MONATSABSCHLUSS — August 2026 · 16 OFFEN`,
-`KONTEN — SALDEN & AUFRECHNUNG (4)` = `dorian-hellmann −28,48 € · 22zxqsj −0,59 € ·
+`KONTEN — SALDEN & AUFRECHNUNG (4)` = `enno-sandmark −28,48 € · 22zxqsj −0,59 € ·
 T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`, badges de navigation `PLANUNG 6 · Kraftstoff 1 ·
 Leistungsnachweise 5 · KOMMUNIKATION 4 · Bestätigungen 2 · Mitteilungen 1 · Anträge 1`.
 **0 erreur console**, **705/706 requêtes en `200`, aucune `4xx/5xx`** sur
@@ -1258,7 +1258,7 @@ Toutes les lectures ci-dessous ont eu lieu **après rechargement complet**.
 | `state:lohnkonfig` | ▸ **Konditionen** | valeurs de champ (pas d'innerText) : `NZ 25` · `SZ 50` · `FZ 125` · ÜZ vide=Standard ; 7 Vertragsarten portent `ABWEICHEND` ; `Ausfall (bezahlt): Zuschläge einrechnen` cochée |
 | `state:nachweis` | ▸ **Nachweis** · T4-MA-STORNO · août | `Teilzeit 80 h` ; `Do 20.08. · 100 SI · 07:00-15:00 · Pause 0,5 · 7,5` ; `Grundlohn 7,5 × 15,00 € = 112,50 €` ; `100–SI 7,5 × 7,00 € = 52,50 €` ; **`Lohnkosten-Gesamt 165,00 €`** ; AZK `Soll 80 / Ist 7,5 / Abbau 72,5 / NEU −72,5` |
 | `state:buero` + `state:buerokonfig` | ▸ **Büro** août | 3 lignes : `2026-08-03 T14-MA-B 6 ✓ADMIN`, `2026-08-10 T4-MA-STORNO 4 ✓ADMIN`, `2026-08-26 ⚠UNBEKANNT·22ZXQSJ 7,5 ✓ADMIN` ; Ventilation `T14-MA-B FIX 15 h/0,00 € · 6 h/3000,00 € · Soll 168`, `T4-MA-STORNO 4 h/88,00 € · 4 h/60,00 €`, `UNBEKANNT 7,5 h/135,00 €` |
-| `state:lohnklaerung` | ▸ **Klärung** août | `FÜR LOHN FREIGEGEBEN · 3` ; 3 candidats nommés (`T4-MA-STORNO 06.08 T14-BAU-PRAESENZ`, `Dorian Hellmann 16.08 T10-BAU-CONFIRM`, `T14-MA-C 23.08 T18-BAU-NACH-KRANK`) |
+| `state:lohnklaerung` | ▸ **Klärung** août | `FÜR LOHN FREIGEGEBEN · 3` ; 3 candidats nommés (`T4-MA-STORNO 06.08 T14-BAU-PRAESENZ`, `Enno Sandmark 16.08 T10-BAU-CONFIRM`, `T14-MA-C 23.08 T18-BAU-NACH-KRANK`) |
 | `state:lohnabschluss` | ▸ **Monatsabschluss** août | `16 OFFEN` (`4 · ✓ · ✓ · 6 · ✓ · 6`) — **non discriminant**, voir RÉSERVE (b) |
 
 Un écran vide après migration serait un défaut, pas un creux : **aucun ne l'est**.
@@ -1377,7 +1377,7 @@ inchangé, `P-TEST40-Kegel 10 | 6 | – | 4 | 3` inchangé.
 
 **APRÈS CORRECTIF** (chunk `index-BQ6_N5qv.js`) : mêmes témoins, et les trois
 lignes de plan passent à `AUSGABE IN PRÜFUNG` / `IM LAGER` / `NICHT IM BESTAND`
-avec les Standorte `Alex Nguefack` / `Lager` / `—`. Aucun objet P-* créé, aucune
+avec les Standorte `Pezun Kufof` / `Lager` / `—`. Aucun objet P-* créé, aucune
 donnée de production laissée modifiée.
 
 ---
@@ -1404,7 +1404,7 @@ Au `Verlauf`, **5 lignes** disaient `Ausgabe in Prüfung` : la ligne `Planung`
 de T12-C, et les Ausgaben de **11:17**, **10:06**, **09:56**, **09:23**.
 
 ### B — APRÈS le déploiement, aucun autre geste
-- `T12-C · Mi 17.02.27` → **`Automatisch: bei Mitarbeiter`**, Standort automatique `Alex Nguefack`.
+- `T12-C · Mi 17.02.27` → **`Automatisch: bei Mitarbeiter`**, Standort automatique `Pezun Kufof`.
 - Témoins **immobiles** dans le même relevé : `Automatisch: im Lager` (T12-A) et
   `Automatisch: nicht im Bestand` (P-TEST17-STORNO). **Une seule cellule a bougé.**
 - `Verlauf`, comptage par statut sur les 31 lignes :
@@ -1418,7 +1418,7 @@ de T12-C, et les Ausgaben de **11:17**, **10:06**, **09:56**, **09:23**.
 - **Corroboration indépendante** : l'`ECHTZEIT-ÜBERSICHT (29)` affiche la même
   position deux fois, par deux chemins différents, et les deux disent la même
   chose — `Plan (Mosaik) 17.02.2027 · BEI MITARBEITER` et
-  `Ausgabe (Depot) 14.08.2026 · ZUGEWIESEN · 6 · Alex Nguefack`.
+  `Ausgabe (Depot) 14.08.2026 · ZUGEWIESEN · 6 · Pezun Kufof`.
   `Bestand & Radar` : `25 · 6 · 0 · 600,00 €`, `P-TEST40-Kegel 10 | 6 | – | 4 | 3`.
   **Les 6 pièces sont réellement dehors** — l'écran le dit enfin.
 
@@ -1427,19 +1427,19 @@ Il n'existait **plus aucune** Übergabe ouverte : le correctif aurait pu tout
 fermer sans que rien ne le montre. J'en ai donc créé une, par l'application,
 gestes réels (`QR-Verfolgung ▸ 📦 Artikel ▸ M-DAFD86 ▸ Ausgeben`) :
 `T12-C · 1 pièce · Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » ·
-Alex Nguefack · einsatzbereit`, note `P-n258 contre-epreuve — Uebergabe wirklich
+Pezun Kufof · einsatzbereit`, note `P-n258 contre-epreuve — Uebergabe wirklich
 offen, danach storniert`, photo `P-N258-ablageort.png`.
 **Deux portes obligatoires ont tenu** : `✓ Ausgabe verbindlich buchen` naît
 `disabled: true` et ne s'ouvre qu'une fois remplis « WARUM NICHT EIN
 EINGEPLANTER? (PFLICHT) » **et** « FOTO DES ABLAGEORTS * ».
 
 **Résultat, à la minute (21:54)** :
-- Journal : `Ausgabe · T12-C · P-TEST40-Kegel · 1 · **Ausgabe in Prüfung** · Alex Nguefack`
+- Journal : `Ausgabe · T12-C · P-TEST40-Kegel · 1 · **Ausgabe in Prüfung** · Pezun Kufof`
   → **le correctif ne ferme PAS ce qui est vraiment ouvert.**
 - La ligne `Planung` de T12-C **repasse** à `Ausgabe in Prüfung` — parce
   qu'une remise pendante existe enfin. `bei Mitarbeiter 9 → 8`.
 - `ECHTZEIT (29) → (30)`, KPI `MENGE DRAUSSEN 6 → 7`, nouvelle ligne
-  `Ausgabe (Depot) 18.08.2026 · **UNTERWEGS** · 1 · Alex Nguefack`.
+  `Ausgabe (Depot) 18.08.2026 · **UNTERWEGS** · 1 · Pezun Kufof`.
 
 ### A′ — RENDU, et la troisième branche prouvée à l'écran (21:56)
 Storno **par le Journal**, ligne par ligne, motif `P-n258 Kontrollfall beendet —
@@ -1489,13 +1489,13 @@ Lu **par la valeur des champs**, jamais par le texte de la page :
 - `Material ▸ Woche ▸ KW 07 · 15.02-21.02.27`, position **T12-C · Mi 17.02.27** :
   `<select>` de statut `value=""` (donc **aucune surcharge manuelle**),
   option zéro **`Automatisch: bei Mitarbeiter`**, `selectedIndex 0`, mention
-  `QR · bei Mitarbeiter`, `Menge = 3`, **placeholder de Standort `Alex Nguefack`**.
+  `QR · bei Mitarbeiter`, `Menge = 3`, **placeholder de Standort `Pezun Kufof`**.
   → **le défaut n'est plus là** : il disait `Automatisch: Ausgabe in Prüfung`.
 - témoins immobiles de la même semaine : `T12-A` ligne 1 `Automatisch: im Lager`
   (placeholder `Lager`), ligne 2 `Automatisch: nicht im Bestand`.
 - `Material ▸ Verlauf` (33 entrées, toutes semaines) — les deux lignes exigées :
-  `QR 14.08.26 11:17 · Ausgabe · T12-C · 2 · **Ausgabe fehlgeschlagen** · Alex Nguefack`
-  et `QR 14.08.26 10:06 · Ausgabe · T12-C · 2 · **abgelehnt** · Alex Nguefack`.
+  `QR 14.08.26 11:17 · Ausgabe · T12-C · 2 · **Ausgabe fehlgeschlagen** · Pezun Kufof`
+  et `QR 14.08.26 10:06 · Ausgabe · T12-C · 2 · **abgelehnt** · Pezun Kufof`.
   La famille entière parle : `09:56 abgelehnt`, `09:23 abgelehnt`, `09:04 storniert`,
   `10:59 storniert`.
 - témoins chiffrés : `Bestand & Radar` **`25 · 6 · 0 · 600,00 €`**,
@@ -1506,7 +1506,7 @@ Lu **par la valeur des champs**, jamais par le texte de la page :
 ### ACTION — fabriquer une remise VRAIMENT en attente (contre-épreuve)
 `QR-Verfolgung ▸ 📦 Artikel ▸ P-TEST40-Kegel ▸ Ausgeben` — `T12-C`, **1 pièce**,
 `Übergabeart = Am Ausgabeort ablegen — spätere Bestätigung` (`depot`),
-`Empfänger = Alex Nguefack`, motif `P-n258-W4 Gegenprobe`, photo `Foto des
+`Empfänger = Pezun Kufof`, motif `P-n258-W4 Gegenprobe`, photo `Foto des
 Ablageorts *`. Le bouton `✓ Ausgabe verbindlich buchen` **naît `disabled: true`**
 et ne s'ouvre qu'une fois **motif ET photo** fournis — la garde tient.
 
@@ -1514,7 +1514,7 @@ et ne s'ouvre qu'une fois **motif ET photo** fournis — la garde tient.
 - position **T12-C** : `Automatisch: **Ausgabe in Prüfung**` — **le correctif ne
   ferme pas ce qui est ouvert.** C'est la moitié qui manquait à la preuve.
 - `ECHTZEIT (29) → (30)`, `MENGE DRAUSSEN 6 → 7`, ligne neuve
-  `P-TEST40-Kegel · 1 · Alex Nguefack · T12-C · Ausgabe (Depot) · **UNTERWEGS**`,
+  `P-TEST40-Kegel · 1 · Pezun Kufof · T12-C · Ausgabe (Depot) · **UNTERWEGS**`,
   ligne de stock `… 3 · Lager · IM LAGER` ;
 - **invariant MATERIAL tenu pendant le mouvement** : `3 im Lager + 7 draußen = 10`.
 
@@ -1528,7 +1528,7 @@ vise **7 pièces**, cf. ligne `P2` de la RETEST-QUEUE). La boîte annonce sa cib
   disparaît, la ligne `Plan (Mosaik)` de T12-C **revient à `BEI MITARBEITER`** ;
 - `Bestand & Radar` rendu **au centime** : `25 · 6 · 0 · 600,00 €`,
   `P-TEST40-Kegel 10 | 6 | – | 4 | 3` ;
-- position T12-C de nouveau `Automatisch: bei Mitarbeiter` / `Alex Nguefack`.
+- position T12-C de nouveau `Automatisch: bei Mitarbeiter` / `Pezun Kufof`.
 
 ### LES QUATRE LECTEURS DE `materialPlanStatus`, UN PAR UN
 La ligne `P2` du bundle neuf exigeait de savoir si **un mot qui change peut
@@ -1541,7 +1541,7 @@ changer un COMPTE**. Réponse mesurée, lecteur par lecteur :
 3. **Kasten du Wochenplan** (l. 3700) — ouvert sur `KW 07 ▸ Mi 17.02 ▸ T12-C`,
    section `🧰 MATERIAL` : `P-TEST40-Kegel · 3 · select value "" ·
    **Automatisch: bei Mitarbeiter** · QR · bei Mitarbeiter · placeholder
-   `Alex Nguefack``. Troisième écran, même autorité, même mot.
+   `Pezun Kufof``. Troisième écran, même autorité, même mot.
 4. **Le COMPTEUR `materialOffen`** (l. 3238, Abschluss-Ampel) — **RESERVE, motif
    cité dans le code** : `if(!dd||dd>new Date())return null;` (l. 3222) — l'Ampel
    de clôture n'existe **qu'une fois le jour passé**. Or le `Verlauf` « ALLE
@@ -1660,7 +1660,7 @@ La dérivation QR est donc intacte : seul un jour annulé change de mot.
 `📦 4 → 3 Positionen`, `T12-B · Kein Material erfasst`, dossier `T12-B` de
 nouveau `MATERIAL 0 · Kein Material geplant`. **Témoins immobiles** : `T12-A`
 (deux lignes, `im Lager` / `nicht im Bestand`), `T12-C` (`P-TEST40-Kegel · 3 ·
-Alex Nguefack · bei Mitarbeiter`).
+Pezun Kufof · bei Mitarbeiter`).
 
 ### ⑤ VERDICTS TECHNIQUES
 
@@ -1681,7 +1681,7 @@ Alex Nguefack · bei Mitarbeiter`).
 Postfach — la liste n'offre que `15.02-21.02.27|1` (T12-B) et `|3`
 (T12-D-APRES), les deux SANS matériel. `postfachBaustellen` (logic.js l. 116)
 n'ouvre un dossier que si un jour non storniert porte `uhrzeit|kunde|anr`. Le
-matériel de T12-C — `3 · bei Mitarbeiter · Alex Nguefack`, six pièces dehors —
+matériel de T12-C — `3 · bei Mitarbeiter · Pezun Kufof`, six pièces dehors —
 n'est donc atteignable par aucun dossier. Mesuré, non tranché : ligne `P2`.
 
 Captures : `local/postfach-material-A-p-test17-rempli.png`,
@@ -1723,14 +1723,14 @@ Captures : `local/n260-A1-stage-A-7-stueck-geplant-3-vereinbart.png`,
 ## n°261 — LA PORTÉE D'UN STORNO, MESURÉE AVANT ET APRÈS (18.08 23:41 → 19.08 00:01)
 
 Article JETABLE (`FINALTEST Funkgerät`, 5 im Lager) : les 6 pièces de
-`P-TEST40-Kegel` chez Alex Nguefack — témoins du n°258 — n'ont pas bougé.
+`P-TEST40-Kegel` chez Pezun Kufof — témoins du n°258 — n'ont pas bougé.
 
 BEFORE (chunk `index-Cn_507Rb.js`)
 - `FINALTEST Funkgerät` : `5 im Lager · 0 draußen` ; KPI `1 · 1 · 6 · 0` ; `ECHTZEIT (29)`.
 
 ACTION 1 — deux remises sur la MÊME position, à DEUX porteurs
-- `23:41 · Ausgabe · 2 · T12-B · Bertil Bornemann`
-- `23:42 · Ausgabe · 1 · T12-B · Chris Tekoh`
+- `23:41 · Ausgabe · 2 · T12-B · Joris Fernbach`
+- `23:42 · Ausgabe · 1 · T12-B · Fafones Sukava`
 - état : `2 im Lager · 3 draußen` ; KPI `2 · 2 · 9 · 0` ; `ECHTZEIT (30)`.
 
 MESURE — les deux boîtes, au même instant, sur la même position
@@ -1740,13 +1740,13 @@ MESURE — les deux boîtes, au même instant, sur la même position
 - MÊME FORME, DEUX PORTÉES. Aucune des deux ne dit combien de remises tombent.
 
 ACTION 2 — un seul `Stornieren` depuis l'Übersicht
-- `23:42 · 1 · Chris Tekoh` → **STORNIERT**
-- `23:41 · 2 · Bertil Bornemann` → **STORNIERT**
+- `23:42 · 1 · Fafones Sukava` → **STORNIERT**
+- `23:41 · 2 · Joris Fernbach` → **STORNIERT**
 - `23:44` deux `STORNO-RÜCKBUCHUNG` (`2` puis `1`), retour au Lager.
 
-UNEXPECTED_CHANGES — c'est LE défaut : le matériel de **Bertil Bornemann** est
+UNEXPECTED_CHANGES — c'est LE défaut : le matériel de **Joris Fernbach** est
 rentré par un geste qui ne l'a nommé NULLE PART (la ligne disait
-`👤 zuletzt bei Chris Tekoh`, la boîte ne portait qu'un total).
+`👤 zuletzt bei Fafones Sukava`, la boîte ne portait qu'un total).
 
 APRÈS CORRECTIF (chunk `index-CdpKXgYp.js`, Version ID
 `5d1045b3-9165-4bcd-9b74-10f4f389b25b`, `script[src]` relu AVANT chaque geste)
@@ -1754,14 +1754,14 @@ APRÈS CORRECTIF (chunk `index-CdpKXgYp.js`, Version ID
 - boîte : `Ganze Position stornieren?` · `FINALTEST Funkgerät · 3 Stück · T12-B`
   `⚠ Betrifft die GANZE Position — nicht nur eine Übergabe`
   `2× Ausgabe:`
-  `• 18.08.2026, 23:58 · 1 · Chris Tekoh`
-  `• 18.08.2026, 23:57 · 2 · Bertil Bornemann`
+  `• 18.08.2026, 23:58 · 1 · Fafones Sukava`
+  `• 18.08.2026, 23:57 · 2 · Joris Fernbach`
   `→ zurück ins Lager (sofort, ohne Prüfung)`
 - exécuté : **mêmes effets qu'avant** (deux `STORNIERT`, deux Rückbuchungen) —
   seule l'ANNONCE a changé, jamais le magasin.
 
 CONTRE-ÉPREUVE — une position à UNE seule remise
-- `1 Stück` · `1× Ausgabe:` · `• 18.08.2026, 23:59 · 1 · Bertil Bornemann`
+- `1 Stück` · `1× Ausgabe:` · `• 18.08.2026, 23:59 · 1 · Joris Fernbach`
   (le correctif ne gonfle pas ce qui est étroit).
 
 VOISIN re-joué sur le bundle neuf — `↩ Storno` du Journal
@@ -1886,8 +1886,8 @@ et son bouton `OK, löschen` naît **`disabled: true`**. Motifs : `P-n263 Sol re
 
 **AFTER (état A′)** — `10 Stück | 6 | – | 4 | 3`, KPI `AKTUELL DRAUSSEN 6 · UNTER MINDEST 0 · LAGERWERT
 600,00 €`, et les **quatre** lignes Kegel de l'`ECHTZEIT-ÜBERSICHT` **identiques à l'état A** :
-`3 · Alex Nguefack · T12-C · BEI MITARBEITER` / `0 · Lager · T12-A · IM LAGER` /
-`4 · Lager · Rückgabe · 18.08.2026 · ZURÜCK IM LAGER` / `6 · Alex Nguefack · T12-C · ZUGEWIESEN`.
+`3 · Pezun Kufof · T12-C · BEI MITARBEITER` / `0 · Lager · T12-A · IM LAGER` /
+`4 · Lager · Rückgabe · 18.08.2026 · ZURÜCK IM LAGER` / `6 · Pezun Kufof · T12-C · ZUGEWIESEN`.
 `ECHTZEIT (29)`, `RÜCKGABEN OFFEN (1)`.
 
 **UNEXPECTED_CHANGES — un vrai, et il devient le n°263.** À l'état B, la ligne LAGER de
@@ -1909,7 +1909,7 @@ La ligne de file soupçonnait : « trois Rückgaben portent le motif *Annahme ab
 sont pourtant enregistrées `ZUSTAND: einsatzbereit` — le matériel refusé POUR CAUSE DE CASSE revient donc
 dans le disponible ». **Mesuré : c'est faux, et la mesure dit pourquoi.**
 
-**Pourquoi il a fallu semer** : `MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material` ne rendait AUCUNE section
+**Pourquoi il a fallu semer** : `MITARBEITER-ANSICHT ▸ Pezun Kufof ▸ Material` ne rendait AUCUNE section
 `ÜBERGABE AM EINSATZORT BESTÄTIGEN` — la seule Depot-Ausgabe en attente avait été stornée au n°258
 (18.08 22:21). Le formulaire de refus n'existe qu'en présence d'une remise à juger. Semis `P-*`, joué et
 effacé dans le même tick.
@@ -1917,13 +1917,13 @@ effacé dans le même tick.
 **BEFORE (sol)** — `10 | 6 | – | 4 | 3`.
 
 **ACTION ① — semis** : `Material-QR ▸ QR-Verfolgung ▸ ↩ Zurücknehmen / Details ▸ ➡ Materialausgabe starten`,
-champs relus à leur `value` : `T12-C · 1 · ÜBERGABEART=depot · Alex Nguefack · ZUSTAND BEI AUSGABE=einsatzbereit
+champs relus à leur `value` : `T12-C · 1 · ÜBERGABEART=depot · Pezun Kufof · ZUSTAND BEI AUSGABE=einsatzbereit
 · FOTO DES ABLAGEORTS=P-N258-ablageort.png`. Le bouton `✓ Ausgabe verbindlich buchen` naît **`disabled: true`**
 et ne s'ouvre qu'une fois la photo jointe ; le placeholder de Menge dit `max 4` (= le `VERFÜGBAR` du sol) ;
 Alex n'étant pas planifié sur T12-C, le champ `WARUM NICHT EIN EINGEPLANTER? (PFLICHT)` apparaît et exige
-son motif. → `MENGE DRAUSSEN 6→7`, `ECHTZEIT (29)→(30)`, ligne neuve `1 · Alex Nguefack · T12-C · UNTERWEGS`.
+son motif. → `MENGE DRAUSSEN 6→7`, `ECHTZEIT (29)→(30)`, ligne neuve `1 · Pezun Kufof · T12-C · UNTERWEGS`.
 
-**ACTION ② — LE REFUS, PAR L'ÉCRAN DE L'HOMME** (`MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material`).
+**ACTION ② — LE REFUS, PAR L'ÉCRAN DE L'HOMME** (`MITARBEITER-ANSICHT ▸ Pezun Kufof ▸ Material`).
 **La réponse à la question de la file, lue au `<select>`** : le formulaire de refus **PORTE** un état —
 `einsatzbereit · gebraucht · beschaedigt · unvollstaendig · defekt` — au-dessus des trois issues
 `✓ Alles annehmen · ◐ Nur teilweise … · ✗ Ablehnen`. Choisi `defekt` → le champ
@@ -1977,7 +1977,7 @@ Sonde `prompt`/`confirm`/`alert` armée AVANT, restée VIDE, retirée dans le ti
 **BEFORE (état A)** — `ECHTZEIT (29)` · KPI `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)`
 `Bestand & Radar` : `10 Stück | 6 | – | 4 | 3`
 Aperçu, lignes de l'article : `4 | Lager | — | — | Rückgabe | 18.08.2026 | zurück im Lager` ·
-`6 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 18.08.2026 | zugewiesen` ·
+`6 | Pezun Kufof | T12-C | Pezun Kufof | Ausgabe (Depot) | 18.08.2026 | zugewiesen` ·
 2 lignes `Plan (Mosaik)` (`3 bei Mitarbeiter` 17.02.2027, `0 im Lager` 15.02.2027).
 **Aucune ligne `defekt`** — et c'est exact : `DEFEKT` vaut `–`.
 
@@ -1992,7 +1992,7 @@ Aperçu, lignes de l'article : `4 | Lager | — | — | Rückgabe | 18.08.2026 |
 |---|---|---|---|---|---|
 | ligne DEFEKT (**neuve**) | **1** | Lager | Rückgabe | **19.08.2026** | **`defekt`** |
 | ligne LAGER | **4** | Lager | Rückgabe | **18.08.2026** | **`zurück im Lager`** |
-| ligne draußen | 5 | Alex Nguefack | Ausgabe (Depot) | 18.08.2026 | `zugewiesen` |
+| ligne draußen | 5 | Pezun Kufof | Ausgabe (Depot) | 18.08.2026 | `zugewiesen` |
 
 `Bestand & Radar` : `10 | 5 | 1 | 4 | 3`. **Somme des lignes = 4 + 1 + 5 = 10 = Bestand.**
 AVANT le correctif, la même mesure donnait UNE ligne `4 … DEFEKT` et une somme de **9**.
@@ -2025,7 +2025,7 @@ quantité de `artikelStand.defekt` ; le filtre `defekt` rend cette ligne ; la so
 l'article vaut le `Bestand` à chaque état.
 **UNEXPECTED_CHANGES** — **aucun**. Témoins immobiles sur le bundle neuf : `ARTIKEL IM LAGER 25`,
 `AKTUELL DRAUSSEN 6`, `UNTER MINDEST 0`, `LAGERWERT 600,00 €`, `INVENTAR (25)`, et les 6 pièces du
-n°258 chez Alex Nguefack rendues intactes. Console **0 erreur** ; réseau **1 315 requêtes
+n°258 chez Pezun Kufof rendues intactes. Console **0 erreur** ; réseau **1 315 requêtes
 `/rest/v1/`, toutes `2xx`, zéro 4xx/5xx**, dont **6 écritures et pas une de plus** :
 `state:material` v82→83 · `state:notifv2` v746→747 · `state:material` v83→84 ·
 `state:notifv2` v747→748 · `state:material` v84→85 · `state:material` v85→86.
@@ -2044,7 +2044,7 @@ Objet jetable : `FINALTEST Funkgerät` (`M-4C3708`, bestand 5) sur `T12-B`.
 | `ECHTZEIT-ÜBERSICHT — MATERIAL` | **(29)** lignes |
 | KPI du suivi | `1 ARTIKEL DRAUSSEN · 1 BAUSTELLE MIT MATERIAL · 6 MENGE DRAUSSEN · 0 ÜBERFÄLLIG` |
 | `FINALTEST Funkgerät` | `5 \| Lager \| — \| — \| Rückgabe \| 19.08.2026 \| ZURÜCK IM LAGER` |
-| `P-TEST40-Kegel` (dehors) | `6 \| Alex Nguefack \| T12-C \| Alex Nguefack \| Ausgabe (Depot) \| ZUGEWIESEN` |
+| `P-TEST40-Kegel` (dehors) | `6 \| Pezun Kufof \| T12-C \| Pezun Kufof \| Ausgabe (Depot) \| ZUGEWIESEN` |
 | `RÜCKGABEN OFFEN` | (1) |
 
 ### ACTION
@@ -2052,19 +2052,19 @@ Deux Ausgaben par la vraie porte (`📦 Artikel ▸ Ausgeben / Zurücknehmen ▸
 starten`), champs relus à leur `value`, bouton né `disabled: true` jusqu'au motif obligatoire
 « Warum NICHT ein Eingeplanter? » :
 
-1. `T12-B` · Menge **2** · `direkt` · **Bertil Bornemann** · `einsatzbereit` · « P-N264 Kampagnenkontrolle »
-2. `T12-B` · Menge **1** · `direkt` · **Chris Tekoh** · `einsatzbereit` · « P-N264 … zweiter Traeger »
+1. `T12-B` · Menge **2** · `direkt` · **Joris Fernbach** · `einsatzbereit` · « P-N264 Kampagnenkontrolle »
+2. `T12-B` · Menge **1** · `direkt` · **Fafones Sukava** · `einsatzbereit` · « P-N264 … zweiter Traeger »
 
 ### AFTER (état B — LE VERDICT)
 | écran | valeur |
 |---|---|
 | `ECHTZEIT-ÜBERSICHT` | **(31)** — deux lignes là où il y en avait une |
-| ligne 1 | `📦 FINALTEST Funkgerät \| **1** \| Chris Tekoh \| T12-B \| Chris Tekoh \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
-| ligne 2 | `📦 FINALTEST Funkgerät \| **2** \| Bertil Bornemann \| T12-B \| Bertil Bornemann \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
+| ligne 1 | `📦 FINALTEST Funkgerät \| **1** \| Fafones Sukava \| T12-B \| Fafones Sukava \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
+| ligne 2 | `📦 FINALTEST Funkgerät \| **2** \| Joris Fernbach \| T12-B \| Joris Fernbach \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
 | ligne LAGER | `📦 FINALTEST Funkgerät \| 2 \| Lager \| — \| — \| Ausgabe \| 19.08.2026 \| IM LAGER` |
 | KPI | `2 · 2 · 9 · 0` — la répartition ne crée ni article, ni chantier, ni pièce |
-| contre-épreuve, même écran | `P-TEST40-Kegel \| 6 \| Alex Nguefack \| T12-C` — **UNE** ligne, un seul porteur |
-| second écran | `MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material` → `NOCH BEI MIR (1)` · `P-TEST40-Kegel · **6** · 🚧 T12-C · 🕒 seit **14.08.2026, 09:23**` |
+| contre-épreuve, même écran | `P-TEST40-Kegel \| 6 \| Pezun Kufof \| T12-C` — **UNE** ligne, un seul porteur |
+| second écran | `MITARBEITER-ANSICHT ▸ Pezun Kufof ▸ Material` → `NOCH BEI MIR (1)` · `P-TEST40-Kegel · **6** · 🚧 T12-C · 🕒 seit **14.08.2026, 09:23**` |
 
 **EXPECTED_CHANGES** — deux lignes au lieu d'une, `1 + 2 + 2 = 5` = le bestand (invariant
 MATERIAL), compteur `(29) → (31)`, aucune valeur du Kegel touchée.
@@ -2078,7 +2078,7 @@ annulé.
 
 ### ÉTAT INTERMÉDIAIRE — LE PREMIER CORRECTIF N'A PAS TENU L'ÉCRAN
 Chunk `index-B6lhuXa_.js` (Version `a0f492b5-5939-4ab1-82a5-8f60e5e2dda9`), banc 14/14 vert :
-l'aperçu a rendu `(30)` et **UNE** ligne `FINALTEST Funkgerät \| 3 \| Chris Tekoh \| T12-B` —
+l'aperçu a rendu `(30)` et **UNE** ligne `FINALTEST Funkgerät \| 3 \| Fafones Sukava \| T12-B` —
 la ligne du défaut, mot pour mot. Cause lue au `🕓 Journal`, pas devinée : quatre Ausgaben
 **STORNIERT** du 18.08 (`23:41 · 2 Bertil`, `23:42 · 1 Chris`, `23:58 · 1 Chris`,
 `23:59 · 1 Bertil`) dont les `STORNO-RÜCKBUCHUNG` sont bookées par le LAGER
@@ -2089,7 +2089,7 @@ ajoutée : `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le mê
 ### SOL RENDU
 `✕ Ganze Position stornieren` (n°261, re-joué sur le bundle neuf) : la boîte annonce
 `FINALTEST Funkgerät · 3 Stück · T12-B` · `⚠ Betrifft die GANZE Position` · `2× Ausgabe:` ·
-`• 19.08.2026, 02:40 · 1 · Chris Tekoh` · `• 19.08.2026, 02:40 · 2 · Bertil Bornemann`,
+`• 19.08.2026, 02:40 · 1 · Fafones Sukava` · `• 19.08.2026, 02:40 · 2 · Joris Fernbach`,
 Grund obligatoire, bouton né `disabled: true`. Après : `ECHTZEIT (29)`, KPI `1 · 1 · 6 · 0`,
 `FINALTEST Funkgerät 5 \| Lager \| ZURÜCK IM LAGER` (`5 im Lager` sur sa carte),
 `P-TEST40-Kegel · 4 im Lager · 6 draußen`, `RÜCKGABEN OFFEN (1)` — état A à l'identique.
@@ -2156,7 +2156,7 @@ ce qu'il n'a jamais pris.
 * **VOISIN RE-JOUÉ (n°264, que le refactor rendait STALE)** : `ECHTZEIT (31)` rend toujours DEUX
   lignes — `1 · T14-MA-C · T10-BAU-CONFIRM · ZUGEWIESEN` et `2 · T14-MA-B · … · ZUGEWIESEN` —
   plus `2 · Lager · IM LAGER` : **1+2+2 = 5 = bestand** (invariant MATERIAL). Témoins immobiles :
-  `P-TEST40-Kegel 4 · Lager` et `6 · Alex Nguefack · T12-C · 14.08.2026 · ZUGEWIESEN`.
+  `P-TEST40-Kegel 4 · Lager` et `6 · Pezun Kufof · T12-C · 14.08.2026 · ZUGEWIESEN`.
 
 ### AFTER 3 — CE QUE LE SOL RENDU A RÉVÉLÉ : LE CORRECTIF AVAIT CRÉÉ UN DOUBLON
 `✕ Ganze Position stornieren` (boîte du n°261, re-jouée sur le bundle neuf : `FINALTEST Funkgerät ·
@@ -2186,7 +2186,7 @@ Même semis rejoué (2 → T14-MA-B, 1 → T14-MA-C, `T10-BAU-CONFIRM`) :
 
 ### UNEXPECTED_CHANGES
 Aucun sur les témoins de la campagne : `P-TEST40-Kegel` n'a pas bougé d'une pièce (4 im Lager /
-6 chez Alex Nguefack sur T12-C, `seit 14.08.2026`) à AUCUN des six états.
+6 chez Pezun Kufof sur T12-C, `seit 14.08.2026`) à AUCUN des six états.
 **UN CONSTAT NEUF, non corrigé à dessein (unité atomique)** : après le retour du matériel, les
 relances **restent** — T14-MA-B, T14-MA-C et la Disposition (« FINALTEST Funkgerät · 2 ·
 T10-BAU-CONFIRM — Einsatz beendet, Material noch draußen ») portent encore une demande de retour
@@ -2210,7 +2210,7 @@ jamais par un import manquant. Suite complète **523 fichiers / 8 077 tests vert
 | lieu | valeur lue |
 |---|---|
 | `Material-QR ▸ Übersicht` | `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 1` · `MENGE DRAUSSEN 6` · **`ÜBERFÄLLIG 0`** · `ECHTZEIT (29)` |
-| `RÜCKGABEN OFFEN (1)` | le seul témoin `P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Alex Nguefack` — **la position `FINALTEST Funkgerät · T10-BAU-CONFIRM` a disparu** |
+| `RÜCKGABEN OFFEN (1)` | le seul témoin `P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Pezun Kufof` — **la position `FINALTEST Funkgerät · T10-BAU-CONFIRM` a disparu** |
 | cloche Disposition | badge **78** · `FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — Einsatz beendet, Material noch draußen. Zurückholen oder Träger anschreiben.` (16 Min.) |
 | cloche T14-MA-B | badge **13** · `FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (34 Min.) |
 | cloche T14-MA-C | badge **7** · `FINALTEST Funkgerät · 1 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (20 Min.) |
@@ -2292,7 +2292,7 @@ un `import('/src/…')` console, qui fabriquerait une seconde instance.
 
     Leitstand ▸ Belege & Konten   FREIGEGEBEN — BELEG FEHLT (1) · BELEG ERHALTEN — PRÜFUNG (1) · ABGESCHLOSSEN (0)
     Anfragen ▸ en-tête           6,98 € bisher diesen Monat · 11,39 € hochgerechnet
-    Konten (4)                   dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €
+    Konten (4)                   enno-sandmark −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €
     Cloche T4-MA-STORNO          aria-label="Benachrichtigungen (37)" · ZU ERLEDIGEN 35 · 0 ligne « Tankbeleg »
     state:notifv2                v764 · 354 entrées · 0 id `ks-beleg-mahnung:` · 0 id `beleg-fehlt:`
     state:fuelreq                v67 · 4 anfragen / 5 transaktionen / 5 belege
@@ -2565,13 +2565,13 @@ chunk de sortie `index-rX2WSb4-.js` (Version ID `abc1b79d-5d55-46ab-bea6-4db9511
 
 **BEFORE** — `state:notifv2` **v776**, **354** messages.
 · `material_ausgegeben` : **27**, chez **6 destinataires** —
-`ma:74mhuf0` 8 · `ma:alex-nguefack` 8 · `ma:bertil-bornemann` 4 ·
-`ma:chris-tekoh` 3 · `ma:3r9br6e` 2 · `ma:qj97n7h` 2.
+`ma:74mhuf0` 8 · `ma:pezun-kufof` 8 · `ma:joris-fernbach` 4 ·
+`ma:fafones-sukava` 3 · `ma:3r9br6e` 2 · `ma:qj97n7h` 2.
 · `material_bestand_niedrig` : **2** — `material-bestand:8437e1c3…`
 « P-TEST40-Kegel: Bestand 2, Mindestbestand 3 » et `material-bestand:95212e15…`
 « FINALTEST Funkgerät: Bestand 2, Mindestbestand 3 ».
 · `state:material` **v98**, 54 mouvements, 25 articles ; `RÜCKGABEN OFFEN (1)` :
-`P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Alex Nguefack`.
+`P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Pezun Kufof`.
 · Cloche de T14-MA-B : `ZU ERLEDIGEN` **12**, dont `2× Material übernommen`.
 
 **ACTION** — déploiement du correctif, puis UN chargement de l'app en
@@ -2580,7 +2580,7 @@ Administrator (aucun geste métier, aucune écriture volontaire) : la sentinelle
 
 **AFTER** — `state:notifv2` **v778**, **333** messages (**−21**).
 · `material_ausgegeben` : **8**, chez **UN SEUL** destinataire —
-`ma:alex-nguefack` (les mêmes 8 ids qu'avant, à la lettre).
+`ma:pezun-kufof` (les mêmes 8 ids qu'avant, à la lettre).
 · `material_bestand_niedrig` : **0**.
 · Cloche de T14-MA-B : `ZU ERLEDIGEN` **10**, `Material übernommen` absent.
 
@@ -2599,7 +2599,7 @@ VERFÜGBAR 5 · MINDEST 3` et `P-TEST40-Kegel · GESAMT 10 · DRAUSSEN 6 ·
 VERFÜGBAR 4 · MINDEST 3`. Les deux avis affirmaient bien un fait devenu faux —
 et aucun article réellement sous son seuil n'a perdu le sien.
 
-**TÉMOIN QUI DEVAIT SURVIVRE** — Alex Nguefack porte encore 6 `P-TEST40-Kegel`
+**TÉMOIN QUI DEVAIT SURVIVRE** — Pezun Kufof porte encore 6 `P-TEST40-Kegel`
 sur `T12-C` : ses 8 avis de remise (non signés, d'avant le correctif) sont
 INTACTS. C'est la loi du balayage tenue à la lettre : un avis qu'on ne sait pas
 rattacher ne tombe que si son destinataire n'a plus AUCUNE obligation.
@@ -2615,7 +2615,7 @@ porte sur ce que le tick précédent n'avait pas pu lire.
 BEFORE (repère du 19.08 04:36 / 02:14, chunk index-BnEeSyBk.js)
   cloche T14-MA-C            badge 6 · ZU ERLEDIGEN 6
                              = 2× Material übernommen + 3× Neue Schicht + 1× NICHT durchgeführt
-  cloche Alex Nguefack       (non relevée à cette date ; KV = 8 avis)
+  cloche Pezun Kufof       (non relevée à cette date ; KV = 8 avis)
   cloche Materialwirtschaft  (non relevée ; Disposition portait 2× Mindestbestand unterschritten)
   cloche Disposition         badge 77 · ZU ERLEDIGEN 40 · 2× Mindestbestand unterschritten
 
@@ -2625,7 +2625,7 @@ ACTION  aucune. Lecture seule : ouverture des cloches, filtre `Alle`, dépliage
 
 AFTER (19.08 07:26-07:31, chunk index-rX2WSb4-.js)
   cloche T14-MA-C            badge 4 · ZU ERLEDIGEN 4 · Material übernommen 0
-  cloche Alex Nguefack       badge 12 = 8× Material übernommen + 4× INFOS
+  cloche Pezun Kufof       badge 12 = 8× Material übernommen + 4× INFOS
   cloche Materialwirtschaft  badge 9  = ZU ERLEDIGEN 8 + INFOS 1 · Mindestbestand 0
   cloche Disposition         badge 75 · ZU ERLEDIGEN 38 · Mindestbestand 0
 
@@ -3180,12 +3180,12 @@ RESTORE  02:10:29.434Z  set(…, blocks: []) → serveur relu OCTET POUR OCTET l
 
 ```
 BEFORE   serveur : 69 entrées (v95, 15 748 o)
-         écran   : "Alain Pierre Nguemnang" → "— noch keine Nachrichten —"
+         écran   : "Mikep Kabuza Vegula" → "— noch keine Nachrichten —"
                    badge "Mitteilungen 1" · onglet "Allgemein 1"
 ACTION   02:11:23.636Z  set(state:msgs, [...69, {id:"P-N283-FERN-MSG",
-                        maId:"alain-pierre-nguemnang", from:"ma", topic:"allgemein",
+                        maId:"mikep-kabuza-vegula", from:"ma", topic:"allgemein",
                         text:"P-N283-FERN-CHAT — …", ts:…, rd:false, rm:true}])   → 70
-AFTER    écran   : "Alain Pierre Nguemnang" EN TÊTE DE LISTE,
+AFTER    écran   : "Mikep Kabuza Vegula" EN TÊTE DE LISTE,
                    "P-N283-FERN-CHAT — Nachricht von e…", daté "20.08."
          serveur : la ligne revient avec rd: TRUE
 EXPECTED_CHANGES    le fil remonte en tête et porte le texte
@@ -3194,7 +3194,7 @@ UNEXPECTED_CHANGES  DEUX, tous deux EXPLIQUÉS ET CONFORMES :
                     (b) le serveur porte rd:true alors que j'ai écrit rd:false.
                     Même cause, lue au code : App.jsx l.5255-5257, useEffect
                     [sel, msgs.length] — un fil OUVERT marque ses messages lus puis
-                    réécrit la clé. Le fil "alain-pierre-nguemnang" était le premier
+                    réécrit la clé. Le fil "mikep-kabuza-vegula" était le premier
                     de la liste, donc sélectionné. Le compteur compte les NON LUS :
                     il a raison. Ce n'est pas un défaut, c'est la boucle complète
                     arrivée distante → rendu → réaction locale → réécriture.
@@ -3443,13 +3443,13 @@ pas de l'image.
 ## TEST 61 — UMBUCHUNG A → B · 20.08.2026 · `P-K61-20260820-001` / `-002`
 
 **BEFORE** — `P-TEST40-Kegel` : **4 im Lager · 6 draußen**, les 6 sur `T12-C`
-(porteur `Alex Nguefack`). KPI `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1
+(porteur `Pezun Kufof`). KPI `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1
 · MENGE DRAUSSEN 6 · ÜBERFÄLLIG 0`. `RÜCKGABEN OFFEN (1)`. Journal **56**.
 
 **ACTION** — ① `transferBuchen` 2 pcs `T12-C → T12-A`, destinataire planifié
 `T4-MA-STORNO` ; ② confirmation de réception par le porteur ; ③
 `transferBuchen` 2 pcs `T12-A → T12-C`, destinataire NON planifié
-`Alex Nguefack` + motif d'écart ; ④ confirmation par `Alex Nguefack`.
+`Pezun Kufof` + motif d'écart ; ④ confirmation par `Pezun Kufof`.
 
 **AFTER (après ①)** — T12-C **4**, T12-A **2**, Lager **4**, MENGE DRAUSSEN
 **6**, BAUSTELLEN **2**, `RÜCKGABEN OFFEN (2)`, Journal **58**.
@@ -3646,7 +3646,7 @@ nul sur la preuve voisine. Vérifié après coup : la carte du `n°293` est
 |---|---|
 | `P-TEST40-Kegel` | **4 im Lager · 6 draußen** · `Bestand gesamt: 10` |
 | `T12-A` | **0** (`Lager` · `IM LAGER`) |
-| `T12-C` | 3 `BEI MITARBEITER` (T4-MA-STORNO) + 1 `ZUGEWIESEN` (T4-MA-STORNO) + 5 `ZUGEWIESEN` (Alex Nguefack) |
+| `T12-C` | 3 `BEI MITARBEITER` (T4-MA-STORNO) + 1 `ZUGEWIESEN` (T4-MA-STORNO) + 5 `ZUGEWIESEN` (Pezun Kufof) |
 | KPI QR-Verfolgung | `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN · 0 ÜBERFÄLLIG` |
 | `Übergabe` ouvertes | **0** (filtre « Ausgabe in Prüfung » : 0 ligne sur 30) |
 | vue MA `T4-MA-STORNO` | `1 offene Positionen · 1 Teile bei dir · 1 Baustellen · 0 in Prüfung` · `MEIN VERLAUF (17)` |
@@ -3724,7 +3724,7 @@ Cas rare et instructif : la mutation n'est pas une écriture, c'est un
 |---|---|
 | `MaterialMaBereich` (T4-MA-STORNO) | badge `Material 1` · KPI `1 · 1 · 1 · 0` · `NOCH BEI MIR (1)` · `P-TEST40-Kegel · 1 · T12-C · seit 10:41` |
 | `MEIN VERLAUF` | **19** lignes, `mitgenommen · T12-C · 10:41` sans retour |
-| `echtzeitUebersicht` | `1 · T4-MA-STORNO · T12-C` **+** `5 · Alex Nguefack · T12-C` |
+| `echtzeitUebersicht` | `1 · T4-MA-STORNO · T12-C` **+** `5 · Pezun Kufof · T12-C` |
 | `RÜCKGABEN OFFEN` | `6 draußen · seit 20.08.2026` |
 | `artikelStand` | `4 im Lager · 6 draußen · gesamt 10` |
 
@@ -3738,8 +3738,8 @@ deploy` (31 fichiers, version `20c2e7ab-…`), rechargement, `script[src]` et
 |---|---|
 | `MaterialMaBereich` (T4-MA-STORNO) | badge **absent** · KPI **`0 · 0 · 0 · 0`** · **`NOCH BEI MIR (0)`** « ✓ Alles zurückgegeben » |
 | `MEIN VERLAUF` | **20** lignes — la neuve : `↩ zurückgebracht · T12-C · 1 · 20.08.2026, **10:45**` |
-| `echtzeitUebersicht` | **`6 · Alex Nguefack · T12-C`**, ligne `T4-MA-STORNO` disparue |
-| `MaterialMaBereich` (Alex Nguefack) | `NOCH BEI MIR (1)` · **`6`** · `T12-C` · `seit 07:45` · KPI `1 · **6** · 1 · 0` |
+| `echtzeitUebersicht` | **`6 · Pezun Kufof · T12-C`**, ligne `T4-MA-STORNO` disparue |
+| `MaterialMaBereich` (Pezun Kufof) | `NOCH BEI MIR (1)` · **`6`** · `T12-C` · `seit 07:45` · KPI `1 · **6** · 1 · 0` |
 | `RÜCKGABEN OFFEN` | `6 draußen · seit 20.08.2026` — **inchangé** |
 | `artikelStand` | `4 im Lager · 6 draußen · gesamt 10` — **inchangé** |
 
@@ -3762,7 +3762,7 @@ interdite. Aucun `P-*` créé ce tick, **rien à nettoyer**.
 ## STATE-DIFF — `n°290` re-mesure · le transfert qui re-date les deux bouts — 20.08.2026
 
 Corrélation **`P-n290-20260820-001`** · build `index-DNwK51yk.js` · profils
-Geschäftsführung (Lager) et Mitarbeiter-Ansicht › Alex Nguefack.
+Geschäftsführung (Lager) et Mitarbeiter-Ansicht › Pezun Kufof.
 
 **BEFORE (état A)**
 · `Material-QR ▸ RÜCKGABEN OFFEN (1)` : `P-TEST40-Kegel · T12-C · 6 draußen ·
@@ -3776,13 +3776,13 @@ seit 20.08.2026` · `👤 zuletzt bei T4-MA-STORNO`
 
 **ACTION**
 `⇄ Transferieren` (Material-QR ▸ RÜCKGABEN OFFEN) : `T12-C → T12-B`, **2**
-pièces, Empfänger `Alex Nguefack`, Zustand `einsatzbereit`, Grund
+pièces, Empfänger `Pezun Kufof`, Zustand `einsatzbereit`, Grund
 `P-n290-20260820-001 …`, motif d'écart obligatoire renseigné (Alex n'est pas
 planifié sur T12-B — refus mesuré puis levé par le motif).
 
 **AFTER (état B)**
 · `RÜCKGABEN OFFEN (**2**)` : `T12-C · **4** draußen · seit 20.08.2026` **puis**
-`T12-B · **2** draußen · seit 20.08.2026 · 👤 zuletzt bei **Alex Nguefack**`
+`T12-B · **2** draußen · seit 20.08.2026 · 👤 zuletzt bei **Pezun Kufof**`
 · KPI : `1 ARTIKEL · **2** BAUSTELLEN · **6** MENGE DRAUSSEN · 0 ÜBERFÄLLIG`
 · MA Alex : `NOCH BEI MIR (**2**)` · `4 · T12-C · 🕒 **08:24**` +
 `2 · T12-B · 🕒 **12:26**` · `MEIN VERLAUF (**18**)` · badge = **2**
@@ -3804,7 +3804,7 @@ reste `6` (pas de création), `ÜBERFÄLLIG` reste `0`, `ARTIKEL DRAUSSEN` reste
 `RÜCKGABEN OFFEN`, le `RÜCKGABE-RADAR` reste `(0)`.
 **Un changement attendu ailleurs, et qui a bien eu lieu** : la puce
 « 👤 zuletzt bei » de la position T12-C passe de `T4-MA-STORNO` à
-`Alex Nguefack` après la Rückumbuchung — c'est `letzterEmpfaenger` (le `n°294`,
+`Pezun Kufof` après la Rückumbuchung — c'est `letzterEmpfaenger` (le `n°294`,
 ouvert), qui nomme le dernier **destinataire** et non le porteur. Consigné ici
 pour que la ligne `P2` l.145 sache que ce champ **bouge** avec les transferts.
 
@@ -3834,7 +3834,7 @@ le code comme seule variable.
 
 **BEFORE** — chunk `index-BMq-Zt_M.js` (mesuré 13:50, capture `n295-01`) :
   · Lager `RÜCKGABEN OFFEN` : « 6 draußen · 👤 noch bei **T4-MA-STORNO · 1**
-    · 👤 noch bei **Alex Nguefack · 5** »
+    · 👤 noch bei **Pezun Kufof · 5** »
   · ECHTZEIT-ÜBERSICHT : « 1 · T4-MA-STORNO · zugewiesen » + Alex 2 + 3
   · carte MA d'Alex : « NOCH BEI MIR (1) · P-TEST40-Kegel · **6** », KPI
     « 1 offene Positionen · **6 Teile bei dir** · 1 Baustellen »
@@ -3843,14 +3843,14 @@ le code comme seule variable.
 **ACTION** — déploiement du correctif `n°295` (aucun geste métier joué).
 
 **AFTER** — chunk `index-BOzQvyj0.js` (captures `n295-02`, `n295-03`) :
-  · Lager : « 6 draußen · seit 20.08.2026 · 👤 noch bei **Alex Nguefack · 6** »,
+  · Lager : « 6 draußen · seit 20.08.2026 · 👤 noch bei **Pezun Kufof · 6** »,
     KPI « 1 Artikel draußen · 1 Baustellen · **6 Menge draußen** · 0 Überfällig »
   · ECHTZEIT-ÜBERSICHT : « **2** · Alex · T12-C · UNTERWEGS » + « **2** · Alex ·
     T12-B · UNTERWEGS » + « **4** · Alex · T12-C · ZUGEWIESEN » → 2 + 4 = 6 sur
     T12-C, T4-MA-STORNO n'y figure plus
   · carte MA d'Alex : « NOCH BEI MIR (1) · P-TEST40-Kegel · **6** · 🚧 T12-C ·
     🕒 seit 20.08.2026, 08:24 », KPI « **6 Teile bei dir** »
-  · contact : « 💬 WhatsApp **Alex Nguefack** » → `wa.me/491635136353`, texte
+  · contact : « 💬 WhatsApp **Pezun Kufof** » → `wa.me/491635136353`, texte
     juste (surface du n°294, re-mesurée : voisin non regressé)
 
 **EXPECTED_CHANGES** : le nom de T4-MA-STORNO quitte la ligne et l'aperçu ; la
@@ -3874,13 +3874,13 @@ par une VRAIE bascule, pas par une lecture statique.
     `4 Alex ZUGEWIESEN` = **6** ; plus `2 Alex T12-B UNTERWEGS` (Übergaben Depot
     `P-n290-20260820-001`, non confirmées) ; `4 Lager — Rückgabe ZURÜCK IM LAGER`
   · `RÜCKGABEN OFFEN (1)` = « 6 draußen · seit 20.08.2026 · noch bei
-    **Alex Nguefack · 6** » — **un seul porteur nommé**
+    **Pezun Kufof · 6** » — **un seul porteur nommé**
   · KPI : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN ·
     0 ÜBERFÄLLIG`
   · carte MA **T14-MA-B** : KPI `0 · 0 · 0 · 0`, `NOCH BEI MIR (0)`
     « ✓ Alles zurückgegeben », `MEIN VERLAUF (4)`, **pas de badge d'onglet**
   · cloche **T14-MA-B** : `ZU ERLEDIGEN` **9**, **aucun avis matériel**
-  · carte MA **Alex Nguefack** : KPI `1 · 6 · 1 · 0`, « **6** · 🚧 T12-C ·
+  · carte MA **Pezun Kufof** : KPI `1 · 6 · 1 · 0`, « **6** · 🚧 T12-C ·
     🕒 seit 20.08.2026, **08:24** »
   · feuille de l'unité 3 : « 🚫 *Diese QR-Einheit ist bereits im Lager* »
 
@@ -3895,7 +3895,7 @@ bouton `disabled` mesuré), note `P-RT149-20260820-001 …`. **15:35**
   · `ECHTZEIT-ÜBERSICHT` **(32)** ; T12-C = `1 · **T14-MA-B** · ZUGEWIESEN` +
     `2 Alex UNTERWEGS` + `4 Alex ZUGEWIESEN` = **7 = MENGE DRAUSSEN**
   · `RÜCKGABEN OFFEN (1)` = « **7 draußen** · noch bei **T14-MA-B · 1** ·
-    noch bei **Alex Nguefack · 6** » + « 📵 T14-MA-B — KEINE KONTAKTDATEN
+    noch bei **Pezun Kufof · 6** » + « 📵 T14-MA-B — KEINE KONTAKTDATEN
     HINTERLEGT » (le contact par porteur du `n°294`, branche « sans contact »)
   · carte MA **T14-MA-B** : KPI `1 · 1 · 1 · 0`, `NOCH BEI MIR (1)` =
     « **1** · 🚧 T12-C · **🕒 seit 20.08.2026, 15:35** », `MEIN VERLAUF (5)`,
@@ -3913,7 +3913,7 @@ pas par T14-MA-B** — c'est exactement le cas du `n°295`. **15:39**
 **AFTER (A′)** — **identique à A, valeur par valeur**
   · article : **4 im Lager · 6 draußen** · `ECHTZEIT` **(31)** · KPI
     `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)` = « 6 draußen · noch bei
-    **Alex Nguefack · 6** », **la ligne T14-MA-B a disparu**
+    **Pezun Kufof · 6** », **la ligne T14-MA-B a disparu**
   · carte MA **T14-MA-B** : KPI `0 · 0 · 0 · 0`, `NOCH BEI MIR (0)`
     « ✓ Alles zurückgegeben », badge d'onglet **effacé**
   · cloche **T14-MA-B** : `ZU ERLEDIGEN` **9** — l'avis « Material übernommen »
@@ -4040,21 +4040,21 @@ pictogramme inchangé.
 **BEFORE**
 - `P-TEST40-Kegel` (`M-DAFD86`, bestand **10**) : `4 im Lager · 6 draußen`
 - KPI `Material-QR ▸ 📊 Übersicht` : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN · **0 ÜBERFÄLLIG**`
-- `RÜCKGABEN OFFEN (1)` : « 📦 P-TEST40-Kegel · 🚧 T12-C · 6 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 6 »
+- `RÜCKGABEN OFFEN (1)` : « 📦 P-TEST40-Kegel · 🚧 T12-C · 6 draußen · seit 20.08.2026 · 👤 noch bei Pezun Kufof · 6 »
 - `🤖 VORSCHLÄGE DES RADARS (0)` — « Keine offenen Vorschläge — alles im grünen Bereich. »
 - `Material ▸ Bestand & Radar` : `RÜCKGABE-RADAR (0)`
 - `state:material` **v133**, `state:notifv2` **v889**
 
 **ACTION**
-1. Ausgabe `T6-BAU-AUSFALL` · **2** · `Alain Pierre Nguemnang` (motif d'écart exigé et fourni)
-2. Ausgabe `T6-BAU-AUSFALL` · **1** · `Azem Alija` (idem)
+1. Ausgabe `T6-BAU-AUSFALL` · **2** · `Mikep Kabuza Vegula` (motif d'écart exigé et fourni)
+2. Ausgabe `T6-BAU-AUSFALL` · **1** · `Litun Niris` (idem)
 3. lecture de la carte `rueckgabe_faellig`, du radar, des KPI
 4. Rückgabe `T6-BAU-AUSFALL` · **3**, ouverte par `✓ Rückgabe-Prozess öffnen · 3` **de la carte elle-même**
 
 **AFTER (au pic, avant nettoyage)**
 - `1 im Lager · 9 draußen` — `10 = 1 + 9`
 - KPI : `1 · **2** · **9** · **1 ÜBERFÄLLIG**`
-- `RÜCKGABEN OFFEN (2)` : la ligne semée porte `⏰ ÜBERFÄLLIG`, « 3 draußen · seit 20.08.2026 · 👤 noch bei Azem Alija · 1 · 👤 noch bei Alain Pierre Nguemnang · 2 » + « 📵 AZEM ALIJA — KEINE KONTAKTDATEN HINTERLEGT »
+- `RÜCKGABEN OFFEN (2)` : la ligne semée porte `⏰ ÜBERFÄLLIG`, « 3 draußen · seit 20.08.2026 · 👤 noch bei Litun Niris · 1 · 👤 noch bei Mikep Kabuza Vegula · 2 » + « 📵 LITUN NIRIS — KEINE KONTAKTDATEN HINTERLEGT »
 - `🤖 VORSCHLÄGE DES RADARS (2)` : `rueckgabe_faellig` + `nachbestellen`
 - `RÜCKGABE-RADAR (1)` : « P-TEST40-Kegel · 3 draußen (T6-BAU-AUSFALL · **seit 20.08.26**) »
 - `NACHBESTELL-RADAR (1)` : « Verfügbar 1 < Mindest 3 — fehlen 2 Stück · 9 draußen »
@@ -4065,7 +4065,7 @@ pictogramme inchangé.
 **EXPECTED_CHANGES** — `+3` dehors puis `−3` ; `BAUSTELLEN MIT MATERIAL` 1→2→1 ; `ÜBERFÄLLIG` 0→1→0 ; les deux radars allumés puis éteints ; `state:material` v133→**v137** (4 écritures), `state:notifv2` v889→**v900** (11).
 
 **UNEXPECTED_CHANGES** — **AUCUN.**
-- La position voisine `T12-C` est restée **mot pour mot** identique aux trois états, y compris pendant que le radar comptait `1 ÜBERFÄLLIG` : « 6 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 6 ».
+- La position voisine `T12-C` est restée **mot pour mot** identique aux trois états, y compris pendant que le radar comptait `1 ÜBERFÄLLIG` : « 6 draußen · seit 20.08.2026 · 👤 noch bei Pezun Kufof · 6 ».
 - `ARTIKEL DRAUSSEN` est resté **1** au pic (même article, deux chantiers) — le compteur ne s'est pas laissé tromper par la seconde position.
 - **Aucune autre clé du KV n'a été écrite** que `state:material` et `state:notifv2` : le geste Material n'a pas débordé sur un autre Bereich (règle de collision).
 - Verrou optimiste `version=eq.N` **chaîné sans trou** sur les 15 écritures — aucune écriture perdue.
@@ -4152,7 +4152,7 @@ entrée de Protokoll · le compte du salarié allégé de 2. **Toutes constatée
 
 **UNEXPECTED_CHANGES — UN, NOMMÉ, NON DÉGUISÉ.** La ligne « Plan (Mosaik) »
 `P-TEST40-Kegel · T12-C · 17.02.2027` est passée de
-`AUSGABE IN PRÜFUNG / STANDORT = Alex Nguefack` à
+`AUSGABE IN PRÜFUNG / STANDORT = Pezun Kufof` à
 **`BEI MITARBEITER / STANDORT = T14-MA-B`** — un homme qui a **tout rendu**
 le 20.08 à 15:39. Cause lue au code : `materialPlanStatus` l. 1049-1051 prend
 la dernière `ausgabe` de la Baustelle **sans vérifier qu'elle n'a pas été
@@ -4180,7 +4180,7 @@ de « je n'ai rien fait ».
    Mittwoch », STUNDEN `August 2026 · 7:30 h · 1 Einsätze · Gesamt 30:00 h`,
    ANTRÄGE « 🏖 Urlaub … erfasst von Administrator · ABGELEHNT », Kraftstoff
    `Verlauf ansehen (2)`, Check-in `🟢 Vor Ort gemeldet · 18.08.26` ;
- · `Alex Nguefack` : `1 offene Positionen · 4 Teile bei dir · 1 Baustellen ·
+ · `Pezun Kufof` : `1 offene Positionen · 4 Teile bei dir · 1 Baustellen ·
    0 in Prüfung`, `📦 P-TEST40-Kegel · 4 · T12-C · seit 20.08.2026, 08:40`,
    remise témoin `T12-B` encore ouverte (carte ÜBERGABE présente).
 
@@ -4258,7 +4258,7 @@ Journal réseau : `docs/AUTOPILOT/local/n304-reseau.txt`.
 `RÜCKGABE-RADAR (0)` · Material-QR KPI `1 · 1 · 4 · 0` · `RÜCKGABEN OFFEN (1)` · Journal **86** · Audit **(104)**.
 
 **ACTION 1 — semis** `P-N305-20260821-001` : transfert de **1** pièce `T12-C → T6-BAU-AUSFALL`
-(Empfänger `Alex Nguefack`, motif obligatoire + justification « non planifié »).
+(Empfänger `Pezun Kufof`, motif obligatoire + justification « non planifié »).
 **AFTER 1** (toujours l'ancien chunk) : `RÜCKGABE-RADAR (1)` — ligne « … `T6-BAU-AUSFALL · seit 21.08.26` », **sans
 motif**, sous un texte qui exige 7 jours · KPI `1 · 2 · 4 · **1**` · `RÜCKGABEN OFFEN (2)` · Journal **88**.
 **EXPECTED_CHANGES** : +1 position dehors sur une Baustelle finie, +1 überfällig, +2 mouvements. **Tous observés.**
@@ -4296,8 +4296,8 @@ n'est partie en production (**779** appels réseau, **tous `GET`**). Le seul cha
       P-TEST40-Kegel | 3 | T14-MA-B      | T12-C | —             | Plan (Mosaik)   | 17.02.2027 | BEI MITARBEITER
       P-TEST40-Kegel | 0 | Lager         | T12-A | —             | Plan (Mosaik)   | 15.02.2027 | IM LAGER
       P-TEST40-Kegel | 6 | Lager         | —     | —             | Rückgabe        | 21.08.2026 | ZURÜCK IM LAGER
-      P-TEST40-Kegel | 4 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
-      P-TEST40-Kegel | 2 | Alex Nguefack | T12-B | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
+      P-TEST40-Kegel | 4 | Pezun Kufof | T12-C | Pezun Kufof | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
+      P-TEST40-Kegel | 2 | Pezun Kufof | T12-B | Pezun Kufof | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
       KPI : 1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 4 MENGE DRAUSSEN · 0 ÜBERFÄLLIG
 
     Material ▸ Woche (bearbeiten), KW 07 · 15.02-21.02.27 (lu à input.placeholder / select) :
@@ -4315,26 +4315,26 @@ chunk `index-BnxFKHir.js`, Version Cloudflare `5095cdca-c5e7-4c80-b8ff-246db0287
 ### AFTER — chunk `index-BnxFKHir.js`, même profil, 21.08 ~02:55
 
     Material-QR ▸ Übersicht :
-      P-TEST40-Kegel | 3 | Alex Nguefack | T12-C | —             | Plan (Mosaik)   | 17.02.2027 | BEI MITARBEITER
+      P-TEST40-Kegel | 3 | Pezun Kufof | T12-C | —             | Plan (Mosaik)   | 17.02.2027 | BEI MITARBEITER
       P-TEST40-Kegel | 0 | Lager         | T12-A | —             | Plan (Mosaik)   | 15.02.2027 | IM LAGER
       P-TEST40-Kegel | 6 | Lager         | —     | —             | Rückgabe        | 21.08.2026 | ZURÜCK IM LAGER
-      P-TEST40-Kegel | 4 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
-      P-TEST40-Kegel | 2 | Alex Nguefack | T12-B | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
+      P-TEST40-Kegel | 4 | Pezun Kufof | T12-C | Pezun Kufof | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
+      P-TEST40-Kegel | 2 | Pezun Kufof | T12-B | Pezun Kufof | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
       KPI : 1 · 1 · 4 · 0
       RÜCKGABEN OFFEN (1) : P-TEST40-Kegel · T12-C · 4 draußen · seit 20.08.2026
-                            👤 noch bei Alex Nguefack · 4   (lien 💬 → wa.me/491635136353)
+                            👤 noch bei Pezun Kufof · 4   (lien 💬 → wa.me/491635136353)
 
     Material ▸ Woche (bearbeiten), KW 07 :
       bloc 01 T12-A : Automatisch: im Lager          | ph "Lager"          (INCHANGÉ)
       bloc 01 T12-A : Automatisch: nicht im Bestand  | ph "—"              (INCHANGÉ)
-      bloc 03 T12-C : Automatisch: bei Mitarbeiter   | ph "Alex Nguefack"  (CHANGÉ)
+      bloc 03 T12-C : Automatisch: bei Mitarbeiter   | ph "Pezun Kufof"  (CHANGÉ)
 
     Wochenplan, KW 07, Kasten T12-C déplié (mosaïque k2-mat) :
-      P-TEST40-Kegel | 3 | Automatisch: bei Mitarbeiter | QR · bei Mitarbeiter | ph "Alex Nguefack"
+      P-TEST40-Kegel | 3 | Automatisch: bei Mitarbeiter | QR · bei Mitarbeiter | ph "Pezun Kufof"
 
 ### EXPECTED_CHANGES
 
-1. `STANDORT` de la ligne « Plan (Mosaik) » `T12-C` : `T14-MA-B` → **`Alex Nguefack`** ✔
+1. `STANDORT` de la ligne « Plan (Mosaik) » `T12-C` : `T14-MA-B` → **`Pezun Kufof`** ✔
 2. placeholder `STANDORT` de l'Einsatztabelle, bloc `T12-C` : idem ✔
 3. placeholder `STANDORT` de la mosaïque du Wochenplan, Kasten `T12-C` : idem ✔
 
@@ -4441,7 +4441,7 @@ Le vrai sélecteur de semaine est **hors `.content`** : `header.mainbar div.wp s
 
 **ACTION 1** (un seul onglet) — `Profil wechseln` → Geschäftsführung, puis **le même profil une
 seconde fois**, puis retour Administrator, puis entrée/sortie de la `Mitarbeiter-Ansicht`
-d'`Alex Nguefack`, puis 28 s d'immobilité.
+d'`Pezun Kufof`, puis 28 s d'immobilité.
 
 **AFTER 1** — **2 `PATCH`**, et deux seulement : `3472→3473` (drole `master`→`chefin`),
 `3473→3474` (`chefin`→`master`). Les remontages à rôle inchangé n'écrivent **rien**.
@@ -4475,7 +4475,7 @@ gestes, même horloge — seul le code a changé. Aucune instrumentation : journ
 `ma-6@example.invalid` `lnb` `name:"Asaph Nana"`.
 
 **ACTION 1** — `Profil wechseln` vers **le même profil** (`Administrator`), puis entrée/sortie de la
-`Mitarbeiter-Ansicht` d'`Alex Nguefack`, puis **45 s d'immobilité**.
+`Mitarbeiter-Ansicht` d'`Pezun Kufof`, puis **45 s d'immobilité**.
 **AFTER 1** — **10 `GET`, ZÉRO `PATCH`**, version toujours **`3482`**.
 **ATTENDU** : 0. **INATTENDU** : aucun. *(Avant le correctif ce cas passait déjà — il fallait
 prouver que le `dpEintragRef` remonté dans `App` ne l'avait pas cassé.)*
@@ -4505,7 +4505,7 @@ octet pour octet** au BEFORE : 7 fiches, `ma-4@example.invalid` `master` — *le
 
 ## `n°308` — 21.08.2026 · aucun changement d'état, et c'est la mesure
 
-**BEFORE** (`index-BWey5M1p.js`, 04:48) : `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1 · MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0` ; `RÜCKGABEN OFFEN (1)` = `P-TEST40-Kegel · T12-C · 4 · seit 20.08.2026 · bei Alex Nguefack · 4` ; `VORSCHLÄGE DES RADARS (0)` ; `JOURNAL — MATERIALBEWEGUNGEN (86)`.
+**BEFORE** (`index-BWey5M1p.js`, 04:48) : `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1 · MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0` ; `RÜCKGABEN OFFEN (1)` = `P-TEST40-Kegel · T12-C · 4 · seit 20.08.2026 · bei Pezun Kufof · 4` ; `VORSCHLÄGE DES RADARS (0)` ; `JOURNAL — MATERIALBEWEGUNGEN (86)`.
 **ACTION** : déploiement du `n°308` (`5f6aff45`) puis rechargement ; ensuite UNE tentative de semis (`⇄ Transferieren`, 1 Kegel `T12-C` → `T6-BAU-AUSFALL`) **qui n'a rien écrit**.
 **AFTER** (`index-KQZOijNm.js`, 04:57) : `MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0` ; `RÜCKGABEN OFFEN (1)` identique ; `VORSCHLÄGE DES RADARS (0)` ; aucune occurrence de `T6-BAU-AUSFALL` dans la page.
 **EXPECTED_CHANGES** : aucun — la donnée native ne remplit ni ① ni ②, donc l'union ne doit RIEN ajouter. ✔
@@ -4517,7 +4517,7 @@ octet pour octet** au BEFORE : 7 fiches, `ma-4@example.invalid` `master` — *le
 `BEFORE` — `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 1` · `MENGE
 DRAUSSEN 4` · `ÜBERFÄLLIG 0` · `VORSCHLÄGE DES RADARS (0)` · `RÜCKGABEN
 OFFEN (1)` = `P-TEST40-Kegel · T12-C · 4 draußen · seit 20.08.2026 · noch
-bei Alex Nguefack · 4` · cloche `Administrator` **84** · `P-TEST40-Kegel`
+bei Pezun Kufof · 4` · cloche `Administrator` **84** · `P-TEST40-Kegel`
 **6 im Lager · 4 draußen** (total 10).
 
 `ACTION` — ① transfert `T12-C → T6-BAU-AUSFALL`, 1, `T4-MA-STORNO`
@@ -4562,7 +4562,7 @@ se sont **retirées seules** (règle de sortie `n°266`) : cloche `84 → 85 →
 
 `IDENTITY` — le porteur nommé par le Vorschlag (`Noch bei: T4-MA-STORNO ·
 1`) est bien celui de l'Ausgabe ; `T12-C` a continué de nommer
-`Alex Nguefack · 3` sans confusion entre les deux positions.
+`Pezun Kufof · 3` sans confusion entre les deux positions.
 
 `SINGLE_SOURCE` — `grund` reste calculé **une seule fois**
 (`offeneRueckgaben`) et lu par **deux** étiquettes distinctes
@@ -4610,7 +4610,7 @@ KPI magasin / `P-TEST40-Kegel` / cloche **tous identiques au boot**.
 
 ## 21.08.2026 — `n°310` · la serrure muette (différentiel A → B au même écran)
 
-**Écran** : `Mitarbeiter-Ansicht › Alex Nguefack ▸ Material`, profil
+**Écran** : `Mitarbeiter-Ansicht › Pezun Kufof ▸ Material`, profil
 Administrator. **Unique variable changée** : le chunk déployé.
 
 ### BEFORE — `index-DfxJyufe.js`
@@ -4657,7 +4657,7 @@ interdit — le `n°310` ne rouvre pas la porte, il écrit ce qu'il y a dessus.
   `RÜCKGABEN OFFEN (2)` : `T12-C · 3 draußen · seit 20.08.2026` et
   `T12-A · 1 draußen · seit 21.08.2026`, **identiques à l'entrée**.
 - Semis `P-RETEST-L7-20260821-002` (l'arme du 28.08) : **intact**.
-  Témoin `T12-B` (2 pièces chez Alex Nguefack, jamais répondu) : **intact**,
+  Témoin `T12-B` (2 pièces chez Pezun Kufof, jamais répondu) : **intact**,
   la section `ÜBERGABE AM EINSATZORT BESTÄTIGEN (1)` est toujours là.
 - Console `error` niveau `all` : **0** (1 message en tout, 0 erreur,
   0 avertissement).
@@ -4710,7 +4710,7 @@ métier, aucune donnée touchée.**
 table), la somme des lignes QR revient à `bestand`, les 3 boutons de remboursement
 disparaissent.
 **UNEXPECTED_CHANGES** : **AUCUN.** Les lignes du plan (`Plan (Mosaik)`) sont
-identiques (`T12-C · 3 · Alex Nguefack`, `T12-A · 0 · T4-MA-STORNO`) — le `n°306` tient ;
+identiques (`T12-C · 3 · Pezun Kufof`, `T12-A · 0 · T4-MA-STORNO`) — le `n°306` tient ;
 les voisins `SH2 Scheibe 37`, `FINALTEST Funkgerät 5`, `P-TEST17-MATERIAL 3` sont
 inchangés ; aucun compteur, aucun euro, aucune heure ne bouge.
 
@@ -4777,9 +4777,9 @@ JOURNAL — MATERIALBEWEGUNGEN ... (100)
 ### ACTION — trois gestes de décor, puis LE geste mesuré
 
 1. `➡ Materialausgabe starten` — `SH2 Scheibe`, **4**, `T10-BAU-CONFIRM`, Übergabeart
-   **Direkt**, Empfänger `Chris Tekoh`, motif d'écart obligatoire, notiz
+   **Direkt**, Empfänger `Fafones Sukava`, motif d'écart obligatoire, notiz
    `P-N312-20260821-001` → **37 → 33 im Lager · 4 draußen** ;
-2. `⇄ Transferieren` → `P-TEST13-BAU`, **4**, `Chris Tekoh`, Grund + motif « pas un
+2. `⇄ Transferieren` → `P-TEST13-BAU`, **4**, `Fafones Sukava`, Grund + motif « pas un
    planifié » → écrit une remise **`depot` de 4, statut `UNTERWEGS`**, **sans photo** ;
    stock **inchangé (33)** ; l'ancienne position quitte `T10-BAU-CONFIRM` ;
 3. `↩ Zurücknehmen` — **2** depuis `P-TEST13-BAU` → **33 → 35 im Lager · 2 draußen`.
@@ -5620,7 +5620,7 @@ d'heure ou de stock n'a été touché, et aucune de leurs clés n'a bougé.
 BAUSTELLEN 2 / MENGE DRAUSSEN 4 / ÜBERFÄLLIG 0` · `ECHTZEIT-ÜBERSICHT (30)` ·
 `JOURNAL — MATERIALBEWEGUNGEN (117)` · `VORSCHLÄGE DES RADARS (0)` ·
 deux positions ouvertes : `T12-A · 1 · seit 21.08.2026 · T4-MA-STORNO` (cible)
-et `T12-C · 3 · seit 20.08.2026 · Alex Nguefack` (témoin).
+et `T12-C · 3 · seit 20.08.2026 · Pezun Kufof` (témoin).
 
 **ACTION 1** — `✕ Ganze Position stornieren` sur `T12-A`, motif
 `P-K64-20260822-001 Baustelle T12-A storniert - Material nie abgeholt`.
@@ -5751,7 +5751,7 @@ rendu à Proprietaire, **non tranché**.
 `KPI 1/2/4/0` · `ECHTZEIT (30)` · `SH2 Scheibe 37 · ZURÜCK IM LAGER` ·
 `UNTERWEGS 0` · `⚠ Nicht angekommen 0` · `VORSCHLÄGE DES RADARS (0)` ·
 semis `P-RETEST-L7-20260822-001` (T12-A · 1 · ZUGEWIESEN) et témoin des 7 jours
-(T12-C · 3 · Alex Nguefack · ZUGEWIESEN) **intacts**.
+(T12-C · 3 · Pezun Kufof · ZUGEWIESEN) **intacts**.
 **171 appels `/rest/v1/`, tous `GET`, tous `[200]` : zéro écriture pendant la
 vérification.**
 
@@ -5828,7 +5828,7 @@ Colonne 🏠 revenue **cellule par cellule** à l'état A, et **`nOpts` retombé
 Pendant tout le balayage de vérification : **277 `GET`, tous `[200]`, ZÉRO écriture**.
 
 ### CE QUI N'A PAS ÉTÉ APPROCHÉ
-Les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) : `P-RETEST-L7-20260822-001` (rendre après le **29.08**) et le témoin des sept jours `T12-C · 3 · Alex Nguefack` (**27.08 12:44**). Ce tick n'a touché que `state:unterkunft` — ils sont intacts **par construction**, pas par chance.
+Les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) : `P-RETEST-L7-20260822-001` (rendre après le **29.08**) et le témoin des sept jours `T12-C · 3 · Pezun Kufof` (**27.08 12:44**). Ce tick n'a touché que `state:unterkunft` — ils sont intacts **par construction**, pas par chance.
 
 ## TEST 68 — STATE-DIFF · le déplacement et son retour
 

@@ -34,7 +34,7 @@ gens au hasard.
 ## Les trois qui restent, et pourquoi le remplissage ne doit pas les relier
 
 Un salarié est identifié par un slug de son nom, comme
-`alain-pierre-nguemnang`. Les dix-huit comptes reliés portent exactement cette
+`mikep-kabuza-vegula`. Les dix-huit comptes reliés portent exactement cette
 forme. Les trois autres portent autre chose :
 
 | identifiant porté | rôle | fiche correspondante |

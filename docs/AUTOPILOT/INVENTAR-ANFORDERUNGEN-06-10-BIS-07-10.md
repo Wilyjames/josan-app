@@ -322,7 +322,7 @@ Registre : DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STA
 
 (Sans citation propre au registre : clause dérivée de la précédente ou tranchée à l'oral.)
 
-Registre : KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs, branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne s'apparie par identité (« Alain Nguemnang » est « Alain Pierre Nguemnang », sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les neufs vont à la fin). L'ÉCRITURE N'A PA…
+Registre : KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs, branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne s'apparie par identité (« Mikep Vegula » est « Mikep Kabuza Vegula », sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les neufs vont à la fin). L'ÉCRITURE N'A PA…
 
 État : ÉCRIT en production le 07.10 à 21 h 48 sur le mot de Proprietaire, après sauvegarde fraîche (versions 910 et 244) et fusion rejouée à blanc : KW 41 59 → 67 Kästen, 132 → 175 personnes, 19 → 26 matériels ; KW 42 4 → 7 Kästen, 3 → 33 personnes, 7 → 13 matériels. Relu après écriture : versions 911 et 245. Photo backup:kw41-42-ersetzen:2026-10-07T19-48-04-566Z, retour possible.
 

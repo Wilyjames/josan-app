@@ -40,8 +40,8 @@ l'écrase.
 OUTIL ⭐ vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT, cliquer
 le nom. AUCUNE SORTIE : on en ressort en rechargeant. Employé de test avec de
 vraies données : T4-MA-STORNO (KW 33 + KW 07/2027, 9 mouvements matériel,
-collègue Dorian Hellmann le dimanche). Onboarding : 62/69 salariés sont encore
-en premier lancement (`setupOk` absent) → Annie Begue le montre sans rien
+collègue Enno Sandmark le dimanche). Onboarding : 62/69 salariés sont encore
+en premier lancement (`setupOk` absent) → Sezopen Bugede le montre sans rien
 fabriquer.
 
 OUTIL ⭐ lire un blob SANS télécharger : remplacer `URL.createObjectURL`

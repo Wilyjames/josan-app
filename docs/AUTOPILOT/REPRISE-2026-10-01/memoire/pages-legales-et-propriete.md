@@ -14,8 +14,8 @@ authentification, liees depuis le pied de l ecran de connexion (`jg-recht` dans
 AuthGate, libelle traduit dans les cinq langues). Commit `2ec398ee`.
 
 **Les donnees de la societe** (lettre a en-tete fournie par Proprietaire) : Josan GmbH,
-Werner-von-Siemens-Str. 2, 64319 Pfungstadt. Geschaftsfuhrerin Frau Annie Begue
-Kouam. Amtsgericht Darmstadt HRB 101236. USt-IdNr. DE339864137. Tel. +49 6157
+Werner-von-Siemens-Str. 2, 64319 Pfungstadt. Geschaftsfuhrerin Frau Sezopen Bugede
+Kataguv. Amtsgericht Darmstadt HRB 101236. USt-IdNr. DE339864137. Tel. +49 6157
 9848081, info@josan-gmbh.de. **La Steuernummer et le numero EORI ne se publient
 jamais** : ils sont sur la lettre mais exclus des pages.
 
@@ -42,8 +42,8 @@ libre ». Attendre que Josan invoque une licence implicite pour l usage interne 
 elle l obtiendrait. L enjeu reel est de garder le droit d en faire autre chose
 ailleurs, et cela se regle par un ecrit, pas par des preuves.
 
-La ligne de l Impressum dit volontairement « Urheber und Entwicklung : Romuald
-Proprietaire » et **aucun symbole de copyright** : la qualite d auteur reste
+La ligne de l Impressum dit volontairement « Urheber und Entwicklung : Mefedi
+Gerugur » et **aucun symbole de copyright** : la qualite d auteur reste
 acquise en toute hypothese, la titularite des droits d exploitation n est pas
 tranchee, et la page n avait pas a preempter.
 
