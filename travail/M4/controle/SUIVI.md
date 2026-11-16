@@ -1965,3 +1965,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 20:42Z · CTRL · CONFORMES : FZ-09 a049299443, FZ-14 c3c5b3751c, KS-03 f29e9ba5be, férié b2f29002e3 (R9), B14 e822130baf, P64 3460644a33, P60a b3217ba1d1. En attente App.jsx : P39 9c6b, SM-04 95b3, C8 8dad, P78 0e41.
 
 - 20:42Z · CTRL · V6.d staging 831 3288451ab1ca CONFORME (octet pour octet).
+
+- 21:04Z · CTRL · P44 : cueillir e6e6562c01 (contient 38c1) ; auth:ma_sitzung_id = sensible identité → décision M6. P47 337865a5c1 attente App. Projektierung 01e1e4df6b NON CONFORME (1 nom réel dans un .sql de docs). P78 hotfix-1113 vert rejoué.
