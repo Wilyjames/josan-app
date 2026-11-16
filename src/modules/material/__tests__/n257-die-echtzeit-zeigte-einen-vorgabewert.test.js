@@ -79,7 +79,7 @@ describe("n257 UNIT — l'aperçu temps réel lit le statut dérivé", () => {
     // 09:04 — l'Einsatztabelle dit « Automatisch: im Lager ».
     const bewegungen = [
       { id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 4, baustelle: "T12-C",
-        empfaenger: "Alex Nguefack", ts: "2026-08-14T06:48:00Z" },
+        empfaenger: "Pezun Kufof", ts: "2026-08-14T06:48:00Z" },
       { id: "b2", artikelId: "a-kegel", typ: "rueckgabe", menge: 4, baustelle: "T12-C",
         ts: "2026-08-14T07:04:00Z" },
     ];
@@ -100,26 +100,26 @@ describe("n257 UNIT — l'aperçu temps réel lit le statut dérivé", () => {
 
   it("③ une Übergabe déposée et non confirmée : « Ausgabe in Prüfung » chez le porteur", () => {
     const bewegungen = [{ id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 4,
-      baustelle: "T12-C", empfaenger: "Alex Nguefack", uebergabeArt: "depot",
+      baustelle: "T12-C", empfaenger: "Pezun Kufof", uebergabeArt: "depot",
       empfangBestaetigt: false, ts: "2026-08-14T09:00:00Z" }];
     const rows = echtzeitUebersicht({ inventar, bewegungen, rueckgaben: [], weeks: woche([POS_IM_LAGER]) });
     const r = zeile(rows, "P-TEST40-Kegel");
     expect(r.status).toBe("Ausgabe in Prüfung");
-    expect(r.standort).toBe("Alex Nguefack");
+    expect(r.standort).toBe("Pezun Kufof");
   });
 
   it("④ du matériel réellement dehors chez un Mitarbeiter : « bei Mitarbeiter »", () => {
     const bewegungen = [{ id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-      baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-14T09:00:00Z" }];
+      baustelle: "T12-C", empfaenger: "Pezun Kufof", ts: "2026-08-14T09:00:00Z" }];
     const rows = echtzeitUebersicht({ inventar, bewegungen, rueckgaben: [], weeks: woche([POS_IM_LAGER]) });
     const r = zeile(rows, "P-TEST40-Kegel");
     expect(r.status).toBe("bei Mitarbeiter");
-    expect(r.standort).toBe("Alex Nguefack");
+    expect(r.standort).toBe("Pezun Kufof");
   });
 
   it("⑤ une Rückgabe en Prüfung remonte — le magasin n'était même pas transmis", () => {
     const bewegungen = [{ id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-      baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-14T09:00:00Z" }];
+      baustelle: "T12-C", empfaenger: "Pezun Kufof", ts: "2026-08-14T09:00:00Z" }];
     const rueckgaben = [{ id: "r1", artikelId: "a-kegel", baustelle: "T12-C",
       menge: 6, status: "pruefung" }];
     const rows = echtzeitUebersicht({ inventar, bewegungen, rueckgaben, weeks: woche([POS_IM_LAGER]) });
@@ -142,7 +142,7 @@ describe("n257 UNIT — l'aperçu temps réel lit le statut dérivé", () => {
     // le titre du jour de la position est vide : l'autorité prend le premier
     // titre non vide — l'aperçu prenait `titles[m.tag]`, donc pas la même.
     const bewegungen = [{ id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-      baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-14T09:00:00Z" }];
+      baustelle: "T12-C", empfaenger: "Pezun Kufof", ts: "2026-08-14T09:00:00Z" }];
     const rows = echtzeitUebersicht({ inventar, bewegungen, rueckgaben: [],
       weeks: woche([{ ...POS_IM_LAGER, tag: 3 }]) });
     const r = zeile(rows, "P-TEST40-Kegel");
@@ -162,7 +162,7 @@ describe("n257 UNIT — l'aperçu temps réel lit le statut dérivé", () => {
 // ============================================================
 describe("n257 KETTE — le statut traverse les modules", () => {
   const bewegungen = [{ id: "b1", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-    baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-14T09:00:00Z" }];
+    baustelle: "T12-C", empfaenger: "Pezun Kufof", ts: "2026-08-14T09:00:00Z" }];
   const weeks = woche([POS_IM_LAGER, POS_UNBEKANNT]);
 
   it("AMONT · dateien → material : le Postfach du chantier APPELLE l'autorité et reçoit le statut", () => {
@@ -170,7 +170,7 @@ describe("n257 KETTE — le statut traverse les modules", () => {
     const kegel = panel.find((m) => m.name === "P-TEST40-Kegel");
     const unbekannt = panel.find((m) => m.name === "P-TEST17-MATERIAL");
     expect(kegel.status, "le volet promet « mit Menge, Status und Standort »").toBe("bei Mitarbeiter");
-    expect(kegel.standort).toBe("Alex Nguefack");
+    expect(kegel.standort).toBe("Pezun Kufof");
     expect(unbekannt.status).toBe("nicht im Bestand");
     // et les DEUX écrans disent la même chose de la même position
     const rows = echtzeitUebersicht({ inventar, bewegungen, rueckgaben: [], weeks });

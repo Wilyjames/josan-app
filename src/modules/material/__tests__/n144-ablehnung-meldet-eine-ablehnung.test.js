@@ -13,7 +13,7 @@
 //    CE QUE LE LAGER A LU, et c'est le seul message qui lui parvient :
 //
 //        INFOS · « Material-Uebergabe bestaetigt »
-//                 Alex Nguefack: P-TEST40-Kegel · 4 · T12-C · Zustand:
+//                 Pezun Kufof: P-TEST40-Kegel · 4 · T12-C · Zustand:
 //                 einsatzbereit.
 //
 //  Il a reçu ZÉRO. Le « 4 » est ce qu'il a REFUSÉ. Le motif obligatoire —
@@ -64,7 +64,7 @@ const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 const REFUS = () => materialUebergabeAnnahmeNotif({
   artikel: "P-TEST40-Kegel", annahme: "abgelehnt",
   menge: 0, mengeAbgelehnt: 4, baustelle: "T12-C",
-  maName: "Alex Nguefack", zustand: "einsatzbereit", notiz: "Material defekt",
+  maName: "Pezun Kufof", zustand: "einsatzbereit", notiz: "Material defekt",
 });
 
 describe("n°144 · un refus se présente comme un refus", () => {

@@ -78,18 +78,18 @@ const ART = { id: "mat-n312-kegel", name: "P-N312-Kegel", bestand: 10,
 const B = {
   // ① PARTIELLEMENT dehors — 4 remises, 2 déjà rentrées au comptoir.
   part_aus: { id: "b-part-aus", artikelId: ART.id, typ: "ausgabe", menge: 4,
-    baustelle: "T-PART", empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+    baustelle: "T-PART", empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
     uebergabeArt: "depot", wer: "dispo@josan", ts: "2026-08-20T08:00:00.000Z" },
   part_ret: { id: "b-part-ret", artikelId: ART.id, typ: "rueckgabe", menge: 2,
     baustelle: "T-PART", wer: "dispo@josan", zustand: "einsatzbereit",
     ts: "2026-08-20T15:00:00.000Z" },
   // ② TOTALEMENT dehors — le contre-témoin de non-régression.
   voll_aus: { id: "b-voll-aus", artikelId: ART.id, typ: "ausgabe", menge: 2,
-    baustelle: "T-VOLL", empfaenger: "Chris Tekoh", empfaengerId: "ma-chris",
+    baustelle: "T-VOLL", empfaenger: "Fafones Sukava", empfaengerId: "ma-chris",
     uebergabeArt: "depot", wer: "dispo@josan", ts: "2026-08-20T09:00:00.000Z" },
   // ③ RIEN dehors — le fantôme, déjà fermé par le n°311.
   geist_aus: { id: "b-geist-aus", artikelId: ART.id, typ: "ausgabe", menge: 2,
-    baustelle: "T-GEIST", empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+    baustelle: "T-GEIST", empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
     uebergabeArt: "depot", wer: "dispo@josan", ts: "2026-08-20T10:00:00.000Z" },
   geist_ret: { id: "b-geist-ret", artikelId: ART.id, typ: "rueckgabe", menge: 2,
     baustelle: "T-GEIST", wer: "dispo@josan", zustand: "einsatzbereit",
@@ -163,7 +163,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
   });
 
   it("⑥ PORTE 1 — un REFUS ne rembourse que les 2 pièces encore dehors, jamais 4", async () => {
-    const neu = await materialRepository.uebergabeBestaetigen("b-part-aus", "Alex Nguefack",
+    const neu = await materialRepository.uebergabeBestaetigen("b-part-aus", "Pezun Kufof",
       { annahme: "abgelehnt", notiz: "Falscher Artikel geliefert" });
     // Le REGISTRE garde la parole du salarié — elle n'est pas rabotée.
     expect(neu.annahme).toBe("abgelehnt");
@@ -181,7 +181,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
 
   it("⑦ PORTE 1 — une réception PARTIELLE ne rend que le reste RÉELLEMENT dehors", async () => {
     // 4 remises, 2 rentrées, le salarié en garde 1 : 1 seule revient.
-    const neu = await materialRepository.uebergabeBestaetigen("b-part-aus", "Alex Nguefack",
+    const neu = await materialRepository.uebergabeBestaetigen("b-part-aus", "Pezun Kufof",
       { annahme: "teilweise", mengeErhalten: 1, notiz: "Nur eine Kiste vorgefunden" });
     expect(neu.mengeErhalten).toBe(1);
     const bew = MEM[MATERIAL_KEY].bewegungen;
@@ -194,7 +194,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
 
   it("⑧ NON-RÉGRESSION — quand tout est dehors, rien ne change (les trois issues)", async () => {
     // a) refus complet d'une remise entièrement dehors : les 2 reviennent.
-    await materialRepository.uebergabeBestaetigen("b-voll-aus", "Chris Tekoh",
+    await materialRepository.uebergabeBestaetigen("b-voll-aus", "Fafones Sukava",
       { annahme: "abgelehnt", notiz: "Beschädigt geliefert" });
     let bew = MEM[MATERIAL_KEY].bewegungen;
     const rueck = bew.find((b) => b.annahmeVon === "b-voll-aus");
@@ -207,7 +207,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
 
     // b) acceptation TOTALE : le registre répond, le stock ne bouge pas.
     const avant = artikelStand(ART, bew);
-    const voll = await materialRepository.uebergabeBestaetigen("b-part-aus", "Alex Nguefack",
+    const voll = await materialRepository.uebergabeBestaetigen("b-part-aus", "Pezun Kufof",
       { zustand: "einsatzbereit" });
     expect(voll.annahme).toBe("voll");
     expect(voll.empfangBestaetigt).toBe(true);
@@ -220,10 +220,10 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
   it("⑨ LA CEINTURE — la porte refuse le fantôme avec SON MOTIF, comme l'écran", async () => {
     // L'écran ne propose plus la carte (n°311) ; la porte porte la MÊME règle.
     const avant = artikelStand(ART, MEM[MATERIAL_KEY].bewegungen);
-    await expect(materialRepository.uebergabeBestaetigen("b-geist-aus", "Alex Nguefack",
+    await expect(materialRepository.uebergabeBestaetigen("b-geist-aus", "Pezun Kufof",
       { annahme: "abgelehnt", notiz: "zu spät" })).rejects.toThrow(/bereits zurück im Lager/);
     // même une acceptation totale n'a plus d'objet : la marchandise est rentrée.
-    await expect(materialRepository.uebergabeBestaetigen("b-geist-aus", "Alex Nguefack",
+    await expect(materialRepository.uebergabeBestaetigen("b-geist-aus", "Pezun Kufof",
       { zustand: "einsatzbereit" })).rejects.toThrow(/bereits zurück im Lager/);
     expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen)).toEqual(avant);
     expect(MEM[MATERIAL_KEY].bewegungen).toHaveLength(ALLE.length);
@@ -255,7 +255,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
     expect(uebergabeUnbeantwortet(bew.find((b) => b.id === "b-voll-aus"))).toBe(true);
     expect(uebergabeUnterwegsMenge(bew.find((b) => b.id === "b-voll-aus"), bew)).toBe(1);
     // et le refus qui suit ne rend QUE cette pièce-là.
-    await materialRepository.uebergabeBestaetigen("b-voll-aus", "Chris Tekoh",
+    await materialRepository.uebergabeBestaetigen("b-voll-aus", "Fafones Sukava",
       { annahme: "abgelehnt", notiz: "Rest nie angekommen" });
     bew = MEM[MATERIAL_KEY].bewegungen;
     expect(bew.find((b) => b.annahmeVon === "b-voll-aus").menge).toBe(1);
@@ -265,7 +265,7 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
   });
 
   it("⑫ AVAL `echtzeitUebersicht` — la somme des lignes vaut toujours le stock", async () => {
-    await materialRepository.uebergabeBestaetigen("b-part-aus", "Alex Nguefack",
+    await materialRepository.uebergabeBestaetigen("b-part-aus", "Pezun Kufof",
       { annahme: "abgelehnt", notiz: "Falscher Artikel" });
     const bew = MEM[MATERIAL_KEY].bewegungen;
     const rows = echtzeitUebersicht({ inventar: [ART], bewegungen: bew, weeks: [], rueckgaben: [] })
@@ -281,10 +281,10 @@ describe("n°312 · KETTE — les deux portes du repository, et le comptoir en a
     // chaque Baustelle à `max(0, net)` : le refus qui rend 4 au lieu de 2
     // laisse un net de −2 sur T-PART. Le plafond le cache ce jour-là — puis
     // la sortie SUIVANTE sur cette même Baustelle est amputée d'autant.
-    await materialRepository.uebergabeBestaetigen("b-part-aus", "Alex Nguefack",
+    await materialRepository.uebergabeBestaetigen("b-part-aus", "Pezun Kufof",
       { annahme: "abgelehnt", notiz: "Falscher Artikel" });
     await materialRepository.bewegungBuchen({ artikelId: ART.id, typ: "ausgabe",
-      baustelle: "T-PART", menge: 3, wer: "dispo@josan", empfaenger: "Chris Tekoh" });
+      baustelle: "T-PART", menge: 3, wer: "dispo@josan", empfaenger: "Fafones Sukava" });
     const bew = MEM[MATERIAL_KEY].bewegungen;
     const st = invariant(bew);
     // 3 pièces viennent de partir sur T-PART : l'app doit en voir 3 dehors.

@@ -36,12 +36,12 @@ describe("n345 · UNIT — l'autorité, insensible à la casse", () => {
   });
 
   it("② deux hommes réellement différents le RESTENT", () => {
-    expect(gleicherName("Alex Nguefack", "Alexa Nguefack")).toBe(false);
+    expect(gleicherName("Pezun Kufof", "Alexa Nguefack")).toBe(false);
     expect(gleicherName("Hans Müller", "Hans Mueller")).toBe(false);
   });
 
   it("③ la loi du n°321 tient : les deux visages ne divergent jamais", () => {
-    const noms = ["Hans Müller", "hans müller", " T4-MA-STORNO", "t4-ma-storno", "Alex Nguefack"];
+    const noms = ["Hans Müller", "hans müller", " T4-MA-STORNO", "t4-ma-storno", "Pezun Kufof"];
     for (const a of noms) for (const b of noms) {
       expect(gleicherName(a, b)).toBe(namensSchluessel(a) === namensSchluessel(b));
     }

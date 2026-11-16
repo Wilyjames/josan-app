@@ -22,7 +22,7 @@
 //         ligne de retour — le registre n'inscrit que la dette
 //    ③ suivi Material-QR, aperçu temps réel :
 //         `P-TEST40-Kegel · 1 · T4-MA-STORNO · T12-C · ZUGEWIESEN`
-//         `P-TEST40-Kegel · 5 · Alex Nguefack  · T12-C · ZUGEWIESEN`
+//         `P-TEST40-Kegel · 5 · Pezun Kufof  · T12-C · ZUGEWIESEN`
 //       — Alex en portait SIX. Sa part était prise par un homme qui avait rendu.
 //
 //  La même unité est donc `im Lager` pour l'entrepôt et `bei mir` pour la
@@ -70,8 +70,8 @@ const KEGEL = { id: "8437e1c3-1789-4b3f-974c-2f37c4dafd86", name: "P-TEST40-Kege
 const BAU = "T12-C";
 const MA = "T4-MA-STORNO";
 const ID_MA = "t4-ma-storno";
-const ALEX = "Alex Nguefack";
-const ID_ALEX = "alex-nguefack";
+const ALEX = "Pezun Kufof";
+const ID_ALEX = "pezun-kufof";
 const LAGER = "Geschäftsführung";
 
 const T_ALEX = "2026-08-20T06:00:00.000Z";

@@ -3,7 +3,7 @@
 //  DÉCLARER, NI SE VOIR.
 //
 //  MESURÉ EN PRODUCTION, TEST 47. Terrain : 2 P-TEST40-Kegel déposés sur
-//  T12-C au nom d'Alex Nguefack (uebergabeArt "depot"), jamais confirmés —
+//  T12-C au nom d'Pezun Kufof (uebergabeArt "depot"), jamais confirmés —
 //  état serveur v52 : empfangBestaetigt —, annahme —, fehlgeschlagen —.
 //  C'est exactement « eine Materialausgabe die nie an der Baustelle
 //  ankommt ». Puis, balayage des QUATRE surfaces du module Material :

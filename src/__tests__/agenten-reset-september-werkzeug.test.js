@@ -69,7 +69,7 @@ const welt = () => ({
     // pour prouver qu'ils ressortent INTACTS de l'autre côté.
     funktionen: ["150 SA", "Bahnerder"], pausenregel: { ab6h: 30 }, zielStunden: 40,
     mitarbeiter: [
-      { id: MA_ECHT, name: "Alain Pierre Nguemnang" },
+      { id: MA_ECHT, name: "Mikep Kabuza Vegula" },
       // 05.09 : « P-R01-VOLLZEIT » est devenu un TÉMOIN DE MESURE (MESSZEUGEN,
       // gardé par l'outil réel). Le banc le garde comme témoin de campagne de
       // SON monde miniature : il passe sa propre liste nommée (ZEUGEN_BANC),
@@ -133,7 +133,7 @@ describe("① la marque est un PRÉFIXE — « Contest GmbH » n'est le témoin 
     for (const n of ["P-R01-VOLLZEIT", "P-TEST40-Kegel", "T14-MA-B", "T4-MA-STORNO",
       "TEST-IRGENDWAS", "p-r12-flotte"])
       expect(istZeuge(n), n).toBe(true);
-    for (const n of ["Contest GmbH", "Protest AG", "Attestation Nord", "Alain Pierre Nguemnang",
+    for (const n of ["Contest GmbH", "Protest AG", "Attestation Nord", "Mikep Kabuza Vegula",
       "InfraGo", "Spitzke", "Bahnarzt-Untersuchung", "TP-Bau", "", null, undefined])
       expect(istZeuge(n), String(n)).toBe(false);
   });
@@ -153,7 +153,7 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
   it("le Mitarbeiter nommé part, la personne réelle reste", () => {
     const p = plane();
     expect(p.familien.mitarbeiter.entfernt.map((m) => m.name)).toEqual(["P-R01-VOLLZEIT"]);
-    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula"]);
   });
 
   it("le véhicule, l'article et l'Unterkunft nommés partent", () => {
@@ -191,16 +191,16 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
 
   it("un nom de la liste qui NE PORTE PAS la marque n'est jamais retiré, et le geste s'arrête", () => {
     const w = welt();
-    const p = bereinige(w, { zeugen: { ...ZEUGEN, mitarbeiter: ["Alain Pierre Nguemnang"] },
+    const p = bereinige(w, { zeugen: { ...ZEUGEN, mitarbeiter: ["Mikep Kabuza Vegula"] },
       erwartet: ERW_BANC });
     expect(p.familien.mitarbeiter.entfernt).toEqual([]);
-    expect(p.familien.mitarbeiter.verweigert.map((v) => v.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(p.familien.mitarbeiter.verweigert.map((v) => v.name)).toEqual(["Mikep Kabuza Vegula"]);
     expect(p.abweichungen.join(" ")).toMatch(/ne porte PAS la marque/);
   });
 
   it("un nom de la liste ABSENT de la base est dit « non trouvé », pas inventé", () => {
     const w = welt();
-    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Alain Pierre Nguemnang" }];
+    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Mikep Kabuza Vegula" }];
     const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.familien.mitarbeiter.entfernt).toEqual([]);
     expect(p.familien.mitarbeiter.fehlend).toContain("P-R01-VOLLZEIT");
@@ -335,7 +335,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
 
   it("sans aucun témoin, RIEN n'est réécrit", () => {
     const w = welt();
-    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Alain Pierre Nguemnang" }];
+    w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Mikep Kabuza Vegula" }];
     w.fuhrpark.fahrzeuge = [{ id: FZ_ECHT, name: "Sprinter Nord", kennzeichen: "LU-JO-101" }];
     w.fuhrpark.versicherungen = [{ id: "v2", fahrzeugId: FZ_ECHT }];
     w.fuhrpark.zuordnungen = [];
@@ -465,7 +465,7 @@ describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloq
 
     // LA MAISON — chaque chiffre de Proprietaire, à sa place.
     const sd = sweep.neu[STAMMDATEN_KEY];
-    expect(sd.mitarbeiter.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(sd.mitarbeiter.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula"]);
     expect(sd.funktionen).toEqual(["150 SA", "Bahnerder"]);
     expect(sd.pausenregel).toEqual({ ab6h: 30 });
     expect(sd.zielStunden).toBe(40);
@@ -505,7 +505,7 @@ describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloq
     w.stammdaten.mitarbeiter.push({ id: MZ, name: "P-R01-GERING36" });   // un MESSZEUGE, hors ZEUGEN_BANC
     w.lohnsaetze.loehne[MZ] = { std: "16,50" };
     const p = plane(w, { erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
-    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang", "P-R01-GERING36"]);
+    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula", "P-R01-GERING36"]);
     const sweep = allesPlan({ plan: p, zustand: w, schluessel: [
       zeile(STAMMDATEN_KEY, w.stammdaten), zeile(LOHNSAETZE_KEY, w.lohnsaetze),
       zeile("state:msgs", [{ id: "m1", an: MZ, text: "témoin" }, { id: "m2", an: MA_ECHT, text: "réel" }]),

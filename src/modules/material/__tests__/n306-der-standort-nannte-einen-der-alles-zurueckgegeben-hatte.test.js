@@ -8,7 +8,7 @@
 //       `P-TEST40-Kegel · 3 · STANDORT T14-MA-B · T12-C · 17.02.2027 ·
 //        BEI MITARBEITER`
 //     et, DANS LE MÊME TABLEAU, deux lignes plus bas :
-//       `P-TEST40-Kegel · 4 · Alex Nguefack · T12-C · ZUGEWIESEN`.
+//       `P-TEST40-Kegel · 4 · Pezun Kufof · T12-C · ZUGEWIESEN`.
 //   · `Material ▸ Woche (bearbeiten)` KW 07 · 15.02-21.02.27, bloc
 //     `T12-C` — lu à `input.placeholder` et non à l'innerText :
 //       `Automatisch: bei Mitarbeiter` · STANDORT `T14-MA-B`,
@@ -16,7 +16,7 @@
 //
 //  LE FAIT : `T14-MA-B` a été servi d'UNE pièce le 20.08 à 15:35
 //  (`einheitNr 3`) et déchargé à 15:39 par la Rückgabe de la MÊME unité.
-//  Les quatre pièces réellement dehors sont chez Alex Nguefack — l'aperçu
+//  Les quatre pièces réellement dehors sont chez Pezun Kufof — l'aperçu
 //  du magasin le dit, sa vue personnelle le dit, la relance lui écrit.
 //
 //  LA CAUSE — famille (ii), une valeur que personne ne lit ICI : le repli
@@ -75,7 +75,7 @@ const BS = "T12-C";
 // Le décor reproduit le fait mesuré : un porteur servi tôt qui garde tout,
 // puis un second servi PLUS TARD et déchargé quelques minutes après.
 const AUSGABE_ALEX = { id: "b-alex", artikelId: ART.id, typ: "ausgabe", menge: 4,
-  baustelle: BS, empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+  baustelle: BS, empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
   wer: "dispo@josan", uebergabeArt: "direkt", ts: "2026-08-20T10:44:37.000Z" };
 const AUSGABE_TARDIVE = { id: "b-t14", artikelId: ART.id, typ: "ausgabe", menge: 1,
   baustelle: BS, empfaenger: "T14-MA-B", empfaengerId: "ma-t14b",
@@ -101,7 +101,7 @@ describe("n°306 · UNIT — le Standort dit qui DÉTIENT, pas qui a été servi
   it("① le dernier servi a tout rendu : la position ne le nomme plus", () => {
     const st = materialPlanStatus(POSITION, BS, [ART], BEWEGUNGEN, []);
     expect(st.standort).not.toBe("T14-MA-B");
-    expect(st.standort).toBe("Alex Nguefack");
+    expect(st.standort).toBe("Pezun Kufof");
     expect(st.status).toBe("bei Mitarbeiter");
   });
 
@@ -110,7 +110,7 @@ describe("n°306 · UNIT — le Standort dit qui DÉTIENT, pas qui a été servi
     const { anteile } = traegerAnteile(BEWEGUNGEN,
       { artikelId: ART.id, baustelle: BS, menge: draussen });
     const st = materialPlanStatus(POSITION, BS, [ART], BEWEGUNGEN, []);
-    expect(anteile.map((t) => t.name)).toEqual(["Alex Nguefack"]);
+    expect(anteile.map((t) => t.name)).toEqual(["Pezun Kufof"]);
     expect(st.standort).toBe(anteile[0].name);
     expect(st.mengeDraussen).toBe(draussen);
   });
@@ -149,7 +149,7 @@ describe("n°306 · UNIT — le Standort dit qui DÉTIENT, pas qui a été servi
     const { anteile } = traegerAnteile(deux,
       { artikelId: ART.id, baustelle: BS, menge: draussen });
     const st = materialPlanStatus(POSITION, BS, [ART], deux, []);
-    expect(anteile.map((t) => t.name)).toEqual(["T14-MA-B", "Alex Nguefack"]);
+    expect(anteile.map((t) => t.name)).toEqual(["T14-MA-B", "Pezun Kufof"]);
     expect(st.standort).toBe(anteile[0].name);
     expect(st.mengeDraussen).toBe(5);
   });
@@ -166,11 +166,11 @@ describe("n°306 · UNIT — le Standort dit qui DÉTIENT, pas qui a été servi
 
   it("⑦ les branches amont gardent la priorité — le repli ne les court-circuite pas", () => {
     const enPruefung = [{ id: "r1", artikelId: ART.id, baustelle: BS,
-      status: "pruefung", menge: 4, maName: "Alex Nguefack" }];
+      status: "pruefung", menge: 4, maName: "Pezun Kufof" }];
     expect(materialPlanStatus(POSITION, BS, [ART], BEWEGUNGEN, enPruefung).status)
       .toBe("Rückgabe in Prüfung");
     const depotOffen = [...BEWEGUNGEN, { id: "b-depot", artikelId: ART.id,
-      typ: "ausgabe", menge: 2, baustelle: BS, empfaenger: "Alex Nguefack",
+      typ: "ausgabe", menge: 2, baustelle: BS, empfaenger: "Pezun Kufof",
       wer: "dispo@josan", uebergabeArt: "depot", ts: "2026-08-20T14:00:00.000Z" }];
     expect(materialPlanStatus(POSITION, BS, [ART], depotOffen, []).status)
       .toBe("Ausgabe in Prüfung");
@@ -226,7 +226,7 @@ describe("n°306 · KETTE — les vrais voisins, dans les deux sens", () => {
       { inventar: [ART], bewegungen: BEWEGUNGEN, rueckgaben: [] });
     expect(volet).toHaveLength(1);
     expect(volet[0].status).toBe("bei Mitarbeiter");
-    expect(volet[0].standort).toBe("Alex Nguefack");
+    expect(volet[0].standort).toBe("Pezun Kufof");
     expect(volet[0].standort).not.toBe("T14-MA-B");
   });
 
@@ -238,13 +238,13 @@ describe("n°306 · KETTE — les vrais voisins, dans les deux sens", () => {
     const porteur = rows.find((r) => r.status === "zugewiesen" && r.baustelle === BS);
     expect(plan).toBeTruthy();
     expect(porteur).toBeTruthy();
-    expect(porteur.empfaenger).toBe("Alex Nguefack");
+    expect(porteur.empfaenger).toBe("Pezun Kufof");
     expect(plan.standort).toBe(porteur.standort);   // c'était `T14-MA-B` vs `Alex`
     // et le passage par `materialVerlauf` porte le même nom
     const v = materialVerlauf([WEEK],
       { inventar: [ART], bewegungen: BEWEGUNGEN, rueckgaben: [] })
       .find((x) => x.baustelle === BS && x.tag !== "QR");
-    expect(v.standort).toBe("Alex Nguefack");
+    expect(v.standort).toBe("Pezun Kufof");
   });
 
   it("⑬ AVAL l'homme que la ligne NOMME est l'homme à qui la relance ÉCRIT", () => {
@@ -268,13 +268,13 @@ describe("n°306 · KETTE — les vrais voisins, dans les deux sens", () => {
   });
 
   it("⑭ AVAL la vue personnelle et la ligne du magasin nomment le même homme", () => {
-    const mien = meinMaterial([ART], BEWEGUNGEN, "Alex Nguefack");
+    const mien = meinMaterial([ART], BEWEGUNGEN, "Pezun Kufof");
     const pos = mien.find((x) => x.baustelle === BS);
     expect(pos.menge).toBe(4);
     expect(meinMaterial([ART], BEWEGUNGEN, "T14-MA-B")).toHaveLength(0);
     const { traeger } = positionsTraeger(BEWEGUNGEN,
       { artikelId: ART.id, baustelle: BS, menge: 4 });
-    expect(traeger.map((t) => t.name)).toEqual(["Alex Nguefack"]);
+    expect(traeger.map((t) => t.name)).toEqual(["Pezun Kufof"]);
     expect(materialPlanStatus(POSITION, BS, [ART], BEWEGUNGEN, []).standort)
       .toBe(traeger[0].name);
   });

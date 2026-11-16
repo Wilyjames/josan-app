@@ -373,7 +373,7 @@ sauvegarde `docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1910251026-prod-2026-10-16T12-
 `blocks[8].p[1][1..4]`, bloc « ( FSG ) Mannheim Bf » :
 
     ['300 SAS', 'Kein Bestellung', '', '', 'dzhwyb0', '', '250 BAE']
-    (une vraie personne, pour comparer : ['300 SAS','Yves Mendoza','Yves Mendoza','','yves-mendoza','yves-mendoza','250 BAE'])
+    (une vraie personne, pour comparer : ['300 SAS','Pusiv Zisofe','Pusiv Zisofe','','pusiv-zisofe','pusiv-zisofe','250 BAE'])
 
 Donc : « Kein Bestellung » occupe le champ `gemeldet` et porte un `maId` — c'est
 une **fiche Mitarbeiter**, dans `app:stammdaten` → `mitarbeiter[]`, de la forme

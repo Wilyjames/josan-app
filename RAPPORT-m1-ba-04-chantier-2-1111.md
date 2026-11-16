@@ -31,7 +31,7 @@ La branche précédente, m1/ba-04-chantier-1111, porte le rapport complet (RAPPO
 - aup-pj-04/05/06 et aup-dk-01/02/03 restent chez A : Lot C (a/lot-c-sid-1111) n'est toujours pas fusionné et modifie encore projekte/repository.js et nachtragNummer.js.
 
 ## Geste 9 — « signer un Leistungsnachweis » de bout en bout (priorité n°1 de M1, 23:13Z)
-Banc local, 390 px. Build local : train + m1/ba-06-postfach-ln-1111 + m1/ba-01-zeit-offline-1111 + ce correctif ba04-9, fusionnés pour l'essai. Monde PGlite (scripts/r33/boot-bank) avec une Baustelle neuve « BA04 Bruchsal », A-9904, et UNE Schicht le 11.11.2026 de 07:00 à 15:00. Fabian Nack est 150 SA (le Sakra), Milan Alder 100 SI. Le compte MA du banc est relié au Sakra. Personnes et Baustelle inventées. Outils : docs/BA04-LN-1111/welt-ln.mjs et g9d.mjs.
+Banc local, 390 px. Build local : train + m1/ba-06-postfach-ln-1111 + m1/ba-01-zeit-offline-1111 + ce correctif ba04-9, fusionnés pour l'essai. Monde PGlite (scripts/r33/boot-bank) avec une Baustelle neuve « BA04 Bruchsal », A-9904, et UNE Schicht le 11.11.2026 de 07:00 à 15:00. Arvid Brachfeld est 150 SA (le Sakra), Sverre Morgental 100 SI. Le compte MA du banc est relié au Sakra. Personnes et Baustelle inventées. Outils : docs/BA04-LN-1111/welt-ln.mjs et g9d.mjs.
 
 | Geste | Verdict | Mesure |
 |---|---|---|

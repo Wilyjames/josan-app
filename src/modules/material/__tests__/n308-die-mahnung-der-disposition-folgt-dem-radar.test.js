@@ -80,10 +80,10 @@ const planBis = (titel, iso) => [{
 // Une position dehors : une seule Ausgabe, jamais rendue.
 const draussenSeit = (baustelle, isoTs, menge = 3) => ([
   { id: "b-" + baustelle, artikelId: artikel.id, typ: "ausgabe", baustelle, menge, ts: isoTs,
-    empfaenger: "Alex Nguefack", empfaengerId: "ma-alex" },
+    empfaenger: "Pezun Kufof", empfaengerId: "ma-alex" },
 ]);
 
-const traeger = () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }];
+const traeger = () => [{ id: "ma-alex", name: "Pezun Kufof", menge: 3 }];
 const relancen = (bew, weeks) =>
   materialVorschlaege([artikel], bew, weeks, { now: NOW })
     .filter((v) => v.typ === "rueckgabe_faellig");

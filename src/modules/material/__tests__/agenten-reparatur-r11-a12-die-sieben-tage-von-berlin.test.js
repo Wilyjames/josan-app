@@ -77,8 +77,8 @@ const bew = () => MEM[MATERIAL_KEY].bewegungen;
  *  fabriquent pas : on ne feint aucune horloge, on date le mouvement. */
 const ausgabeAm = (ts, menge = 3, baustelle = BAU) => {
   bew().push({ id: "b-" + ts + "-" + baustelle, artikelId: ID, typ: "ausgabe",
-    menge, baustelle, wer: "Lager", empfaenger: "Alex Nguefack",
-    empfaengerId: "alex-nguefack", einheitNr: null, uebergabeArt: "direkt",
+    menge, baustelle, wer: "Lager", empfaenger: "Pezun Kufof",
+    empfaengerId: "pezun-kufof", einheitNr: null, uebergabeArt: "direkt",
     zustand: "einsatzbereit", ts });
 };
 const radar = (jetzt, weeks = []) => offeneRueckgaben(inv(), bew(), weeks, jetzt, [])[0];

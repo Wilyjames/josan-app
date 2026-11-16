@@ -52,7 +52,7 @@
 //           · dateien → material : sur un jour NON annulé, le mot du volet
 //             est celui de `materialPlanStatus` sur le magasin réel — la
 //             charnière mesurée à l'écran ce jour-là (T12-B « im Lager /
-//             Lager », T12-C « bei Mitarbeiter / Alex Nguefack »).
+//             Lager », T12-C « bei Mitarbeiter / Pezun Kufof »).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { postfachMaterial } from "../logic.js";
@@ -63,7 +63,7 @@ const inventar = [{ id: "a-kegel", name: "P-TEST40-Kegel", bestand: 10, standort
 
 /** Six pièces réellement dehors chez un homme nommé, sur CE chantier. */
 const DRAUSSEN = { id: "b-echt", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-  baustelle: "P-TEST17-STORNO", empfaenger: "Alex Nguefack", ts: "2026-08-14T08:12:00Z" };
+  baustelle: "P-TEST17-STORNO", empfaenger: "Pezun Kufof", ts: "2026-08-14T08:12:00Z" };
 
 /** La position du plan : mercredi, 3 pièces — celle qui est à l'écran. */
 const POS = { tag: 2, name: "P-TEST40-Kegel", menge: "3", status: "", standort: "" };
@@ -114,7 +114,7 @@ describe("n259 UNIT — le volet Material dit l'annulation du jour", () => {
     const [m] = volet("");
     expect(m.ohneAusgang, "rien n'est annulé ici").toBe(false);
     expect(m.status, "six pièces sont dehors chez un homme nommé").toBe("bei Mitarbeiter");
-    expect(m.standort).toBe("Alex Nguefack");
+    expect(m.standort).toBe("Pezun Kufof");
   });
 
   it("⑤ le jour annulé l'emporte sur une SURCHARGE MANUELLE (n°116 : storniert partout)", () => {

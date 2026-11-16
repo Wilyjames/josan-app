@@ -17,7 +17,7 @@
 //
 //   (a) LE REPÈRE ÉTAIT LE MAUVAIS. La sonde cherchait le nom au DÉBUT du
 //       texte du bouton (`innerText.startsWith("Marek Nowak")`). Or le
-//       rapport a enregistré, mot pour mot, « AP\nAlain Pierre Nguemnang » :
+//       rapport a enregistré, mot pour mot, « AP\nAlain Kabuza Vegula » :
 //       les INITIALES de l'avatar précèdent le nom. Ce prédicat ne pouvait
 //       matcher AUCUN salarié sans photo — ni témoin, ni l'un des 66 réels.
 //       Le bouton n'a jamais été cliqué : la cloche n'a pas été « lue et
@@ -25,7 +25,7 @@
 //
 //   (b) LA PREUVE D'ABSENCE ÉTAIT TRONQUÉE. La branche d'échec rendait
 //       `.slice(0, 30)`. Les 30 entrées rapportées s'arrêtent à « Jojo
-//       Marco Taguela Vougmo » — la lettre J. « Marek Nowak » commence par
+//       Tepip Rozidop Zemuf » — la lettre J. « Marek Nowak » commence par
 //       M : il était DERRIÈRE la coupe. Une liste coupée à J ne prouve rien
 //       d'un nom en M, et le rendu qui dit « lecture non tronquée » se
 //       contredit avec le code qui l'a produite.
@@ -40,7 +40,7 @@
 //  pas la sonde : le MÊME bouton n'avait pas le MÊME nom selon qu'un
 //  portrait avait été déposé ou non. Photo → `alt=""` (décoratif, invisible
 //  à qui lit par le nom) ; pas de photo → deux lettres de TEXTE devant
-//  chaque nom. Un lecteur d'écran annonçait « AP Alain Pierre Nguemnang »
+//  chaque nom. Un lecteur d'écran annonçait « AP Mikep Kabuza Vegula »
 //  pour 71 entrées. `aria-hidden` sur la pastille d'initiales remet les
 //  deux branches au même rang (src/legacy/App.jsx, `Avatar`).
 //
@@ -76,7 +76,7 @@ const SONDE = readFileSync(
 
 // La chaîne EXACTE rendue par la mesure de 19h41 (SCHIRM-KONF2-VOIE3.json,
 // `s07_k1_ma_ansicht_choisi.offerts[0]`). Elle n'est pas inventée ici.
-const GEMESSEN = "AP\nAlain Pierre Nguemnang";
+const GEMESSEN = "AP\nAlain Kabuza Vegula";
 const MAREK = "Marek Nowak";
 const MONAT = "2026-09";
 const MA_ID = "p-kette-tz80";
@@ -141,7 +141,7 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     // La photo l'était déjà…
     expect(av).toMatch(/<img className="av-img"[^>]*alt=""/);
     // …les initiales le sont enfin : le nom du bouton est le NOM, avec ou
-    // sans portrait (défaut mesuré : « AP Alain Pierre Nguemnang »).
+    // sans portrait (défaut mesuré : « AP Mikep Kabuza Vegula »).
     expect(av).toMatch(/<div className="av" aria-hidden="true"/);
   });
 
@@ -189,7 +189,7 @@ describe("KONF2 · S07 — la sonde : le prédicat fautif, rejoué sur sa propre
   const neuf = (texteDuSpan, nom) => texteDuSpan.replace(/\s+/g, " ").trim() === nom;
 
   it("⑨ l'ancien repère ratait TOUT LE MONDE, témoins ET réels", () => {
-    expect(ancien(GEMESSEN, "Alain Pierre Nguemnang")).toBe(false);
+    expect(ancien(GEMESSEN, "Mikep Kabuza Vegula")).toBe(false);
     expect(ancien("MN\n" + MAREK, MAREK)).toBe(false);
     // Il n'aurait réussi que sur un salarié AYANT une photo (alt="" : pas
     // d'initiales) — l'asymétrie corrigée en ⑥.
@@ -197,7 +197,7 @@ describe("KONF2 · S07 — la sonde : le prédicat fautif, rejoué sur sa propre
   });
 
   it("⑩ le repère neuf lit le <span> et trouve, avec ou sans portrait", () => {
-    expect(neuf("Alain Pierre Nguemnang", "Alain Pierre Nguemnang")).toBe(true);
+    expect(neuf("Mikep Kabuza Vegula", "Mikep Kabuza Vegula")).toBe(true);
     expect(neuf(MAREK, MAREK)).toBe(true);
   });
 

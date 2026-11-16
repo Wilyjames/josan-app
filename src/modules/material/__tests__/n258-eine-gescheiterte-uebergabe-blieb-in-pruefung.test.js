@@ -8,13 +8,13 @@
 //      la VALEUR DU CHAMP, surcharge manuelle vide :
 //          « Automatisch: Ausgabe in Prüfung »
 //    · Journal (⛭ QR-Verfolgung ▸ 🕓 Journal), même article, même chantier :
-//          14.08 11:17  ➡ Ausgabe  2  T12-C  Alex Nguefack  ⇄ TRANSFER
+//          14.08 11:17  ➡ Ausgabe  2  T12-C  Pezun Kufof  ⇄ TRANSFER
 //                                                            FEHLGESCHLAGEN
 //          14.08 11:44  ↩ Rückgabe 2  T12-C  Lager
 //                       « Ausgabe fehlgeschlagen — Material nie an der
 //                         Baustelle angekommen » · FEHLSCHLAG-RÜCKBUCHUNG
 //    · Aperçu temps réel, deux lignes plus bas dans le MÊME tableau :
-//          P-TEST40-Kegel · 6 · Alex Nguefack · T12-C · ZUGEWIESEN
+//          P-TEST40-Kegel · 6 · Pezun Kufof · T12-C · ZUGEWIESEN
 //
 //  Donc : la remise qui mettait la position « en Prüfung » avait échoué et
 //  son matériel était déjà rentré au Lager quatre heures plus tôt, pendant
@@ -87,12 +87,12 @@ const POS = { tag: 2, name: "P-TEST40-Kegel", menge: "3", status: "", standort: 
  *  aux quatre issues. `ts` = 11:17, comme au Journal. */
 const uebergabe = (extra = {}) => ({
   id: "b-depot", artikelId: "a-kegel", typ: "ausgabe", menge: 2, baustelle: "T12-C",
-  empfaenger: "Alex Nguefack", uebergabeArt: "depot", empfangBestaetigt: false,
+  empfaenger: "Pezun Kufof", uebergabeArt: "depot", empfangBestaetigt: false,
   ts: "2026-08-14T09:17:00Z", ...extra,
 });
 /** Six pièces réellement dehors chez le même homme, sur le même chantier. */
 const DRAUSSEN_6 = { id: "b-echt", artikelId: "a-kegel", typ: "ausgabe", menge: 6,
-  baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-14T08:12:00Z" };
+  baustelle: "T12-C", empfaenger: "Pezun Kufof", ts: "2026-08-14T08:12:00Z" };
 /** La Rückbuchung compensatoire que le magasin écrit lui-même (11:44). */
 const RUECKBUCHUNG = { id: "b-rueck", artikelId: "a-kegel", typ: "rueckgabe", menge: 2,
   baustelle: "T12-C", zustand: "einsatzbereit", quelle: "fehlschlag",
@@ -111,7 +111,7 @@ describe("n258 UNIT — une Übergabe close ne fige plus la position", () => {
       fehlgeschlagenGrund: "Material nie an der Baustelle angekommen" }), RUECKBUCHUNG]);
     expect(r.status, "l'écran disait « Ausgabe in Prüfung » : la remise avait échoué")
       .toBe("bei Mitarbeiter");
-    expect(r.standort).toBe("Alex Nguefack");
+    expect(r.standort).toBe("Pezun Kufof");
     expect(r.mengeDraussen, "6 pièces sont réellement dehors, pas les 2 de la remise ratée")
       .toBe(6);
   });
@@ -135,7 +135,7 @@ describe("n258 UNIT — une Übergabe close ne fige plus la position", () => {
     // Le défaut voisin serait de tout fermer : ce qui marchait doit marcher.
     const r = stand([DRAUSSEN_6, uebergabe()]);
     expect(r.status).toBe("Ausgabe in Prüfung");
-    expect(r.standort).toBe("Alex Nguefack");
+    expect(r.standort).toBe("Pezun Kufof");
     expect(r.mengeDraussen, "en attente, c'est la menge de la remise qui est citée").toBe(2);
   });
 
@@ -195,9 +195,9 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
     const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-TEST40-Kegel", kategorie: "absperrung", bestand: 10, mindest: 3, preis: 120 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
-      baustelle: "T12-C", menge: 6, wer: "ma-4@example.invalid", empfaenger: "Alex Nguefack" });
+      baustelle: "T12-C", menge: 6, wer: "ma-4@example.invalid", empfaenger: "Pezun Kufof" });
     const depot = await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
-      baustelle: "T12-C", menge: 2, wer: "ma-4@example.invalid", empfaenger: "Alex Nguefack",
+      baustelle: "T12-C", menge: 2, wer: "ma-4@example.invalid", empfaenger: "Pezun Kufof",
       uebergabeArt: "depot" });
     return { artikel, depot };
   }
@@ -219,8 +219,8 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
     expect(apres.bewegungen.filter((b) => b.quelle === "fehlschlag")).toHaveLength(1);
     const r = materialPlanStatus(posFuer(artikel), "T12-C", apres.inventar, apres.bewegungen,
       apres.rueckgaben);
-    expect(r.status, "mesure de production : 6 pièces chez Alex Nguefack").toBe("bei Mitarbeiter");
-    expect(r.standort).toBe("Alex Nguefack");
+    expect(r.status, "mesure de production : 6 pièces chez Pezun Kufof").toBe("bei Mitarbeiter");
+    expect(r.standort).toBe("Pezun Kufof");
     expect(r.mengeDraussen).toBe(6);
   });
 
@@ -238,7 +238,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
 
   it("AMONT · un REFUS d'annahme, joué par le magasin, ferme aussi la position", async () => {
     const { artikel, depot } = await terrain();
-    const neu = await materialRepository.uebergabeBestaetigen(depot.id, "Alex Nguefack",
+    const neu = await materialRepository.uebergabeBestaetigen(depot.id, "Pezun Kufof",
       { annahme: "abgelehnt", notiz: "Material defekt", zustand: "einsatzbereit" });
     expect(neu.empfangBestaetigt, "un refus laisse le drapeau à false — c'est tout le piège")
       .toBe(false);
@@ -260,7 +260,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
       bewegungen: S.bewegungen, rueckgaben: S.rueckgaben });
     const kegel = panel.find((m) => m.name === "P-TEST40-Kegel");
     expect(kegel.status).toBe("bei Mitarbeiter");
-    expect(kegel.standort).toBe("Alex Nguefack");
+    expect(kegel.standort).toBe("Pezun Kufof");
     // et l'aperçu temps réel dit la MÊME chose de la MÊME position
     const rows = echtzeitUebersicht({ inventar: S.inventar, bewegungen: S.bewegungen,
       rueckgaben: S.rueckgaben, weeks });

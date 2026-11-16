@@ -8,8 +8,8 @@
 //  chez les autres profils).
 //
 //  CE QUE LE DÉFAUT COÛTE, et pourquoi 224 fois le même n'est pas cosmétique :
-//  ce ne sont pas des libellés, ce sont des PERSONNES. « Yves Fabrice Ngassom
-//  Tchokouassi » et « Yves Mendoza Nganwoua Nanwa » coupés au même endroit
+//  ce ne sont pas des libellés, ce sont des PERSONNES. « Fibegu Kodosos Vunul
+//  Tchokouassi » et « Pusiv Zisofe Daleni Suragob » coupés au même endroit
 //  deviennent la même ligne, et on ouvre la vue d'un salarié en croyant
 //  ouvrir celle d'un autre.
 //

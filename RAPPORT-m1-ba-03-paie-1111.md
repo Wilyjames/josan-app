@@ -51,7 +51,7 @@ Rouges déjà présents sur la base, sans lien avec ces corrections :
 Verdict : **BLOQUÉ, non prouvé de bout en bout.**
 - Teamleiter : Leistungsnachweise › LNW-Vorbereitung, Baustelle « Karlsruhe Gbf · InfraGo », puis Akte anlegen (ok), Öffnen, Zur Unterschrift freigeben, Jetzt freigeben. Le document passe « Bereit zur Unterschrift » : MARCHE.
 - FAUTE vue (hors de mes modules : projekte/repository.js:96-108 + RLS serveur) : pendant « Akte anlegen » du Teamleiter, `POST app_state[state:dokumentationen]` est refusé en 403 (42501, RLS). Le compteur des Akten ne s'écrit pas, le registre `state:akten` si. À router vers le propriétaire de projekte et M2.s-paie/serveur.
-- Le Teamleiter n'a pas de zone à signer : « Diese Zone unterschreibt nur die Person, die sie betrifft (Fabian Nack) », c'est-à-dire le Sakra. Le compte MA du banc est une autre personne (Dorian H.).
+- Le Teamleiter n'a pas de zone à signer : « Diese Zone unterschreibt nur die Person, die sie betrifft (Arvid Brachfeld) », c'est-à-dire le Sakra. Le compte MA du banc est une autre personne (Dorian H.).
 - « 📨 In der App senden (3) » : mon pilote n'a pas trouvé de bouton de confirmation. Côté MA, Heute n'affiche aucune « Zur Unterschrift ». Signature du MA et du client, puis PDF signé au Büro : NON JOUÉ.
 - Pour finir l'essai : un compte MA = le Sakra de la Schicht dans le monde du banc (welt.mjs relie le compte MA à mitarbeiter[0]), puis le dialogue d'envoi en lecture manuelle.
 
@@ -90,7 +90,7 @@ Rouges restants, aussi rouges sur la prod 32q (pas de moi) : audit-knopf-ohne-gr
 À REGÉNÉRER au train (src/lib, A) : `src/lib/echtzeitKarte.js` (node scripts/echtzeit-karte.mjs) — les clés d'interrupteur `lohn:*` et `zeitbefund:ist_folgt_person` y entrent ; banc w2-datenschicht P04 rouge tant que la carte n'est pas refaite.
 
 ## Étape 3 — gestes réels du Büro Lohn (banc local PGlite, 12.11, 01:00–02:10Z)
-Scripts : scratchpad walk/ (drv.mjs, g1f, g2e, g3, g3b, g4*, g5b, gk). Comptes p-rolle-lohn / chefin / mitarbeiter (= Dorian Hellmann).
+Scripts : scratchpad walk/ (drv.mjs, g1f, g2e, g3, g3b, g4*, g5b, gk). Comptes p-rolle-lohn / chefin / mitarbeiter (= Enno Sandmark).
 
 | geste | verdict | mesure | suite |
 |---|---|---|---|
