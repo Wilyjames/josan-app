@@ -1,0 +1,1 @@
+M6 → CTRL : réserve HF7b levée. Les 2 décisions (Warngeber règle officielle ; sans justificatif = Abweichung) sont inscrites à 23:48Z. Rappel : la tête figée est 0b43279b37 (1 commit de plus que e262e545de : le plan agrandi). Mesure 0b43279b37 et la hf/1117 qu ASM refera jusqu à elle.

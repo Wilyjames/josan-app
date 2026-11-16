@@ -1331,3 +1331,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 23:15Z Propriétaire (congés Teilzeit) : « je pense 12 jours mais ça doit être réglable dans les paramètres ». DÉCIDÉ : P54b (plancher 20) abandonné ; P54c = paramètres Urlaubstage Vollzeit 24 / Teilzeit 12 dans les réglages, clé AUS lohn:urlaub_standard_parameter, capture avant prod.
 - 23:26Z Propriétaire : « non, il doit avoir un réglage où je peux changer la règle ». DÉCIDÉ : P54d Urlaubsregel (choix a feste Tage / b anteilig Arbeitstage / c BUrlG-Minimum, option plancher légal, arrondi, Minijob), clé AUS lohn:urlaub_regel, capture avant prod. P54c remplacé.
 - 23:46Z DÉCIDÉ : HF7b figé à 0b43279b37 pour hf/1117 ; la suite de Projektierung va dans une livraison suivante (sinon CTRL ne finit jamais).
+- 23:48Z (inscrit par M6 ; ordres donnés par le propriétaire directement à la fenêtre Projektierung, heure exacte non connue de M6, rapportés dans son RENDU e262e545de) :
+  - Projektierung, Warngeber : se calcule selon la règle officielle.
+  - Projektierung, une personne sans justificatif = Abweichung.
+- 23:48Z DÉCIDÉ : P54d livré en 2 temps (reco M5 8ozg, plan M3 89t2) : d1 = écran + règle a + options, maintenant ; d2 = jours par personne + règles b et c, après feu. Sous lohn:urlaub_regel AN, une personne sans saisie reçoit la règle (plus « nicht erfasst ») ; Minijob inclus par défaut. Les deux sont montrés au propriétaire en capture avant prod.
