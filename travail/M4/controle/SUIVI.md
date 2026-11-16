@@ -1868,3 +1868,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:39Z · CTRL · **B3.c CONFORME** (staging 14:30:21Z) : staging-avant-B3 = staging-apres-hf2d (337c8678b379), staging-apres-B3 = carte EIN datencenter ec6b7c6af4b7, octet pour octet. Base V2.d = ec6b7c6af4b7 (572). BASCULE 14:38Z (M6 rek5) : CTRL rend désormais à M6.
 
 - 14:50Z · CTRL · **V2.d CONFORME** (staging 14:47:33Z) : avant ec6b7c6af4b7 = staging-apres-B3 ; après c6f937c23963 (580) = +8 V2-patch, 0/0 ; carte recalculée par cible-43 sur la base staging = après, octet pour octet. V2.g prod vise 0c3bc821d52a.
+
+- 14:54Z · CTRL · V3.t (M5 c7m3) relu : V3T-A.md md5 1a4f92e0883c = annoncé ; carte citée aaab743c486c = V3 de la chaîne d'origine ; 5 + 3 + 29 = 37 clés = V3 ; 0 nom (grep liste). Contrôle d'étape = paiea39-r. Les 3 clés non exercées (bestaetigt_ein_richter, einstellungen, lohn_grundlage_ausgleich) → V3.tb au staging.
+- 14:54Z · CTRL · V5.a lancé par NAV37 (6x1t) sur AUS 6ec8b969c1db / EIN eed6182cfd61 = fichiers de 0789caa5b5 ; NAV37 a reconstruit V5 octet pour octet ; V1.a / V2.a restent valables (chaîne d'origine). Verrou V5.a à donner au rendu.
