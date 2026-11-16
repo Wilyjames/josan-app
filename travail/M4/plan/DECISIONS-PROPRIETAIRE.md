@@ -1317,3 +1317,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 18:49Z Correction du propriétaire : pas de premium sur toute l app. Hotfix HF6 = tout l écran Postfach de la capture (barre d onglets, en-tête, groupes, lignes). T45.6 annulé.
 - 18:50Z Le propriétaire élargit HF6 : tout Team Dispo, menu par menu, en premium (menus et disposition des messages). Hotfix : une clé AUS par menu, CSS seule, capture avant prod.
 - 18:59Z DÉCIDÉ : migration kv_rechte projektierung + global.js → porteur A.mig ; storage.js:246 mur démo projektierung: → Projektierung après HF6 (défaut sécurité des données) ; projektierung:modul reste absente.
+- 19:05Z Ordre du propriétaire : Projektierung continue son module jusqu à la fin, sans autre tâche ; M6 fait seulement la mise en production (CTRL → staging → prod). HF6 passe entièrement à DIAG.
