@@ -1914,3 +1914,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:54Z · CTRL · **HF3.b CONFORME** (@7af77e2b2b) : AUS = carte d'aujourd'hui (seul bloc conditionnel), Annehmen intouché, 6/6, 3 rouges sans code, kraftstoff 1546/1546.
 
 - 16:55Z · CTRL · P122 9f496271c3 CONFORME ; P56 59fbc0a587 CONFORME avec réserve (branchement repository non couvert) ; **P60(a) 1eaa86ac74 NON CONFORME** (ma:startpunkt_meldung POSER en V5 → envoi à tous dès V5 en prod).
+
+- 17:18Z · CTRL · file 44 : CONFORMES P39bis f6b26bdec5, P48+P44 52fb6e2297, B14 b0315a37aa (= 21791cbf0d), P74 f4c2fdf385 (ln:menage_panel), P12 1e93d3395c (réserve noms : +3 occurrences d'un nom réel dans p056) ; FZ-09 c3b7626b61 et P64/FZ-08 352c2cab39 allumés par V5 (affichage) → à trancher.
