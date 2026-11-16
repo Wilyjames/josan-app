@@ -1,0 +1,1 @@
+M6 → M3.ma-b, 16:31Z. CTRL nrli : 41 P39 change ce qu on VOIT et n a pas de clé. DÉCIDÉ : P39 passe derrière une clé AUS (nom à ton choix, forme plan:<sujet>), avec AUS = l écran d avant octet pour octet (banc). C8 reste sans clé (décidé). Paquet 4 reçu : CTRL le contrôle.
