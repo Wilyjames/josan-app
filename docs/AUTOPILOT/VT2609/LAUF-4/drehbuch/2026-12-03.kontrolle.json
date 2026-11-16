@@ -4,6 +4,65 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
+   "id": "2026-12-03|einsatzleiter|vorab-november|wr-vt2609-k4-erfassen-5#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (producteur d'amont du retour de l'essai de mois clos)",
+   "tor": "rueckRepository.erfassen",
+   "torOrt": null,
+   "eingabe": {
+    "rueck": {
+     "id": "wr-vt2609-k4-erfassen-5",
+     "tag": "30.11-06.12.26",
+     "name": "{{ma:m09.name}}",
+     "umfang": "woche",
+     "schichtKey": null,
+     "antwort": "bestaetigt",
+     "grund": "LAUF 4, amont : Antwort telefonisch erhalten, App-Zugang gesperrt",
+     "quelle": "telefon",
+     "empfangen_am": "2026-12-03T08:10:00.000Z",
+     "erfasst_von": "Einsatzleitung",
+     "erfasst_am": "2026-12-03T08:15:00.000Z",
+     "st": "offen"
+    },
+    "optionen": {
+     "week": {
+      "tag": "30.11-06.12.26",
+      "monday": "2026-11-30"
+     },
+     "istEinsatzleiter": true
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:rueckRepository.erfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Einsatzleitung erfasst eine telefonische Rückmeldung von Mitarbeiter 9 für die Woche vom 30.11 : le retour que l'essai de mois clos de la validation vise",
+   "rezept": {
+    "schirm": "unbest",
+    "anker": [
+     "einsatzleiter-unbest-rueckmeldung-erfassen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:691 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rueckRepository.erfassen : ansicht « unbest », chemin « Bestätigungen › Unbestätigt-Board › Rückmeldung erfassen »"
+   }
+  },
+  {
    "id": "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T18:00",
@@ -7733,7 +7792,7 @@
    "tor": "rueckRepository.validieren",
    "torOrt": "src/modules/bestaetigung/repository.js:790",
    "eingabe": {
-    "id": "wr-vt2609-k4-erfassen-2",
+    "id": "wr-vt2609-k4-erfassen-5",
     "week": {
      "tag": "30.11-06.12.26",
      "monday": "2026-11-30"
