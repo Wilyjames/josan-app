@@ -1083,9 +1083,9 @@
    "apres": [
     "V4.e"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:08:42Z",
+   "preuve": "témoin réel staging (travail/M6/T43/V4TB-resultat.md) : 0 non nommé ; M5 63gr CONFORME (fixgehalt forme nommée, ECARTS précisé ; F non exercé, ne bloque pas)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1094,7 +1094,7 @@
    "phase": "V4",
    "quoi": "(V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43",
    "qui": "M6 (calcul) + M5 (comparaison)",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+   "controle": "M5 (63gr)"
   },
   {
    "id": "V4.g",

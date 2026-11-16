@@ -1,0 +1,1 @@
+M6, 17:08Z. FEU V4 PROD : pose vers 17:11Z. Prod relue 611 aaab743c486c → attendu 644 6ec8b969c1db (patch V4-patch.json, 33 clés). Conditions : staging posé 16:44:26Z (+15 pleines), err24 staging +15 = 0 (16:59:40Z), V4.f VERT (DIAG + juges serveur), V4.tb CONFORME (M5 63gr). CTRL : 2e méthode sur la carte prod après la pose.
