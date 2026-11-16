@@ -40,3 +40,4 @@ SAUVEGARDE-HORS-DEPOT | woche-ersetzen-tabellen écrit sa sauvegarde (vrais noms
 WM-CI-1280 | Wochenplan 1280 : pastilles de nom coupées par la largeur de .wm-ci (conteneur), touche aussi les vrais noms longs (M5 7f2z, NAV37 noms1-bcd) | après 43 (lot CSS) | — | inscrit
 A7-VERLUST-DATE | a7-und-verlust-browser rouge partout (prod comprise) depuis minuit Berlin 16.11 ; peut-être un vrai défaut lié à la date (bouton Material nicht erhalten) — DIAG de jour (CTRL k3yl) | à regarder 16.11 | M6.diag | inscrit
 BANC-GRUPPE-BESTAETIGEN — banc NAV37 qui ouvre la conversation d'un groupe dans la Disposition jusqu'à la confirmation d'Unterweisung (16.11, M4)
+LIENS-LECTEUR-INJECTE — liens.mjs doit suivre schalterLeserSetzen (écritures réelles de v2:schalter_gemerkt invisibles depuis 840e7f4d3c) ; outil seul (16.11, M4)
