@@ -895,3 +895,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T04:33:47Z (M4) — LV au 42 décale 5 lignes de LIENS-LAUF-4 (liens ⑦) → régénéré par l'outil sur 6dc58cf70c, 1 commit (pas de plan). La garde 4 vaut pour le nouveau sha (fichier généré seul).
 
 - 2026-11-16T04:39:04Z (M4) — VERDICT jeu complet du 42 (d18m) : tous les rouges NOMMÉS ou CORRIGÉS, sauf liens ⑦ (régénération en cours) et le banc lourd v5 (en cours). t36/e2-stammdaten-gleiches-dom : FRAGILE SOUS CHARGE (vert 5 fois, dont 3 seul), nommé. HOTFIX LV b74d249a88 CONFORME (h5ka) ; liens ⑦ rouge sur l'arbre hotfix = banc de registre, ACCEPTÉ pour le hotfix (sans effet sur l'app), corrigé par le 42.
+
+- 2026-11-16T05:03:21Z (M4) — HOTFIX LV EN PRODUCTION à 05:01:08Z (b74d249a88, index-DKGy9FyM.js). err24 +2 = 0. Le 42 contient les mêmes commits.
