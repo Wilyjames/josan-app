@@ -383,7 +383,7 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall"]);   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache"]);   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
   try {
