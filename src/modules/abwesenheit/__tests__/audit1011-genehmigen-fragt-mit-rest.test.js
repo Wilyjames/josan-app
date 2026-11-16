@@ -18,7 +18,14 @@ describe("Urlaub m6 · historique de Freigabe : la période entière", () => {
 describe("Urlaub m6 · le Genehmigen principal pose la question avec le Rest", () => {
   const zeile = A.split("\n").find((l) => l.includes('{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>')) || "";
   it("② hors « ins Minus » (qui a déjà sa propre question), frage() avant setStatus", () => {
-    expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:tt(genehmigungDetails(a,v)),okLabel:tt("Ja, genehmigen"),gefahr:false}))return;');
+    // P3 P103 (train 42) : la boîte nomme AUSSI les conséquences du congé —
+    // `genehmigungDetailsMitImpakt` enveloppe `genehmigungDetails`, le Rest
+    // reste donc dans le texte (clause ③) et la question reste avant la
+    // décision. Le `tt()` disparaît du `details:` comme sur le chemin de la
+    // Krankmeldung : le texte est déjà allemand, et ses parts sont traduites
+    // une par une (`.map(b=>tt(b.text))`).
+    expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:genehmigungDetailsMitImpakt(a,v,{auswirkungen:')
+    expect(zeile).toContain('okLabel:tt("Ja, genehmigen"),gefahr:false}))return;');
     expect(zeile.indexOf('tt("Antrag genehmigen?")')).toBeLessThan(zeile.lastIndexOf('setStatus(a.id,"genehmigt")'));
   });
   it("③ le texte de la question porte le Rest vorher → nachher", () => {
