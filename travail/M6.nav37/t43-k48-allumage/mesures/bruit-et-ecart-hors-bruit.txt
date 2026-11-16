@@ -1,0 +1,212 @@
+## BRUIT MESURE (champs qui bougent passe 1 -> passe 2, meme arbre) : 9
+    .fremd.len
+    .konsole.len
+    .lesungen.appStateOktett
+    .lesungen.schwersterAller
+    .mass.kleber[*]
+    .mess.deborde
+    .mess.nVisibles
+    .nKonsoleSitzung
+    .texte
+
+## ECART DE LA CLE (eteinte -> allumee), HORS BRUIT, et confirme dans les deux passes
+  k1-leitung-dossier-1440-dunkel         passe 1 : 18 ecart(s) hors bruit
+         .mass.kleber.len : 15 -> 20
+         .mass.knoepfe : 16 -> 18
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 6 -> 7
+         .mess.dossierBoite : None -> {'h': 1116.5, 'w': 1108, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 36, 'w': 256.1, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-1440-dunkel         passe 2 : 18 ecart(s) hors bruit
+         .mass.kleber.len : 15 -> 20
+         .mass.knoepfe : 16 -> 18
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 6 -> 7
+         .mess.dossierBoite : None -> {'h': 1116.5, 'w': 1108, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 36, 'w': 256.1, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-1440-hell           passe 1 : 18 ecart(s) hors bruit
+         .mass.kleber.len : 15 -> 20
+         .mass.knoepfe : 16 -> 18
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 6 -> 7
+         .mess.dossierBoite : None -> {'h': 1116.5, 'w': 1108, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 36, 'w': 256.1, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-1440-hell           passe 2 : 18 ecart(s) hors bruit
+         .mass.kleber.len : 15 -> 20
+         .mass.knoepfe : 16 -> 18
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 6 -> 7
+         .mess.dossierBoite : None -> {'h': 1116.5, 'w': 1108, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 36, 'w': 256.1, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-390-dunkel          passe 1 : 17 ecart(s) hors bruit
+         .mass.knoepfe : 23 -> 25
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 9 -> 10
+         .mess.dossierBoite : None -> {'h': 1320.4, 'w': 370, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 44, 'w': 178.5, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-390-dunkel          passe 2 : 17 ecart(s) hors bruit
+         .mass.knoepfe : 23 -> 25
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 9 -> 10
+         .mess.dossierBoite : None -> {'h': 1320.4, 'w': 370, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 44, 'w': 178.5, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+  k1-leitung-dossier-390-hell            passe 1 : 19 ecart(s) hors bruit
+         .lesungen.appStateAller : 17 -> 12
+         .mass.knoepfe : 23 -> 25
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 9 -> 10
+         .mess.dossierBoite : None -> {'h': 1320.4, 'w': 370, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 44, 'w': 178.5, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+         .serverSah.fuhrparkLesungen : 29 -> 15
+  k1-leitung-dossier-390-hell            passe 2 : 19 ecart(s) hors bruit
+         .lesungen.appStateAller : 17 -> 12
+         .mass.knoepfe : 23 -> 25
+         .mess.bande : None -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Abgelaufene W
+         .mess.bandeDa : False -> True
+         .mess.coupes : 9 -> 10
+         .mess.dossierBoite : None -> {'h': 1320.4, 'w': 370, 'disp': 'block'}
+         .mess.dossierDa : False -> True
+         .mess.knopfBoite : None -> {'h': 44, 'w': 178.5, 'disp': 'flex'}
+         .mess.knopfDa : False -> True
+         .mess.nSchloss : 0 -> 1
+         .mess.nWahl : 0 -> 1
+         .mess.nZeilen : 0 -> 25
+         .mess.phrases.len : 0 -> 1
+         .mess.stand.len : 0 -> 25
+         .mess.standZaehlung.laufend : None -> 7
+         .mess.standZaehlung.nicht_archiviert : None -> 18
+         .mess.tabelleDa : False -> True
+         .schritte[5] : 'sicht:[data-anker="kraftstoff.dossier"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":true,"oben":-
+         .serverSah.fuhrparkLesungen : 29 -> 15
+  k2-ma-tank-karte-1440-dunkel           passe 1 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 2229 -> 2248
+         .mess.meineBoite : None -> {'h': 68, 'w': 499.6, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-1440-dunkel           passe 2 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 2229 -> 2248
+         .mess.meineBoite : None -> {'h': 68, 'w': 499.6, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-1440-hell             passe 1 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 1667 -> 1686
+         .mess.meineBoite : None -> {'h': 68, 'w': 499.6, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-1440-hell             passe 2 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 1667 -> 1686
+         .mess.meineBoite : None -> {'h': 68, 'w': 499.6, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-390-dunkel            passe 1 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 2229 -> 2248
+         .mess.meineBoite : None -> {'h': 66.1, 'w': 358, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-390-dunkel            passe 2 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 2229 -> 2248
+         .mess.meineBoite : None -> {'h': 66.1, 'w': 358, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-390-hell              passe 1 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 1667 -> 1686
+         .mess.meineBoite : None -> {'h': 66.1, 'w': 358, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob
+  k2-ma-tank-karte-390-hell              passe 2 : 5 ecart(s) hors bruit
+         .lesungen.planIndex.oktett : 1667 -> 1686
+         .mess.meineBoite : None -> {'h': 66.1, 'w': 358, 'disp': 'block'}
+         .mess.meineDa : False -> True
+         .mess.phrases.len : 0 -> 1
+         .schritte[1] : 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":false}' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"da":true,"ob

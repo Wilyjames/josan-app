@@ -1,0 +1,112 @@
+# k48-p2.out : CLE ETEINTE contre CLE ALLUMEE, banc par banc (bruit exclu : .lesungen.appStateAller, .lesungen.appStateOktett, .lesungen.schwersterAller, .serverSah.fuhrparkLesungen, .texte)
+  ('k1-leitung-dossier', "{'scroll': 1440, 'sicht': 1440}", 'dark') 20 ecart(s)
+      .mass.kleber.len                         '15' -> '20'
+      .mass.knoepfe                            '16' -> '18'
+      .mess.bande                              'None' -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Ab'
+      .mess.bandeDa                            'False' -> 'True'
+      .mess.coupes                             '6' -> '7'
+      .mess.deborde                            '28' -> '161'
+      .mess.dossierBoite                       'None' -> "{'h': 1116.5, 'w': 1108, 'disp': 'block'}"
+      .mess.dossierDa                          'False' -> 'True'
+      .mess.knopfBoite                         'None' -> "{'h': 36, 'w': 256.1, 'disp': 'flex'}"
+      .mess.knopfDa                            'False' -> 'True'
+      .mess.nSchloss                           '0' -> '1'
+      .mess.nVisibles                          '289' -> '723'
+      .mess.nWahl                              '0' -> '1'
+      .mess.nZeilen                            '0' -> '25'
+      .mess.phrases.len                        '0' -> '1'
+      .mess.stand.len                          '0' -> '25'
+      .mess.standZaehlung.laufend              'None' -> '7'
+      .mess.standZaehlung.nicht_archiviert     'None' -> '18'
+      .mess.tabelleDa                          'False' -> 'True'
+      .schritte[5]                             'sicht:[data-anker="kraftstoff.dossier"] {"da":fa' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":tr'
+  ('k1-leitung-dossier', "{'scroll': 1440, 'sicht': 1440}", 'light') 20 ecart(s)
+      .mass.kleber.len                         '15' -> '20'
+      .mass.knoepfe                            '16' -> '18'
+      .mess.bande                              'None' -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Ab'
+      .mess.bandeDa                            'False' -> 'True'
+      .mess.coupes                             '6' -> '7'
+      .mess.deborde                            '28' -> '161'
+      .mess.dossierBoite                       'None' -> "{'h': 1116.5, 'w': 1108, 'disp': 'block'}"
+      .mess.dossierDa                          'False' -> 'True'
+      .mess.knopfBoite                         'None' -> "{'h': 36, 'w': 256.1, 'disp': 'flex'}"
+      .mess.knopfDa                            'False' -> 'True'
+      .mess.nSchloss                           '0' -> '1'
+      .mess.nVisibles                          '288' -> '722'
+      .mess.nWahl                              '0' -> '1'
+      .mess.nZeilen                            '0' -> '25'
+      .mess.phrases.len                        '0' -> '1'
+      .mess.stand.len                          '0' -> '25'
+      .mess.standZaehlung.laufend              'None' -> '7'
+      .mess.standZaehlung.nicht_archiviert     'None' -> '18'
+      .mess.tabelleDa                          'False' -> 'True'
+      .schritte[5]                             'sicht:[data-anker="kraftstoff.dossier"] {"da":fa' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":tr'
+  ('k1-leitung-dossier', "{'scroll': 390, 'sicht': 390}", 'dark') 19 ecart(s)
+      .mass.knoepfe                            '23' -> '25'
+      .mess.bande                              'None' -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Ab'
+      .mess.bandeDa                            'False' -> 'True'
+      .mess.coupes                             '9' -> '10'
+      .mess.deborde                            '90' -> '404'
+      .mess.dossierBoite                       'None' -> "{'h': 1320.4, 'w': 370, 'disp': 'block'}"
+      .mess.dossierDa                          'False' -> 'True'
+      .mess.knopfBoite                         'None' -> "{'h': 44, 'w': 178.5, 'disp': 'flex'}"
+      .mess.knopfDa                            'False' -> 'True'
+      .mess.nSchloss                           '0' -> '1'
+      .mess.nVisibles                          '271' -> '705'
+      .mess.nWahl                              '0' -> '1'
+      .mess.nZeilen                            '0' -> '25'
+      .mess.phrases.len                        '0' -> '1'
+      .mess.stand.len                          '0' -> '25'
+      .mess.standZaehlung.laufend              'None' -> '7'
+      .mess.standZaehlung.nicht_archiviert     'None' -> '18'
+      .mess.tabelleDa                          'False' -> 'True'
+      .schritte[5]                             'sicht:[data-anker="kraftstoff.dossier"] {"da":fa' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":tr'
+  ('k1-leitung-dossier', "{'scroll': 390, 'sicht': 390}", 'light') 19 ecart(s)
+      .mass.knoepfe                            '23' -> '25'
+      .mess.bande                              'None' -> '18 abgelaufene Wochen noch nicht archiviert 🔒 Ab'
+      .mess.bandeDa                            'False' -> 'True'
+      .mess.coupes                             '9' -> '10'
+      .mess.deborde                            '90' -> '404'
+      .mess.dossierBoite                       'None' -> "{'h': 1320.4, 'w': 370, 'disp': 'block'}"
+      .mess.dossierDa                          'False' -> 'True'
+      .mess.knopfBoite                         'None' -> "{'h': 44, 'w': 178.5, 'disp': 'flex'}"
+      .mess.knopfDa                            'False' -> 'True'
+      .mess.nSchloss                           '0' -> '1'
+      .mess.nVisibles                          '271' -> '705'
+      .mess.nWahl                              '0' -> '1'
+      .mess.nZeilen                            '0' -> '25'
+      .mess.phrases.len                        '0' -> '1'
+      .mess.stand.len                          '0' -> '25'
+      .mess.standZaehlung.laufend              'None' -> '7'
+      .mess.standZaehlung.nicht_archiviert     'None' -> '18'
+      .mess.tabelleDa                          'False' -> 'True'
+      .schritte[5]                             'sicht:[data-anker="kraftstoff.dossier"] {"da":fa' -> 'sicht:[data-anker="kraftstoff.dossier"] {"da":tr'
+  ('k2-ma-tank-karte', "{'scroll': 1440, 'sicht': 1440}", 'dark') 6 ecart(s)
+      .lesungen.planIndex.oktett               '2229' -> '2248'
+      .mess.meineBoite                         'None' -> "{'h': 68, 'w': 499.6, 'disp': 'block'}"
+      .mess.meineDa                            'False' -> 'True'
+      .mess.nVisibles                          '77' -> '81'
+      .mess.phrases.len                        '0' -> '1'
+      .schritte[1]                             'sicht:[data-anker="kraftstoff.meine-wochen"] {"d' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"d'
+  ('k2-ma-tank-karte', "{'scroll': 1440, 'sicht': 1440}", 'light') 6 ecart(s)
+      .lesungen.planIndex.oktett               '1667' -> '1686'
+      .mess.meineBoite                         'None' -> "{'h': 68, 'w': 499.6, 'disp': 'block'}"
+      .mess.meineDa                            'False' -> 'True'
+      .mess.nVisibles                          '77' -> '81'
+      .mess.phrases.len                        '0' -> '1'
+      .schritte[1]                             'sicht:[data-anker="kraftstoff.meine-wochen"] {"d' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"d'
+  ('k2-ma-tank-karte', "{'scroll': 390, 'sicht': 390}", 'dark')  6 ecart(s)
+      .lesungen.planIndex.oktett               '2229' -> '2248'
+      .mess.meineBoite                         'None' -> "{'h': 66.1, 'w': 358, 'disp': 'block'}"
+      .mess.meineDa                            'False' -> 'True'
+      .mess.nVisibles                          '76' -> '80'
+      .mess.phrases.len                        '0' -> '1'
+      .schritte[1]                             'sicht:[data-anker="kraftstoff.meine-wochen"] {"d' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"d'
+  ('k2-ma-tank-karte', "{'scroll': 390, 'sicht': 390}", 'light') 6 ecart(s)
+      .lesungen.planIndex.oktett               '1667' -> '1686'
+      .mess.meineBoite                         'None' -> "{'h': 66.1, 'w': 358, 'disp': 'block'}"
+      .mess.meineDa                            'False' -> 'True'
+      .mess.nVisibles                          '76' -> '80'
+      .mess.phrases.len                        '0' -> '1'
+      .schritte[1]                             'sicht:[data-anker="kraftstoff.meine-wochen"] {"d' -> 'sicht:[data-anker="kraftstoff.meine-wochen"] {"d'
+TOTAL ECARTS HORS BRUIT = 102
