@@ -1711,3 +1711,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:41Z — P104 8ae8eebee0 (6 cerises M3) : CONFORME. patch-id ×6 = sources ; E64 0 ; 0 migration ; 0 assert retiré ; graphe d'import changé (backendFlag) → 11 IIFE compris : 86/86 (510) ; build ; echtzeit ; ESLint 1 erreur ANCIENNE (saveFile, 643d aussi).
 
 ## 01:42Z — GEL 42 = 276edbe8d6 (gruppen posé : 1 commit, patch-id 1531ca000e9f = 45420d7fb2, ancêtre OK ; OUI M4 0agn/imwq). LISTE-42 inchangée.
+
+## 01:48Z — ROUGE NEUF t51-w1-1112/app-faute-und-paritaet E1 : banc à numéros de ligne fixes, décalés de +3 par PN-19 bc7066ccaf ; texte de gehoertZuProjekt identique (md5 9d6eef2cf72c, 643d l.75-83 = gel l.78-86). Pas un défaut d'app. Recalage proposé.
