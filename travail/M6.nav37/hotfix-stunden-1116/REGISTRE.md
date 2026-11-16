@@ -134,3 +134,33 @@ C'est exactement la réserve de CTRL.
 **Ce que cela ne prouve pas** : qu'une ligne `.st` se rende bien, puisque mon monde n'en
 produit aucune (§ 3). La preuve par le CSS, ci-dessus, est ce que je peux donner ; la preuve
 à l'écran demande une donnée que je n'ai pas.
+
+## 8. Clair / sombre : ce que la mesure dit vraiment (et pourquoi `y` ne se lit pas seul)
+
+J'allais écrire « la mise en page ne dépend pas du schéma ». Je l'ai mesuré avant de l'écrire,
+et c'est **presque** vrai — pas tout à fait :
+
+Sur les 4 fichiers de la série témoin, les 6 couples clair/sombre donnent le **même** relevé,
+**sauf** les deux captures de `s1` à 390 et à 360, et **uniquement** sur le champ `y` des éléments.
+L'écart y est un **décalage constant** dans toute la capture :
+
+| fichier | capture | décalage `y` constant |
+|---|---|---|
+| prod `852d1a0f0e` | s1 · 390 | 987 px |
+| prod `852d1a0f0e` | s1 · 360 | 1051 px |
+| correctif v1 | s1 · 390 | 1097 px |
+| correctif v1 | s1 · 360 | 1139 px |
+
+Cause : `y` est relatif au cadre visible, et la seconde capture du couple est prise **page
+défilée**. Tout le reste — `x`, largeurs, hauteurs, `display`, `grid-column`/`grid-row`,
+nombre de lignes du nom, classes, agrégats — est **identique au champ près**. À 1440, les
+couples sont identiques y compris `y` (pas de défilement).
+
+**Deux conséquences, que je tiens :**
+1. Le choix de ne faire les bancs **posés** (`s3`, `s4`, `s5`) qu'en **clair** est appuyé par cette
+   mesure, pas par une intuition : le schéma ne change aucune grandeur de mise en page. Les bancs
+   `s1`/`s2`, eux, restent en clair **et** en sombre, comme demandé.
+2. **Le champ `y` ne se lit pas seul** dans une comparaison d'arbres : il additionne la position
+   réelle et la position de défilement. Partout où un écart d'arbre ne porte que sur des `y`,
+   je ne l'appelle pas un changement de mise en page. Les grandeurs que je lis sont `h`, `w`,
+   `display`, `grid-*`, `zeilen`, `coupe`, et les agrégats.
