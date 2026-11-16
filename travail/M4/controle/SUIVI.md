@@ -1916,3 +1916,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:55Z · CTRL · P122 9f496271c3 CONFORME ; P56 59fbc0a587 CONFORME avec réserve (branchement repository non couvert) ; **P60(a) 1eaa86ac74 NON CONFORME** (ma:startpunkt_meldung POSER en V5 → envoi à tous dès V5 en prod).
 
 - 17:18Z · CTRL · file 44 : CONFORMES P39bis f6b26bdec5, P48+P44 52fb6e2297, B14 b0315a37aa (= 21791cbf0d), P74 f4c2fdf385 (ln:menage_panel), P12 1e93d3395c (réserve noms : +3 occurrences d'un nom réel dans p056) ; FZ-09 c3b7626b61 et P64/FZ-08 352c2cab39 allumés par V5 (affichage) → à trancher.
+
+- 17:19Z · CTRL · **V4.g CONFORME** (prod 6ec8b969c1db 644). **V5.b CONFORME** : patch 165 = cible V5 − V4 ; prod + patch = eed6182cfd61 (809) ; staging : 3 clés déjà là (mêmes valeurs) → attendu 812 md5 22a914f2a246.
