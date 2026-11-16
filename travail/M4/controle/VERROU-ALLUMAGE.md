@@ -185,3 +185,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T18:19:55Z (M6) V5.h err24 prod +15 = 0 (lu ~18:19:50Z).
 - 2026-11-16T18:21:14Z (M6) RETOUR PROD 18:20:59Z des 27 clés de droits (liste DIAG px22, ordre propriétaire) : 804 c2a651cc2637 → 777 68f39887f5e3 ; 0 restante. Staging 780 bf6df18c65a6, err24 +2 = 0. err24 prod +2 et +15 à suivre.
 - 2026-11-16T18:25:18Z (M6) R1 STAGING 18:25:07Z : rallumage dokumente:ma_beteiligt_schluessel, smart.auftragsbuch_server, josan.gedaechtnis (« ein », pas des droits, DIAG x29u) : 780 → 783 7fb7c2283ad2. Prod après 18:40:07Z.
+- 2026-11-16T18:31:47Z (M6) HF5 RETOUR PROD 18:31:31Z mae:client (jeton « Änderung nicht gesendet » sur toutes les lignes du plan, demande hotfix du propriétaire ; remède HF2.f de 13:45Z) : 777 68f39887f5e3 → 776 a4450c87c7c1. Staging idem (782 0dc881b98b1f).

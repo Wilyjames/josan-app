@@ -1017,7 +1017,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "signalé par le propriétaire ~18:27Z ; DIAG cherche la cause (retours de droits 18:15/18:20Z ? mae:client ?) ; remède connu : retour mae:client (HF2.f 13:45Z)",
+   "note": "retour mae:client prod 18:31:31Z (776 a4450c87c7c1) + staging ; DIAG cherche la cause ; err24 +2/+15",
    "id": "HF5",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
