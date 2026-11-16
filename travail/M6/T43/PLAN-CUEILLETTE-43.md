@@ -5,7 +5,7 @@ Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s
 
 ## A. Code à cueillir (ordre)
 Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re pièce acceptée (VERDICT CTRL + OUI). Ordre M4 : ⑦ → nom neutre → R2 (b) → rueck → recht-entzogen → m5/t43-einstellungen-idem-1116 @776d5ac40d PAR FUSION en un bloc (SÛR paiea39-r tp5g 06:03Z ; CTRL puis visuel NAV37 sous EIN).
-1. Nom neutre — m5/t43-nom-neutre-1115 @c0c600b2a1 (M5), PAR FUSION. merge-tree sur 852d1a0f0e = 0 conflit (M5 n6yz). Contenu : commentaire l.836 neutre et inventaires de noms (des comptes seulement). CTRL CONFORME (b7ya 06:19Z : chaînes et commentaires seuls, 0 jeton de code). OUI M6 06:24Z → ASM fusionne. Remarque : d'autres noms restent dans des fixtures → lot NOMS, hors 43 (reco M6 à M4).
+1. Nom neutre — m5/t43-nom-neutre-1115 @c0c600b2a1 (M5), PAR FUSION. merge-tree sur 852d1a0f0e = 0 conflit (M5 n6yz). Contenu : commentaire l.836 neutre et inventaires de noms (des comptes seulement). CTRL CONFORME (b7ya 06:19Z : chaînes et commentaires seuls, 0 jeton de code). OUI M6 06:24Z → ASM fusionne. Remarque : d'autres noms restent dans des fixtures → TRANCHÉ M4 le9m : traités comme réels, lot NOMS (vague NOMS-2, M5), 44 et après ; ne bloquent pas le 43.
 2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Pas encore écrit (DIAG, 05:42Z) ; une ligne droite sur 852d1a0f0e, sans migration.
 3. R2 — option (b) — LIVRÉ par DIAG : 5a0de0f524 (m6/diag-t43-1116), seule ohne-r2 FAIL→PASS au rejeu du 26.11, lauf4 243/243. Attend CTRL.
 4. recht-entzogen — constat (MONDE du banc), porteur DIAG. Pas encore écrit.
