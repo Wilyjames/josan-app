@@ -831,3 +831,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 23:41Z M4 : gel 42 = 87eff8bbab + 98134ac433 (jeu en cours vaut + r29a rejoué). a7-und-verlust-browser nommé ancien (date ?), DIAG de jour. Branches noms M5 par fusion.
 
 - 00:13Z M4 : 42 garde 1 rouge (ecran-leseplan ④, plan généré non régénéré après 04321fa745) → régénération par l outil (DIAG), fichier généré seul ; gel étendu si CTRL CONFORME. Sinon STOP.
+
+- 2026-11-16T00:19:59Z (M4) — 42 / garde 1 : la règle 3r3l (régénérer par l'outil, sinon STOP) est ÉTENDUE aux 3 registres dérivés du Drehbuch : LESEPLAN-P5 (67876e88ce, CONFORME), PROFIL-TAGE ⑤ et LESER-ANKER ⑬. Un commit par registre ; diff = le seul fichier généré ; 0 app, 0 assert, 0 migration ; CTRL relance l'outil et obtient le même fichier ; puis cueillette en avance rapide et gel étendu ; bancs ④⑤⑬ + lecteurs + r29a rejoués sur le nouveau gel. Un 4e registre ou tout autre diff = STOP. Messages : uxko, kvjn, 38h3, jqdh, 5pkv.
