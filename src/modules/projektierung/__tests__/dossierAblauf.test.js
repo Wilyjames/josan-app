@@ -393,7 +393,7 @@ describe("⑤ un refus est une phrase, un geste du fil a son mot", () => {
   });
 
   it("chaque geste que dossier.js écrit au fil a son mot", () => {
-    const aktionen = new Set([...DOSSIER_QUELLE.matchAll(/spur\([a-z]+, "([a-z_]+)"/g)].map((m) => m[1]));
+    const aktionen = new Set([...DOSSIER_QUELLE.matchAll(/fadenMit\([a-z]+, "([a-z_]+)"/g)].map((m) => m[1]));
     expect(aktionen.size).toBeGreaterThanOrEqual(9);
     expect([...aktionen].filter((a) => !SPUR_WORT[a])).toEqual([]);
   });
