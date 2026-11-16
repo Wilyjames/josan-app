@@ -635,3 +635,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 21:04Z · CTRL · Affichage dans MA session (pas bus, pas dépôt) des 5 premières lettres d'un nom réel (grep -n | cut -c1-12 sur la ligne trouvée dans le .sql de Projektierung). Règle : toute ligne qui matche noms2 passe par le masque *** avant affichage, même coupée.
 
 - 21:32Z · CTRL · Fausse alerte HF7 (b6ca) : j'ai jugé sur une ligne de diff coupée à 260 caractères ; le hint était plus loin sur la même ligne. Règle : pour juger « supprimé », chercher le texte dans l'arbre (git grep) avant d'écrire, jamais sur un affichage coupé.
+
+- 23:13Z · CTRL · hf/1116 staging : j'ai dit « hors VAGUES-43, pas d'ordre écrit connu » pour ui:teamdispo_premium_basis/_postfach et projektierung:modul. L'ordre existait : DECISIONS-PROPRIETAIRE l.1327, 21:07Z. Règle : avant de dire « pas d'ordre écrit », lire DECISIONS-PROPRIETAIRE (grep de la clé et du module).
