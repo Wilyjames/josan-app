@@ -39,9 +39,18 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
 - Mois passés : inchangés (le Land est daté, à partir du 1er du mois en cours ; pas de saisie rétroactive).
 - Sans Land saisi (prod d'aujourd'hui) : 0 écart.
 
-## P1 P54 (b) plancher des congés (M5, 16.11.2026 20:54Z) · m3/t44-p1-p54b-1116 @5d9a910bde · interrupteur lohn:urlaub_mindest_teilzeit (AUS)
+## P1 P54 (b) plancher des congés — ABANDONNÉ (M6 eszw, réponse du propriétaire : « 12 jours, réglable ») — clé lohn:urlaub_mindest_teilzeit jamais allumée
+### (texte d'origine, M5, 16.11.2026 20:54Z) · m3/t44-p1-p54b-1116 @5d9a910bde · interrupteur lohn:urlaub_mindest_teilzeit (AUS)
 - Règle (DÉCIDÉ M5, e4y7) : droit annuel = max(droit d'aujourd'hui, 20), dans l'unité de l'app (1 jour = 1 jour du lundi au vendredi, pour tous ; verwaltung/logic.js:1093). 20 = 4 semaines (BUrlG §3). null reste null. Jamais d'arrondi vers le bas.
 - Sous AN, le droit MONTE pour : tout Teilzeit au défaut (12 → 20) ; toute saisie à la main sous 20, **Vollzeit compris** (conforme à la loi). Vollzeit au défaut (24) et saisies ≥ 20 : inchangés.
 - Montants touchés : Resturlaub, Urlaubsabgeltung à la sortie, Urlaubsentgelt des jours pris ; gris du champ dans les Stammdaten (vertragsAnspruch).
 - La bascule va au propriétaire (argent).
 - Hors lot, au DIAG : les Minijobs (droit null aujourd'hui) ont aussi droit à 4 semaines selon le BUrlG ; et la question de l'unité (« Arbeitstage pro Woche ») reste posée au propriétaire (fgcy).
+
+## P1 P54 (c) congés par défaut en paramètre (M5, 16.11.2026 23:18Z) · clé lohn:urlaub_standard_parameter (AUS) · règle M5 (P54c relue)
+- AUS, ou paramètre vide : 24 (Vollzeit) / 12 (Teilzeit), à l'octet. Aucun écart.
+- AN : le paramètre (Lohn-Einstellungen, daté « gültig ab », lu au 1er janvier de l'année du compte) remplace 24 / 12.
+  · Sous verwaltung:urlaub_saisie_fest AUS : le droit des personnes SANS saisie change → Resturlaub, Urlaubsabgeltung, Urlaubsentgelt.
+  · Sous verwaltung:urlaub_saisie_fest EIN (la prod) : seulement le gris du champ « Urlaub/J. » et la valeur proposée. Le droit reste « nicht erfasst » sans saisie.
+- La saisie de la personne garde la priorité. Minijob : null.
+- Hors lot (DIAG) : abwesenheit/resturlaub.js:30 lit le défaut sans passer par saisie_fest (incohérent sous EIN, défaut d'avant).
