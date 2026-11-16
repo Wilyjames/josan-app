@@ -23,6 +23,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 5 | 568 | 333deceb9903 |
 | V3 | 37 | 605 | 8c95664de608 |
 | V4 | 33 | 638 | 4b529a3e6357 |
+| V5 | 163 | 801 | 9845c38c2459 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -191,6 +192,203 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | `kv_spiegel.azkeinstellungen` | pas read_from : ligne app_config `kv_spiegel` → geste à part, M4 choisit |
 | 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
 | 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
+
+### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 163 clés POSER
+
+Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 SI leur fiche § Zurück existe, sinon ici (non comptées ci-dessous).
+**À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| — | INV | `abwesenheit:zurueck_ehrlich` | `"an"` | absente | POSER |
+| — | INV | `anforderungen.antwort_vor_ort` | `"an"` | absente | POSER |
+| — | INV | `anforderungen.austritt_filter` | `"an"` | absente | POSER |
+| — | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | POSER |
+| — | INV | `antraege:gespraech_teamleiter` | `"an"` | absente | POSER |
+| — | INV | `antraege:vorschuss_storno_gleicher_monat` | `"an"` | absente | POSER |
+| — | INV | `arbeitsunfall:unfall_ohne_fileindex` | `"an"` | absente | POSER |
+| — | INV | `audit:kennzahlen_schirm` | `"an"` | absente | POSER |
+| — | INV | `audit:mappe_pdf` | `"an"` | absente | POSER |
+| — | INV | `auth:passwort_zehn` | `"an"` | absente | POSER |
+| — | INV | `chat:alle_entfernen_leitung` | `"an"` | absente | POSER |
+| — | INV | `cockpit:metier` | `"an"` | absente | POSER |
+| — | INV | `datencenter:fakt_ohne_ids` | `"an"` | absente | POSER |
+| — | INV | `datencenter:nur_sichtbare_quellen` | `"an"` | absente | POSER |
+| — | INV | `datencenter:plan_erledigt_bleibt` | `"an"` | absente | POSER |
+| — | INV | `db:pflichten` | `"ein"` | absente | POSER |
+| — | INV | `dokumente:korrektur_feld_recht` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.abschluss_pruefung` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.befehl_ueberschreibungen` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.haken_mit_grund` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.kontrolle_cadenas` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.masse_gesehen` | `"an"` | absente | POSER |
+| — | INV | `durchfuehrung.wiederoeffnen_mit_grund` | `"an"` | absente | POSER |
+| — | INV | `entscheidungen:quelle_label` | `"an"` | absente | POSER |
+| — | INV | `fahrgemeinschaft:handfahrten_ma` | `"an"` | absente | POSER |
+| — | INV | `fahrgemeinschaft:plaetze_deckel` | `"an"` | absente | POSER |
+| — | INV | `fahrgemeinschaft_register_recht` | `"an"` | absente | POSER |
+| — | INV | `flotte:fuelwk_treffpunkt` | `"an"` | absente | POSER |
+| — | INV | `fuhrpark.fiche_fassung` | `"ein"` | absente | POSER |
+| — | INV | `fuhrpark:fuehrerschein_nur_lesen` | `"an"` | absente | POSER |
+| — | INV | `fuhrpark:fz02_fristen_glocken` | `"an"` | absente | POSER |
+| — | INV | `fuhrpark:fz04_tuev_grenzen` | `"an"` | absente | POSER |
+| — | INV | `fuhrpark:gf11_reparatur_freigabe` | `"an"` | absente | POSER |
+| — | INV | `fuhrpark:team_sicht` | `"ein"` | absente | POSER |
+| — | INV | `geraet:berechtigungen` | `"an"` | absente | POSER |
+| — | INV | `gf:cockpit_periode` | `"an"` | absente | POSER |
+| — | INV | `gf:kachel_nicht_gemessen` | `"an"` | absente | POSER |
+| — | INV | `gf:profil_v2` | `"an"` | absente | POSER |
+| — | INV | `glocke:erinnerung_homonym_refus` | `"an"` | absente | POSER |
+| — | INV | `glocke:stichtag_accuse_knopf` | `"an"` | absente | POSER |
+| — | INV | `heute:fg_abgefahren_weg` | `"an"` | absente | POSER |
+| — | INV | `josan.dimensionen` | `"ein"` | absente | POSER |
+| — | INV | `ketten.ja_an_ersatz` | `"an"` | absente | POSER |
+| — | INV | `ketten.vorbereitet_nicht_laeuft` | `"an"` | absente | POSER |
+| — | INV | `komm:abwesenheit_maske` | `"an"` | absente | POSER |
+| — | INV | `komm:tl_ohne_dispo_faden` | `"an"` | absente | POSER |
+| — | INV | `koordination:befund_wiederkehr` | `"an"` | absente | POSER |
+| — | INV | `koordination:bericht_kennzahlen` | `"an"` | absente | POSER |
+| — | INV | `koordination:frist_pflicht_auftrag` | `"an"` | absente | POSER |
+| — | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | POSER |
+| — | INV | `kraftstoff:anfrage_korrektur` | `"ein"` | absente | POSER |
+| — | INV | `kraftstoff:lohnabzug_recht_streng` | `"ein"` | absente | POSER |
+| — | INV | `kraftstoff:offline_wartet_netz` | `"ein"` | absente | POSER |
+| — | INV | `kraftstoff:pruefung_glocke_immer` | `"ein"` | absente | POSER |
+| — | INV | `kraftstoff:rueckzahlung_ausnahme` | `"ein"` | absente | POSER |
+| — | INV | `kraftstoff:rueckzahlung_nur_genehmigt` | `"an"` | absente | POSER |
+| — | INV | `leerstand:eine_regel` | `"an"` | absente | POSER |
+| — | INV | `lesen:fehler_gnade` | `"an"` | absente | POSER |
+| — | INV | `ln:dossier_monatssperre` | `"ein"` | absente | POSER |
+| — | INV | `ln:foto_pdf` | `"an"` | absente | POSER |
+| — | INV | `ln:kompass_nur_gelesen` | `"an"` | absente | POSER |
+| — | INV | `ln:rechnung_rueckweg` | `"an"` | absente | POSER |
+| — | INV | `ln:zeitraum_baustelle` | `"an"` | absente | POSER |
+| — | INV | `ma.psa_unterschrift_streng` | `"an"` | absente | POSER |
+| — | INV | `ma:meine_meldungen` | `"an"` | absente | POSER |
+| — | INV | `ma:nur_ansicht_ohne_tuer` | `"an"` | absente | POSER |
+| — | INV | `material.ausgabe_lot` | `"ein"` | absente | POSER |
+| — | INV | `material.fiche_fassung` | `"ein"` | absente | POSER |
+| — | INV | `material.ma_verlust_melden` | `"ein"` | absente | POSER |
+| — | INV | `material:bestand_streng` | `"an"` | absente | POSER |
+| — | INV | `material:entwurf_veraltet_pruefen` | `"an"` | absente | POSER |
+| — | INV | `material:fehlschlag_wache_nur_schreiber` | `"an"` | absente | POSER |
+| — | INV | `material:miete_formular_zeigen` | `"an"` | absente | POSER |
+| — | INV | `material:miete_menge_spalte` | `"an"` | absente | POSER |
+| — | INV | `material:transfer_grau_mit_grund` | `"an"` | absente | POSER |
+| — | INV | `material:uebergabe_nur_empfaenger` | `"an"` | absente | POSER |
+| — | INV | `material_inventarfeld_recht` | `"an"` | absente | POSER |
+| — | INV | `material_teilannahme_fehlt` | `"an"` | absente | POSER |
+| — | INV | `nk:keine_doppel_massnahme` | `"an"` | absente | POSER |
+| — | INV | `notation:abzug_nach_grund` | `"an"` | absente | POSER |
+| — | INV | `notation:bewertet_schliesst` | `"an"` | absente | POSER |
+| — | INV | `notation:bitte_zur_karte` | `"an"` | absente | POSER |
+| — | INV | `notation:hilfe_objektiv` | `"an"` | absente | POSER |
+| — | INV | `notation:objektiv_mit_punkten` | `"an"` | absente | POSER |
+| — | INV | `notation:relecture_attendue` | `"an"` | absente | POSER |
+| — | INV | `notifications:postfach_ohne_ziel_kein_plan` | `"an"` | absente | POSER |
+| — | INV | `perf:akte_nur_mit_recht` | `"an"` | absente | POSER |
+| — | INV | `perf:profil_merken_5min` | `"an"` | absente | POSER |
+| — | INV | `perf:start_nach_laden` | `"an"` | absente | POSER |
+| — | INV | `plan:kandidat_lohn_nur_recht` | `"an"` | absente | POSER |
+| — | INV | `plan:treffpunkt_nur_uk_kraft` | `"an"` | absente | POSER |
+| — | INV | `planung:edit_monat_zu` | `"an"` | absente | POSER |
+| — | INV | `planung:globale_demo_kv` | `"an"` | absente | POSER |
+| — | INV | `planung:globale_demo_sperre` | `"an"` | absente | POSER |
+| — | INV | `planung:lokaler_flag_nur_ohne_team` | `"ein"` | absente | POSER |
+| — | INV | `postfach:lohn` | `"an"` | absente | POSER |
+| — | INV | `postfach:unterkunft` | `"an"` | absente | POSER |
+| — | INV | `qm:kontrolle_je_besuch` | `"an"` | absente | POSER |
+| — | INV | `qm:nk_bewertung_offen` | `"an"` | absente | POSER |
+| — | INV | `qm:nk_eigene_glocke` | `"an"` | absente | POSER |
+| — | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
+| — | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | POSER |
+| — | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | POSER |
+| — | INV | `smart.band_sieben` | `"ein"` | absente | POSER |
+| — | INV | `smart.erfahrung_verbunden` | `"ein"` | absente | POSER |
+| — | INV | `smart.ki_knopf` | `"ein"` | absente | POSER |
+| — | INV | `smart.verbunden_alle` | `"ein"` | absente | POSER |
+| — | INV | `smart:bilanz_luecke` | `"ein"` | absente | POSER |
+| — | INV | `stammdaten:start_suche` | `"an"` | absente | POSER |
+| — | INV | `statistik.aktion_wartet_relesen` | `"an"` | absente | POSER |
+| — | INV | `statistik.befund_nach_abschluss` | `"an"` | absente | POSER |
+| — | INV | `statistik.entscheidung_frist_pflicht` | `"an"` | absente | POSER |
+| — | INV | `statistik.ergebnis_gemerkt` | `"an"` | absente | POSER |
+| — | INV | `statistik.korrektur_nur_geaendert` | `"an"` | absente | POSER |
+| — | INV | `statistik.lohn_unbekannt_export` | `"an"` | absente | POSER |
+| — | INV | `statistik.perioden_berlin_tag` | `"an"` | absente | POSER |
+| — | INV | `statistik:eingang_gedeckelt` | `"an"` | absente | POSER |
+| — | INV | `statistik:lohnkosten_server` | `"an"` | absente | POSER |
+| — | INV | `suche:antraege_recht` | `"an"` | absente | POSER |
+| — | INV | `suche:rechnungen_nur_recht` | `"an"` | absente | POSER |
+| — | INV | `team:entwurf_je_person` | `"an"` | absente | POSER |
+| — | INV | `todo:fremde_abteilung_sperre` | `"an"` | absente | POSER |
+| — | INV | `todo:frist_erinnerung` | `"an"` | absente | POSER |
+| — | INV | `todo:team_person_allein` | `"an"` | absente | POSER |
+| — | INV | `tuer_nachtschicht_ende` | `"an"` | absente | POSER |
+| — | INV | `ui:bereich_pastille_ziel` | `"an"` | absente | POSER |
+| — | INV | `ui:fehlerzustand` | `"an"` | absente | POSER |
+| — | INV | `ui:responsive_gesamt` | `"an"` | absente | POSER |
+| — | INV | `ui:toast_rueckgaengig` | `"an"` | absente | POSER |
+| — | INV | `unterkunft:austritt_monat_zu` | `"an"` | absente | POSER |
+| — | INV | `unterkunft:kaution_schluessel` | `"an"` | absente | POSER |
+| — | INV | `unterkunft:meldung_status` | `"an"` | absente | POSER |
+| — | INV | `unterkunft:schreibrechte` | `"an"` | absente | POSER |
+| — | INV | `unterweisung:nur_eigene` | `"an"` | absente | POSER |
+| — | INV | `verlauf:archiv_tabelle` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:ablauf_j7_hoch` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:av02_bestandsschutz_erneuerung` | `"ein"` | absente | POSER |
+| — | INV | `verwaltung:av17_schulung_monat_zu` | `"ein"` | absente | POSER |
+| — | INV | `verwaltung:kosten_archiviert` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:medizin_name_bewahren` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:papierkorb_spur` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:pflicht_freigabe_glocke` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:psa_zweite_lieferung` | `"an"` | absente | POSER |
+| — | INV | `verwaltung:urlaub_saisie_fest` | `"ein"` | absente | POSER |
+| — | INV | `zeiten:ist_offen_bis_antwort` | `"an"` | absente | POSER |
+| — | INV | `app_state.datei_waise_eng` | `"ein"` | absente | POSER |
+| — | INV | `app_state.fileindex_dispo_eng` | `"ein"` | absente | POSER |
+| — | INV | `backfill:nur_leere` | `"an"` | absente | POSER |
+| — | INV | `d8:buero_zeilen` | `"an"` | absente | POSER |
+| — | INV | `d8:zuweisungen_zu` | `"an"` | absente | POSER |
+| — | INV | `datei:eigene_mit_rolle` | `"an"` | absente | POSER |
+| — | INV | `konto.eine_fiche_ein_konto` | `"ein"` | absente | POSER |
+| — | INV | `ln:sakra_aendern` | `"an"` | absente | POSER |
+| — | INV | `ln_ma_digital` | `"ein"` | absente | POSER |
+| — | INV | `ma:meine_dokumente` | `"an"` | absente | POSER |
+| — | INV | `ma:schichten_nur_versendet` | `"an"` | absente | POSER |
+| — | INV | `ma:wa_ohne_verbergen` | `"an"` | absente | POSER |
+| — | INV | `notation:dispo_ohne_stellungnahme` | `"an"` | absente | POSER |
+| — | INV | `notation:dispo_zusammenfassung` | `"an"` | absente | POSER |
+| — | INV | `plan:sicht_pro_zelle` | `"an"` | absente | POSER |
+| — | INV | `planung:nur_schreiben_plan` | `"an"` | absente | POSER |
+| — | INV | `waechter:glocke_nur_mit_recht` | `"an"` | absente | POSER |
+| — | INV | `waechter:glocken_recht` | `"an"` | absente | POSER |
+
+### HORS V5 (19)
+
+| clé | état | cause |
+|---|---|---|
+| `kaskade_journal` | HORS | domaine de STOCKAGE (kaskadeZeileAn → schreib_zeile.kaskade_journal) → bloc APRÈS-43 |
+| `notifv2` | HORS | domaine de STOCKAGE (notifZeileAn → schreib_zeile.notifv2) → bloc APRÈS-43 |
+| `plan_index` | HORS | domaine de STOCKAGE (zeileSchreibenAn → schreib_zeile.plan_index) → bloc APRÈS-43 |
+| `planung:arbzg_nacht` | EXCLU | ArbZG : clé de nuit P42, « restent AUS » ordre du propriétaire (PLAN-3 l.148 P121) |
+| `potenzial` | HORS | pas une clé : la clé est `geld_sicht.potenzial` (geldSichtAn, === "ein", clé CONSTRUITE) ; famille geld_sicht.* voisine de UK-14 (abandon) → à instruire |
+| `vorschuss` | HORS | pas une clé : la clé est `geld_sicht.vorschuss` (geldSichtAn, === "ein", clé CONSTRUITE) ; famille geld_sicht.* → à instruire |
+| `akten` | HORS | valeur non prouvée (lecteur : ) |
+| `bestaetigung:erinnerung_ep_server` | HORS | valeur non prouvée (lecteur : ) |
+| `dokumente:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
+| `dossiers` | HORS | valeur non prouvée (lecteur : ) |
+| `fuhrpark:schaden_nur_eigenes_fahrzeug` | HORS | serveur 20261113432330:182 'an' ; LIÉE à FZ-16 (type G, schaden_jedes_fahrzeug) → avec son geste, pas en vague |
+| `kv.spiegel_fehler_alarm` | HORS | valeur non prouvée (lecteur : ) |
+| `ln:unterschrift_server` | HORS | valeur non prouvée (lecteur : ) |
+| `plan_week` | HORS | valeur non prouvée (lecteur : ) |
+| `planung:archivierte_woche_gesperrt` | HORS | valeur non prouvée (lecteur : ) |
+| `push:abo_erinnerung` | HORS | valeur non prouvée (lecteur : ) |
+| `unterkunft:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
+| `unterweisung:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
+| `verwaltung_dokumente` | HORS | valeur non prouvée (lecteur : ) |
+
+### V6 — paie : M5 (ECARTS-PAIE-V6), 12 clés, après V5.
 
 ## Ordre INTERNE de V3/V4 (M5, ECARTS-PAIE-43 § (c)) — à suivre clé par clé dans la vague
 1. `lohn:abrechnung_nur_lohn` (V3) avant `zeitbefund:abrechnung_ohne_sid` (V4) — tenu par l'ordre des vagues.
