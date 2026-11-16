@@ -628,3 +628,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 17:45Z · CTRL · n124-keine-systemfenster rouge sur 8b2c35a640 et asm/train-44 17f0f84d25 : window.confirm dans IstOhnePerson.jsx l.54 (14.11). Signalé M6 + ASM.
 
 - 17:57Z · CTRL · Faute de méthode : CONFORME rendus pour SM-04 et P38 alors que deux bancs qui lisent App.jsx (src/__tests__) étaient rouges ; mes voisins = dossiers des fichiers modifiés seulement. Correctif : pour tout lot qui touche App.jsx, passer les 1477 bancs qui le lisent, diff contre la base.
+
+- 18:30Z · CTRL · 2e trou de méthode : B14 jugé CONFORME alors que n471 (src/__tests__) lit VerwaltungBereich.jsx par son chemin ; voisins = dossiers seulement. Outil corrigé (bancs qui nomment le chemin du fichier). Aussi : un extrait de banc brut (sed) affiché dans ma session contenait un prénom de fixture (hors liste noms2) — règle : jamais de source de banc brute à l'écran, seulement les titres.
