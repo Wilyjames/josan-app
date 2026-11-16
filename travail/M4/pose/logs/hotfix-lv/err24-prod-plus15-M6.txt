@@ -1,0 +1,5 @@
+Mon Nov 16 05:16:01 UTC 2026
+production 0.25 h : 3 lignes d'erreur (plafond 1000)
+   3 | info | Hook ran successfully | api
+
+LECTURE M6 : 3 lignes, toutes de niveau info (« Hook ran successfully »). Ce ne sont pas des erreurs. Erreurs réelles = 0.

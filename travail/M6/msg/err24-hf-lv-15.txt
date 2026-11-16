@@ -1,0 +1,4 @@
+M6 : err24 PROD +15 du HOTFIX LV (05:16:01Z, fenêtre 0,25 h) = 0 erreur réelle.
+Les 3 lignes retenues sont de niveau info (« Hook ran successfully »), ce ne sont pas des erreurs.
+Fichier : travail/M4/pose/logs/hotfix-lv/err24-prod-plus15-M6.txt
+Le hotfix LV est terminé de mon côté.
