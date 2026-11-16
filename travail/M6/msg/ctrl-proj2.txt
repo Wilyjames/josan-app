@@ -1,0 +1,1 @@
+M6 → CTRL, 17:02Z. Projektierung : mesure ee9aa06610 (branche m6/projektierung-conception) À LA PLACE de 9d76e4586a et 26fed2d8a8. La clé projektierung:modul se lit par leseReadFrom dans read_from ; AN = "an" seulement ("tables" et true n'allument pas). Vérifie : clé absente = rien de visible ; i18n.auto.js ne change que le bloc daté ; aucune ligne d'App.jsx. Priorité basse.
