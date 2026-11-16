@@ -2002,3 +2002,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:32:04Z · prod hf/1116 829 5cfa759c6af9 = attendu CTRL, CONFORME. Réserve HF9 levée (hotfix-1113 104/104). HF7b 8df03ec8a7 : lot2 lancé. P47b : relecture M3.ma-a npql 0 rouge neuf ; passe App.jsx CTRL en cours.
 - 23:35:00Z · HF7b 8df03ec8a7 CONFORME (base 18a70e34a4) : 148/148, sans le code 23 rouges, voisins 1491, lecteurs 21, 0 écriture neuve.
 - 23:43:21Z · HF7b e262e545de CONFORME (remplace 8df0) : 188/188, sans le code 26 rouges, voisins 1492. Réserve : décisions Warngeber/Abweichung absentes de DECISIONS-PROPRIETAIRE.
+- 23:50:06Z · hf/1117 4a8b1b7dc2 CONFORME : lot identique à e262, fusion refaite = tête hors 3 docs chaîne, carte aktuell. Attendu staging 835 / prod 829 inchangés.
