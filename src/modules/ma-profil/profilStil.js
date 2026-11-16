@@ -24,6 +24,11 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
 .maapp .mx-prof-soc .mx-btn{min-width:0;padding:0 calc(var(--sp-1)*1.5);font-size:var(--fs-md)}
 .maapp .mx-prof-fr{display:grid;grid-template-columns:1fr auto;gap:var(--sp-2);align-items:end}
+/* T44.9 P64 + FZ-08 : le bloc « Meine Meldungen » (Fahrzeug et Fahrgemeinschaft), en lecture seule.
+   La zone morte d'App.jsx l'écrivait en style EN LIGNE (marginTop:10) ; cette feuille-ci ne porte aucun px
+   brut et aucun style en ligne n'est admis dans le JSX du Profil (banc design.px-brut-profil). La marge
+   passe donc par l'échelle de la maison. */
+.maapp .mx-prof-meld{margin-top:var(--sp-2)}
 .maapp .mx-prof-fr>*{min-width:0}
 .maapp .mx-prof-row{display:flex;align-items:center;justify-content:space-between;gap:var(--r-s);flex-wrap:wrap;font-size:var(--fs-lg)}
 .maapp .mx-prof-add{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--r-s);border-radius:var(--sp-3);background:var(--linie-weich)}
