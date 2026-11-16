@@ -1,0 +1,15 @@
+/* MAQUETTE HF8 (capture seulement, pas dans le code) : l'en-tête Ressort en UNE ligne, en haut, sans bande pleine largeur. */
+.lnz .mod-kopf.mod-kopf.mod-kopf{display:flex!important;align-items:baseline!important;gap:8px!important;min-height:0!important;margin:0 0 12px!important;padding:0 0 8px!important;background:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--linie) 70%,transparent)!important;border-radius:0!important;box-shadow:none!important;color:var(--tinte)!important;overflow:visible!important}
+.lnz .mod-kopf.mod-kopf.mod-kopf::before,.lnz .mod-kopf.mod-kopf.mod-kopf::after{display:none!important}
+.lnz .mod-kopf .mod-kopf-text{display:flex!important;align-items:baseline!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;padding:0!important}
+.lnz .mod-kopf .mod-kopf-ueber{font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--akzent)!important}
+.lnz .mod-kopf .mod-kopf-titel{display:none!important}
+.lnz .mod-kopf .mod-kopf-satz{margin:0!important;font-size:13px!important;color:var(--tx-muted)!important}
+.lnz .mod-kopf .mod-kopf-rechts{padding:0!important;border:0!important;margin:0!important}
+.lnz .mod-kopf .mod-kopf-ring{display:flex!important;align-items:baseline!important;gap:6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.lnz .mod-kopf .mod-kopf-ring b{font-size:13px!important;font-weight:600!important;color:var(--tinte)!important}
+.lnz .mod-kopf .mod-kopf-ring span{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx-muted)!important}
+
+.lnz .mod-kopf .mod-kopf-rechts{border-left:0!important;padding-left:0!important}
+.lnz .mod-kopf .mod-kopf-rechts::before{display:none!important}
+.lnz .mod-kopf .mod-kopf-satz::before{content:'Leistungsnachweise · ';color:var(--tinte);font-weight:600}
