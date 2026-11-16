@@ -111,8 +111,21 @@ describe("MJ1 · le repli démo / hors ligne du renommage (App.jsx:3050, imClien
     const l = ligne();
     const im = l.slice(l.indexOf("const imClient=()=>{"), l.indexOf("umbenennenAmServer(mid,alt,neu)"));
     expect(im).toContain("if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){");
-    expect(im).toMatch(/if\(n===null\)\{[^}]*return;\}if\(p\.zahlen\.wa\)setWaState\(p\.wa\);\}\);/);
-    expect(im.split("setWaState(p.wa)").length).toBe(3);   //  D5 (39) : une seule écriture de la clé SOUS la clé mae:client, dans la promesse ; la seconde est la branche AUS (le 38), après le else
+    // RÉ-ANCRAGE EXPLICITE — décision M4 du 14.11 16:54Z, posée par T44 · 42 P90 (m-a).
+    // Ce témoin épinglait un TEXTE, et P90 corrige ce texte-là par dessein :
+    // sous mae:client, `p.wa` est calculé AVANT l'attente serveur et était
+    // écrit APRÈS — une heure d'envoi posée entre-temps (temps réel, second
+    // onglet) était effacée, et la cellule repassait pour « jamais envoyée ».
+    // Le correctif rejoue le renommage sur la carte DU MOMENT, par
+    // `karteUmhaengen` — la fonction même qu'emploie `umbenennenPlan`.
+    // Tout ce que ce témoin gardait est gardé : le garde `n===null`, son
+    // `return`, la condition `p.zahlen.wa`, l'écriture DANS la promesse, la
+    // fermeture, l'ordre (la liste d'abord) et la voie AUS intacte. Ce qui
+    // change, c'est la VALEUR écrite — et c'est le point du lot.
+    // 0 assertion retirée ; une de plus, qui dit que l'écriture est fraîche.
+    expect(im).toMatch(/if\(n===null\)\{[^}]*return;\}if\(p\.zahlen\.wa\)setWaState\(\(v\)=>karteUmhaengen\(v,alt,neu\)\.karte\);\}\);/);
+    expect(im.split("setWaState(p.wa)").length).toBe(2);   //  D5 (39) : il ne reste qu'UNE écriture de la carte calculée d'avance, celle de la branche AUS (le 38), après le else
+    expect(im.split("setWaState((v)=>karteUmhaengen(v,alt,neu).karte)").length).toBe(2);   //  et UNE seule écriture fraîche, sous la clé mae:client, dans la promesse
     expect(im).toContain("if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(");   // D5 (39) : la promesse, sous la clé
     expect(im).toContain(";});}else if(p.zahlen.wa)setWaState(p.wa);");   // D5 (39) : AUS = le 38
     expect(APP).toMatch(/import \{[^}]*\bwaOhneUmhaengen\b[^}]*\} from "\.\.\/modules\/einsatzsteuerung\/planSenden\.js"/);
