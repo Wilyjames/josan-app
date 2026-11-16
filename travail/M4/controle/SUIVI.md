@@ -1987,3 +1987,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:18Z · CTRL · HF9 876b3e093d CONFORME (0 effet sous AUS ; CSS 54/54 [data-lnp] ; 2 écrans LN ; capture propriétaire) — réserve : hotfix-1113 rejoué seul en cours.
 
 - 22:39Z · CTRL · SM-04 95b32bfbcb CONFORME (App.jsx 0 neuf).
+
+- 22:44Z · CTRL · HF9 : rejeu hotfix-1113-register-v5-rendu-browser coupé à 25 min (machine chargée par runB) — réserve MAINTENUE, rejeu seul après runB.
