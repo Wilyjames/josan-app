@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:44Z : M4 oj7d (demande du propriétaire, profil GF) → gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen passent de V5 en V2 ("an", roles.js:670 / gfPeriode.js:25 / GfCockpit.jsx:1269). Fiche § Zurück requise (M6), sinon V2b juste après. md5 : V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db ; V5 et suivants INCHANGÉS (7ec3889fc3cf …). Les md5 V2 c8ef21ace887, V3 f8f24eef8ce6, V4 d2b98aed4eaa sont REMPLACÉS.**
 > **09:37Z : contre-liste M4 jcvr (53) classée (contre-m4/CLASSEMENT-53.md) : +11 clés en V5, +1 en V5b.9 (rechte:menue_erst_nach_tabelle). V1–V4 INCHANGÉS. md5 V5..V6 recalculés : V5 7ec3889fc3cf … V5b.9 6f7b96fbe244, V6 693d251418a7. Les md5 V5 81071e215899 … V6 6afb73ec29d8 sont REMPLACÉS.**
 > **09:24Z : 3 clés Projekte entrées en V1 (fiches contrôlées) → md5 V1..V5 recalculés : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa / def634ad4926. Les md5 db2b7dcd073d, 333deceb9903, 8c95664de608, 4b529a3e6357, 9845c38c2459 sont REMPLACÉS.**
 > **08:24Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
@@ -22,10 +23,10 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | après | clés posées | total | md5 |
 |---|---|---|---|
 | V1 | 26 | 566 | 801220a38c1e |
-| V2 | 5 | 571 | c8ef21ace887 |
-| V3 | 37 | 608 | f8f24eef8ce6 |
-| V4 | 33 | 641 | d2b98aed4eaa |
-| V5 | 166 | 807 | 7ec3889fc3cf |
+| V2 | 8 | 574 | 0c3bc821d52a |
+| V3 | 37 | 611 | aaab743c486c |
+| V4 | 33 | 644 | 6ec8b969c1db |
+| V5 | 163 | 807 | 7ec3889fc3cf |
 | V5b.1 | 1 | 808 | 7c053dfcee90 |
 | V5b.2 | 1 | 809 | 6c0784b85cff |
 | V5b.3 | 1 | 810 | 25850b83599e |
@@ -114,6 +115,9 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 18 | P109 | `plan.sperre_serveur` | `"ein"` | absente | POSER |
 | 18 | P109 | `plansperre.je_funktion` | `"ein"` | absente | POSER |
 | 18 | P109 | `funktion.code_normalisieren` | `"ein"` | absente | POSER |
+| oj7d | GF-01/02 | `gf:profil_v2` | `"an"` | absente | POSER |
+| oj7d | GF-06 | `gf:cockpit_periode` | `"an"` | absente | POSER |
+| oj7d | GF-07 | `gf:kachel_nicht_gemessen` | `"an"` | absente | POSER |
 
 
 ### V3
@@ -208,7 +212,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
 | 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
 
-### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 166 clés POSER (155 + 11 de la contre-liste M4 jcvr ; les 9 clés de droits sont en V5b)
+### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 163 clés POSER (155 + 11 de la contre-liste M4 jcvr − 3 gf: passées en V2 ; les 9 clés de droits sont en V5b)
 
 Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 (fiches § retour contrôlées par CTRL : travail/M4/controle/fiches-43/, bancs pn07/pn08/pn10/pn-19 21/21 sur le gel).
 **À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
@@ -248,9 +252,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `fuhrpark:gf11_reparatur_freigabe` | `"an"` | absente | POSER |
 | — | INV | `fuhrpark:team_sicht` | `"ein"` | absente | POSER |
 | — | INV | `geraet:berechtigungen` | `"an"` | absente | POSER |
-| — | INV | `gf:cockpit_periode` | `"an"` | absente | POSER |
-| — | INV | `gf:kachel_nicht_gemessen` | `"an"` | absente | POSER |
-| — | INV | `gf:profil_v2` | `"an"` | absente | POSER |
 | — | INV | `glocke:erinnerung_homonym_refus` | `"an"` | absente | POSER |
 | — | INV | `glocke:stichtag_accuse_knopf` | `"an"` | absente | POSER |
 | — | INV | `heute:fg_abgefahren_weg` | `"an"` | absente | POSER |
