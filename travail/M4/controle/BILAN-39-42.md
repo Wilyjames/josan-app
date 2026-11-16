@@ -1,0 +1,53 @@
+# BILAN 39-42 (CTRL, seul écrivain) — 2026-11-16T09:40:15Z
+
+Base : gel 4672bbf22b, en PROD depuis 09:22:08Z. Lecture par git seul. Les décisions de M4 sont dans DECISIONS-PROPRIETAIRE.md:1019-1025 (2026-11-16T09:37:41Z) : **tous les MANQUANT → 44**.
+
+## Sources (une ligne = un item du plan, avec sa preuve fichier:ligne / sha)
+| part | auteur | fichier |
+|---|---|---|
+| P1 39-42 | M5 | travail/M5/BILAN-P1-39-42.md |
+| 39 P2+ | CTRL (agent, puis échantillon CTRL) | bilan/39-CTRL.md |
+| 40 P2+ | CTRL (agent, puis échantillon CTRL) | bilan/40-CTRL.md |
+| 41 P2-P4 | DIAG | bilan/41-DIAG.md |
+| 42 P2/P3 | ASM-41-42 | bilan/42-ASM.md |
+| 42 P4 | M6 | bilan/42-M6.md |
+
+Contrôle CTRL : j'ai tiré 6 sha au hasard dans 39-CTRL et 40-CTRL ; les 6 sont ancêtres de 4672bbf22b (6/6 OK). Les comptes ci-dessous sont recomptés sur les fichiers.
+
+## Comptes (après les décisions M4 09:37:41Z)
+| part | LIVRÉ | LIVRÉ ÉTEINT | GESTE EN ATTENTE | MANQUANT → 44 | ABANDONNÉ | INCERTAIN | total |
+|---|---|---|---|---|---|---|---|
+| P1 (M5) | 16 | 42 | 4 | 3 | 0 | 1 | 66 |
+| 39 P2+ | 25 | 23 | 1 | 0 | 1 | 2 | 52 |
+| 40 P2+ | 27 | 13 | 2 | 0 | 1 | 0 | 43 |
+| 41 P2-P4 | 67 | 70 | 11 | 17 | 3 | 0 | 168 |
+| 42 P2/P3 | 13 | 28 | 3 | 18 | 1 | 0 | 63 |
+| 42 P4 | 14 | 8 | 0 | 12 | 0 | 0 | 34 |
+| **TOTAL** | **162** | **184** | **21** | **50** | **6** | **3** | **426** |
+
+Ce qui a changé par décision :
+- P1 P34 : INCERTAIN → **LIVRÉ**. Preuve CTRL : MonatsAbschluss.jsx:181 refuse de clôturer le mois en cours, sans condition, avec le message « Monat schließen — erst nach dem Monatsende möglich » ; l.328 affiche le cadenas avec la date. La porte serveur `abschluss.laufender_monat_zu` reste HORS (INVENTAIRE l.33).
+- P1 P55 : LIVRÉ avec réserve, confirmé par preuve. S-PAIE-07 a posé 3 policies RESTRICTIVE ins/upd/del (mig 20261111420200:64-69).
+- 42 P4 : GF-24 → LIVRÉ sans correctif (banc vert) ; VW-14 → LIVRÉ ÉTEINT (stammdaten.adresse_nur_recht) ; SM-09 et ST-19 → instruire au 44 (comptés dans MANQUANT → 44).
+
+Les 3 INCERTAIN qui restent :
+- P1 P61 : tranché au visuel NAV37 de la V3.
+- 39 P2 A4 : la porte C15 e18_01 est scharf=false par défaut. On ne peut pas savoir sans lire l'état en prod.
+- 39 P4 GF-16 : on ne peut pas voir si 432920 a été posée.
+
+Reco CTRL : DIAG lit en lecture seule `app_state_c15_schalter` e18_01 et la présence de 432920. Si la ligne est absente ou false, l'item devient GESTE EN ATTENTE.
+
+## Liste 44 (MANQUANT, 50)
+- P1 (3) : P44, P54b, P56.
+- 41 (17) : C8, H5, P37, P38, P39, P44, P47, P48, P53, P57, P58, P65, P73, P78, SM-04, VW-04, VW-06.
+- 42 P2/P3 (18) : A23, A24, B9, B14, C10, C11, I1, I2, I4, I5, K2, K3, L3, P90, P92, P94, P103, P122.
+- 42 P4 (12) : PN-18, PN-20, ST-16, KS-03, KS-16, FZ-05, FZ-13, FZ-14, VW-13, VW-15, SM-09, ST-19.
+
+## GESTES EN ATTENTE (21)
+Chacun est listé dans son fichier source, avec qui le fait. À signaler : 40 P2 L6 et 40 P3 P34. Le code est là, mais rien ne prouve que l'Edge push-dispatch a été redéployée.
+
+## Constats de bord
+- 39 P2 A3 : la clé `rechte:menue_erst_nach_tabelle` manquait dans l'inventaire v2. Elle est maintenant classée POSER, en V5b.9 (CLASSEMENT-53).
+- 39 P4 VW-01 : la clé « av12 » n'existe pas dans le code.
+- 40 P3 P32 : il est arrivé au 41 (9e8c3547dc), pas au 40.
+- DIAG 41 : les lignes 111 et 190 de l'INVENTAIRE citent DECISIONS sans la bonne source. Elles seront corrigées dans l'INVENTAIRE v3 (DIAG 6wwl).
