@@ -1100,3 +1100,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T11:21Z · T44.8 FAIT ; NOMS-3c — DÉCIDÉ
 - edge_backfill_streng = "ein" en prod (déjà allumé). VITE_MA_SCHLANK AN par le code en prod ; DIAG_BACKFILL AUS.
 - NOMS-3c a6c2db26f4 CONFORME (M5). NOMS-3f OUI (9 listes « clé réelle » hors dépôt, avec 3e). qcm-f8 ③ rouge du gel → DIAG au 44 (T44.15). NOMS-3d GO sur 4672bbf22b.
+
+## 2026-11-16T11:46Z · H8, V1.a, NOMS-3d — DÉCIDÉ
+- H8 : une fenêtre n'ouvre ni staging ni prod (règle maintenue). Preuve = empreinte index-BEoAD5xm.js identique au build NAV37 de 8b2c35a640 + coup d'œil du propriétaire sur son téléphone (non bloquant). H8 FAIT. Erreur d'attribution dans ETAPES.json = écart M4, corrigé.
+- V1.a (NAV37 fzey, dépôt 3619c3d159af) : 31/44 paires identiques, chaque écart causé, 0 casse. Attend le verdict CTRL pour FAIT.
+- NOMS-3d fa187ed54c CONFORME (M5). B (9 « clé réelle ») = traitement 3f. C (153 générés) ET D (13 protégés) → NOMS-3g : hors de l'arbre vers une archive hors dépôt, renvoi chemin+md5, sans réécrire l'historique (règle : aucun nom dans le dépôt). PDF jumeaux mesurés par CTRL en texte extrait. v10.loi ③c → DIAG au 44 (T44.15).

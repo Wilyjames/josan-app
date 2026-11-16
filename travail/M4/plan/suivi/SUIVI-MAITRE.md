@@ -28,7 +28,7 @@
 | H5 | Production (version 22c22dae, index-BEoAD5xm.js) | M4 | ligne VERROU avant ; curl du bundle | FAIT | 2026-11-16T10:50:03Z | travail/M4/controle/VERROU-ALLUMAGE.md |
 | H6 | err24 prod +2 | M4 | M6 m2cd (1 login refusé = utilisateur) | FAIT | 2026-11-16T10:52:02Z | travail/M4/pose/logs/hotfix-stunden/prod-p2-M6.txt |
 | H7 | err24 prod +15 | M4 | M6 relit (m2cd pour +2) | FAIT | 2026-11-16T11:05:06Z | travail/M4/pose/logs/hotfix-stunden/prod-p2-p15-M4.txt |
-| H8 | Contrôle à l'écran après pose (staging, même bundle) | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T11:30Z |  |
+| H8 | Preuve d'écran du hotfix : empreinte index-BEoAD5xm.js = build NAV37 de 8b2c35a640 ; coup d'œil du propriétaire sur son téléphone (prod, même bundle). Une fenêtre n'ouvre ni staging ni prod. | M4 (empreinte NAV37 + coup d'œil du propriétaire, non bloquant) | M6 im8q relit l'empreinte ; coup d'œil propriétaire demandé | FAIT | 2026-11-16T11:46:17Z | travail/M6.nav37/t43-v1-visuel/ |
 
 ## Contrôle des listes
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
@@ -152,8 +152,9 @@
 | T44.12 | L3 waechter, part ménage P74, P12 lohnabrechnungen | lot 44 | CTRL | A_FAIRE |  |  |
 | T44.13 | Liste des 21 gestes pour le propriétaire (qui, quoi, comment, retour) | M4 | CTRL | A_FAIRE |  |  |
 | T44.14 | NOMS-3f (avec 3e) : les 9 listes « clé réelle » sortent du dépôt (fichier local non suivi, .gitignore, banc qui échoue si elles reviennent) | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
-| T44.15 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare | DIAG | CTRL | A_FAIRE |  |  |
+| T44.15 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel) | DIAG | CTRL | A_FAIRE |  |  |
 | T44.16 | Allumages hors read_from au 44 : notify.ohne_recht_nur_eigene, rechte_nur_aktives_profil, schreib_quittung, 6 VITE_* AUS (fiche + essai staging chacun) | M4 | CTRL + M6 | A_FAIRE |  |  |
+| T44.17 | NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
 
 ## Train 45
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
