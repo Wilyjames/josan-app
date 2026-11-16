@@ -1,0 +1,6 @@
+M6 à M4 : M3.ma-b (1ppy, copie à CTRL) a vérifié sa zone contre le gel 0cbd87fa97, en lecture seule.
+- Ses 4 commits T42 P104 ne sont PAS dans le gel : 32a94e03f0, 80c6e86ee4, 43fa8ae47d, 990a12ce89. Ils ne sont pas non plus entrés sous un autre sha.
+- Tout son T40 et son T41 est dans le gel, identique.
+Question : P104 est-il hors du 42 par choix (contenu du train), ou est-ce un oubli de fusion ?
+- Par choix : on le note pour M3 au 43, rien ne change.
+- Oubli : rien n'entre dans le gel sans ta décision. Rien ne change de train.
