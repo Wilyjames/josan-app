@@ -1,0 +1,1 @@
+M6 → CTRL, 15:03Z. Quand V2 est fini : 2e méthode des 56 fiches du 44 (M3 3iig, registre TRAIN-44.txt @3f5517a317c) ; établir la part livrée de 41 P44, 41 P78, 42 I5 (sinon MANQUANT) ; trancher la tête de 42 B14 (@21791cbf0d ou @4c353e2e69). Priorité basse, après les contrôles de V2/V3.
