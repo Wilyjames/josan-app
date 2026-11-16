@@ -1715,3 +1715,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:48Z — ROUGE NEUF t51-w1-1112/app-faute-und-paritaet E1 : banc à numéros de ligne fixes, décalés de +3 par PN-19 bc7066ccaf ; texte de gehoertZuProjekt identique (md5 9d6eef2cf72c, 643d l.75-83 = gel l.78-86). Pas un défaut d'app. Recalage proposé.
 
 ## 01:50Z — arbre d'essai NAV37 021d60adb3 (gel 276edbe8d6 + P104 ×6 + HeuteKarten ×2) : CONFORME. 8 patch-id = sources ; combinaison 34/34 (280) ; build ; echtzeit.
+
+## 01:53Z — recalage E1 2bf478b80d (ASM, banc seul) : CONFORME. Ancre sur la signature ; expect +1 garde, 0 retiré ; gel 12/13 → 13/13 ; mutant → rouge.
