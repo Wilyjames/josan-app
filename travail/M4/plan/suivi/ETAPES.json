@@ -1491,13 +1491,13 @@
    "phase": "V5b",
    "quoi": "Staging : les 11 clés de droits une par une + porte e18_01, err24 +2 entre chacune ; contrôle à l'écran",
    "qui": "M6",
-   "controle": "M6.nav37 + CTRL",
+   "controle": "2e méthode : md5 carte-md5 comparé à la liste CTRL ubr8 à chaque geste",
    "apres": [
     "V5.i"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T19:10:45Z",
+   "preuve": "staging 11 clés une à une 18:43:49Z→19:06:02Z + porte e18_01 19:08:15Z ; chaque carte = attendu CTRL ubr8 ; err24 +2 = 0 après chaque clé ; log travail/M4/pose/logs/V5b/staging-M6.txt",
    "prevu": "2026-11-16T19:25Z",
    "attendu": "",
    "type": "geste",

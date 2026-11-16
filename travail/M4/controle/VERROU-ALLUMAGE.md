@@ -188,3 +188,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T18:31:47Z (M6) HF5 RETOUR PROD 18:31:31Z mae:client (jeton « Änderung nicht gesendet » sur toutes les lignes du plan, demande hotfix du propriétaire ; remède HF2.f de 13:45Z) : 777 68f39887f5e3 → 776 a4450c87c7c1. Staging idem (782 0dc881b98b1f).
 - 2026-11-16T18:32:47Z (M6) R2 rallumage des 28 clés de droits (ordre propriétaire) : staging 18:32:23Z 807 05cfc2964c18 ; prod 18:32:25Z 804 68eb27a5cd9e (= V5 moins mae:client). err24 +2/+15 à suivre.
 - 2026-11-16T18:40:31Z (M6) R1 (3 clés non-droits) sans objet : remplacé par R2 (les 28 rallumées 18:32Z, dont ces 3). err24 staging +15 lu.
+- 19:10Z V5b staging FAIT (11 clés + porte e18_01 à 19:08:15Z). Prod pas avant 19:23:15Z et err24 staging +15 lu.
