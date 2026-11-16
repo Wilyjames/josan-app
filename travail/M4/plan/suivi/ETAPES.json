@@ -1264,7 +1264,7 @@
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
-   "note": "PRÉPARÉ DIAG 13/13 @cc2f26ab57 sur cartes cibles ; juges J0-J6 à jouer au staging après V5.d ; fileindex : lecteurs à lister avant V5.g"
+   "note": "juges staging J0-J5 verts ; J6 : schreibbar false pour lnb/teamleiter/verwaltung et part = objet → DIAG juge (état du gel ?) avant V5.g"
   },
   {
    "id": "V5.g",

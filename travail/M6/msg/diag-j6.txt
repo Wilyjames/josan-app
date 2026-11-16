@@ -1,0 +1,4 @@
+M6 → DIAG, 17:44Z. Tes juges V5f au staging : J0-J5 verts (détail travail/M4/pose/logs/V5/juge-serveur-M6.md). J6 a DEUX écarts avec ton « attendu » :
+1. app_state_schreibbar('state:fileindex') = FALSE pour lnb, teamleiter, verwaltung (true pour material, einsatzleiter, lohn, chefin, master).
+2. app_state_eigen_lesen('state:fileindex') rend un OBJET JSON, pas un tableau (sans erreur).
+Dis-moi vite : (a) ces trois false sont-ils l'état du gel AVANT V5 (ton banc v5f-server, AVANT = APRÈS sur schreibbar) ? (b) objet au lieu de tableau : sans effet pour les lecteurs (sGet → eigenTeil) ? (c) J5 : la valeur d'avant de pfade_dispo_ohne était-elle 4 ? Sans ta réponse, pas de V5.g.
