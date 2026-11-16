@@ -299,8 +299,11 @@ src/modules/projektierung/
   blattPlan.js         la feuille mesurée avant d'être écrite                                 [écrit]
   blattWortlaut.js     le texte allemand imprimé, et lui seul                                 [écrit]
   blatt.js             plan de la feuille → PDF (pdf-lib), gabarit de la maison               [écrit]
-  repository.js        lecture/écriture, derrière le drapeau
-  components/          Ablage, Lesung, Berechnung, Zeichnung, Pruefung, Ausgabe
+  dossier.js           états, saisies signées, alertes acquittées, contrôle à deux            [écrit]
+  hinweisText.js       la phrase d'écran de chaque alerte                                     [écrit]
+  components/ProjektierungBereich.jsx   le premier écran                                      [écrit]
+  repository.js        lecture/écriture sur la table du module                                [à faire]
+  components/          Pruefung, Zeichnung (dessin sur plan), boutons dans la Schicht         [à faire]
   __tests__/
 ```
 
@@ -333,6 +336,20 @@ Ordre du propriétaire : le module est relié au Wochenplan et à toute l'applic
 | **Tutoriel, documentation interne, assistant** | Un chapitre pour le Planer, une entrée dans le livre de documentation | `lib/tutorial/kapitel/`, `dokumentation/repository.js` | à faire en dernier |
 
 Ce que ce relevé a corrigé dans le concept : l'interrupteur `read_from` ne cache pas un menu, et l'app n'a pas de dossier de stockage (section 10).
+
+## 10 ter La pose : ce qui se branche dans les fichiers partagés
+
+Règle des lots : deux lots n'écrivent jamais le même fichier, et `src/legacy/App.jsx` se prend par jeton. Ce lot n'a donc touché, hors de son dossier, que `src/i18n.auto.js` (un bloc daté par langue, comme les autres lots). L'écran existe et se peint (banc `schirm.test.js`), mais **aucun menu n'y mène** tant que les lignes ci-dessous ne sont pas posées. Elles tiennent en cinq endroits :
+
+| Fichier partagé | Ce qu'il faut y poser |
+|---|---|
+| `src/legacy/App.jsx` | l'import `const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));` ; l'entrée `["projektierung","Projektierung",I.doc]` dans le groupe `PLANUNG` de `NAVG` ; le rendu `{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel}/>}` ; le filtre de l'interrupteur dans le calcul de `NAV` (entrée montrée seulement si `backendFuer("projektierung")==="tables"`) |
+| `src/lib/roles.js` | la vue `projektierung` dans `DISPO_ALLOW` pour les profils qui écrivent le Wochenplan (`DISPO_PLAN_SCHREIBT`), en attendant la réponse à la question 11 ; le domaine d'écriture `projektierung` dans `SCHREIB_BEREICHE` quand les dossiers s'enregistreront |
+| `src/lib/menue.js` | `projektierung:"projektierung"` dans `DOMAENE_ANSICHT` |
+| `src/i18n.js` | le libellé de menu « Projektierung » dans les cinq langues (il s'écrit pareil partout) |
+| Artefacts fabriqués (`PROFILE-LAUF-4.json`, `APP-STRUKTUR-LAUF-4.json`, `gate-sweep.json`) | régénérés à la pose : l'entrée de menu neuve y demande sa ligne et un geste par profil |
+
+Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notifications, sauvegarde, migration) vient avec l'enregistrement des dossiers, qui n'est pas encore écrit.
 
 ## 11 Ce que la première version ne fait pas
 
@@ -374,7 +391,7 @@ Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie »
 2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions. **Fait** : sur le corpus réel, hors dépôt, la chaîne redonne les 23 tableaux 3.1 signés.
 3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
-5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis.
+5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis. **Commencé** : le dossier (`dossier.js`) et le premier écran (dépôt, tableau 3.1, alertes, feuille, plans du Wochenplan sans Projektierung) sont écrits ; l'entrée de menu attend la pose (section 10 ter) ; l'enregistrement, le contrôle à deux à l'écran et les boutons dans la Schicht restent à faire.
 6. La migration et le stockage, en fichiers.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
 
