@@ -274,7 +274,7 @@ import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossier
   dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
 import { kettenRepository } from "../lib/ketten/repository.js"; import SuchFeldSpaet from "../components/SuchFeldSpaet.jsx"; import { praesenzTakt } from "../lib/planPraesenzTakt.js";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
-import { useKoordination } from "../modules/koordination/hooks.js"; import { akteurMaIdAn } from "../modules/verlauf/akteurMaIdSchalter.js";   /* T44 C8 : la fiche du compte de bureau dans l acteur du journal, ÉTEINTE */
+import { useKoordination } from "../modules/koordination/hooks.js"; import { akteurMaIdAn } from "../modules/verlauf/akteurMaIdSchalter.js"; import { kontoOhneAkteMelden } from "../modules/diagnose/kontoOhneAkte.js";   /* T44 C8 : la fiche du compte de bureau dans l acteur du journal, ÉTEINTE */ /* T44 42 C10 : l avis Diagnose, ÉTEINT */
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
@@ -21613,7 +21613,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
   useEffect(()=>{if(!meId)return undefined;
     let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);}).catch(()=>{});
     return()=>{lebt=false;};},[meId]);
-  if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
+  if(!me){kontoOhneAkteMelden("ma-antraege",meId);return<Empty>{tt("Profil nicht gefunden.")}</Empty>;}   /* T44 42 C10 : un compte sans fiche se dit à la Diagnose, derrière `auth:konto_ohne_akte_hinweis` — AUS : rien, le texte nu d'aujourd'hui */
   const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
     const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
