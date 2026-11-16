@@ -1704,3 +1704,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:27Z — INFO M3.ma-b 1ppy : 4 commits T42 P104 de M3 absents du gel (à M4 : périmètre ?).
 
 ## 01:31Z — r3638 monde 7748d479e6 (A.mig, banc seul, +433650 dans NACH_LOTB) : CONFORME. 0 assert ; 20 sautés → 20/20 ; b7 3/3 en monde complet (weltAufbauen). LISTE-42 inchangée.
+
+## 01:33Z — GEL 42 = 7748d479e6 (avance rapide depuis 0cbd87fa97, 1 commit = r3638 monde CONFORME, OUI M4 ge26). Ancêtre vérifié. LISTE-42 inchangée (225f08f32e7a).
