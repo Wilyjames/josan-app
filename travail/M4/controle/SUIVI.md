@@ -1983,3 +1983,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21:49Z · CTRL · gate-sweep Projektierung : inventaire en retard (registre non régénéré), 5 portes 0 rot sur 11 contrôles BF, 0 écriture sans porte. Ne bloque pas le staging.
 
 - 22:12Z · CTRL · C8 8dad3c6e64 CONFORME ; P39 9c6b8ad3af CONFORME (carte au train) ; P47 337865a5c1 NON CONFORME (roles.js : allow fixe au lieu du menu vivant, faille sous AN). Liste unique des rouges hérités publiée.
+
+- 22:18Z · CTRL · HF9 876b3e093d CONFORME (0 effet sous AUS ; CSS 54/54 [data-lnp] ; 2 écrans LN ; capture propriétaire) — réserve : hotfix-1113 rejoué seul en cours.
