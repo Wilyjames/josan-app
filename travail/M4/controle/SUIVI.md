@@ -1922,3 +1922,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:22Z · CTRL · **chaîne 44 17f0f84d25 CONFORME** : 8 lots = blobs contrôlés (+ echtzeitKarte complétée par la chaîne), LIENS/ANKER, 0 trailer, bancs 194 + 3 skip.
 
 - 17:23Z · CTRL · Projektierung ee9aa06610 : NON CUEILLABLE en l'état — base 24.10 (71d168f346), touche i18n.auto.js (supprimé depuis le 26.10), i18n.js et App.jsx ; rebaser sur 8b2c35a640 puis remesurer.
+
+- 17:30Z · CTRL · P44 7eb1c21383 NON CONFORME (w3f rouge, vert sur base) + doublon maId avec C8 32aa05f4b3 → une seule clé, place de C8 (après email).
+- 17:30Z · CTRL · ECARTS : sortie brute d'un banc (diff vitest) a affiché un extrait d'App.jsx avec un nom de personne dans ma session (jamais au dépôt/bus).

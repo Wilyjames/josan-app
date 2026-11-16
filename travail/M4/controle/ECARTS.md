@@ -621,3 +621,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 - 15:53Z · CTRL · écart (angle mort) : ma liste noms2 ne contenait pas le prénom du propriétaire → mes contrôles « 0 nom » ne le voyaient pas. Liste complétée ; re-mesure des 11 lots du jour = 0 ajout. Constat bus/code envoyé à M6 (comptes seuls).
 - 2026-11-16T16:51:29Z (M6) Deux « modifie … statut » écrits dans ETAPES.json (le champ est « etat ») pour V4.tb et HF3.b : champ parasite, sans effet sur le suivi. Retiré à 16:51Z, états remis par « etat ». Règle : toujours « modifie <id> etat <valeur> ».
+
+- 17:30Z · CTRL · écart : la sortie brute d'un échec vitest (w3f, extrait d'App.jsx) a affiché un nom de personne dans ma session. Jamais écrit au dépôt ni au bus. Désormais : sorties d'échec filtrées (titre du test seulement), jamais le diff brut.
