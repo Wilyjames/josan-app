@@ -675,7 +675,7 @@
   {
    "id": "V2.g",
    "phase": "V2",
-   "quoi": "Pose PROD : md5 relu AVANT = e3d68702b159, md5 relu APRÈS = 9765349a5688 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -688,7 +688,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T14:55Z",
-   "attendu": "9765349a5688",
+   "attendu": "0c3bc821d52a",
    "type": "geste",
    "note": "md5 cible à recalculer par CTRL (HF2.f)"
   },
@@ -882,7 +882,7 @@
   {
    "id": "V3.g",
    "phase": "V3",
-   "quoi": "Pose PROD : md5 relu AVANT = 9765349a5688, md5 relu APRÈS = c04a50d27f08 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -893,7 +893,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T16:25Z",
-   "attendu": "c04a50d27f08",
+   "attendu": "aaab743c486c",
    "type": "geste",
    "note": ""
   },
@@ -1036,7 +1036,7 @@
   {
    "id": "V4.g",
    "phase": "V4",
-   "quoi": "Pose PROD : md5 relu AVANT = c04a50d27f08, md5 relu APRÈS = 1c2af1307ccc (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1047,7 +1047,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T17:55Z",
-   "attendu": "1c2af1307ccc",
+   "attendu": "6ec8b969c1db",
    "type": "geste",
    "note": ""
   },
@@ -1086,13 +1086,30 @@
    "note": ""
   },
   {
+   "apres": [
+    "V4.i"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T16:30Z",
+   "attendu": "eed6182cfd61",
+   "type": "etape",
+   "note": "",
+   "id": "V5.a",
+   "phase": "V5",
+   "quoi": "Grille visuelle « est-ce qu un écran casse ? » (pas de bissection) : AUS = carte après V4 (6ec8b969c1db) contre EIN = carte V5 (eed6182cfd61), écrans principaux, 2 passes, 390/1440, clair/sombre ; causes clé par clé seulement pour les écrans qui bougent",
+   "qui": "M6.nav37",
+   "controle": "CTRL (cartes déposées)"
+  },
+  {
    "id": "V5.b",
    "phase": "V5",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés",
    "qui": "M4",
    "controle": "CTRL verrou d'ensemble",
    "apres": [
-    "V4.i"
+    "V5.a"
    ],
    "etat": "A_FAIRE",
    "heure": "",
@@ -1173,7 +1190,7 @@
   {
    "id": "V5.g",
    "phase": "V5",
-   "quoi": "Pose PROD : md5 relu AVANT = 1c2af1307ccc, md5 relu APRÈS = 2b8e74f7f7bd (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1184,7 +1201,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:40Z",
-   "attendu": "2b8e74f7f7bd",
+   "attendu": "eed6182cfd61",
    "type": "geste",
    "note": ""
   },
@@ -1252,7 +1269,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "846ef066ee42",
+   "attendu": "08c11f72e73f",
    "type": "geste",
    "note": ""
   },
@@ -1269,7 +1286,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "1e1c32fbf2b0",
+   "attendu": "075c0a0e1372",
    "type": "geste",
    "note": ""
   },
@@ -1286,7 +1303,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "0d4502b4d378",
+   "attendu": "51faff9ff42b",
    "type": "geste",
    "note": ""
   },
@@ -1303,7 +1320,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "854b54990bca",
+   "attendu": "14012418e3dd",
    "type": "geste",
    "note": ""
   },
@@ -1320,7 +1337,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "18f7cbd74e11",
+   "attendu": "d72dc80614a2",
    "type": "geste",
    "note": ""
   },
@@ -1337,7 +1354,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "8e378bb798e7",
+   "attendu": "a3cb9c25b759",
    "type": "geste",
    "note": ""
   },
@@ -1354,7 +1371,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "4373bc84e2c3",
+   "attendu": "3a8bb45a73ff",
    "type": "geste",
    "note": ""
   },
@@ -1371,7 +1388,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "9716f6d4921a",
+   "attendu": "763244b1d239",
    "type": "geste",
    "note": ""
   },
@@ -1388,7 +1405,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "ad51734be2dc",
+   "attendu": "3f9aed1c1a0b",
    "type": "geste",
    "note": ""
   },
@@ -1405,7 +1422,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "8d9eea9ecfb1",
+   "attendu": "30adf54e6722",
    "type": "geste",
    "note": ""
   },
@@ -1422,7 +1439,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "a6889cf710dd",
+   "attendu": "046df640b08f",
    "type": "geste",
    "note": ""
   },
@@ -1439,7 +1456,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:50Z",
-   "attendu": "a6889cf710dd",
+   "attendu": "046df640b08f",
    "type": "geste",
    "note": ""
   },
@@ -1582,7 +1599,7 @@
   {
    "id": "V6.g",
    "phase": "V6",
-   "quoi": "Pose PROD : md5 relu AVANT = a6889cf710dd, md5 relu APRÈS = 8a606c364d59 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1593,7 +1610,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:55Z",
-   "attendu": "8a606c364d59",
+   "attendu": "fc3611bb70a2",
    "type": "geste",
    "note": ""
   },

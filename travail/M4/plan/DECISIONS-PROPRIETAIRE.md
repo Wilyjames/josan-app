@@ -1177,3 +1177,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 ## 2026-11-16T14:30Z · ÉCART M4
 - J'ai dit au propriétaire « tu peux refaire Plan senden » à 14:28Z, AVANT err24 prod +15 (M6 cd52 : seulement après +15). Risque faible (+2 = 0, retour en secondes), mais contraire à la règle. Règle : aucun « c'est réparé, tu peux » au propriétaire avant +15 pleines.
+
+## 2026-11-16T14:32Z · Chaîne d'origine + V5.a — DÉCIDÉ
+- CTRL b7fu : chaîne d'ORIGINE remise (V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.11=12 046df640b08f · V6 fc3611bb70a2). Chaîne HF2.f caduque. ETAPES.json recalé (le contrôleur avait mis 17 ROUGE R5 : le mécanisme a marché). M6 : 2e méthode.
+- B3 : réserve bornage levée (banc 14/14 CTRL).
+- NAV37 42r5 : OUI, étape V5.a ajoutée (grille « est-ce qu'un écran casse ? », AUS 6ec8b969c1db / EIN eed6182cfd61, ≈1 h 30, sans bissection), avant V5.b. Raison : chaque regard à l'écran de V1/V2 a trouvé ce que ni le code ni err24 ne voyaient.
