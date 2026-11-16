@@ -78,15 +78,15 @@ describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le
   const zl = zeile("{Object.keys(grouped).length?Object.entries(grouped)");
   const a = zl.indexOf("Object.entries(grouped)"), kette = zl.slice(a, zl.lastIndexOf(".map("));
   const liste = (q) => ausfuehren(`${kopfCode}\nreturn ${kette}.map(([k,list])=>kopfName(k,list));`, {
-    mas: [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }],
+    mas: [{ id: "id-zz9", name: "Joris Fernbach" }, { id: "id-aa1", name: "Zora Zimmer" }],
     grouped: { "id-aa1": [{ name: "Zora Zimmer" }], "id-zz9": [{ name: "Bertil B. (alt)" }], "Ohne Akte": [{ name: "Ohne Akte" }] },
     passt: (n) => !q || String(n || "").toLowerCase().includes(q.toLowerCase()),
   });
   it("titres = noms des Stammdaten (repli : le nom du bulletin), triés par nom", () => {
-    expect(liste("")).toEqual(["Bertil Bornemann", "Ohne Akte", "Zora Zimmer"]);
+    expect(liste("")).toEqual(["Joris Fernbach", "Ohne Akte", "Zora Zimmer"]);
   });
-  it("« Bertil Bornemann » retrouve ses bulletins (la liste se vidait)", () => {
-    expect(liste("Bertil Bornemann")).toEqual(["Bertil Bornemann"]);
+  it("« Joris Fernbach » retrouve ses bulletins (la liste se vidait)", () => {
+    expect(liste("Joris Fernbach")).toEqual(["Joris Fernbach"]);
     expect(liste("zimm")).toEqual(["Zora Zimmer"]);
   });
   it("l'en-tête affiche le nom, pas la clé", () => {
