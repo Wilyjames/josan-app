@@ -1993,3 +1993,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:49Z · CTRL · hf/1116 b99658daee CONFORME pour staging (lots identiques, carte verte, liens ④⑩ = inventaire gate-sweep en retard, pas un trou).
 
 - 22:52Z · CTRL · hf/1116 b99658daee = fusion reconstruite CTRL (src/supabase/carte identiques ; 3 docs de chaîne seuls diffèrent) → CONFORME prod.
+
+- 23:04Z · CTRL · P78 0e418aa762 CONFORME (App.jsx : seul w2-datenschicht = carte).
