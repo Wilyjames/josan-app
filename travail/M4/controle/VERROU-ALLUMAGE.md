@@ -133,3 +133,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T10:34:15Z (M4) HOTFIX STUNDEN STAGING : 8b2c35a640 (arbre f34665ce3d), FEU M6 sm6v, visuel NAV37 VERT (CTRL 2j3z). Geste : npm run -s deploy:staging depuis wt-paie. 0 SQL, 0 app_config.
 - 2026-11-16T10:34:51Z (M4) HOTFIX STUNDEN AU STAGING 10:34:41Z : index-BEoAD5xm.js (8b2c35a640), version 2affe730. err24 +2/+15 en cours ; prod avant 11:04Z (porte).
 - Hotfix Stunden PROD 10:49:34Z : départ 8b2c35a640 (staging +2=0, +15=0 à 10:49:22Z ; CTRL 2j3z CONFORME ; phrase propriétaire « Hotfix »).
+- Hotfix Stunden PROD : err24 +2 = 0 (10:52:02Z) ; +15 (11:04:43Z) = 0 erreur d'app (7 info Hook, 1 login refusé côté utilisateur). FAIT.

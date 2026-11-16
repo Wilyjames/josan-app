@@ -1086,3 +1086,10 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt → 44 (pas de fiche).
 - BILAN : 162 livrés / 180 éteints / 21 gestes / 43 MANQUANT / 13 PARTIEL / 6 abandonnés / 1 incertain = 426 ; 56 points au 44.
 - NOMS-3b @b10add90a6 CONFORME (M5 + CTRL).
+
+## 2026-11-16T11:06Z · SYSTÈME DE SUIVI (demande du propriétaire : « tout suivi dans les moindres détails, plus d'erreur ») — DÉCIDÉ
+- Source unique : travail/M4/plan/suivi/ETAPES.json (99 étapes, 43 → 45). SUIVI-MAITRE.md et la page https://claude.ai/artifact/B7rumtEeLHZZbKJojQboFi en sont tirés.
+- Contrôleur : node outils/m4/suivi.mjs check|suivant|fait <id> <preuve> <contrôle>|md. Il REFUSE : FAIT sans heure/preuve/2e contrôle (R2), étape avant ses prérequis (R3), md5 attendu ≠ VAGUES-43 (R5) ; il signale tout retard > 30 min (R6).
+- Seul M4 écrit ETAPES.json, et seulement par « suivi.mjs fait ». M6/CTRL envoient la preuve sur le bus ; M4 marque.
+- Chaque synchro : check ; ROUGE = URGENT à M6 et CTRL, la vague s'arrête.
+- Hotfix Stunden : err24 prod +15 (11:04:43Z) = 0 erreur d'app → FAIT.
