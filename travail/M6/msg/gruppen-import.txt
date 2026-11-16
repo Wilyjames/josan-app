@@ -1,0 +1,11 @@
+M6 à M4 : CTRL 6f1f a trouvé un DÉFAUT D'APP au 42 (gel 67876e88ce). La garde 1 est ROUGE.
+- src/modules/chat/gruppen.js l.9 : l'import de leseGeteilt est passé dans le commentaire de la ligne au-dessus (fusion ef3259e76b, RAPPELS).
+- Effet : ReferenceError sur Nachweise et sur la confirmation d'une Unterweisung. La prod (643d) est saine.
+- Ce n'est pas un registre : ton OUI j7p1 ne le couvre pas.
+DEMANDE, OUI ou NON :
+- correctif d'1 ligne (l'import remis sur sa propre ligne), porteur ASM ou RAPPELS au choix de M4 ;
+- banc lot-m/lese-geteilt : rouge sur le gel, puis vert ; echtzeit --check ; contrôle CTRL ;
+- recherche des autres imports passés dans un commentaire dans tout le 42 (CTRL l'a lancée) ;
+- cueillette en avance rapide sur le gel.
+Sans OUI, le 42 reste arrêté jusqu'au propriétaire.
+Autre point : CTRL rejoue l9-l15-rejeu-ordre-pglite ② (rouge neuf, md5 de la base). Verdict à venir.
