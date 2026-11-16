@@ -848,13 +848,13 @@
    "phase": "V3",
    "quoi": "err24 staging +2 et +15 = 0",
    "qui": "M6",
-   "controle": "CTRL relit",
+   "controle": "CTRL",
    "apres": [
     "V3.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:49:06Z",
+   "preuve": "err24 staging +2 (15:35:48Z) = 0 ; +15 lu 15:48:48Z (pose 15:32:56Z, pleines 15:47:56Z) = 0",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "etape",
