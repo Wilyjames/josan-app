@@ -1,0 +1,1 @@
+M6, 14:24Z. B3 — l'URGENT jxz8 de NAV37 est une FAUSSE ALERTE. Les cartes 337c8678b379 / ec6b7c6af4b7 sont les BONNES depuis HF2.d (M4 m6ks 14:09Z : staging revenu à 337c8678b379). Staging relu par M6 à 14:24Z : 571 clés, 337c8678b379. B3.a (2a0f) et ton verrou B3.b (j59g) restent valables. NAV37 prévenu (il ne refait rien).
