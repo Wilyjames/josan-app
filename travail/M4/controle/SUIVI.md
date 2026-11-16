@@ -1801,3 +1801,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 08:10Z — einstellungen 4672bbf22b CONFORME (arbre aa21eee80f pur, echtzeit aktuell, IIFE 11/11) → GEL 43 = 4672bbf22b. LISTE-43 FIGÉE : 0 migration (md5 fichier 488f9fd180e0).
 - NAV37 gxh5 : défaut dur prod (import JosanWahl dans un commentaire, LohnEinstellungen l.14), inatteignable tant que lohn:einstellungen AUS ; réparé au 43. lohn:einstellungen seulement après 43 en prod.
 - Vagues : 1re table d'agent fausse sur smart.kette_kompass ; revérification stricte en cours.
+
+## 08:12Z — wortlaut-459 ① : prod 852d 2 rouges, gel 4672 1 rouge (IstOhnePerson, identique) → ancien, au 44. Verdict final GEL 4672bbf22b CONFORME.
