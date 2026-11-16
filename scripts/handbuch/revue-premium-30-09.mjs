@@ -32,6 +32,7 @@ import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { maskieren, MASK_CSS, VERBOTEN } from "./maskieren.mjs";
 import { readFileSync as lireMasque } from "node:fs";
+import { privatLesen } from "../privat/namen.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const CHROMES = [
@@ -128,7 +129,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  *  Il vit a cote (`maskieren-im-fenster.js`) pour que les fenetres qui
  *  mesurent a la main puissent le coller tel quel dans leur console : une
  *  regle recopiee a deux endroits finit toujours par diverger. */
-const NAMEN_MASKE = lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
+//  16.11.2026 · NOMS-3f : la liste vit hors dépôt (privat/noms/maske-namen.json) ;
+//  elle est lue au lancement et passée au masque. Absente : arrêt clair.
+const NAMEN_MASKE = `window.__MASKE_NAMEN = ${JSON.stringify(privatLesen("maske-namen"))};\n`
+  + lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
   + "; window.__maskieren();";
 
 // Ce qui est vrai dans l'instant et faux dans une revue : la barre de démo,
@@ -383,7 +387,7 @@ export const SCHIRME = [
   // démo l'app ne relit pas le réglage de l'appareil au chargement (le
   // chargement DEMO rend la main avant `applyUi`). Le thème se pose donc sur
   // la racine, comme `applyUi` le fait (`data-theme`), et la planche le dit.
-  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=fabian-nack",
+  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=arvid-brachfeld",
     themaDirekt: true,
     notiz: "Thème posé sur la racine (data-theme), comme applyUi : la vue Mitarbeiter de la démo n'a pas de bouton « Hell / Dunkel ».",
     oeffnen: async (p) => {

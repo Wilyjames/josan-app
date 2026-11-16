@@ -24,6 +24,7 @@
 //  qui reçoit moins de 60 % de sa rangée et dépasse six lignes.
 // ============================================================
 import { aufDerMaison, assurerAdministrator, naviZu, evaluateGeduldig } from "./_a9-navi.mjs";
+import { privatLesen } from "../../../privat/namen.mjs";
 
 const TEL = { width: 375, height: 812, deviceScaleFactor: 2 };
 
@@ -93,8 +94,8 @@ export const probe = {
 
     // Le masque des noms AVANT la capture : les donnees de demonstration
     // portent des noms de personnes reelles (etalon 311, septieme preuve).
-    const masques = await page.evaluate(() => {
-      const NOMS = ["Dorian Hellmann", "Fabian Nack", "Timon Neuber", "Milan Alder", "Bertil Bornemann"];
+    //  16.11.2026 · NOMS-3f : la liste vit hors dépôt (privat/noms/maske-namen.json), passée à la page.
+    const masques = await page.evaluate((NOMS) => {
       const ERS = NOMS.map((_, i) => "Person " + "ABCDE"[i]);
       let n = 0;
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -105,7 +106,7 @@ export const probe = {
         if (r !== k.nodeValue) { k.nodeValue = r; n++; }
       }
       return n;
-    });
+    }, privatLesen("maske-namen").namen);
     o.mesure("postfach_masques", masques);
     o.ok(true, `masque pose : ${masques} remplacement(s)`);
 

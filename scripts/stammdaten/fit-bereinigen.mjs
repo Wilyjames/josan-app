@@ -27,6 +27,7 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { refs, sql as sqlMondes } from "../v10/balayage/sql-mondes.mjs";
 import { notifKvAus, glockeTabelleLesen, glockeTabelleZurueckziehen, glockeTabelleZurueckholen, weltZeit } from "./glocke-tabelle.mjs";
+import { privatLesen } from "../privat/namen.mjs";
 import { fichesEntfernen, fitAufJahresende, dubletteZusammenfuehren, FIT_JAHRESENDE } from "../../src/lib/fitElba/bereinigen.js";
 
 const APP_STATE = "public.app_state";
@@ -36,17 +37,14 @@ const NOTIF_KEY = "state:notifv2";
 const KEYS = ["state:verwaltung", "app:stammdaten", NOTIF_KEY];
 
 //  Les 20 fiches créées par l'import FIT_ELBA le 09.10 à 13 h 01 (photo
-//  backup:fit-elba-import:2026-10-09T13-01-09-786Z, 98 fiches avant), et Max
-//  Mustermann. Identifiants relus dans la base le 09.10 au soir.
-export const ENTFERNT = Object.freeze([
-  ["ufpve0w", "Abdulkader Alhoumadi"], ["pwy4u9r", "Abel Zéphyrin Moffo"], ["7amnny9", "Amer Bervary"],
-  ["euy2sl4", "Amir Reza Hashemi"], ["702yv1m", "Azem Alija"], ["wgjm9nx", "Darious Fonkou Tchoulla"],
-  ["hotodm6", "Hamza Kaddouri"], ["i6ltszy", "Jean Rodrigue Mongo"], ["hnoho9f", "Jimmy Jevremovic"],
-  ["f8xkhfw", "Kaan Yilmazer"], ["d4uys0l", "Maarouf Sali"], ["tuh58ev", "Mohamed El-Chafik"],
-  ["z7ky8po", "Moses Berket"], ["apuv1mh", "Nick Marvin Müller"], ["mu38e8m", "Patrick Simo Tamo"],
-  ["lxmp1rv", "Said Al Shehab"], ["rbuzrnh", "Saif Mohamed"], ["ktyd5v5", "Salim Hamdaoui"],
-  ["lojqpyj", "Tugce Krasnici"], ["glbht4h", "Ulrich Dumez Temgoua Koudjou"], ["kis3j31", "Max Mustermann"],
-].map(([id, name]) => Object.freeze({ id, name })));
+//  backup:fit-elba-import:2026-10-09T13-01-09-786Z, 98 fiches avant), et la
+//  fiche d'essai. Identifiants relus dans la base le 09.10 au soir.
+//  16.11.2026 · NOMS-3f : la liste (id + nom) vit dans privat/noms/fit-entfernt.json,
+//  et le doublon du point ③ dans privat/noms/fit-doublon.json (non suivis, voir
+//  scripts/privat/namen.mjs). Aucun nom dans le code. Fichier absent : arrêt clair.
+//  Le banc passe sa propre liste fictive (paramètres `entfernt` et `doublon`).
+export const entferntListe = () => Object.freeze(privatLesen("fit-entfernt").map(({ id, name }) => Object.freeze({ id, name })));
+export const doublonListe = () => privatLesen("fit-doublon");
 
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);
@@ -75,7 +73,7 @@ function tueren(sql, welt) {
 }
 
 /** Le déroulé, sans process : rend le code de sortie (0 fait/à blanc, 1 échec d'écriture, 2 refus). */
-export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wiederherstellen = "", log = console.log, fehler = console.error }) {
+export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wiederherstellen = "", log = console.log, fehler = console.error, entfernt, doublon }) {
   const { lesen, schreiben, anlegen } = tueren(sql, welt);
   const zurueck = wiederherstellen;
   if (zurueck) {
@@ -103,6 +101,8 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
   const gelesen = {};
   for (const k of keys) { gelesen[k] = await lesen(k); if (!gelesen[k]) { fehler(`REFUS : ${k} absente.`); return 2; } }
   const sd = json(gelesen["app:stammdaten"].value);
+  const ENTFERNT = entfernt === undefined ? entferntListe() : entfernt;
+  const D = doublon === undefined ? doublonListe() : doublon;
   const encore = (sd.mitarbeiter || []).filter((m) => ENTFERNT.some((e) => e.id === m.id));
   if (encore.length) { fehler(`REFUS : ces fiches sont encore dans la liste, à retirer d'abord par l'écran : ${encore.map((m) => m.name).join(", ")}`); return 2; }
 
@@ -110,9 +110,9 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
   const eins = fichesEntfernen({ verwaltung: json(gelesen["state:verwaltung"].value), stammdaten: sd, notifv2: aus ? glocken : json(gelesen[NOTIF_KEY].value) }, ENTFERNT);
   const zwei = fitAufJahresende(eins.verwaltung, FIT_JAHRESENDE);
   //  ③ « corrige le doublon » : la fiche de l'import reste, l'ancienne part.
-  const drei = dubletteZusammenfuehren(eins.stammdaten, "ok1g861", "nietcho-callicles-merlo");
+  const drei = D ? dubletteZusammenfuehren(eins.stammdaten, D.behalten, D.weg) : { stammdaten: eins.stammdaten, uebernommen: [], entfernt: false };
   const ende = fichesEntfernen({ verwaltung: zwei.verwaltung, stammdaten: drei.stammdaten, notifv2: eins.notifv2 },
-    drei.entfernt ? [{ id: "nietcho-callicles-merlo", name: "Nietcho Callicles Merlo" }] : []);
+    drei.entfernt ? [{ id: D.weg, name: D.wegName }] : []);
   const typen = {};
   for (const g of zwei.geaendert) typen[g.typ] = (typen[g.typ] || 0) + 1;
   const namen = new Map((sd.mitarbeiter || []).map((m) => [m.id, m.name]));
@@ -126,7 +126,7 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
   for (const [t, n] of Object.entries(typen)) log(`   ${t} : ${n}`);
   for (const g of zwei.geaendert) log(`   · ${namen.get(g.mitarbeiterId) || g.mitarbeiterId} · ${g.typ} : ${g.vorher} → ${g.nachher}`);
 
-  log(`\n③ DOUBLON « Nietcho Callicles Merlo » → « Callicles Merlo Nietcho » (ok1g861) : ${drei.entfernt ? `ancienne fiche retirée, champs reportés : ${drei.uebernommen.join(", ") || "aucun"}` : "déjà fait"}`);
+  log(`\n③ DOUBLON « ${D ? D.wegName : "—"} » → « ${D ? D.behaltenName : "—"} » (${D ? D.behalten : "—"}) : ${drei.entfernt ? `ancienne fiche retirée, champs reportés : ${drei.uebernommen.join(", ") || "aucun"}` : "déjà fait"}`);
   log(`\nFICHES APRÈS : ${ende.stammdaten.mitarbeiter.length}`);
 
   if (!anwenden) { log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); return 0; }

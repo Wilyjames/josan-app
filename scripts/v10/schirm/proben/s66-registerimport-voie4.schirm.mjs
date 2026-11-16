@@ -28,6 +28,7 @@
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
+import { privatLesen } from "../../../privat/namen.mjs";
 
 const XLSX_PATH = "C:/Users/wilfr/AppData/Local/Temp/claude/C--WINDOWS-system32/a22e031d-691b-4f46-ac91-7f1f3a73ddd7/scratchpad/s66-registre.xlsx";
 const B1 = "P-4101 Hanau-Nord";
@@ -208,7 +209,8 @@ export const probe = {
       await page.evaluate(() => { const b = [...document.querySelectorAll("main.main button")].find((x) => (x.innerText || "").trim() === "Mitarbeiter"); if (b) b.click(); });
       await o.attendre(1200);
       const c = await corpsMain(page);
-      const noms = ["Alain Pierre Nguemnang", "Chris Tekoh", "Dorian Hellmann", "Annie Begue"];
+      //  16.11.2026 · NOMS-3f : la liste vit hors dépôt (privat/noms/s66-stammdaten-zeugen.json).
+      const noms = privatLesen("s66-stammdaten-zeugen");
       const presents = Object.fromEntries(noms.map((n) => [n, c.includes(n)]));
       o.mesure("s66_garde_fou_mitarbeiter_reels_intacts", presents);
       o.ok(Object.values(presents).some(Boolean), `au moins un Mitarbeiter reel connu est visible dans Stammdaten > Mitarbeiter (roster intact)${Object.values(presents).some(Boolean) ? "" : " — AUCUN retrouve, extrait : " + c.slice(0, 500)}`);
