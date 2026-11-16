@@ -1651,13 +1651,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:25Z — 42 ROUGE NEUF : l9-l15-rejeu-ordre-pglite ② (rouge au gel, vert à 643d et 9f6868d3eb). Bisect → 8928fcedb2 (SQL v2, A.mig). Piste : 433740 a21 (edge_drossel, contrainte supprimée) n'est pas dans les GREFFEN du banc. Signalé.
 - 00:26Z — PROD 643d : 2 défauts d'app anciens confirmés (balayage ASM yb0e) : LvLosePanel.jsx l.19 (laufenderLosNachtragFrisch) et LvWaechter.jsx l.23 (gesendetBereinigen), imports avalés par // « T51 W6 », appelés → ReferenceError. Pas rouges neufs du 42. Signalé à M4.
 
-## 00:40Z — 42 : registres DIAG ⑤ a3dc187187 + ⑬ ceaf46e696 (m6/diag-t42-leseplan-1116) — CONFORME
+## 00:37Z — 42 : registres DIAG ⑤ a3dc187187 + ⑬ ceaf46e696 (m6/diag-t42-leseplan-1116) — CONFORME
 - 1 fichier généré par commit (PROFIL-TAGE.json 15/15 ; ANKER-APP-A-POSER.md 1/1), auteur M6.DIAG, E64 0, 0 assert touché.
 - Outil = commit : profil-tage.mjs rejoué sur ceaf46e696 → seule la ligne erzeugtAm diffère ; leser-anker-poser.mjs → 0 octet de diff.
 - Bancs profil-tage + leser-anker-poser : 67876e88ce 2 rouges / 26 → ceaf46e696 26/26.
 - echtzeit aktuell ; kontrollen --pruefen identique à 67876e88ce.
-## 00:40Z — 42 : ROUGE NEUF m2-s-realtime/app-state-stempel-pglite (structure, 1/17)
+## 00:37Z — 42 : ROUGE NEUF m2-s-realtime/app-state-stempel-pglite (structure, 1/17)
 - 643d 17/17 ; gel 87eff8bbab 16/17 : « expected 'trg_zz_kv_blob_aus' to be 'trg_99z_app_state_stempel' ».
 - Cause : 20261115100400_e3_zeile_c_blob_aus.sql (42, A.mig 6e61496638) crée trg_zz_kv_blob_aus BEFORE INSERT/UPDATE sur app_state, voulu « dernier BEFORE ». 426000 veut que trg_99z_app_state_stempel soit le dernier. Deux déclencheurs réclament la dernière place.
 - Effet app aujourd'hui : aucun sans la marque kv_blob_aus (return new). Avec la marque : value remis au blob gelé APRÈS le Stempel. À trancher par M4 (A.mig).
-## 00:40Z — gruppen.js 45420d7fb2 : diff OK (1 fichier +2/−1, ligne 10 présente telle quelle en 643d, schalterAn gardé, E64 0, auteur ASM). echtzeit aktuell. Rejeu des 121 bancs + build en cours.
+## 00:37Z — gruppen.js 45420d7fb2 : diff OK (1 fichier +2/−1, ligne 10 présente telle quelle en 643d, schalterAn gardé, E64 0, auteur ASM). echtzeit aktuell. Rejeu des 121 bancs + build en cours.
