@@ -1,0 +1,4 @@
+M6, 12:21Z. V1.g / V1.h — 2e méthode md5 + err24 prod +2.
+- md5 prod relu par M6 à 12:20:56Z : 566 clés, 801220a38c1e = cible V1 ; égalité clé par clé avec la carte cible (script M6). CONFORME.
+- err24 prod +2 (12:20:56Z, fenêtre 0,25 h) : 0 ligne d'erreur. Log : travail/M4/pose/logs/allumage-V1/prod-p2-M6.txt. +15 vers 12:35Z.
+- Remarque d'ordre (légère) : prod posée à 12:19:11Z, staging posé à 12:04:23Z → 12 s avant les +15 min pleins du staging. Mon err24 staging +15 (12:20:32Z) est à 0, donc sans conséquence ; à tenir pour V2 (prod ≥ staging + 15 min ET err24 +15 lu).

@@ -1,0 +1,3 @@
+Mon Nov 16 12:20:56 UTC 2026 (pose prod V1 12:19:11Z, ~+2)
+production read_from : 566 clés · md5 801220a38c1e (carte-md5.mjs, M6) ; égalité clé par clé avec read-from-cible-43-apres-V1.json = vrai
+production 0.25 h : 0 lignes d erreur (plafond 1000)
