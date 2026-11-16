@@ -1,0 +1,20 @@
+LE CRITÈRE « 0 ERREUR CONSOLE » N'AURAIT PAS ATTRAPÉ CE DÉFAUT
+===============================================================
+Sur les 4 bancs, les DEUX arbres donnent 0 erreur de console et 0 requête
+sortante — l'arbre cassé comme l'arbre corrigé.
+
+Pourquoi : ProfilTeamNachweise appelle
+
+    Promise.resolve().then(() => server.nachweise())
+      .then((r) => setListe(...), () => setListe(null));
+
+Le second argument est un gestionnaire de rejet. L'erreur de liaison est donc
+ATTRAPÉE, jamais imprimée, et l'écran bascule silencieusement sur
+« Zurzeit nicht abrufbar ».
+
+Ce qui le dit, c'est l'attribut technique que l'écran pose lui-même :
+`data-tn-stand="unlesbar"`. C'est lui que je mesure, pas la console.
+
+Si je m'étais tenu au critère tel quel, j'aurais rendu « 0 erreur console,
+conforme » sur l'arbre CASSÉ. Je le note pour les contrôles suivants : un
+import avalé par un commentaire se voit à l'état de l'écran, pas au journal.

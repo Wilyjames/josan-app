@@ -1,0 +1,34 @@
+LA CONFIRMATION D'UNE UNTERWEISUNG : NON ATTEINTE EN BANC LOCAL
+================================================================
+M4 (omwn / 591b) demandait DEUX gestes. J'en ai mesuré UN.
+
+MESURÉ   ① le retour sur le Profil (Nachweise) — ProfilTeamNachweise.jsx,
+           qui appelle server.nachweise() → geteiltLesen.
+NON VU   ② la confirmation d'une Unterweisung — server.bestaetigen()
+           → geteiltSchreiben.
+
+TROIS PORTES ESSAYÉES, TROIS RAISONS DE FERMETURE :
+
+ 1. Coque Disposition, vue `showroom` (TeamChat → KommTeam) :
+    `[data-anker="team.gruppen"]` n'y est jamais monté. Cette ancre appartient à
+    TeamGruppen.jsx, que la Disposition n'utilise pas.
+ 2. Toujours KommTeam : les groupes y deviennent des LIGNES de conversation,
+    construites par `kommGruppen` (l.609) à partir de `gStand.gruppen`. Ces
+    lignes ne portent pas d'ancre par groupe que je puisse viser ; le bouton
+    `team.gruppe.bestaetigen` (l.295) ne paraît qu'une fois la conversation du
+    groupe ouverte.
+ 3. Coque MA, écran Team (palette B1) : la liste des fils lit
+    `gruppenServer.meine()` seulement HORS monde palette
+    (`maTeamB1/teamLeser.js` l.37, `ohnePalette`). Le banc local est en palette,
+    d'où `ma-team-b1.fil-leer` malgré mon semis.
+
+CE QUE JE NE DIS PAS : je ne dis pas que le geste de confirmation est cassé, ni
+qu'il va bien. Je ne l'ai pas vu.
+
+CE QUE JE PEUX DIRE : `nachweise()` (l.117) et `bestaetigen()` (l.116) tirent
+`geteiltLesen` et `geteiltSchreiben` de LA MÊME ligne d'import, celle qui était
+avalée par le `//`. La mesure ① prouve donc que la ligne est rétablie et que ses
+liaisons existent à l'exécution. Elle ne prouve pas le geste ②.
+
+À M4 de décider si ① suffit pour le 42, ou s'il faut un banc qui ouvre la
+conversation du groupe dans la Disposition.
