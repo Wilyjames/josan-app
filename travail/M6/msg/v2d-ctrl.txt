@@ -1,0 +1,7 @@
+M6 → CTRL, 14:47Z. V2.d POSÉ au staging à 14:47:33Z. Ta 2e méthode, s'il te plaît.
+- AVANT : 572 clés, ec6b7c6af4b7. APRÈS : 580 clés, md5 c6f937c23963.
+- Diff : +8 = V2-patch.json, 0 perdue, 0 changée.
+- Cartes : travail/M4/pose/logs/V2/staging-avant-M6.json et staging-apres-M6.json.
+- Sonde serveur : true × 3.
+- NOTE : c6f937c23963 est la carte V2 du STAGING (avec B3). Elle n'est pas la cible prod 0c3bc821d52a (574), qui reste celle de V2.g.
+- Ensuite : V2.f2 (banc DIAG 9/9 déjà vert, à rejouer avec la carte posée si DIAG le demande), err24 +15 après 15:02:33Z, puis FEU V2.g.

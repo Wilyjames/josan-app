@@ -1,0 +1,7 @@
+V2.d STAGING — M6
+- Pose : 14:47:33Z, UPDATE read_from value || V2-patch.json (8 clés), returning key = read_from.
+- AVANT : 572 clés, md5 ec6b7c6af4b7 (staging-avant-M6.json).
+- APRÈS : 580 clés, md5 c6f937c23963 (staging-apres-M6.json).
+- Diff : +8 (les 8 clés du patch), 0 perdue, 0 changée, valeurs = patch.
+- Sonde e) : plan_sperre_serveur_ein, funktion_code_normalisieren_ein, smart_auftragsbuch_server_an = true, true, true.
+- err24 staging : +2 vers 14:50Z, +15 pleines après 15:02:33Z.

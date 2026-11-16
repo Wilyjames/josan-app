@@ -69,7 +69,7 @@
 | V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL bh38 CONFORME (au repos) | FAIT | 2026-11-16T13:50:49Z | travail/M6.nav37/t43-v2-gf-visuel/ |
 | V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble (bh38) | FAIT | 2026-11-16T13:51:38Z | travail/M4/controle/journal-allumage/V2.md |
 | V2.c | FEU écrit de M6 | M6 | M6 script indépendant (oim4), 6 conditions | FAIT | 2026-11-16T13:58:44Z | inbox/M4/20261116T135348Z-M6-M4-oim4.md |
-| V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:50Z |  |
+| V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M6 | CTRL | FAIT | 2026-11-16T14:47:58Z | pose 14:47:33Z ; 572 ec6b7c6af4b7 → 580 c6f937c23963 ; +8/0 perdue/0 changée ; sonde true×3 ; logs/V2/staging-M6.txt |
 | V2.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T14:50Z |  |
 | V2.f | Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging. | M6 (preuve V2.a + V2.f2) | CTRL | A_FAIRE | 2026-11-16T14:50Z |  |
 | V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | CTRL | A_FAIRE | 2026-11-16T14:50Z |  |
@@ -82,7 +82,7 @@
 |---|---|---|---|---|---|---|
 | B3.a | Cartes B3 : staging revenu à 337c8678b379 (mae:client remis par HF2.d) → les cartes d'origine AUS 337c8678b379 / EIN ec6b7c6af4b7 (CTRL 5h9n) redeviennent valables ; capture NAV37 sur celles-là | M6.nav37 | CTRL q76a (cartes octet, écran 0 diff) | FAIT | 2026-11-16T14:27:52Z | travail/M6.datencenter/B3/carte-EIN-staging-B3.json |
 | B3.b | Verrou CTRL (4 conditions 7q6j) + journal 1 ligne | M4 | CTRL verrou q76a ; bornage non attesté (noté) | FAIT | 2026-11-16T14:27:52Z | inbox/M4/20261116T142333Z-M6_ctrl-M4-q76a.md |
-| B3.c | Pose STAGING SEUL de datencenter:nur_sichtbare_quellen = "an" ; lecture avant/après (diff 1, 0 perdue) ; err24 staging +2/+15 | M4 | M6 | EN_COURS | 2026-11-16T14:30Z |  |
+| B3.c | Pose STAGING SEUL de datencenter:nur_sichtbare_quellen = "an" ; lecture avant/après (diff 1, 0 perdue) ; err24 staging +2/+15 | M4 | CTRL | FAIT | 2026-11-16T14:47:16Z | err24 staging +15 (14:47:01Z, 0.27 h depuis pose 14:30:21Z) = 0 ; carte ec6b7c6af4b7 572 |
 
 ## V3
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
