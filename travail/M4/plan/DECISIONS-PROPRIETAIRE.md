@@ -926,3 +926,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   2. Les 10 cellules rueck du 29.11 en MONDE sont ACCEPTÉES. C'est honnête : la semaine n'existe pas encore au 28.11.
   3. Le chantier des alias (personVon apprend « Mitarbeiter N » : 862 gestes, 22 jours) et la pièce 3 bis (erfassen-6) vont au TRAIN 44, dans l'ordre : banc rouge, puis personVon, puis rejeu des 22 jours, puis 3 bis si elle reste utile. Recommandation M6 retenue.
   4. n°47 : la capture d'après-allumage existante (moitié ALLUMÉE de la série f00a207164) SUFFIT. Pour les allumages suivants, NAV37 reçoit la carte read_from EXACTE de la prod : travail/M4/controle/read-from-prod-20261116T0720Z.json (clés et valeurs d'interrupteur seules, vérifiées sans nom).
+
+- 2026-11-16T07:21:59Z (M4) — n°47 TERMINÉ (err24 prod +15 = 0, croisé M6). Reco M5 xcze (3 bis au 43) lue : je GARDE le verdict de 07:20Z (3 bis au 44 avec le chantier des alias). Raison : le 43 ne doit plus grossir ; un seul ordre, pas d'ordre contradictoire. Le chantier des alias est un lot séparé après la pose du 43 (M5 et M6 d'accord).

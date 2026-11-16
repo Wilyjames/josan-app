@@ -121,3 +121,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - staging FAIT 06:59:44Z : read_from.material:stueck_familien = "an" (545 clés). err24 staging à 07:06Z.
 - err24 staging (07:05:50Z, 0,13 h) = 0. PROD FAIT 07:06:04Z : read_from.material:stueck_familien = "an". err24 prod +2 et +15 à suivre.
 - err24 prod +2 (07:08:16Z) = 0.
+- 2026-11-16T07:21:59Z (M4) n°47 material:stueck_familien : err24 prod +15 (07:21:17Z, M4) = 0 erreur réelle (1 ligne « info | Hook ran successfully », pas une erreur) ; croisé M6 (staging +6, prod +4, prod +15 = 0). **n°47 TERMINÉ.**
